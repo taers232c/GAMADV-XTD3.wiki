@@ -3,7 +3,7 @@ Use these steps if you have used any version of GAM in your domain. They will up
 and all necessary authentications.
 
 - [Downloads](Downloads)
-- [GAM Configuration]
+- [GAM Configuration](gam.cfg)
 - [Linux and Mac OS](#linux-and-mac-os)
 - [Windows](#windows)
 
@@ -1574,4 +1574,3 @@ Section: DEFAULT
 
 C:\GAMADV-XTD3>
 ```
-[GAM Configuration]: https://github.com/taers232c/GAMADV-XTD/wiki/gam.cfg
