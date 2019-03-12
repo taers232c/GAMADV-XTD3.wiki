@@ -1,4 +1,4 @@
-* [GAMADV-XTD](../wiki)
+* [GAMADV-XTD3](../wiki)
 * [GAM Updates](GAM-Updates)
 * [Upgrade Benefits](Upgrade-Benefits)
 * [Other Resources](Other-Resources)
