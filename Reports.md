@@ -1,0 +1,243 @@
+# Reports
+- [API documentation](#api-documentation)
+- [Collections of Users](Collections-of-Users)
+- [Activity reports](#activity-reports)
+- [Customer reports](#customer-reports)
+- [User reports](#user-reports)
+
+## API documentation
+* https://developers.google.com/admin-sdk/reports/v1/reference/activities
+* https://developers.google.com/admin-sdk/reports/v1/reference/customerUsageReports
+* https://developers.google.com/admin-sdk/reports/v1/reference/userUsageReport
+
+## Activity reports
+```
+<ActivityApplicationName> ::=
+        admin|
+        calendar|calendars|
+        doc|docs|
+        drive|
+        gplus|
+        group|groups|
+        login|logins|
+        meet|
+        mobile|
+        rules|
+        saml|
+        token|tokens|
+        useraccounts
+
+gam report <ActivityApplicationName> [todrive <ToDriveAttributes>*]
+        [user all|<UserItem>] [select <UserTypeEntity>]
+        [([start <Time>] [end <Time>])|(range <Time> <Time>)|yesterday]
+        [filtertime.* <Time>] [filter|filters <String>]
+        [event|events <EventNameList>] [ip <String>]
+        [maxactivities <Number>] [maxresults <Number>]
+        [countsonly] [summary]
+```
+Select the application with `<ActivityApplicationName>`.
+
+Select the users for whom information is desired.
+* `user all` - All users, the default; there is one API call
+* `user <UserItem>` - An individual user; there is one API call
+* `select <UserTypeEntity>` - A selected collection of users, e.g., `select group staff@domain.com`; there is one API call per user
+
+Limit the time period.
+* `start <Time>`
+* `end <Time>`
+* `range <Time> <Time>` - Equivalent to `start <Time> end <Time>`
+
+Apply filters.
+* `filter|filters <String>` - `<String>` is a comma separated list of filter expressions.
+
+Use the `filtertime.* <Time>` option to allow times, usually relative, to be substituted into the `filter <Sring>` option.
+The characters following `filtertime` can be any combination of lowercase letters and numbers.
+
+Limit to a list of specific events.
+* `event|events <EventNameList>`
+
+Limit to a specific IP address.
+* `ip <String>`
+
+Limit the total number of activites.
+* `maxactivities <Number>`
+
+Limit the number of activities downloaded per API call; infrequently used.
+* `maxresults <Number>`
+
+## Customer reports
+Customer reports are generaly available up to two days before the current date.
+```
+<CustomerServiceName> ::=
+      accounts|
+      app_maker|
+      apps_scripts|
+      calendar|
+      classroom|
+      cros|
+      device_management|
+      docs|
+      drive|
+      gmail|
+      gplus|
+      meet|
+      mobile|
+      sites
+<CustomerServiceNameList> ::= "<CustomerServiceName>(,<CustomerServiceName>)*"
+
+gam report <customers|customer|domain> [todrive <ToDriveAttributes>*]
+        [(date <Date>)|(range <Date> <Date>)] [nodatechange | (fulldatarequired all|<CustomerServiceNameList>)]
+        [(fields|parameters <String>)|(services <CustomerServiceNameList>)] [noauthorizedapps]
+```
+Specify the report date.
+* `date <Date>` - A single date; there is one API call
+* `range <Date> <Date>` - A range of dates; there is an API call per date
+
+If no report is available for the specified date, can an earlier date be used?
+* `nodatechange` - Do not report on an earlier date if no report is available for the specified date.
+
+If only partial report data is available for the specified date and applications, can an earlier date be used?
+* `fulldatarequired all` - Back up to an earler date to get complete data until all applications have full report data
+* `fulldatarequired <UserServiceNameList>` - Back up to an earler date to get complete data until all applications in <UserServiceNameList> have full report data
+
+By default, all porameters for all services are displayed, you select to display fewer parameters.
+* `fields|parameters <String>` - A list of service parameters separated by commas
+* `services <CustomerServiceNameList>` - All parameters for a list of services
+* `noauthorizedapps` - Do not display the `authorized_apps` parameter for the `accounts` service
+
+When no date is specified or `date <Date>` is specified, the data is output in three columns: `date,name,value`.
+`name` is the parameter name and `value` is its value. This format is useful for human reading but as useful for manipulating in a spreadsheet.
+
+When `range <Date> <Date>` is specified, the data is output in multiple columns: `date,name1,name2,name3...`.
+This format is useful for manipulating in a spreadsheet.
+
+### Examples
+Display Gmail traffic for a single day.
+```
+$ gam report customer parameters gmail:num_emails_sent,gmail:num_emails_received date -2d
+date,name,value
+2019-03-01,gmail:num_emails_received,4009
+2019-03-01,gmail:num_emails_sent,618
+$ gam report customer parameters gmail:num_emails_sent,gmail:num_emails_received range -2d -2d
+date,gmail:num_emails_received,gmail:num_emails_sent
+2019-03-01,4009,618
+```
+Display Gmail traffic for the last week.
+```
+$ gam report customer parameters gmail:num_emails_sent,gmail:num_emails_received range -8d -2d
+date,gmail:num_emails_received,gmail:num_emails_sent
+2019-02-23,772,92
+2019-02-24,1015,112
+2019-02-25,4544,800
+2019-02-26,5429,803
+2019-02-27,5232,951
+2019-02-28,4691,766
+2019-03-01,4009,618
+```
+## User reports
+User reports are generaly available up to 14 days before the current date.
+```
+<UserServiceName> ::=
+      accounts|
+      classroom|
+      docs|
+      drive|
+      gmail|
+      gplus
+<UserServiceNameList> ::= "<UserServiceName>(,<UserServiceName>)*"
+
+gam report <users|user> [todrive <ToDriveAttributes>*]
+        [(user all|<UserItem>)|(orgunit|org|ou <OrgUnitPath>)|(select <UserTypeEntity>)]
+        [(date <Date>)|(range <Date> <Date>)] [nodatechange | (fulldatarequired all|<UserServiceNameList>)]
+        [filtertime.* <Time>] [filter|filters <String>]
+        [(fields|parameters <String>)|(services <UserServiceNameList>)]
+        [aggregatebydate [Boolean]]
+        [maxresults <Number>]
+```
+Select the users for whom information is desired.
+* `user all` - All users, the default; there is one API call
+* `user <UserItem>` - An individual user; there is one API call
+* `orgunit|org|ou <OrgUnitPath>` - All users in the specified OU; there is one API call
+* `select <UserTypeEntity>` - A selected collection of users, e.g., `select group staff@domain.com`; there is one API call per user
+
+Specify the report date.
+* `date <Date>` - A single date; there is one API call
+* `range <Date> <Date>` - A range of dates; there is an API call per date
+
+If no report is available for the specified date, can an earlier date be used?
+* `nodatechange` - Do not report on an earlier date if no report is available for the specified date.
+
+If only partial report data is available for the specified date and applications, can an earlier date be used?
+* `fulldatarequired all` - Back up to an earler date to get complete data until all applications have full report data
+* `fulldatarequired <UserServiceNameList>` - Back up to an earler date to get complete data until all applications in <UserServiceNameList> have full report data
+
+Apply filters.
+* `filter|filters <String>` - `<String>` is a comma separated list of filter expressions.
+
+Use the `filtertime.* <Time>` option to allow times, usually relative, to be substituted into the `filter <Sring>` option.
+The characters following `filtertime` can be any combination of lowercase letters and numbers.
+
+Select the fields/parameters to display.
+* `fields|parameters <String>` - A list of parameters separated by commas
+* `services <UserServiceNameList>` - All parameters for a list of services
+
+Select data format.
+* If `aggregatebydate` is omitted or <Boolean> is False, there is one row of data per user per date.
+* If `aggregatebydate` is present and <Boolean> is omitted or is True, the data is aggregated by date so that there is one row per date.
+
+Limit the number of activities downloaded per API call; infrequently used.
+* `maxresults <Number>`
+
+### Examples
+This command reports on the users that haven't logged in in the last 5 years:
+```
+gam report users parameters accounts:last_login_time filters "accounts:last_login_time<#filtertime#" filtertime -5y
+```
+This command reports on the users that haven't ever logged in.
+```
+gam report users parameters accounts:last_login_time filters "accounts:last_login_time==#filtertime#" filtertime never
+```
+Report on email activity for individual users.
+```
+$ gam report users select users testuser1,testuser2,testuser3 fields gmail:num_emails_received,gmail:num_emails_sent range 2019-02-01 2019-02-07
+Getting Reports for testuser1@domain.com (1/3)
+Getting Reports for testuser2@domain.com (2/3)
+Getting Reports for testuser3@domain.com (3/3)
+email,date,gmail:num_emails_received,gmail:num_emails_sent
+testuser1@domain.com,2019-02-01,34,0
+testuser1@domain.com,2019-02-02,12,0
+testuser1@domain.com,2019-02-03,15,0
+testuser1@domain.com,2019-02-04,23,0
+testuser1@domain.com,2019-02-05,30,0
+testuser1@domain.com,2019-02-06,26,0
+testuser1@domain.com,2019-02-07,23,0
+testuser2@domain.com,2019-02-01,136,18
+testuser2@domain.com,2019-02-02,24,0
+testuser2@domain.com,2019-02-03,59,1
+testuser2@domain.com,2019-02-04,146,19
+testuser2@domain.com,2019-02-05,141,17
+testuser2@domain.com,2019-02-06,124,36
+testuser2@domain.com,2019-02-07,137,26
+testuser3@domain.com,2019-02-01,144,5
+testuser3@domain.com,2019-02-02,49,0
+testuser3@domain.com,2019-02-03,59,1
+testuser3@domain.com,2019-02-04,111,4
+testuser3@domain.com,2019-02-05,136,11
+testuser3@domain.com,2019-02-06,114,12
+testuser3@domain.com,2019-02-07,139,10
+```
+Report on email activity for individual users, aggregate by date.
+```
+gam report users select users testuser1,testuser2,testuser3 fields gmail:num_emails_received,gmail:num_emails_sent range 2019-02-01 2019-02-07 aggregatebydate
+Getting Reports for testuser1@domain.com (1/3)
+Getting Reports for testuser2@domain.com (2/3)
+Getting Reports for testuser3@domain.com (3/3)
+date,gmail:num_emails_received,gmail:num_emails_sent
+2019-02-01,314,23
+2019-02-02,85,0
+2019-02-03,133,2
+2019-02-04,280,23
+2019-02-05,307,28
+2019-02-06,264,48
+2019-02-07,299,36
+```

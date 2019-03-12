@@ -1,0 +1,162 @@
+# Authorization
+- [Introduction](#introduction)
+- [API documentation](#api-documentation)
+- [Python Regular Expressions](Python-Regular-Expressions)
+- [Definitions](#definitions)
+- [Notes](#notes)
+- [Create a new project for GAM authorization](#create-a-new-project-for-gam-authorization)
+- [Use an existing project for GAM authorization](#use-an-existing-project-for-gam-authorization)
+- [Update an existing project for GAM authorization](#update-an-existing-project-for-gam-authorization)
+- [Delete an existing project for GAM authorization](#delete-an-existing-project-for-gam-authorization)
+- [Display projects](#display-projects)
+- [Create GAM Client credentials](#create-gam-client-credentials)
+- [Delete GAM Client credentials](#delete-gam-client-credentials)
+- [Verify GAM Client credentials](#verify-gam-client-credentials)
+- [Export GAM Client credentials](#export-gam-client-credentials)
+- [Import GAM Client credentials](#import-gam-client-credentials)
+- [Manage GAM Service Account access](#manage-gam-service-account-access)
+
+## Introduction
+GAM requires authorization to perform tasks on your domain; the tasks break down into two categories.
+
+* Client - Manipulate objects in the domain; the Client acts on its own behalf to perform the tasks. Examples: add a user, update a group, delete a class, share a printer.
+* Service Account - Manipulate objects that belong to users; the Service Account acts on behalf of the user to perform the tasks. Examples: view user files, calendars.
+
+## API documentation
+* https://cloud.google.com/resource-manager/reference/rest/v1/projects/create
+* https://cloud.google.com/resource-manager/reference/rest/v1/projects/list
+
+## Definitions
+```
+<ProjectID> ::= <String> # Must match this Python Regular Expression: [a-z][a-z0-9-]{4,28}[a-z0-9]
+```
+## Notes
+
+In all of the project commands, `<EmailAddress>` can be omitted; you will be prompted for a value. If you want to use
+any of the options after `<EmailAddress>`, you must enter `<EmailAddress>` or `""` as a placeholder.
+
+## Create a new project for GAM authorization
+Create a new project to create and download two files: client_secrets.json for the Client and oauth2service.json for the Service Account.
+On-screen instructions lead you through the process.
+```
+gam create project [<EmailAddress>] [<ProjectID>]
+```
+* `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
+* `<ProjectID>` - A Google API project ID; if omitted, a project ID will be created with the form: gam-project-abc-def-jki
+
+## Use an existing project for GAM authorization
+Use an existing project to create and download two files: client_secrets.json for the Client and oauth2service.json for the Service Account.
+On-screen instructions lead you through the process.
+```
+gam use project [<EmailAddress>] [<ProjectID>]
+```
+* `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
+* `<ProjectID>` - A Google API project ID; if omitted, you will be prompted for the project ID
+
+## Update an existing project for GAM authorization
+This command is used when GAM has added new capabilities that require additional APIs to be added to your project.
+```
+gam update project [<EmailAddress>] [gam|<ProjectID>|(filter <String>)]
+```
+* `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
+
+By default, the project referenced in oauth2.txt will be updates; use these options to select other projects.
+* `gam` - Update projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`
+* `<ProjectID>` - A Google API project ID
+* `filter <String>` - A filter to select projects accessible by the administrator; see the API documentation
+
+## Delete an existing project for GAM authorization
+```
+gam delete project [<EmailAddress>] [gam|<ProjectID>|(filter <String>)]
+```
+* `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
+
+By default, the project referenced in oauth2.txt will be deleted; use these options to select other projects.
+* `gam` - Delete projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`
+* `<ProjectID>` - A Google API project ID
+* `filter <String>` - A filter to select projects accessible by the administrator; see the API documentation
+
+## Display projects
+Display Google API projects.
+```
+gam show projects [<EmailAddress>] [all|gam|<ProjectID>|(filter <String>)]
+```
+* `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
+
+By default, projects created by Gam will be displayed; use these options to select other projects.
+* `all` - Display all projects accessible by the administrator
+* `gam` - Display projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`; this is the default
+* `<ProjectID>` - A Google API project ID
+* `filter <String>` - A filter to select projects accessible by the administrator; see the API documentation
+```
+gam print projects [<EmailAddress>] [all|gam|<ProjectID>|(filter <String>)] [todrive <ToDriveAttributes>*] [formatjson] [quotechar <Character>]
+```
+* `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
+
+By default, projects created by Gam will be displayed; use these options to select other projects.
+* `all` - Display all projects accessible by the administrator
+* `gam` - Display projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`; this is the default
+* `<ProjectID>` - A Google API project ID
+* `filter <String>` - A filter to select projects accessible by the administrator; see the API documentation
+
+By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
+* `formatjson` - Display the fields in JSON format.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
+## Create GAM Client credentials
+```
+gam oauth|oauth2 create|request [<EmailAddress>]
+```
+* `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
+
+You select a list of scopes, GAM uses a browser to get final authorization from Google for these scopes and
+writes the credentials into the file oauth2.txt.  The browser authorization step is performed twice to circumvent a Google limitation.
+Make sure that the logged in user in the browser matches the specified `<EmailAddress>`.
+
+If the computer on which you are running GAM does not have access to a browser, issue this command:
+```
+gam config no_browser true oauth request [<EmailAddress>]
+```
+You will be given instructions on how to get the authorization on another computer and apply it locally.
+
+## Delete GAM Client credentials
+```
+gam oauth|oauth2 delete|revoke
+```
+Revoke the credentials in the file oauth2.txt and then delete the file.
+
+## Verify GAM Client credentials
+```
+<AccessToken> ::= <String>
+gam oauth|oauth2 info|verify [<AccessToken>]
+```
+## Export GAM Client credentials
+
+Because of all the scopes that GAM uses, it has to split the set of scopes into two lists, get client credentials
+for each list and then store them in a specially formatted oauth2.txt file that is base64 encoded.
+GAM can now export its oauth2.txt into a JSON formatted file so its contents can be viewed.
+```
+gam oauth|oauth2 export [<FileName>]
+```
+If `<FileName>` is omitted, the JSON data is written to stdout.
+
+## Import GAM Client credentials
+
+Because of the special format of the oauth2.txt that GAM uses, it is not possible to directly use a traditional
+oauth2.txt file from a third-party. GAM can import traditional oauth2.txt files and convert them to its special format.
+```
+gam oauth|oauth2 import <FileName>
+```
+## Manage GAM Service Account access
+
+Verify that the Service Account credentials have been authorized. If they have not, you will be given instructions
+as to how to perform the authorization.
+```
+gam user <EmailAddress> check serviceaccount
+```
+* `<EmailAddress>` - A non-G Suite administrator.

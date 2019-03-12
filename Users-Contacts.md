@@ -1,0 +1,227 @@
+# User Contacts
+- [API documentation](#api-documentation)
+- [Python Regular Expressions](Python-Regular-Expressions)
+- [Collections of Users](Collections-of-Users)
+- [Definitions](#definitions)
+- [Manage user contacts](#manage-user-contacts)
+- [Manage user contact photos](#manage-user-contact-photos)
+- [Display user contacts](#display-user-contacts)
+- [Manage user contact groups](#manage-user-contact-groups)
+- [Display user contact groups](#display-user-contact-groups)
+
+## API documentation
+* https://developers.google.com/admin-sdk/domain-shared-contacts/
+* https://developers.google.com/google-apps/contacts/v3/reference#contacts-query-parameters-reference
+
+## Definitions
+```
+<Date> ::=
+        <Year>-<Month>-<Day> |
+        (+|-)<Number>(d|w|y) |
+        never|
+        today
+<DomainName> ::= <String>(.<String>)+
+<EmailAddress> ::= <String>@<DomainName>
+<QueryContact> ::= <String> See: https://developers.google.com/google-apps/contacts/v3/reference#contacts-query-parameters-reference
+
+<ContactID> ::= <String>
+<ContactIDList> ::= "<ContactID>(,<ContactID>)*"
+<ContactEntity> ::= <ContactIDList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+<UserContactSelection> ::=
+        [query <QueryContact>] [(selectcontactgroup <ContactGroupItem>)|selectothercontacts] [emailmatchpattern <RegularExpression>] [emailmatchtype work|home|other|<String>] [updated_min <Date>]
+<ContactGroupID> ::= id:<String>
+<ContactGroupName> ::= <String>
+<ContactGroupItem> ::= <ContactGroupID>|<ContactGroupName>
+<ContactGroupList> ::= "<ContactGroupItem>(,<ContactGroupItem>)*"
+<ContactGroupEntity> ::= <ContactGroupList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+
+<ContactAttribute> ::=
+        (additionalname|middlename <String>)|
+        (address clear|(work|home|other|<String> ((formatted|unstructured <String>)|(streetaddress <String>)|(pobox <String>)|
+            (neighborhood <String>)|(locality <String>)|(region <String>)|(postalcode <String>)|(country <String>))* notprimary|primary))|
+        (billinginfo <String>)|
+        (birthday <Date>)|
+        (calendar clear|(work|home|free-busy|<String> <URL> notprimary|primary))|
+        (contactgroup clear|<ContactGroupItem>)|
+        (directoryserver <String>)|
+        (email clear|(work|home|other|<String> <EmailAddress> notprimary|primary))|
+        (event clear|(anniversary|other|<String> <Date>))|
+        (externalid clear|(account|customer|network|organization|<String> <String>))|
+        (familyname|lastname <String>)|
+        (gender female|male)|
+        (givenname|firstname <String>)|
+        (hobby clear|(<String>))|
+        (im clear|(work|home|other|<String> aim|gtalk|icq|jabber|msn|net_meeting|qq|skype|yahoo <String> notprimary|primary))|
+        (initials <String>)|
+        (jot clear|(work|home|other|keywords|user> <String>))|
+        (json [charset <Charset>] <JSONData>)|
+        (language <Language>)|
+        (location <String>)|
+        (maidenname <String>)|
+        (mileage <String>)|
+        (name <String>)|
+        (nickname <String>)|
+        (note <String>|(file <FileName> [charset <Charset>]))|
+        (occupation <String>)|
+        (organization clear|(work|other|<String> <String> ((location <String>)|(department <String>)|(title <String>)|(jobdescription <String>)|(symbol <String>))* notprimary|primary))|
+        (phone clear|(work|home|other|fax|work_fax|home_fax|other_fax|main|company_main|assistant|mobile|work_mobile|pager|work_pager|car|radio|callback|isdn|telex|tty_tdd|<String> <String> notprimary|primary))|
+        (prefix <String>)|
+        (priority low|normal|high)
+        (relation clear|(spouse|child|mother|father|parent|brother|sister|friend|relative|domestic_partner|manager|assistant|referred_by|partner|<String> <String>))|
+        (sensitivity confidential|normal|personal|private)
+        (shortname <String>)|
+        (subject <String>)|
+        (suffix <String>)|
+        (userdefinedfield clear|(<String> <String>))|
+        (website clear|(home_page|blog|profile|work|home|other|ftp|reservations|app_install_page|<String> <URL> notprimary|primary))
+
+<ContactFieldName> ::=
+        additionalname|middlename|
+        address|
+        billinginfo|
+        birthday|
+        calendar|
+        contactgroup|
+        directoryserver|
+        email|
+        event|
+        externalid|
+        familyname|lastname|
+        gender|
+        givenname|firstname|
+        hobby|
+        im|
+        initials|
+        jot|
+        language|
+        location|
+        maidenname|
+        mileage|
+        name|
+        nickname|
+        note|
+        occupation|
+        organization|
+        phone|
+        prefix|
+        priority|
+        relation|
+        sensitivity|
+        shortname|
+        subject|
+        suffix|
+        updated|
+        userdefinedfield|
+        website
+<ContactFieldNameList> ::= "<ContactFieldName>(,<ContactFieldName>)*"
+
+<ContactOrderByFieldName> ::=
+        lastmodified
+
+<ContactGroupAttribute> ::=
+        (name <String>)
+```
+## Manage user contacts
+```
+gam <UserTypeEntity> create contact <ContactAttribute>+
+gam <UserTypeEntity> update contacts <ContactEntity> <ContactAttribute>+
+gam <UserTypeEntity> update contacts <UserContactSelection> endquery <ContactAttribute>+
+gam <UserTypeEntity> clear contacts <ContactEntity>|<UserContactSelection>
+        [emailclearpattern <RegularExpression>] [emailcleartype work|home|other|<String>]
+        [delete_cleared_contacts_with_no_emails]
+gam <UserTypeEntity> delete contacts <ContactEntity>|<UserContactSelection>
+```
+User contacts may be assigned to Contact Groups or may be unassigned and appear under Other Contacts. The Contacts API
+allows selection of contacts by Contact Group; in Gam you specify `selectcontactgroup <ContactGroupItem>`. However, the API
+does not allow selection of contacts from the Other Contacts section. If you specify `selectothercontacts`, then GAM will select only the contacts from "Other Contacts".
+
+Use `gam clear contacts` to help clear old email addresses out of user's contacts.
+
+Typically, you would select contacts by `emailmatchpattern <RegularExpression>` (and optionally `emailmatchtype work|home|other|<String>`),
+then the matching email addresses will be cleared from the user's contact's email list. The contact itself is updated, not deleted.
+Email addresses that don't match will be unaffected.
+
+You can specify `emailclearpattern <RegularExpression>` (and optionally `emailcleartype work|home|other|<String>`) if you want to
+clear email addresses other than the ones used to match the contacts or if you specify `<ContactEntity>`.
+
+Added `delete_cleared_contacts_with_no_emails` option to `gam clear contacts`.
+A contact may contain no email addresses after matching email addresses are cleared. If you do not want to keep contacts with no
+email addresses after clearing, use the `delete_cleared_contacts_with_no_emails` option and they will be deleted.
+Contacts with no email addresses before clearing will not be affected.
+
+### Example
+For example, you want to eliminate any contact email addresses that use your company's old domain name.
+First, do `show contacts emailmatchpattern "<RegularExpression>"` to verify that you're getting the right contacts.
+Then do `clear contacts emailmatchpattern "<RegularExpression>"` to clear the email addresses.
+```
+gam user user@domain.com show contacts emailmatchpattern ".*@olddomain.com" fields email
+gam user user@domain.com clear contacts emailmatchpattern ".*@olddomain.com"
+```
+
+## Manage user contact photos
+```
+gam <UserTypeEntity> update contactphotos <ContactEntity>|<UserContactSelection>
+        [drivedir|(sourcefolder <FilePath>)] [filename <FileNamePattern>]
+gam <UserTypeEntity> get contactphotos <ContactEntity>|<UserContactSelection>
+         [drivedir|(targetfolder <FilePath>)] [filename <FileNamePattern>]
+gam <UserTypeEntity> delete contactphotos <ContactEntity>|<UserContactSelection>
+
+```
+The default directory is the current working directory, `drivedir` specifies the value of drive_dir from gam.cfg and
+`sourcefolder/targetfolder <FilePath>` specifies a user-chosen path.
+`<FileNamePattern>` can contain the strings `#email#` and `#contactid#` which will be replaced by the the contact's primary emailaddress or the contact ID.
+If not specified, `<FileNamePattern>` defaults to `#contactid#.jpg`.
+
+## Display user contacts
+```
+gam <UserTypeEntity> info contacts <ContactEntity>
+        [basic|full] [showgroups]
+        [fields <ContactFieldNameList>] [formatjson]
+gam <UserTypeEntity> show contacts <UserContactSelection>
+        [basic|full] [showgroups] [showdeleted] [orderby <ContactOrderByFieldName> [ascending|descending]]
+        [fields <ContactFieldNameList>] [formatjson]
+```
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+```
+gam <UserTypeEntity> print contacts [todrive <ToDriveAttribute>*] <UserContactSelection>
+        [basic|full] [showgroups] [showdeleted] [orderby <ContactOrderByFieldName> [ascending|descending]]
+        [fields <ContactFieldNameList>] [formatjson] [quotechar <Character>]
+```
+By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
+* `formatjson` - Display the fields in JSON format.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
+## Manage user contact groups
+```
+gam <UserTypeEntity> create contactgroup <ContactGroupAttribute>+
+gam <UserTypeEntity> update contactgroup <ContactGroupItem> <ContactGroupAttribute>+
+gam <UserTypeEntity> delete contactgroups <ContactGroupEntity>
+```
+## Display user contact groups
+```
+gam <UserTypeEntity> info contactgroups <ContactGroupEntity>
+        [formatjson]
+gam <UserTypeEntity> show contactgroups [updated_min <Date>]
+        [basic|full] [showdeleted] [orderby <ContactOrderByFieldName> [ascending|descending]]
+```
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+```
+gam <UserTypeEntity> print contactgroups [todrive <ToDriveAttribute>*] [updated_min <Date>]
+        [basic|full] [showdeleted] [orderby <ContactOrderByFieldName> [ascending|descending]]
+        [formatjson] [quotechar <Character>]
+```
+By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
+* `formatjson` - Display the fields in JSON format.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.

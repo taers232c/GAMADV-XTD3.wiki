@@ -1,0 +1,290 @@
+# Group Membership
+- [API documentation](#api-documentation)
+- [Python Regular Expressions](Python-Regular-Expressions)
+- [Definitions](#definitions)
+- [Add members to a group](#add-members-to-a-group)
+- [Delete members from a group](#delete-members-from-a-group)
+- [Synchronize members in a group](#synchronize-members-in-a-group)
+- [Delete members from a group by role](#delete-members-from-a-group-by-role)
+- [Update member roles and delivery options](#update-member-roles-and-delivery-options)
+- [Display member delivery options](#display-member-delivery-options)
+- [Display group membership in CSV format](#display-group-membership-in-csv-format)
+- [Display group membership in hierarchical format](#display-group-membership-in-hierarchical-format)
+
+## API documentation
+* https://developers.google.com/admin-sdk/directory/v1/reference/members
+
+## Definitions
+```
+<DomainName> ::= <String>(.<String>)+
+<EmailAddress> ::= <String>@<DomainName>
+<UniqueID> ::= uid:<String>
+<GroupItem> ::= <EmailAddress>|<UniqueID>|<String>
+<GroupList> ::= "<GroupItem>(,<GroupItem>)*"
+<GroupEntity> ::= <GroupList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+<QueryGroup> ::= <String> See: https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
+
+<MembersFieldName> ::=
+        email|useremail|
+        groupemail|
+        id|
+        name|
+        role|
+        status|
+        type
+<MembersFieldNameList> ::= "<MembersFieldName>(,<MembersFieldName>)*"
+```
+## Add members to a group
+```
+gam update group|groups <GroupEntity> create|add [owner|manager|member] [usersonly|groupsonly] [notsuspended|suspended]
+        [[delivery] allmail|abridged|daily|digest|none|nomail|disabled] [preview] <UserTypeEntity>
+```
+When `<UserTypeEntity>` specifies a group or groups:
+* `usersonly` - Only the user members from the specified groups are added
+* `groupsonly` - Only the group members from the specified groups are added
+
+By default, when adding members from groups or organization units, all users, whether suspended or not, are included.
+* `notsuspended` - Do not include suspended users, this is common
+* `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+
+You can set the `delivery` option for the new members:
+* `allmail` - All messages, delivered as soon as they arrive
+* `abridged|daily` - No more than one message a day
+* `digest` - Up to 25 messages bundled into a single message
+* `none|nomail` - No messages
+* `disabled` - Remove subscription; this is what the documentation says, it's not clear what it means
+
+If `preview` is specified, the changes will be previewed but not executed.
+
+Gam adds the members in batches and pauses between batches in order to avoid exceeding Google's quota limits. The size of the batch
+is set in `gam.cfg/batch_size` and the pause in `gam.cfg/inter_watch_wait`. For add, values of 20 and 1 seem to give reasonable results.
+For each batch, if the quota rate limit is exceeded, Gam increases inter_batch_wait by .25 seconds.
+
+For example,
+```
+gam config batch_size 20 inter_batch_wait 1 update group testgroup@domain.com add members file users.lst
+```
+## Delete members from a group
+```
+gam update group|groups <GroupEntity> delete|remove [owner|manager|member] [usersonly|groupsonly] [preview] <UserTypeEntity>
+```
+`owner|manager|member` is ignored, deletions take place regardless of role.
+
+When `<UserTypeEntity>` specifies a group or groups:
+* `usersonly` - Only the user members from the specified groups are deleted
+* `groupsonly` - Only the group members from the specified groups are deleted
+
+If `preview` is specified, the changes will be previewed but not executed.
+
+Gam deletes the members in batches and pauses between batches in order to avoid exceeding Google's quota limits. The size of the batch
+is set in `gam.cfg/batch_size` and the pause in `gam.cfg/inter_watch_wait`. For delete, values of 20 and 2 seem to give reasonable results.
+For each batch, if the quota rate limit is exceeded, Gam increases inter_batch_wait by .25 seconds.
+
+For example,
+```
+gam config batch_size 20 inter_batch_wait 2 update group testgroup@domain.com delete members file users.lst
+```
+## Synchronize members in a group
+A synchronize operation gets the current membership for a group and does adds and deletes as necessary to make it match `<UserTypeEntity>`.
+```
+gam update group|groups <GroupEntity> sync [owner|manager|member] [usersonly|groupsonly] [addonly|removeonly] [notsuspended|suspended]
+        [[delivery] allmail|abridged|daily|digest|none|nomail|disabled] [preview] <UserTypeEntity>
+```
+If `owner|manager|member` is not specified, `member` is assumed.
+
+When `<UserTypeEntity>` specifies a group or groups:
+* `usersonly` - Only the user members from the specified groups are added/deleted
+* `groupsonly` - Only the group members from the specified groups are added/deleted
+
+By default, when synchronizing members from groups or organization units, all users, whether suspended or not, are included.
+* `notsuspended` - Do not include suspended users, this is common
+* `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+
+You can set the `delivery` option for the new members:
+* `allmail` - All messages, delivered as soon as they arrive
+* `abridged|daily` - No more than one message a day
+* `digest` - Up to 25 messages bundled into a single message
+* `none|nomail` - No messages
+* `disabled` - Remove subscription; this is what the documentation says, it's not clear what it means
+
+Default:
+* members in `<UserTypeEntity>` that are not in the current membership will be added
+* members in the current membership that are not in `<UserTypeEntity>` will deleted
+
+When the `addonly` option is specified:
+* members in `<UserTypeEntity>` that are not in the current membership will be added
+* members in the current membership that are not in `<UserTypeEntity>` will not be deleted
+
+When the `removeonly` option is specified:
+* members in `<UserTypeEntity>` that are not in the current membership will not be added
+* members in the current membership that are not in `<UserTypeEntity>` will be deleted
+
+If `preview` is specified, the changes will be previewed but not executed.
+
+Gam adds/deletes the members in batches and pauses between batches in order to avoid exceeding Google's quota limits. The size of the batch
+is set in `gam.cfg/batch_size` and the pause in `gam.cfg/inter_watch_wait`. For sync, values of 20 and 1 seem to give reasonable results for
+the adds but the inter_batch_wait is probably too low for the deletes; for each batch, if the quota rate limit is exceeded, Gam increases inter_batch_wait by .25 seconds.
+
+For example,
+```
+gam config batch_size 20 inter_batch_wait 1 update group testgroup@domain.com sync members file users.lst
+```
+### Example
+Assume that at your school there is a group for each grade level and the members come from an OU; here is a sample CSV file GradeOU.csv
+```
+Grade,OU
+seniors@domain.org,/Students/ClassOf2018
+juniors@domain.org,/Students/ClassOf2019
+...
+```
+This allows you to do: `gam csv GradeOU.csv gam update group ~Grade sync members ou ~OU`
+But suppose that at each grade level there are additional group members that are groups of faculty/staff; e.g., senioradvisors@domain.org.
+In this scenario, you can't do the `update group sync` command as the members that are groups will be deleted; the `usersonly` option allows
+the `update group sync` command to work: `gam csv GradeOU.csv gam update group ~Grade sync members usersonly ou ~OU`
+The users from the OU are matched against the user members of the group and adds/deletes are done as necessary to synchronize them;
+the group members of the group are unaffected.
+
+## Delete members from a group by role
+```
+gam update group|groups <GroupEntity> clear [member] [manager] [owner] [notsuspended|suspended]
+```
+If none of `member`, `manager`, or `owner` are specified, `member` is assumed.
+
+By default, when clearing members from a group, all members, whether suspended or not, are included.
+* `notsuspended` - Clear only non-suspended members, this is not common
+* `suspended` - Clear only suspended users, this is common
+
+Gam deletes the members in batches and pauses between batches in order to avoid exceeding Google's quota limits. The size of the batch
+is set in `gam.cfg/batch_size` and the pause in `gam.cfg/inter_watch_wait`. For delete, values of 20 and 2 seem to give reasonable results.
+For each batch, if the quota rate limit is exceeded, Gam increases inter_batch_wait by .25 seconds.
+
+For example,
+```
+gam config batch_size 20 inter_batch_wait 2 update group testgroup@domain.com clear members
+```
+## Update member roles and delivery options
+```
+gam update group|groups <GroupEntity> update [owner|manager|member] [usersonly|groupsonly]
+        [[delivery] allmail|abridged|daily|digest|none|nomail|disabled] [preview] <UserTypeEntity>
+```
+There are two items that can be updated: role and delivery. If neither option is specified,
+the users are updated to members; this is the behavior from previous versions. Otherwise,
+only the specified items are updated.
+
+The `usersonly` option is most useful when used with the `sync` option, it can be used with `create/delete/update` when `<UserTypeEntity>` specifies
+a group or groups. In ths case, only the user members from the specified groups are processed.
+
+The `groupsonly` option works in the same manner as the `usersonly` option; it only processes group members that are groups.
+It only makes sense to use it when `<UserTypeEntity>` specifies a group or groups.
+
+You can set the `delivery` option for the updated members:
+* `allmail` - All messages, delivered as soon as they arrive
+* `abridged|daily` - No more than one message a day
+* `digest` - Up to 25 messages bundled into a single message
+* `none|nomail` - No messages
+* `disabled` - Remove subscription; this is what the documentation says, it's not clear what it means
+
+If `preview` is specified, the changes will be previewed but not executed.
+
+## Display member delivery options
+
+At the moment, the Google API does not provide delivery information when you list the members of a group, you must
+make a API call per member to get delivery information. The following commands will display delivery information.
+```
+gam <UserTypeEntity> info member|group-members <GroupEntity>
+gam info member|group-members <UserTypeEntity> <GroupEntity>
+```
+
+## Display group membership in CSV format
+```
+
+gam print group-members [todrive <ToDriveAttribute>*]
+        [domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|[group|group_ns <GroupItem>]|[select <GroupEntity>] [notsuspended]
+        [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>] [descriptionmatchpattern <RegularExpression>]
+        [members] [managers] [owners] [membernames] <MembersFieldName>*
+        [fields <MembersFieldNameList>] [userfields <UserFieldNameList>] [recursive [noduplicates]] [nogroupemail]
+        [peoplelookup|(peoplelookupuser <EmailAddress>)]
+```
+By default, the group membership of all groups in the account are displayed, these options allow selection of subsets of groups:
+* `domain <DomainName>` - Limit display to groups in the domain `<DomainName>`
+* `member <UserItem>` - Limit display to groups that contain `<UserItem>` as a member; mutually exclusive with `query <QueryGroup>`
+* `query <QueryGroup>` - Limit display to groups that match <QueryGroup>, matching is done at Google; mutually exclusive with `member <UserItem>`
+* `group <GroupItem>` - Limit display to the single group `<GroupItem>`
+* `group_ns <GroupItem>` - Limit display to the single group `<GroupItem>`, do not display suspended members
+* `select <GroupEntity>` - Limit display to the groups specified in `<GroupEntity>`
+
+When using `query <QueryGroup>` with the `name:{PREFIX}*` query, `PREFIX` must contain at least three characters.
+
+These options further limit the list of groups selected above:
+* `emailmatchpattern <RegularExpression>` - Limit display to groups whose email address matches `<RegularExpression>`
+* `namematchpattern <RegularExpression>` - Limit display to groups whose name matches `<RegularExpression>`
+* `descriptionmatchpattern <RegularExpression>` - Limit display to groups whose description matches `<RegularExpression>`
+
+By default, suspended members of groups are displayed, use this option to suppress display of suspended members:
+* `notsuspended` - Do not display suspended members
+
+By default, all members, managers and owners in the group are displayed; these options modify that behavior:
+* `members` - Display members
+* `managers` - Display managers
+* `owners` - Display owners
+
+By default, the ID, role, email address, type and status of each member is displayed along with the group email address;
+these options specify which fields to display:
+* `membernames` - Display members full name; an additional API call per member is required
+* `<MembersFieldName>*` - Individual field names
+* `fields <MembersFieldNameList>` - A comma separated list of field names
+* `userfields <UserFieldNameList>` - For members that are users, display these user fields; an additional API call per member is required
+
+If member names are requested, names are not available for users not in the domain; you can request that GAM use the People API to retrieve
+names for these users. Names are not retrieved in all cases and success is dependent on what user is used to perform the retrievals.
+* `peoplelookup` - Use the administrator named in oauth2.txt to perform the retrievals
+* `peoplelookupuser <EmailAddress>` - Use `<EmailAddress>` to perform the retrievals
+
+By default, the group email address is always shown, you can suppress it with the `nogroupemail` option.
+
+By default, members that are groups are displayed as a single entry of type GROUP; this option recursively expands group members to display their user members.
+* `recursive` - Recursively expand group members
+
+The `recursive` option does not expand or display members of type CUSTOMER.
+
+The `recursive` option adds two columns, level and subgroup, to the output:
+* `level` - At what level of the expansion does the user appear; level 0 is the top level
+* `subgroup` - The group that contained the user
+
+Displaying membership of multiple groups or recursive expansion may result in multiple instances of the same user being displayed; these multiple instances can be reduced to one entry.
+* `noduplicates` - Reduce multiple instances of the same user to the first instance
+
+## Display group membership in hierarchical format
+```
+gam show group-members
+        ([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|[group|group_ns <GroupItem>]|[select <GroupEntity>] [notsuspended]
+        [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>] [descriptionmatchpattern <RegularExpression>]
+        [members] [managers] [owners] [depth <Number>]
+```
+By default, the group membership of all groups in the account are displayed, these options allow selection of subsets of groups:
+* `domain <DomainName>` - Limit display to groups in the domain `<DomainName>`
+* `member <UserItem>` - Limit display to groups that contain `<UserItem>` as a member
+* `query <QueryGroup>` - Limit display to groups that match <QueryGroup>, matching is done at Google; mutually exclusive with `member <UserItem>`
+* `group <GroupItem>` - Limit display to the single group `<GroupItem>`
+* `group_ns <GroupItem>` - Limit display to the single group `<GroupItem>`, do not display suspended members
+* `select <GroupEntity>` - Limit display to the groups specified in `<GroupEntity>`
+
+When using `query <QueryGroup>` with the `name:{PREFIX}*` query, `PREFIX` must contain at least three characters.
+
+These options further limit the list of groups selected above:
+* `emailmatchpattern <RegularExpression>` - Limit display to groups whose email address matches `<RegularExpression>`
+* `namematchpattern <RegularExpression>` - Limit display to groups whose name matches `<RegularExpression>`
+* `descriptionmatchpattern <RegularExpression>` - Limit display to groups whose description matches `<RegularExpression>`
+
+By default, suspended members of groups are displayed, use this option to suppress display of suspended members:
+* `notsuspended` - Do not display suspended members
+
+By default, all members, managers and owners in the group are displayed; these options modify that behavior:
+* `members` - Display members
+* `managers` - Display managers
+* `owners` - Display owners
+
+The `depth <Number>` argument controls the depth to which nested groups are displayed.
+* `depth -1` - all groups in the selected group and below are displayed; this is the default.
+* `depth 0` - the groups within a selected group are displayed, no descendants are displayed.
+* `depth N` - the groups within the selected group and those groups N levels below the selected group are displayed.

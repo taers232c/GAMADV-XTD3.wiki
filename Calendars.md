@@ -1,0 +1,40 @@
+# Calendars
+- [API documentation](#api-documentation)
+- [Definitions](#definitions)
+- [Display basic calendar settings](#display-basic-calendar-settings)
+- [Modify basic calendar settings](#modify-basic-calendar-settings)
+
+## API documentation
+* https://developers.google.com/google-apps/calendar/v3/reference/calendars
+
+## Definitions
+```
+<CalendarItem> ::= <EmailAddress>|<String>
+<CalendarList> ::= "<CalendarItem>(,<CalendarItem>)*"
+<CalendarEntity> ::= <CalendarList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+
+<CalendarSettings> ::=
+        (description <String>)|
+        (location <String>)|
+        (summary <String>)|
+        (timezone <TimeZone>)
+```
+## Display basic calendar settings
+```
+gam calendar <CalendarEntity> show settings [formatjson]
+```
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+```
+gam calendar <CalendarEntity> print settings [todrive <ToDriveAttribute>*] [formatjson] [quotechar <Character>]
+```
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
+## Modify basic calendar settings
+```
+gam calendar <CalendarEntity> modify <CalendarSettings>+
+```

@@ -1,0 +1,242 @@
+# Domain Administrator Team Drives
+- [API documentation](#api-documentation)
+- [Definitions](#definitions)
+- [Introduction](#introduction)
+- [Display Team Drive themes](#display-team-drive-themes)
+- [Manage Team Drives](#manage-team-drives)
+- [Display Team Drives](#display-team-drives)
+- [Manage Team Drive access](#manage-team-drive-access)
+- [Display Team Drive access](#display-team-drive-access)
+
+## API documentation
+* https://developers.google.com/drive/v3/reference/files
+* https://developers.google.com/drive/v3/web/manage-teamdrives#managing_team_drives_for_domain_administrators
+* https://developers.google.com/drive/v3/reference/teamdrives/list
+* https://developers.google.com/drive/v3/web/search-parameters#team_drive_fields
+
+## Definitions
+```
+<QueryTeamDrive> ::= <String> See: https://developers.google.com/drive/v3/web/search-parameters#team_drive_fields
+<TeamDriveACLRole> ::= commenter|contentmanager|fileorganizer|organizer|reader|writer
+<TeamDriveID> ::= <String>
+<TeamDriveName> ::= <String>
+<TeamDriveEntity> ::= <TeamDriveID> | (teamdriveid <TeamDriveID>) | (teamdriveid:<TeamDriveID>) | (teamdrive <TeamDriveName>) | (teamdrive:<TeamDriveName>)
+
+<TeamDriveFieldName> ::=
+        backgroundimagefile|
+        backgroundimagelink|
+        capabilities|
+        colorrgb|
+        createdtime|
+        id|
+        name|
+        themeid
+<TeamDriveFieldNameList> ::= "<TeamDriveFieldName>(,<TeamDriveFieldName>)*"
+
+<TeamDriveIDEntity> ::= (<DriveFileItem>) | (teamdriveid <DriveFileItem>) | (teamdriveid:<DriveFileItem>)
+<TeamDriveNameEntity> ::= (teamdrive <TeamDriveName>) | (teamdrive:<TeamDriveName>)
+<TeamDriveAdminQueryEntity> ::= (teamdriveadminquery <QueryTeamDrive>) | (teamdriveadminquery:<QueryTeamDrive>)
+
+<TeamDriveEntityAdmin> ::=
+        <TeamDriveIDEntity> |
+        <TeamDriveNameEntity> |
+        <TeamDriveAdminQueryEntity>
+
+<TeamDriveRestrictionsSubfieldName> ::=
+        adminmanagedrestrictions|
+        copyrequireswriterpermission|
+        domainusersonly|
+        teammembersonly
+```
+## Introduction
+A domain administrator with the Drive and Docs administrator privilege can search for Team Drives or update permissions for Team Drives
+owned by their organization, regardless of the admin's membership in any given Team Drive.
+
+Two forms of the commands are available:
+* administrator named in oauth2.txt - domain administrator access implied
+* administrator specified on the command line - use the `adminaccess` option to choose domain adminstrator access as opposed to member access
+
+## Display Team Drive themes
+```
+gam show teamdrivethemes
+```
+## Manage Team Drives
+These commands are used to set basic Team Drive settings.
+### oauth2.txt administrator access
+In these commands, the Google administrator named in oauth2.txt is used.
+```
+gam update teamdrive <TeamDriveEntity> [name <Name>] [(theme|themeid <String>) | ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
+        [<TeamDriveRestrictionsSubfieldName> <Boolean>]
+```
+### Named administrator access
+In these commands, you specify an administrator and then indicate that you want domain administrator access with the adminaccess option.
+```
+gam <UserTypeEntity> update teamdrive <TeamDriveEntity> [adminaccess|asadmin] [name <Name>]
+        [(theme|themeid <String>) | ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
+        [<TeamDriveRestrictionsSubfieldName> <Boolean>]
+```
+* `themeid` - a Team Drive themeId obtained from `show teamdrivethemes`
+* `customtheme` - set the backgroundImageFile property described here:  https://developers.google.com/drive/v3/reference/teamdrives
+* `color` - set the Team Drive color
+* `<TeamDriveRestrictionsSubfieldName> <Boolean>` - Set Team Drive Restrictions
+
+## Display Team Drives
+These commands are used to get information about Team Drives themselves, not the files/folders on the Team Drives.
+
+### oauth2.txt administrator access
+In these commands, the Google administrator named in oauth2.txt is used.
+```
+gam info teamdrive <TeamDriveEntity> [fields <TeamDriveFieldNameList>] [formatjson]
+gam show teamdriveinfo <TeamDriveEntity> [fields <TeamDriveFieldNameList>] [formatjson]
+gam show teamdrives [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
+        [fields <TeamDriveFieldNameList>] [formatjson]
+```
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+```
+gam print teamdrives [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>] [todrive <ToDriveAttribute>*]
+        [fields <TeamDriveFieldNameList>] [formatjson] [quotechar <Character>]
+```
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
+* `formatjson` - Display the fields in JSON format.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
+### Named administrator access
+In these commands, you specify an administrator and then indicate that you want domain administrator access with the adminaccess option.
+```
+gam <UserTypeEntity> info teamdrive <TeamDriveEntity> adminaccess [fields <TeamDriveFieldNameList>] [formatjson]
+gam <UserTypeEntity> show teamdriveinfo <TeamDriveEntity> adminaccess [fields <TeamDriveFieldNameList>] [formatjson]
+gam <UserTypeEntity> show teamdrives [adminaccess|asadmin [teamdriveadminquery|query <QueryTeamDrive>]] [matchname <RegularExpression>] (role <TeamDriveACLRole>)*
+        [fields <TeamDriveFieldNameList>] [formatjson]
+```
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+```
+gam <UserTypeEntity> print teamdrives [adminaccess|asadmin [teamdriveadminquery|query <QueryTeamDrive>]] [matchname <RegularExpression>] (role <TeamDriveACLRole>)* [todrive <ToDriveAttribute>*]
+        [fields <TeamDriveFieldNameList>] [formatjson] [quotechar <Character>]
+```
+By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
+* `formatjson` - Display the fields in JSON format.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
+### Examples
+Print information about all Team Drives in the organization.
+```
+gam print teamdrives
+gam user admin@domain.com print teamdrives adminaccess
+```
+Print information about all Team Drives in the organization with no organizers.
+```
+gam print teamdrives query "organizerCount = 0"
+gam user admin@domain.com print teamdrives adminaccess teamdriveadminquery "organizerCount = 0"
+```
+Print information about Team Drives that have admin@domain.com as a member.
+```
+gam user admin@domain.com print teamdrives
+```
+## Manage Team Drive access
+These commands are used to manage the ACLs on Team Drives themselves, not the files/folders on the Team Drives.
+### oauth2.txt administrator access
+In these commands, the Google administrator named in oauth2.txt is used.
+```
+gam add drivefileacl <TeamDriveEntityAdmin> anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>)
+        (role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])] [expires|expiration <Time>] [sendemail] [emailmessage <String>] [showtitles] [nodetails]
+gam update drivefileacl <TeamDriveEntityAdmin> <DriveFilePermissionIDorEmail>
+        (role <DriveFileACLRole>) [expires|expiration <Time>] [removeexpiration [<Boolean>]] [showtitles] [nodetails]
+gam delete drivefileacl <TeamDriveEntityAdmin> <DriveFilePermissionIDorEmail> [showtitles]
+gam add permissions <TeamDriveEntityAdmin> <DriveFilePermissionEntity> [expires|expiration <Time>] [sendemail] [emailmessage <String>]
+gam delete permissions <TeamDriveEntityAdmin> <DriveFilePermissionIDEntity>
+```
+### Named administrator access
+In these commands, you specify an administrator and then indicate that you want domain administrator access with the adminaccess option.
+```
+gam <UserTypeEntity> create|add drivefileacl <TeamDriveEntityAdmin> anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>)
+        (role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])] [expires|expiration <Time>] [sendemail] [emailmessage <String>] [showtitles] [nodetails] adminaccess
+gam <UserTypeEntity> update drivefileacl <TeamDriveEntityAdmin> <DriveFilePermissionIDorEmail>
+        (role <DriveFileACLRole>) [expires|expiration <Time>] [removeexpiration [<Boolean>]] [showtitles] [nodetails] adminaccess
+gam <UserTypeEntity> delete drivefileacl <TeamDriveEntityAdmin> <DriveFilePermissionIDorEmail> [showtitles] adminaccess
+gam <UserTypeEntity> create|add permissions <TeamDriveEntityAdmin> <DriveFilePermissionEntity> [expires|expiration <Time>] [sendemail] [emailmessage <String>] adminaccess
+gam <UserTypeEntity> delete permissions <TeamDriveEntityAdmin> <DriveFilePermissionIDEntity> adminaccess
+```
+## Display Team Drive access
+These commands are used to display the ACLs on Team Drives themselves, not the files/folders on the Team Drives.
+### oauth2.txt administrator access
+In these commands, the Google administrator named in oauth2.txt is used.
+```
+gam info drivefileacl <TeamDriveEntityAdmin> <DriveFilePermissionIDorEmail> [showtitles] [formatjson]
+gam show drivefileacls <TeamDriveEntityAdmin> [oneitemperrow] [showtitles] [formatjson]
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+gam print drivefileacls <TeamDriveEntityAdmin> [todrive <ToDriveAttribute>*] [oneitemperrow] [showtitles] [formatjson] [quotechar <Character>]
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+```
+With `print drivefileacls` or `show drivefileacls formatjson`, the ACLs selected for display are all output on one row/line as a repeating item with the matching file id.
+When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching file id. This simplifies processing the CSV file with subsequent Gam commands.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+```
+gam show teamdriveacls [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>] [user|group <EmailAddress> [checkgroups]] (role <TeamDriveACLRole>)*
+gam print teamdriveacls [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>] [user|group <EmailAddress> [checkgroups]] (role <TeamDriveACLRole>)* [oneitemperrow] [todrive <ToDriveAttribute>*]
+```
+* `matchname <RegularExpression>` - Retrieve Team Drives with names that match a pattern.
+* `user|group <EmailAddress> [checkgroups]` - Display ACLs for the specified `<EmailAddress>` only; if there is no ACL for `<EmailAddress>` and `checkgroups` is specified, display any ACLs for groups that have `<EmailAddress>` as a member.
+* `role <TeamDriveACLRole>` - Display ACLs for the specified roles only.
+* `oneitemperrow` - By default, all ACLs for each Team Drive are output on a single row; this option causes each Team Drive/ACL pair to be output on a separate row.
+
+The command `gam print teamdriveacls user <EmailAddress>` executes quickly when `<EmailAddress>` is in your domain because there is an API call that lists all of the Team Drives accessible by `<EmailAddress>`. All other variants of the commands have to make a separate API call for all Team Drives in the domain to get the ACLs.
+
+### Named administrator access
+In these commands, you specify an administrator and then indicate that you want domain administrator access with the adminaccess option.
+```
+gam <UserTypeEntity> info drivefileacl <TeamDriveEntityAdmin> <DriveFilePermissionIDorEmail> [showtitles] [formatjson] adminaccess
+gam <UserTypeEntity> show drivefileacl <TeamDriveEntityAdmin> [oneitemperrow] [showtitles] [formatjson]
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])* adminaccess
+gam <UserTypeEntity> print drivefileacls <TeamDriveEntityAdmin> [todrive <ToDriveAttribute>*] [oneitemperrow] [showtitles] [formatjson] [quotechar <Character>]
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])* adminaccess
+```
+With `print drivefileacls` or `show drivefileacls formatjson`, the ACLs selected for display are all output on one row/line as a repeating item with the matching file id.
+When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching file id. This simplifies processing the CSV file with subsequent Gam commands.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+```
+gam <UserTypeEntity> show teamdriveacls [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>] [user|group <EmailAddress> [checkgroups]] (role <TeamDriveACLRole>)* adminaccess
+gam <UserTypeEntity> print teamdriveacls [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>] [user|group <EmailAddress> [checkgroups]] (role <TeamDriveACLRole>)* [oneitemperrow] [todrive <ToDriveAttribute>*] adminaccess
+```
+* `matchname <RegularExpression>` - Retrieve Team Drives with names that match a pattern.
+* `user|group <EmailAddress> [checkgroups]` - Display ACLs for the specified `<EmailAddress>` only; if there is no ACL for `<EmailAddress>` and `checkgroups` is specified, display any ACLs for groups that have `<EmailAddress>` as a member.
+* `role <TeamDriveACLRole>` - Display ACLs for the specified roles only.
+* `oneitemperrow` - By default, all ACLs for each Team Drive are output on a single row; this option causes each Team Drive/ACL pair to be output on a separate row.
+
+The command `gam print teamdriveacls user <EmailAddress>` executes quickly when `<EmailAddress>` is in your domain because there is an API call that lists all of the Team Drives accessible by `<EmailAddress>`. All other variants of the commands have to make a separate API call for all Team Drives in the domain to get the ACLs.
+
+### Examples
+Print ACLs for all Team Drives in the organization created after November 1, 2017.
+```
+gam print teamdriveacls teamdriveadminquery "createdTime > '2017-11-01T00:00:00'"
+```
+Print ACLs for all Team Drives in the organization with foo@bar.com as an organizer.
+```
+gam print teamdriveacls user foo@bar.com role organizer
+```
+Print ACLs for all Team Drives in the organization with foo@bar.com or groups that contain foo@bar.com as a reader.
+```
+gam print teamdriveacls user foo@bar.com role reader checkgroups
+```
+

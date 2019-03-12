@@ -1,0 +1,262 @@
+# Vault
+- [API documentation](#api-documentation)
+- [Definitions](#definitions)
+- [Create Vault Matters](#create-vault-matters)
+- [Manage Vault Matters](#manage-vault-matters)
+- [Display Vault Matters](#display-vault-matters)
+- [Create Vault Exports](#create-vault-exports)
+- [Delete Vault Exports](#delete-vault-exports)
+- [Download Vault Exports](#download-vault-exports)
+- [Display Vault Exports](#display-vault-exports)
+- [Create Vault Holds](#create-vault-holds)
+- [Update Vault Holds](#update-vault-holds)
+- [Delete Vault Holds](#delete-vault-holds)
+- [Display Vault Holds](#display-vault-holds)
+
+## API documentation
+* https://developers.google.com/vault/reference/rest/
+* https://developers.google.com/vault/reference/rest/v1/matters.holds#CorpusQuery
+* https://support.google.com/vault/answer/2474474
+* https://support.google.com/vault/answer/6099459#metadata
+
+## Definitions
+```
+<EmailItem> ::= <EmailAddress>|<UniqueID>|<String>
+<EmailItemList> ::= "<EmailItem>(,<EmailItem>)*"
+<EmailAddressList> ::= "<EmailAddess>(,<EmailAddress>)*"
+<EmailAddressEntity> ::= <EmailAddressList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+<ExportItem> ::= <UniqueID>|<String>
+<HoldItem> ::= <UniqueID>|<String>
+<MatterItem> ::= <UniqueID>|<String>
+
+<QueryVaultCorpus> ::= <String> See: https://developers.google.com/vault/reference/rest/v1/matters.holds#CorpusQuery
+```
+## Create Vault Matters
+Create a Google Vault matter.
+```
+gam create vaultmatter|matter [name <String>] [description <string>]
+        [collaborator|collaborators <EmailItemList>] [sendemails <Boolean>] [ccme <Boolean>]
+        [showdetails]
+```
+Specify the name of the matter:
+* `name <String>` - The matter will be named `<String>`
+* `default` - The matter will be named `GAM Matter - <Time>`
+
+The Vault API will give an error if you try to create a new matter with the same name as an existing matter. It will, however, let you update a matter and give it a new name that matches the name of an existing matter. Subsequent GAM commands that reference that matter name will give an error indicating that you'll have to reference the matters by ID.
+
+Use the `showdetails` option to have the full details of the matter displayed.
+
+## Manage Vault Matters
+```
+gam update vaultmatter|matter <MatterItem> [name <String>] [description <string>]
+        [addcollaborator|addcollaborators <EmailItemList>] [removecollaborator|removecollaborators <EmailItemList>]
+gam close vaultmatter|matter <MatterItem>
+gam reopen vaultmatter|matter <MatterItem>
+gam delete vaultmatter|matter <MatterItem>
+gam undelete vaultmatter|matter <MatterItem>
+```
+Vault Matters can be in one of three states: `OPEN`, `CLOSED` and `DELETED`. The valid operations in each state are:
+* `OPEN` - `update` and `close`
+* `CLOSED` - `reopen` and `delete`
+* `DELETED` - `undelete`
+
+## Display Vault Matters
+```
+gam info vaultmatter|matter <MatterItem>
+gam show vaultmatters|matters [basic|full]
+gam print vaultmatters|matters [todrive <ToDriveAttribute>*] [basic|full]
+```
+## Create Vault Exports
+Create a Google Vault export request.
+```
+gam create vaultexport|export matter <MatterItem> [name <String>] corpus drive|mail|groups|hangouts_chat
+        (accounts <EmailAddressEntity>) | (orgunit|org|ou <OrgUnitPath>) | (teamdrives <TeamDriveIDList>) | (rooms <RoomList>) | everyone
+        [scope <all_data|held_data|unprocessed_data>]
+        [terms <String>] [start|starttime <Date>|<Time>] [end|endtime <Date>|<Time>] [timezone <TimeZone>]
+        [excludedrafts <Boolean>] [format mbox|pst]
+        [includerooms <Boolean>]
+        [includeteamdrives <Boolean>] [driveversiondate <Date>|<Time>]
+        [includeaccessinfo <Boolean>]
+        [showdetails]
+```
+<MatterItem> specifies the matter name or ID the export should be associated with.
+
+Specify the name of the export:
+* `name <String>` - The export will be named `<String>`
+* `default` - The export will be named `GAM <corpus> Export - <Time>`
+
+Specify the corpus of data, this option is required::
+* `drive`
+* `mail`
+* `groups`
+* `hangoutschat`
+
+Specify the search method, this option is required:
+* `accounts <EmailAddressEntity>` - Search all accounts specified in `<EmailAddressEntity>`
+* `orgunit|org|ou <OrgUnitPath>` - Search all accounts in the OU `<OrgUnitPath>`
+* `teamdrives <TeamDriveIDList>` - Search for all accounts in the Team Drives specified in `<TeamDriveList>`
+* `rooms <RoomList>` - Search in the Room specified in the chatr rooms specified in `<RoomList>`
+* `everyone` - Search for all accounts in the organization
+
+Specify the scope of data to include in the export:
+* `all_data` - All available data; this is the default
+* `held_data` - Data on Hold
+* `unprocessed_data` - Data not processed
+
+For `corpus mail`, you can specify search terms to limit the scope of data:
+* `terms <String>` - [Vault search](https://support.google.com/vault/answer/2474474)
+
+Specify time limits on the scope of data:
+* `start|starttime <Date>|<Time>` - The start time range for the search query. These timestamps are in GMT and rounded down to the start of the given date.
+* `end|endtime <Date>|<Time>` - The end time range for the search query. These timestamps are in GMT and rounded down to the start of the given date.
+* `timezone <TimeZone>` - The time zone name. It should be an IANA TZ name, such as "America/Los_Angeles"
+
+For `corpus drive`, you can specify advanced search options:
+* `driveversiondate <Date>|<Time>` - Search the versions of the Drive file as of the reference date. These timestamps are in GMT and rounded down to the given date.
+* `includeteamdrives False` - Do not include Team Drives in the search, this is the default.
+* `includeteamdrives True` - Innclude Team Drives in the search.
+
+For `corpus drive`, you can specify whether to include access information for users with [indirect access](https://support.google.com/vault/answer/6099459#metadata) to the files:
+* `includeaccessinfo False` - Do not include access information for users with indirect access, this is the default
+* `includeaccessinfo True` - Include access information for users with indirect access
+
+For `corpus hangouts_chat` you can specify advanced search options:
+* `includerooms False` - Do not include rooms, this is the default
+* `includerooms True` - Include rooms
+
+For `corpus mail`, you can specify whether to exclude draft messages:
+* `excludedrafts False` - Do not exclude drafts, this is the default
+* `excludedrafts Truw` - Exclude drafts
+
+For `corpus mail` and `corpus hangouts_chat`, you can specfiy the format of the exported data:
+* `format mbox` - Export in MBOX format, this is the default
+* `format pst` - Export in PST format
+
+Use the `showdetails` option to have the full details of the export displayed.
+
+## Delete Vault Exports
+```
+gam delete vaultexport|export <ExportItem> matter <MatterItem>
+gam delete vaultexport|export <MatterItem> <ExportItem>
+```
+## Download Vault Exports
+```
+gam download vaultexport|export <ExportItem> matter <MatterItem> [targetfolder <FilePath>] [noverify] [noextract] [ziptostdout]
+gam download vaultexport|export <MatterItem> <ExportItem> [targetfolder <FilePath>] [noverify] [noextract] [ziptostdout]
+```
+By default, the export file will be downloaded to the directory specified by `drive_dir` in gam.cfg.
+* `targetfolder <FilePath>` - The export file will be downloaded to `<FilePath>`
+
+* `noverify` - Do not verify MD5 hash on downloaded file
+* `noextract` - Do not extract files from downloaded Zip file
+
+The Zip file can be written to stdout to allow the following command structure:
+```
+gam download vaultexport <MatterItem> <ExportItem> ziptostdout | some program that consumes the Zip file
+```
+This will only be successful if there is one main Zip file in the export.
+
+## Display Vault Exports
+```
+gam info vaultexport|export <ExportItem> matter <MatterItem>
+gam info vaultexport|export <MatterItem> <ExportItem>
+gam show vaultexports|exports [matter|matters <MatterItemList>] [shownames]
+gam print vaultexports|exports [todrive <ToDriveAttribute>*] [matter|matters <MatterItemList>] [shownames]
+```
+For `show` and `print`, exports for all matters are displayed by default; use `matter|matters <MatterItemList>` to display exports for a specific set of matters.
+
+The `shownames` argument controls whether account and org unit names are displayed; additional API calls are required to get the names.
+
+## Create Vault Holds
+```
+gam create vaulthold|hold matter <MatterItem> [name <String>] corpus drive|mail|groups|hangouts_chat
+        [(accounts|groups|users <EmailItemList>) | (orgunit|org|ou <OrgUnit>)]
+        [query <QueryVaultCorpus>]
+        [terms <String>] [start|starttime <Date>|<Time>] [end|endtime <Date>|<Time>]
+        [includerooms <Boolean>]
+        [includeteamdrives <Boolean>]
+        [showdetails]
+```
+Specify the name of the hold:
+* `name <String>` - The hold will be named `<String>`
+* `default` - The hold will be named `GAM <corpus> Hold - <Time>`
+
+Specify the corpus of data, this option is required::
+* `drive`
+* `mail`
+* `groups`
+* `hangoutschat`
+
+Specify the search method, this option is required:
+* `accounts|groups|users <EmailAddressEntity>` - Search all accounts specified in `<EmailAddressEntity>`
+* `orgunit|org|ou <OrgUnitPath>` - Search all accounts in the OU `<OrgUnitPath>`
+
+The `query <QueryVaultCorpus>` option can still be used but it is much simpler to use the following options.
+
+For `corpus drive`, you can specify advanced search options:
+* `includeteamdrives False` - Do not include Team Drives in the search, this is the default.
+* `includeteamdrives True` - Include Team Drives in the search.
+
+For `corpus mail`, you can specify search terms to limit the search.
+* `terms <String>` - [Vault search](https://support.google.com/vault/answer/2474474)
+
+For `corpus mail`, you can specify time limits on the search:
+* `start|starttime <Date>|<Time>` - The start time range for the search query. These timestamps are in GMT and rounded down to the start of the given date.
+* `end|endtime <Date>|<Time>` - The end time range for the search query. These timestamps are in GMT and rounded down to the start of the given date.
+
+For `corpus hangouts_chat` you can specify advanced search options:
+* `includerooms False` - Do not include rooms, this is the default
+* `includerooms True` - Include rooms
+
+Use the `showdetails` option to have the full details of the hold displayed.
+
+## Update Vault Holds
+```
+gam update vaulthold|hold <HoldItem> matter <MatterItem>
+        [([addaccounts|addgroups|addusers <EmailItemList>] [removeaccounts|removegroups|removeusers <EmailItemList>]) | (orgunit|ou <OrgUnit>)]
+        [query <QueryVaultCorpus>]
+        [terms <String>] [start|starttime <Date>|<Time>] [end|endtime <Date>|<Time>]
+        [includerooms <Boolean>]
+        [includeteamdrives <Boolean>]
+        [showdetails]
+```
+For a hold with `corpus drive`, you can specify advanced search options:
+* `includeteamdrives False` - Do not include Team Drives in the search, this is the default.
+* `includeteamdrives True` - Include Team Drives in the search.
+
+For a hold with `corpus mail`, you can specify search terms to limit the search.
+* `terms <String>` - [Vault search](https://support.google.com/vault/answer/2474474)
+
+For a hold with `corpus mail`, you can specify time limits on the search:
+* `start|starttime <Date>|<Time>` - The start time range for the search query. These timestamps are in GMT and rounded down to the start of the given date.
+* `end|endtime <Date>|<Time>` - The end time range for the search query. These timestamps are in GMT and rounded down to the start of the given date.
+
+For a hold with `corpus hangouts_chat` you can specify advanced search options:
+* `includerooms False` - Do not include rooms, this is the default
+* `includerooms True` - Include rooms
+
+Use the `showdetails` option to have the full details of the hold displayed.
+
+## Delete Vault Holds
+```
+gam delete vaulthold|hold <HoldItem> matter <MatterItem>
+gam delete vaulthold|hold <MatterItem> <HoldItem>
+```
+Vault holds can only be managed in `OPEN` matters.
+
+The types of email addresses in `<EmailItemList>` is determined by the value of `corpus`:
+* `drive` or `mail` - user email addresses
+* `group` - group email addresses
+
+## Display Vault Holds
+```
+gam info vaulthold|hold <HoldItem> matter <MatterItem> [shownames]
+gam info vaulthold|hold <MatterItem> <HoldItem> [shownames]
+gam show vaultholds|holds [matter|matters <MatterItemList>] [shownames]
+gam print vaultholds|holds [todrive <ToDriveAttribute>*] [matter|matters <MatterItemList>] [shownames]
+```
+Vault holds can only be displayed in `OPEN` matters.
+
+For `show` and `print`, holds for all matters are displayed by default; use `matter|matters <MatterItemList>` to display holds for a specific set of matters.
+
+The `shownames` argument controls whether account and org unit names are displayed; additional API calls are required to get the names.

@@ -1,0 +1,221 @@
+# Users - Gmail - Messages/Threads
+- [API documentation](#api-documentation)
+- [Collections of Users](Collections-of-Users)
+- [Definitions](#definitions)
+- [Import/Insert messages](#importinsert-messages)
+- [Manage messages/threads](#manage-messagesthreads)
+- [Display messages/threads](#display-messagesthreads)
+- [User attribute `replace <Tag> <UserReplacement>` processing](Tag-Replace)
+
+## API documentation
+* https://developers.google.com/gmail/api/v1/reference/users/messages
+* https://developers.google.com/gmail/api/v1/reference/users/threads
+* https://developers.google.com/gmail/api/v1/reference/users/messages/import
+* https://developers.google.com/gmail/api/v1/reference/users/messages/insert
+* https://developers.google.com/gmail/api/v1/reference/users/messages
+* https://developers.google.com/gmail/api/v1/reference/users/threads
+
+## Definitions
+```
+<DomainName> ::= <String>(.<String>)+
+<EmailAddress> ::= <String>@<DomainName>
+<UniqueID> ::= uid:<String>
+<GroupItem> ::= <EmailAddress>|<UniqueID>|<String>
+<LabelName> ::= <String>
+<QueryGmail> ::= <String> See: https://support.google.com/mail/answer/7190
+<Time> ::=
+        <Year>-<Month>-<Day>(<Space>|T)<Hour>:<Minute>:<Second>[.<MilliSeconds>](Z|(+|-(<Hour>:<Minute>))) |
+        (+|-)<Number>(m|h|d|w|y) |
+        never|
+        now|today
+
+<SMTPDateHeader> ::=
+        date|
+        delivery-date|
+        expires|
+        expiry-date|
+        latest-delivery-time|
+        reply-by|
+        resent-date
+<SMTPHeader> ::=
+        accept-language|
+        alternate-recipient|
+        autoforwarded|
+        autosubmitted|
+        bcc|
+        cc|
+        comments|
+        content-alternative|
+        content-base|
+        content-description|
+        content-disposition|
+        content-duration|
+        content-id|
+        content-identifier|
+        content-language|
+        content-location|
+        content-md5|
+        content-return|
+        content-transfer-encoding|
+        content-type|
+        content-features|
+        conversion|
+        conversion-with-loss|
+        dl-expansion-history|
+        deferred-delivery|
+        delivered-to|
+        discarded-x400-ipms-extensions|
+        discarded-x400-mts-extensions|
+        disclose-recipients|
+        disposition-notification-options|
+        disposition-notification-to|
+        encoding|
+        encrypted|
+        from|
+        generate-delivery-report|
+        importance|
+        in-reply-to|
+        incomplete-copy|
+        keywords|
+        language|
+        list-archive|
+        list-help|
+        list-id|
+        list-owner|
+        list-post|
+        list-subscribe|
+        list-unsubscribe|
+        mime-version|
+        message-context|
+        message-id|
+        message-type|
+        obsoletes|
+        original-encoded-information-types|
+        original-message-id|
+        originator-return-address|
+        pics-label|
+        prevent-nondelivery-report|
+        priority|
+        received|
+        references|
+        reply-to|
+        resent-bcc|
+        resent-cc|
+        resent-from|
+        resent-message-id|
+        resent-reply-to|
+        resent-sender|
+        resent-to|
+        return-path|
+        sender|
+        sensitivity|
+        subject|
+        supersedes|
+        to|
+        x400-content-identifier|
+        x400-content-return|
+        x400-content-type|
+        x400-mts-identifier|
+        x400-originator|
+        x400-received|
+        x400-recipients|
+        x400-trace
+<SMTPHeaderList> ::= "<SMTPDateHeader|SMTPHeader>(,<SMTPDateHeader|SMTPHeader>)*"
+
+<MessageID> ::= <String>
+<MessageIDList> ::= "<MessageID>(,<MessageID>)*"
+<MessageIDEntity> ::= <MessageIDList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+<ThreadID> ::= <String>
+<ThreadIDList> ::= "<ThreadID>(,<ThreadID>)*"
+<ThreadIDEntity> ::= <ThreadIDList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+```
+## Import/Insert messages
+Import a message into a user's mailbox, with standard email delivery scanning and classification similar to receiving via SMTP.
+```
+gam <UserTypeEntity> import message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)* (addlabel <LabelName>)*
+        (textmessage <String>)|(textfile <FileName> [charset <CharSet>]) (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
+        (replace <Tag> <UserReplacement>)* (attach <FileName>)*
+        [deleted [<Boolean>]] [nevermarkspam [<Boolean>]] [processforcalendar [<Boolean>]]
+```
+Insert a message into a user's mailbox similar to IMAP APPEND, bypassing most scanning and classification.
+```
+gam <UserTypeEntity> insert message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)* (addlabel <LabelName>)*
+        (textmessage <String>)|(textfile <FileName> [charset <CharSet>]) (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
+        (replace <Tag> <UserReplacement>)* (attach <FileName>)*
+        [deleted [<Boolean>]]
+```
+The `<SMTPDateHeader> <Time>` argument  requires `<Time>` values which will be converted to RFC2822 dates. If you have these headers with values that
+are not in `<Time>` format, use the argument `header <SMTPDateHeader> <String>`.
+
+If no `addlabel <LabelName>` is specified, the message will be placed in the Inbox.
+
+If you have an SMTP header that is not found in `<SMTPDateHeader>` or `<SMTPHeader>`, use `header <String> <String>`.
+
+If `to` is not specified, it is set to the user email addresses in `<UserTypeEntity>`.
+If `from` is not specified, it is set to the admin user identified in oauth2.txt.
+
+Each message can have a text part and/or an HTML part. The message parts can be read from the command line or from a file.
+
+The arguments `deleted`, `nevermarkspam` and `processforcalendar` all default to False.
+
+## Manage messages/threads
+```
+gam <UserTypeEntity> archive messages <GroupItem> (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+ [quick|notquick] [doit] [max_to_archive <Number>])|(ids <MessageIDEntity>)
+gam <UserTypeEntity> delete messages|threads (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+ [quick|notquick] [doit] [max_to_delete <Number>])|(ids <MessageIDEntity>)
+gam <UserTypeEntity> modify messages|threads (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+ [quick|notquick] [doit] [max_to_modify <Number>])|(ids <MessageIDEntity>)
+        (addlabel <LabelName>)* (removelabel <LabelName>)*
+gam <UserTypeEntity> spam messages|threads (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+ [quick|notquick] [doit] [max_to_spam <Number>])|(ids <MessageIDEntity>)
+gam <UserTypeEntity> trash messages|threads (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+ [quick|notquick] [doit] [max_to_trash <Number>])|(ids <MessageIDEntity>)
+gam <UserTypeEntity> untrash messages|threads (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+ [quick|notquick] [doit] [max_to_untrash <Number>])|(ids <MessageIDEntity>)
+```
+### Manage a specific set of messages
+* `ids <MessageIDEntity>` - A list of message ids
+
+### Manage a selected set of messages
+* `((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+` - Criteria to select messages
+* `max_to_xxx` - Limit the number of messages that will be processed
+* `doit` - No messages are processed unless you specify `doit`. By not specifying `doit`, you can preview the messages selected to verify that the results match your expectations.
+
+By default, Gam fetches all matching messages from Google and then processes only `max_to_process` of them.
+To speed up fetching, specify `quick` and only `max_to_process` of the matching messages will be fetched. You must still specify `doit` to perform the operation.
+
+## Display messages/threads
+```
+gam <UserTypeEntity> show messages|threads (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])* [quick|notquick] [max_to_show <Number>] [includespamtrash])|(ids <MessageIDEntity>)
+        [countsonly] [headers all|<SMTPHeaderList>] [showlabels] [showbody] [showsize] [showsnippet] [showattachments [attachmentnamepattern <RegularExpression>]]
+gam <UserTypeEntity> print messages|threads (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])* [quick|notquick] [max_to_print <Number>] [includespamtrash])|(ids <MessageIDEntity>)
+        [countsonly] [headers all|<SMTPHeaderList>] [showlabels] [showbody] [showsize] [showsnippet] [convertcrnl] [delimiter <Character>] [todrive <ToDriveAttribute>*]
+```
+### Display all messages
+By default, Gam displays all messages.
+* `max_to_xxx` - Limit the number of messages that will be displayed
+* `includespamtrash` - Include messages in the Spam and Trash folders
+
+### Display a specific set of messages
+* `ids <MessageIDEntity>` - A list of message ids
+
+### Display a selected set of messages
+* `((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+` - Criteria to select messages
+* `max_to_xxx` - Limit the number of messages that will be displayed
+* `includespamtrash` - Include messages in the Spam and Trash folders
+
+By default, Gam fetches only `max_to_process` matching messages from Google and then displays them.
+To see how many messages actually match, specify `notquick` and all matching messages will be fetched; only `max_to_process` of them will be displayed.
+
+### Choose information to display
+By default, the Message ID and these SMTP headers are displayed: `Date, Subject, From, Reply-To, To, Delivered-To, Content-Type, Message-ID`.
+Use these options to customize the display.
+* `countsonly` - Display the count of the number of messages, not any message content
+* `showsnippet` - Display the message snippet
+* `headers all` - Display all SMTP headers
+* `headers <SMTPHeaderList>` - Display only the SMTP headers listed
+* `showsize` - Display the message size
+* `showlabels` - Display the message labels
+* `showbody` - Display the message body
+
+These options are applicable for `show`:
+* `showattachments [attachmentnamepattern <RegularExpression>]` - Display message attachemnts (MIME type text/plain); you can limit the attachments shown with `attachmentnamepattern <RegularExpression>`.
+
+These options are application for `print`:
+* `convertcrnl` - In the message body, convert carriage returns to `\r` and newlines to `\n`; the default value is `csv_output_convert_cr_nl` from `gam.cfg`.
+* `delimiter <Character>` - Separate the list of labels with `<Character>`; the default value is `csv_output_field_delimiter` from `gam.cfg`.

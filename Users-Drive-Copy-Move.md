@@ -1,0 +1,208 @@
+# Users - Drive Files Copy/Move
+- [API documentation](#api-documentation)
+- [Collections of Users](Collections-of-Users)
+- [Definitions](#definitions)
+- [Copy files and folders](#copy-files-and-folders)
+- [Move files and folders](#move-files-and-folders)
+
+## API documentation
+* https://developers.google.com/drive/v3/reference/files
+* https://developers.google.com/drive/v3/web/search-parameters
+
+## Definitions
+[Drive File Selection](Drive-File-Selection)
+```
+<CorporaAttribute> ::= allteamdrives|domain|onlyteamdrives|user
+<DomainName> ::= <String>(.<String>)+
+<EmailAddress> ::= <String>@<DomainName>
+<UniqueID> ::= uid:<String>
+<UserItem> ::= <EmailAddress>|<UniqueID>|<String>
+
+<DriveFileCopyAttribute> ::=
+        ignoredefaultvisibility|
+        (modifieddate|modifiedtime <Time>)|
+        (mimetype <MimeType>)|
+        ((parentid <DriveFolderID>)|
+         (parentname <DriveFolderName>)|
+         (anyownerparentname <DriveFolderName>)|
+         (teamdriveparentid <DriveFolderID>)|
+         (teamdriveparent <TeamDriveName>)|
+         (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
+         (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>))
+
+<DriveFileMoveAttribute> ::=
+        ((parentid <DriveFolderID>)|
+         (parentname <DriveFolderName>)|
+         (anyownerparentname <DriveFolderName>)|
+         (teamdriveparentid <DriveFolderID>)|
+         (teamdriveparent <TeamDriveName>)|
+         (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
+         (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>))
+```
+## Copy files and folders
+```
+gam <UserTypeEntity> copy drivefile <DriveFileEntity> [newfilename <DriveFileName>] [summary [<Boolean>]]
+        <DriveFileCopyAttribute>* [mergewithparent [<Boolean>]] [recursive [depth <Number>]]
+        [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
+        [duplicatefolders merge|duplicatename|uniquename|skip]
+        [copytopfileparents none|all] [copytopfolderparents none|all]
+        [copysubfileparents nonpath|none|all] [copysubfolderparents nonpath|none|all]
+        [copyfilepermissions [<Boolean>]]
+        [copytopfolderpermissions [<Boolean>]] [copysubfolderpermissions [<Boolean>]]
+```
+The files/folders specified by `<DriveFileEntity>` are referred to as `source`, `target` refers to where those files are being copied.
+The files/folders specified by `<DriveFileEntity>` are referred to as `top`; when a folder is being copied recursively, the files/folders that it contains are referred as `sub`.
+
+At its simplest, you copy files/folders by giving the copy a new name and parent location.
+
+When copying folders, you have three modes of operation:
+
+### Copy the top folder but none of its sub files/folders
+This is the default mode.
+
+### Copy the top folder and its sub files/folders
+Use the `recursive` option to enable this mode.
+The `depth <Number>` argument controls which files or folders within the top folder are copied.
+* `depth -1` - all files and folders in the topfolder and below are copied; this is the default.
+* `depth 0` - the files or folders in the top folder are copied, no descendants of folders are copied.
+* `depth N` - the files and folders within the topfolder and those files and folders N levels below the top folder are copied.
+
+### Copy the sub files/folders within the top folder, but not the top folder itself
+Use the `recursive` and `mergewithparent` options to enable this mode.
+The `depth <Number>` argument controls which files or folders within the top folder are copied.
+* `depth -1` - all files and folders in the topfolder and below are copied; this is the default.
+* `depth 0` - the files or folders in the top folder are copied, no descendants of folders are copied.
+* `depth N` - the files and folders within the top folder and those files and folders N levels below the top folder are copied.
+
+### Specify a new name for the file/folder
+* `newfilename <DriveFileName>` - The copied file/folder will be named `<DriveFileName>`
+* If you don't specify a new name, the copy will be named "Copy of `<ExistingName>`" if you're copying the file/folder into the source folder, otherwise the file/folder will retain its current name.
+
+### Specify the target(parent) folder
+* `parentid <DriveFolderID>` - The target folder is identified by `<DriveFolderID>` which must be writable by `<UserTypeEntity>`.
+* `parentname <DriveFolderName>` - A search is performed for a folder named `<DriveFolderName>` owned by `<UserTypeEntity>`.
+* `anyownerparentname <DriveFolderName>` - A search is performed for a folder named `<DriveFolderName>` owned by any user but must be writable by `<UserTypeEntity>`.
+* `teamdriveparentid <DriveFolderID>` - Team Drive folder ID; when used alone, this indicates a specfic Team Drive folder.
+* `teamdriveparent <TeamDriveName>` - Team Drive name; when used alone, this indicates the root level of the Team Drive.
+* `teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>` - A Team Drive ID and a folder name  on that Team Drive.
+* `teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>` - A Team Drive name and a folder name on that Team Drive.
+* If none of the parent options are specified, the copied file/folder will be located in the source folder.
+
+### Duplicate files
+When copying files, these options control the action Gam takes when a target file has the same name and MIME type as the source file:
+* `duplicatefiles overwriteolder` - If the target file has an older `modifiedDate` than the source file, it will be deleted and replaced by the source file; otherwise no copy will be made; this is the default action.
+* `duplicatefiles overwriteall` - The target file will be deleted and replaced by the source file.
+* `duplicatefiles duplicatename` - The source file will be copied to a duplicate named target file.
+* `duplicatefiles uniquename` - The source file will be copied to the target file after adding a numeric suffix.
+* `duplicatefiles skip` - No copy will be made.
+
+### Duplicate folders
+When copying folders, these options control the action Gam takes when a target folder has the same name as the source folder:
+* `duplicatefolders merge` - The contents of the source folder will be merged with the contents of the target folder; this is the default action.
+* `duplicatefolders duplicatename` - The source folder will be copied to a duplicate named target folder.
+* `duplicatefolders uniquename` - The source file will be copied to the target file after adding a numeric suffix.
+* `duplicatefolders skip` - No copy will be made.
+
+### Multiple parents
+Generally, files and folders have one parent folder; these options control the action Gam takes when a source file/folder has multiple parents.
+
+These options control the action Gam takes when a source top file/folder has multiple parents.
+* `copytopfileparents none` - Copy none of the existing parents; this is the default action for top files.
+* `copytopfileparents all` - Copy all of the existing parents.
+* `copytopfolderparents none` - Copy none of the existing parents; this is the default action for top folders.
+* `copytopfolderparents all` - Copy all of the existing parents.
+
+These options control the action Gam takes when a source sub file/folder has multiple parents.
+* `copysubfileparents nonpath` - Copy all of the existing parents except the parent on the path from the top folder; this is the default action.
+* `copysubfileparents none` - Copy none of the existing parents.
+* `copysubfileparents all` - Copy all of the existing parents.
+* `copysubfolderparents nonpath` - Copy all of the existing parents except the parent on the path from the top folder; this is the default action.
+* `copysubfolderparents none` - Copy none of the existing parents.
+* `copysubfolderparents all` - Copy all of the existing parents.
+
+### Permissions
+When copied, a target file inherits the permissions of its parent folder; these options control whether Gam copies the existing source file permissions:
+* `copyfilepermissions false` - The permissions of the source top/sub file are not copied to the target file; this is the default action.
+* `copyfilepermissions true` - The permissions of the source top/sub file are copied to the target file
+
+When copied, a target folder inherits the permissions of its parent folder; these options control whether Gam copies the existing source folder permissions:
+* `copytopfolderpermissions true` - The permissions of the source top folder are copied to the target file; this is the default action.
+* `copytopfolderpermissions false` - The permissions of the source top folder are not not copied to the target file.
+* `copysubfolderpermissions true` - The permissions of the source sub folders are copied to the target file; this is the default action.
+* `copysubfolderpermissions false` -  The permissions of the source sub folders are not not copied to the target file.
+
+Use the `summary` option to get a two-line summary of the actions performed.
+
+## Move files and folders
+```
+gam <UserTypeEntity> move drivefile <DriveFileEntity> [newfilename <DriveFileName>] [summary [<Boolean>]]
+        <DriveFileMoveAttribute>* [mergewithparent|mergewithparentretain [<Boolean>]]
+        [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
+        [duplicatefolders merge|duplicatename|uniquename|skip]
+        [copytopfileparents none|all] [copytopfolderparents none|all]
+        [copysubfileparents nonpath|none|all] [copysubfolderparents nonpath|none|all]
+        [retainsourcefolders [<Boolean>]]
+```
+The files/folders specified by `<DriveFileEntity>` are referred to as `source`, `target` refers to where those files are being moved.
+The files/folders specified by `<DriveFileEntity>` are referred to as `top`; when a folder is being moved, the files/folders that it contains are referred as `sub`.
+
+At its simplest, you move files/folders by giving them a new name and parent location.
+
+When moving folders, you have two modes of operation:
+
+### Move the top folder and its sub files/folders
+This is the default mode.
+
+### Move the sub files/folders within the top folder, but not the top folder itself
+* `mergewithparent [<Boolean>]` - If `<Boolean>` is True or not specified, the top folder is deleted after its sub files/folders are moved
+* `mergewithparentretain [<Boolean>]` - If `<Boolean>` is True or not specified, the top folder is retained after its sub files/folders are moved
+
+### Specify a new name for the file/folder
+* `newfilename <DriveFileName>` - The target file/folder will be named `<DriveFileName>`
+* If you don't specify a new name, the target file/folder will be named "Copy of `<ExistingName>`" if you're moving the file/folder into the source folder, otherwise the file/folder will retain its current name.
+
+### Specify the target(parent) folder
+* `parentid <DriveFolderID>` - The target folder is identified by `<DriveFolderID>` which must be writable by `<UserTypeEntity>`.
+* `parentname <DriveFolderName>` - A search is performed for a folder named `<DriveFolderName>` owned by `<UserTypeEntity>`.
+* `anyownerparentname <DriveFolderName>` - A search is performed for a folder named `<DriveFolderName>` owned by any user but must be writable by `<UserTypeEntity>`.
+* `teamdriveparentid <DriveFolderID>` - Team Drive folder ID; when used alone, this indicates a specfic Team Drive folder.
+* `teamdriveparent <TeamDriveName>` - Team Drive name; when used alone, this indicates the root level of the Team Drive.
+* `teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>` - A Team Drive ID and a folder name  on that Team Drive.
+* `teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>` - A Team Drive name and a folder name on that Team Drive.
+* If none of the parent options are specified, the moved file/folder will be located in the source folder.
+
+### Duplicate files
+When moving files, these options control the action Gam takes when a target file has the same name and MIME type as the source file:
+* `duplicatefiles overwriteolder` - If the target file has an older `modifiedDate` than the source file, it will be deleted and replaced by the source file; otherwise no move will be made; this is the default action.
+* `duplicatefiles overwriteall` - The target file will be deleted and replaced by the source file.
+* `duplicatefiles duplicatename` - The source file will be moved to a duplicate named target file.
+* `duplicatefiles uniquename` - The source file will be moved to the target folder after adding a numeric suffix.
+* `duplicatefiles skip` - No move will be made.
+
+### Duplicate folders
+When moving folders, these options control the action Gam takes when a target folder has the same name as the source folder:
+* `duplicatefolders merge` - The contents of the source folder will be merged with the contents of the target folder; this is the default action.
+* `duplicatefolders duplicatename` - The source folder will be moved to a duplicate named target folder.
+* `duplicatefolders uniquename` - The source file will be moved to the target folder after adding a numeric suffix.
+* `duplicatefolders skip` - No move will be made.
+
+### Multiple parents
+Generally, files and folders have one parent folder; these options control the action Gam takes when a source file/folder has multiple parents.
+
+These options control the action Gam takes when a source top file/folder has multiple parents.
+* Copy none of the existing parents.
+
+These options control the action Gam takes when a source sub file/folder has multiple parents.
+* `copysubfileparents nonpath` - Copy all of the existing parents except the parent on the path from the top folder; this is the default action.
+* `copysubfileparents none` - Copy none of the existing parents.
+* `copysubfileparents all` - Copy all of the existing parents.
+* `copysubfolderparents nonpath` - Copy all of the existing parents except the parent on the path from the top folder; this is the default action.
+* `copysubfolderparents none` - Copy none of the existing parents.
+* `copysubfolderparents all` - Copy all of the existing parents.
+
+When moving a folder you can use the `retainsourcefolders` option to cause Gam to retain the top folder and its sub folders while moving the sub files to the target folder; this is typically used with `duplicatefolders merge` 
+
+Use the `summary` option to get a two-line summary of the actions performed.
+
+Moving a Drive folder to a Team Drive is not directly supported by the API; Gam has to make a copy of the folder on the Team Drive and
+recursively adjust the files/folders within it to point to the new parent folder. Once the original folder is emptied, it is deleted unless `retainsourcefolders` is specified.

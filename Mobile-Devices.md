@@ -1,0 +1,114 @@
+# Mobile Devices
+- [API documentation](#api-documentation)
+- [Definitions](#definitions)
+- [Manage mobile devices](#manage-mobile-devices)
+- [Display mobile devices](#display-mobile-devices)
+- [Print mobile devices](#print-mobile-devices)
+
+## API documentation
+* https://developers.google.com/admin-sdk/directory/v1/reference/mobiledevices
+
+## Definitions
+```
+<QueryMobile> ::= <String> See: https://support.google.com/a/answer/7549103
+<QueryMobileList> ::= "<QueryMobile>(,<QueryMobile>)*"
+<MobileID> ::= <String>
+<MobileItem> ::= <MobileID>|(query:<QueryMobile>)|(query <QueryMobile>)
+<MobileList> ::= "<MobileID>(,<MobileID>)*"
+<MobileEntity> ::= <MobileItem> | <MobileList> | <FileSelector> | <CSVkmdSelector>
+
+<MobileAction> ::=
+        admin_remote_wipe|wipe|
+        admin_account_wipe|accountwipe|wipeaccount|
+        approve|
+        block|
+        cancel_remote_wipe_then_activate|
+        cancel_remote_wipe_then_block)
+
+<MobileFieldName> ::=
+        adbstatus|
+        applications|
+        basebandversion|
+        bootloaderversion|
+        brand|
+        buildnumber|
+        defaultlanguage|
+        developeroptionsstatus|
+        devicecompromisedstatus|
+        deviceid|
+        devicepasswordstatus|
+        email|
+        encryptionstatus|
+        firstsync|
+        hardware|
+        hardwareid|
+        imei|
+        kernelversion|
+        lastsync|
+        managedaccountisonownerprofile|
+        manufacturer|
+        meid|
+        model|
+        name|
+        networkoperator|
+        os|
+        otheraccountsinfo|
+        privilege|
+        releaseversion|
+        resourceid|
+        securitypatchlevel|
+        serialnumber|
+        status|
+        supportsworkprofile|
+        type|
+        unknownsourcesstatus|
+        useragent|
+        wifimacaddress
+<MobileFieldNameList> ::= "<MobileFieldName>(,<MobileFieldName>)*"
+
+<MobileOrderByFieldName> ::=
+        deviceid|email|lastsync|model|name|os|status|type
+```
+## Manage mobile devices
+```
+gam update mobile <MobileEntity> action <MobileAction>
+gam delete mobile <MobileEntity>
+```
+## Display mobile devices
+```
+gam info mobile <MobileEntity>
+        [basic|full|allfields] <MobileFieldName>* [fields <MobileFieldNameList>] [formatjson]
+```
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+
+## Print mobile devices
+```
+gam print mobile [todrive <ToDriveAttribute>*]
+        [(query <QueryMobile>)|(queries <QueryMobileList>)]
+        [orderby <MobileOrderByFieldName> [ascending|descending]]
+        [basic|full|allfields] <MobileFieldName>* [fields <MobileFieldNameList>]
+        [delimiter <Character>] [appslimit <Number>] [listlimit <Number>] [formatjson] [quotechar <Character>]
+```
+The `email`, `name` and `otheraccountsinfo` fields can have multiple values; the `listlimit` argument controls how these fields are displayed.
+* `listlimit -1` - print no values for the field
+* `listlimit 0` - print all values for the field
+* `listlimit 1` - print one value for the field, default
+* `listlinit N` - print the first N values for the field
+
+The `applications` field can have multiple values; the `appslimit` argument controls how this field is displayed.
+* `appslimit -1` - print no values for the field, default
+* `appslimit 0` - print all values for the field
+* `appslinit N` - print the first N values for the field
+
+`delimiter` - The items in the `applications`, `email`, `name` and `otheraccountsinfo` fields are separated by `delimiter`, it defaults to the value of `csv_output_field_delimiter` in `gam.cfg`.
+
+By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
+* `formatjson` - Display the fields in JSON format.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+

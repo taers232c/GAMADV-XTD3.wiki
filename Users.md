@@ -1,0 +1,388 @@
+# Users
+- [API documentation](#api-documentation)
+- [Python Regular Expressions](Python-Regular-Expressions)
+- [Collections of Users](Collections-of-Users)
+- [Definitions](#definitions)
+- [Create a user](#create-a-user)
+- [Update a user](#update-a-user)
+- [Special case processing for update user](#special-case-processing-for-update-user)
+- [Update a user's name](#update-a-users-name)
+- [Update a user's password](#update-a-users-password)
+- [Update a user's primary email address](#update-a-users-primary-email-address)
+- [Update a user's OU based on group membership](#update-a-users-OU-based-on-group-membership)
+- [Delete or suspend users](#delete-or-suspend-users)
+- [Display information about users](#display-information-about-users)
+- [Print user primary email addresses](#print-user-primary-email-addresses)
+- [Print user details](#print-user-details)
+- [Print user domain counts](#print-user-domain-counts)
+
+## API documentation
+* https://developers.google.com/admin-sdk/directory/v1/reference/users
+
+## Definitions
+```
+<UserFieldName> ::=
+        addresses|address|
+        agreedtoterms|agreed2terms|
+        aliases|
+        changepasswordatnextlogin|changepassword|
+        creationtime|
+        deletiontime|
+        email|emails|otheremail|otheremails|
+        externalids|externalid|
+        familyname|firstname|fullname|givenname|lastname|name|
+        gender|
+        id|
+        ims|im|
+        includeinglobaladdresslist|gal|
+        ipwhitelisted|
+        isdelegatedadmin|admin|isadmin|
+        ismailboxsetup|
+        isenforcedin2sv|is2svenforced|
+        isenrolledin2sv|is2svenrolled|
+        keyword|keywords|
+        language|languages|
+        lastlogintime|
+        locations|location|
+        noneditablealiases|aliases|nicknames|
+        notes|note|
+        organizations|organization|
+        orgunitpath|org|ou|
+        phones|phone|
+        posixaccounts|posix|
+        primaryemail|username|
+        relations|relation|
+        sshpublickeys|ssh|sshkeys|
+        suspended|
+        thumbnailphotourl|photo|photourl|
+        websites|website
+<UserFieldNameList> ::= "<UserFieldName>(,<UserFieldName>)*"
+
+<UserOrderByFieldName> ::=
+        familyname|lastname|givenname|firstname|email
+
+<UserAttribute> ::=
+        (address clear|(type work|home|other|(custom <String>) [unstructured|formatted <String>] [pobox <String>] [extendedaddress <String>] [streetaddress <String>]
+                [locality <String>] [region <String>] [postalcode <String>] [country <String>] [countrycode <String>] notprimary|primary))|
+        (agreed2terms|agreedtoterms <Boolean>)|
+        (changepassword|changepasswordatnextlogin <Boolean>)|
+        (crypt|sha|sha1|sha-1|md5|nohash)|
+        (customerid <String>)|
+        (email|primaryemail|username <EmailAddress>)|
+        (otheremail clear|(work|home|other|<String> <String>))|
+        (externalid clear|(account|customer|login_id|network|organization|<String> <String>))|
+        (firstname|givenname <String>)|
+        (gal|includeinglobaladdresslist <Boolean>)|
+        (gender clear|(female|male|unknown|(other <String>) [addressmeas <String>]))|
+        (im clear|(type work|home|other|(custom <String>) protocol aim|gtalk|icq|jabber|msn|net_meeting|qq|skype|yahoo|(custom_protocol <String>) <String> [notprimary|primary]))|
+        (ipwhitelisted <Boolean>)|
+        (keyword clear|(occupation|outlook|(custom <string>) <String>))|
+        (language clear|<LanguageList>)|
+        (lastname|familyname <String>)|
+        (location clear|(type default|desk|<String> area <String> [building|buildingid <String>] [floor|floorname <String>] [section|floorsection <String>] [desk|deskcode <String>] endlocation))|
+        (note clear|([text_plain|text_html] <String>|(file <FileName> [charset <Charset>])))|
+        (organization clear|([type domain_only|school|unknown|work] [customtype <String>] [name <String>] [title <String>] [department <String>] [symbol <String>]
+                [costcenter <String>]  [location <String>] [description <String>] [domain <String>] [fulltimeequivalent <Integer>] notprimary|primary))|
+        (org|ou|orgunitpath <OrgUnitPath>)
+        (password random|<Password>)|
+        (phone clear|([type work|home|other|work_fax|home_fax|other_fax|main|company_main|assistant|mobile|work_mobile|pager|work_pager|car|radio|callback|isdn|telex|tty_tdd|grand_central|(custom <String>)]
+                [value <String>] notprimary|primary))|
+        (posix clear|(username <String> uid <Integer> gid <Integer> [system|systemid <String>] [home|homedirectory <String>] [shell <String>]
+                [gecos <String>] [os|operatingSystemType linux|unspecified|windows] [primary <Boolean>] endposix))|
+        (relation clear|(spouse|child|mother|father|parent|brother|sister|friend|relative|domestic_partner|manager|dotted-line_manager|assistant|admin_assistant|exec_assistant|referred_by|partner|<String> <String>))|
+        (sshkeys clear|(key <String> [expires <Integer>] endssh))|
+        (suspended <Boolean>)|
+        (website clear|(home_page|blog|profile|work|home|other|ftp|reservations|app_install_page|<String> <URL> [notprimary|primary]))|
+        (<SchemaName>.<FieldName> [multivalued|multivalue|value|multinonempty [type work|home|other|(custom <String>)]] <String>)
+```
+## Create a user
+```
+gam create user <EmailAddress> <UserAttribute>* [notify <EmailAddress>] [subject <String>] [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
+```
+You can send a message with account details to an email address when creating a user; this might be the user's secondary email address.
+* `notify <EmailAddress>]` - Specify recipient
+
+In the subject and message, these strings will be replaced with the specified values:
+* `#givenname#` - first/given name
+* `#familyname#` - last/family name
+* `#email#` - user's email address
+* `#user#` - user's email address
+* `#username#` - portion of user's email address before @
+* `#domain#` - portion of user's email after after @
+* `#password#` - password
+
+If subject is not specified, the following value will be used:
+*    `Welcome to #domain#`
+
+If message is not specified, the following value will be used:
+*    `Hello #givenname# #familyname#,\n\nYou have a new account at #domain#\nAccount details:\n\nUsername\n#user#\n\nPassword\n#password#\n\n
+    Start using your new account by signing in at\nhttps://www.google.com/accounts/AccountChooser?Email=#user#&continue=https://apps.google.com/user/hub\n`
+
+If you want a language/organization specific message, use a template file: `message file <FileName> [charset <CharSet>]`
+
+The email is sent from the admin user identified in oauth2.txt, `gam oauth info` will show the value.
+Gam gets no indication as to the status of the message delivery; the admin user user will get a non-delivery receipt if the message could not be sent to the `notify <EmailAddress>`.
+
+By default, messages are sent as plain text, use `html` or `html true` to indicate that the message is HTML.
+
+## Update a user
+```
+gam update user <UserItem> <UserAttribute>
+        [updateprimaryemail <RegularExpression> <EmailReplacement>]
+        [updateoufromgroup <FileName> [charset <String>] [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
+            [keyfield <FieldName>] [datafield <FieldName>]]
+        [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
+        [createifnotfound] [notify <EmailAddress>] [subject <String>] [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
+gam update users <UserTypeEntity> <UserAttribute>*
+        [updateprimaryemail <RegularExpression> <EmailReplacement>]
+        [updateoufromgroup <FileName> [charset <String>] [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
+            [keyfield <FieldName>] [datafield <FieldName>]]
+        [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
+        [createifnotfound] [notify <EmailAddress>] [subject <String>] [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
+gam <UserTypeEntity> update users <UserAttribute>*
+        [updateprimaryemail <RegularExpression> <EmailReplacement>]
+        [updateoufromgroup <FileName> [charset <String>] [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
+            [keyfield <FieldName>] [datafield <FieldName>]]
+        [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
+        [createifnotfound] [notify <EmailAddress>] [subject <String>] [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
+```
+
+## Special case processing for update user
+
+Some information systems output a CSV file of user data that can be used to create Google users but there is no indication as to which users are new. If you try to create all of
+the users you'll get `duplicate` errors for the existing users; if you try to update all of the users you'll get `not found` errors for the new users.
+The `createifnotfound` option causes Gam to create the new users if the `givenname`, `familyname` and `password` options are specified and `<UserItem>` or `<UserTypeEntity>` specify a single user.
+
+For example, you are given a CSV file Users.csv with these headers: email,firstname,lastname,password,ou,altemail
+```
+gam csv Users.csv gam update user ~email firstname ~firstname lastname ~lastname password ~password ou ~ou createifnotfound notify ~altemail
+```
+The existing users will be updated and the new users will be created; if `notify` is specified, a notification email message is sent as in `Create a user`.
+
+## Update a user's name
+When updating a user's name, always update both the `firstname/givenname` and the `lastname/familyname` fields. If you only update one of the fields, the other will be cleared.
+
+## Update a user's password
+When updating a user's password, you can send a message with the new password to an email address; this might be the user's secondary email address.
+
+All options are as described under [Create a user](#create-a-user)
+
+If subject is not specified, the following value will be used:
+*    `Account #user# password has been changed`
+
+If message is not specified, the following value will be used:
+*    `The account password for #givenname# #familyname#, #user# has been changed to: #password#\n`
+```
+gam update user user@domain.com password "newpassword' notify user@home.com
+```
+## Update a user's primary email address
+You can simply update a user's primary email address with the `primaryemail` option.
+```
+gam update user userold@domain.com primaryemail usernew@domain.com
+```
+The `updateprimaryemail <RegularExpression> <EmailReplacement>` option allows modification of the user's current primary email address.
+
+For example, to change the domain of a set of users from the current domain to newdomain.com:
+```
+gam ou /Path/To/Ou update user updateprimaryemail "^(.+)@.*$" "\1@newdomain.com"
+```
+To change graduating students email addresses from flastname@domain.com to flastname_grad@domain.com:
+```
+gam ou /Path/To/Ou update user updateprimaryemail "^(.+)@(.+)$" "\1_grad@\2"
+```
+If the user's current primary email address does not match the <RegularExpression> then no modification is made.
+
+## Update a user's OU based on group membership
+This option would typically be used when an external service creates a Google user and assigns it to a group but does not place it in an OU.
+You provide a CSV file that associates OU paths with group email addresses:
+* Each group can only reference one OU
+* Multiple groups can reference the same OU
+
+### Sample CSV file GroupOrgUnitMap.csv:
+```
+Group,OrgUnit
+groupx1@domain.com,/Path/To/OUx
+groupx2@domain.com,/Path/To/OUx
+groupy@domain.com,/Path/To/OUy
+groupz@domain.com,/Path/To/OUz
+```
+No update is performed if a user does not belong to any group in the CSV file or belongs to multiple groups in the CSV file.
+
+```
+[updateoufromgroup <FileName> [charset <String>] [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
+    [keyfield <FieldName>] [datafield <FieldName>]]
+```
+* `<FileName>` - A CSV file containing rows with columns of items
+* `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
+* `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
+* `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings
+* `keyfield <FieldName>` - The column heading of the group column; the default is Group
+* `datafield <FieldName>` - The column heading of the OU path column; the default is OrgUnit
+
+### Example using the CSV file GroupOrgUnitMap.csv:
+```
+gam update user user@domain.com updateoufromgroup GroupOrgUnitMap.csv
+```
+## Delete or suspend users
+These commands operate on a single user.
+```
+gam delete user <UserItem>
+gam undelete user <UserItem> [org|ou <OrgUnitPath>]
+gam suspend user <UserItem>
+gam unsuspend user <UserItem>
+```
+These commands operate on multiple users.
+```
+gam delete users <UserTypeEntity>
+gam undelete users <UserEntity> [org|ou <OrgUnitPath>]
+gam suspend users <UserTypeEntity>
+gam unsuspend users <UserTypeEntity>
+
+gam <UserTypeEntity> delete users
+gam <UserEntity> undelete users [org|ou <OrgUnitPath>]
+gam <UserTypeEntity> suspend users
+gam <UserTypeEntity> unsuspend users
+```
+## Display information about users
+This command displays information about a single user.
+```
+gam info user [<UserItem>] [quick] [noaliases] [nogroups] [nolicenses|nolicences] [noschemas] [schemas|custom <SchemaNameList>]
+        [userview] <UserFieldName>* [fields <UserFieldNameList>] [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
+```
+These commands display information about multiple users.
+```
+gam info users <UserTypeEntity> [quick] [noaliases] [nogroups] [nolicenses|nolicences] [noschemas] [schemas|custom <SchemaNameList>]
+        [userview] <UserFieldName>* [fields <UserFieldNameList>] [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
+gam <UserTypeEntity> info users [quick] [noaliases] [nogroups] [nolicenses|nolicences] [noschemas] [schemas|custom <SchemaNameList>]
+        [userview] <UserFieldName>* [fields <UserFieldNameList>] [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
+```
+By default, Gam makes additional API calls for each user to get more information; you can selectively eliminate these calls to improve performance.
+* `noaliases` - Do not get alias information
+* `nogroups` - Do not get group membership information
+* `nolicenses|nolicences` - Do not get license information
+* `noschemas` - Do not get custom schema information, no additional API call is made but less data is downloaded
+* `quick` - Equivalent to `noaliases nogroups nolicenses noschemas`
+
+If `noschema` is not specified, Gam gets all custom schema information for a user.
+* `schemas|custom <SchemaNameList>` - Get custom schema information for a selected list of schemas
+
+If `nolicenses` is not specified, Gam makes additional API calls to get license information for approximately 20 SKUs.
+* `(products|product <ProductIDList>)|(skus|sku <SKUIDList>)` - Get license information for a selected list of products/SKUs.
+
+By default, Gam displays fields that only an adminstrator can view.
+* `userview` - Only display fields that other users in the domain can view.
+
+By default, Gam displays all fields for a user.
+* `<UserFieldName>* [fields <UserFieldNameList>]` - Only display selected fields.
+
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+
+## Print user primary email addresses
+### Print no header row and primaryEmail for specified users.
+```
+gam <UserTypeEntity> print
+gam <UserTypeEntity> print users
+```
+
+### Print a header row and primaryEmail for all users.
+```
+gam print users
+```
+
+## Print user details
+### Print a header row and fields for selected users.
+
+See: https://developers.google.com/admin-sdk/directory/v1/guides/search-users
+```
+gam print users [todrive <ToDriveAttribute>*]
+        ([domain <DomainName>] [(query <QueryUser>)|(queries <QueryUserList>)] [deleted_only|only_deleted])
+        [orderby <UserOrderByFieldName> [ascending|descending]]
+        [groups] [license|licenses|licence|licences] [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
+        [userview] [allfields|basic|full | (<UserFieldName>* | fields <UserFieldNameList>)]
+        [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>]
+        [issuspended <Boolean>]
+```
+
+Use these options to select users; if none are chosen, all users in the account are selected:
+* `domain <DomainName>` - Limit users to those in `<DomainName>`, others users an all domains in the account are selected
+* `(query <QueryUser>)|(queries <QueryUserList>)` - Limit users to those that match a query
+* `deleted_only|only_deleted` - Only display deleted users
+* `issuspended <Boolean>` - Limit users based on their status
+
+### Print a header row and fields for users specified by `<UserTypeEntity>,` e.g, a group or organizational unit.
+```
+gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
+        [orderby <UserOrderByFieldName> [ascending|descending]]
+        [groups] [license|licenses|licence|licences] [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
+        [userview] [allfields|basic|full | (<UserFieldName>* | fields <UserFieldNameList>)]
+        [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>]
+        [issuspended <Boolean>]
+gam <UserTypeEntity> print users [todrive <ToDriveAttribute>*]
+        [orderby <UserOrderByFieldName> [ascending|descending]]
+        [groups] [license|licenses|licence|licences] [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
+        [userview] [allfields|basic|full | (<UserFieldName>* | fields <UserFieldNameList>)]
+        [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>]
+        [issuspended <Boolean>]
+```
+
+By default, Gam gets no group membership information for each user.
+* `groups` - Get group membership information; an additional API call per user is required
+
+By default, Gam gets no license information for each  user.
+* `license|licenses|licence|licences` - Get license information; an additional API call per user is required
+
+By default, Gam displays the primary email address for each user.
+* `emailpart|emailparts|username` - Output two additional columns, primaryEmailLocal and primaryEmailDomain, with the components of the primary email address.
+
+By default, Gam displays fields that only an adminstrator can view.
+* `userview` - Only display fields that other users in the domain can view.
+
+By default, Gam displays only the primary email address for each user.
+* `allfields|basic` - Display all non custom schema fields for each user.
+* `full` - Display all non custom schema fields and all custom schema fields for each user.
+* `<UserFieldName>* [fields <UserFieldNameList>]` - Only display selected fields.
+* `schemas|custom all` - Get custom schema information for all schemas.
+* `schemas|custom <SchemaNameList>` - Get custom schema information for a selected list of schemas.
+
+By default, the entries in lists of groups and licenses are separated by the `csv_output_field_delimiter' from `gam.cfg`.
+* `delimiter <Character>` - Separate list items with `<Character>`
+
+In the output, primaryEmail is the always the first column; these options control the sorting of the remaining columns.
+* `allfields|basic|full` - All other columns are sorted by name.
+* `<UserFieldName>* | fields <UserFieldNameList>` - The columns appear in the order that the fields are specified.
+* `sortheaders` - All other columns are sorted by name.
+
+By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
+* `formatjson` - Display the fields in JSON format.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
+## Print user domain counts
+Print a CSV file with headers `domain,count` that gives the number of users in each domain
+### Print domain counts for users in a specific domain and/or selected by a query.
+```
+gam print users [todrive <ToDriveAttribute>*]
+        ([domain <DomainName>] [(query <QueryUser>)|(queries <QueryUserList>)] [deleted_only|only_deleted])|[select <UserTypeEntity>]
+        [formatjson] [quotechar <Character>] [countonly]
+        [issuspended <Boolean>]
+```
+If none of the options `domain`, `query`, `queries`, `select` or `issuspended` are specified, domain counts are printed for all users in the account.
+
+### Print domain counts for users specified by `<UserTypeEntity>`, e.g, a group or organizational unit.
+```
+gam <UserTypeEntity> print users [todrive <ToDriveAttribute>*]
+        [formatjson] [quotechar <Character>] [countonly]
+```
+By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
+* `formatjson` - Display the fields in JSON format.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.

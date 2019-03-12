@@ -1,0 +1,85 @@
+# Users - Drive - Revisions
+- [API documentation](#api-documentation)
+- [Collections of Users](Collections-of-Users)
+- [Definitions](#definitions)
+- [Delete file revisions](#delete-file-revisions)
+- [Display file revisions](#display-file-revisions)
+
+## API documentation
+* https://developers.google.com/drive/v3/reference/revisions
+* https://developers.google.com/drive/v3/web/search-parameters
+
+## Definitions
+[Drive File Selection](Drive-File-Selection)
+```
+<DomainName> ::= <String>(.<String>)+
+<EmailAddress> ::= <String>@<DomainName>
+<UniqueID> ::= uid:<String>
+<UserItem> ::= <EmailAddress>|<UniqueID>|<String>
+
+<DriveFileRevisionID> ::= <String>
+<DriveFileRevisionIDList> ::= "<DriveFileRevisionID>(,<DriveFileRevisionID>)*"
+<DriveFileRevisionIDEntity> ::=
+        (<DriveFileRevisionID>) | (id <DriveFileRevisionID>) | (id:<DriveFileRevisionID>) | (ids <DriveFileRevisionIDList>) | (ids:<DriveFileRevisionIDList>) |
+        (first|last|allexceptfirst|allexceptlast <Number>) |
+        (before|after <Time>) | (range <Time> <Time>)
+
+<RevisionsFieldName> ::=
+        filesize|
+        id|
+        keepforever|
+        lastmodifyinguser|
+        lastmodifyingusername|
+        md5checksum|
+        mimetype|
+        modifieddate|
+        modifiedtime|
+        originalfilename|
+        pinned|
+        publishauto|
+        published|
+        publishedoutsidedomain|
+        size
+<RevisionsFieldNameList> ::= "<RevisionsFieldName>(,<RevisionsFieldName>)*"
+```
+`<DriveFileRevisionIDEntity>` can select specific revisions by ID or can select revisions by position in the list or by modification date.
+* `first <Number>` - process the first `<Number>` revisions.
+* `last <Number>` - process the last `<Number>` revisions.
+* `allexceptfirst <Number>` - process all revisions except the first `<Number>` revisions.
+* `allexceptlast <Number>` - process all revisions except the last `<Number>` revisions.
+* `before <Time>` - process all revisions with a modification date before `<Time>`.
+* `after <Time>` - process all revisions with a modification date equal to or after `<Time>`.
+* `range <Time> <Time>` - process all revisions with a modification date equal to or after the first `<Time>` and before the second `<Time>`.
+
+## Delete file revisions
+```
+gam <UserTypeEntity> delete filerevisions <DriveFileEntity> select <DriveFileRevisionIDEntity> [previewdelete]
+        [showtitles] [doit] [max_to_delete <Number>]
+```
+* `showtitles` - output file title as well as file id in messages; this requires an additional API call per file.
+* `previewdelete` - output revisions to be deleted but do not delete them
+* `doit` - no revisions are deleted unless doit is specified
+* `max_to_delete <Number>` - no revisions are deleted if the number of revisions to delete exceeds `<Number>`; the default value is one. Set `<Number>` to 0 for no limit.
+
+When deleting revisions, the last remaining revision can not be deleted. If the `<Number>` or `<Time>` selections identify all of the revisions for a file,
+the following adjustments are made:
+* `first <Number>` - leave the latest revision
+* `last <Number>` - leave the earliest revision
+* `allexceptfirst <Number>` - not applicable, can't select all revisions
+* `allexceptlast <Number>` -  not applicable, can't select all revisions
+* `before <Time>` - leave the latest revision
+* `after <Time>` - leave the earleist revision
+* `range <Time> <Time>` - leave the earliest revision
+
+## Display file revisions
+```
+gam <UserTypeEntity> show filerevisions <DriveFileEntity> [select <DriveFileRevisionIDEntity>] [previewdelete]
+        [showtitles] [<RevisionsFieldName>*|(fields <RevisionsFieldNameList>)] (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+gam <UserTypeEntity> print filerevisions <DriveFileEntity> [todrive <ToDriveAttribute>*] [select <DriveFileRevisionIDEntity>] [previewdelete]
+        [showtitles] [oneitemperrow] [<RevisionsFieldName>*|(fields <RevisionsFieldNameList>)] (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+```
+When `select <DriveFileRevisionIDEntity>` is omitted, all revisions are displayed. When `select <DriveFileRevisionIDEntity>`is specified, `previewdelete` will make the list of revisions displayed match the list that would be processed by `delete filerevisions`.
+
+* `showtitles` - output file title as well as file id in output; this requires an additional API call per file.
+
+With `print filerevisions`, by default the revisions selected for display are all output on one line as a repeating item with the matching file id. When `oneitemperrow` is specified, each revision is output on a separate row with the matching file id. This simplifies processing the CSV file with subsequent Gam commands.

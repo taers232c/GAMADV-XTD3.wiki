@@ -1,0 +1,110 @@
+# Users - Calendars
+- [API documentation](#api-documentation)
+- [Collections of Users](Collections-of-Users)
+- [Definitions](#definitions)
+- [Calendar selection](#calendar-selection)
+- [Display basic calendar settings](#display-basic-calendar-settings)
+- [Manage calendars](#manage-calendars)
+- [Display calendar information](#display-calendar-information)
+
+## API documentation
+* https://developers.google.com/google-apps/calendar/v3/reference/calendars
+
+## Definitions
+```
+<DomainName> ::= <String>(.<String>)+
+<EmailAddress> ::= <String>@<DomainName>
+<CalendarItem> ::= <EmailAddress>|<String>
+<CalendarList> ::= "<CalendarItem>(,<CalendarItem>)*"
+<CourseAlias> ::= <String>
+<CourseID> ::= <Number>|d:<CourseAlias>
+<CourseIDList> ::= "<CourseID>(,<CourseID>)*"
+<CourseState> ::= active|archived|provisioned|declined
+<CourseStateList> ::= all|"<CourseState>(,<CourseState>)*"
+<ResourceID> ::= <String>
+<ResourceIDList> ::= "<ResourceID>(,<ResourceID>)*"
+<UniqueID> ::= uid:<String>
+<UserItem> ::= <EmailAddress>|<UniqueID>|<String>
+
+<CalendarACLRole> ::=
+        editor|freebusy|freebusyreader|owner|reader|writer
+
+<CalendarSelectProperty> ::=
+        minaccessrole <CalendarACLRole>|
+        showdeleted|
+        showhidden
+
+<UserCalendarEntity> ::=
+        allcalendars|
+        primary|
+        <EmailAddress>|
+        (courses <CourseIDList>)|
+        ((courses_with_teacher <UserItem>)|my_courses_as_teacher [coursestates <CourseStateList>])|
+        ((courses_with_student <UserItem>)|my_courses_as_student [coursestates <CourseStateList>])|
+        (resource <ResourceID>)|
+        (resources <ResourceIDList>)|
+        ((calendars <CalendarList>) | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>)|
+        <CalendarSelectProperty>+
+
+<CalendarSettings> ::=
+        (description <String>)|
+        (location <String>)|
+        (summary <String>)|
+        (timezone <TimeZone>)
+```
+## Calendar selection
+
+* `allcalendars` - All calendars in a user's calendar list
+* `primary` - The user's primary calenda2
+* `<EmailAddress>` - The address of a calendar in a user's calendar list
+* `courses <CourseIDList>`- The calendars associated with a list of courses
+* `courses_with_teacher <UserItem>` - The calendars associated with courses with `<UserItem>` as a teacher
+* `my_courses_as_teacher` - The calendars associated with the User from `<UserTypeEntity>` as a teacher
+* `courses_with_student <UserItem>` - The calendars associated with courses with `<UserItem>` as a student
+* `my_courses_as_student` - The calendars associated with the User from `<UserTypeEntity>` as a student
+* `coursestates <CourseStateList>` - Used with the previous four options to select courses in a particular state; the default is all
+* `resource <ResourceID>` - The calendar associated with a resource ID
+* `resources <ResourceIDList>` - The calendars associated with a list of resource IDs
+* `calendars (<CalendarList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>)` - A collection of calendars: [Collections of Items](Collections-of-Items)
+* `<CalendarSelectProperty>+` - The calendars in a user's calendar list with the specified properites
+
+## Display basic calendar settings
+```
+gam <UserTypeEntity> show calsettings [formatjson]
+```
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+```
+gam <UserTypeEntity> print calsettings [todrive <ToDriveAttribute>*] [formatjson] [quotechar <Character>]
+```
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
+## Manage calendars
+```
+gam <UserTypeEntity> create calendar <CalendarSettings>
+gam <UserTypeEntity> modify calendars <UserCalendarEntity> <CalendarSettings>
+gam <UserTypeEntity> remove calendars <UserCalendarEntity>
+```
+## Display calendar information
+```
+gam <UserTypeEntity> info calendars <UserCalendarEntity> [formatjson]
+gam <UserTypeEntity> show calendars <UserCalendarEntity> [permissions] [formatjson]
+```
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+```
+gam <UserTypeEntity> print calendars <UserCalendarEntity> [todrive <ToDriveAttribute>*] [permissions]
+        [formatjson] [delimiter <Character>] [quotechar <Character>]
+```
+By default, list items are separated by the `csv_output_field_delimiter' from `gam.cfg`.
+* `delimiter <Character>` - Separate list items with `<Character>`
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
