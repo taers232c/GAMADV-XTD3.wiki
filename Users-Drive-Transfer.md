@@ -31,7 +31,9 @@ There are two methods for transferring files from one user to another:
 ## Gam direct transfers
 ```
 gam <UserTypeEntity> transfer drive <UserItem> [select <DriveFileEntity>]
-        [(targetfolderid <DriveFolderID>)|(targetfoldername <DriveFolderName>)] [targetuserfoldername <DriveFolderName>] [targetuserorphansfoldername <DriveFolderName>]
+        [(targetfolderid <DriveFolderID>)|(targetfoldername <DriveFolderName>)] [targetuserfoldername <DriveFolderName>]
+        [targetuserorphansfoldername <DriveFolderName>]
+        [skipids <DriveFileEntity>]
         [keepuser | (retainrole reader|commenter|writer|editor|contentmanager|fileorganizer|none)] [noretentionmessages]
         [nonowner_retainrole reader|commenter|writer|editor|contentmanager|fileorganizer|current|none] [nonowner_targetrole reader|commenter|writer|editor|contentmanager|fileorganizer|current|none|source]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
@@ -39,6 +41,9 @@ gam <UserTypeEntity> transfer drive <UserItem> [select <DriveFileEntity>]
 ```
 By default, all of the source users files will be transferred except those in the trash. If you want to transfer a subset of
 the source users files, use the `select <DriveFileEntity>` option.
+
+This option handles special cases where you want to prevent selected files from being transferred.
+* `skipids <DriveFileEntity>` - Do not transfer files with the specified IDs.
 
 You can specify the access that the source user retains to the files that it owns.
 If no option is  specified, the source user retains no access to the transferred files.

@@ -31,8 +31,9 @@ gam delete domain <DomainName>
 ## Display domains
 ```
 gam info domain [<DomainName>] [formatjson]
+gam show domains [formatjson]
 ```
-If <DomainName> is omitted, information about the primary domain will be displayed.
+For `info`, if `<DomainName>` is omitted, information about the primary domain will be displayed.
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -55,6 +56,20 @@ gam delete domainalias|aliasdomain <DomainAlias>
 ```
 ## Display domain aliases
 ```
-gam info domainalias|aliasdomain <DomainAlias>
-gam print domainaliases|aliasdomains [todrive <ToDriveAttribute>*]
+gam info domainalias|aliasdomain <DomainAlias> [formatjson]
+gam show domainaliases|aliasdomains [formatjson] [formatjson] [quotechar <Character>]
 ```
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+```
+gam print domainaliases|aliasdomains [todrive <ToDriveAttribute>*] [formatjson] [quotechar <Character>]
+```
+By default, Gam displays the information as columns of fields.
+* `formatjson` - Display the fields in JSON format.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
