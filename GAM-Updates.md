@@ -2,6 +2,7 @@
 
 Added actual API field names to `<ResourceFieldName>`:
 ```
+        featureinstances|
         resourcecategory|
         resourcedescription|
         resourceemail|

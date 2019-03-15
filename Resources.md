@@ -76,6 +76,7 @@ See [Collections of Items](Collections-of-Items)
         category|
         description|
         email|
+        featureinstances|
         features|
         floor|
         floorsection|
