@@ -82,6 +82,12 @@ See [Collections of Items](Collections-of-Items)
         generatedresourcename|
         id|
         name|
+        resourcecategory|
+        resourcedescription|
+        resourceemail|
+        resourceid|
+        resourcename|
+        resourcetype|
         type|
         uservisibledescription
 <ResourceFieldNameList> ::= "<ResourceFieldName>(,<ResourceFieldName>)*"
