@@ -77,28 +77,25 @@
 <DriveFileCreateAttribute> ::=
         <DriveFileAttribute>|
         ignoredefaultvisibility|
-        (modifieddate|modifiedtime <Time>)|
+        usecontentasindexabletext|
         ((parentid <DriveFolderID>)|
          (parentname <DriveFolderName>)|
          (anyownerparentname <DriveFolderName>)|
          (teamdriveparentid <DriveFolderID>)|
          (teamdriveparent <TeamDriveName>)|
          (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
-         (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>))|
-        usecontentasindexabletext
+         (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>))
 
 <DriveFileUpdateAttribute> ::=
         <DriveFileAttribute>|
-        (addparents <DriveFolderIDList>)|
-        (addparentname <DriveFolderName>)|
-        (addanyownerparentname <DriveFolderName>)|
-        (removeparents <DriveFolderIDList>)|
-        (removeparentname <DriveFolderName>)|
-        (removeanyownerparentname <DriveFolderName>)|
-        (parentid <DriveFolderID>)|
-        (parentname <DriveFolderName>)|
-        (anyownerparentname <DriveFolderName>)|
-        usecontentasindexabletext
+        (modifieddate|modifiedtime <Time>)|
+        usecontentasindexabletext|
+        ((addparents <DriveFolderIDList>)|
+         (addparentname <DriveFolderName>)|
+         (addanyownerparentname <DriveFolderName>))|
+        ((removeparents <DriveFolderIDList>)|
+         (removeparentname <DriveFolderName>)|
+         (removeanyownerparentname <DriveFolderName>))
 
 <DriveLabelsSubfieldName> ::=
         labels.modified|        # modifiedByMe
