@@ -90,6 +90,13 @@
         <DriveFileAttribute>|
         (modifieddate|modifiedtime <Time>)|
         usecontentasindexabletext|
+        ((parentid <DriveFolderID>)|
+         (parentname <DriveFolderName>)|
+         (anyownerparentname <DriveFolderName>)|
+         (teamdriveparentid <DriveFolderID>)|
+         (teamdriveparent <TeamDriveName>)|
+         (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
+         (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>))|
         ((addparents <DriveFolderIDList>)|
          (addparentname <DriveFolderName>)|
          (addanyownerparentname <DriveFolderName>))|
@@ -305,22 +312,19 @@ These are the naming rules:
 * `update drivefile drivefilename "GoogleFile.csv" newfilename "NewGoogleFile.csv" localfile "NewLocalFile.csv"` - Google Drive file "GoogleFile.csv" is renamed "NewGoogleFile.csv"
 * `update drivefile drivefilename "GoogleFile.csv" retainname localfile "NewLocalFile.csv"` - Google Drive file "GoogleFile.csv" is not renamed
 
-You can add/remove parent folders.
+You can change where the new file is to be located; this removes all other parent folders:
+* `parentid <DriveFolderID>` - Folder ID.
+* `parentname <DriveFolderName>` - Folder name; the folder must be owned by `<UserTypeEntity>`.
+* `anyownerparentname <DriveFolderName>` - Folder name; the folder can be owned by any user, `<UserTypeEntity>` must be able to write to the folder.
+* `teamdriveparentid <DriveFolderID>` - Team Drive folder ID; when used alone, this indicates a specfic Team Drive folder.
+* `teamdriveparent <TeamDriveName>` - Team Drive name; when used alone, this indicates the root level of the Team Drive.
+* `teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>` - A Team Drive ID and a folder name  on that Team Drive.
+* `teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>` - A Team Drive name and a folder name on that Team Drive.
+
+You can add/remove parent folders without affecting other parent folders.
 * `addparents|removeparents <DriveFolderIDList>` - Specify the parent folders by ID.
 * `addparentname|removeparentname <DriveFolderName>` - Perform the query: `"'me' in owners and name='<DriveFolderName>'"` to convert `<DriveFolderName>` to its `<DriveFolderID>`.
 * `addanyownerparentname|removeanyownerparentname <DriveFolderName>` - Perform the query: `"name='<DriveFolderName>'"` to convert `<DriveFolderName>` to its `<DriveFolderID>`.
-
-### Team Drive extensions
-When adding or updating files/folders on Team Drives, `<DriveFileAttribute>` is extended to support Team Drives.
-```
-   <DriveFileAttribute> ::=
-        (teamdriveparent <TeamDriveName>)|
-        (teamdriveparentid <DriveFolderID>)|
-        (teamdriveparentname <DriveFolderName>)
-```
-If the parent is the top level of the Team Drive, use: `teamdriveparent <TeamDriveName>`
-If you know the ID of the parent folder, use: `teamdriveparentid <DriveFolderID>`
-If the parent is some folder on the Team Drive, use: `teamdriveparentname <DriveFolderName>`
 
 ## Download files
 ```
