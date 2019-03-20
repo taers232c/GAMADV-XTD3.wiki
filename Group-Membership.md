@@ -165,7 +165,7 @@ gam config batch_size 20 inter_batch_wait 2 update group testgroup@domain.com cl
 ## Update member roles and delivery options
 ```
 gam update group|groups <GroupEntity> update [owner|manager|member] [usersonly|groupsonly]
-        [[delivery] allmail|abridged|daily|digest|none|nomail|disabled] [preview] <UserTypeEntity>
+        [[delivery] allmail|abridged|daily|digest|none|nomail|disabled] [preview] [createifnotfound] <UserTypeEntity>
 ```
 There are two items that can be updated: role and delivery. If neither option is specified,
 the users are updated to members; this is the behavior from previous versions. Otherwise,
@@ -185,6 +185,8 @@ You can set the `delivery` option for the updated members:
 * `disabled` - Remove subscription; this is what the documentation says, it's not clear what it means
 
 If `preview` is specified, the changes will be previewed but not executed.
+
+If, when attempting to update the role of a group member, the group member is not found, the `createifnotfound` option causes Gam to add the member with the specified role.
 
 ## Display member delivery options
 
