@@ -71,7 +71,7 @@
         (whocanmodifytagsandcategories (members|all_members)|owners_and_managers|managers_only|owners_only|none)|
         (whocantaketopics (members|all_members)|owners_and_managers|managers_only|owners_only|none)|
         (whocanunassigntopic (members|all_members)|owners_and_managers|managers_only|owners_only|none)|
-        (whocanunmarkfavoritereplyonanytopic (members|all_members)|owners_and_managers|managers_only|owners_only|none)|
+        (whocanunmarkfavoritereplyonanytopic (members|all_members)|owners_and_managers|managers_only|owners_only|none)
 <GroupWhoCanModerateContentAttribute> ::=
         (whocanmoderatecontent (members|all_members)|owners_and_managers|owners_only|none)|
         (whocanapprovemessages (members|all_members)|owners_and_managers|owners_only|none)|
@@ -94,7 +94,7 @@
         (maxmessagebytes <ByteCount>)|
         (messagedisplayfont default_font|fixed_width_font)|
         (whocanaddreferences (members|all_members)|owners_and_managers|managers_only|owners_only|none)|
-        (whocanmarkfavoritereplyonowntopic (members|all_members)|owners_and_managers|managers_only|owners_only|none)|
+        (whocanmarkfavoritereplyonowntopic (members|all_members)|owners_and_managers|managers_only|owners_only|none)
 <GroupAttribute> ::=
         <GroupSettingsAttribute>|
         <GroupWhoCanDiscoverGroupAttribute>|
@@ -158,7 +158,7 @@
         whocanunassigntopic|
         whocanunmarkfavoritereplyonanytopic|
         whocanviewgroup|
-        whocanviewmembership|
+        whocanviewmembership
 <GroupFieldNameList> ::= "<GroupFieldName>(,<GroupFieldName>)*"
 ```
 ## Manage groups
