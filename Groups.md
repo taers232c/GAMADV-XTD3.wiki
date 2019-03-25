@@ -104,6 +104,8 @@
         <GroupDeprecatedAttribute>
 
 <GroupFieldName> ::=
+        admincreated|
+        aliases|
         allowexternalmembers|
         allowgooglecommunication|
         allowwebposting|
@@ -113,8 +115,10 @@
         customrolesenabledforsettingstobemerged|
         defaultmessagedenynotificationtext|
         description|
+        directmemberscount|
         enablecollaborativeinbox|collaborative|
         favoriterepliesontop|
+        id|
         includecustomfooter|
         includeinglobaladdresslist|
         isarchived|
