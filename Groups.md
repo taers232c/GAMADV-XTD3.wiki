@@ -1,6 +1,7 @@
 # Groups
 - [API documentation](#api-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions)
+- [Transition to new Group Settings](#transition-to-new-Group-settings)
 - [Collaborative Inbox](#collaborative-inbox)
 - [Definitions](#definitions)
 - [Manage groups](#manage-groups)
@@ -11,6 +12,10 @@
 * https://developers.google.com/admin-sdk/directory/v1/reference/groups
 * https://developers.google.com/admin-sdk/groups-settings/v1/reference/groups
 * https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
+
+## Transition to new Group Settings
+* https://support.google.com/a/answer/9191148
+* https://drive.google.com/file/d/1-ux3z6-hcjsPbhAj_EIwS7cd_emkE-NC/view
 
 ## Collaborative Inbox
 * https://support.google.com/a/answer/167430?hl=en
@@ -25,96 +30,135 @@
 <GroupEntity> ::= <GroupList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <QueryGroup> ::= <String> See: https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
 
-<GroupAttribute> ::=
+<GroupSettingsAttribute> ::=
         (allowexternalmembers <Boolean>)|
-        (allowgooglecommunication <Boolean>)|
         (allowwebposting <Boolean>)|
         (archiveonly <Boolean>)|
-        (collaborative all_members|owners_and_managers|managers_only|owners_only|none)|
         (customfootertext <String>)|
         (customreplyto <EmailAddress>)|
         (defaultmessagedenynotificationtext <String>)|
         (description <String>)|
-        (favoriterepliesontop <Boolean>)|
-        (gal|includeInGlobalAddressList <Boolean>)|
+        (enablecollaborativeinbox|collaborative <Boolean>)|
+        (includeinglobaladdresslist|gal <Boolean>)|
         (includecustomfooter <Boolean>)|
         (isarchived <Boolean>)|
-        (maxmessagebytes <ByteCount>)|
         (memberscanpostasthegroup <Boolean>)|
-        (messagedisplayfont default_font|fixed_width_font)|
         (messagemoderationlevel moderate_all_messages|moderate_non_members|moderate_new_members|moderate_none)|
         (name <String>)|
         (primarylanguage <Language>)|
         (replyto reply_to_custom|reply_to_sender|reply_to_list|reply_to_owner|reply_to_ignore|reply_to_managers)|
         (sendmessagedenynotification <Boolean>)|
-        (showingroupdirectory <Boolean>)|
         (spammoderationlevel allow|moderate|silently_moderate|reject)|
         (whocanadd all_members_can_add|all_managers_can_add|none_can_add)|
-        (whocanaddreferences all_members|owners_and_managers|managers_only|owners_only|none)|
-        (whocanassigntopics all_members|owners_and_managers|managers_only|owners_only|none)|
         (whocancontactowner anyone_can_contact|all_in_domain_can_contact|all_members_can_contact|all_managers_can_contact)|
-        (whocanenterfreeformtags all_members|owners_and_managers|managers_only|owners_only|none)|
-        (whocaninvite all_members_can_invite|all_managers_can_invite|none_can_invite)|
         (whocanjoin anyone_can_join|all_in_domain_can_join|invited_can_join|can_request_to_join)|
         (whocanleavegroup all_managers_can_leave|all_members_can_leave|none_can_leave)|
-        (whocanmarkduplicate all_members|owners_and_managers|managers_only|owners_only|none)|
-        (whocanmarkfavoritereplyonanytopic all_members|owners_and_managers|managers_only|owners_only|none)|
-        (whocanmarkfavoritereplyonowntopic all_members|owners_and_managers|managers_only|owners_only|none)|
-        (whocanmarknoresponseneeded all_members|owners_and_managers|managers_only|owners_only|none)|
-        (whocanmodifytagsandcategories all_members|owners_and_managers|managers_only|owners_only|none)|
-        (whocantaketopics all_members|owners_and_managers|managers_only|owners_only|none)|
         (whocanpostmessage none_can_post|all_managers_can_post|all_members_can_post|all_in_domain_can_post|anyone_can_post)|
-        (whocanunassigntopic all_members|owners_and_managers|managers_only|owners_only|none)|
-        (whocanunmarkfavoritereplyonanytopic all_members|owners_and_managers|managers_only|owners_only|none)|
         (whocanviewgroup anyone_can_view|all_in_domain_can_view|all_members_can_view|all_managers_can_view)|
         (whocanviewmembership all_in_domain_can_view|all_members_can_view|all_managers_can_view)
+<GroupWhoCanDiscoverGroupAttribute> ::=
+        (whocandiscovergroup allmemberscandiscover|allindomaincandiscover|anyonecandiscover)|
+        (showingroupdirectory <Boolean>)
+<GroupWhoCanAssistContentAttribute> ::=
+        (whocanassistcontent (members|all_members)|owners_and_managers|managers_only|owners_only|none)|
+        (whocanassigntopics (members|all_members)|owners_and_managers|managers_only|owners_only|none)|
+        (whocanenterfreeformtags (members|all_members)|owners_and_managers|managers_only|owners_only|none)|
+        (whocanhideabuse (members|all_members)|owners_and_managers|managers_only|owners_only|none)|
+        (whocanmaketopicssticky (members|all_members)|owners_and_managers|managers_only|owners_only|none)|
+        (whocanmarkduplicate (members|all_members)|owners_and_managers|managers_only|owners_only|none)|
+        (whocanmarkfavoritereplyonanytopic (members|all_members)|owners_and_managers|managers_only|owners_only|none)|
+        (whocanmarknoresponseneeded (members|all_members)|owners_and_managers|managers_only|owners_only|none)|
+        (whocanmodifytagsandcategories (members|all_members)|owners_and_managers|managers_only|owners_only|none)|
+        (whocantaketopics (members|all_members)|owners_and_managers|managers_only|owners_only|none)|
+        (whocanunassigntopic (members|all_members)|owners_and_managers|managers_only|owners_only|none)|
+        (whocanunmarkfavoritereplyonanytopic (members|all_members)|owners_and_managers|managers_only|owners_only|none)|
+<GroupWhoCanModerateContentAttribute> ::=
+        (whocanmoderatecontent (members|all_members)|owners_and_managers|owners_only|none)|
+        (whocanapprovemessages (members|all_members)|owners_and_managers|owners_only|none)|
+        (whocandeleteanypost (members|all_members)|owners_and_managers|owners_only|none)|
+        (whocandeletetopics (members|all_members)|owners_and_managers|owners_only|none)|
+        (whocanlocktopics (members|all_members)|owners_and_managers|owners_only|none)|
+        (whocanmovetopicsin (members|all_members)|owners_and_managers|owners_only|none)|
+        (whocanmovetopicsout (members|all_members)|owners_and_managers|owners_only|none)|
+        (whocanpostannouncements (members|all_members)|owners_and_managers|owners_only|none)
+<GroupWhoCanModerateMembersAttribute> ::=
+        (whocanmoderatemembers (members|all_members)|owners_and_managers|owners_only|none)|
+        (whocanadd all_members_can_add|all_managers_can_add|none_can_add)|
+        (whocanapprovemembers all_members_can_approve|all_managers_can_approve|all_owners_can_approve|none_can_approve)|
+        (whocanbanusers (members|all_members)|owners_and_managers|owners_only|none)|
+        (whocaninvite all_members_can_invite|all_managers_can_invite|none_can_invite)|
+        (whocanmodifymembers (members|all_members)|owners_and_managers|owners_only|none)
+<GroupDeprecatedAttribute> ::=
+        (allowgooglecommunication <Boolean>)|
+        (favoriterepliesontop <Boolean>)|
+        (maxmessagebytes <ByteCount>)|
+        (messagedisplayfont default_font|fixed_width_font)|
+        (whocanaddreferences (members|all_members)|owners_and_managers|managers_only|owners_only|none)|
+        (whocanmarkfavoritereplyonowntopic (members|all_members)|owners_and_managers|managers_only|owners_only|none)|
+<GroupAttribute> ::=
+        <GroupSettingsAttribute>|
+        <GroupWhoCanDiscoverGroupAttribute>|
+        <GroupWhoCanAssistContentAttribute>|
+        <GroupWhoCanModerateContentAttribute>|
+        <GroupWhoCanModerateMembersAttribute>|
+        <GroupDeprecatedAttribute>
 
 <GroupFieldName> ::=
-        admincreated|
-        aliases|
         allowexternalmembers|
         allowgooglecommunication|
         allowwebposting|
         archiveonly|
-        collaborative|
+        customfootertext|
         customreplyto|
+        customrolesenabledforsettingstobemerged|
         defaultmessagedenynotificationtext|
         description|
-        directmemberscount|
-        email|
+        enablecollaborativeinbox|collaborative|
         favoriterepliesontop|
-        id|
-        includeinglobaladdresslist|gal|
+        includecustomfooter|
+        includeinglobaladdresslist|
         isarchived|
         maxmessagebytes|
         memberscanpostasthegroup|
         messagedisplayfont|
         messagemoderationlevel|
-        name
+        name|
         primarylanguage|
         replyto|
         sendmessagedenynotification|
         showingroupdirectory|
         spammoderationlevel|
-        whocanadd|
         whocanaddreferences|
+        whocanadd|
+        whocanapprovemessages|
         whocanassigntopics|
+        whocanassistcontent|
         whocancontactowner|
+        whocandeleteanypost|
+        whocandeletetopics|
+        whocandiscovergroup|
         whocanenterfreeformtags|
+        whocanhideabuse|
         whocaninvite|
         whocanjoin|
         whocanleavegroup|
+        whocanlocktopics|
+        whocanmaketopicssticky|
         whocanmarkduplicate|
         whocanmarkfavoritereplyonanytopic|
         whocanmarkfavoritereplyonowntopic|
         whocanmarknoresponseneeded|
+        whocanmoderatecontent|
         whocanmodifytagsandcategories|
-        whocantaketopics|
+        whocanmovetopicsin|
+        whocanmovetopicsout|
+        whocanpostannouncements|
         whocanpostmessage|
+        whocantaketopics|
         whocanunassigntopic|
-        whocanunmarkfavoritereplyonanytopic
+        whocanunmarkfavoritereplyonanytopic|
         whocanviewgroup|
-        whocanviewmembership
+        whocanviewmembership|
 <GroupFieldNameList> ::= "<GroupFieldName>(,<GroupFieldName>)*"
 ```
 ## Manage groups
@@ -138,7 +182,7 @@ Setting the `collaborative` attribute value assigns that value to the following 
 This command displays information as an indented list of keys and values.
 ```
 gam info group|groups <GroupEntity> [members] [managers] [owners] [nousers] [quick] [noaliases] [groups]
-        <GroupFieldName>* [fields <GroupFieldNameList>] [formatjson]
+        [basic] <GroupFieldName>* [fields <GroupFieldNameList>] [nodeprecated] [formatjson]
 ```
 By default, all members, managers and owners in the group are displayed; these options modify that behavior:
 * `members` - Display members
@@ -153,13 +197,10 @@ By default, the groups of which this group is a member are not displayed, this o
 * `groups` - Display groups of which this group is a member
 
 These options specify what group fields to display:
-* `<GroupFieldName>*` - Individual field names
-* `fields <GroupFieldNameList>` - A comma separated list of field names
-
-Specifying the `collaborative` field selects the following fields for display:
-`whocanaddreferences`, `whocanassigntopics`, `whocanenterfreeformtags`, `whocanmarkduplicate`,
-`whocanmarkfavoritereplyonanytopic`, `whocanmarkfavoritereplyonowntopic`, `whocanmarknoresponseneeded`,
-`whocanmodifytagsandcategories`, `whocantaketopics`, `whocanunassigntopic`, `whocanunmarkfavoritereplyonanytopic`.
+* `basic` - These fields `id,name,description,directMembersCount,aliases,nonEditableAliases,adminCreated` are displayed
+* `<GroupFieldName>*` - Individual fields to display
+* `fields <GroupFieldNameList>` - A comma separated list of fields to display
+* `nodeprecated` - Do not display deprecated fields
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the output in JSON notation
@@ -169,7 +210,7 @@ This command displays information in CSV format.
 ```
 gam print groups [todrive <ToDriveAttribute>*] ([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|[select <GroupEntity>]
         [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>] [descriptionmatchpattern <RegularExpression>] (matchsetting [not] <GroupAttribute>)*
-        [maxresults <Number>] [allfields|([settings] <GroupFieldName>* [fields <GroupFieldNameList>])]
+        [maxresults <Number>] [allfields|([basic] [settings] <GroupFieldName>* [fields <GroupFieldNameList>])] [nodeprecated]
         [members|memberscount] [managers|managerscount] [owners|ownerscount] [countsonly]
         [convertcrnl] [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>]
 ```
@@ -193,10 +234,12 @@ These options further limit the list of groups selected above:
 * You can specify multiple `matchsetting not` options for the same `<GroupAttribute>`, it is a match if the group has none of the `<GroupAttribute>` values.
 
 By default, only the group email address is displayed, these options specify what group fields to display:
+* `basic` - These fields `id,name,description,directMembersCount,aliases,nonEditableAliases,adminCreated` are displayed
 * `allfields` - All group fields are displayed
 * `settings` - All group settings fields are displayed
-* `<GroupFieldName>*` - Individual field names
-* `fields <GroupFieldNameList>` - A comma separated list of field names
+* `<GroupFieldName>*` - Individual fields to display
+* `fields <GroupFieldNameList>` - A comma separated list of fields to display
+* `nodeprecated` - Do not display deprecated fields
 
 Some text fields may contain carriage returns or line feeds, displayin fields containing these characters will make processing the CSV file with a script hard; this option converts those characters to a text form.
 The default value is `csv_output_convert_cr_nl` from `gam.cfg`
