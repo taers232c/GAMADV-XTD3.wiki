@@ -121,7 +121,7 @@
         favoriterepliesontop|
         id|
         includecustomfooter|
-        includeinglobaladdresslist|
+        includeinglobaladdresslist|gal|
         isarchived|
         maxmessagebytes|
         memberscanpostasthegroup|
