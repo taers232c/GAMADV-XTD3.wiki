@@ -116,6 +116,7 @@
         defaultmessagedenynotificationtext|
         description|
         directmemberscount|
+        email|
         enablecollaborativeinbox|collaborative|
         favoriterepliesontop|
         id|
