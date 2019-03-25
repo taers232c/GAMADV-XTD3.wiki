@@ -83,9 +83,12 @@ cache_dir
         Default: ~/.gam/gamcache
         Environment variable: GAMCACHEDIR
 cache_discovery_only
-        If no_cache = True, no GAM API calls are cached.
-        If no_cache = False and cache_discovery_only = False, all GAM API calls are cached.
-        If no_cache = False and cache_discovery_only = True, only GAM discovery API calls are cached.
+        If no_cache = True,
+            no GAM API calls are cached.
+        If no_cache = False and cache_discovery_only = False,
+            all GAM API calls are cached.
+        If no_cache = False and cache_discovery_only = True,
+            only GAM discovery API calls are cached.
         The last combination caches GAM discovery API calls that usually return
         the same value without consuming large amounts of disc space as when
         all GAM API calls are cached.
@@ -135,7 +138,8 @@ csv_output_convert_cr_nl
 csv_output_column_delimiter
         Column delimiter used when writing CSV files;
         this must be a single character
-        The redirect csv <FileName> columndelimiter <Character> argument can override this value.
+        The redirect csv <FileName> columndelimiter <Character> argument can
+        override this value.
         Default: ','
 csv_output_field_delimiter
         Field list delimiter used when writing CSV output files;
@@ -151,9 +155,11 @@ csv_output_line_terminator
         Default: lf
 csv_output_quote_char
         A one-character string used to quote fields containing special characters,
-        such as the csv_output_column_delimiter or csv_output_quote_char,or new-line characters.
-       This is most useful with gam print sheetranges formatjson where the values column contains many
-        double quotes; by setting csv_output_quote_char to a single quote, the output is much cleaner.
+        such as the csv_output_column_delimiter or csv_output_quote_char
+        or new-line characters.
+        This is most useful with gam print commands with formatjson where the
+        JSON column contains many double quotes; by setting csv_output_quote_char
+        to a single quote, the output is much cleaner.
         Default: '"'
 csv_output_users_audit
         Gam print commands that print objects belonging to users
@@ -270,8 +276,9 @@ section
 show_convert_cr_nl
         Convert carriage returns (CR) to '\r' and newlines (NL) to '\n' embedded
         in data fields when showing data
-        The commands gam show groups|messages|orgs|resources|sites|threads have an argument, convertcrnl,
-        that can set this value to true to override show_convert_cr_nl = False
+        The commands gam show groups|messages|orgs|resources|sites|threads have
+        an argument, convertcrnl, that can set this value to true to
+        override show_convert_cr_nl = False
         Default: False
 show_counts_min
         Add (n/m) to end of messages if number of items to be processed exceeds this number
