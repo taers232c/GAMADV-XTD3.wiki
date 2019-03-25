@@ -52,7 +52,8 @@ If a signal file is located, the associated variable is set True, otherwise Fals
 (For debug.gam, debug_level is set to 4 if the file is located, otherwise 0.)
 ```
 activity_max_results
-        When retrieving lists of Google Drive activities from API, how many should be retrieved in each chunk
+        When retrieving lists of Google Drive activities from API,
+        how many should be retrieved in each chunk
         Default: 100
         Range: 1 - 500
         Environment variable: GAM_ACTIVITY_MAX_RESULTS
@@ -64,7 +65,8 @@ api_calls_rate_limit = 1000
         Default: 1000
         Range: 100 - Unlimited
 auto_batch_min
-        Automatically generate gam batch command if number of users specified in gam users xxx command exceeds this number
+        Automatically generate gam batch command if number of users
+        specified in gam users xxx command exceeds this number
         Default: 0, don't automatically generate gam batch commands
         Range: 0 - 100
         Environment variable: GAM_AUTOBATCH
@@ -84,15 +86,17 @@ cache_discovery_only
         If no_cache = True, no GAM API calls are cached.
         If no_cache = False and cache_discovery_only = False, all GAM API calls are cached.
         If no_cache = False and cache_discovery_only = True, only GAM discovery API calls are cached.
-        The last combination caches GAM discovery API calls that usually return the same value
-        without consuming large amounts of disc space as when all GAM API calls are cached.
+        The last combination caches GAM discovery API calls that usually return
+        the same value without consuming large amounts of disc space as when
+        all GAM API calls are cached.
         Signal file: GamConfigDir/allcache.txt
 charset
         Character set of gam batch, gam csv, gam loop files.
         Default: utf-8 for Linux/Mac OSX, mbcs for Windows
         Environment variable: GAM_CHARSET
 classroom_max_results
-        When retrieving lists of Google Classroom items from API, how many should be retrieved in each chunk
+        When retrieving lists of Google Classroom items from API,
+        how many should be retrieved in each chunk
         Default: 0 (Google defined limit)
         Range: 0 - 1000
 client_secrets_json
@@ -100,36 +104,44 @@ client_secrets_json
         Default: GamConfigDir/client_secrets.json
         Environment variable: CLIENTSECRETS
 config_dir
-        GAM config directory containing client_secrets.json, oauth2.txt, oauth2service.json, extra_args.txt
+        GAM config directory containing client_secrets.json, oauth2.txt, oauth2service.json,
+        extra_args.txt
         Default: ~/.gam
         Environment variable: GAMUSERCONFIGDIR
 contact_max_results
-        When retrieving lists of Google Contacts from API, how many should be retrieved in each chunk
+        When retrieving lists of Google Contacts from API,
+        how many should be retrieved in each chunk
         Default: 100
         Range: 1 - 10000
 csv_input_column_delimiter
         Column delimiter used when reading CSV files; this must be a single character
-        All places where an input CSV file can be specified have an argument columndelimiter <String> that can override this value.
+        All places where an input CSV file can be specified have an
+        argument columndelimiter <String> that can override this value.
         Default: ','
 csv_input_quote_char
-        A one-character string used to quote fields containing special characters, such as the csv_input_column_delimiter or csv_input_quote_char,
-        or new-line characters. This is typically used when reading CSV files produced by gam print ranges formatjson where csv_output_quote_char
-        was set to a value other than double quote.
+        A one-character string used to quote fields containing special characters,
+        such as the csv_input_column_delimiter or csv_input_quote_char, or new-line characters.
+        This is typically used when reading CSV files produced by gam print formatjson
+        where csv_output_quote_char was set to a value other than double quote.
         Defaults: '"'
 csv_output_convert_cr_nl
-        Convert carriage returns (CR) to '\r' and newlines (NL) to '\n' embedded in data fields when writing CSV files;
-        embedded CR and LF characters can make processing CSV files difficult
-        The commands gam print groups|messages|orgs|resources|sites|threads have an argument, convertcrnl,
-        that can set this value to true to override csv_output_convert_cr_nl = False
+        Convert carriage returns (CR) to '\r' and newlines (NL) to '\n' embedded
+        in data fields when writing CSV files; embedded CR and LF characters can
+        make processing CSV files difficult
+        The commands gam print groups|messages|orgs|resources|sites|threads have
+        an argument, convertcrnl, that can set this value to true to
+        override csv_output_convert_cr_nl = False
         Default: False
 csv_output_column_delimiter
-        Column delimiter used when writing CSV files; this must be a single character
-        The argument redirect csv <FileName> [multiprocess] [append] [noheader] [charset <CharSet>] [columndelimiter <Character>] can override this value.
+        Column delimiter used when writing CSV files;
+        this must be a single character
+        The redirect csv <FileName> columndelimiter <Character> argument can override this value.
         Default: ','
 csv_output_field_delimiter
-        Field list delimiter used when writing CSV output files; this must be a single character
-        With the default value of an empty string:
-        Each of the gam print courses|groups|users  commands has a delimiter <String> argument that can override this value.
+        Field list delimiter used when writing CSV output files;
+        this must be a single character
+        Each of the gam print courses|groups|users  commands has a
+        delimiter <String> argument that can override this value.
         Default: ' '
 csv_output_line_terminator
         Allowed values: cr, lf, crlf
@@ -138,15 +150,19 @@ csv_output_line_terminator
         For Windows, this would typically be crlf.
         Default: lf
 csv_output_quote_char
-        A one-character string used to quote fields containing special characters, such as the csv_output_column_delimiter or csv_output_quote_char,
-        or new-line characters. This is most useful with gam print sheetranges formatjson where the values column contains many
+        A one-character string used to quote fields containing special characters,
+        such as the csv_output_column_delimiter or csv_output_quote_char,or new-line characters.
+       This is most useful with gam print sheetranges formatjson where the values column contains many
         double quotes; by setting csv_output_quote_char to a single quote, the output is much cleaner.
         Default: '"'
 csv_output_users_audit
-        Gam print commands that print objects belonging to users don't print rows for users that don't have any of the objects.
-        The objects are: calendars, calendar ACLs, calendar events, delegates, filters, forwarding addresses, sendas addresses,
-        S/MIME certificates and tokens. When csv_output_users_audit is true, a placeholder row will be output with the
-        user's email address; these rows will useful for auditing purposes only, they can not be successfuly used in a gam csv command.
+        Gam print commands that print objects belonging to users
+        don't print rows for users that don't have any of the objects.
+        The objects are: calendars, calendar ACLs, calendar events, delegates, filters,
+        forwarding addresses, sendas addresses, S/MIME certificates and tokens.
+        When csv_output_users_audit is true, a placeholder row will be output with the
+        user's email address; these rows will useful for auditing purposes only,
+        they can not be successfuly used in a gam csv command.
         Default: False
 customer_id
         Google Custmer ID
@@ -157,7 +173,8 @@ debug_level
         Default: 0
         Signal file: GamConfigDir/debug.gam
 device_max_results
-        When retrieving lists of ChromeOS/Mobile devices from API, how many should be retrieved in each chunk
+        When retrieving lists of ChromeOS/Mobile devices from API,
+        how many should be retrieved in each chunk
         Default: 100
         Range: 1 - 1000
         Environment variable: GAM_DEVICE_MAX_RESULTS
@@ -170,19 +187,23 @@ drive_dir
         Default: ~/Downloads
         Environment variable: GAMDRIVEDIR
 drive_max_results
-        When retrieving lists of Drive files/folders from API, how many should be retrieved in each chunk
+        When retrieving lists of Drive files/folders from API,
+        how many should be retrieved in each chunk
         Default: 1000
         Range: 1 - 1000
         Environment variable: GAM_DRIVE_MAX_RESULTS
 drive_v3_native_names
-        Enable/disable use of Drive API v3 native column names in all gam print/show commands related to Google Drive
+        Enable/disable use of Drive API v3 native column names
+        in all gam print/show commands related to Google Drive
         Default: True
 email_batch_size
-        When processing Gmail items in batches, how many should be processed in each batch
+        When processing Gmail items in batches,
+        how many should be processed in each batch
         Default: 100
         Range: 1 - 100
 event_max_results
-        When retrieving lists of Calendar events from API, how many should be retrieved in each chunk
+        When retrieving lists of Calendar events from API,
+        how many should be retrieved in each chunk
         Default: 250
         Range: 1 - 2500
 extra_args
@@ -194,23 +215,28 @@ inter_batch_wait
         Default: 0
         Range: 0 - 60
 member_max_results
-        When retrieving lists of Google Group members from API, how many should be retrieved in each chunk
+        When retrieving lists of Google Group members from API,
+        how many should be retrieved in each chunk
         Default: 200
         Range: 1 - 10000
 message_batch_size
-        When deleting or modifying Gmail messages, how many should be processed in each batch
+        When deleting or modifying Gmail messages,
+        how many should be processed in each batch
         Default: 1000
         Range: 1 - 1000
 message_max_results
-        When retrieving lists of Gmail messages from API, how many should be retrieved in each chunk
+        When retrieving lists of Gmail messages from API,
+        how many should be retrieved in each chunk
         Default: 1000
         Range: 1 - 10000
 never_time
-        The value to be substituted whenever a Google datetime variable has the value "1970-01-01T00:00:00.000Z"
+        The value to be substituted whenever a Google datetime variable
+        has the value "1970-01-01T00:00:00.000Z"
         Default: Never
 no_browser
-        If no_browser is True, GAM won't open a browser if todrive is set when creating CSV files
-        and GAM prints a link and waits for the verification code when oauth2.txt is being created
+        If no_browser is True, GAM won't open a browser if todrive is set
+        when creating CSV files and GAM prints a link and waits for
+        the verification code when oauth2.txt is being created
         Signal file: GamConfigDir/nobrowser.txt
 no_cache
         Disable GAM API caching
@@ -238,14 +264,12 @@ oauth2service_json
         Path to oauth2service.json
         Default: GamConfigDir/oauth2service.json
         Environment variable: OAUTHSERVICEFILE
-print_native_names
-        Enable/disable use of native column names in gam print groups/orgs
-        Default: True
 section
         Default section of gam.cfg.
         Default: DEFAULT
 show_convert_cr_nl
-        Convert carriage returns (CR) to '\r' and newlines (NL) to '\n' embedd in data fields when showing data
+        Convert carriage returns (CR) to '\r' and newlines (NL) to '\n' embedded
+        in data fields when showing data
         The commands gam show groups|messages|orgs|resources|sites|threads have an argument, convertcrnl,
         that can set this value to true to override show_convert_cr_nl = False
         Default: False
@@ -279,7 +303,8 @@ todrive_noemail
         Enable/disable sending an email when todrive is specified
         Default: True
 todrive_parent
-        Parent folder for CSV files when todrive is specified; can be id:<DriveFolderID> or <DriveFolderName>
+        Parent folder for CSV files when todrive is specified;
+        can be id:<DriveFolderID> or <DriveFolderName>
         Default: root
 todrive_timestamp
         Enable/disable adding a timestamp to the title of CSV files when todrive is specified
@@ -288,10 +313,15 @@ todrive_user
         Email address of user to receive CSV files when todrive is specified
         Default: '' which becomes admin user in oauth2.txt
 user_max_results
-        When retrieving lists of Users from API, how many should be retrieved in each chunk
+        When retrieving lists of Users from API,
+        how many should be retrieved in each chunk
         Default: 500
         Range: 1 - 500
         Environment variable: GAM_USER_MAX_RESULTS
+user_service_account_access_only
+        Used by consultants that do not have client access to client domains,
+        but only service account access to manage user content: files, messages, calendars.
+        Default: False
 ```
 This is sample output:
 ```
@@ -342,7 +372,6 @@ Section: DEFAULT
   num_threads = 5
   oauth2_txt = oauth2.txt ; /Users/admin/.gam/oauth2.txt
   oauth2service_json = oauth2service.json ; /Users/admin/.gam/oauth2service.json
-  print_native_names = true
   section =
   show_convert_cr_nl = false
   show_counts_min = 1
@@ -358,6 +387,7 @@ Section: DEFAULT
   todrive_timestamp = false
   todrive_user = ''
   user_max_results = 500
+  user_service_account_access_only = false
 ```
 If you (the administrator) run GAM and have multiple other users that also run GAM, you will make a gam.cfg for each user.
 To generate the initial gam.cfg for a user, log on as that user and execute the command: gam select default verify.
@@ -476,7 +506,6 @@ num_tbatch_threads = 2
 num_threads = 5
 oauth2_txt = oauth2.txt
 oauth2service_json = oauth2service.json
-print_native_names = true
 section =
 show_convert_cr_nl = false
 show_counts_min = 1
@@ -492,6 +521,7 @@ todrive_parent = root
 todrive_timestamp = false
 todrive_user = ''
 user_max_results = 500
+user_service_account_access_only = false
 
 [foo]
 domain = foo.com
