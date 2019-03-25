@@ -49,7 +49,7 @@ GAMFIGDIR does not have to be set unless you want a value other than ~/.gam for 
 ## Variables
 These are the gam.cfg variables; if GAM does not find a value for an environment variable, the default value is used.
 If a signal file is located, the associated variable is set True, otherwise False.
-(For debug.gam, debug_level is set to 4 if the file is located, otherwise 0.)
+(For debug.gam, debug_level is set to 1 if the file is located, otherwise 0.)
 ```
 activity_max_results
         When retrieving lists of Google Drive activities from API,
@@ -123,7 +123,7 @@ csv_input_column_delimiter
         Default: ','
 csv_input_quote_char
         A one-character string used to quote fields containing special characters,
-        such as the csv_input_column_delimiter or csv_input_quote_char, or new-line characters.
+        such as the csv_input_column_delimiter or csv_input_quote_char, or newline characters.
         This is typically used when reading CSV files produced by gam print formatjson
         where csv_output_quote_char was set to a value other than double quote.
         Defaults: '"'
