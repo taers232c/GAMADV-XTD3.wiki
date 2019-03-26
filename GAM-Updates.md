@@ -1,3 +1,7 @@
+### 4.65.83
+
+Fixed bug in `gam report` where `maxactivities` argument was flagged as Invalid Argument.
+
 ### 4.65.82
 
 Code and documentation cleanup.
