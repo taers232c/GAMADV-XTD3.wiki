@@ -96,6 +96,7 @@
         (whocanaddreferences all_members|owners_and_managers|managers_only|owners_only|none)|
         (whocanmarkfavoritereplyonowntopic all_members|owners_and_managers|managers_only|owners_only|none)
 <GroupAttribute> ::=
+        (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])|
         <GroupSettingsAttribute>|
         <GroupWhoCanDiscoverGroupAttribute>|
         <GroupWhoCanAssistContentAttribute>|

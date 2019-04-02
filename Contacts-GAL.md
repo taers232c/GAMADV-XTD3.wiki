@@ -46,7 +46,7 @@
         (im clear|(work|home|other|<String> aim|gtalk|icq|jabber|msn|net_meeting|qq|skype|yahoo <String> notprimary|primary))|
         (initials <String>)|
         (jot clear|(work|home|other|keywords|user> <String>))|
-        (json [charset <Charset>] <JSONData>)|
+        (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])|
         (language <Language>)|
         (location <String>)|
         (maidenname <String>)|

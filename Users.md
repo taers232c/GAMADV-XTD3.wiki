@@ -76,6 +76,7 @@
         (gender clear|(female|male|unknown|(other <String>) [addressmeas <String>]))|
         (im clear|(type home|other|work|(custom <String>) protocol aim|gtalk|icq|jabber|msn|net_meeting|qq|skype|yahoo|(custom_protocol <String>) <String> [notprimary|primary]))|
         (ipwhitelisted <Boolean>)|
+        (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])|
         (keyword clear|(mission|occupation|outlook|(custom <string>) <String>))|
         (language clear|<LanguageList>)|
         (lastname|familyname <String>)|
