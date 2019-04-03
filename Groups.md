@@ -5,6 +5,7 @@
 - [Collaborative Inbox](#collaborative-inbox)
 - [Definitions](#definitions)
 - [Manage groups](#manage-groups)
+- [Update a group's settings with JSON data](#update-a-groups-settings-with-JSON-data)
 - [Display information about individual groups](#display-information-about-individual-groups)
 - [Display information about multiple groups](#display-information-about-multiple-groups)
 
@@ -179,10 +180,30 @@ The `copyfrom <GroupItem>` allows copying of group attributes from one group to 
 The following attributes are not copied: name, description, email, admincreated, aliases, noneditablealiases.
 Any `<GroupAttribute>` specified will override the copied attributes.
 
-Setting the `collaborative` attribute value assigns that value to the following attributes:
-`whocanaddreferences`, `whocanassigntopics`, `whocanenterfreeformtags`, `whocanmarkduplicate`,
-`whocanmarkfavoritereplyonanytopic`, `whocanmarkfavoritereplyonowntopic`, `whocanmarknoresponseneeded`,
-`whocanmodifytagsandcategories`, `whocantaketopics`, `whocanunassigntopic`, `whocanunmarkfavoritereplyonanytopic`.
+## Update a group's settings with JSON data
+You can save group settings in JSON format which can simplify updating multiple settings. Suppose you have
+a set of test groups that you will use to experiment with the new group settings coming in May 2019. You
+want to backup the current settings so you can restore them later after your experiments.
+
+Backup the current settings.
+```
+$ gam redirect csv ./groups.csv print groups query "name:test*" settings formatjson quotechar "'"
+Getting all Groups that match query (query="name:test*"), may take some time on a large G Suite Account...
+Got 4 Groups: testgroup1@domain.com - testgroup4@domain.com
+Getting Group Settings for testgroup1@domain.com (1/4)
+Getting Group Settings for testgroup2@domain.com (2/4)
+Getting Group Settings for testgroup3@domain.com (3/4)
+Getting Group Settings for testgroup4@domain.com (4/4)
+```
+Perform your experients and then restore the original settings.
+```
+$ gam csv ./groups.csv quotechar "'" gam update group ~email json ~JSON-settings
+Using 4 processes...
+Group: testgroup1@domain.com, Updated
+Group: testgroup2@domain.com, Updated
+Group: testgroup3@domain.com, Updated
+Group: testgroup4@domain.com, Updated
+```
 
 ## Display information about individual groups
 This command displays information as an indented list of keys and values.
