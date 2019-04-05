@@ -238,6 +238,16 @@ User: user@domain.com
     type: mobile
       value: 510-555-1214
 ```
+If you want to update a group of user's work phone number, follow this process.
+
+Backup the current settings.
+```
+$ gam redirect csv ./phones.csv group group@domain.com print users phones formatjson quotechar "'"
+```
+Edit phones.csv and change the work number; update.
+```
+$ gam csv ./phones.csv quotechar "'" gam update user ~primaryEmail json ~JSON
+```
 ## Update a user's OU based on group membership
 This option would typically be used when an external service creates a Google user and assigns it to a group but does not place it in an OU.
 You provide a CSV file that associates OU paths with group email addresses:
