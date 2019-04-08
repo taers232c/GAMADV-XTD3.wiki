@@ -82,8 +82,6 @@
  * [Users - Gmail - S/MIME](Users-Gmail-S-MIME)
  * [Users - Gmail - SendAs/Signature/Vacation](Users-Gmail-Send-As-Signature-Vacation)
  * [Users - Gmail - Settings](Users-Gmail-Settings)
- * [Users - Google+ - Profile](Users-Google-Profile)
- * [Users - Google+ - Transfer](Users-Google-Transfer)
  * [Users - Groups](Users-Groups)
  * [Users - Licenses](Users-Licenses)
  * [Users - Photo](Users-Photo)
