@@ -43,14 +43,19 @@ this capability in Admin Console/Apps/G Suite/Gmail/Advanced settings/End User A
 
 ## Display sendas
 ```
-gam <UserTypeEntity> show sendas [compact|format|html]
 gam <UserTypeEntity> info sendas <EmailAddressEntity> [compact|format|html]
-gam <UserTypeEntity> print sendas [todrive <ToDriveAttribute>*]
+gam <UserTypeEntity> show sendas [compact|format|html]
 ```
+Gam displays the information as an indented list of keys and values.
+
 These are the output formatting options:
 * `compact` - Escape carriage returns as \r and newlines as \n in original HTML; this format produces output that can be used as input to Gam
 * `format` - Strip HTML keywords leaving basic printable information
 * `html` - Show original HTML; this is the default option; the output is human readable but cannot be used an input to Gam
+```
+gam <UserTypeEntity> print sendas [todrive <ToDriveAttribute>*]
+```
+Gam displays the information in CSV form.
 
 ## Manage signature
 ```
@@ -61,10 +66,16 @@ gam <UserTypeEntity> signature|sig <String>|(file <FileName> [charset <Charset>]
 ```
 gam <UserTypeEntity> show signature|sig [compact|format|html] [primary]
 ```
+Gam displays the information as an indented list of keys and values.
+
 These are the output formatting options:
 * `compact` - Escape carriage returns as \r and newlines as \n in original HTML; this format produces output that can be used as input to Gam
 * `format` - Strip HTML keywords leaving basic printable information
 * `html` - Show original HTML; this is the default option; the output is human readable but cannot be used an input to Gam
+```
+gam <UserTypeEntity> print signature [todrive <ToDriveAttribute>*]
+```
+Gam displays the information in CSV form.
 
 ## Manage vacation
 ```
@@ -74,11 +85,18 @@ gam <UserTypeEntity> vacation <Boolean> subject <String> [message <String>|(file
 ## Display vacation
 ```
 gam <UserTypeEntity> show vacation [compact|format|html] [enabledonly]
-gam <UserTypeEntity> print vacation [enabledonly] [todrive <ToDriveAttribute>*]
 ```
+Gam displays the information as an indented list of keys and values.
+
 These are the output formatting options:
 * `compact` - Escape carriage returns as \r and newlines as \n in original HTML; this format produces output that can be used as input to Gam
 * `format` - Strip HTML keywords leaving basic printable information
 * `html` - Show original HTML; this is the default option; the output is human readable but cannot be used an input to Gam
+
+* `enabledonly` - Do not display users with vacation autoreply disabled.
+```
+gam <UserTypeEntity> print vacation [enabledonly] [todrive <ToDriveAttribute>*]
+```
+Gam displays the information in CSV form.
 
 * `enabledonly` - Do not display users with vacation autoreply disabled.
