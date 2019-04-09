@@ -43,7 +43,6 @@
 * [Group Membership](Group-Membership)
 * [Licenses](Licenses)
 * [Mobile Devices](Mobile-Devices)
-* [Notifications](Notifications)
 * [Organizational Units](Organizational-Units)
 * [Print Jobs](Print-Jobs)
 * [Printers](Printers)
