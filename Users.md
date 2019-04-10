@@ -302,14 +302,17 @@ gam <UserTypeEntity> unsuspend users
 ## Display information about users
 This command displays information about a single user.
 ```
-gam info user [<UserItem>] [quick] [noaliases] [nogroups] [nolicenses|nolicences] [noschemas] [schemas|custom <SchemaNameList>]
+gam info user [<UserItem>] [quick] [noaliases] [nogroups] [nolicenses|nolicences]
+        [noschemas|(schemas|custom <SchemaNameList>)|(customschemas <SchemaNameList>)]
         [userview] <UserFieldName>* [fields <UserFieldNameList>] [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
 ```
 These commands display information about multiple users.
 ```
-gam info users <UserTypeEntity> [quick] [noaliases] [nogroups] [nolicenses|nolicences] [noschemas] [schemas|custom <SchemaNameList>]
+gam info users <UserTypeEntity> [quick] [noaliases] [nogroups] [nolicenses|nolicences]
+        [noschemas|(schemas|custom <SchemaNameList>)|(customschemas <SchemaNameList>)]
         [userview] <UserFieldName>* [fields <UserFieldNameList>] [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
-gam <UserTypeEntity> info users [quick] [noaliases] [nogroups] [nolicenses|nolicences] [noschemas] [schemas|custom <SchemaNameList>]
+gam <UserTypeEntity> info users [quick] [noaliases] [nogroups] [nolicenses|nolicences]
+        [noschemas|(schemas|custom <SchemaNameList>)|(customschemas <SchemaNameList>)]
         [userview] <UserFieldName>* [fields <UserFieldNameList>] [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
 ```
 By default, Gam makes additional API calls for each user to get more information; you can selectively eliminate these calls to improve performance.
@@ -330,6 +333,7 @@ By default, Gam displays fields that only an adminstrator can view.
 
 By default, Gam displays all fields for a user.
 * `<UserFieldName>* [fields <UserFieldNameList>]` - Only display selected fields.
+* `customschemas <SchemaNameList>` - Display selected list of schemas
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
