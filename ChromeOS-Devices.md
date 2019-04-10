@@ -186,7 +186,7 @@ Use these options to select CrOS devices; if none are chosen, all CrOS devices i
 
 Use the `querytime.* <Time>` option to allow times, usually relative, to be substituted into the `query <QueryCrOS>` and `queries <QueryCrOSList>` options.
 The `querytime.* <Time>` value replaces the string `#querytime.*#` in any queries.
-The characters following `filtertime` can be any combination of lowercase letters and numbers.
+The characters following `querytime` can be any combination of lowercase letters and numbers.
 
 ### Print a header row and fields for specified CrOS devices.
 ```
