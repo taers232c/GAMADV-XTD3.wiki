@@ -6,8 +6,8 @@
 - [Display file revisions](#display-file-revisions)
 
 ## API documentation
-* https://developers.google.com/drive/v3/reference/revisions
-* https://developers.google.com/drive/v3/web/search-parameters
+* https://developers.google.com/drive/api/v3/reference/revisions
+* https://developers.google.com/drive/api/v3/search-files
 
 ## Definitions
 [Drive File Selection](Drive-File-Selection)

@@ -9,14 +9,13 @@
 - [Display Team Drive access](#display-team-drive-access)
 
 ## API documentation
-* https://developers.google.com/drive/v3/reference/files
-* https://developers.google.com/drive/v3/web/manage-teamdrives#managing_team_drives_for_domain_administrators
-* https://developers.google.com/drive/v3/reference/teamdrives/list
-* https://developers.google.com/drive/v3/web/search-parameters#team_drive_fields
+* https://developers.google.com/drive/api/v3/reference/files
+* https://developers.google.com/drive/api/v3/reference/teamdrives/list
+* https://developers.google.com/drive/api/v3/search-parameters
 
 ## Definitions
 ```
-<QueryTeamDrive> ::= <String> See: https://developers.google.com/drive/v3/web/search-parameters#team_drive_fields
+<QueryTeamDrive> ::= <String> See: https://developers.google.com/drive/api/v3/search-parameters
 <TeamDriveACLRole> ::= commenter|contentmanager|fileorganizer|organizer|reader|writer
 <TeamDriveID> ::= <String>
 <TeamDriveName> ::= <String>

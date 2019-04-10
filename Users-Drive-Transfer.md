@@ -8,8 +8,8 @@
 - [Display data transfers](#display-data-transfers)
 
 ## API documentation
-* https://developers.google.com/drive/v3/reference/files
-* https://developers.google.com/drive/v3/web/search-parameters
+* https://developers.google.com/drive/api/v3/reference/files
+* https://developers.google.com/drive/api/v3/search-files
 * https://developers.google.com/admin-sdk/data-transfer/v1/reference/transfers
 
 ## Definitions

@@ -6,8 +6,8 @@
 - [Display drive settings](#display-drive-settings)
 
 ## API documentation
-* https://developers.google.com/drive/v3/reference/files
-* https://developers.google.com/drive/v3/web/search-parameters
+* https://developers.google.com/drive/api/v3/reference/files
+* https://developers.google.com/drive/api/v3/search-files
 * https://developers.google.com/drive/activity/v1/reference/activities/list
 * https://developers.google.com/drive/activity/v2/reference/rest/v2/activity/query
 

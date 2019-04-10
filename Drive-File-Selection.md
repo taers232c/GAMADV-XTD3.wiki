@@ -27,7 +27,7 @@
 <DriveFolderIDList> ::= "<DriveFolderID>(,<DriveFolderID>)*"
 <DriveFolderName> ::= <String>
 <DriveRoot> ::= root | mydrive
-<QueryDriveFile> :: = <String> See: https://developers.google.com/drive/v3/web/search-parameters
+<QueryDriveFile> :: = <String> See: https://developers.google.com/drive/api/v3/search-files
 <TeamDriveID> ::= <String>
 <TeamDriveName> ::= <String>
 
@@ -106,7 +106,7 @@ gam user testuser show fileinfo anydrivefilename:"Test File"
 ## Select file by query
 You can use a query to find a file ID.
 
-See: [Drive Query](https://developers.google.com/drive/v3/web/search-parameters)
+See: [Drive Query](https://developers.google.com/drive/api/v3/search-files)
 ```
 <DriveFileQueryEntity> ::= 
         (query <QueryDriveFile>) | (query:<QueryDriveFile>)
@@ -190,7 +190,7 @@ gam user testuser show fileinfo teamdrive "Team Drive 1"  teamdrivefilename "Tes
 ## Select Team Drive file by query
 You can use a query to find a file ID. You perform the query on all Team Drives or a specific Team Drive.
 
-See: [Drive Query](https://developers.google.com/drive/v3/web/search-parameters)
+See: [Drive Query](https://developers.google.com/drive/api/v3/search-files)
 ```
 <TeamDriveFileQueryEntity> ::=
         (teamdrivequery <QueryDriveFile>) | (teamdrivequery:<QueryDriveFile>)
