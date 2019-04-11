@@ -8,6 +8,7 @@
 - [Update a group's settings with JSON data](#update-a-groups-settings-with-JSON-data)
 - [Display information about individual groups](#display-information-about-individual-groups)
 - [Display information about multiple groups](#display-information-about-multiple-groups)
+- [Display a group and its parents](#Display-a-group-and-its-parents)
 
 ## API documentation
 * https://developers.google.com/admin-sdk/directory/v1/reference/groups
@@ -296,3 +297,9 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
+## Display a group and its parents
+Display an indented list of a group and its parents.
+```
+gam show grouptree <GroupEntity>` 
+```
