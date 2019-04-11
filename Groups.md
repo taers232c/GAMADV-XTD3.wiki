@@ -299,7 +299,11 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
 ## Display a group and its parents
-Display an indented list of a group and its parents.
+Display a group and its parents in CSV format.
+```
+gam print grouptree <GroupEntity> [todrive <ToDriveAttribute>*]
+```
+Display a group and its parents in an indented list.
 ```
 gam show grouptree <GroupEntity>
 ```
