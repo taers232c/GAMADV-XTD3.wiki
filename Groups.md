@@ -301,5 +301,5 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Display a group and its parents
 Display an indented list of a group and its parents.
 ```
-gam show grouptree <GroupEntity>` 
+gam show grouptree <GroupEntity>
 ```
