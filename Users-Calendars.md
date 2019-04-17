@@ -5,7 +5,7 @@
 - [Calendar selection](#calendar-selection)
 - [Display basic calendar settings](#display-basic-calendar-settings)
 - [Manage calendars](#manage-calendars)
-- [Display calendar information](#display-calendar-information)
+- [Display calendar lists](#display-calendar-lists)
 
 ## API documentation
 * https://developers.google.com/google-apps/calendar/v3/reference/calendars
@@ -88,13 +88,13 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 gam <UserTypeEntity> create calendar <CalendarSettings>
 gam <UserTypeEntity> modify calendars <UserCalendarEntity> <CalendarSettings>
 gam <UserTypeEntity> remove calendars <UserCalendarEntity>
-```
-## Display calendar information
-```
 gam <UserTypeEntity> info calendars <UserCalendarEntity> [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
+
+## Display calendar lists
+### Display as an indented list of keys and values.
 ```
 gam <UserTypeEntity> show calendars [permissions]
          [primary] <CalendarSelectProperty>* [noprimary] [nogroups] [noresources] [nosystem] [otherusers]
@@ -115,6 +115,8 @@ By default, information for all visible, non-deleted calendars is shown.
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
+
+### Display as a CSV file.
 ```
 gam <UserTypeEntity> print calendars <UserCalendarEntity> [todrive <ToDriveAttribute>*] [permissions]
          [primary] <CalendarSelectProperty>* [noprimary] [nogroups] [noresources] [nosystem] [otherusers]

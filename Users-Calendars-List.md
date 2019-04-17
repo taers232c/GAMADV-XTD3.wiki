@@ -99,6 +99,7 @@ An advisor wants to monitor the course calendars for a student.
 gam user advisor@domain.com add calendars courses_with_student student@domain.com
 ```
 ## Display calendar lists
+### Display as an indented list of keys and values.
 ```
 gam <UserTypeEntity> show calendars [permissions]
          [primary] <CalendarSelectProperty>* [noprimary] [nogroups] [noresources] [nosystem] [otherusers]
@@ -119,6 +120,8 @@ By default, information for all visible, non-deleted calendars is shown.
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
+
+### Display as a CSV file.
 ```
 gam <UserTypeEntity> print calendars <UserCalendarEntity> [todrive <ToDriveAttribute>*] [permissions]
          [primary] <CalendarSelectProperty>* [noprimary] [nogroups] [noresources] [nosystem] [otherusers]
