@@ -44,7 +44,7 @@
         (resource <ResourceID>)|
         (resources <ResourceIDList>)|
         ((calendars <CalendarList>) | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>)|
-        <CalendarSelectProperty>+
+        <CalendarSelectProperty>*
 
 <CalendarSettings> ::=
         (description <String>)|
@@ -92,14 +92,46 @@ gam <UserTypeEntity> remove calendars <UserCalendarEntity>
 ## Display calendar information
 ```
 gam <UserTypeEntity> info calendars <UserCalendarEntity> [formatjson]
-gam <UserTypeEntity> show calendars <UserCalendarEntity> [permissions] [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam <UserTypeEntity> print calendars <UserCalendarEntity> [todrive <ToDriveAttribute>*] [permissions]
-        [formatjson] [delimiter <Character>] [quotechar <Character>]
+gam <UserTypeEntity> show calendars [permissions]
+         [primary] <CalendarSelectProperty>* [noprimary] [nogroups] [noresources] [nosystem] [otherusers]
+         [formatjson]
 ```
+By default, information for all visible, non-deleted calendars is shown.
+* `primary` - Limits the selection to the user's primary calendar
+* `minaccessrole <CalendarACLRole>`- Limits the selection to those calendars where the user's role is at least `<CalendarACLRole>`
+* `showdeleted` - Adds deleted calendars to the selection
+* `showhidden` - Adds hidden calendars to the selection
+* `noprimary` - Do not display the users's primary calendar
+* `nogroups` - Do not display group calendars, email address ends in "@group.calendar.google.com"
+* `noresources` - Do not display resource calendars, email address ends in "@resource.calendar.google.com"
+* `nosystem` - Do not display system calendars, email address ends in "@group.v.calendar.google.com"
+* `otherusers` - Limits the selection to other user's calendars, equivalent to: `noprimary nogroups noresources nosystem`
+
+* `permissions` adds permission information for user owned calendars to the output.
+
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+```
+gam <UserTypeEntity> print calendars <UserCalendarEntity> [todrive <ToDriveAttribute>*] [permissions]
+         [primary] <CalendarSelectProperty>* [noprimary] [nogroups] [noresources] [nosystem] [otherusers]
+         [formatjson] [delimiter <Character>] [quotechar <Character>]
+```
+By default, information for all visible, non-deleted calendars is shown.
+* `permissions` adds permission information for user owned calendars to the output.
+* `primary` - Limits the selection to the user's primary calendar
+* `minaccessrole <CalendarACLRole>`- Limits the selection to those calendars where the user's role is at least `<CalendarACLRole>`
+* `showdeleted` - Adds deleted calendars to the selection
+* `showhidden` - Adds hidden calendars to the selection
+* `noprimary` - Do not display the users's primary calendar
+* `nogroups` - Do not display group calendars, email address ends in "@group.calendar.google.com"
+* `noresources` - Do not display resource calendars, email address ends in "@resource.calendar.google.com"
+* `nosystem` - Do not display system calendars, email address ends in "@group.v.calendar.google.com"
+* `otherusers` - Limits the selection to other user's calendars, equivalent to: `noprimary nogroups noresources nosystem`
+
 By default, list items are separated by the `csv_output_field_delimiter' from `gam.cfg`.
 * `delimiter <Character>` - Separate list items with `<Character>`
 

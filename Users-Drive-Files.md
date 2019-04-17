@@ -585,10 +585,12 @@ Print or show file counts by MIME type and/or file name.
 ```
 gam <UserTypeEntity> show filecounts [corpora <CorporaAttribute>] [anyowner|(showownedby any|me|others)]
         [query <QueryDriveFile>] [fullquery <QueryDriveFile>] [<DriveFileQueryShortcut>] [select <TeamDriveEntity>]
+        (querytime.* <Time>)*
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>] [filenamematchpattern <RegularExpression>]
         (<PermissionMatch>)* [<PermissionMatchMode>] [<PermissionMatchAction>]
 gam <UserTypeEntity> print filecounts [todrive <ToDriveAttribute>*] [corpora <CorporaAttribute>] [anyowner|(showownedby any|me|others)]
         [query <QueryDriveFile>] [fullquery <QueryDriveFile>] [<DriveFileQueryShortcut>] [select <TeamDriveEntity>]
+        (querytime.* <Time>)*
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>] [filenamematchpattern <RegularExpression>]
         (<PermissionMatch>)* [<PermissionMatchMode>] [<PermissionMatchAction>]
 ```
@@ -599,6 +601,11 @@ gam <UserTypeEntity> print filecounts [todrive <ToDriveAttribute>*] [corpora <Co
 By default, print/show filecounts starts with a query of "'me' in owners".
 * `query "xxx"` - " and xxx" is appended to the current query; you can repeat the query argument to build up a longer query.
 * `fullquery "xxx"` - the query is set to "xxx" eliminating the initial "'me' in owners".
+
+Use the `querytime.* <Time>` option to allow times, usually relative, to be substituted into the `query <QueryDriveFile>` option.
+The `querytime.* <Time>` value replaces the string `#querytime.*#` in any queries.
+The characters following `querytime` can be any combination of lowercase letters and numbers. This is most useful in scripts
+where you can specify a relative date without having to change the script.
 
 By default, all types of files and folders are displayed. You can specify a list of MIME types to display or a list of MIME types to suppress.
 * `showmimetype <MimeTypeList>` - Display files and folders with the specified MIME types.
@@ -616,6 +623,7 @@ Display a list of file/folder details in CSV format.
 gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*] [corpora <CorporaAttribute>] [anyowner|(showownedby any|me|others)]
         [((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>) |
           (select <DriveFileEntityListTree> [selectsubquery <QueryDriveFile>] [depth <Number>] [showparent])]
+        (querytime.* <Time>)* [maxfiles <Integer>]
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>] [filenamematchpattern <RegularExpression>]
         (<PermissionMatch>)* [<PermissionMatchMode>] [<PermissionMatchAction>]
         [filepath|fullpath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
@@ -636,6 +644,14 @@ You can specify a query to select a subset of files/folders. By default, print f
 * `query "xxx"` - " and xxx" is appended to the current query; you can repeat the query argument to build up a longer query.
 * `fullquery "xxx"` - the query is set to "xxx" eliminating the initial "'me' in owners".
 * `<DriveFileQueryShortcut>` - predefined queries
+
+Use the `querytime.* <Time>` option to allow times, usually relative, to be substituted into the `query <QueryDriveFile>` option.
+The `querytime.* <Time>` value replaces the string `#querytime.*#` in any queries.
+The characters following `querytime` can be any combination of lowercase letters and numbers. This is most useful in scripts
+where you can specify a relative date without having to change the script.
+
+You can limit the number of files listed with the `maxfiles <Integer>` option. This would typically be used with `orderby` to
+get the oldest/newest files.
 
 These options can be used instead of the query options to select a specific folder to display.
 * `select <DriveFileEntityListTree>` - All files in the selected folder and below are shown.
@@ -701,9 +717,17 @@ List all files/folders owned by the user that begin with the word 'Test':
 ```
 gam user testuser print filelist query "title contains 'Test'"
 ```
-List all files/folders owned by any user that are starred and have been modified since a given date.
+List all files/folders owned by any user that are starred and have been modified in the last year:
 ```
-gam user testuser print filelist fullquery "starred = true and modifiedDate >= '2016-10-15T00:00:00Z'"
+gam user testuser print filelist fullquery "starred = true and modifiedTime >= '#querytimelastyear#'" querytimelastyear -1y
+```
+List the file with the most recent modification date:
+```
+gam user testuser print filelist orderby modifiedtime descending maxfile 1
+```
+List the file with the oldest modification date:
+```
+gam user testuser print filelist orderby modifiedtime ascending maxfile 1
 ```
 List all files/folders without a parent, owned by anyone, do not show their descendants:
 ```

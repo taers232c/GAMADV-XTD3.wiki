@@ -52,7 +52,7 @@
         (resource <ResourceID>)|
         (resources <ResourceIDList>)|
         ((calendars <CalendarList>) | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>)|
-        <CalendarSelectProperty>+
+        <CalendarSelectProperty>*
 
 <CalendarColorIndex> ::= <Number in range 1-24>
 
@@ -100,14 +100,47 @@ gam user advisor@domain.com add calendars courses_with_student student@domain.co
 ```
 ## Display calendar lists
 ```
-gam <UserTypeEntity> info calendars <UserCalendarEntity>
-gam <UserTypeEntity> show calendars <UserCalendarEntity> [permissions]
-gam <UserTypeEntity> print calendars <UserCalendarEntity> [todrive <ToDriveAttribute>*] [permissions]
+gam <UserTypeEntity> show calendars [permissions]
+         [primary] <CalendarSelectProperty>* [noprimary] [nogroups] [noresources] [nosystem] [otherusers]
+         [formatjson]
 ```
 By default, information for all visible, non-deleted calendars is shown.
-* `primary` limits the selection to the user's primary calendar.
-* `minaccessrole <CalendarACLRole>` limits the selection to those calendars where the user's role is at least `<CalendarACLRole>`.
-* `showdeleted` adds deleted calendars to the selection.
-* `showhidden` adds hidden calendars to the selection.
+* `primary` - Limits the selection to the user's primary calendar
+* `minaccessrole <CalendarACLRole>`- Limits the selection to those calendars where the user's role is at least `<CalendarACLRole>`
+* `showdeleted` - Adds deleted calendars to the selection
+* `showhidden` - Adds hidden calendars to the selection
+* `noprimary` - Do not display the users's primary calendar
+* `nogroups` - Do not display group calendars, email address ends in "@group.calendar.google.com"
+* `noresources` - Do not display resource calendars, email address ends in "@resource.calendar.google.com"
+* `nosystem` - Do not display system calendars, email address ends in "@group.v.calendar.google.com"
+* `otherusers` - Limits the selection to other user's calendars, equivalent to: `noprimary nogroups noresources nosystem`
 
 * `permissions` adds permission information for user owned calendars to the output.
+
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+```
+gam <UserTypeEntity> print calendars <UserCalendarEntity> [todrive <ToDriveAttribute>*] [permissions]
+         [primary] <CalendarSelectProperty>* [noprimary] [nogroups] [noresources] [nosystem] [otherusers]
+         [formatjson] [delimiter <Character>] [quotechar <Character>]
+```
+By default, information for all visible, non-deleted calendars is shown.
+* `permissions` adds permission information for user owned calendars to the output.
+* `primary` - Limits the selection to the user's primary calendar
+* `minaccessrole <CalendarACLRole>`- Limits the selection to those calendars where the user's role is at least `<CalendarACLRole>`
+* `showdeleted` - Adds deleted calendars to the selection
+* `showhidden` - Adds hidden calendars to the selection
+* `noprimary` - Do not display the users's primary calendar
+* `nogroups` - Do not display group calendars, email address ends in "@group.calendar.google.com"
+* `noresources` - Do not display resource calendars, email address ends in "@resource.calendar.google.com"
+* `nosystem` - Do not display system calendars, email address ends in "@group.v.calendar.google.com"
+* `otherusers` - Limits the selection to other user's calendars, equivalent to: `noprimary nogroups noresources nosystem`
+
+By default, list items are separated by the `csv_output_field_delimiter' from `gam.cfg`.
+* `delimiter <Character>` - Separate list items with `<Character>`
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
