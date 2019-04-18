@@ -102,7 +102,7 @@ gam user advisor@domain.com add calendars courses_with_student student@domain.co
 ### Display as an indented list of keys and values.
 ```
 gam <UserTypeEntity> show calendars [permissions]
-         [primary] <CalendarSelectProperty>* [noprimary] [nogroups] [noresources] [nosystem] [otherusers]
+         [primary] <CalendarSelectProperty>* [noprimary] [nogroups] [noresources] [nosystem] [nousers]
          [formatjson]
 ```
 By default, information for all visible, non-deleted calendars is shown.
@@ -114,7 +114,7 @@ By default, information for all visible, non-deleted calendars is shown.
 * `nogroups` - Do not display group calendars, email address ends in "@group.calendar.google.com"
 * `noresources` - Do not display resource calendars, email address ends in "@resource.calendar.google.com"
 * `nosystem` - Do not display system calendars, email address ends in "@group.v.calendar.google.com"
-* `otherusers` - Limits the selection to other user's calendars, equivalent to: `noprimary nogroups noresources nosystem`
+* `nousers` - Do not display users calendars, email address ends in `domain` value from `gam.cfg`.
 
 * `permissions` adds permission information for user owned calendars to the output.
 
@@ -124,7 +124,7 @@ By default, Gam displays the information as an indented list of keys and values.
 ### Display as a CSV file.
 ```
 gam <UserTypeEntity> print calendars <UserCalendarEntity> [todrive <ToDriveAttribute>*] [permissions]
-         [primary] <CalendarSelectProperty>* [noprimary] [nogroups] [noresources] [nosystem] [otherusers]
+         [primary] <CalendarSelectProperty>* [noprimary] [nogroups] [noresources] [nosystem] [nousers]
          [formatjson] [delimiter <Character>] [quotechar <Character>]
 ```
 By default, information for all visible, non-deleted calendars is shown.
@@ -137,7 +137,7 @@ By default, information for all visible, non-deleted calendars is shown.
 * `nogroups` - Do not display group calendars, email address ends in "@group.calendar.google.com"
 * `noresources` - Do not display resource calendars, email address ends in "@resource.calendar.google.com"
 * `nosystem` - Do not display system calendars, email address ends in "@group.v.calendar.google.com"
-* `otherusers` - Limits the selection to other user's calendars, equivalent to: `noprimary nogroups noresources nosystem`
+* `nousers` - Do not display users calendars, email address ends in `domain` value from `gam.cfg`.
 
 By default, list items are separated by the `csv_output_field_delimiter' from `gam.cfg`.
 * `delimiter <Character>` - Separate list items with `<Character>`
