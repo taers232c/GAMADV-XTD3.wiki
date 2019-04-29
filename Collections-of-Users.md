@@ -21,6 +21,7 @@
         (all users)|
         (user <UserItem>)|
         (users <UserList>)|
+        (domains|domains_ns|domains_susp <DomainNameListList>)|
         (group|group_ns|group_susp <GroupItem>)|
         (groups|groups_ns|groups_susp <GroupList>)|
         (group_users|group_users_ns|group_users_susp <GroupList> [members] [managers] [owners] [primarydomain] [domains <DomainNameList>] [recursive] end)|
@@ -61,6 +62,12 @@ Use these options to select users for GAM commands.
 ### A list of Users
 * `users <UserList>`
 
+### Users in the domains `<DomainNameList>`
+* `domains|domains_ns|domains_susp <DomainNameList>`
+    * `domains` - All users
+    * `domains_ns` - Non-suspended users
+    * `domains_susp` - Suspended users
+
 ### Users directly in the group `<GroupItem>`
 * `group|group_ns|group_susp <GroupItem>`
     * `group` - All user members
@@ -68,10 +75,10 @@ Use these options to select users for GAM commands.
     * `group_susp` - Suspended user members
 
 ### Users directly in the groups `<GroupList>`
-* `groups|groups_ns <GroupList>`
-    * `group` - All user members
-    * `group_ns` - Non-suspended user members
-    * `group_susp` - Suspended user members
+* `groups|groups_ns|groups_susp <GroupList>`
+    * `groups` - All user members
+    * `groups_ns` - Non-suspended user members
+    * `groups_susp` - Suspended user members
 
 ### Selected Users from Groups
 * `group_users|group_users_ns|group_users_susp <GroupList> [members] [managers] [owners] [primarydomain] [domains <DomainNameList>] [recursive] end`

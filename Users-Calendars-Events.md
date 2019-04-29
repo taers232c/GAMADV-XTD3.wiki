@@ -6,6 +6,7 @@
 - [Calendar selection](#calendar-selection)
 - [Event selection](#event-selection)
 - [Add, import and update calendar events](#add-import-and-update-calendar-events)
+- [Specify calendar attendees with JSON data](#specify-calendar-attendees-with-JSON-data)
 - [Delete selected calendar events](#delete-selected-calendar-events)
 - [Delete all calendar events](#delete-all-calendar-events)
 - [Move calendar events to another calendar](#move-calendar-events-to-another-calendar)
@@ -180,6 +181,7 @@
         (anyonecanaddself [<Boolean>])|
         (attachment <String> <URL>)|
         (attendee <EmailAddress>)|
+        (attendeestatus [optional] [accepted|declined|needsaction|tentative] <EmailAddress>)|
         available|
         (colorindex|colorid <EventColorIndex>))|
         (description <String>)|
@@ -189,6 +191,7 @@
         (guestscanmodify <Boolean>)|
         (guestscanseeotherguests <Boolean>)|
         guestscantseeotherguests|
+        (jsonattendees [charset <Charset>] <JSONData>)|(jsonattendees file <FileName> [charset <Charset>])|
         (location <String>)|
         (noreminders|(reminder email|popup|sms <Number>))|
         (optionalattendee <EmailAddress>)|
@@ -209,7 +212,7 @@
 
 <EventCreateAttribute> ::=
         <EventAttribute>|
-        notifyattendees|(sendnotifications <Boolean>)
+        notifyattendees|(sendnotifications <Boolean>)|(sendupdates all|externalonly|none)
 
 <EventImportAttribute> ::=
         <EventAttribute>|
@@ -218,7 +221,7 @@
 
 <EventUpdateAttribute> ::=
         <EventAttribute>|
-        notifyattendees|(sendnotifications <Boolean>)|
+        notifyattendees|(sendnotifications <Boolean>)|(sendupdates all|externalonly|none)|
         clearattachments|
         (clearprivateproperty <PropertyKey>)|
         (clearsharedproperty <PropertyKey>)
@@ -235,6 +238,11 @@ The following attributes are equivalent:
 * `guestscantinviteothers` = `guestscaninviteothers False`
 * `guestscantseeothers` = `guestscanseeotherguests False`
 * `tentative` = `status tentative`
+
+The following attributes are equivalent:
+* `notifyattendees` - `sendupdates all`
+* `sendnotifications false` - `sendupdates none`
+* `sendnotifications true` - `sendupdates all`
 
 ## Calendar selection
 These are the possible values for `<UserCalendarEntity>`.
@@ -301,12 +309,92 @@ gam <UserTypeEntity> update events <UserCalendarEntity> <EventEntity> <EventUpda
 You can specify multiple attachments; `<String>` is the title of the attachment and `<URL>` is a sharable link from Google Drive.
 You must specify all attachments in each command, you can not incrementally add attachments. You delete all attachments with the `clearattachments` option.
 
+You can specify attendees in the following ways:
+* `attendee <EmailAddress>` - The attendee is non-optional with status `needsaction'
+* `optionalattendee <EmailAddress>` - The attendee is optional
+* `attendeestatus [optional] [accepted|declined|needsaction|tentative] <EmailAddress>`
+*    If `optional` is not specified, the attendee is non-optional
+*    If none of `accepted|declined|needsaction|tentative` is specified, `needsaction` is chosen
+
 Importing events is similar to adding events; the principal difference
 is that you must specify an `iCalUID`. All instances of recurring events will have the same
 `iCalUID` but different `EventIDs`. The import command supports two new attributes to set the
 event organizer, but the API doesn't seem to honor the values; the organizer is set to
 the calendar owner.
 
+## Specify calendar attendees with JSON data
+Calendar events can have multiple attendees, the API requires that all attendees be specified when updating the attendee list.
+This becomes very hard when there are many attendees and you want to add another one. Here is a method that can simplify the process.
+```
+$ gam user testuser1@domain.com info event primary id 00003luj8mlv5skmfsfle3zzzz fields attendees
+User: testuser1@domain.com, Show Info Events in 1 Calendar
+  Calendar: testuser1@domain.com, Show Info 1 Event
+    Event: 00003luj8mlv5skmfsfle3zzzz
+      attendees:
+        email: testuser3@domain.com
+          responseStatus: accepted
+        email: testuser4@domain.com
+          responseStatus: accepted
+$ gam redirect stdout ./attendees.json user testuser1@domain.com info event primary id 00003luj8mlv5skmfsfle3zzzz fields attendees formatjson
+$ more attendees.json
+{"calendarId": "testuser1@domain.com", "event": {"attendees": [{"email": "testuser3@domain.com", "responseStatus": "accepted"}, {"email": "testuser4@domain.com", "responseStatus": "accepted"}], "id": "00003luj8mlv5skmfsfle3zzzz"}, "primaryEmail": "testuser1@domain.com"}
+# Edit attendees.json to add testuser2@domain.com as an attendee
+$ more attendees.json
+{"calendarId": "testuser1@rdschool.org", "event": {"attendees": [{"email": "testuser2@rdschool.org", "responseStatus": "needsAction", "optional": "True"}, {"email": "testuser3@rdschool.org", "responseStatus": "accepted"}, {"email": "testuser4@rdschool.org", "responseStatus": "accepted"}], "id": "00003luj8mlv5skmfsfle3zzzz"}, "primaryEmail": "testuser1@rdschool.org"}
+$ gam user testuser1@domain.com update event primary id 00003luj8mlv5skmfsfle3zzzz jsonattendees file attendees.json sendnotifications true
+User: testuser1@domain.com, Update Events in 1 Calendar
+  Calendar: testuser1@domain.com, Update 1 Event
+    Calendar: testuser1@domain.com, Event: 00003luj8mlv5skmfsfle3zzzz, Updated
+$ gam user testuser1@domain.com info event primary id 00003luj8mlv5skmfsfle3zzzz fields attendees
+User: testuser1@domain.com, Show Info Events in 1 Calendar
+  Calendar: testuser1@domain.com, Show Info 1 Event
+    Event: 00003luj8mlv5skmfsfle3zzzz
+      attendees:
+        email: testuser2@domain.com
+          optional: True
+          responseStatus: needsAction
+        email: testuser3@domain.com
+          responseStatus: accepted
+        email: testuser4@domain.com
+          responseStatus: accepted
+```
+You can predefine lists of attendees and use them when creating events. If you set `responseStatus` to `accepted`, no notifications are sent.
+```
+$ more attendees.json
+{"attendees": [{"email": "testuser2@domain.com", "responseStatus": "needsAction", "optional": "True"}, {"email": "testuser3@domain.com", "responseStatus": "accepted"}, {"email": "testuser4@domain.com", "responseStatus": "accepted"}]}
+$ gam user testuser1@domain.com create event primary start 2019-04-19T19:00:00-07:00 end 2019-04-19T19:00:00-07:00 summary "234 Meeting" jsonattendees file attendees.json sendnotifications true
+User: testuser1@domain.com, Create Events to 1 Calendar
+  Calendar: testuser1@domain.com, Event: 00003luj8mlv5skmfsfle3zzzz, Created
+$ gam user testuser1@domain.com info event primary id 00003luj8mlv5skmfsfle3zzzz
+User: testuser1@domain.com, Show Info Events in 1 Calendar
+  Calendar: testuser1@domain.com, Show Info 1 Event
+    Event: 00003luj8mlv5skmfsfle3zzzz
+      summary: 234 Meeting
+      start:
+        dateTime: 2019-04-19T19:00:00-07:00
+      end:
+        dateTime: 2019-04-19T19:00:00-07:00
+      creator:
+        displayName: Test User1
+        email: testuser1@domain.com
+        self: True
+      organizer:
+        displayName: Test User1
+        email: testuser1@domain.com
+        self: True
+      status: confirmed
+      created: 2019-04-19T18:42:16-07:00
+      updated: 2019-04-19T18:42:16-07:00
+      iCalUID: 00003luj8mlv5skmfsfle3zzzz@google.com
+      attendees:
+        email: testuser2@domain.com
+          optional: True
+          responseStatus: needsAction
+        email: testuser3@domain.com
+          responseStatus: accepted
+        email: testuser4@domain.com
+          responseStatus: accepted
+```
 ## Delete selected calendar events
 ```
 gam <UserTypeEntity> delete events <UserCalendarEntity> <EventEntity> [doit] [notifyattendees]

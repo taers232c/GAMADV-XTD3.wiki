@@ -32,6 +32,7 @@ gam <UserTypeEntity> show pop|pop3
 This command changes the language for Gmail.
 ```
 gam <UserTypeEntity> language <Language>
+gam <UserTypeEntity> show language
 ```
 ## Manage miscellaneous settings
 These commands will be deprecated on October 16, 2019.
