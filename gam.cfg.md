@@ -4,8 +4,8 @@
 - [Multiple Customers and Domains](#multiple-customers-and-domains)
 
 ## Introduction
-GAM versions 4.00 and above use a configuration file, gam.cfg, to store the values of the various environment variables
-and signal files used by earlier versions of GAM. Configuration files client_secrets.json, oauth2.txt, oauth2service.json and extra_args.txt
+GAM uses a configuration file, gam.cfg, to store the values of the various environment variables
+and signal files used by Basic GAM. Configuration files client_secrets.json, oauth2.txt, oauth2service.json and extra_args.txt
 are moved to a version independent location. This should simplify upgrading GAM versions in the future.
 Additionally, if you support multiple clients/domains or have multiple users running GAM,
 gam.cfg lets you easily manage your configuration.
@@ -17,15 +17,7 @@ In the following discussion, these names will be used to refer to directories:
 * GamConfigDir: Location of client_secrets.json, oauth2.txt, oauth2service.json, extra_args.txt
 * GamCacheDir: Google API cache files
 * GamDriveDir: Files downloaded with gam user <User> get drivefile <DriveFileID> when targetfolder <FilePath> is not specified
-* GamSiteDir: Location of cloudprint-v2.json, contacts-v3.json, email-audit-v1.json, email-settings-v2.json
 
-In versions of GAM before 4.00, the following locations are used:
-* GamCfgDir: Not used
-* GamConfigDir: GamPath
-* GamCacheDir: GamPath/gamcache
-* GamDriveDir: GamPath
-
-In GAM 3.70 and above, a new scheme for locating files is implemented.
 These are the default values that GAM uses.
 * GamCfgDir: ~/.gam
 * GamConfigDir: ~/.gam
@@ -40,7 +32,7 @@ Every once in a while, you edit gam.cfg to set some desired values and then you 
 gam.cfg must be a plain text file, you can edit it with your favorite text editor (emacs, vi, TextWrangler,
 TextEdit, Notepad, Wordpad) as long as you wind up with a plain text file.
 
-If you are upgrading from a previous version of GAM, set the environment variable OLDGAMPATH to OldGamPath. This is a one-time setting
+If you are upgrading from Basic GAM, set the environment variable OLDGAMPATH to OldGamPath. This is a one-time setting
 to allow GAM to find your old signal files and to copy client_secrets.json, oauth2.txt, oauth2service.json, extra_args.txt
 from OldGamPath to GamConfigDir. To generate the initial gam.cfg, execute the command: gam select default verify.
 Once gam.cfg is created, no signal files are read and the only environment variable used is GAMCFGDIR.
@@ -78,6 +70,7 @@ batch_size
 cacerts_pem
         SSL Root CA certificates file
         Default: Blank, internal cacerts.pem will be used
+        Environment variable: GAM_CA_FILE
 cache_dir
         GAM cache directory.
         Default: ~/.gam/gamcache

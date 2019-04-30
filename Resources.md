@@ -11,6 +11,7 @@
 - [Display resource calendar ACLs](#display-resource-calendar-acls)
 
 ## API documentation
+* https://support.google.com/a/answer/1033925
 * https://developers.google.com/admin-sdk/directory/v1/reference/resources/calendars
 * https://developers.google.com/admin-sdk/directory/v1/reference/resources/buildings
 * https://developers.google.com/admin-sdk/directory/v1/reference/resources/features
