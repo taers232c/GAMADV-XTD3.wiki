@@ -21,7 +21,7 @@
 ## Definitions
 [Drive File Selection](Drive-File-Selection)
 ```
-<CorporaAttribute> ::= allteamdrives|domain|onlyteamdrives|user
+<CorporaAttribute> ::= alldrives|allteamdrives|domain|onlyteamdrives|user
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
 <DriveFileRevisionID> ::= <String>
@@ -594,6 +594,11 @@ gam <UserTypeEntity> print filecounts [todrive <ToDriveAttribute>*] [corpora <Co
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>] [filenamematchpattern <RegularExpression>]
         (<PermissionMatch>)* [<PermissionMatchMode>] [<PermissionMatchAction>]
 ```
+* `corpora alldrives|allteamdrives` - Lists files on Team Drives and files owned by or shared to the user.
+* `corpora domain` - Lists files shared to the user's domain.
+* `corpora onlyteamdrives` - Lists files on Team Drives.
+* `corpora user` - Lists files owned by or shared to the user.
+
 * `showownedby me` - all files owned by the user are listed; this is the default.
 * `showownedby any` or `anyowner` - all files accessible by the user are listed.
 * `showownedby others` - only files not owned by the user are listed.
@@ -629,7 +634,7 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*] [corpora 
         [filepath|fullpath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>]
 ```
-* `corpora allteamdrives` - Lists files on Team Drives and files owned by or shared to the user.
+* `corpora alldrives|allteamdrives` - Lists files on Team Drives and files owned by or shared to the user.
 * `corpora domain` - Lists files shared to the user's domain.
 * `corpora onlyteamdrives` - Lists files on Team Drives.
 * `corpora user` - Lists files owned by or shared to the user.
@@ -703,7 +708,7 @@ To display a file list for a Team Drive, `select <DriveFileEntity>` is extended:
         [select <DriveFileEntity>|orphans] [depth <Number>] (orderby <DriveOrderByFieldName> [ascending|descending])*
         [filepath] [allfields|<DriveFieldName>*|(fields <DriveFiledNameList>)] [delimiter <String>]
 ```
-* `corpora allteamdrives` - Lists files on Team Drives and files owned by or shared to the user.
+* `corpora alldrives|allteamdrives` - Lists files on Team Drives and files owned by or shared to the user.
 * `corpora domain` - Lists files shared to the user's domain.
 * `corpora onlyteamdrives` - Lists files on Team Drives.
 * `corpora user` - Lists files owned by or shared to the user.
