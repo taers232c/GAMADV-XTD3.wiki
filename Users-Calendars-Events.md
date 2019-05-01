@@ -176,12 +176,14 @@
 <PropertyKey> ::= <String>
 <PropertyValue> ::= <String>
 <TimeZone> ::= <String>
+<AttendeeAttendance> ::= optional|required
+<AttendeeStatus> ::= accepted|declined|needsaction|tentative
 
 <EventAttribute> ::=
         (anyonecanaddself [<Boolean>])|
         (attachment <String> <URL>)|
         (attendee <EmailAddress>)|
-        (attendeestatus [optional] [accepted|declined|needsaction|tentative] <EmailAddress>)|
+        (attendeestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>)|
         available|
         (colorindex|colorid <EventColorIndex>))|
         (description <String>)|
@@ -210,9 +212,23 @@
         (transparency opaque|transparent)|
         (visibility default|public|private)
 
+The following attributes are equivalent:
+        available - transparency transparent
+        guestscantinviteothers - guestscaninviteothers False
+        guestscantseeothers - guestscanseeotherguests False
+        tentative - status tentative
+
+<EventNotificationAttribute> ::=
+        notifyattendees|(sendnotifications <Boolean>)|(sendupdates all|enternalonly|none)
+
+The following attributes are equivalent:
+        notifyattendees - sendupdates all
+        sendnotifications false - sendupdates none
+        sendnotifications true - sendupdates all
+
 <EventCreateAttribute> ::=
         <EventAttribute>|
-        notifyattendees|(sendnotifications <Boolean>)|(sendupdates all|externalonly|none)
+        <EventNotificationAttribute>
 
 <EventImportAttribute> ::=
         <EventAttribute>|
@@ -221,7 +237,7 @@
 
 <EventUpdateAttribute> ::=
         <EventAttribute>|
-        notifyattendees|(sendnotifications <Boolean>)|(sendupdates all|externalonly|none)|
+        <EventNotificationAttribute>|
         clearattachments|
         (clearprivateproperty <PropertyKey>)|
         (clearsharedproperty <PropertyKey>)
@@ -233,17 +249,6 @@
         (orderby starttime|updated)|
         (timezone <TimeZone>)
 ```
-The following attributes are equivalent:
-* `available` = `transparency transparent`
-* `guestscantinviteothers` = `guestscaninviteothers False`
-* `guestscantseeothers` = `guestscanseeotherguests False`
-* `tentative` = `status tentative`
-
-The following attributes are equivalent:
-* `notifyattendees` - `sendupdates all`
-* `sendnotifications false` - `sendupdates none`
-* `sendnotifications true` - `sendupdates all`
-
 ## Calendar selection
 These are the possible values for `<UserCalendarEntity>`.
 * `allcalendars` - All calendars in a user's calendar list
@@ -310,11 +315,11 @@ You can specify multiple attachments; `<String>` is the title of the attachment 
 You must specify all attachments in each command, you can not incrementally add attachments. You delete all attachments with the `clearattachments` option.
 
 You can specify attendees in the following ways:
-* `attendee <EmailAddress>` - The attendee is non-optional with status `needsaction'
-* `optionalattendee <EmailAddress>` - The attendee is optional
-* `attendeestatus [optional] [accepted|declined|needsaction|tentative] <EmailAddress>`
-*    If `optional` is not specified, the attendee is non-optional
-*    If none of `accepted|declined|needsaction|tentative` is specified, `needsaction` is chosen
+* `attendee <EmailAddress>` - The attendee attendance is required with status `needsaction'
+* `optionalattendee <EmailAddress>` - The attendee attendance is optional with status `needsaction'
+* `attendeestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>`
+*    If `<AttendeeAttendance>` is not specified, the attendee is required to attend
+*    If `<AttendeeStatus>` is not specified, `needsaction` is chosen
 
 Importing events is similar to adding events; the principal difference
 is that you must specify an `iCalUID`. All instances of recurring events will have the same
@@ -325,6 +330,7 @@ the calendar owner.
 ## Specify calendar attendees with JSON data
 Calendar events can have multiple attendees, the API requires that all attendees be specified when updating the attendee list.
 This becomes very hard when there are many attendees and you want to add another one. Here is a method that can simplify the process.
+See [Update calendar event attendees](#update-calendar-event-attendees) for an alternate method.
 ```
 $ gam user testuser1@domain.com info event primary id 00003luj8mlv5skmfsfle3zzzz fields attendees
 User: testuser1@domain.com, Show Info Events in 1 Calendar
@@ -459,22 +465,39 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 
 ## Update calendar event attendees
 ```
-gam <UserTypeEntity> update calattendees <UserCalendarEntity> <EventEntity> [anyorganizer|allevents]
-        (csv <FileName>|(gsheet <UserGoogleSheet>))* (add <EmailAddress>)* (delete <EmailAddress>)* (replace <EmailAddress> <EmailAddress>)* [doit]
+gam <UserTypeEntity> update calattendees <UserCalendarEntity> <EventEntity> [anyorganizer] [<EventNotificationAttribute>] [doit]
+        (csv <FileName>|(gsheet <UserGoogleSheet>))*
+        (add <EmailAddress>)* (delete <EmailAddress>)* (replace <EmailAddress> <EmailAddress>)*
+        (addstatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>)*
+        (replacestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress> <EmailAddress>)*
+        (updatestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>)*
 ```
 By default, only events organized by the user are selected.
 * `anyorganizer|allevents` - All events are selected.
 
-* `csv <FileName>` - A CSV file with no header row and two columns
-    * `<EmailAddress>,add` - Add an attendee
+* `csv <FileName>` - A CSV file with no header row and two to four columns; the last two columns are optional
+    * `<EmailAddress>,add,<AttendeeAttendance>,<AttendeeStatus>` - Add an attendee
     * `<EmailAddress>,delete` - Delete an attendee
-    * `<EmailAddress>,<EmailAddress>` - Replace the attendee in the first `<EmailAddress>` with the  attendee in the second `<EmailAddress>`
+    * `<EmailAddress>,<EmailAddress>,<AttendeeAttendance>,<AttendeeStatus>` - Replace the attendee in the first `<EmailAddress>` with the  attendee in the second `<EmailAddress>`
+    * `<EmailAddress>,update,<AttendeeAttendance>,<AttendeeStatus>` - Update an attendee
 * `gsheet <UserGoogleSheet>` - A Google Sheet with no header row and two columns
-    * `<EmailAddress>,add` - Add an attendee
+    * `<EmailAddress>,add,<AttendeeAttendance>,<AttendeeStatus>` - Add an attendee
     * `<EmailAddress>,delete` - Delete an attendee
-    * `<EmailAddress>,<EmailAddress>` - Replace the attendee in the first `<EmailAddress>` with the  attendee in the second `<EmailAddress>`
+    * `<EmailAddress>,<EmailAddress>,<AttendeeAttendance>,<AttendeeStatus>` - Replace the attendee in the first `<EmailAddress>` with the  attendee in the second `<EmailAddress>`
+    * `<EmailAddress>,update,<AttendeeAttendance>,<AttendeeStatus>` - Update an attendee
 * `add <EmailAddress>` - Add an attendee
 * `delete <EmailAddress>` - Delete an attendee
 * `replace <EmailAddress> <EmailAddress>` - Replace the attendee in the first `<EmailAddress>` with the  attendee in the second `<EmailAddress>`
+* `addstatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>` - Add an attendee
+* `replacestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress> <EmailAddress>` - Replace the attendee in the first `<EmailAddress>` with the  attendee in the second `<EmailAddress>`
+* `updatestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>` - Update an attendee
+
+For `add` and `addstatus`:
+* `<AttendeeAttendance>` - Default is `required`
+* `<AttendanceStatus>` - Default is`needsaction`
+
+For `replace`, `replacestatus` and `updatestatus`:
+* `<AttendeeAttendance>` - Default is no change from current value
+* `<AttendanceStatus>` - Default is no change from current value
 
 The attendee changes are displayed but not processed unless `doit` is specified.

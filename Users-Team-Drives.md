@@ -73,6 +73,9 @@ gam <UserTypeEntity> update teamdrive <TeamDriveEntity> [adminaccess|asadmin] [n
 * `<TeamDriveRestrictionsSubfieldName> <Boolean>` - Set Team Drive Restrictions
 ```
 gam <UserTypeEntity> delete teamdrive <TeamDriveEntity>
+
+gam <UserTypeEntity> hide teamdrive <TeamDriveEntity>
+gam <UserTypeEntity> unhide teamdrive <TeamDriveEntity>
 ```
 ## Display Team Drives
 ```
