@@ -19,6 +19,7 @@
 * [Collections of Items](Collections-of-Items)
 * [Meta Commands and File Redirection](Meta-Commands-and-File-Redirection)
 * [Bulk Processing](Bulk-Processing)
+* [CSV Print Filtering](CSV-Print-Filtering)
 * [List](List)
 * [Drive File Selection](Drive-File-Selection)
 * [Todrive](Todrive)

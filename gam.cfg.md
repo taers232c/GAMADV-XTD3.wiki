@@ -88,7 +88,7 @@ cache_discovery_only
         Signal file: GamConfigDir/allcache.txt
 charset
         Character set of gam batch, gam csv, gam loop files.
-        Default: utf-8 for Linux/Mac OSX, mbcs for Windows
+        Default: utf-8
         Environment variable: GAM_CHARSET
 classroom_max_results
         When retrieving lists of Google Classroom items from API,
@@ -140,6 +140,10 @@ csv_output_field_delimiter
         Each of the gam print courses|groups|users  commands has a
         delimiter <String> argument that can override this value.
         Default: ' '
+csv_output_header_filter
+        A list of <RegularExpressions> used to select specific column headers
+        for inclusion in the CSV file written by a gam print command
+        Default: ''
 csv_output_line_terminator
         Allowed values: cr, lf, crlf
         Designates character(s) used to terminate the lines of a CSV file.
@@ -154,6 +158,10 @@ csv_output_quote_char
         JSON column contains many double quotes; by setting csv_output_quote_char
         to a single quote, the output is much cleaner.
         Default: '"'
+csv_output_row_filter
+        A JSON dictionary used to select specific rows based on column values
+        for inclusion in the CSV file written by a gam print command
+        Default: ''
 csv_output_users_audit
         Gam print commands that print objects belonging to users
         don't print rows for users that don't have any of the objects.
@@ -290,6 +298,14 @@ timezone
         Specify time conversion
         Default: utc
         Range: utc|Z|local|(+|-hh:mm)
+tls_max_version
+        The maximum TLS version to use in https connections
+        This variable is only used in GAMADV-XTD3
+	Default: ''
+tls_min_version
+        The minimum TLS version to use in https connections
+        This variable is only used in GAMADV-XTD3
+	Default: 'TLSv1_2'
 todrive_conversion
         Enable/disable conversion of CSV files to Google Sheets when todrive is specified
         Default: True
@@ -346,8 +362,10 @@ Section: DEFAULT
   csv_output_convert_cr_nl = false
   csv_output_column_delimiter = ,
   csv_output_field_delimiter = ' '
+  csv_output_header_filter = ''
   csv_output_line_terminator = lf
   csv_output_quote_char = '"'
+  csv_output_row_filter = ''
   csv_output_users_audit = false
   customer_id =
   debug_level = 0
@@ -379,6 +397,8 @@ Section: DEFAULT
   show_gettings_got_nl = false
   show_multiprocess_info = false
   timezone = utc
+  tls_max_version = ''
+  tls_min_version = 'TLSv1_2'
   todrive_conversion = true
   todrive_localcopy = false
   todrive_nobrowser = false
@@ -480,8 +500,10 @@ csv_input_quote_char = '"'
 csv_output_convert_cr_nl = false
 csv_output_column_delimiter = ,
 csv_output_field_delimiter = ' '
+csv_output_header_filter = ''
 csv_output_line_terminator = lf
 csv_output_quote_char = '"'
+csv_output_row_filter = ''
 csv_output_users_audit = false
 customer_id = 0000000000
 debug_level = 0
@@ -513,6 +535,8 @@ show_gettings = true
 show_gettings_got_nl = false
 show_multiprocess_info = false
 timezone = utc
+tls_max_version = ''
+tls_min_version = 'TLSv1_2'
 todrive_conversion = true
 todrive_localcopy = false
 todrive_nobrowser = false
@@ -664,7 +688,7 @@ $gam csv NewGooUsers.csv gam select goo create user ~Email firstname ~FirstName 
 ```
 The gam loop command and the select and redirect arguments can be combined to perform powerful operations in a single command line.
 ```
-gam loop (-|<FileName>) [charset <CharSet>] (matchfield|skipfield <FieldName> <PythonRegularExpression>)* gam <GAM argument list>
+gam loop (-|<FileName>) [charset <CharSet>] (matchfield|skipfield <FieldName> <RegularExpression>)* gam <GAM argument list>
 ```
 Suppose you have the following CSV file, InfoDomains.csv:
 ```
