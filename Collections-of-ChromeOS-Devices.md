@@ -36,7 +36,8 @@
         (croscsvfile|croscsvfile_sn
                 (<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)
                 [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]
-                [fields <FieldNameList>] (matchfield|skipfield <FieldName> <RegularExpression>)*
+                [fields <FieldNameList>]
+                (matchfield|skipfield <FieldName> <RegularExpression>)*
                 [delimiter <Character>])|
         (csvkmd cros|cros_sn|cros_ous|cros_ous_and_children
                 <FileName>|(gsheet <UserGoogleSheet>)
