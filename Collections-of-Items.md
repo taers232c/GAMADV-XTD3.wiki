@@ -98,107 +98,107 @@ Data fields identified in a `csvkmd` argument.
 ## Named Collections
 ```
 <CalendarACLScopeEntity> ::=
-        <CalendarACLScopeList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <CalendarACLScopeList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <CalendarEntity> ::=
-        <CalendarList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <CalendarList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <ClassroomInvitationIDEntity> ::=
-        <ClassroomInvitationIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <ClassroomInvitationIDList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <ContactEntity> ::=
-        <ContactIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <ContactIDList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <ContactGroupEntity> ::=
-        <ContactGroupList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <ContactGroupList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <CourseAliasEntity> ::=
-        <CourseAliasList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <CourseAliasList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <CourseEntity> ::=
-        <CourseIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector>
+        <CourseIDList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>
 <CourseAnnouncementIDEntity> ::=
-        <CourseAnnouncementIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVSubkeySelector> | <CSVDataSelector>
+        <CourseAnnouncementIDList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVSubkeySelector>|<CSVDataSelector>
 <CourseSubmissionIDEntity> ::=
-        <CourseSubmissionIDList> | <FileSelector> | <CSVFileSelector> | <CSVDataSelector>
+        <CourseSubmissionIDList>|<FileSelector>|<CSVFileSelector>|<CSVDataSelector>
 <CourseWorkIDEntity> ::=
-        <CourseWorkIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVSubkeySelector> | <CSVDataSelector>
+        <CourseWorkIDList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVSubkeySelector>|<CSVDataSelector>
 <CrOSEntity> ::=
-        <CrOSIDList> | (cros_sn <SerialNumberList>) |
-        (query:<QueryCrOS>)|(query:orgunitpath:<OrgUnitPath>)|(query <QueryCrOS>) |
-        <FileSelector> | <CSVFileSelector> | <CSVkmdSelector>
+        <CrOSIDList>|(cros_sn <SerialNumberList>)|
+        (query:<QueryCrOS>)|(query:orgunitpath:<OrgUnitPath>)|(query <QueryCrOS>)|
+        <FileSelector>|<CSVFileSelector>|<CSVkmdSelector>
 <DeviceFileEntity> ::=
-        <TimeList> |
-        (first|last|allexceptfirst|allexceptlast <Number>) |
-        (before|after <Time>) | (range <Time> <Time>) |
-        <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <TimeList>|
+        (first|last|allexceptfirst|allexceptlast <Number>)|
+        (before|after <Time>)|(range <Time> <Time>)|
+        <FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <DomainNameEntity> ::=
-        <DomainNameList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <DomainNameList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <DriveFileIDEntity> ::=
-        (<DriveFileItem>) | (id( |:)<DriveFileItem>) | (ids( |:)<DriveFileList>)
+        (<DriveFileItem>)|(id( |:)<DriveFileItem>)|(ids( |:)<DriveFileList>)
 <DriveFileNameEntity> ::=
-        (drivefilename <DriveFileName>) | (drivefilename:<DriveFileName>) |
-        (anydrivefilename <DriveFileName>) | (anydrivefilename:<DriveFileName>)
+        (drivefilename <DriveFileName>)|(drivefilename:<DriveFileName>)|
+        (anydrivefilename <DriveFileName>)|(anydrivefilename:<DriveFileName>)
 <DriveFileQueryEntity> ::=
-        (query <QueryDriveFile>) | (query:<QueryDriveFile>)
+        (query <QueryDriveFile>)|(query:<QueryDriveFile>)
 <DriveFileQueryShortcut> ::=
-        all_files | all_folders | all_google_files | all_non_google_files | all_items |
-        my_files | my_folders | my_google_files | my_non_google_files | my_items |
-        others_files | others_folders | others_google_files | others_non_google_files | others_items |
+        all_files|all_folders|all_google_files|all_non_google_files|all_items|
+        my_files|my_folders|my_google_files|my_non_google_files|my_items|
+        others_files|others_folders|others_google_files|others_non_google_files|others_items|
         writable_files
 <DriveFileEntity> ::=
-        <DriveFileIDEntity> |
-        <DriveFileNameEntity> |
-        <DriveFileQueryEntity> |
-        <DriveFileQueryShortcut> |
-        root |
-        <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVSubkeySelector>) | <CSVDataSelector>)
+        <DriveFileIDEntity>|
+        <DriveFileNameEntity>|
+        <DriveFileQueryEntity>|
+        <DriveFileQueryShortcut>|
+        root|
+        <FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVSubkeySelector>)|<CSVDataSelector>)
 <DriveFileEntityListTree> ::=
-        <DriveFileIDEntity> |
-        <DriveFileNameEntity> |
-        <DriveFileQueryEntity> |
-        orphans |
-        root |
-        <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVSubkeySelector>) | <CSVDataSelector>)
+        <DriveFileIDEntity>|
+        <DriveFileNameEntity>|
+        <DriveFileQueryEntity>|
+        orphans|
+        root|
+        <FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVSubkeySelector>)|<CSVDataSelector>)
 <DriveFilePermissionEntity> ::=
-        <DriveFilePermissionList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <DriveFilePermissionList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <DriveFilePermissionIDEntity> ::=
-        <DriveFilePermissionIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <DriveFilePermissionIDList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <DriveFileRevisionIDEntity> ::=
-        (<DriveFileRevisionID>) | (id[ |:]<DriveFileRevisionID>) (ids[ |:]<DriveFileRevisionIDList>)
-        (first|last|allexceptfirst|allexceptlast <Number>) |
-        (before|after <Time>) | (range <Time> <Time>) |
-        <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        (<DriveFileRevisionID>)|(id[ |:]<DriveFileRevisionID>) (ids[ |:]<DriveFileRevisionIDList>)
+        (first|last|allexceptfirst|allexceptlast <Number>)|
+        (before|after <Time>)|(range <Time> <Time>)|
+        <FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <EmailAddressEntity> ::=
-        <EmailAddressList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <EmailAddressList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <EventIDEntity> ::=
-        <EventIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <EventIDList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <FilterIDEntity> ::=
-        <FilterIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <FilterIDList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <GroupEntity> ::=
-        <GroupList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <GroupList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <GuardianEntity> ::=
-        <GuardianList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <GuardianList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <GuardianInvitationIDEntity> ::=
-        <GuardianInvitationIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <GuardianInvitationIDList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <MessageIDEntity> ::=
-        <MessageIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <MessageIDList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <MobileEntity> ::=
-        <MobileItem> | <MobileList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector>
+        <MobileItem>|<MobileList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>
 <OrgUnitEntity> ::=
-        <OrgUnitList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector>
+        <OrgUnitList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>
 <PrinterACLScopeEntity>::=
-        <PrinterACLScopeList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <PrinterACLScopeList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <PrinterIDEntity> ::=
-        <PrinterIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector>
+        <PrinterIDList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>
 <PrintJobEntity> ::=
-        <PrintJobIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector>
+        <PrintJobIDList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>
 <ResourceEntity> ::=
-        <ResourceIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector>
+        <ResourceIDList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>
 <SchemaEntity> ::=
-        <SchemaNameList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector>
+        <SchemaNameList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>
 <SiteACLScopeEntity>::=
-        <SiteACLScopeList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <SiteACLScopeList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <SiteEntity> ::=
-        <SiteList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <SiteList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <ThreadIDEntity> ::=
-        <ThreadIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <ThreadIDList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <UserEntity> ::=
-        <UserList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <UserList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 ```
 ## Examples
 
