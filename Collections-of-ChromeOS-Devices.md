@@ -13,9 +13,11 @@
 
 ```
 <UserGoogleDoc> ::=
-        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<TeamDriveNameEntity> <TeamDriveFileNameEntity>)
+        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|
+        <TeamDriveNameEntity> <TeamDriveFileNameEntity>)
 <UserGoogleSheet> ::=
-        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<TeamDriveNameEntity> <TeamDriveFileNameEntity>) <SheetName>
+        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|
+        (<TeamDriveNameEntity> <TeamDriveFileNameEntity>) <SheetName>
 
 <CrOSTypeEntity> ::=
         (all cros)|
@@ -25,17 +27,25 @@
         (cros_ou_and_children|cros_org_and_children <OrgUnitItem>)|
         (cros_ous|cros_orgs <OrgUnitList>)|
         (cros_ous_and_children|cros_orgs_and_children <OrgUnitList>)|
-        (crosfile|crosfile_sn <FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>])|
+        (crosfile|crosfile_sn
+                <FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>])|
         (datafile cros|cros_sn|cros_ous|cros_ous_and_children
                 <FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>])|
         (crosquery <QueryCrOS>)|
         (crosqueries <QueryCrOSList>)|
-        (croscsvfile|croscsvfile_sn (<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]
-                [fields <FieldNameList>] (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>])|
+        (croscsvfile|croscsvfile_sn
+                (<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)
+                [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]
+                [fields <FieldNameList>] (matchfield|skipfield <FieldName> <RegularExpression>)*
+                [delimiter <Character>])|
         (csvkmd cros|cros_sn|cros_ous|cros_ous_and_children
-                <FileName>|(gsheet <UserGoogleSheet>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
-                keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>]
-                subkeyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>]
+                <FileName>|(gsheet <UserGoogleSheet>)
+                [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]
+                [fields <FieldNameList>]
+                keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>]
+                        [delimiter <Character>]
+                subkeyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>]
+                        [delimiter <Character>]
                 (matchfield|skipfield <FieldName> <RegularExpression>)*
                 [datafield <FieldName>(:<FieldName)* [delimiter <Character>]])|
         (croscsvdata <FieldName>(:<FieldName>*))
