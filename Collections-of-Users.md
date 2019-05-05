@@ -13,9 +13,11 @@
 
 ```
 <UserGoogleDoc> ::=
-        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<TeamDriveNameEntity> <TeamDriveFileNameEntity>)
+        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|
+        (<TeamDriveNameEntity> <TeamDriveFileNameEntity>)
 <UserGoogleSheet> ::=
-        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<TeamDriveNameEntity> <TeamDriveFileNameEntity>) <SheetName>
+        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|
+        (<TeamDriveNameEntity> <TeamDriveFileNameEntity>) <SheetName>
 
 <UserTypeEntity> ::=
         (all users)|
@@ -24,7 +26,9 @@
         (domains|domains_ns|domains_susp <DomainNameListList>)|
         (group|group_ns|group_susp <GroupItem>)|
         (groups|groups_ns|groups_susp <GroupList>)|
-        (group_users|group_users_ns|group_users_susp <GroupList> [members] [managers] [owners] [primarydomain] [domains <DomainNameList>] [recursive] end)|
+        (group_users|group_users_ns|group_users_susp <GroupList>
+                [members] [managers] [owners]
+                [primarydomain] [domains <DomainNameList>] [recursive] end)|
         (ou|ou_ns|ou_susp <OrgUnitItem>)|
         (ou_and_children|ou_and_children_ns|ou_and_children_susp <OrgUnitItem>)|
         (ous|ous_ns|ous_susp <OrgUnitList>)|
@@ -33,19 +37,32 @@
         (students <CourseIDList>)|
         (teachers <CourseIDList>)|
         (license|licenses|licence|licences <SKUIDList>)|
-        (file <FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>])|
-        (datafile users|groups|groups_ns|groups_susp|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers
+        (file <FileName>|(gdoc <UserGoogleDoc>)
+                [charset <Charset>] [delimiter <Character>])|
+        (datafile users|groups|groups_ns|groups_susp|ous|ous_ns|ous_susp|
+                ous_and_children|ous_and_children_ns|ous_and_children_susp|
+                courseparticipants|students|teachers
                 <FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>])|
         (query <QueryUser>)|
         (queries <QueryUserList>)|
-        (csvfile (<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
-                (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>])|
-        (csvkmd users|groups|groups_ns_|groups_susp|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers
-                <FileName>|(gsheet <UserGoogleSheet>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
-                keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>]
-                subkeyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>]
+        (csvfile
+                ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)
+                        [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>])
+                [fields <FieldNameList>]
                 (matchfield|skipfield <FieldName> <RegularExpression>)*
-                [datafield <FieldName>(:<FieldName)* [delimiter <Character>]])|
+                [delimiter <Character>])|
+        (csvkmd users|groups|groups_ns_|groups_susp|ous|ous_ns|ous_susp|
+                ous_and_children|ous_and_children_ns|ous_and_children_susp|
+                courseparticipants|students|teachers
+                (<FileName>|(gsheet <UserGoogleSheet>)
+                        [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>])
+                [fields <FieldNameList>]
+                (keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>]
+                        [delimiter <Character>])+
+                (subkeyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>]
+                        [delimiter <Character>])*
+                (matchfield|skipfield <FieldName> <RegularExpression>)*
+                (datafield <FieldName>(:<FieldName)* [delimiter <Character>])*)|
         (csvdata <FieldName>(:<FieldName>*))
 
 ```
@@ -163,7 +180,7 @@ See https://developers.google.com/admin-sdk/directory/v1/guides/search-users
 For quoting rules, see: [List Items](List-Items)
 
 ### Selected users in a CSV file/Google Sheet
-* `csvfile (<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
+* `csvfile ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>]
         (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain Users
     * `gsheet(:<FieldName>)+ <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain Users
@@ -175,27 +192,27 @@ For quoting rules, see: [List Items](List-Items)
 
 ### Users directly in or from groups/OUs/courses in a CSV file/Google Sheet
 * `csvkmd users|groups|groups_ns_|groups_susp|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers
-        <FileName>|(gsheet <UserGoogleSheet>) [charset <Charset>]
-        [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
-        keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>]
+        (<FileName>|(gsheet <UserGoogleSheet>) [charset <Charset>]
+        [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>]
+        (keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>])+
         (matchfield|skipfield <FieldName> <RegularExpression>)*
-        [datafield <FieldName>(:<FieldName)* [delimiter <Character>]]`
+        (datafield <FieldName>(:<FieldName)* [delimiter <Character>])*`
     * `users|groups|groups_ns_|groups_susp|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers` - The type of item in the file
     * `<FileName>` - A CSV file containing rows with columns of the type of item specified
     * `gsheet <UserGoogleSheet>` - A Google Sheet containing rows with columns of the type of item specified
     * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
     * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
     * `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings
-    * `keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>]`
+    * `(keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>])+`
         * `keyfield <FieldName>` - The column containing key values
         * `[keypattern <RegularExpression>] [keyvalue <String>]` - Allows transforming the value(s) in the `keyfield` column. If only `keyvalue <String>` is specified, all instances of `<FieldName>` in `keyvalue <String>` will be replaced by the item value. If `keypattern <RegularExpression>` is specified, the item value is matched against `<RegularExpression>` and the matched segments are substituted into `keyvalue <String>`
         * `delimiter <Character>` - There are multiple values per keyfield column separated by `<Character>`; if not specified, there is single value per keyfield column
-    * `subkeyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>]`
+    * `(subkeyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>])*`
         * `subkeyfield <FieldName>` - The column containing subkey values
         * `[keypattern <RegularExpression>] [keyvalue <String>]` - Allows transforming the value(s) in the `subkeyfield` column. If only `keyvalue <String>` is specified, all instances of `<FieldName>` in `keyvalue <String>` will be replaced by the item value. If `keypattern <RegularExpression>` is specified, the item value is matched against `<RegularExpression>` and the matched segments are substituted into `keyvalue <String>`
         * `delimiter <Character>` - There are multiple values per subkeyfield column separated by `<Character>`; if not specified, there is single value per subkeyfield column
     * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
-    * `datafield <FieldName>(:<FieldName)* [delimiter <Character>]`
+    * `(datafield <FieldName>(:<FieldName)* [delimiter <Character>])*`
         * `datafield <FieldName>(:<FieldName)*` - The column(s) containing data values
         * `delimiter <Character>` - There are multiple values per datafield column separated by `<Character>`; if not specified, there is single value per datafield column
 

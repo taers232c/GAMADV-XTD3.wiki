@@ -28,27 +28,27 @@
         (cros_ous|cros_orgs <OrgUnitList>)|
         (cros_ous_and_children|cros_orgs_and_children <OrgUnitList>)|
         (crosfile|crosfile_sn
-                <FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>])|
+                (<FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>]))|
         (datafile cros|cros_sn|cros_ous|cros_ous_and_children
-                <FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>])|
+                (<FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>]))|
         (crosquery <QueryCrOS>)|
         (crosqueries <QueryCrOSList>)|
         (croscsvfile|croscsvfile_sn
-                (<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)
-                [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]
+                ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)
+                        [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>])
                 [fields <FieldNameList>]
                 (matchfield|skipfield <FieldName> <RegularExpression>)*
                 [delimiter <Character>])|
         (csvkmd cros|cros_sn|cros_ous|cros_ous_and_children
-                <FileName>|(gsheet <UserGoogleSheet>)
-                [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]
+                (<FileName>|(gsheet <UserGoogleSheet>)
+                        [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>])
                 [fields <FieldNameList>]
-                keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>]
-                        [delimiter <Character>]
-                subkeyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>]
-                        [delimiter <Character>]
+                (keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>]
+                        [delimiter <Character>])+
+                (subkeyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>]
+                        [delimiter <Character>])*
                 (matchfield|skipfield <FieldName> <RegularExpression>)*
-                [datafield <FieldName>(:<FieldName)* [delimiter <Character>]])|
+                (datafield <FieldName>(:<FieldName)* [delimiter <Character>])*)|
         (croscsvdata <FieldName>(:<FieldName>*))
 ```
 ## CrOS Type Entity
@@ -85,19 +85,19 @@ For quoting rules, see: [List Items](List-Items)
 For quoting rules, see: [List Items](List-Items)
 
 ### Chrome OS deviceIds in a flat file/Google Doc
-* `crosfile <FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>]`
+* `crosfile (<FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>])`
     * `<FileName>` - A flat file containing a single ChromeOS deviceId per row
     * `gdoc <UserGoogleDoc>` - A Google Doc containing a single ChromeOS deviceId per row
     * `delimiter <Character>` - There are multiple deviceIds per row separated by `<Character>`; if not specified, there is single deviceId per row
 
 ### Chrome OS serial nmbers in a flat file/Google Doc
-* `crosfile_sn <FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>]`
+* `crosfile_sn (<FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>])`
     * `<FileName>` - A flat file containing a single ChromeOS serial number per row
     * `gdoc <UserGoogleDoc>` - A Google Doc containing a single ChromeOS serial number per row
     * `delimiter <Character>` - There are multiple serial numbers per row separated by `<Character>`; if not specified, there is single serial number per row
 
 ### Chrome OS devices from OUs in a flat file/Google Doc
-* `datafile cros|cros_ous|cros_ous_and_children <FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>]`
+* `datafile cros|cros_ous|cros_ous_and_children (<FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>])`
     * `cros|cros_ous|cros_ous_and_children` - The type of item in the file
     * `<FileName>` - A flat file containing a single item per row
     * `gdoc <UserGoogleDoc>` - A Google Doc containing a single item per row
@@ -114,38 +114,38 @@ See https://support.google.com/chrome/a/answer/1698333?hl=en
 See https://support.google.com/chrome/a/answer/1698333?hl=en
 
 ### Selected Chrome OS deviceIds  in a CSV file/Google Sheet
-* `croscsvfile <FileName>(:<FieldName>)+ [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>] matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
+* `croscsvfile (<FileName>(:<FieldName>)+ [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>] (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain ChromeOS deviceIds
     * `gsheet(:<FieldName>)+ <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain ChromeOS deviceIds
     * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
     * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
     * `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings
     * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
-    * `delimiter <Character>` - There are multiple Users per column separated by `<Character>`; if not specified, there is single user per column
+    * `delimiter <Character>` - There are multiple deviceIds per column separated by `<Character>`; if not specified, there is single deviceId per column
 
 ### Chrome OS devices directly in or from OUs in a CSV file/Google Sheet
 * `csvkmd cros|cros_ous|cros_ous_and_children
-        <FileName>|(gsheet <UserGoogleSheet>) [charset <Charset>]
-        [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
-        keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>]
+        (<FileName>|(gsheet <UserGoogleSheet>) [charset <Charset>]
+        [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>]
+        (keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>])+
         (matchfield|skipfield <FieldName> <RegularExpression>)*
-        [datafield <FieldName>(:<FieldName)* [delimiter <Character>]]`
+        (datafield <FieldName>(:<FieldName)* [delimiter <Character>])*`
     * `cros|cros_ous|cros_ous_and_children` - The type of item in the file
     * `<FileName>` - A CSV file containing rows with columns of the type of item specified
     * `gsheet <UserGoogleSheet>` - A Google Sheet containing rows with columns of the type of item specified
     * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
     * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
     * `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings
-    * `keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>]`
+    * `(keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>])+`
         * `keyfield <FieldName>` - The column containing key values
         * `[keypattern <RegularExpression>] [keyvalue <String>]` - Allows transforming the value(s) in the `keyfield` column. If only `keyvalue <String>` is specified, all instances of `<FieldName>` in `keyvalue <String>` will be replaced by the item value. If `keypattern <RegularExpression>` is specified, the item value is matched against `<RegularExpression>` and the matched segments are substituted into `keyvalue <String>`
         * `delimiter <Character>` - There are multiple values per keyfield column separated by `<Character>`; if not specified, there is single value per keyfield column
-    * `subkeyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>]`
+    * `(subkeyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>])*`
         * `subkeyfield <FieldName>` - The column containing subkey values
         * `[keypattern <RegularExpression>] [keyvalue <String>]` - Allows transforming the value(s) in the `subkeyfield` column. If only `keyvalue <String>` is specified, all instances of `<FieldName>` in `keyvalue <String>` will be replaced by the item value. If `keypattern <RegularExpression>` is specified, the item value is matched against `<RegularExpression>` and the matched segments are substituted into `keyvalue <String>`
         * `delimiter <Character>` - There are multiple values per subkeyfield column separated by `<Character>`; if not specified, there is single value per subkeyfield column
     * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
-    * `datafield <FieldName>(:<FieldName)* [delimiter <Character>]`
+    * `(datafield <FieldName>(:<FieldName)* [delimiter <Character>])*`
         * `datafield <FieldName>(:<FieldName)*` - The column(s) containing data values
         * `delimiter <Character>` - There are multiple values per datafield column separated by `<Character>`; if not specified, there is single value per datafield column
 
