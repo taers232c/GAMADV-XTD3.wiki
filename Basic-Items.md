@@ -132,12 +132,12 @@
         never|
         today
 <DateTime> ::=
-        <Year>-<Month>-<Day>(<Space>|T)<Hour>:<Minute> |
+        <Year>-<Month>-<Day>T<Hour>:<Minute> |
         (+|-)<Number>(m|h|d|w|y) |
         never|
         now|today
 <Time> ::=
-        <Year>-<Month>-<Day>(<Space>|T)<Hour>:<Minute>:<Second>[.<MilliSeconds>](Z|(+|-(<Hour>:<Minute>))) |
+        <Year>-<Month>-<Day>T<Hour>:<Minute>:<Second>[.<MilliSeconds>](Z|(+|-(<Hour>:<Minute>))) |
         (+|-)<Number>(m|h|d|w|y) |
         never|
         now|today
@@ -182,7 +182,8 @@
 <CustomerID> ::= <String>
 <DomainAlias> ::= <String>
 <DomainName> ::= <String>(.<String>)+
-<DriveFileACLRole> ::= commenter|contentmanager|editor|fileorganizer|organizer|owner|reader|writer
+<DriveFileACLRole> ::=
+        commenter|contentmanager|editor|fileorganizer|organizer|owner|reader|writer
 <DriveFileID> ::= <String>
 <DriveFileURL> ::=
         https://docs.google.com/a/<DomainName>/document/d/<DriveFileID>/<String>
