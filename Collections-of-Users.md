@@ -37,15 +37,24 @@
         (students <CourseIDList>)|
         (teachers <CourseIDList>)|
         (license|licenses|licence|licences <SKUIDList>)|
-        (file <FileName>|(gdoc <UserGoogleDoc>)
-                [charset <Charset>] [delimiter <Character>])|
+        (query <QueryUser>)|
+        (queries <QueryUserList>)|
+        (file
+                (<FileName>|(gdoc <UserGoogleDoc>)
+                        [charset <Charset>] [delimiter <Character>]))|
+        (csvfile
+                ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)
+                        [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>])
+                [fields <FieldNameList>]
+                (matchfield|skipfield <FieldName> <RegularExpression>)*
+                [delimiter <Character>])|
         (datafile users|groups|groups_ns|groups_susp|ous|ous_ns|ous_susp|
                 ous_and_children|ous_and_children_ns|ous_and_children_susp|
                 courseparticipants|students|teachers
-                <FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>])|
-        (query <QueryUser>)|
-        (queries <QueryUserList>)|
-        (csvfile
+                (<FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>]))|
+        (csvdatafile users|groups|groups_ns|groups_susp|ous|ous_ns|ous_susp|
+                ous_and_children|ous_and_children_ns|ous_and_children_susp|
+                courseparticipants|students|teachers
                 ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)
                         [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>])
                 [fields <FieldNameList>]
@@ -64,7 +73,6 @@
                 (matchfield|skipfield <FieldName> <RegularExpression>)*
                 (datafield <FieldName>(:<FieldName)* [delimiter <Character>])*)|
         (csvdata <FieldName>(:<FieldName>*))
-
 ```
 ## User Type Entity
 
@@ -152,19 +160,6 @@ For quoting rules, see: [List Items](List-Items)
 ### All Users with any of the licenses specified in `<SKUIDList>`
 * `license|licenses|licence|licences <SKUIDList>`
 
-### Users in a flat file/Google Doc
-* `file <FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>]`
-    * `<FileName>` - A flat file containing a single Userper row
-    * `gdoc <UserGoogleDoc>` - A Google Doc containing a single Userper row
-    * `delimiter <Character>` - There are multiple Users per row separated by `<Character>`; if not specified, there is single user per row
-
-### Users from groups/OUs/courses in a flat file/Google Doc
-* `datafile users|groups|groups_ns|groups_susp|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers <FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>]`
-    * `users|groups|groups_ns|groups_susp|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers` - The type of item in the file
-    * `<FileName>` - A flat file containing rows of the type of item specified
-    * `gdoc <UserGoogleDoc>` - A Google Doc containing rows of the type of item specified
-    * `delimiter <Character>` - There are multiple items per row separated by `<Character>`; if not specified, there is single item per row
-
 ### Users that match a query
 * `query <QueryUser>`
 
@@ -179,9 +174,40 @@ See https://developers.google.com/admin-sdk/directory/v1/guides/search-users
 
 For quoting rules, see: [List Items](List-Items)
 
+### Users in a flat file/Google Doc
+* `file <FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>]`
+    * `<FileName>` - A flat file containing a single Userper row
+    * `gdoc <UserGoogleDoc>` - A Google Doc containing a single Userper row
+    * `delimiter <Character>` - There are multiple Users per row separated by `<Character>`; if not specified, there is single user per row
+
 ### Selected users in a CSV file/Google Sheet
 * `csvfile ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>]
         (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
+    * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain Users
+    * `gsheet(:<FieldName>)+ <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain Users
+    * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
+    * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
+    * `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings
+    * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
+    * `delimiter <Character>` - There are multiple Users per column separated by `<Character>`; if not specified, there is single user per column
+
+### Users from groups/OUs/courses in a flat file/Google Doc
+* `datafile users|groups|groups_ns|groups_susp|ous|ous_ns|ous_susp|
+        ous_and_children|ous_and_children_ns|ous_and_children_susp|
+        courseparticipants|students|teachers
+        <FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>]`
+    * `users|groups|groups_ns|groups_susp|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers` - The type of item in the file
+    * `<FileName>` - A flat file containing rows of the type of item specified
+    * `gdoc <UserGoogleDoc>` - A Google Doc containing rows of the type of item specified
+    * `delimiter <Character>` - There are multiple items per row separated by `<Character>`; if not specified, there is single item per row
+
+### Selected users in a CSV file/Google Sheet
+* `csvdatafile users|groups|groups_ns|groups_susp|ous|ous_ns|ous_susp|
+        ous_and_children|ous_and_children_ns|ous_and_children_susp|
+        courseparticipants|students|teachers
+        ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>]
+        (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
+    * `users|groups|groups_ns|groups_susp|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers` - The type of item in the file
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain Users
     * `gsheet(:<FieldName>)+ <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain Users
     * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
@@ -266,73 +292,3 @@ Example 1, print users based on multiple queries.
 Example 2, print information about users in two Org Units that contain spaces in their names.
 
 `gam ous "'/Students/Middle School/2018','/Students/Middle School/2019'" print users allfields`
-
-## Extended Example
-
-This is the GetUserNonOwnerDrivePermissions.py script.
-```
-#!/usr/bin/env python2
-"""
-# Purpose: For a Google Drive User, delete all drive file ACLs except those indicating the user as owner
-# Note: This script requires Advanced GAM:
-#	https://github.com/taers232c/GAMADV-X, https://github.com/taers232c/GAMADV-XTD, https://github.com/taers232c/GAMADV-XTD3
-# Customize: Set FILE_NAME and ALT_FILE_NAME based on your environment.
-# Usage:
-# 1: Use print filelist to get selected ACLs
-#    Syntax: gam <UserTypeEntity> print filelist [anyowner|(showownedby any|me|others)]
-#			[query <QueryDriveFile>] [fullquery <QueryDriveFile>] [select <DriveFileEntity>|orphans] [depth <Number>] [showparent]
-#    For a full description of print filelist, see: [Users - Drive - Files](Users-Drive-Files)
-#    Example: gam redirect csv ./filelistperms.csv user testuser@domain.com print filelist id title permissions
-# 2: From that list of ACLs, output a CSV file with headers "Owner,driveFileId,driveFileTitle,permissionIds"
-#    that lists the driveFileIds and permissionIds for all ACLs except those indicating the user as owner
-#    (n.b., driveFileTitle is not used in the next step, it is included for documentation purposes)
-#  $ python GetUserNonOwnerDrivePermissions.py filelistperms.csv deleteperms.csv
-# 3: Inspect deleteperms.csv, verify that it makes sense and then proceed
-# 4: Delete the ACLs
-#  $ gam csvkmd users deleteperms.csv keyfield Owner subkeyfield driveFileId datafield permissionIds delimiter "," delete permissions csvsubkey driveFileId csvdata permissionIds
-"""
-
-import csv
-import re
-import sys
-
-# For GAM, GAMADV-X or GAMADVX-TD/GAMADVX-TD3 with drive_v3_native_names = false
-FILE_NAME = 'title'
-ALT_FILE_NAME = 'name'
-# For GAMADVX-TD/GAMADVX-TD3 with drive_v3_native_names = true
-#FILE_NAME = 'name'
-#ALT_FILE_NAME = 'title'
-
-PERMISSIONS_N_TYPE = re.compile(r"permissions.(\d+).type")
-
-if (len(sys.argv) > 2) and (sys.argv[2] != '-'):
-  outputFile = open(sys.argv[2], 'wb')
-else:
-  outputFile = sys.stdout
-outputCSV = csv.DictWriter(outputFile, ['Owner', 'driveFileId', 'driveFileTitle', 'permissionIds'], lineterminator='\n')
-outputCSV.writeheader()
-
-if (len(sys.argv) > 1) and (sys.argv[1] != '-'):
-  inputFile = open(sys.argv[1], 'rbU')
-else:
-  inputFile = sys.stdin
-
-for row in csv.DictReader(inputFile):
-  permissionIds = []
-  for k, v in row.iteritems():
-    mg = PERMISSIONS_N_TYPE.match(k)
-    if mg and v:
-      permissions_N = mg.group(1)
-      if v != 'user' or row['permissions.{0}.role'.format(permissions_N)] != 'owner' or row.get('permissions.{0}.emailAddress'.format(permissions_N), '') != row['Owner']:
-        permissionIds.append(row['permissions.{0}.id'.format(permissions_N)])
-  if permissionIds:
-    outputCSV.writerow({'Owner': row['Owner'],
-                        'driveFileId': row['id'],
-                        'driveFileTitle': row.get(FILE_NAME, row.get(ALT_FILE_NAME, 'Unknown')),
-                        'permissionIds': ','.join(permissionIds)})
-
-if inputFile != sys.stdin:
-  inputFile.close()
-if outputFile != sys.stdout:
-  outputFile.close()
-```
