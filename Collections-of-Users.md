@@ -201,7 +201,7 @@ For quoting rules, see: [List Items](List-Items)
     * `gdoc <UserGoogleDoc>` - A Google Doc containing rows of the type of item specified
     * `delimiter <Character>` - There are multiple items per row separated by `<Character>`; if not specified, there is single item per row
 
-### Selected users in a CSV file/Google Sheet
+### Users from groups/OUs/courses in a CSV file/Google Sheet
 * `csvdatafile users|groups|groups_ns|groups_susp|ous|ous_ns|ous_susp|
         ous_and_children|ous_and_children_ns|ous_and_children_susp|
         courseparticipants|students|teachers
