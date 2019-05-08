@@ -35,6 +35,7 @@
 
 <UserCalendarAddEntity> ::=
         <EmailAddress>|
+        <UniqueUD>|
         (courses <CourseIDList>)|
         ((courses_with_teacher <UserItem>)|my_courses_as_teacher [coursestates <CourseStateList>])|
         ((courses_with_student <UserItem>)|my_courses_as_student [coursestates <CourseStateList>])|
@@ -46,6 +47,7 @@
         allcalendars|
         primary|
         <EmailAddress>|
+        <UniqueUD>|
         (courses <CourseIDList>)|
         ((courses_with_teacher <UserItem>)|my_courses_as_teacher [coursestates <CourseStateList>])|
         ((courses_with_student <UserItem>)|my_courses_as_student [coursestates <CourseStateList>])|
@@ -71,6 +73,7 @@
 * `allcalendars` - All calendars in a user's calendar list
 * `primary` - The user's primary calendar
 * `<EmailAddress>` - The address of a calendar in a user's calendar list
+* `<UniqueID>` - The uniqueid of a calendar in a user's calendar list
 * `courses <CourseIDList>`- The calendars associated with a list of courses
 * `courses_with_teacher <UserItem>` - The calendars associated with courses with `<UserItem>` as a teacher
 * `my_courses_as_teacher` - The calendars associated with the User from `<UserTypeEntity>` as a teacher
