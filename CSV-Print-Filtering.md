@@ -102,7 +102,7 @@ gam config csv_output_header_filter "primaryEmail,name.fullName,phones.*value" c
 primaryEmail,name.fullName,phones.0.value
 testuser1@rdschool.org,Test User1,(510) 555-1212
 testuser2@rdschool.org,Test User2,510-555-1212
-
+```
 ## Saving filters in gam.cfg
 If you define a value for `csv_output_header_filter` or `csv_output_row_filter` in the `[DEFAULT]` section of `gam.cfg`,
 it will apply to every `gam print` command which is probably not desirable. You can store them in `gam.cfg` in named sections.
