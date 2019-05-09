@@ -4,7 +4,7 @@
 - [Definitions](#definitions)
 - [Column header filtering](#column-header-filtering)
 - [Column row filtering](#column-row-filtering)
-- [Saving filters in gam.cfg](#saving-filters-in-gam.cfg)
+- [Saving filters in gam.cfg](#saving-filters-in-gamcfg)
 
 This is a work in progress.
 
