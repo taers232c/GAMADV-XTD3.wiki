@@ -96,6 +96,18 @@ There are five value filter types:
 * `regex:<RegularExpression>` - Used on fields with text
 
 ### Examples
+You want o list of groups with 100 or more direct members.
+```
+gam config csv_output_row_filter '{"directMembersCount": "count>100"}' print groups fields directmemberscount
+```
+You want o list of users created in the last 30 days.
+```
+gamtd config csv_output_row_filter '{"creationTime": "date>=-30d"}' print users fields creationtime
+```
+You want a list of super admins.
+```
+gam config csv_output_row_filter '{"isAdmin": "boolean:true"}' print users fields isadmin
+```
 You want a list of users with phone numbers in the area code 510; the number can be in the format `(510) ddd-dddd` or `510-ddd-dddd`.
 ```
 gam config csv_output_header_filter "primaryEmail,name.fullName,phones.*value" csv_output_row_filter '{"phones.\d+.value": "regex:(?:\(510\) )|(?:510-)\d{3}-\d{4}"}' print users name phones
