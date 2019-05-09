@@ -4,7 +4,7 @@
 - [Definitions](#definitions)
 - [Column header filtering](#column-header-filtering)
 - [Column row filtering](#column-row-filtering)
-- [Saving filters in gam.cfg](#saving-filters-in-gam-cfg)
+- [Saving filters in gam.cfg](#saving-filters-in-gam.cfg)
 
 This is a work in progress.
 
@@ -26,6 +26,7 @@ Typically, you will enclose the entire list in double quotes and quote each item
    * ```"'it em' 'it,em' \"it'em\""```
 
 ## Definitions
+```
 <Date> ::=
         <Year>-<Month>-<Day> |
         (+|-)<Number>(d|w|y) |
@@ -50,7 +51,7 @@ Typically, you will enclose the entire list in double quotes and quote each item
         regex:<RegularExpression>
 <ValueFilter> ::= "<FieldNameFilter>": "<FieldValueFilter>"
 <ValueFilterJSON> ::= {<ValueFilter>(,<ValueFilter>)}
-
+```
 ## Column header filtering
 Gam gives you the ability to select fields(column headers) in its print commands, but there may be cases
 where you get more columns than is desirable. `csv_output_header_filter` is used to select just the desired
