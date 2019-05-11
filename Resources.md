@@ -134,6 +134,7 @@ gam delete resources <ResourceEntity>
 gam info resource <ResourceID> [acls] [calendar] [formatjson]
 gam info resources <ResourceEntity> [acls] [calendar] [formatjson]
 gam show resources [allfields|<ResourceFieldName>*|(fields <ResourceFieldNameList>)]
+        [query <String>]
         [acls] [calendar] [convertcrnl] [formatjson]
 ```
 Optional data may be displayed for the resource:
@@ -144,6 +145,7 @@ By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam print resources [todrive <ToDriveAttribute>*] [allfields|<ResourceFieldName>*|(fields <ResourceFieldNameList>)]
+        [query <String>]
         [acls] [calendar] [convertcrnl] [formatjson] [quotechar <Character>]
 ```
 Some text fields may contain carriage returns or line feeds, displaying fields containing these characters will make processing the CSV file with a script hard; this option converts those characters to a text form.
