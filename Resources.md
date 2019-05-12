@@ -12,6 +12,7 @@
 
 ## API documentation
 * https://support.google.com/a/answer/1033925
+* https://support.google.com/a/answer/7540850
 * https://developers.google.com/admin-sdk/directory/v1/reference/resources/calendars
 * https://developers.google.com/admin-sdk/directory/v1/reference/resources/buildings
 * https://developers.google.com/admin-sdk/directory/v1/reference/resources/features
@@ -49,13 +50,32 @@ See [Collections of Items](Collections-of-Items)
 <ResourceIDList> ::= "<ResourceID>(,<ResourceID>)*"
 <ResourceEntity> ::= <ResourceIDList> | <FileSelector> | <CSVkmdSelector>
 
+<BuildingFieldName> ::=
+        address|
+        buildingid|
+        buildingname|
+        coordinates|
+        description|
+        floors|
+        floornames|
+        id|
+        name
+<BuildingFieldNameList> ::= "<BuildingFieldName>(,<BuildingFieldName>)*"
+
 <BuildingAttribute> ::=
+        (address|addresslines <String>)|
+        (city|locality <String>)|
+        (country|regioncode <String>)|
         (description <String>)|
         (floors <FloorNameList>)|
         (id <String>)|
+        (language|languageCode <Language>)|
         (latitude <Float>)|
         (longitude <Float>)|
         (name <String>)
+        (state|administrativearea <String>)|
+        (sublocality <String>)|
+        (zipcode|postalcode <String>)
 
 <ResourceAttribute> ::=
         (buildingid <BuildingID>)|
@@ -103,8 +123,9 @@ gam info building <BuildingID>
 ```
 ## Display buildings
 ```
-gam show buildings
-gam print buildings [todrive <ToDriveAttribute>*] [delimiter <Character>]
+gam show buildings [allfields|<BuildingFildName>*|(fields <BuildingFieldNameList>)]
+gam print buildings [todrive <ToDriveAttribute>*] [allfields|<BuildingFildName>*|(fields <BuildingFieldNameList>)]
+        [delimiter <Character>]
 ```
 ## Manage features
 ```
