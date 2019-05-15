@@ -387,7 +387,7 @@ gam calendar <CalendarEntity> info events <EventEntity> [maxinstances <Number>] 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam calendar <CalendarEntity> show events <EventSelectProperty>* <EventDisplayProperty>* [fields <EventFieldNameList>] [formatjson]
+gam calendar <CalendarEntity> show events <EventSelectProperty>* <EventMatchProperty>* <EventDisplayProperty>* [fields <EventFieldNameList>] [formatjson]
 ```
 Any `<EventSelectProperty>` options must precede all other options.
 
@@ -396,7 +396,7 @@ Any `<EventSelectProperty>` options must precede all other options.
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam calendar <CalendarEntity> print events <EventSelectProperty>* <EventDisplayProperty>* [fields <EventFieldNameList>]
+gam calendar <CalendarEntity> print events <EventSelectProperty>* <EventMatchProperty>* <EventDisplayProperty>* [fields <EventFieldNameList>]
          [formatjson] [quotechar <Character>] [todrive <ToDriveAttribute>*]
 ```
 Any `<EventSelectProperty>` options must precede all other options.
