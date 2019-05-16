@@ -9,7 +9,7 @@
 - [Display administrators](#display-administrators)
 
 ## Administrator roles documentation
-* https://support.google.com/a/answer/33325?hl=en&ref_topic=4514341
+* https://support.google.com/a/answer/33325?ref_topic=4514341
 
 ## API documentation
 * https://developers.google.com/admin-sdk/directory/v1/reference/privileges

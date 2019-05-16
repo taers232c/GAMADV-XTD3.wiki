@@ -628,7 +628,7 @@ Display a list of file/folder details in CSV format.
 gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*] [corpora <CorporaAttribute>] [anyowner|(showownedby any|me|others)]
         [((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>) |
           (select <DriveFileEntityListTree> [selectsubquery <QueryDriveFile>] [depth <Number>] [showparent])]
-        (querytime.* <Time>)* [maxfiles <Integer>]
+        (querytime.* <Time>)* [maxfiles <Integer>] [countsonly]
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>] [filenamematchpattern <RegularExpression>]
         (<PermissionMatch>)* [<PermissionMatchMode>] [<PermissionMatchAction>]
         [filepath|fullpath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
@@ -693,6 +693,9 @@ By default, only the fields `id` and `webViewLink` are displayed.
 * `fields <DriveFieldNameList>` - Select a list of fields for display
 * `orderby <DriveFileOrderByFieldName> [ascending|descending])*` - Select the order in which the files are displayed
 * `delimiter <Character>` - Specifiy the character to separate items in the fields: `permissionIds, spaces`
+
+The `countsonly` option produces the same output columns as `gam print filecounts` but can be combined
+with the greater file selection options of `gam print filelist`.
 
 ### Team Drive extensions
 To display a file list for a Team Drive, `select <DriveFileEntity>` is extended:
@@ -774,7 +777,7 @@ No `select` or `query`, `filepath` and `fullpath` give same result
 $ gam user testuser print filelist title filepath
 Getting all Drive Files/Folders that match query ('me' in owners) for testuser@domain.com
 Got 11 Drive Files/Folders for testuser@domain.com...
-Owner,title,paths,path.0
+Owner,title,paths,paths.0
 testuser@domain.com,Bottom Sheet 12,1,My Drive/Top Folder/Middle Folder 1/Bottom Folder 12/Bottom Sheet 12
 testuser@domain.com,Bottom Sheet 11,1,My Drive/Top Folder/Middle Folder 1/Bottom Folder 11/Bottom Sheet 11
 testuser@domain.com,Bottom Doc 22,1,My Drive/Top Folder/Middle Folder 2/Bottom Folder 22/Bottom Doc 22
@@ -790,7 +793,7 @@ testuser@domain.com,Top Folder,1,My Drive/Top Folder
 $ gam user testuser print filelist title fullpath
 Getting all Drive Files/Folders that match query ('me' in owners) for testuser@domain.com
 Got 11 Drive Files/Folders for testuser@domain.com...
-Owner,title,paths,path.0
+Owner,title,paths,paths.0
 testuser@domain.com,Bottom Sheet 12,1,My Drive/Top Folder/Middle Folder 1/Bottom Folder 12/Bottom Sheet 12
 testuser@domain.com,Bottom Sheet 11,1,My Drive/Top Folder/Middle Folder 1/Bottom Folder 11/Bottom Sheet 11
 testuser@domain.com,Bottom Doc 22,1,My Drive/Top Folder/Middle Folder 2/Bottom Folder 22/Bottom Doc 22
@@ -843,7 +846,7 @@ Select a folder, partial file path
 $ gam user testuser print filelist title select drivefilename "Top Folder" filepath
 Getting all Drive Files/Folders that match query ('me' in owners and title = 'Top Folder') for testuser@domain.com
 Got 1 Drive File/Folder for testuser@domain.com...
-Owner,title,paths,path.0
+Owner,title,paths,paths.0
 testuser@domain.com,Middle Folder 2,1,Top Folder/Middle Folder 2
 testuser@domain.com,Bottom Folder 22,1,Top Folder/Middle Folder 2/Bottom Folder 22
 testuser@domain.com,Bottom Doc 22,1,Top Folder/Middle Folder 2/Bottom Folder 22/Bottom Doc 22
@@ -860,7 +863,7 @@ Select a folder, partial file path, show parent (selected) folder
 $ gam user testuser print filelist title select drivefilename "Top Folder" filepath showparent
 Getting all Drive Files/Folders that match query ('me' in owners and title = 'Top Folder') for testuser@domain.com
 Got 1 Drive File/Folder for testuser@domain.com...
-Owner,title,paths,path.0
+Owner,title,paths,paths.0
 testuser@domain.com,Top Folder,1,Top Folder
 testuser@domain.com,Middle Folder 2,1,Top Folder/Middle Folder 2
 testuser@domain.com,Bottom Folder 22,1,Top Folder/Middle Folder 2/Bottom Folder 22
@@ -878,7 +881,7 @@ Select a folder, full file path
 $ gam user testuser print filelist title select drivefilename "Top Folder" fullpath
 Getting all Drive Files/Folders that match query ('me' in owners and title = 'Top Folder') for testuser@domain.com
 Got 1 Drive File/Folder for testuser@domain.com...
-Owner,title,paths,path.0
+Owner,title,paths,paths.0
 testuser@domain.com,Middle Folder 2,1,My Drive/Top Folder/Middle Folder 2
 testuser@domain.com,Bottom Folder 22,1,My Drive/Top Folder/Middle Folder 2/Bottom Folder 22
 testuser@domain.com,Bottom Doc 22,1,My Drive/Top Folder/Middle Folder 2/Bottom Folder 22/Bottom Doc 22
@@ -895,7 +898,7 @@ Select a folder, full file path, show parent (selected) folder
 $ gam user testuser print filelist title select drivefilename "Top Folder" fullpath showparent
 Getting all Drive Files/Folders that match query ('me' in owners and title = 'Top Folder') for testuser@domain.com
 Got 1 Drive File/Folder for testuser@domain.com...
-Owner,title,paths,path.0
+Owner,title,paths,paths.0
 testuser@domain.com,Top Folder,1,My Drive/Top Folder
 testuser@domain.com,Middle Folder 2,1,My Drive/Top Folder/Middle Folder 2
 testuser@domain.com,Bottom Folder 22,1,My Drive/Top Folder/Middle Folder 2/Bottom Folder 22

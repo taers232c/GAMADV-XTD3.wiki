@@ -1,3 +1,24 @@
+### 4.85.00
+
+Changed the path column headers when `filepath` or `fullpath` is used with`gam print filelist`
+or when `filepath` is used with `gam claim/transfer ownership`.
+Formally, the headers were `paths,path.0,path.1,...`; now they are `paths,paths.0,paths.1,...`.
+This makes the path column headers consistent with all other column headers for repeatng items.
+If you have scripts that process the path columns from `gam print filelist`, they must be modified.
+The `DeleteDuplicateFiles.py` and `GetPermissionsByPath.py` scripts at https://github.com/taers232c/GAM-Scripts
+and https://github.com/taers232c/GAM-Scripts3 have been updated.
+
+Added `countsonly` option to `gam print filelist`. This produces the same output columns as
+`gam print filecounts` but can be combined with the greater file selection options of `gam print filelist`.
+
+Code cleanup of all `gam print commands`.
+
+Courtesy of Jay, added the `guessaue` option to `gam info/print cros`. This option causes Gam to look up
+the Auto Update Expiration date for ChromeOS devices. Two additional fields are output: `guessedAUEDate`
+and `guessedAUEModel`. You should compare `model` and `guessedAUEModel` to verify that the proper date has been
+determined.
+* See: https://support.google.com/chrome/a/answer/6220366
+
 ### 4.83.01
 
 Added address fields to `<BuildingAttribute>`.
@@ -1971,7 +1992,7 @@ Corrected the error message "Add Failed: Invalid Role" to "Add Failed: Invalid M
 ### 4.57.03
 
 Added support for Collaborative Inbox Groups.
-* Feature documentation: https://support.google.com/a/answer/167430?hl=en
+* Feature documentation: https://support.google.com/a/answer/167430
 * API documentation: https://developers.google.com/admin-sdk/groups-settings/v1/reference/groups
 * GAM documentation: [Groups](Groups)
 
@@ -2177,7 +2198,7 @@ previously, all fields had to be specified in order to update a single field.
 
 Added `query <QueryGroup>` to `gam print groups` and `gam print/show groupmembers` to take advantage of API group filtering.
 
-See: https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
+* See: https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
 
 The `emailmatchpattern <RegularExpression>` and `namematchpattern <RegularExpression>` already did filtering but this was after downloading
 all groups; `query <QueryGroup>` does the filtering at Google but is limited to exact and prefix-only filtering.
@@ -3026,7 +3047,7 @@ To clear a property, set `<PropertyValue>` to the empty string "".
 
 Based on initial work by Jay, added support for ChromeOS device files; these are associated with ChromeOS devices running in kiosk mode.
 
-See: https://support.google.com/chrome/a/answer/1375678?hl=en#kiosk
+See: https://support.google.com/chrome/a/answer/1375678?#kiosk
 
 See: [ChromeOS Devices](ChromeOS-Devices)
 ```

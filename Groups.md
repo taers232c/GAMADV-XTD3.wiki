@@ -20,7 +20,7 @@
 * https://drive.google.com/file/d/1-ux3z6-hcjsPbhAj_EIwS7cd_emkE-NC/view
 
 ## Collaborative Inbox
-* https://support.google.com/a/answer/167430?hl=en
+* https://support.google.com/a/answer/167430
 
 ## Definitions
 ```

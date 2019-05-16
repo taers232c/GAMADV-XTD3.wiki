@@ -10,12 +10,12 @@
 
 ## API documentation
 * https://developers.google.com/admin-sdk/directory/v1/reference/chromeosdevices
-* https://support.google.com/chrome/a/answer/1698333?hl=en
+* https://support.google.com/chrome/a/answer/1698333
 
 ## Definitions
 ```
 <OrgUnitPath> ::= /|(/<String)+
-<QueryCrOS> ::= <String> See: https://support.google.com/chrome/a/answer/1698333?hl=en
+<QueryCrOS> ::= <String> See: https://support.google.com/chrome/a/answer/1698333
 <CrOSID> ::= <String>
 <CrOSIDList> ::= "<CrOSID>(,<CrOSID>)*"
 <SerialNumber> ::= <String>
@@ -119,9 +119,9 @@ gam csv UpdateCrOS.csv gam update cros ~deviceId updatenotes "~~notes~~\n#notes#
 ```
 ## Display ChromeOS devices
 ```
-gam info cros <CrOSEntity> [nolists] [listlimit <Number>] [start <Date>] [end <Date>]
+gam info cros <CrOSEntity> [guessaue] [nolists] [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>] [downloadfile latest|<Time>] [targetfolder <FilePath>] [formatjson]
-gam <CrOSTypeEntity> info [nolists] [listlimit <Number>] [start <Date>] [end <Date>]
+gam <CrOSTypeEntity> info [guessaue] [nolists] [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>] [downloadfile latest|<Time>] [targetfolder <FilePath>] [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
@@ -177,7 +177,7 @@ gam <CrOSTypeEntity> print cros
 gam print cros [todrive <ToDriveAttribute>*]
         [(query <QueryCrOS>)|(queries <QueryCrOSList>)] [limittoou <OrgUnitItem>]
         (querytime.* <Time>)*
-        [orderby <CrOSOrderByFieldName> [ascending|descending]] [nolists|<CrOSListFieldName>*] [listlimit <Number>] [start <Date>] [end <Date>]
+        [orderby <CrOSOrderByFieldName> [ascending|descending]] [guessaue] [nolists|<CrOSListFieldName>*] [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>] [sortheaders] [formatjson] [quotechar <Character>]
 ```
 Use these options to select CrOS devices; if none are chosen, all CrOS devices in the account are selected:
@@ -191,11 +191,11 @@ The characters following `querytime` can be any combination of lowercase letters
 ### Print a header row and fields for specified CrOS devices.
 ```
 gam print cros [todrive <ToDriveAttribute>*] select <CrOSTypeEntity>
-        [orderby <CrOSOrderByFieldName> [ascending|descending]] [nolists|<CrOSListFieldName>*] [listlimit <Number>] [start <Date>] [end <Date>]
+        [orderby <CrOSOrderByFieldName> [ascending|descending]] [guessaue] [nolists|<CrOSListFieldName>*] [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>] [sortheaders] [formatjson] [quotechar <Character>]
 
 gam <CrOSTypeEntity> print cros [todrive <ToDriveAttribute>*]
-        [orderby <CrOSOrderByFieldName> [ascending|descending]] [nolists|<CrOSListFieldName>*] [listlimit <Number>] [start <Date>] [end <Date>]
+        [orderby <CrOSOrderByFieldName> [ascending|descending]] [guessaue] [nolists|<CrOSListFieldName>*] [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>] [sortheaders] [formatjson] [quotechar <Character>]
 ```
 The first column will always be deviceId; the remaining field names will be sorted if `allfields`, `basic`, `full` or `sortheders` is specified;
@@ -203,6 +203,9 @@ otherwise, the remaining field names will appear in the order specified.
 
 * `basic` - Output these column headers: deviceId,annotatedAssetId,annotatedLocation,annotatedUser,lastSync,notes,serialNumber,status
 * `allfields/full` - Output all column headers including six headers: activeTimeRanges, cpuStatusReports, deviceFiles, diskVolumeReports, recentUsers and systemRamFreeReports
+* `guessaue` - Output columns `guessedAUEDate` and `guessedAUEModel` that indicate the Auto Update Expiration information for the device. You should compare `model` and `guessedAUEModel` to verify that the proper date has been
+determined.
+    * See: https://support.google.com/chrome/a/answer/6220366
 that repeat with multiple subvalues each, yielding a large number of columns that make the output hard to process.
 * `nolists` -  Suppresses these six headers; if you want these headers in a more manageable form use the following arguments.
 * `<CrOSListFieldName>` - One set of values for all <CrOSListFieldName> fields specified will be output on a separate row with all of the other headers.

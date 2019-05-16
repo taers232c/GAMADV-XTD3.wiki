@@ -252,7 +252,7 @@
 <QueryContact> ::= <String>
         See: https://developers.google.com/google-apps/contacts/v3/reference#contacts-query-parameters-reference
 <QueryCrOS> ::= <String>
-        See: https://support.google.com/chrome/a/answer/1698333?hl=en
+        See: https://support.google.com/chrome/a/answer/1698333
 <QueryDriveFile> ::= <String>
         See: https://developers.google.com/drive/api/v3/search-files
 <QueryGmail> ::= <String>

@@ -92,12 +92,12 @@ For quoting rules, see: [List Items](List-Items)
 ### ChromeOS devices that match a query
 * `crosquery <QueryCrOS>`
 
-See https://support.google.com/chrome/a/answer/1698333?hl=en
+See https://support.google.com/chrome/a/answer/1698333
 
 ### ChromeOS devices that match any query in a list of queries
 * `crosqueries <QueryCrOSList>`
 
-See https://support.google.com/chrome/a/answer/1698333?hl=en
+See https://support.google.com/chrome/a/answer/1698333
 
 ### Chrome OS deviceIds in a flat file/Google Doc
 * `crosfile (<FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>])`
