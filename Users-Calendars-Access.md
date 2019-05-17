@@ -124,7 +124,7 @@ By default, when you add or update a calendar ACL, a notification is sent to the
 * `noupdatemessages` - Suppress the settings update messages.
 
 ### Example
-Transfer ownership of all non-primary calenadrs from oldowner to newowner; append a message to the calendar description noting the old owner and the time of transfer.
+Transfer ownership of all non-primary calendars from oldowner to newowner; append a message to the calendar description noting the old owner and the time of transfer.
 ```
 gam user oldowner@domain.com transfer calendars newowner@domain.com minaccessrole owner description "(Transferred from #user# on #timestamp#)" append description
 ```
