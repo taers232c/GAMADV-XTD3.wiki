@@ -441,7 +441,7 @@ Permission matching is expensive on Team Drives as retrieving the permissions re
 <PermissionMatch> ::=
         permissionmatch|pm [not]
             [type anyone|user|group|domain] [role <DriveFileACLRole>] [allowfilediscovery|withlink <Boolean>]
-            [emailaddress <RegularExpression>] [domain <RegularExpression>] [name|displayname<RegularExpression>]
+            [emailaddress <RegularExpression>] [domain <RegularExpression>] [name|displayname <RegularExpression>]
             [expirationstart <Time>] [expirationend <Time>]
             [deleted <Boolean>]
         endmatch|em
@@ -460,7 +460,7 @@ matches if all of its fields/values match the required fields/values. You can ne
 * `allowfilediscovery|withlink <Boolean>` - Whether a link is required or whether the file can be discovered through search.
 * `emailaddress <RegularExpression>` - For types user and group, the required email address.
 * `domain <RegularExpression>` - For type domain, the required domain name. For types user and group, the required domain name in the email address.
-* `domain <RegularExpression>` - For types domain, user and group, the displayable name.
+* `name|displayname <RegularExpression>` - For types domain, user and group, the displayable name.
 * `expirationstart <Time>` - For types user and group, will the permission expire on or after <Time>.
 * `expirationend <Time>` - For types user and group, will the permission expire before or on <Time>.
 * `deleted <Boolean>` - For types user and groups, has the user or droup been deleted.
