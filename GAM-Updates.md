@@ -1,23 +1,6 @@
-### 4.85.00
+### 4.83.02
 
-Changed the path column headers when `filepath` or `fullpath` is used with`gam print filelist`
-or when `filepath` is used with `gam claim/transfer ownership`.
-Formally, the headers were `paths,path.0,path.1,...`; now they are `paths,paths.0,paths.1,...`.
-This makes the path column headers consistent with all other column headers for repeatng items.
-If you have scripts that process the path columns from `gam print filelist`, they must be modified.
-The `DeleteDuplicateFiles.py` and `GetPermissionsByPath.py` scripts at https://github.com/taers232c/GAM-Scripts
-and https://github.com/taers232c/GAM-Scripts3 have been updated.
-
-Added `countsonly` option to `gam print filelist`. This produces the same output columns as
-`gam print filecounts` but can be combined with the greater file selection options of `gam print filelist`.
-
-Code cleanup of all `gam print commands`.
-
-Courtesy of Jay, added the `guessaue` option to `gam info/print cros`. This option causes Gam to look up
-the Auto Update Expiration date for ChromeOS devices. Two additional fields are output: `guessedAUEDate`
-and `guessedAUEModel`. You should compare `model` and `guessedAUEModel` to verify that the proper date has been
-determined.
-* See: https://support.google.com/chrome/a/answer/6220366
+Fixed bug in `gam print courses` that caused Aliases column to be included twice.
 
 ### 4.83.01
 
