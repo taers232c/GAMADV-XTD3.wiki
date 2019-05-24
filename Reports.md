@@ -27,7 +27,7 @@
         useraccounts
 
 gam report <ActivityApplicationName> [todrive <ToDriveAttributes>*]
-        [user all|<UserItem>] [select <UserTypeEntity>]
+        [(user all|<UserItem>)|(orgunit|org|ou <OrgUnitPath>)|(select <UserTypeEntity>)]
         [([start <Time>] [end <Time>])|(range <Time> <Time>)|yesterday]
         [filtertime.* <Time>] [filter|filters <String>]
         [event|events <EventNameList>] [ip <String>]
@@ -39,6 +39,7 @@ Select the application with `<ActivityApplicationName>`.
 Select the users for whom information is desired.
 * `user all` - All users, the default; there is one API call
 * `user <UserItem>` - An individual user; there is one API call
+* `orgunit|org|ou <OrgUnitPath>` - All users in the specified OU; there is one API call
 * `select <UserTypeEntity>` - A selected collection of users, e.g., `select group staff@domain.com`; there is one API call per user
 
 Limit the time period.

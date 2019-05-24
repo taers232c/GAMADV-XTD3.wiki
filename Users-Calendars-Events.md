@@ -143,7 +143,10 @@
         visibility
 <EventFieldNameList> ::= "<EventFieldName>(,<EventFieldName>)*"
 
-<EventSelectProperty:> ::=
+<AttendeeAttendance> ::= optional|required
+<AttendeeStatus> ::= accepted|declined|needsaction|tentative
+
+<EventSelectProperty> ::=
         (endtime|timemax <Time>)|
         (query <QueryCalendar>)|
         (privateextendedproperty <String>)|
@@ -154,9 +157,10 @@
         (starttime|timemin <Time>)|
         (updatedmin <Time>)
 
-<EventMatchProperty:> ::=
+<EventMatchProperty> ::=
         (matchfield attendees <EmailAddressEntity>)|
         (matchfield attendeespattern <RegularExpression>)|
+        (matchfield attendeesstatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddressEntity>)|
         (matchfield creatoremail <RegularExpression>)|
         (matchfield creatorname <RegularExpression>)|
         (matchfield description <RegularExpression>)|
@@ -177,8 +181,6 @@
 <PropertyKey> ::= <String>
 <PropertyValue> ::= <String>
 <TimeZone> ::= <String>
-<AttendeeAttendance> ::= optional|required
-<AttendeeStatus> ::= accepted|declined|needsaction|tentative
 
 <EventAttribute> ::=
         (anyonecanaddself [<Boolean>])|
@@ -287,6 +289,10 @@ The Google Calendar API processes `<EventSelectProperty>*`; you may specify none
 GAM processes `<EventMatchProperty>*`; you may specify none or multiple properties.
 * `matchfield attendees <EmailAddressEntity>` - All of the attendees in `<EmailAddressEntity>` must be present
 * `matchfield attendeespattern <RegularExpression>` - Some attendee must match `<RegularExpression>`
+* `matchfield attendeesstatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddressEntity>` - All of the attendees in `<EmailAddressEntity>` must be present
+and must have the specified values.
+    * `<AttendeeAttendance>` - Default is `required`
+    * `<AttendanceStatus>` - Default is`needsaction`
 * `matchfield creatoremail <RegularExpression>` - The creator email address must match `<RegularExpression>`
 * `matchfield creatorname <RegularExpression>` - The creator name must match `<RegularExpression>`
 * `matchfield description <RegularExpression>` - The description (summary) must match `<RegularExpression>`
