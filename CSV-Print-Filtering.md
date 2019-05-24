@@ -6,20 +6,18 @@
 - [Column row filtering](#column-row-filtering)
 - [Saving filters in gam.cfg](#saving-filters-in-gamcfg)
 
-This is a work in progress.
-
 There are two values in `gam.cfg` that can be used to filter the output from `gam print` commands.
 * `csv_output_header_filter` - A list of <RegularExpressions> used to select specific column headers
-* `csv_output_row_filter` - A JSON dictionary used to select specific rows based on column values
+* `csv_output_row_filter` - A list or JSON dictionary used to select specific rows based on column values
+
+The original implementation required that row filters be expressed in JSON notation; these are almost
+impossible to enter correctly in Windows; on Mac OS or Linux, it's easy. You can now enter the row filters as lists
+on all platforms.
 
 ## Quoting rules
 Items in a list can be separated by commas or spaces; if an item itself contains a comma, a space or a single quote, special quoting must be used.
 Typically, you will enclose the entire list in double quotes and quote each item in the list as detailed below.
 
-- Items, separated by commas, without spaces, commas or single quotes in the items themselves
-   * ```"item,item,item"```
-- Items, separated by spaces, without spaces, commas or single quotes in the items themselves
-   * ```"item item item"```
 - Items, separated by commas, with spaces, commas or single quotes in the items themselves
    * ```"'it em','it,em',\"it'em\""```
 - Items, separated by spaces, with spaces, commas or single quotes in the items themselves
@@ -49,8 +47,8 @@ Typically, you will enclose the entire list in double quotes and quote each item
         time<Operator><Time>|
         boolean:<Boolean>|
         regex:<RegularExpression>
-<ValueFilter> ::= "<FieldNameFilter>": "<FieldValueFilter>"
-<ValueFilterJSON> ::= {<ValueFilter>(,<ValueFilter>)}
+<ValueFilterList> ::= "'<FieldNameFilter>:<FieldValueFilter>'(,'<FieldNameFilter>:<FieldValueFilter>')*"
+<ValueFilterJSONList> ::= '{"<FieldNameFilter>": "<FieldValueFilter>"(,"<FieldNameFilter>": "<FieldValueFilter>")*}'
 ```
 ## Column header filtering
 Gam gives you the ability to select fields(column headers) in its print commands, but there may be cases
@@ -83,7 +81,7 @@ od fields(headers) and the values they must have. `csv_output_row_filter` is use
 fields and values.
 
 Field names are specified by regular expressions; at its simplest, you specify an complete field name.
-The filter matches it that field has the desired value. If you specify a regular expression that matches
+The filter matches if that field has the desired value. If you specify a regular expression that matches
 several field names, the filter matches if any of the fields has the desired value.
 
 All value filters must match for the row to be included in the output.
@@ -98,19 +96,19 @@ There are five value filter types:
 ### Examples
 You want o list of groups with 100 or more direct members.
 ```
-gam config csv_output_row_filter '{"directMembersCount": "count>100"}' print groups fields directmemberscount
+gam config csv_output_row_filter "'directMembersCount:count>100'" print groups fields directmemberscount
 ```
 You want o list of users created in the last 30 days.
 ```
-gamtd config csv_output_row_filter '{"creationTime": "date>=-30d"}' print users fields creationtime
+gam config csv_output_row_filter "'creationTime:date>=-30d'" print users fields creationtime
 ```
-You want a list of super admins.
+You want a list of groups not created by an administrator.
 ```
-gam config csv_output_row_filter '{"isAdmin": "boolean:true"}' print users fields isadmin
+gam config csv_output_row_filter "'adminCreated:boolean:false'" print groups fields admincreated
 ```
 You want a list of users with phone numbers in the area code 510; the number can be in the format `(510) ddd-dddd` or `510-ddd-dddd`.
 ```
-gam config csv_output_header_filter "primaryEmail,name.fullName,phones.*value" csv_output_row_filter '{"phones.\d+.value": "regex:(?:\(510\) )|(?:510-)\d{3}-\d{4}"}' print users name phones
+gam config csv_output_header_filter "primaryEmail,name.fullName,phones.*value" csv_output_row_filter "'phones.\d+.value:regex:(?:\(510\) )|(?:510-)\d{3}-\d{4}'" print users name phones
 primaryEmail,name.fullName,phones.0.value
 testuser1@rdschool.org,Test User1,(510) 555-1212
 testuser2@rdschool.org,Test User2,510-555-1212
@@ -121,7 +119,7 @@ it will apply to every `gam print` command which is probably not desirable. You 
 ```
 [Filter510]
 csv_output_header_filter = primaryEmail,name.fullName,phones.*value
-csv_output_row_filter = {"phones.\d+.value": "regex:(?:\(510\) )|(?:510-)\d{3}-\d{4}"}
+csv_output_row_filter = 'phones.\d+.value:regex:(?:\(510\) )|(?:510-)\d{3}-\d{4}'
 
 $ gam select Filter510 print users name phone
 primaryEmail,name.fullName,phones.0.value
