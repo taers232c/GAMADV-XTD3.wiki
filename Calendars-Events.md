@@ -419,6 +419,9 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 These commands are backwards compatible with basic Gam.
 ```
 gam calendar <CalendarEntity> addevent <EventCreateAttribute>+
-gam calendar <CalendarEntity> deleteevent <EventEntity> [doit] [notifyattendees]
+gam calendar <CalendarEntity> deleteevent (id|eventid <EventID>)+ [doit] [notifyattendees|(sendnotifications <Boolean>)|(sendupdates all|externalonly|none)]
+gam calendar <CalendarEntity> moveevent (id|eventid <EventID>)+ destination <CalendarItem> [notifyattendees|(sendnotifications <Boolean>)|(sendupdates all|externalonly|none)]
 gam calendar <CalendarEntity> wipe
+gam calendar <CalendarEntity> printevents <EventSelectProperty>* <EventDisplayProperty>* [fields <EventFieldNameList>]
+         [formatjson] [quotechar <Character>] [todrive <ToDriveAttribute>*]
 ```
