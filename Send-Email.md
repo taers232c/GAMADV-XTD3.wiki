@@ -16,7 +16,7 @@
 gam sendemail <EmailAddressEntity> [from <UserItem>] [replyto <EmailAddress>]
         [cc <EmailAddressEntity>] [bcc <EmailAddressEntity>] [singlemessage [<Boolean>]]
         [subject <String>] [message <String>|(file <FileName> [charset <CharSet>])]
-        (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName>)*
+        (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
 ```
 By default, emails will be from the admin user named in oauth2.txt, override this with the `from <UserItem>` option.
 Gam gets no indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
@@ -35,7 +35,7 @@ You can send a message with account details to an email address when creating a 
 ```
 gam sendemail <EmailAddress> [from <UserItem>] [replyto <EmailAddress>]
         [subject <String>] [message <String>|(file <FileName> [charset <CharSet>])]
-        (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName>)
+        (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])
         [newuser <UserItem> firstname|givenname <String> lastname|familyname <string> password <Password>]
 ```
 
