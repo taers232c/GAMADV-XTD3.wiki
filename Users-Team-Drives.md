@@ -51,7 +51,7 @@
         adminmanagedrestrictions|
         copyrequireswriterpermission|
         domainusersonly|
-        teammembersonly
+        drivemembersonly|teammembersonly
 ```
 ## Display Team Drive themes
 ```
