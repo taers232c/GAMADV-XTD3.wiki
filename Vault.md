@@ -146,11 +146,15 @@ gam delete vaultexport|export <MatterItem> <ExportItem>
 ```
 ## Download Vault Exports
 ```
-gam download vaultexport|export <ExportItem> matter <MatterItem> [targetfolder <FilePath>] [noverify] [noextract] [ziptostdout]
-gam download vaultexport|export <MatterItem> <ExportItem> [targetfolder <FilePath>] [noverify] [noextract] [ziptostdout]
+gam download vaultexport|export <ExportItem> matter <MatterItem> [targetfolder <FilePath>] [targetname <FileName>] [noverify] [noextract] [ziptostdout]
+gam download vaultexport|export <MatterItem> <ExportItem> [targetfolder <FilePath>] [targetname <FileName>] [noverify] [noextract] [ziptostdout]
 ```
 By default, the export file will be downloaded to the directory specified by `drive_dir` in gam.cfg.
 * `targetfolder <FilePath>` - The export file will be downloaded to `<FilePath>`
+
+By default, the export file has a long name made up of the matter name, export name and date.
+This name is used for the top level Zip file, Zip files extracted from the top level Zip file will still have their long names.
+* `targetname <FileName>` - Specify a name for the downloaded Zip file.
 
 * `noverify` - Do not verify MD5 hash on downloaded file
 * `noextract` - Do not extract files from downloaded Zip file
