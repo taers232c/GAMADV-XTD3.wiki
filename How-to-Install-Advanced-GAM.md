@@ -154,11 +154,7 @@ Enter your Client Secret:
 CLIENTSECRET
 Almost there! Now please switch back to your browser and:
 
-1. Click OK to close "OAuth client" popup if it's still open.
-2. Click "Manage service accounts" on the right of the screen.
-3. Click the 3 dots to the right of your service account.
-4. Choose Edit.
-5. Click "Show Domain-Wide Delegation". Check "Enable G Suite Domain-wide Delegation". Click Save.
+Click OK to close "OAuth client" popup if it's still open.
 
 Press Enter when done...
 That's it! Your GAM Project is created and ready to use.
@@ -546,11 +542,7 @@ Enter your Client Secret:
 CLIENTSECRET
 Almost there! Now please switch back to your browser and:
 
-1. Click OK to close "OAuth client" popup if it's still open.
-2. Click "Manage service accounts" on the right of the screen.
-3. Click the 3 dots to the right of your service account.
-4. Choose Edit.
-5. Click "Show Domain-Wide Delegation". Check "Enable G Suite Domain-wide Delegation". Click Save.
+Click OK to close "OAuth client" popup if it's still open.
 
 Press Enter when done...
 That's it! Your GAM Project is created and ready to use.
