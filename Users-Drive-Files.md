@@ -636,8 +636,8 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*] [corpora 
         (querytime.* <Time>)* [maxfiles <Integer>] [countsonly]
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>] [filenamematchpattern <RegularExpression>]
         (<PermissionMatch>)* [<PermissionMatchMode>] [<PermissionMatchAction>]
-        [filepath|fullpath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
-        (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>]
+        [filepath|fullpath] [buildtree] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>] [quotechar <Character>]
 ```
 * `corpora alldrives|allteamdrives` - Lists files on Team Drives and files owned by or shared to the user.
 * `corpora domain` - Lists files shared to the user's domain.
