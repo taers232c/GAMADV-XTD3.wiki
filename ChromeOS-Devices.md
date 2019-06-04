@@ -203,14 +203,14 @@ otherwise, the remaining field names will appear in the order specified.
 
 * `basic` - Output these column headers: deviceId,annotatedAssetId,annotatedLocation,annotatedUser,lastSync,notes,serialNumber,status
 * `allfields/full` - Output all column headers including six headers: activeTimeRanges, cpuStatusReports, deviceFiles, diskVolumeReports, recentUsers and systemRamFreeReports
-* `guessaue` - Output columns `guessedAUEDate` and `guessedAUEModel` that indicate the Auto Update Expiration information for the device. You should compare `model` and `guessedAUEModel` to verify that the proper date has been
-determined.
-    * See: https://support.google.com/chrome/a/answer/6220366
 that repeat with multiple subvalues each, yielding a large number of columns that make the output hard to process.
 * `nolists` -  Suppresses these six headers; if you want these headers in a more manageable form use the following arguments.
 * `<CrOSListFieldName>` - One set of values for all <CrOSListFieldName> fields specified will be output on a separate row with all of the other headers.
 * `listlimit <Number>` - Limits the number of repetitions to `<Number>`; if not specified or `<Number>` equals zero, there is no limit.
 * `start <Date>` and `end <Date>` - Constrain activeTimeRanges, cpuStatusReports, deviceFiles and systemRamFreeReports to fall within the specified <Dates>. If a <Date> isn't specified, there is no filtering in that range.
+* `guessaue` - Output columns `guessedAUEDate` and `guessedAUEModel` that indicate the Auto Update Expiration information for the device. You should compare `model` and `guessedAUEModel` to verify that the proper date has been
+determined.
+    * See: https://support.google.com/chrome/a/answer/6220366
 
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
