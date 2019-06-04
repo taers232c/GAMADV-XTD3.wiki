@@ -1,4 +1,4 @@
-# Installation - Upgrading from a GAM version other than a prior version of GAMADV-XTD3 or GAMADVX-XTD
+# Installation - Upgrading from a GAM version other than a prior version of GAMADV-X, GAMADV-XTD or GAMADVX-XTD3
 Use these steps if you have used any version of GAM in your domain. They will update your GAM project
 and all necessary authentications.
 
@@ -155,7 +155,7 @@ admin@server:/usr/local/gamadv-xtd3$ ./gam version
 WARNING: Config File: /Users/admin/.gam/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/.gam/oauth2.txt, Not Found
 GAM 4.85.00 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
-Python 2.7.16 64-bit final
+Python 3.7.3 64-bit final
 google-api-python-client 1.7.8
 httplib2 0.12.1
 auth2client 4.1.3
