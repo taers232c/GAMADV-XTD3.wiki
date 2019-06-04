@@ -133,6 +133,7 @@
         permissions.additionalroles|
         permissions.allowfilediscovery|
         permissions.deleted|
+        permissions.permissiondetails|
         permissions.displayname|
         permissions.domain|
         permissions.emailaddress|
@@ -142,7 +143,6 @@
         permissions.name|
         permissions.photolink|
         permissions.role|
-        permissions.teamdrivepermissiondetails|
         permissions.type|
         permissions.withlink
 

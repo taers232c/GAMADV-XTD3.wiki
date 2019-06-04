@@ -10,6 +10,7 @@
 - [Delete an existing project for GAM authorization](#delete-an-existing-project-for-gam-authorization)
 - [Display projects](#display-projects)
 - [Create GAM Client credentials](#create-gam-client-credentials)
+- [Update GAM Client credentials](#update-gam-client-credentials)
 - [Delete GAM Client credentials](#delete-gam-client-credentials)
 - [Verify GAM Client credentials](#verify-gam-client-credentials)
 - [Export GAM Client credentials](#export-gam-client-credentials)
@@ -18,9 +19,10 @@
 
 ## Introduction
 GAM requires authorization to perform tasks on your domain; the tasks break down into two categories.
-
 * Client - Manipulate objects in the domain; the Client acts on its own behalf to perform the tasks. Examples: add a user, update a group, delete a class, share a printer.
 * Service Account - Manipulate objects that belong to users; the Service Account acts on behalf of the user to perform the tasks. Examples: view user files, calendars.
+
+Important!!! If you are upgrading from a GAM version before 4.85.00, see: [Update GAM Client credentials](#update-gam-client-credentials)
 
 ## API documentation
 * https://cloud.google.com/resource-manager/reference/rest/v1/projects/create
@@ -124,6 +126,21 @@ gam config no_browser true oauth request [<EmailAddress>]
 ```
 You will be given instructions on how to get the authorization on another computer and apply it locally.
 
+## Update GAM Client credentials
+Due to an earlier Google limitation, GAM had to authorize Client access in two steps. That limitation has been eliminated and now GAM can authorize
+Client access in one step. This change requires a one-time update of the client access file oauth2.txt. If you are running any Advanced GAM version before
+`4.85.00`, perform the following command:
+```
+gam oauth update
+```
+If you have multiple sections in `gam.cfg` that reference different oauth2.txt files, perform an update on each section:
+```
+gam select aaa oauth update
+gam select bbb oauth update
+...
+```
+If you do not perform `gam oauth update`, it will be executed automatically on the fist command entered.
+
 ## Delete GAM Client credentials
 ```
 gam oauth|oauth2 delete|revoke
@@ -133,8 +150,13 @@ Revoke the credentials in the file oauth2.txt and then delete the file.
 ## Verify GAM Client credentials
 ```
 <AccessToken> ::= <String>
-gam oauth|oauth2 info|verify [<AccessToken>]
+<IDToken> ::= <String>
+gam oauth|oauth2 info|verify [showsecret] [accesstoken <AccessToken> idtoken <IDToken>] [showdetails]
 ```
+The Client Secret is not shown by default, user `showsecret` to have it displayed.
+
+These options are used for debugging: `accesstoken <AccessToken> idtoken <IDToken> showdetails`.
+
 ## Export GAM Client credentials
 
 Because of all the scopes that GAM uses, it has to split the set of scopes into two lists, get client credentials
@@ -147,8 +169,7 @@ If `<FileName>` is omitted, the JSON data is written to stdout.
 
 ## Import GAM Client credentials
 
-Because of the special format of the oauth2.txt that GAM uses, it is not possible to directly use a traditional
-oauth2.txt file from a third-party. GAM can import traditional oauth2.txt files and convert them to its special format.
+GAM can import oauth2.txt files generated with the `gam oauth export` command.
 ```
 gam oauth|oauth2 import <FileName>
 ```

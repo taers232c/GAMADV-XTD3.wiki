@@ -47,6 +47,7 @@
 
 <DriveSettingsFieldName> ::=
         appinstalled|
+        drivethemes|
         exportformats|
         foldercolorpalette|
         importformats|
@@ -57,7 +58,6 @@
         name|
         permissionid|
         rootfolderid|
-        teamdrivethemes|
         usage|
         usageindrive|
         usageindrivetrash
