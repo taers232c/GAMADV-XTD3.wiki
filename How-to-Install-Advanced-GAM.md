@@ -296,7 +296,11 @@ Service Account Client name: SVCACCTID is fully authorized.
 
 admin@server:/usr/local/gamadv-xtd3$ 
 ```
-Update gam.cfg to have your customer_id and domain.
+### Update gam.cfg with some basic values
+* `customer_id` - Having this data keeps Gam from having to make extra API calls
+* `domain` - This allows to omit the domain portion of email addresses
+* `timezone local` - Gam will convert all UTC times to your local timezone
+* `no_update_check true` - Gam will not make automatic version update checks
 ```
 admin@server:/usr/local/gamadv-xtd3$ ./gam info domain
 Customer ID: C01234567
@@ -306,7 +310,7 @@ Primary Domain Verified: True
 Default Language: en
 ...
 
-admin@server:/usr/local/gamadv-xtd3$ ./gam config customer_id C01234567 domain domain.com save verify
+admin@server:/usr/local/gamadv-xtd3$ ./gam config customer_id C01234567 domain domain.com timezone local no_update_check true save verify
 Config File: /Users/admin/.gam/gam.cfg, Saved
 Section: DEFAULT
   activity_max_results = 100
@@ -339,7 +343,7 @@ Section: DEFAULT
   never_time = Never
   no_browser = false
   no_cache = false
-  no_update_check = false
+  no_update_check = true
   no_verify_ssl = false
   num_threads = 5
   oauth2_txt = oauth2.txt ; /Users/admin/.gam/oauth2.txt
@@ -349,7 +353,7 @@ Section: DEFAULT
   show_counts_min = 1
   show_gettings = true
   show_multiprocess_info = false
-  timezone = utc
+  timezone = local
   todrive_conversion = true
   todrive_localcopy = false
   todrive_parent = root
@@ -657,7 +661,11 @@ User: testuser1@domain.com, Check 16 Scopes
 All scopes passed!
 Service Account Client name: SVCACCTID is fully authorized.
 ```
-Update gam.cfg to have your customer_id and domain.
+### Update gam.cfg with some basic values
+* `customer_id` - Having this data keeps Gam from having to make extra API calls
+* `domain` - This allows to omit the domain portion of email addresses
+* `timezone local` - Gam will convert all UTC times to your local timezone
+* `no_update_check true` - Gam will not make automatic version update checks
 ```
 C:\GAMADV-XTD3>gam info domain
 Customer ID: C01234567
@@ -667,7 +675,7 @@ Primary Domain Verified: True
 Default Language: en
 ...
 
-C:\GAMADV-XTD3>gam config customer_id C01234567 domain domain.com save verify
+C:\GAMADV-XTD3>gam config customer_id C01234567 domain domain.com timezone local no_update_check true save verify
 Config File: C:\Users\Administrator\.gam\gam.cfg, Saved
 Section: DEFAULT
   activity_max_results = 100
@@ -700,7 +708,7 @@ Section: DEFAULT
   never_time = Never
   no_browser = false
   no_cache = false
-  no_update_check = false
+  no_update_check = true
   no_verify_ssl = false
   num_threads = 5
   oauth2_txt = oauth2.txt ; C:\Users\Administrator\.gam\oauth2.txt
@@ -710,7 +718,7 @@ Section: DEFAULT
   show_counts_min = 1
   show_gettings = true
   show_multiprocess_info = false
-  timezone = utc
+  timezone = local
   todrive_conversion = true
   todrive_localcopy = false
   todrive_parent = root

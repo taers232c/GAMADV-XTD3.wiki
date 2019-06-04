@@ -1,4 +1,4 @@
-# Installation - Upgrading from a GAM version other than a prior version of GAMADV-X or GAMADVX-XTD or GAMADV-XTD3
+# Installation - Upgrading from a GAM version other than a prior version of GAMADV-XTD3 or GAMADVX-XTD
 Use these steps if you have used any version of GAM in your domain. They will update your GAM project
 and all necessary authentications.
 
@@ -155,7 +155,7 @@ admin@server:/usr/local/gamadv-xtd3$ ./gam version
 WARNING: Config File: /Users/admin/.gam/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/.gam/oauth2.txt, Not Found
 GAM 4.85.00 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
-Python 3.7.3 64-bit final
+Python 2.7.16 64-bit final
 google-api-python-client 1.7.8
 httplib2 0.12.1
 auth2client 4.1.3
@@ -294,7 +294,11 @@ User: testuser1@domain.com, Check 16 Scopes
 All scopes passed!
 Service Account Client name: SVCACCTID is fully authorized.
 ```
-### Update gam.cfg to have your customer_id and domain.
+### Update gam.cfg with some basic values
+* `customer_id` - Having this data keeps Gam from having to make extra API calls
+* `domain` - This allows to omit the domain portion of email addresses
+* `timezone local` - Gam will convert all UTC times to your local timezone
+* `no_update_check true` - Gam will not make automatic version update checks
 ```
 admin@server:/usr/local/gamadv-xtd3$ ./gam info domain
 Customer ID: C01234567
@@ -304,7 +308,7 @@ Primary Domain Verified: True
 Default Language: en
 ...
 
-admin@server:/usr/local/gamadv-xtd3$ ./gam config customer_id C01234567 domain domain.com save verify
+admin@server:/usr/local/gamadv-xtd3$ ./gam config customer_id C01234567 domain domain.com timezone local no_update_check true save verify
 Config File: /Users/admin/.gam/gam.cfg, Saved
 Section: DEFAULT
   activity_max_results = 100
@@ -337,7 +341,7 @@ Section: DEFAULT
   never_time = Never
   no_browser = false
   no_cache = false
-  no_update_check = false
+  no_update_check = true
   no_verify_ssl = false
   num_threads = 5
   oauth2_txt = oauth2.txt ; /Users/admin/.gam/oauth2.txt
@@ -347,7 +351,7 @@ Section: DEFAULT
   show_counts_min = 1
   show_gettings = true
   show_multiprocess_info = false
-  timezone = utc
+  timezone = local
   todrive_conversion = true
   todrive_localcopy = false
   todrive_parent = root
@@ -540,7 +544,7 @@ C:\GAMADV-XTD3>gam version
 WARNING: Config File: C:\Users\Administrator\.gam\gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: C:\Users\Administrator\.gam\oauth2.txt, Not Found
 GAM 4.85.00 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
-Python 3.7.3 64-bit final
+Python 2.7.16 64-bit final
 google-api-python-client 1.7.8
 httplib2 0.12.1
 auth2client 4.1.3
@@ -679,7 +683,11 @@ User: testuser1@domain.com, Check 16 Scopes
 All scopes passed!
 Service Account Client name: SVCACCTID is fully authorized.
 ```
-### Update gam.cfg to have your customer_id and domain.
+### Update gam.cfg with some basic values
+* `customer_id` - Having this data keeps Gam from having to make extra API calls
+* `domain` - This allows to omit the domain portion of email addresses
+* `timezone local` - Gam will convert all UTC times to your local timezone
+* `no_update_check true` - Gam will not make automatic version update checks
 ```
 C:\GAMADV-XTD3>gam info domain
 Customer ID: C01234567
@@ -689,7 +697,7 @@ Primary Domain Verified: True
 Default Language: en
 ...
 
-C:\GAMADV-XTD3>gam config customer_id C01234567 domain domain.com save verify
+C:\GAMADV-XTD3>gam config customer_id C01234567 domain domain.com timezone local no_update_check true save verify
 Config File: C:\Users\Administrator\.gam\gam.cfg, Saved
 Section: DEFAULT
   activity_max_results = 100
@@ -722,7 +730,7 @@ Section: DEFAULT
   never_time = Never
   no_browser = false
   no_cache = false
-  no_update_check = false
+  no_update_check = true
   no_verify_ssl = false
   num_threads = 5
   oauth2_txt = oauth2.txt ; C:\Users\Administrator\.gam\oauth2.txt
@@ -732,7 +740,7 @@ Section: DEFAULT
   show_counts_min = 1
   show_gettings = true
   show_multiprocess_info = false
-  timezone = utc
+  timezone = local
   todrive_conversion = true
   todrive_localcopy = false
   todrive_parent = root
