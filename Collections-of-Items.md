@@ -2,7 +2,6 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
 - [FileSelector](#fileselector)
-- [Google Sheet](google-sheet)
 - [CSVFileSelector](#csvfileselector)
 - [CSVkmdSelector](#csvkmdselector)
 - [CSVSubkeySelector](#csvsubkeyselector)
