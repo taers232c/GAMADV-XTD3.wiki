@@ -7,6 +7,7 @@
 - [Synchronize members in a group](#synchronize-members-in-a-group)
 - [Delete members from a group by role](#delete-members-from-a-group-by-role)
 - [Update member roles and delivery options](#update-member-roles-and-delivery-options)
+- [Bulk membership changes](#bulk-membership-changes)
 - [Display member delivery options](#display-member-delivery-options)
 - [Display group membership in CSV format](#display-group-membership-in-csv-format)
 - [Display group membership in hierarchical format](#display-group-membership-in-hierarchical-format)
@@ -187,6 +188,23 @@ You can set the `delivery` option for the updated members:
 If `preview` is specified, the changes will be previewed but not executed.
 
 If, when attempting to update the role of a group member, the group member is not found, the `createifnotfound` option causes Gam to add the member with the specified role.
+
+## Bulk membership changes
+Suppose you have a CSV file (GroupMembers.csv) with headers: group,role,email
+Each row contains a group email address, member role (OWNER, MEMBER, MANAGER) and a member email address.
+
+The following commands will synchronize the membership for all groups and roles.
+```
+gam redirect stdout ./MemberUpdates.txt redirect stderr stdout update group csvkmd ./GroupMembers.csv keyfield group matchfield role MEMBER datafield email sync member csvdata email
+gam redirect stdout ./ManagerUpdates.txt redirect stderr stdout update group csvkmd ./GroupMembers.csv keyfield group matchfield role MANAGER datafield email sync manager csvdata email
+gam redirect stdout ./OwnerUpdates.txt redirect stderr stdout update group csvkmd ./GroupMembers.csv keyfield group matchfield role OWNER datafield email sync owner csvdata email
+```
+You can also do `create|add`, `delete` and `update` in this manner.
+
+Starting with version 4.82.02, you can combine these three commands into one if desired.
+```
+gam redirect stdout ./GroupUpdates.txt redirect stderr stdout update group csvkmd ./GroupMembers.csv keyfield group subkeyfield role datafield email sync csvdata email
+```
 
 ## Display member delivery options
 
