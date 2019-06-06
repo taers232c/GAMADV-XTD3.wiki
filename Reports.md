@@ -13,17 +13,19 @@
 ## Activity reports
 ```
 <ActivityApplicationName> ::=
+        access|accesstransparency|
         admin|
         calendar|calendars|
-        doc|docs|
-        drive|
+        drive|doc|docs|
+        enterprisegroups|groupsenterprise|
+        google+|gplus|
         group|groups|
+        hangoutsmeet|meet|
         login|logins|
-        meet|
         mobile|
+        oauthtoken|token|tokens|
         rules|
         saml|
-        token|tokens|
         useraccounts
 
 gam report <ActivityApplicationName> [todrive <ToDriveAttributes>*]
