@@ -191,6 +191,7 @@ If, when attempting to update the role of a group member, the group member is no
 
 ## Bulk membership changes
 Suppose you have a CSV file (GroupMembers.csv) with headers: group,role,email
+
 Each row contains a group email address, member role (OWNER, MEMBER, MANAGER) and a member email address.
 
 The following commands will synchronize the membership for all groups and roles.
