@@ -305,7 +305,7 @@ tls_max_version
 tls_min_version
         The minimum TLS version to use in https connections
         This variable is only used in GAMADV-XTD3
-	Default: 'TLSv1_2'
+	Default: ''
 todrive_conversion
         Enable/disable conversion of CSV files to Google Sheets when todrive is specified
         Default: True
