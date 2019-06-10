@@ -449,7 +449,7 @@ gam <UserTypeEntity> info events <UserCalendarEntity> <EventEntity> [maxinstance
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam <UserTypeEntity> show events <UserCalendarEntity> <EventSelectProperty>* <EventMatchProperty>* <EventDisplayProperty>* [fields <EventFieldNameList>] [formatjson]
+gam <UserTypeEntity> show events <UserCalendarEntity> <EventEntity> <EventDisplayProperty>* [fields <EventFieldNameList>] [formatjson]
 ```
 Any `<EventSelectProperty>` options must precede all other options.
 
@@ -458,7 +458,7 @@ Any `<EventSelectProperty>` options must precede all other options.
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam <UserTypeEntity> print events <UserCalendarEntity> <EventSelectProperty>* <EventMatchProperty>* <EventDisplayProperty>* [fields <EventFieldNameList>]
+gam <UserTypeEntity> print events <UserCalendarEntity> <EventEntity> <EventDisplayProperty>* [fields <EventFieldNameList>]
          [formatjson] [quotechar <Character>] [todrive <ToDriveAttribute>*]
 ```
 Any `<EventSelectProperty>` options must precede all other options.
