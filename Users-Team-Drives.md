@@ -127,7 +127,7 @@ gam print drivefileacls 0ADjoeAB1cdedUk9PVA oneitemperrow
 ```
 Remove a user from a Shared drive if you know the shared drive id and the email of the user
 ```
-gam delete permissions 0ADjoeAB1cdedUk9PVA 13655127123357456583
+gam delete permissions 0ADjoeAB1cdedUk9PVA user@domain.com
 ```
 Remove a user if you know the shared drive id and the permission id
 ```
