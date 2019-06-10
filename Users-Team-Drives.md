@@ -119,6 +119,24 @@ gam <UserTypeEntity> delete drivefileacl <DriveFileEntity> <DriveFilePermissionI
 gam <UserTypeEntity> add permissions <DriveFileEntity> <DriveFilePermissionEntity> [expires|expiration <Time>] [sendemail] [emailmessage <String>]
 gam <UserTypeEntity> delete permissions <DriveFileEntity> <DriveFilePermissionIDEntity>
 ```
+### Examples
+Formatting of commands from [Manage Team Drive Access](https://github.com/taers232c/GAMADV-XTD3/wiki/Domain-Administrator-Team-Drives#manage-team-drive-access) is used in some examples here.
+First, get the permissions on the Shared drive with a command like
+```
+gam print drivefileacls 0ADjoeAB1cdedUk9PVA oneitemperrow
+```
+Remove a user from a Shared drive if you know the shared drive id and the email of the user
+```
+gam delete permissions 0ADjoeAB1cdedUk9PVA 13655127123357456583
+```
+Remove a user if you know the shared drive id and the permission id
+```
+gam delete permissions 0ADjoeAB1cdedUk9PVA 13655127123357456583
+```
+Often, membership to the Shared drive is only via Group membership. In this case, remove a user that has membership via a group with
+```
+gam update group group@domain.com delete user@domain.com
+```
 ## Display Team Drive access
 These commands must be issued by a user with Team Drive permission role organizer.
 ```
