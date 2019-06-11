@@ -58,11 +58,9 @@
         (whocanpostmessage none_can_post|all_managers_can_post|all_members_can_post|all_owners_can_post|all_in_domain_can_post|anyone_can_post)|
         (whocanviewgroup anyone_can_view|all_in_domain_can_view|all_members_can_view|all_managers_can_view|all_owners_can_view)|
         (whocanviewmembership all_in_domain_can_view|all_members_can_view|all_managers_can_view|all_owners_can_view)
-<GroupWhoCanDiscoverGroupAttribute> ::=
-        (whocandiscovergroup allmemberscandiscover|allindomaincandiscover|anyonecandiscover)|
+<GroupWhoCanDiscoverGroupDeprecatedAttribute> ::=
         (showingroupdirectory <Boolean>)
-<GroupWhoCanAssistContentAttribute> ::=
-        (whocanassistcontent all_members|owners_and_managers|managers_only|owners_only|none)|
+<GroupWhoCanAssistContentDeprecatedAttribute> ::=
         (whocanassigntopics all_members|owners_and_managers|managers_only|owners_only|none)|
         (whocanenterfreeformtags all_members|owners_and_managers|managers_only|owners_only|none)|
         (whocanhideabuse all_members|owners_and_managers|managers_only|owners_only|none)|
@@ -74,8 +72,7 @@
         (whocantaketopics all_members|owners_and_managers|managers_only|owners_only|none)|
         (whocanunassigntopic all_members|owners_and_managers|managers_only|owners_only|none)|
         (whocanunmarkfavoritereplyonanytopic all_members|owners_and_managers|managers_only|owners_only|none)
-<GroupWhoCanModerateContentAttribute> ::=
-        (whocanmoderatecontent all_members|owners_and_managers|owners_only|none)|
+<GroupWhoCanModerateContentDeprecatedAttribute> ::=
         (whocanapprovemessages all_members|owners_and_managers|owners_only|none)|
         (whocandeleteanypost all_members|owners_and_managers|owners_only|none)|
         (whocandeletetopics all_members|owners_and_managers|owners_only|none)|
@@ -83,8 +80,7 @@
         (whocanmovetopicsin all_members|owners_and_managers|owners_only|none)|
         (whocanmovetopicsout all_members|owners_and_managers|owners_only|none)|
         (whocanpostannouncements all_members|owners_and_managers|owners_only|none)
-<GroupWhoCanModerateMembersAttribute> ::=
-        (whocanmoderatemembers all_members|owners_and_managers|owners_only|none)|
+<GroupWhoCanModerateMembersDeprecatedAttribute> ::=
         (whocanadd all_members_can_add|all_managers_can_add|none_can_add)|
         (whocanapprovemembers all_members_can_approve|all_managers_can_approve|all_owners_can_approve|none_can_approve)|
         (whocanbanusers all_members|owners_and_managers|owners_only|none)|
@@ -100,10 +96,14 @@
 <GroupAttribute> ::=
         (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])|
         <GroupSettingsAttribute>|
-        <GroupWhoCanDiscoverGroupAttribute>|
-        <GroupWhoCanAssistContentAttribute>|
-        <GroupWhoCanModerateContentAttribute>|
-        <GroupWhoCanModerateMembersAttribute>|
+        (whocandiscovergroup allmemberscandiscover|allindomaincandiscover|anyonecandiscover)|
+        (whocanassistcontent all_members|owners_and_managers|managers_only|owners_only|none)|
+        (whocanmoderatecontent all_members|owners_and_managers|owners_only|none)|
+        (whocanmoderatemembers all_members|owners_and_managers|owners_only|none)|
+        <GroupWhoCanDiscoverGroupDeprecatedAttribute>|
+        <GroupWhoCanAssistContentDeprecatedAttribute>|
+        <GroupWhoCanModerateContentDeprecatedAttribute>|
+        <GroupWhoCanModerateMembersDeprecatedAttribute>|
         <GroupDeprecatedAttribute>
 
 <GroupFieldName> ::=
