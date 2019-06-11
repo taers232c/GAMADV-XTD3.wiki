@@ -15,7 +15,7 @@
         Google-Coordinate|
         Google-Drive-storage|
         Google-Vault|
-        101001|101005|101031
+        101001|101005|101006|101031|101033|101034
 <ProductIDList> ::= "(<ProductID>|SKUID>)(,<ProductID>|SKUID>)*"
 
 <SKUID> ::=
@@ -25,12 +25,19 @@
         gafb|gafw|basic|gsuitebasic|Google-Apps-For-Business|
         gafg|gsuitegovernment|gsuitegov|Google-Apps-For-Government|
         gams|postini|gsuitegams|gsuitepostini|gsuitemessagesecurity|Google-Apps-For-Postini|
-        gal|lite|gsuitelite|Google-Apps-Lite|
-        gau|unlimited|gsuitebusiness|Google-Apps-Unlimited|
-        gae|enterprise|gsuiteenterprise|1010020020|
+        gal|gsl|lite|gsuitelite|Google-Apps-Lite|
+        gau|gsb|unlimited|gsuitebusiness|Google-Apps-Unlimited|
+        gae|gse|enterprise|gsuiteenterprise|1010020020|
         gsefe|e4e|gsuiteenterpriseeducation|1010310002|
+        gsefes|e4es|gsuiteenterpriseeducationstudent|1010310003|
+        gsbau|businessarchived|gsuitebusinessarchived|1010340002|
+        gseau|enterprisearchived|gsuiteenterprisearchived|1010340001|
+        gvstarter|voicestarter|googlevoicestarter|1010330003|
+        gvstandard|voicestandard|googlevoicestandard|1010330004|
+        gvpremier|voicepremier|googlevoicepremier|1010330002|
         chrome|cdm|googlechromedevicemanagement|Google-Chrome-Device-Management|
         coordinate|googlecoordinate|Google-Coordinate|
+        d4e|driveenterprise|drive4enterprise|1010060001|
         drive20gb|20gb|googledrivestorage20gb|Google-Drive-storage-20GB|
         drive50gb|50gb|googledrivestorage50gb|Google-Drive-storage-50GB|
         drive200gb|200gb|googledrivestorage200gb|Google-Drive-storage-200GB|
@@ -41,7 +48,7 @@
         drive8tb|8tb|googledrivestorage8tb|Google-Drive-storage-8TB|
         drive16tb|16tb|googledrivestorage16tb|Google-Drive-storage-16TB|
         vault|googlevault|Google-Vault|
-        vfe|googlevaultformeremployee|Google-Vault-Former-Employee
+        vfe|googlevaultformeremployee|Google-Vault-Former-Employee|
 <SKUIDList> ="<SKUID>(,<SKUID>)*"
 ```
 ## Manage user licenses
