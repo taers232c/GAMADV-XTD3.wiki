@@ -1,3 +1,12 @@
+### 4.86.05
+
+Added `showownedby <UserItem>` option to `gam print groups` and `gam print/show group-members` to limit
+display to those groups owned by `<UserItem>`. For example:
+```
+gam print groups showownedby support@domain.com
+```
+Courtesy of Jay, updated the Auto Update Expiration date table for ChromeOS devices.
+
 ### 4.86.04
 
 Fixed bug that caused a trap when `csv_output_row_filter` was used.

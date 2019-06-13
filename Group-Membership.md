@@ -206,7 +206,6 @@ Starting with version 4.82.02, you can combine these three commands into one if 
 ```
 gam redirect stdout ./GroupUpdates.txt redirect stderr stdout update group csvkmd ./GroupMembers.csv keyfield group subkeyfield role datafield email sync csvdata email
 ```
-
 ## Display member delivery options
 
 At the moment, the Google API does not provide delivery information when you list the members of a group, you must
@@ -220,8 +219,10 @@ gam info member|group-members <UserTypeEntity> <GroupEntity>
 ```
 
 gam print group-members [todrive <ToDriveAttribute>*]
-        [domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|[group|group_ns <GroupItem>]|[select <GroupEntity>] [notsuspended]
-        [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>] [descriptionmatchpattern <RegularExpression>]
+        [domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|[group|group_ns <GroupItem>]|[select <GroupEntity>]
+        [showownedby <UserItem>]
+        [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>]
+        [descriptionmatchpattern <RegularExpression>] [notsuspended]
         [members] [managers] [owners] [membernames] <MembersFieldName>*
         [fields <MembersFieldNameList>] [userfields <UserFieldNameList>] [recursive [noduplicates]] [nogroupemail]
         [peoplelookup|(peoplelookupuser <EmailAddress>)]
@@ -233,6 +234,7 @@ By default, the group membership of all groups in the account are displayed, the
 * `group <GroupItem>` - Limit display to the single group `<GroupItem>`
 * `group_ns <GroupItem>` - Limit display to the single group `<GroupItem>`, do not display suspended members
 * `select <GroupEntity>` - Limit display to the groups specified in `<GroupEntity>`
+* `showownedby <UserItem>` - Limit display to groups owned by `<UserItem>`
 
 When using `query <QueryGroup>` with the `name:{PREFIX}*` query, `PREFIX` must contain at least three characters.
 
@@ -278,8 +280,10 @@ Displaying membership of multiple groups or recursive expansion may result in mu
 ## Display group membership in hierarchical format
 ```
 gam show group-members
-        ([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|[group|group_ns <GroupItem>]|[select <GroupEntity>] [notsuspended]
-        [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>] [descriptionmatchpattern <RegularExpression>]
+        ([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|[group|group_ns <GroupItem>]|[select <GroupEntity>]
+        [showownedby <UserItem>]
+        [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>]
+        [descriptionmatchpattern <RegularExpression>] [notsuspended]
         [members] [managers] [owners] [depth <Number>]
 ```
 By default, the group membership of all groups in the account are displayed, these options allow selection of subsets of groups:
@@ -289,6 +293,7 @@ By default, the group membership of all groups in the account are displayed, the
 * `group <GroupItem>` - Limit display to the single group `<GroupItem>`
 * `group_ns <GroupItem>` - Limit display to the single group `<GroupItem>`, do not display suspended members
 * `select <GroupEntity>` - Limit display to the groups specified in `<GroupEntity>`
+* `showownedby <UserItem>` - Limit display to groups owned by `<UserItem>`
 
 When using `query <QueryGroup>` with the `name:{PREFIX}*` query, `PREFIX` must contain at least three characters.
 

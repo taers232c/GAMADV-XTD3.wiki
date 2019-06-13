@@ -35,7 +35,7 @@
 <CalendarACLRole> ::=
          editor|freebusy|freebusyreader|owner|reader|writer
 <CalendarACLScope> ::=
-        <EmailAddress>|user:<EmailAdress>|group:<EmailAddress>|domain:<DomainName>)|domain|default
+        <EmailAddress>|user:<EmailAdress>|group:<EmailAddress>|domain:<DomainName>|domain|default
 <CalendarACLScopeList> ::=
         "<CalendarACLScope>(,<CalendarACLScope>)*"
 <CalendarACLScopeEntity>::=
