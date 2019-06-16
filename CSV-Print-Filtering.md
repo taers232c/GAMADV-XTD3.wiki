@@ -96,13 +96,13 @@ the filter matches if none of the fields has a match.
 
 All value filters must match for the row to be included in the output.
 
-There are five value filter types:
+There are six row value filter types:
 * `count<Operator><Number>` - Used on fields with numbers; a blank field will not match
 * `date<Operator><Date>` - Used on fields with dates or times; only the date portion of a time field is compared; a blank field will not match
 * `time<Operator><Time>` - Used on fields with times; a blank field will not match
 * `boolean:<Boolean>` - Used on fields with Boolean values; a blank field is considered False
-* `regex:<RegularExpression>` - Used on fields with text
-* `notregex:<RegularExpression>` - Used on fields with text
+* `regex:<RegularExpression>` - Used on fields with text; field value must match `<RegularExpression>`
+* `notregex:<RegularExpression>` - Used on fields with text; field value must not match `<RegularExpression>`
 
 ### Examples
 You want o list of groups with 100 or more direct members.
