@@ -22,7 +22,7 @@
 <CourseID> ::= <Number>|d:<CourseAlias>
 <CourseIDList> ::= "<CourseID>(,<CourseID>)*"
 <CourseEntity> ::= <CourseIDList> | <FileSelector> | <CSVkmdSelector>
-<CourseState> ::= active|archived|provisioned|declined
+<CourseState> ::= active|archived|provisioned|declined|suspended
 <CourseStateList> ::= all|"<CourseState>(,<CourseState>)*"
 ```
 ## Special quoting for course aliases

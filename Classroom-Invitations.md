@@ -38,7 +38,7 @@ The Classroom API does not support inviting users from outside your domain.
 <CourseID> ::= <Number>|d:<CourseAlias>
 <CourseIDList> ::= "<CourseID>(,<CourseID>)*"
 <CourseEntity> ::= <CourseIDList> | <FileSelector> | <CSVkmdSelector>
-<CourseState> ::= active|archived|provisioned|declined
+<CourseState> ::= active|archived|provisioned|declined|suspended
 <CourseStateList> ::= all|"<CourseState>(,<CourseState>)*"
 ```
 ## Create classroom invitations
