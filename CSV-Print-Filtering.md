@@ -46,7 +46,8 @@ Typically, you will enclose the entire list in double quotes and quote each item
         date<Operator><Date>|
         time<Operator><Time>|
         boolean:<Boolean>|
-        regex:<RegularExpression>
+        regex:<RegularExpression>|
+        notregex:<RegularExpression>
 <ValueFilterList> ::= "'<FieldNameFilter>:<FieldValueFilter>'(,'<FieldNameFilter>:<FieldValueFilter>')*"
 <ValueFilterJSONList> ::= '{"<FieldNameFilter>": "<FieldValueFilter>"(,"<FieldNameFilter>": "<FieldValueFilter>")*}'
 ```
@@ -82,7 +83,8 @@ fields and values.
 
 Field names are specified by regular expressions; at its simplest, you specify an complete field name.
 The filter matches if that field has the desired value. If you specify a regular expression that matches
-several field names, the filter matches if any of the fields has the desired value.
+several field names, the filter matches if any of the fields has a match. In the case of `notregex`,
+the filter matches if none of the fields has a match.
 
 All value filters must match for the row to be included in the output.
 
@@ -92,6 +94,7 @@ There are five value filter types:
 * `time<Operator><Time>` - Used on fields with times; a blank field will not match
 * `boolean:<Boolean>` - Used on fields with Boolean values; a blank field is considered False
 * `regex:<RegularExpression>` - Used on fields with text
+* `notregex:<RegularExpression>` - Used on fields with text
 
 ### Examples
 You want o list of groups with 100 or more direct members.
@@ -112,6 +115,13 @@ gam config csv_output_header_filter "primaryEmail,name.fullName,phones.*value" c
 primaryEmail,name.fullName,phones.0.value
 testuser1@rdschool.org,Test User1,(510) 555-1212
 testuser2@rdschool.org,Test User2,510-555-1212
+```
+You want a list of users not in the organization cost center "Tech Support".
+```
+gam config csv_output_header_filter "primaryEmail,name.fullName,orgUnitPath,organizations.*costCenter" csv_output_row_filter 'organizations.*costCenter:notregex:"Tech Support"' print users fields name,ou,organizations
+primaryEmail,name.fullName,orgUnitPath,organizations.0.costCenter
+testuser1@rdschool.org,Test User1,/Test,Sales
+testuser2@rdschool.org,Test User2,/Test,Development
 ```
 ## Saving filters in gam.cfg
 If you define a value for `csv_output_header_filter` or `csv_output_row_filter` in the `[DEFAULT]` section of `gam.cfg`,
