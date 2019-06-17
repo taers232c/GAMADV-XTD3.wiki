@@ -158,7 +158,14 @@ admin@server:/usr/local/gamadv-xtd3$
 ```
 Enable GAMADV-XTD3 client access.
 
-Create oauth2.txt.
+You select a list of scopes, GAM uses a browser to get final authorization from Google for these scopes and
+writes the credentials into the file oauth2.txt.
+
+If the computer on which you are running GAM does not have access to a browser, issue this command:
+```
+gam config no_browser true oauth request
+```
+You will be given instructions on how to get the authorization on another computer and apply it locally.
 ```
 admin@server:/usr/local/gamadv-xtd3$ gam oauth create
 
@@ -523,7 +530,13 @@ C:\GAMADV-XTD3>
 ```
 Enable GAMADV-XTD3 client access.
 
-Create oauth2.txt.
+If the PC on which you are running GAM does not have access to a browser or if
+your default browser is Internet Explorer or Edge, issue this command:
+```
+gam config no_browser true oauth request
+```
+You will be given instructions on how to get the authorization on another computer and apply it locally;
+or, if you have Firefox or Chrome, you can perform the steps locally.
 ```
 C:\GAMADV-XTD3>gam oauth create
 
