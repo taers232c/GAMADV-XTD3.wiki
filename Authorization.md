@@ -117,14 +117,16 @@ gam oauth|oauth2 create|request [<EmailAddress>]
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
 
 You select a list of scopes, GAM uses a browser to get final authorization from Google for these scopes and
-writes the credentials into the file oauth2.txt.  The browser authorization step is performed twice to circumvent a Google limitation.
+writes the credentials into the file oauth2.txt.
 Make sure that the logged in user in the browser matches the specified `<EmailAddress>`.
 
-If the computer on which you are running GAM does not have access to a browser, issue this command:
+If the computer on which you are running GAM does not have access to a browser or if you are on a PC and
+your default browser is Internet Explorer or Edge, issue this command:
 ```
 gam config no_browser true oauth request [<EmailAddress>]
 ```
 You will be given instructions on how to get the authorization on another computer and apply it locally.
+Or, if you're on a PC and have Firefox or Chrome, you can perform the steps locally.
 
 ## Update GAM Client credentials
 Due to an earlier Google limitation, GAM had to authorize Client access in two steps. That limitation has been eliminated and now GAM can authorize
@@ -140,6 +142,14 @@ gam select bbb oauth update
 ...
 ```
 If you do not perform `gam oauth update`, it will be executed automatically on the fist command entered.
+
+If the computer on which you are running GAM does not have access to a browser or if you are on a PC and
+your default browser is Internet Explorer or Edge, issue this command:
+```
+gam config no_browser true oauth update
+```
+You will be given instructions on how to get the authorization on another computer and apply it locally.
+Or, if you're on a PC and have Firefox or Chrome, you can perform the steps locally.
 
 ## Delete GAM Client credentials
 ```
