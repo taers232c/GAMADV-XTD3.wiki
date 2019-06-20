@@ -2,6 +2,7 @@
 - [Definitions](#definitions)
 - [Send an email](#send-an-email)
 - [Send an email to notify a person of their new GSuite account](#send-an-email-to-notify-a-person-of-their-new-gsuite-account)
+- [Send an email from multiple users](#send-an-email-from-multiple-users)
 - [Simple `replace <Tag> <String>` processing](Tag-Replace)
 
 ## Definitions
@@ -15,10 +16,10 @@
 ```
 gam sendemail <EmailAddressEntity> [from <UserItem>] [replyto <EmailAddress>]
         [cc <EmailAddressEntity>] [bcc <EmailAddressEntity>] [singlemessage [<Boolean>]]
-        [subject <String>] [message <String>|(file <FileName> [charset <CharSet>])]
+        [subject <String>] [message|body <String>|(file <FileName> [charset <CharSet>])]
         (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
 ```
-By default, emails will be from the admin user named in oauth2.txt, override this with the `from <UserItem>` option.
+By default, emails will be sent from the admin user named in oauth2.txt, override this with the `from <UserItem>` option.
 Gam gets no indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
 could not be sent to the specified recipients.
 
@@ -39,7 +40,7 @@ gam sendemail <EmailAddress> [from <UserItem>] [replyto <EmailAddress>]
         [newuser <UserItem> firstname|givenname <String> lastname|familyname <string> password <Password>]
 ```
 
-By default, emails will be from the admin user named in oauth2.txt, override this with the `from <UserItem>` option.
+By default, emails will be sent from the admin user named in oauth2.txt, override this with the `from <UserItem>` option.
 Gam gets no indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
 could not be sent to the specified recipients.
 
@@ -64,3 +65,26 @@ If `message` is not specified, the following value will be used:
     Start using your new account by signing in at\nhttps://www.google.com/accounts/AccountChooser?Email=#user#&continue=https://apps.google.com/user/hub\n`
 
 If you want a language/organization specific message, use a template file: `message file <FileName> [charset <CharSet>]`
+
+## Send an email from multiple users
+```
+gam <UserTypeEntity> sendemail [recipient <EmailAddressEntity>] [replyto <EmailAddress>]
+        [cc <EmailAddressEntity>] [bcc <EmailAddressEntity>] [singlemessage [<Boolean>]]
+        [subject <String>] [message|body <String>|(file <FileName> [charset <CharSet>])]
+        (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
+        [newuser <EmailAddress> firstname|givenname <String> lastname|familyname <string> password <Password>]
+```
+Emails will be sent from the users in `<UserTypeEntity>`. If no `recipient` is specified, the email is sent
+to each user in `<UserTypeEntity>`.
+
+Gam gets no indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
+could not be sent to the specified recipients.
+
+By default, messages are sent as plain text, use `html` or `html true` to indicate that the message is HTML.
+
+By default, a separate email is sent to each recipient; this isolates the recipient email addresses.
+If any of these options are specified, a single email will be sent to all of the recipients:
+* `cc <EmailAddressEntity>`
+* `bcc <EmailAddressEntity>`
+* `singlemessage True`
+
