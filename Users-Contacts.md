@@ -22,7 +22,8 @@
         today
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
-<QueryContact> ::= <String> See: https://developers.google.com/google-apps/contacts/v3/reference#contacts-query-parameters-reference
+<QueryContact> ::= <String>
+        https://developers.google.com/google-apps/contacts/v3/reference#contacts-query-parameters-reference
 
 <ContactID> ::= <String>
 <ContactIDList> ::= "<ContactID>(,<ContactID>)*"
@@ -43,9 +44,10 @@
 <ContactAttribute> ::=
         (additionalname|middlename <String>)|
         (address clear|(work|home|other|<String>
-                        ((formatted|unstructured <String>)|(streetaddress <String>)|(pobox <String>)|
-                         (neighborhood <String>)|(locality <String>)|(region <String>)|(postalcode <String>)|
-                         (country <String>))* notprimary|primary))|
+                        ((formatted|unstructured <String>)|(streetaddress <String>)|
+                         (pobox <String>)| (neighborhood <String>)|(locality <String>)|
+                         (region <String>)|(postalcode <String>)| (country <String>))*
+                         notprimary|primary))|
         (billinginfo <String>)|
         (birthday <Date>)|
         (calendar clear|(work|home|free-busy|<String> <URL> notprimary|primary))|
@@ -59,7 +61,8 @@
         (givenname|firstname <String>)|
         (hobby clear|(<String>))|
         (im clear|(work|home|other|<String>
-                   aim|gtalk|icq|jabber|msn|net_meeting|qq|skype|yahoo <String> notprimary|primary))|
+                   aim|gtalk|icq|jabber|msn|net_meeting|qq|
+                   skype|yahoo <String> notprimary|primary))|
         (initials <String>)|
         (jot clear|(work|home|other|keywords|user> <String>))|
         (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])|
@@ -72,14 +75,16 @@
         (note <String>|(file <FileName> [charset <Charset>]))|
         (occupation <String>)|
         (organization clear|(work|other|<String> <String>
-                             ((location <String>)|(department <String>)|(title <String>)|(jobdescription <String>)|
-                             (symbol <String>))* notprimary|primary))|
-        (phone clear|(work|home|other|fax|work_fax|home_fax|other_fax|main|company_main|assistant|mobile|work_mobile|
-                      pager|work_pager|car|radio|callback|isdn|telex|tty_tdd|<String> <String> notprimary|primary))|
+                             ((location <String>)|(department <String>)|(title <String>)|
+                              (jobdescription <String>)| (symbol <String>))*
+                              notprimary|primary))|
+        (phone clear|(work|home|other|fax|work_fax|home_fax|other_fax|main|company_main|
+                      assistant|mobile|work_mobile| pager|work_pager|car|radio|callback|
+                      isdn|telex|tty_tdd|<String> <String> notprimary|primary))|
         (prefix <String>)|
         (priority low|normal|high)
-        (relation clear|(spouse|child|mother|father|parent|brother|sister|friend|relative|domestic_partner|
-                         manager|assistant|referred_by|partner|<String> <String>))|
+        (relation clear|(spouse|child|mother|father|parent|brother|sister|friend|relative|
+                         domestic_partner| manager|assistant|referred_by|partner|<String> <String>))|
         (sensitivity confidential|normal|personal|private)
         (shortname <String>)|
         (subject <String>)|
@@ -192,14 +197,16 @@ gam <UserTypeEntity> info contacts <ContactEntity>
         [basic|full] [showgroups]
         [fields <ContactFieldNameList>] [formatjson]
 gam <UserTypeEntity> show contacts <UserContactSelection>
-        [basic|full] [showgroups] [showdeleted] [orderby <ContactOrderByFieldName> [ascending|descending]]
+        [basic|full] [showgroups] [showdeleted]
+        [orderby <ContactOrderByFieldName> [ascending|descending]]
         [fields <ContactFieldNameList>] [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam <UserTypeEntity> print contacts [todrive <ToDriveAttribute>*] <UserContactSelection>
-        [basic|full] [showgroups] [showdeleted] [orderby <ContactOrderByFieldName> [ascending|descending]]
+        [basic|full] [showgroups] [showdeleted]
+        [orderby <ContactOrderByFieldName> [ascending|descending]]
         [fields <ContactFieldNameList>] [formatjson] [quotechar <Character>]
 ```
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
@@ -222,13 +229,15 @@ gam <UserTypeEntity> delete contactgroups <ContactGroupEntity>
 gam <UserTypeEntity> info contactgroups <ContactGroupEntity>
         [formatjson]
 gam <UserTypeEntity> show contactgroups [updated_min <Date>]
-        [basic|full] [showdeleted] [orderby <ContactOrderByFieldName> [ascending|descending]]
+        [basic|full] [showdeleted]
+        [orderby <ContactOrderByFieldName> [ascending|descending]]
 ```
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam <UserTypeEntity> print contactgroups [todrive <ToDriveAttribute>*] [updated_min <Date>]
-        [basic|full] [showdeleted] [orderby <ContactOrderByFieldName> [ascending|descending]]
+        [basic|full] [showdeleted]
+        [orderby <ContactOrderByFieldName> [ascending|descending]]
         [formatjson] [quotechar <Character>]
 ```
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
