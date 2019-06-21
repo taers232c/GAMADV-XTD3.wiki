@@ -26,19 +26,26 @@
 
 <ContactID> ::= <String>
 <ContactIDList> ::= "<ContactID>(,<ContactID>)*"
-<ContactEntity> ::= <ContactIDList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+<ContactEntity> ::=
+        <ContactIDList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <UserContactSelection> ::=
-        [query <QueryContact>] [(selectcontactgroup <ContactGroupItem>)|selectothercontacts] [emailmatchpattern <RegularExpression>] [emailmatchtype work|home|other|<String>] [updated_min <Date>]
+        [query <QueryContact>] [(selectcontactgroup <ContactGroupItem>)|selectothercontacts]
+        [emailmatchpattern <RegularExpression>] [emailmatchtype work|home|other|<String>]
+        [updated_min <Date>]
 <ContactGroupID> ::= id:<String>
 <ContactGroupName> ::= <String>
 <ContactGroupItem> ::= <ContactGroupID>|<ContactGroupName>
 <ContactGroupList> ::= "<ContactGroupItem>(,<ContactGroupItem>)*"
-<ContactGroupEntity> ::= <ContactGroupList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
-
+<ContactGroupEntity> ::=
+        <ContactGroupList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+```
+```
 <ContactAttribute> ::=
         (additionalname|middlename <String>)|
-        (address clear|(work|home|other|<String> ((formatted|unstructured <String>)|(streetaddress <String>)|(pobox <String>)|
-            (neighborhood <String>)|(locality <String>)|(region <String>)|(postalcode <String>)|(country <String>))* notprimary|primary))|
+        (address clear|(work|home|other|<String>
+                        ((formatted|unstructured <String>)|(streetaddress <String>)|(pobox <String>)|
+                         (neighborhood <String>)|(locality <String>)|(region <String>)|(postalcode <String>)|
+                         (country <String>))* notprimary|primary))|
         (billinginfo <String>)|
         (birthday <Date>)|
         (calendar clear|(work|home|free-busy|<String> <URL> notprimary|primary))|
@@ -51,7 +58,8 @@
         (gender female|male)|
         (givenname|firstname <String>)|
         (hobby clear|(<String>))|
-        (im clear|(work|home|other|<String> aim|gtalk|icq|jabber|msn|net_meeting|qq|skype|yahoo <String> notprimary|primary))|
+        (im clear|(work|home|other|<String>
+                   aim|gtalk|icq|jabber|msn|net_meeting|qq|skype|yahoo <String> notprimary|primary))|
         (initials <String>)|
         (jot clear|(work|home|other|keywords|user> <String>))|
         (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])|
@@ -63,18 +71,24 @@
         (nickname <String>)|
         (note <String>|(file <FileName> [charset <Charset>]))|
         (occupation <String>)|
-        (organization clear|(work|other|<String> <String> ((location <String>)|(department <String>)|(title <String>)|(jobdescription <String>)|(symbol <String>))* notprimary|primary))|
-        (phone clear|(work|home|other|fax|work_fax|home_fax|other_fax|main|company_main|assistant|mobile|work_mobile|pager|work_pager|car|radio|callback|isdn|telex|tty_tdd|<String> <String> notprimary|primary))|
+        (organization clear|(work|other|<String> <String>
+                             ((location <String>)|(department <String>)|(title <String>)|(jobdescription <String>)|
+                             (symbol <String>))* notprimary|primary))|
+        (phone clear|(work|home|other|fax|work_fax|home_fax|other_fax|main|company_main|assistant|mobile|work_mobile|
+                      pager|work_pager|car|radio|callback|isdn|telex|tty_tdd|<String> <String> notprimary|primary))|
         (prefix <String>)|
         (priority low|normal|high)
-        (relation clear|(spouse|child|mother|father|parent|brother|sister|friend|relative|domestic_partner|manager|assistant|referred_by|partner|<String> <String>))|
+        (relation clear|(spouse|child|mother|father|parent|brother|sister|friend|relative|domestic_partner|
+                         manager|assistant|referred_by|partner|<String> <String>))|
         (sensitivity confidential|normal|personal|private)
         (shortname <String>)|
         (subject <String>)|
         (suffix <String>)|
         (userdefinedfield clear|(<String> <String>))|
-        (website clear|(home_page|blog|profile|work|home|other|ftp|reservations|app_install_page|<String> <URL> notprimary|primary))
-
+        (website clear|(home_page|blog|profile|work|home|other|ftp|reservations|
+                        app_install_page|<String> <URL> notprimary|primary))
+```
+```
 <ContactFieldName> ::=
         additionalname|middlename|
         address|
