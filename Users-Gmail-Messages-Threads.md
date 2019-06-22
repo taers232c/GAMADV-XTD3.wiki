@@ -2,7 +2,7 @@
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
-- [Import/Insert messages](#importinsert-messages)
+- [Draft Import Insert messages](#draft-import-insert-messages)
 - [Manage messages/threads](#manage-messagesthreads)
 - [Display messages/threads](#display-messagesthreads)
 - [User attribute `replace <Tag> <UserReplacement>` processing](Tag-Replace)
@@ -10,6 +10,7 @@
 ## API documentation
 * https://developers.google.com/gmail/api/v1/reference/users/messages
 * https://developers.google.com/gmail/api/v1/reference/users/threads
+* https://developers.google.com/gmail/api/v1/reference/users/drafts/create
 * https://developers.google.com/gmail/api/v1/reference/users/messages/import
 * https://developers.google.com/gmail/api/v1/reference/users/messages/insert
 * https://developers.google.com/gmail/api/v1/reference/users/messages
@@ -129,7 +130,15 @@
 <ThreadIDList> ::= "<ThreadID>(,<ThreadID>)*"
 <ThreadIDEntity> ::= <ThreadIDList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 ```
-## Import/Insert messages
+## Draft Import Insert messages
+Add a draft message to a user's mailbox.
+```
+gam <UserTypeEntity> draft message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)*
+        (header <String> <String>)*
+        (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
+        (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
+        (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <CharSet>])*
+```
 Import a message into a user's mailbox, with standard email delivery scanning and classification similar to receiving via SMTP.
 ```
 gam <UserTypeEntity> import message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)* (addlabel <LabelName>)*

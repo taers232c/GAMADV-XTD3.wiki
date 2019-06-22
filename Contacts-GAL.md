@@ -132,6 +132,7 @@ gam update contacts <ContactEntity>|<ContactSelection> <ContactAttribute>+
 gam clear contacts <ContactEntity>|<ContactSelection>
         [emailclearpattern <RegularExpression>] [emailcleartype work|home|other|<String>]
         [delete_cleared_contacts_with_no_emails]
+gam dedup contacts <ContactEntity>|<ContactSelection> [matchType [<Boolean>]]
 gam delete contacts <ContactEntity>|<ContactSelection>
 ```
 Use `gam clear contacts` to help clear old email addresses out of domain shared contacts.
@@ -146,6 +147,11 @@ clear email addresses other than the ones used to match the contacts or if you s
 A contact may contain no email addresses after matching email addresses are cleared. If you do not want to keep contacts with no
 email addresses after clearing, use the `delete_cleared_contacts_with_no_emails` option and they will be deleted.
 Contacts with no email addresses before clearing will not be affected.
+
+Use `gam dedup contacts` to delete duplicate email addresses within a contact.
+If the same email address appears multiple times within a contact, all but the first will be deleted.
+By default, the email type `work|home|other|<String>` is ignored, all duplicates, regardless of type,
+will be deleted. If `matchtype` is true, only duplicate email addresses with the same type will be deleted.
 
 ## Manage domain contact photos
 ```

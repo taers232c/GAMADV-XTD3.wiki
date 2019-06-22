@@ -148,6 +148,7 @@ gam <UserTypeEntity> update contacts <UserContactSelection> endquery <ContactAtt
 gam <UserTypeEntity> clear contacts <ContactEntity>|<UserContactSelection>
         [emailclearpattern <RegularExpression>] [emailcleartype work|home|other|<String>]
         [delete_cleared_contacts_with_no_emails]
+gam <UserTypeEntity> dedup contacts <ContactEntity>|<UserContactSelection> [matchType [<Boolean>]]
 gam <UserTypeEntity> delete contacts <ContactEntity>|<UserContactSelection>
 ```
 User contacts may be assigned to Contact Groups or may be unassigned and appear under Other Contacts. The Contacts API
@@ -163,10 +164,14 @@ Email addresses that don't match will be unaffected.
 You can specify `emailclearpattern <RegularExpression>` (and optionally `emailcleartype work|home|other|<String>`) if you want to
 clear email addresses other than the ones used to match the contacts or if you specify `<ContactEntity>`.
 
-Added `delete_cleared_contacts_with_no_emails` option to `gam clear contacts`.
 A contact may contain no email addresses after matching email addresses are cleared. If you do not want to keep contacts with no
 email addresses after clearing, use the `delete_cleared_contacts_with_no_emails` option and they will be deleted.
 Contacts with no email addresses before clearing will not be affected.
+
+Use `gam dedup contacts` to delete duplicate email addresses within a contact.
+If the same email address appears multiple times within a contact, all but the first will be deleted.
+By default, the email type `work|home|other|<String>` is ignored, all duplicates, regardless of type,
+will be deleted. If `matchtype` is true, only duplicate email addresses with the same type will be deleted.
 
 ### Example
 For example, you want to eliminate any contact email addresses that use your company's old domain name.
