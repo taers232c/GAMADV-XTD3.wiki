@@ -142,14 +142,16 @@ gam <UserTypeEntity> draft message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <Str
 Import a message into a user's mailbox, with standard email delivery scanning and classification similar to receiving via SMTP.
 ```
 gam <UserTypeEntity> import message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)* (addlabel <LabelName>)*
-        (textmessage <String>)|(textfile <FileName> [charset <CharSet>]) (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
+        (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
+        (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
         (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <Charset>])*
         [deleted [<Boolean>]] [nevermarkspam [<Boolean>]] [processforcalendar [<Boolean>]]
 ```
 Insert a message into a user's mailbox similar to IMAP APPEND, bypassing most scanning and classification.
 ```
 gam <UserTypeEntity> insert message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)* (addlabel <LabelName>)*
-        (textmessage <String>)|(textfile <FileName> [charset <CharSet>]) (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
+        (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
+        (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
         (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <Charset>])*
         [deleted [<Boolean>]]
 ```
@@ -160,8 +162,9 @@ If no `addlabel <LabelName>` is specified, the message will be placed in the Inb
 
 If you have an SMTP header that is not found in `<SMTPDateHeader>` or `<SMTPHeader>`, use `header <String> <String>`.
 
-If `to` is not specified, it is set to the user email addresses in `<UserTypeEntity>`.
-If `from` is not specified, it is set to the admin user identified in oauth2.txt.
+For `import message` and `insert message`:
+* If `to` is not specified, it is set to the user email addresses in `<UserTypeEntity>`.
+* If `from` is not specified, it is set to the admin user identified in oauth2.txt.
 
 Each message can have a text part and/or an HTML part. The message parts can be read from the command line or from a file.
 

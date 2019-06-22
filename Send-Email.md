@@ -35,7 +35,9 @@ If any of these options are specified, a single email will be sent to all of the
 You can send a message with account details to an email address when creating a user; this might be the user's secondary email address.
 ```
 gam sendemail <EmailAddress> [from <UserItem>] [replyto <EmailAddress>]
-        [subject <String>] [message <String>|(file <FileName> [charset <CharSet>])]
+        [subject <String>]
+        (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
+        (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
         (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])
         [newuser <UserItem> firstname|givenname <String> lastname|familyname <string> password <Password>]
 ```
@@ -68,9 +70,11 @@ If you want a language/organization specific message, use a template file: `mess
 
 ## Send an email from multiple users
 ```
-gam <UserTypeEntity> sendemail [recipient <EmailAddressEntity>] [replyto <EmailAddress>]
+gam <UserTypeEntity> sendemail [recipient|to <EmailAddressEntity>] [replyto <EmailAddress>]
         [cc <EmailAddressEntity>] [bcc <EmailAddressEntity>] [singlemessage [<Boolean>]]
-        [subject <String>] [message|body <String>|(file <FileName> [charset <CharSet>])]
+        [subject <String>]
+        (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
+        (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
         (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
         [newuser <EmailAddress> firstname|givenname <String> lastname|familyname <string> password <Password>]
 ```
@@ -80,7 +84,7 @@ to each user in `<UserTypeEntity>`.
 Gam gets no indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
 could not be sent to the specified recipients.
 
-By default, messages are sent as plain text, use `html` or `html true` to indicate that the message is HTML.
+By default, messages are sent as plain text, use `htmlmessage', 'htmlfile' or `html true` to indicate that the message is HTML.
 
 By default, a separate email is sent to each recipient; this isolates the recipient email addresses.
 If any of these options are specified, a single email will be sent to all of the recipients:
