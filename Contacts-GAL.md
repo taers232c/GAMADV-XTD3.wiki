@@ -3,6 +3,9 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
 - [Manage domain shared contacts](#manage-domain-shared-contacts)
+- [Clear old email addresses from contacts](#clear-old-email-addresses-from-contacts)
+- [Delete duplicate email addresses from contacts](#delete-duplicate-email-addresses-from-contacts)
+- [Manage domain shared contacts](#manage-domain-shared-contacts)
 - [Manage domain contact photos](#manage-domain-contact-photos)
 - [Display domain shared contacts](#display-domain-shared-contacts)
 - [Display global address list](#display-global-address-list)
@@ -129,14 +132,14 @@
 ```
 gam create contact <ContactAttribute>+
 gam update contacts <ContactEntity>|<ContactSelection> <ContactAttribute>+
+gam delete contacts <ContactEntity>|<ContactSelection>
+```
+## Clear old email addresses from contacts
+```
 gam clear contacts <ContactEntity>|<ContactSelection>
         [emailclearpattern <RegularExpression>] [emailcleartype work|home|other|<String>]
         [delete_cleared_contacts_with_no_emails]
-gam dedup contacts <ContactEntity>|<ContactSelection> [matchType [<Boolean>]]
-gam delete contacts <ContactEntity>|<ContactSelection>
 ```
-Use `gam clear contacts` to help clear old email addresses out of domain shared contacts.
-
 Typically, you would select contacts by `emailmatchpattern <RegularExpression>` (and optionally `emailmatchtype work|home|other|<String>`),
 then the matching email addresses will be cleared from the domiain contact's email list. The contact itself is updated, not deleted.
 Email addresses that don't match will be unaffected.
@@ -148,8 +151,13 @@ A contact may contain no email addresses after matching email addresses are clea
 email addresses after clearing, use the `delete_cleared_contacts_with_no_emails` option and they will be deleted.
 Contacts with no email addresses before clearing will not be affected.
 
-Use `gam dedup contacts` to delete duplicate email addresses within a contact.
+## Delete duplicate email addresses from contacts
 If the same email address appears multiple times within a contact, all but the first will be deleted.
+```
+gam dedup contacts [<ContactEntity>|<ContactSelection>] [matchType [<Boolean>]]
+```
+If neither `<ContactEntity>` or `<ContactSelection>` is specified, all contacts are checked for duplicates.
+
 By default, the email type `work|home|other|<String>` is ignored, all duplicates, regardless of type,
 will be deleted. If `matchtype` is true, only duplicate email addresses with the same type will be deleted.
 
@@ -171,7 +179,7 @@ If not specified, `<FileNamePattern>` defaults to `#contactid#.jpg`.
 gam info contacts <ContactEntity>
         [basic|full] [showgroups]
         [fields <ContactFieldNameList>] [formatjson]
-gam show contacts <ContactSelection>
+gam show contacts [<ContactSelection>]
         [basic|full] [showgroups] [showdeleted]
         [orderby <ContactOrderByFieldName> [ascending|descending]]
         [fields <ContactFieldNameList>] [formatjson]
@@ -179,11 +187,13 @@ gam show contacts <ContactSelection>
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam print contacts [todrive <ToDriveAttribute>*] <ContactSelection>
+gam print contacts [todrive <ToDriveAttribute>*] [<ContactSelection>]
         [basic|full] [showgroups] [showdeleted]
         [orderby <ContactOrderByFieldName> [ascending|descending]]
         [fields <ContactFieldNameList>] [formatjson] [quotechar <Character>]
 ```
+For `show` and `print`, if `<ContactSelection>` is not specified, all contacts are displayed.
+
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
 

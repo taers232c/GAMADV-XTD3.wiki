@@ -4,6 +4,8 @@
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Manage user contacts](#manage-user-contacts)
+- [Clear old email addresses from contacts](#clear-old-email-addresses-from-contacts)
+- [Delete duplicate email addresses from contacts](#delete-duplicate-email-addresses-from-contacts)
 - [Manage user contact photos](#manage-user-contact-photos)
 - [Display user contacts](#display-user-contacts)
 - [Manage user contact groups](#manage-user-contact-groups)
@@ -145,18 +147,18 @@
 gam <UserTypeEntity> create contact <ContactAttribute>+
 gam <UserTypeEntity> update contacts <ContactEntity> <ContactAttribute>+
 gam <UserTypeEntity> update contacts <UserContactSelection> endquery <ContactAttribute>+
-gam <UserTypeEntity> clear contacts <ContactEntity>|<UserContactSelection>
-        [emailclearpattern <RegularExpression>] [emailcleartype work|home|other|<String>]
-        [delete_cleared_contacts_with_no_emails]
-gam <UserTypeEntity> dedup contacts <ContactEntity>|<UserContactSelection> [matchType [<Boolean>]]
 gam <UserTypeEntity> delete contacts <ContactEntity>|<UserContactSelection>
 ```
 User contacts may be assigned to Contact Groups or may be unassigned and appear under Other Contacts. The Contacts API
 allows selection of contacts by Contact Group; in Gam you specify `selectcontactgroup <ContactGroupItem>`. However, the API
 does not allow selection of contacts from the Other Contacts section. If you specify `selectothercontacts`, then GAM will select only the contacts from "Other Contacts".
 
-Use `gam clear contacts` to help clear old email addresses out of user's contacts.
-
+## Clear old email addresses from contacts
+```
+gam <UserTypeEntity> clear contacts <ContactEntity>|<UserContactSelection>
+        [emailclearpattern <RegularExpression>] [emailcleartype work|home|other|<String>]
+        [delete_cleared_contacts_with_no_emails]
+```
 Typically, you would select contacts by `emailmatchpattern <RegularExpression>` (and optionally `emailmatchtype work|home|other|<String>`),
 then the matching email addresses will be cleared from the user's contact's email list. The contact itself is updated, not deleted.
 Email addresses that don't match will be unaffected.
@@ -168,11 +170,6 @@ A contact may contain no email addresses after matching email addresses are clea
 email addresses after clearing, use the `delete_cleared_contacts_with_no_emails` option and they will be deleted.
 Contacts with no email addresses before clearing will not be affected.
 
-Use `gam dedup contacts` to delete duplicate email addresses within a contact.
-If the same email address appears multiple times within a contact, all but the first will be deleted.
-By default, the email type `work|home|other|<String>` is ignored, all duplicates, regardless of type,
-will be deleted. If `matchtype` is true, only duplicate email addresses with the same type will be deleted.
-
 ### Example
 For example, you want to eliminate any contact email addresses that use your company's old domain name.
 First, do `show contacts emailmatchpattern "<RegularExpression>"` to verify that you're getting the right contacts.
@@ -181,6 +178,16 @@ Then do `clear contacts emailmatchpattern "<RegularExpression>"` to clear the em
 gam user user@domain.com show contacts emailmatchpattern ".*@olddomain.com" fields email
 gam user user@domain.com clear contacts emailmatchpattern ".*@olddomain.com"
 ```
+
+## Delete duplicate email addresses from contacts
+If the same email address appears multiple times within a contact, all but the first will be deleted.
+```
+gam <UserTypeEntity> dedup contacts [<ContactEntity>|<UserContactSelection>] [matchType [<Boolean>]]
+```
+If neither `<ContactEntity>` or `<UserContactSelection>` is specified, all contacts are checked for duplicates.
+
+By default, the email type `work|home|other|<String>` is ignored, all duplicates, regardless of type,
+will be deleted. If `matchtype` is true, only duplicate email addresses with the same type will be deleted.
 
 ## Manage user contact photos
 ```
