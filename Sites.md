@@ -19,12 +19,14 @@
 
 <DomainName> ::= <String>(.<String>)+
 <DomainNameList> ::= "<DomainName>(,<DomainName>)*"
-<DomainNameEntity> ::= <DomainNameList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+<DomainNameEntity> ::=
+        <DomainNameList>|<FileSelector>|<CSVkmdSelector>| <CSVDataSelector>
 
 <SiteName> ::= [a-z,0-9,-]+
 <SiteItem> ::= [<DomainName>/]<SiteName>
 <SiteList> ::= "<SiteItem>(,<SiteItem>)*"
-<SiteEntity> ::= <SiteList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+<SiteEntity> ::=
+        <SiteList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 
 <SiteACLRole> ::= editor|invite|owner|reader|writer
 <SiteACLRoleList> ::= "<SiteACLRole>(,<SiteACLRole>)*"
@@ -36,9 +38,12 @@
         (summary <String>)|
         (theme <String>)
 
-<SiteACLScope> ::= <EmailAddress>|user:<EmailAdress>|group:<EmailAddress>|(domain:<DomainName>)|domain|default
+<SiteACLScope> ::=
+        <EmailAddress>|user:<EmailAdress>|group:<EmailAddress>|
+        domain:<DomainName>|domain|default
 <SiteACLScopeList> ::= "<SiteACLScope>(,<SiteACLScope>)*"
-<SiteACLScopeEntity> ::= <SiteACLScopeList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+<SiteACLScopeEntity> ::=
+        <SiteACLScopeList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 ```
 ## Manage classic sites
 ```
@@ -47,13 +52,17 @@ gam [<UserTypeEntity>] update sites <SiteEntity> <SiteAttribute>+
 ```
 ## Display classic sites
 ```
-gam [<UserTypeEntity>] info sites <SiteEntity> [withmappings] [role|roles all|<SiteACLRoleList>]
+gam [<UserTypeEntity>] info sites <SiteEntity>
+        [withmappings] [role|roles all|<SiteACLRoleList>]
 gam [<UserTypeEntity>] show sites [domain|domains <DomainNameEntity>] [includeallsites]
         [withmappings] [role|roles all|<SiteACLRoleList>] [maxresults <Number>]
-gam [<UserTypeEntity>] print sites [todrive <ToDriveAttribute>*] [domain|domains <DomainNameEntity>] [includeallsites] 
-        [withmappings] [role|roles all|<SiteACLRoleList>] [maxresults <Number>] [convertcrnl] [delimiter <Character>]
+gam [<UserTypeEntity>] print sites [todrive <ToDriveAttribute>*]
+        [domain|domains <DomainNameEntity>] [includeallsites] 
+        [withmappings] [role|roles all|<SiteACLRoleList>] [maxresults <Number>]
+        [convertcrnl] [delimiter <Character>]
 
-gam [<UserTypeEntity>] print siteactivity <SiteEntity> [todrive <ToDriveAttribute>*] [maxresults <Number>] [updated_min <Date>] [updated_max <Date>]
+gam [<UserTypeEntity>] print siteactivity <SiteEntity> [todrive <ToDriveAttribute>*]
+        [maxresults <Number>] [updated_min <Date>] [updated_max <Date>]
 ```
 ## Manage classic sites access
 ```
