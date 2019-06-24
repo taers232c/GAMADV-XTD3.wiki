@@ -98,20 +98,21 @@
                          [building|buildingid <String>] [floor|floorname <String>]
                          [section|floorsection <String>] [desk|deskcode <String>] endlocation))|
         (organization clear|([type domain_only|school|unknown|work] [customtype <String>]
-                             [name <String>] [title <String>] [department <String>] [symbol <String>]
-                             [costcenter <String>]  [location <String>] [description <String>]
-                             [domain <String>] [fulltimeequivalent <Integer>] notprimary|primary))|
-        (phone clear|([type assistant|callback|car|company_main|grand_central|home|home_fax|isdn|main|
-                       mobile|other|other_fax|pager|radio|telex|tty_tdd|work|work_fax|work_mobile|
-                       work_pager|(custom <String>)]
+                             [name <String>] [title <String>] [department <String>]
+                             [symbol <String>] [costcenter <String>] [location <String>]
+                             [description <String>] [domain <String>]
+                             [fulltimeequivalent <Integer>] notprimary|primary))|
+        (phone clear|([type assistant|callback|car|company_main|grand_central|home|
+                       home_fax|isdn|main| mobile|other|other_fax|pager|radio|telex|tty_tdd|
+                       work|work_fax|work_mobile|work_pager|(custom <String>)]
                       [value <String>] notprimary|primary))|
         (posix clear|(username <String> uid <Integer> gid <Integer> [system|systemid <String>]
                       [home|homedirectory <String>] [shell <String>]
                       [gecos <String>] [os|operatingSystemType linux|unspecified|windows]
                       [primary <Boolean>] endposix))|
         (relation clear|(admin_assistant|assistant|brother|child|domestic_partner|
-                         dotted-line_manager|exec_assistant| father|friend|manager|mother|parent|
-                         partner|referred_by|relative|sister|spouse|<String> <String>))|
+                         dotted-line_manager|exec_assistant|father|friend|manager|mother|
+                         parent|partner|referred_by|relative|sister|spouse|<String> <String>))|
         (sshkeys clear|(key <String> [expires <Integer>] endssh))|
         (website clear|(app_install_page|blog|ftp|home|home_page|other|
                         profile|reservations|resume|work|<String> <URL> [notprimary|primary]))
@@ -156,21 +157,24 @@ By default, messages are sent as plain text, use `html` or `html true` to indica
 ```
 gam update user <UserItem> <UserAttribute>
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
-        [updateoufromgroup <FileName> [charset <String>] [columndelimiter <Character>] [quotechar <Character>]
+        [updateoufromgroup <FileName> [charset <String>]
+            [columndelimiter <Character>] [quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
         [createifnotfound] [notify <EmailAddress>] [subject <String>]
             [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
 gam update users <UserTypeEntity> <UserAttribute>*
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
-        [updateoufromgroup <FileName> [charset <String>] [columndelimiter <Character>] [quotechar <Character>]
+        [updateoufromgroup <FileName> [charset <String>]
+            [columndelimiter <Character>][quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
         [createifnotfound] [notify <EmailAddress>] [subject <String>]
             [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
 gam <UserTypeEntity> update users <UserAttribute>*
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
-        [updateoufromgroup <FileName> [charset <String>] [columndelimiter <Character>] [quotechar <Character>]
+        [updateoufromgroup <FileName> [charset <String>]
+            [columndelimiter <Character>] [quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
         [createifnotfound] [notify <EmailAddress>] [subject <String>]
@@ -288,7 +292,8 @@ groupz@domain.com,/Path/To/OUz
 No update is performed if a user does not belong to any group in the CSV file or belongs to multiple groups in the CSV file.
 
 ```
-[updateoufromgroup <FileName> [charset <String>] [columndelimiter <Character>] [quotechar <Character>]
+[updateoufromgroup <FileName> [charset <String>]
+    [columndelimiter <Character>] [quotechar <Character>]
     [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
 ```
 * `<FileName>` - A CSV file containing rows with columns of items
@@ -382,7 +387,8 @@ gam print users
 See: https://developers.google.com/admin-sdk/directory/v1/guides/search-users
 ```
 gam print users [todrive <ToDriveAttribute>*]
-        ([domain <DomainName>] [(query <QueryUser>)|(queries <QueryUserList>)] [deleted_only|only_deleted])
+        ([domain <DomainName>] [(query <QueryUser>)|(queries <QueryUserList>)]
+         [deleted_only|only_deleted])
         [orderby <UserOrderByFieldName> [ascending|descending]]
         [groups] [license|licenses|licence|licences]
         [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
@@ -456,7 +462,8 @@ Print a CSV file with headers `domain,count` that gives the number of users in e
 ### Print domain counts for users in a specific domain and/or selected by a query.
 ```
 gam print users [todrive <ToDriveAttribute>*]
-        ([domain <DomainName>] [(query <QueryUser>)|(queries <QueryUserList>)] [deleted_only|only_deleted])|[select <UserTypeEntity>]
+        ([domain <DomainName>] [(query <QueryUser>)|(queries <QueryUserList>)]
+         [deleted_only|only_deleted])|[select <UserTypeEntity>]
         [formatjson] [quotechar <Character>] [countonly]
         [issuspended <Boolean>]
 ```
