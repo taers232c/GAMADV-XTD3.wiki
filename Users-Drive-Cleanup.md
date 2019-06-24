@@ -14,7 +14,9 @@
 ```
 <TeamDriveID> ::= <String>
 <TeamDriveName> ::= <String>
-<TeamDriveEntity> ::= <TeamDriveID> | (teamdriveid <TeamDriveID>) | (teamdriveid:<TeamDriveID>) | (teamdrive <TeamDriveName>) | (teamdrive:<TeamDriveName>)
+<TeamDriveEntity> ::=
+        <TeamDriveID>|(teamdriveid <TeamDriveID>)|(teamdriveid:<TeamDriveID>)|
+        (teamdrive <TeamDriveName>)|(teamdrive:<TeamDriveName>)
 ```
 ## Delete empty folders on a Drive
 ```
