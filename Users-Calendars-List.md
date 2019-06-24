@@ -37,11 +37,14 @@
         <EmailAddress>|
         <UniqueUD>|
         (courses <CourseIDList>)|
-        ((courses_with_teacher <UserItem>)|my_courses_as_teacher [coursestates <CourseStateList>])|
-        ((courses_with_student <UserItem>)|my_courses_as_student [coursestates <CourseStateList>])|
+        ((courses_with_teacher <UserItem>)|my_courses_as_teacher
+          [coursestates <CourseStateList>])|
+        ((courses_with_student <UserItem>)|my_courses_as_student
+          [coursestates <CourseStateList>])|
         (resource <ResourceID>)|
         (resources <ResourceIDList>)|
-        ((calendars <CalendarList>) | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>)
+        ((calendars <CalendarList>) | <FileSelector> | <CSVFileSelector> |
+                                      <CSVkmdSelector> | <CSVDataSelector>)
 
 <UserCalendarEntity> ::=
         allcalendars|
@@ -49,11 +52,14 @@
         <EmailAddress>|
         <UniqueUD>|
         (courses <CourseIDList>)|
-        ((courses_with_teacher <UserItem>)|my_courses_as_teacher [coursestates <CourseStateList>])|
-        ((courses_with_student <UserItem>)|my_courses_as_student [coursestates <CourseStateList>])|
+        ((courses_with_teacher <UserItem>)|my_courses_as_teacher
+          [coursestates <CourseStateList>])|
+        ((courses_with_student <UserItem>)|my_courses_as_student
+          [coursestates <CourseStateList>])|
         (resource <ResourceID>)|
         (resources <ResourceIDList>)|
-        ((calendars <CalendarList>) | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>)|
+        ((calendars <CalendarList>) | <FileSelector> | <CSVFileSelector> |
+                                      <CSVkmdSelector> | <CSVDataSelector>)|
         <CalendarSelectProperty>*
 
 <CalendarColorIndex> ::= <Number in range 1-24>
@@ -63,7 +69,8 @@
         (colorindex|colorid <CalendarColorIndex>)|
         (foregroundcolor <ColorValue>)|
         (hidden <Boolean>)|
-        (notification clear|(email|sms eventcreation|eventchange|eventcancellation|eventresponse|agenda))|
+        (notification clear|(email|sms eventcreation|eventchange|eventcancellation|
+                                       eventresponse|agenda))|
         (reminder clear|(email|sms|pop <Number>)|(<Number> email|sms|pop))|
         (selected <Boolean>)|
         (summary <String>)
@@ -105,14 +112,16 @@ gam user advisor@domain.com add calendars courses_with_student student@domain.co
 ### Display as an indented list of keys and values.
 ```
 gam <UserTypeEntity> show calendars [permissions]
-         [primary] <CalendarSelectProperty>* [noprimary] [nogroups] [noresources] [nosystem] [nousers]
+         [primary] <CalendarSelectProperty>*
+         [noprimary] [nogroups] [noresources] [nosystem] [nousers]
          [formatjson]
 ```
 By default, information for all visible, non-deleted calendars is shown.
 * `primary` - Limits the selection to the user's primary calendar
-* `minaccessrole <CalendarACLRole>`- Limits the selection to those calendars where the user's role is at least `<CalendarACLRole>`
-* `showdeleted` - Adds deleted calendars to the selection
-* `showhidden` - Adds hidden calendars to the selection
+* `<CalendarSelectProperty>`
+    * `minaccessrole <CalendarACLRole>`- Limits the selection to those calendars where the user's role is at least `<CalendarACLRole>`
+    * `showdeleted` - Adds deleted calendars to the selection
+    * `showhidden` - Adds hidden calendars to the selection
 * `noprimary` - Do not display the users's primary calendar
 * `nogroups` - Do not display group calendars, email address ends in "@group.calendar.google.com"
 * `noresources` - Do not display resource calendars, email address ends in "@resource.calendar.google.com"
@@ -127,15 +136,17 @@ By default, Gam displays the information as an indented list of keys and values.
 ### Display as a CSV file.
 ```
 gam <UserTypeEntity> print calendars <UserCalendarEntity> [todrive <ToDriveAttribute>*] [permissions]
-         [primary] <CalendarSelectProperty>* [noprimary] [nogroups] [noresources] [nosystem] [nousers]
+         [primary] <CalendarSelectProperty>*
+         [noprimary] [nogroups] [noresources] [nosystem] [nousers]
          [formatjson] [delimiter <Character>] [quotechar <Character>]
 ```
 By default, information for all visible, non-deleted calendars is shown.
 * `permissions` adds permission information for user owned calendars to the output.
 * `primary` - Limits the selection to the user's primary calendar
-* `minaccessrole <CalendarACLRole>`- Limits the selection to those calendars where the user's role is at least `<CalendarACLRole>`
-* `showdeleted` - Adds deleted calendars to the selection
-* `showhidden` - Adds hidden calendars to the selection
+* `<CalendarSelectProperty>`
+    * `minaccessrole <CalendarACLRole>`- Limits the selection to those calendars where the user's role is at least `<CalendarACLRole>`
+    * `showdeleted` - Adds deleted calendars to the selection
+    * `showhidden` - Adds hidden calendars to the selection
 * `noprimary` - Do not display the users's primary calendar
 * `nogroups` - Do not display group calendars, email address ends in "@group.calendar.google.com"
 * `noresources` - Do not display resource calendars, email address ends in "@resource.calendar.google.com"
