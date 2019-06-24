@@ -62,7 +62,8 @@
 
 <UserOrderByFieldName> ::=
         familyname|lastname|givenname|firstname|email
-
+```
+```
 <UserBasicAttribute> ::=
         (agreed2terms|agreedtoterms <Boolean>)|
         (changepassword|changepasswordatnextlogin <Boolean>)|
@@ -79,24 +80,41 @@
         (org|ou|orgunitpath <OrgUnitPath>)
         (password random|<Password>)|
         (suspended <Boolean>)|
-        (<SchemaName>.<FieldName> [multivalued|multivalue|value|multinonempty [type home|other|work|(custom <String>)]] <String>)
+        (<SchemaName>.<FieldName> [multivalued|multivalue|value|multinonempty
+                                  [type home|other|work|(custom <String>)]] <String>)
 <UserMultiAttribute> ::=
-        (address clear|(type home|other|work|(custom <String>) [unstructured|formatted <String>] [pobox <String>] [extendedaddress <String>] [streetaddress <String>]
-                [locality <String>] [region <String>] [postalcode <String>] [country <String>] [countrycode <String>] notprimary|primary))|
+        (address clear|(type home|other|work|(custom <String>)
+                        [unstructured|formatted <String>]
+                        [pobox <String>] [extendedaddress <String>] [streetaddress <String>]
+                        [locality <String>] [region <String>] [postalcode <String>]
+                        [country <String>] [countrycode <String>] notprimary|primary))|
         (otheremail clear|(home|other|work|<String> <String>))|
         (externalid clear|(account|customer|login_id|network|organization|<String> <String>))|
-        (im clear|(type home|other|work|(custom <String>) protocol aim|gtalk|icq|jabber|msn|net_meeting|qq|skype|yahoo|(custom_protocol <String>) <String> [notprimary|primary]))|
+        (im clear|(type home|other|work|(custom <String>)
+                  protocol aim|gtalk|icq|jabber|msn|net_meeting|qq|
+                  skype|yahoo|(custom_protocol <String>) <String> [notprimary|primary]))|
         (keyword clear|(mission|occupation|outlook|(custom <string>) <String>))|
-        (location clear|(type default|desk|<String> area <String> [building|buildingid <String>] [floor|floorname <String>] [section|floorsection <String>] [desk|deskcode <String>] endlocation))|
-        (organization clear|([type domain_only|school|unknown|work] [customtype <String>] [name <String>] [title <String>] [department <String>] [symbol <String>]
-                [costcenter <String>]  [location <String>] [description <String>] [domain <String>] [fulltimeequivalent <Integer>] notprimary|primary))|
-        (phone clear|([type assistant|callback|car|company_main|grand_central|home|home_fax|isdn|main|mobile|other|other_fax|pager|radio|telex|tty_tdd|work|work_fax|work_mobile|work_pager|(custom <String>)]
-                [value <String>] notprimary|primary))|
-        (posix clear|(username <String> uid <Integer> gid <Integer> [system|systemid <String>] [home|homedirectory <String>] [shell <String>]
-                [gecos <String>] [os|operatingSystemType linux|unspecified|windows] [primary <Boolean>] endposix))|
-        (relation clear|(admin_assistant|assistant|brother|child|domestic_partner|dotted-line_manager|exec_assistant|father|friend|manager|mother|parent|partner|referred_by|relative|sister|spouse|<String> <String>))|
+        (location clear|(type default|desk|<String> area <String>
+                         [building|buildingid <String>] [floor|floorname <String>]
+                         [section|floorsection <String>] [desk|deskcode <String>] endlocation))|
+        (organization clear|([type domain_only|school|unknown|work] [customtype <String>]
+                             [name <String>] [title <String>] [department <String>] [symbol <String>]
+                             [costcenter <String>]  [location <String>] [description <String>]
+                             [domain <String>] [fulltimeequivalent <Integer>] notprimary|primary))|
+        (phone clear|([type assistant|callback|car|company_main|grand_central|home|home_fax|isdn|main|
+                       mobile|other|other_fax|pager|radio|telex|tty_tdd|work|work_fax|work_mobile|
+                       work_pager|(custom <String>)]
+                      [value <String>] notprimary|primary))|
+        (posix clear|(username <String> uid <Integer> gid <Integer> [system|systemid <String>]
+                      [home|homedirectory <String>] [shell <String>]
+                      [gecos <String>] [os|operatingSystemType linux|unspecified|windows]
+                      [primary <Boolean>] endposix))|
+        (relation clear|(admin_assistant|assistant|brother|child|domestic_partner|
+                         dotted-line_manager|exec_assistant| father|friend|manager|mother|parent|
+                         partner|referred_by|relative|sister|spouse|<String> <String>))|
         (sshkeys clear|(key <String> [expires <Integer>] endssh))|
-        (website clear|(app_install_page|blog|ftp|home|home_page|other|profile|reservations|resume|work|<String> <URL> [notprimary|primary]))
+        (website clear|(app_install_page|blog|ftp|home|home_page|other|
+                        profile|reservations|resume|work|<String> <URL> [notprimary|primary]))
 <UserAttribute> ::=
         (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])|
         <UserBasicAttribute>|
@@ -104,7 +122,9 @@
 ```
 ## Create a user
 ```
-gam create user <EmailAddress> <UserAttribute>* [notify <EmailAddress>] [subject <String>] [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
+gam create user <EmailAddress> <UserAttribute>*
+        [notify <EmailAddress>] [subject <String>]
+            [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
 ```
 You can send a message with account details to an email address when creating a user; this might be the user's secondary email address.
 * `notify <EmailAddress>]` - Specify recipient
@@ -136,22 +156,25 @@ By default, messages are sent as plain text, use `html` or `html true` to indica
 ```
 gam update user <UserItem> <UserAttribute>
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
-        [updateoufromgroup <FileName> [charset <String>] [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
-            [keyfield <FieldName>] [datafield <FieldName>]]
+        [updateoufromgroup <FileName> [charset <String>] [columndelimiter <Character>] [quotechar <Character>]
+            [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
-        [createifnotfound] [notify <EmailAddress>] [subject <String>] [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
+        [createifnotfound] [notify <EmailAddress>] [subject <String>]
+            [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
 gam update users <UserTypeEntity> <UserAttribute>*
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
-        [updateoufromgroup <FileName> [charset <String>] [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
-            [keyfield <FieldName>] [datafield <FieldName>]]
+        [updateoufromgroup <FileName> [charset <String>] [columndelimiter <Character>] [quotechar <Character>]
+            [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
-        [createifnotfound] [notify <EmailAddress>] [subject <String>] [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
+        [createifnotfound] [notify <EmailAddress>] [subject <String>]
+            [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
 gam <UserTypeEntity> update users <UserAttribute>*
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
-        [updateoufromgroup <FileName> [charset <String>] [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
-            [keyfield <FieldName>] [datafield <FieldName>]]
+        [updateoufromgroup <FileName> [charset <String>] [columndelimiter <Character>] [quotechar <Character>]
+            [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
-        [createifnotfound] [notify <EmailAddress>] [subject <String>] [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
+        [createifnotfound] [notify <EmailAddress>] [subject <String>]
+            [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
 ```
 
 ## Special case processing for update user
@@ -265,8 +288,8 @@ groupz@domain.com,/Path/To/OUz
 No update is performed if a user does not belong to any group in the CSV file or belongs to multiple groups in the CSV file.
 
 ```
-[updateoufromgroup <FileName> [charset <String>] [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
-    [keyfield <FieldName>] [datafield <FieldName>]]
+[updateoufromgroup <FileName> [charset <String>] [columndelimiter <Character>] [quotechar <Character>]
+    [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
 ```
 * `<FileName>` - A CSV file containing rows with columns of items
 * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
@@ -304,16 +327,19 @@ This command displays information about a single user.
 ```
 gam info user [<UserItem>] [quick] [noaliases] [nogroups] [nolicenses|nolicences]
         [noschemas|(schemas|custom <SchemaNameList>)|(customschemas <SchemaNameList>)]
-        [userview] <UserFieldName>* [fields <UserFieldNameList>] [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
+        [userview] <UserFieldName>* [fields <UserFieldNameList>]
+        [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
 ```
 These commands display information about multiple users.
 ```
 gam info users <UserTypeEntity> [quick] [noaliases] [nogroups] [nolicenses|nolicences]
         [noschemas|(schemas|custom <SchemaNameList>)|(customschemas <SchemaNameList>)]
-        [userview] <UserFieldName>* [fields <UserFieldNameList>] [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
+        [userview] <UserFieldName>* [fields <UserFieldNameList>]
+        [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
 gam <UserTypeEntity> info users [quick] [noaliases] [nogroups] [nolicenses|nolicences]
         [noschemas|(schemas|custom <SchemaNameList>)|(customschemas <SchemaNameList>)]
-        [userview] <UserFieldName>* [fields <UserFieldNameList>] [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
+        [userview] <UserFieldName>* [fields <UserFieldNameList>]
+        [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
 ```
 By default, Gam makes additional API calls for each user to get more information; you can selectively eliminate these calls to improve performance.
 * `noaliases` - Do not get alias information
@@ -358,7 +384,8 @@ See: https://developers.google.com/admin-sdk/directory/v1/guides/search-users
 gam print users [todrive <ToDriveAttribute>*]
         ([domain <DomainName>] [(query <QueryUser>)|(queries <QueryUserList>)] [deleted_only|only_deleted])
         [orderby <UserOrderByFieldName> [ascending|descending]]
-        [groups] [license|licenses|licence|licences] [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
+        [groups] [license|licenses|licence|licences]
+        [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
         [userview] [allfields|basic|full | (<UserFieldName>* | fields <UserFieldNameList>)]
         [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>]
         [issuspended <Boolean>]
@@ -374,13 +401,15 @@ Use these options to select users; if none are chosen, all users in the account 
 ```
 gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
         [orderby <UserOrderByFieldName> [ascending|descending]]
-        [groups] [license|licenses|licence|licences] [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
+        [groups] [license|licenses|licence|licences]
+        [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
         [userview] [allfields|basic|full | (<UserFieldName>* | fields <UserFieldNameList>)]
         [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>]
         [issuspended <Boolean>]
 gam <UserTypeEntity> print users [todrive <ToDriveAttribute>*]
         [orderby <UserOrderByFieldName> [ascending|descending]]
-        [groups] [license|licenses|licence|licences] [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
+        [groups] [license|licenses|licence|licences]
+        [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
         [userview] [allfields|basic|full | (<UserFieldName>* | fields <UserFieldNameList>)]
         [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>]
         [issuspended <Boolean>]
