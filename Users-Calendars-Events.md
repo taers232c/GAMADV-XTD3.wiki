@@ -23,7 +23,9 @@
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
 <EmailAddressList> ::= "<EmailAddress>(,<EmailAddress>)*"
-<EmailAddressEntity> ::= <EmailAddressList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+<EmailAddressEntity> ::=
+        <EmailAddressList>|<FileSelector>|<CSVFileSelector>|
+        <CSVkmdSelector>|<CSVDataSelector>
 <CalendarItem> ::= <EmailAddress>|<String>
 <CalendarList> ::= "<CalendarItem>(,<CalendarItem>)*"
 <CourseAlias> ::= <String>
@@ -53,13 +55,17 @@
         <EmailAddress>|
         <UniqueUD>|
         (courses <CourseIDList>)|
-        ((courses_with_teacher <UserItem>)|my_courses_as_teacher [coursestates <CourseStateList>])|
-        ((courses_with_student <UserItem>)|my_courses_as_student [coursestates <CourseStateList>])|
+        ((courses_with_teacher <UserItem>)|my_courses_as_teacher
+          [coursestates <CourseStateList>])|
+        ((courses_with_student <UserItem>)|my_courses_as_student
+          [coursestates <CourseStateList>])|
         (resource <ResourceID>)|
         (resources <ResourceIDList>)|
-        ((calendars <CalendarList>) | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>)|
+        ((calendars <CalendarList>)|<FileSelector>|<CSVFileSelector>|
+	 <CSVkmdSelector>|<CSVDataSelector>)|
         <CalendarSelectProperty>+
-
+```
+```
 <EventAttachmentsSubfieldName> ::=
         attachments.fileid|
         attachments.fileurl|
@@ -145,7 +151,8 @@
 
 <AttendeeAttendance> ::= optional|required
 <AttendeeStatus> ::= accepted|declined|needsaction|tentative
-
+```
+```
 <EventSelectProperty> ::=
         (endtime|timemax <Time>)|
         (query <QueryCalendar>)|
@@ -174,7 +181,8 @@
 
 <EventEntity> ::=
         (id|eventid <EventId>)|
-	(event|events <EventIdList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVSubkeySelector> | <CSVDataSelector>)|
+	(event|events <EventIdList>|<FileSelector>|<CSVFileSelector>|
+                      <CSVkmdSelector>|<CSVSubkeySelector>|<CSVDataSelector>)|
         (<EventSelectProperty>* <EventMatchProperty>*)
 
 <EventColorIndex> ::= <Number in range 1-11>
@@ -196,7 +204,8 @@
         (guestscanmodify <Boolean>)|
         (guestscanseeotherguests <Boolean>)|
         guestscantseeotherguests|
-        (jsonattendees [charset <Charset>] <JSONData>)|(jsonattendees file <FileName> [charset <Charset>])|
+        (jsonattendees [charset <Charset>] <JSONData>)|
+        (jsonattendees file <FileName> [charset <Charset>])|
         (location <String>)|
         (noreminders|(reminder email|popup|sms <Number>))|
         (optionalattendee <EmailAddress>)|
@@ -440,7 +449,8 @@ gam <UserTypeEntity> empty calendartrash <UserCalendarEntity>
 
 ## Display calendar events
 ```
-gam <UserTypeEntity> info events <UserCalendarEntity> <EventEntity> [maxinstances <Number>] [fields <EventFieldNameList>] [formatjson]
+gam <UserTypeEntity> info events <UserCalendarEntity> <EventEntity> [maxinstances <Number>]
+        [fields <EventFieldNameList>] [formatjson]
 ```
 * `maxinstances -1` - Default, display base event
 * `maxinstances 0` - Display all instances of a recurring event
@@ -449,7 +459,8 @@ gam <UserTypeEntity> info events <UserCalendarEntity> <EventEntity> [maxinstance
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam <UserTypeEntity> show events <UserCalendarEntity> <EventEntity> <EventDisplayProperty>* [fields <EventFieldNameList>] [formatjson]
+gam <UserTypeEntity> show events <UserCalendarEntity> <EventEntity> <EventDisplayProperty>*
+        [fields <EventFieldNameList>] [formatjson]
 ```
 Any `<EventSelectProperty>` options must precede all other options.
 
@@ -458,7 +469,8 @@ Any `<EventSelectProperty>` options must precede all other options.
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam <UserTypeEntity> print events <UserCalendarEntity> <EventEntity> <EventDisplayProperty>* [fields <EventFieldNameList>]
+gam <UserTypeEntity> print events <UserCalendarEntity> <EventEntity> <EventDisplayProperty>*
+         [fields <EventFieldNameList>]
          [formatjson] [quotechar <Character>] [todrive <ToDriveAttribute>*]
 ```
 Any `<EventSelectProperty>` options must precede all other options.
@@ -473,7 +485,8 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 
 ## Update calendar event attendees
 ```
-gam <UserTypeEntity> update calattendees <UserCalendarEntity> <EventEntity> [anyorganizer] [<EventNotificationAttribute>] [doit]
+gam <UserTypeEntity> update calattendees <UserCalendarEntity> <EventEntity> [anyorganizer]
+        [<EventNotificationAttribute>] [doit]
         (csv <FileName>|(gsheet <UserGoogleSheet>))*
         (add <EmailAddress>)* (delete <EmailAddress>)* (replace <EmailAddress> <EmailAddress>)*
         (addstatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>)*
