@@ -35,7 +35,8 @@
 <CalendarACLRole> ::=
          editor|freebusy|freebusyreader|owner|reader|writer
 <CalendarACLScope> ::=
-        <EmailAddress>|user:<EmailAdress>|group:<EmailAddress>|domain:<DomainName>|domain|default
+        <EmailAddress>|user:<EmailAdress>|group:<EmailAddress>|
+         domain:<DomainName>|domain|default
 <CalendarACLScopeList> ::=
         "<CalendarACLScope>(,<CalendarACLScope>)*"
 <CalendarACLScopeEntity>::=
@@ -52,11 +53,14 @@
         <EmailAddress>|
         <UniqueUD>|
         (courses <CourseIDList>)|
-        ((courses_with_teacher <UserItem>)|my_courses_as_teacher [coursestates <CourseStateList>])|
-        ((courses_with_student <UserItem>)|my_courses_as_student [coursestates <CourseStateList>])|
+        ((courses_with_teacher <UserItem>)|my_courses_as_teacher
+          [coursestates <CourseStateList>])|
+        ((courses_with_student <UserItem>)|my_courses_as_student
+          [coursestates <CourseStateList>])|
         (resource <ResourceID>)|
         (resources <ResourceIDList>)|
-        ((calendars <CalendarList>) | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>)|
+        ((calendars <CalendarList>) | <FileSelector> | <CSVFileSelector> |
+                                      <CSVkmdSelector> | <CSVDataSelector>)|
         <CalendarSelectProperty>+
 ```
 ## Calendar selection
@@ -78,17 +82,22 @@
 
 ## Manage calendar access
 ```
-gam <UserTypeEntity> add calendaracls <UserCalendarEntity> <CalendarACLRole> <CalendarACLScopeEntity> [sendnotifications <Boolean>]
-gam <UserTypeEntity> update calendaracls <UserCalendarEntity> <CalendarACLRole> <CalendarACLScopeEntity> [sendnotifications <Boolean>]
-gam <UserTypeEntity> delete calendaracls <UserCalendarEntity> <CalendarACLRole>] <CalendarACLScopeEntity>
+gam <UserTypeEntity> add calendaracls <UserCalendarEntity>
+        <CalendarACLRole> <CalendarACLScopeEntity> [sendnotifications <Boolean>]
+gam <UserTypeEntity> update calendaracls <UserCalendarEntity>
+        <CalendarACLRole> <CalendarACLScopeEntity> [sendnotifications <Boolean>]
+gam <UserTypeEntity> delete calendaracls <UserCalendarEntity>
+        <CalendarACLRole>] <CalendarACLScopeEntity>
 ```
 By default, when you add or update a calendar ACL, notification is sent to the members referenced in the `<CalendarACLScopeEntity>`.
 Use `sendnotifications false` to suppress sending the notification.
 
 ## Display calendar access
 ```
-gam <UserTypeEntity> info calendaracls <UserCalendarEntity> <CalendarACLScopeEntity> [formatjson]
-gam <UserTypeEntity> show calendaracls <UserCalendarEntity> [formatjson]
+gam <UserTypeEntity> info calendaracls <UserCalendarEntity>
+        <CalendarACLScopeEntity> [formatjson]
+gam <UserTypeEntity> show calendaracls <UserCalendarEntity>
+        [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -108,7 +117,8 @@ You can update calendar settings as part of the transfer. In description, locati
 by the original owner's full email address or just the name portion; #timestamp# will be replaced by the current date and time.
 ```
 gam <UserTypeEntity> transfer calendars <UserItem> <UserCalendarEntity>
-        [keepuser | (retainrole <CalendarACLRole>)] [sendnotifications <Boolean>] [noretentionmessages]
+        [keepuser | (retainrole <CalendarACLRole>)] [sendnotifications <Boolean>]
+        [noretentionmessages]
         [<CalendarSettings>] [append description|location|summary] [noupdatemessages]
 gam <UserTypeEntity> transfer seccals <UserItem> [keepuser] [sendnotifications <Boolean>]
 ```
