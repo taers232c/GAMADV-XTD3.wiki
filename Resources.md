@@ -123,8 +123,10 @@ gam info building <BuildingID>
 ```
 ## Display buildings
 ```
-gam show buildings [allfields|<BuildingFildName>*|(fields <BuildingFieldNameList>)]
-gam print buildings [todrive <ToDriveAttribute>*] [allfields|<BuildingFildName>*|(fields <BuildingFieldNameList>)]
+gam show buildings
+        [allfields|<BuildingFildName>*|(fields <BuildingFieldNameList>)]
+gam print buildings [todrive <ToDriveAttribute>*]
+        [allfields|<BuildingFildName>*|(fields <BuildingFieldNameList>)]
         [delimiter <Character>]
 ```
 ## Manage features
@@ -154,7 +156,8 @@ gam delete resources <ResourceEntity>
 ```
 gam info resource <ResourceID> [acls] [calendar] [formatjson]
 gam info resources <ResourceEntity> [acls] [calendar] [formatjson]
-gam show resources [allfields|<ResourceFieldName>*|(fields <ResourceFieldNameList>)]
+gam show resources
+        [allfields|<ResourceFieldName>*|(fields <ResourceFieldNameList>)]
         [query <String>]
         [acls] [calendar] [convertcrnl] [formatjson]
 ```
@@ -165,7 +168,8 @@ Optional data may be displayed for the resource:
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam print resources [todrive <ToDriveAttribute>*] [allfields|<ResourceFieldName>*|(fields <ResourceFieldNameList>)]
+gam print resources [todrive <ToDriveAttribute>*]
+        [allfields|<ResourceFieldName>*|(fields <ResourceFieldNameList>)]
         [query <String>]
         [acls] [calendar] [convertcrnl] [formatjson] [quotechar <Character>]
 ```
@@ -201,7 +205,8 @@ gam resources <ResourceEntity> show acls|calendaracls [formatjson]
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam resources <ResourceEntity> print acls|calendaracls [todrive <ToDriveAttribute>*] [formatjson] [quotechar <Character>]
+gam resources <ResourceEntity> print acls|calendaracls [todrive <ToDriveAttribute>*]
+        [formatjson] [quotechar <Character>]
 ```
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
