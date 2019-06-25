@@ -105,7 +105,8 @@
         <GroupWhoCanModerateContentDeprecatedAttribute>|
         <GroupWhoCanModerateMembersDeprecatedAttribute>|
         <GroupDeprecatedAttribute>
-
+```
+```
 <GroupFieldName> ::=
         admincreated|
         aliases|
@@ -173,8 +174,11 @@
 
 These commands allow you to create, update and delete groups.
 ```
-gam create group <EmailAddress> [copyfrom <GroupItem>] <GroupAttribute>*
-gam update group|groups <GroupEntity> [admincreated <Boolean>] [email <EmailAddress>] [copyfrom <GroupItem>] <GroupAttribute>*
+gam create group <EmailAddress>
+        [copyfrom <GroupItem>] <GroupAttribute>*
+gam update group|groups <GroupEntity>
+        [admincreated <Boolean>] [email <EmailAddress>]
+        [copyfrom <GroupItem>] <GroupAttribute>*
 gam delete group|groups <GroupEntity>
 ```
 The `copyfrom <GroupItem>` allows copying of group attributes from one group to another.
@@ -209,8 +213,10 @@ Group: testgroup4@domain.com, Updated
 ## Display information about individual groups
 This command displays information as an indented list of keys and values.
 ```
-gam info group|groups <GroupEntity> [members] [managers] [owners] [nousers] [quick] [noaliases] [groups]
-        [basic] <GroupFieldName>* [fields <GroupFieldNameList>] [nodeprecated] [formatjson]
+gam info group|groups <GroupEntity> [members] [managers] [owners]
+        [nousers] [quick] [noaliases] [groups]
+        [basic] <GroupFieldName>* [fields <GroupFieldNameList>]
+        [nodeprecated] [formatjson]
 ```
 By default, all members, managers and owners in the group are displayed; these options modify that behavior:
 * `members` - Display members
@@ -237,13 +243,17 @@ By default, Gam displays the information as an indented list of keys and values.
 This command displays information in CSV format.
 ```
 gam print groups [todrive <ToDriveAttribute>*]
-        ([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|[select <GroupEntity>]
+        [([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|
+         (select <GroupEntity>)]
         [showownedby <UserItem>]
         [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>]
         [descriptionmatchpattern <RegularExpression>] (matchsetting [not] <GroupAttribute>)*
-        [maxresults <Number>] [allfields|([basic] [settings] <GroupFieldName>* [fields <GroupFieldNameList>])] [nodeprecated]
+        [maxresults <Number>]
+        [allfields|([basic] [settings] <GroupFieldName>* [fields <GroupFieldNameList>])]
+        [nodeprecated]
         [members|memberscount] [managers|managerscount] [owners|ownerscount] [countsonly]
-        [convertcrnl] [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>]
+        [convertcrnl] [delimiter <Character>] [sortheaders]
+        [formatjson] [quotechar <Character>]
 ```
 By default, all groups in the account are displayed, these options allow selection of subsets of groups:
 * `domain <DomainName>` - Limit display to groups in the domain `<DomainName>`
