@@ -31,10 +31,19 @@
 <SpreadsheetRange> ::= <String>
 <SpreadsheetValue> ::= "<String>"|<Number>|true|false
 <SpreadsheetValueList> ::= [<SpreadsheetValue>(,<SpreadsheetValue>)*]
-<SpreadsheetJSONRangeValues> ::= {"range": <SpreadsheetRange>, "values": [<SpreadsheetValueList>(,<SpreadsheetValueList>)*], "majorDimension": "ROWS|COLUMNS"}
-<SpreadsheetJSONRangeValuesList> ::= '[<SpreadsheetJSONRangeValues>(,<SpreadsheetJSONRangeValues>)*]'
-<SpreadsheetJSONCreateRequest> ::= '{"properties": {<SpreadsheetProperties>}, "sheets": [{<Sheet>}(,{<Sheet>})*], "namedRanges": [{<NamedRange>}(,{<NamedRange>})*], "developerMetadata": [{<DeveloperMetadata>}(,{DeveloperMetadata>})]}'
-<SpreadsheetJSONUpdateRequest> ::= '{"requests": [{<Request>}(,{<Request>})], "includeSpreadsheetInResponse": true|false, "responseRanges": ["<SpreadsheetRange>"(,"<SpreadsheetRange>")], "responseIncludeGridData": true|false}
+<SpreadsheetJSONRangeValues> ::=
+        '{"range": <SpreadsheetRange>, "values": [<SpreadsheetValueList>(,<SpreadsheetValueList>)*],
+          "majorDimension": "ROWS|COLUMNS"}'
+<SpreadsheetJSONRangeValuesList> ::=
+        '[<SpreadsheetJSONRangeValues>(,<SpreadsheetJSONRangeValues>)*]'
+<SpreadsheetJSONCreateRequest> ::=
+        '{"properties": {<SpreadsheetProperties>}, "sheets": [{<Sheet>}(,{<Sheet>})*],
+          "namedRanges": [{<NamedRange>}(,{<NamedRange>})*],
+          "developerMetadata": [{<DeveloperMetadata>}(,{DeveloperMetadata>})]}'
+<SpreadsheetJSONUpdateRequest> ::=
+        '{"requests": [{<Request>}(,{<Request>})], "includeSpreadsheetInResponse": true|false,
+          "responseRanges": ["<SpreadsheetRange>"(,"<SpreadsheetRange>")],
+          "responseIncludeGridData": true|false}
 ```
 ## Create spreadsheets
 ```
@@ -59,10 +68,12 @@ gam <UserTypeEntity> info sheet <DriveFileEntity> (range <SpreadsheetRange>)* [i
 ```
 ## Append/update values in a spreadsheet
 ```
-gam <UserTypeEntity> append sheetrange <DriveFileEntity> json <SpreadsheetJSONRangeValues>|<SpreadsheetJSONRangeValuesList> [overwrite|insertrows]
+gam <UserTypeEntity> append sheetrange <DriveFileEntity>
+        json <SpreadsheetJSONRangeValues>|<SpreadsheetJSONRangeValuesList> [overwrite|insertrows]
         [raw|userentered] [formula|formattedvalue|unformattedvalue] [serialnumber|formattedstring]
         [includevaluesinresponse [<Boolean>]] [formatjson]
-gam <UserTypeEntity> update sheetrange <DriveFileEntity> (json <SpreadsheetJSONRangeValues>|<SpreadsheetJSONRangeValuesList>)+
+gam <UserTypeEntity> update sheetrange <DriveFileEntity>
+        (json <SpreadsheetJSONRangeValues>|<SpreadsheetJSONRangeValuesList>)+
         [raw|userentered] [formula|formattedvalue|unformattedvalue] [serialnumber|formattedstring]
         [includevaluesinresponse [<Boolean>]] [formatjson]
 ```
@@ -132,12 +143,14 @@ gam user testuser@domain.com clear sheetranges drivefilename TestSheet range A4:
 ``` 
 ## Display values in a spreadsheet
 ```
-gam <UserTypeEntity> print sheetrange <DriveFileEntity> (range <SpreadsheetRange>)+  [todrive <ToDriveAttribute>*]
-        [rows|columns] [formula|formattedvalue|unformattedvalue] [serialnumber|formattedstring]
-        [formatjson] [quotechar <Character>]
-gam <UserTypeEntity> show sheetrange <DriveFileEntity> (range <SpreadsheetRange>)+
-        [rows|columns] [formula|formattedvalue|unformattedvalue] [serialnumber|formattedstring]
-        [formatjson]
+gam <UserTypeEntity> print sheetrange <DriveFileEntity> [todrive <ToDriveAttribute>*]
+        (range <SpreadsheetRange>)+ 
+        [rows|columns] [formula|formattedvalue|unformattedvalue]
+        [serialnumber|formattedstring] [formatjson] [quotechar <Character>]
+gam <UserTypeEntity> show sheetrange <DriveFileEntity>
+        (range <SpreadsheetRange>)+
+        [rows|columns] [formula|formattedvalue|unformattedvalue]
+        [serialnumber|formattedstring] [formatjson]
 ```
 Multiple ranges can be specified.
 
