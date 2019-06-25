@@ -34,7 +34,8 @@
 Collect a users orphaned Drive files/folders into a target folder; only orphaned files not in the trash are processed.
 ```
 gam <UserTypeEntity> collect orphans (orderby <DriveOrderByFieldName> [ascending|descending])*
-        [(targetuserfoldername <DriveFolderName>)|(targetuserfolderid <DriveFolderID>)] [preview] [todrive <ToDriveAttribute>*]
+        [(targetuserfoldername <DriveFolderName>)|(targetuserfolderid <DriveFolderID>)]
+        [preview] [todrive <ToDriveAttribute>*]
 ```
 * `orderby <DriveOrderByFieldName> [ascending|descending])*` - Specify the order in which files are processed.
 * `targetuserfoldername <DriveFileName>` - This is the parent folder name for the orphaned files; the default is "#user# orphaned files". In this string, #user# and #email# will be replaced by the source user email address, #username# will be replaced by the source user mail address without the domain. This folder will be created is necessary.
