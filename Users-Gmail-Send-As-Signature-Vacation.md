@@ -21,20 +21,28 @@
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
 <EmailAddressList> ::= "<EmailAddress>(,<EmailAddress>)*"
-<EmailAddressEntity> ::= <EmailAddressList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+<EmailAddressEntity> ::=
+        <EmailAddressList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <Charset> ::= ascii|mbcs|utf-8|utf-8-sig|utf-16|<String>
 <Password> ::= <String>
 <SMTPHostName> ::= <String>
 <Tag> ::= <String>
 <UserName> ::= <String>
-<UserReplacement> ::= (field:<UserReplacementFieldName>)|(schema:<SchemaName>.<FieldName>)|<String>
+<UserReplacement> ::=
+        (field:<UserReplacementFieldName>)|(schema:<SchemaName>.<FieldName>)|<String>
 ```
 ## Manage sendas
 ```
-gam <UserTypeEntity> [add] sendas <EmailAddress> <Name> [signature|sig <String>|(file <FileName> [charset <CharSet>]) (replace <Tag> <UserReplacement>)*]
+gam <UserTypeEntity> [add] sendas <EmailAddress> <Name>
+        [signature|sig <String>|(file <FileName> [charset <CharSet>])
+         (replace <Tag> <UserReplacement>)*]
         [html [<Boolean>]] [replyto <EmailAddress>] [default] [treatasalias <Boolean>]
-        [smtpmsa.host <SMTPHostName> smtpmsa.port 25|465|587 smtpmsa.username <UserName> smtpmsa.password <Password> [smtpmsa.securitymode none|ssl|starttls]]
-gam <UserTypeEntity> update sendas <EmailAddress> [name <Name>] [signature|sig <String>|(file <FileName> [charset <CharSet>]) (replace <Tag> <UserReplacement>)*]
+        [smtpmsa.host <SMTPHostName> smtpmsa.port 25|465|587
+         smtpmsa.username <UserName> smtpmsa.password <Password>
+         [smtpmsa.securitymode none|ssl|starttls]]
+gam <UserTypeEntity> update sendas <EmailAddress> [name <Name>]
+        [signature|sig <String>|(file <FileName> [charset <CharSet>])
+         (replace <Tag> <UserReplacement>)*]
         [html [<Boolean>]] [replyto <EmailAddress>] [default] [treatasalias <Boolean>]
 gam <UserTypeEntity> delete sendas <EmailAddressEntity>
 ```
@@ -59,8 +67,10 @@ Gam displays the information in CSV form.
 
 ## Manage signature
 ```
-gam <UserTypeEntity> signature|sig <String>|(file <FileName> [charset <Charset>]) (replace <Tag> <UserReplacement>)*
-        [html [<Boolean>]] [name <String>] [replyto <EmailAddress>] [default] [primary] [treatasalias <Boolean>]
+gam <UserTypeEntity> signature|sig
+        <String>|(file <FileName> [charset <Charset>]) (replace <Tag> <UserReplacement>)*
+        [html [<Boolean>]] [name <String>] [replyto <EmailAddress>]
+        [default] [primary] [treatasalias <Boolean>]
 ```
 ## Display signature
 ```
@@ -79,8 +89,10 @@ Gam displays the information in CSV form.
 
 ## Manage vacation
 ```
-gam <UserTypeEntity> vacation <Boolean> subject <String> [message <String>|(file <FileName> [charset <CharSet>])] (replace <Tag> <UserReplacement>)*
-        [html [<Boolean>]] [contactsonly] [domainonly] [start|startdate <Date>] [end|enddate <Date>]
+gam <UserTypeEntity> vacation <Boolean> subject <String>
+        [message <String>|(file <FileName> [charset <CharSet>])] (replace <Tag> <UserReplacement>)*
+        [html [<Boolean>]] [contactsonly] [domainonly]
+        [start|startdate <Date>] [end|enddate <Date>]
 ```
 ## Display vacation
 ```
