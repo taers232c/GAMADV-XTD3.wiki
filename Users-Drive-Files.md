@@ -61,7 +61,8 @@
 <MimeTypeName> ::= application|audio|font|image|message|model|multipart|text|video
 
 <MimeType> ::= <MimeTypeShortcut>|(<MimeTypeName>/<String>)
-
+```
+```
 <DriveFileAttribute> ::=
         (copyrequireswriterpermission [<Boolean>])|
         (description <String>)|
@@ -108,7 +109,8 @@
         ((removeparents <DriveFolderIDList>)|
          (removeparentname <DriveFolderName>)|
          (removeanyownerparentname <DriveFolderName>))
-
+```
+```
 <DriveLabelsSubfieldName> ::=
         labels.modified|        # modifiedByMe
         labels.restricted|      # copyRequiresWriterPermission
@@ -269,7 +271,8 @@
 ```
 ## Create files
 ```
-gam <UserTypeEntity> create|add drivefile [drivefilename <DriveFileName>] <DriveFileCreateAttribute>* [csv [todrive <ToDriveAttribute>*]]
+gam <UserTypeEntity> create|add drivefile [drivefilename <DriveFileName>]
+        <DriveFileCreateAttribute>* [csv [todrive <ToDriveAttribute>*]]
 ```
 You can specify where the new file is to be located:
 * `parentid <DriveFolderID>` - Folder ID.
@@ -310,7 +313,9 @@ user Fred@yourdomain.com create drivefile drivefilename FooFolder mimetype gfold
 
 ## Update files
 ```
-gam <UserTypeEntity> update drivefile <DriveFileEntity> [copy] [retainname | (newfilename <DriveFileName>)] <DriveFileUpdateAttribute>*
+gam <UserTypeEntity> update drivefile <DriveFileEntity>
+        [copy] [retainname|(newfilename <DriveFileName>)]
+        <DriveFileUpdateAttribute>*
 ```
 These are the naming rules:
 * `update drivefile drivefilename "GoogleFile.csv" localfile "NewLocalFile.csv"` - Google Drive file "GoogleFile.csv" is renamed "NewLocalFile.csv"
@@ -416,9 +421,13 @@ gam <UserTypeEntity> untrash drivefile <DriveFileEntity>
 
 ## Display file information
 ```
-gam <UserTypeEntity> show fileinfo <DriveFileEntity> [filepath] [allfields|<DriveFieldName>*] (orderby <DriveFileOrderByFieldName> [ascending|descending])*
-gam <UserTypeEntity> show filepath <DriveFileEntity> (orderby <DriveFileOrderByFieldName> [ascending|descending])*
-gam <UserTypeEntity> print filepath <DriveFileEntity> [todrive <ToDriveAttribute>*] [oneitemperrow] (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+gam <UserTypeEntity> show fileinfo <DriveFileEntity>
+        [filepath] [allfields|<DriveFieldName>*]
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+gam <UserTypeEntity> show filepath <DriveFileEntity>
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+gam <UserTypeEntity> print filepath <DriveFileEntity> [todrive <ToDriveAttribute>*]
+        [oneitemperrow] (orderby <DriveFileOrderByFieldName> [ascending|descending])*
 ```
 ### Team Drive extensions
 To display information about Team Drives and Team Drive files, `<DriveFileEntity>` is extended:
@@ -445,8 +454,10 @@ Permission matching is expensive on Team Drives as retrieving the permissions re
 ```
 <PermissionMatch> ::=
         permissionmatch|pm [not]
-            [type anyone|user|group|domain] [role <DriveFileACLRole>] [allowfilediscovery|withlink <Boolean>]
-            [emailaddress <RegularExpression>] [domain <RegularExpression>] [name|displayname <RegularExpression>]
+            [type anyone|user|group|domain] [role <DriveFileACLRole>]
+            [allowfilediscovery|withlink <Boolean>]
+            [emailaddress <RegularExpression>] [domain <RegularExpression>]
+            [name|displayname <RegularExpression>]
             [expirationstart <Time>] [expirationend <Time>]
             [deleted <Boolean>]
         endmatch|em
@@ -527,17 +538,23 @@ Display a list of file/folder names indented to show structure.
         size
 <FileTreeFieldNameList> ::= "<FileTreeFieldName>(,<FileTreeFieldName>)*"
 
-gam <UserTypeEntity> print filetree [todrive <ToDriveAttributes>*] [anyowner|(showownedby any|me|others)]
+gam <UserTypeEntity> print filetree [todrive <ToDriveAttributes>*]
+        [anyowner|(showownedby any|me|others)]
         [select <DriveFileEntityListTree>] [selectsubquery <QueryDriveFile>] [depth <Number>]
-        [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>] [filenamematchpattern <RegularExpression>]
+        [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
+        [filenamematchpattern <RegularExpression>]
         (<PermissionMatch>)* [<PermissionMatchMode>] [<PermissionMatchAction>]
-        (orderby <DriveFileOrderByFieldName> [ascending|descending])* [fields <FileTreeFieldNameList>] [delimiter <Character>]
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+        [fields <FileTreeFieldNameList>] [delimiter <Character>]
         [noindent]
-gam <UserTypeEntity> show filetree [anyowner|(showownedby any|me|others)]
+gam <UserTypeEntity> show filetree
+        [anyowner|(showownedby any|me|others)]
         [select <DriveFileEntityListTree>] [selectsubquery <QueryDriveFile>] [depth <Number>]
-        [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>] [filenamematchpattern <RegularExpression>]
+        [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
+        [filenamematchpattern <RegularExpression>]
         (<PermissionMatch>)* [<PermissionMatchMode>] [<PermissionMatchAction>]
-        (orderby <DriveOrderByFieldName> [ascending|descending])* [fields <FileTreeFieldNameList>] [delimiter <Character>]
+        (orderby <DriveOrderByFieldName> [ascending|descending])*
+        [fields <FileTreeFieldNameList>] [delimiter <Character>]
 ```
 By default, the file tree starting at the root and all orphans are shown.
 * `select <DriveFileEntityListTree>` - All files in the selected folder and below are shown.
@@ -588,15 +605,21 @@ gam user testuser show filetree select drivefilename "Middle Folder" depth 2
 ## Display file counts
 Print or show file counts by MIME type and/or file name.
 ```
-gam <UserTypeEntity> show filecounts [corpora <CorporaAttribute>] [anyowner|(showownedby any|me|others)]
-        [query <QueryDriveFile>] [fullquery <QueryDriveFile>] [<DriveFileQueryShortcut>] [select <TeamDriveEntity>]
+gam <UserTypeEntity> show filecounts
+        [corpora <CorporaAttribute>] [anyowner|(showownedby any|me|others)]
+        [query <QueryDriveFile>] [fullquery <QueryDriveFile>] [<DriveFileQueryShortcut>]
+        [select <TeamDriveEntity>]
         (querytime.* <Time>)*
-        [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>] [filenamematchpattern <RegularExpression>]
+        [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
+        [filenamematchpattern <RegularExpression>]
         (<PermissionMatch>)* [<PermissionMatchMode>] [<PermissionMatchAction>]
-gam <UserTypeEntity> print filecounts [todrive <ToDriveAttribute>*] [corpora <CorporaAttribute>] [anyowner|(showownedby any|me|others)]
-        [query <QueryDriveFile>] [fullquery <QueryDriveFile>] [<DriveFileQueryShortcut>] [select <TeamDriveEntity>]
+gam <UserTypeEntity> print filecounts [todrive <ToDriveAttribute>*]
+        [corpora <CorporaAttribute>] [anyowner|(showownedby any|me|others)]
+        [query <QueryDriveFile>] [fullquery <QueryDriveFile>] [<DriveFileQueryShortcut>]
+        [select <TeamDriveEntity>]
         (querytime.* <Time>)*
-        [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>] [filenamematchpattern <RegularExpression>]
+        [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
+        [filenamematchpattern <RegularExpression>]
         (<PermissionMatch>)* [<PermissionMatchMode>] [<PermissionMatchAction>]
 ```
 * `corpora alldrives|allteamdrives` - Lists files on Team Drives and files owned by or shared to the user.
@@ -630,14 +653,17 @@ Use [Permission matches](#permission-matches) to limit the display to files with
 ## Display file lists
 Display a list of file/folder details in CSV format.
 ```
-gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*] [corpora <CorporaAttribute>] [anyowner|(showownedby any|me|others)]
-        [((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>) |
-          (select <DriveFileEntityListTree> [selectsubquery <QueryDriveFile>] [norecursion|(depth <Number>)] [showparent])]
-        (querytime.* <Time>)* [maxfiles <Integer>] [countsonly]
-        [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>] [filenamematchpattern <RegularExpression>]
+gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
+        [corpora <CorporaAttribute>] [anyowner|(showownedby any|me|others)]
+        [((query <QueryDriveFile>)|(fullquery <QueryDriveFile>)|<DriveFileQueryShortcut>)|
+          (select <DriveFileEntityListTree> [selectsubquery <QueryDriveFile>]
+           [norecursion|(depth <Number>)] [showparent])]
+        (querytime.* <Time>)* [maxfiles <Integer>]
+        [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
+        [filenamematchpattern <RegularExpression>]
         (<PermissionMatch>)* [<PermissionMatchMode>] [<PermissionMatchAction>]
-        [filepath|fullpath] [buildtree] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
-        (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>] [quotechar <Character>]
+        [filepath|fullpath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>]
 ```
 * `corpora alldrives|allteamdrives` - Lists files on Team Drives and files owned by or shared to the user.
 * `corpora domain` - Lists files shared to the user's domain.
@@ -699,9 +725,6 @@ By default, only the fields `id` and `webViewLink` are displayed.
 * `fields <DriveFieldNameList>` - Select a list of fields for display
 * `orderby <DriveFileOrderByFieldName> [ascending|descending])*` - Select the order in which the files are displayed
 * `delimiter <Character>` - Specifiy the character to separate items in the fields: `permissionIds, spaces`
-
-The `countsonly` option produces the same output columns as `gam print filecounts` but can be combined
-with the greater file selection options of `gam print filelist`.
 
 ### Team Drive extensions
 To display a file list for a Team Drive, `select <DriveFileEntity>` is extended:
