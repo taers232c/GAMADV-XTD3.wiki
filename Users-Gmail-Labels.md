@@ -27,8 +27,10 @@
 ```
 ## Add a label
 ```
-gam <UserTypeEntity> [add] label|labels <LabelName> [messagelistvisibility hide|show] [labellistvisibility hide|show|showifunread] [buildpath [<Boolean>]]
+gam <UserTypeEntity> [add] label|labels <LabelName>
+        [messagelistvisibility hide|show] [labellistvisibility hide|show|showifunread]
         [backgroundcolor "<LabelColorHex>"] [textcolor "<LabelColorHex>"]
+        [buildpath [<Boolean>]] 
 ```
 `<LabelColorHex>` values should be enclosed in " to keep the command shell on MacOS and Linux from mis-interpreting them.
 
@@ -40,14 +42,16 @@ Example: `gam user user@domain.com add label "Top/Middle/Bottom" buildpath`
 
 ## Update a label's settings
 ```
-gam <UserTypeEntity> update labelsettings <LabelName> [name <String>] [messagelistvisibility hide|show] [labellistvisibility hide|show|showifunread]
+gam <UserTypeEntity> update labelsettings <LabelName> [name <String>]
+        [messagelistvisibility hide|show] [labellistvisibility hide|show|showifunread]
         [backgroundcolor "<LabelColorHex>"] [textcolor "<LabelColorHex>"]
 ```
 `<LabelColorHex>` values should be enclosed in " to keep the command shell on MacOS and Linux from mis-interpreting them.
 
 ## Change label names
 ```
-gam <UserTypeEntity> update label|labels [search <RegularExpression>] [replace <LabelReplacement>] [merge [keepoldlabel]]
+gam <UserTypeEntity> update label|labels
+        [search <RegularExpression>] [replace <LabelReplacement>] [merge [keepoldlabel]]
 ```
 At it's simplest, `<RegularExpression>` is the old label name, and `<LabelReplacement>` is the new label name.
 To change the label "Foo" to a new label "Bar" (the label "Bar" must not already exist):
@@ -76,8 +80,10 @@ gam <UserTypeEntity> delete|del label|labels <LabelName>|regex:<RegularExpressio
 ```
 ## Display labels
 ```
-gam <UserTypeEntity> show labels|label [onlyuser [<Boolean>]] [showcounts [<Boolean>]] [nested [<Boolean>]] [display allfields|basename|fullname]
-gam <UserTypeEntity> print labels|label [onlyuser [<Boolean>]] [showcounts [<Boolean>]] [todrive <ToDriveAttribute>*]
+gam <UserTypeEntity> show labels|label
+        [onlyuser [<Boolean>]] [showcounts [<Boolean>]] [nested [<Boolean>]] [display allfields|basename|fullname]
+gam <UserTypeEntity> print labels|label [todrive <ToDriveAttribute>*]
+        [onlyuser [<Boolean>]] [showcounts [<Boolean>]]
 
 ```
 * `onlyuser` - Do not display system labels.
