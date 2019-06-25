@@ -32,31 +32,49 @@
         title_natural|
         viewedbymedate|viewedbymetime
 
-<DriveFileACLRole> ::= commenter|contentmanager|editor|fileorganizer|organizer|owner|reader|writer
-<DriveFilePermission> ::= anyone|anyonewithlink|user:<EmailAddress>|group:<EmailAddress>|domain:<DomainName>|domainwithlink:<DomainName>;<DriveFileACLRole>
-<DriveFilePermissionID> ::= anyone|anyonewithlink|id:<String>
-<DriveFilePermissionIDorEmail> ::= <DriveFilePermissionID>|<EmailAddress>
-<DriveFilePermissionList> ::= "<DriveFilePermission>(,<DriveFilePermission)*"
-<DriveFilePermissionIDList> ::= "<DriveFilePermissionID>(,<DriveFilePermissionID>)*"
-<DriveFilePermissionEntity> ::= <DriveFilePermissionList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
-<DriveFilePermissionIDEntity> ::= <DriveFilePermissionIDList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+<DriveFileACLRole> ::=
+        commenter|contentmanager|editor|fileorganizer|organizer|owner|reader|writer
+<DriveFilePermission> ::=
+        anyone|anyonewithlink|
+        user:<EmailAddress>|group:<EmailAddress>|
+        domain:<DomainName>|domainwithlink:<DomainName>;<DriveFileACLRole>
+<DriveFilePermissionID> ::=
+        anyone|anyonewithlink|id:<String>
+<DriveFilePermissionIDorEmail> ::=
+        <DriveFilePermissionID>|<EmailAddress>
+<DriveFilePermissionList> ::=
+        "<DriveFilePermission>(,<DriveFilePermission)*"
+<DriveFilePermissionIDList> ::=
+        "<DriveFilePermissionID>(,<DriveFilePermissionID>)*"
+<DriveFilePermissionEntity> ::=
+        <DriveFilePermissionList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
+<DriveFilePermissionIDEntity> ::=
+        <DriveFilePermissionIDList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 ```
 ## Manage file permissions/sharing
 ```
-gam <UserTypeEntity> add drivefileacl <DriveFileEntity> anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>)
-        (role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])] [expiration <Time>] [sendemail] [emailmessage <String>] [showtitles] [nodetails]
+gam <UserTypeEntity> add drivefileacl <DriveFileEntity>
+        anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>)
+        (role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])]
+        [expiration <Time>] [sendemail] [emailmessage <String>] [showtitles] [nodetails]
 gam <UserTypeEntity> update drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
-        (role <DriveFileACLRole>) [expiration <Time>] [removeexpiration [<Boolean>]] [showtitles] [nodetails]
-gam <UserTypeEntity> delete|del drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail> [showtitles]
-gam <UserTypeEntity> add permissions <DriveFileEntity> <DriveFilePermissionEntity> [expiration <Time>] [sendemail] [emailmessage <String>]
+        (role <DriveFileACLRole>) [expiration <Time>] [removeexpiration [<Boolean>]]
+        [showtitles] [nodetails]
+gam <UserTypeEntity> delete|del drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
+        [showtitles]
+gam <UserTypeEntity> add permissions <DriveFileEntity> <DriveFilePermissionEntity>
+        [expiration <Time>] [sendemail] [emailmessage <String>]
 gam <UserTypeEntity> delete permissions <DriveFileEntity> <DriveFilePermissionIDEntity>
 ```
 ## Display file permissions/sharing
 ```
-gam <UserTypeEntity> info drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail> [showtitles] [formatjson]
-gam <UserTypeEntity> show drivefileacls <DriveFileEntity> [oneitemperrow] [showtitles] [formatjson]
+gam <UserTypeEntity> info drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
+        [showtitles] [formatjson]
+gam <UserTypeEntity> show drivefileacls <DriveFileEntity>
+        [oneitemperrow] [showtitles] [formatjson]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
-gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttribute>*] [oneitemperrow] [showtitles] [formatjson] [quotechar <Character>]
+gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttribute>*]
+        [oneitemperrow] [showtitles] [formatjson] [quotechar <Character>]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
 ```
 With `print drivefileacls` or `show drivefileacls formatjson`, the ACLs selected for display are all output on one row/line as a repeating item with the matching file id.
