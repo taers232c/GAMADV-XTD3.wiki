@@ -56,8 +56,10 @@
 ```
 ## Manage Resold Customers
 ```
-gam create resoldcustomer <CustomerDomain> (customer_auth_token <String>) <ResoldCustomerAttribute>+
-gam update resoldcustomer <CustomerID> [customer_auth_token <String>] <ResoldCustomerAttribues>+
+gam create resoldcustomer <CustomerDomain> (customer_auth_token <String>)
+        <ResoldCustomerAttribute>+
+gam update resoldcustomer <CustomerID> [customer_auth_token <String>]
+        <ResoldCustomerAttribues>+
 ```
 ## Display Resold Customers
 ```
@@ -66,18 +68,24 @@ gam info resoldcustomer <CustomerID>
 ## Manage Resold Subscriptions
 ```
 gam create resoldsubscription <CustomerID> (sku <SKUID>)
-         (plan annual_monthly_pay|annual_yearly_pay|flexible|trial) (seats <NumberOfSeats> <MaximumNumberOfSeats>)
+         (plan annual_monthly_pay|annual_yearly_pay|flexible|trial)
+         (seats <NumberOfSeats> <MaximumNumberOfSeats>)
          [customer_auth_token <String>] [deal <String>] [purchaseorderid <String>]
 gam update resoldsubscription <CustomerID> <SKUID>
         activate|suspend|startpaidservice|
-        (renewal auto_renew_monthly_pay|auto_renew_yearly_pay|cancel|renew_current_users_monthly_pay|renew_current_users_yearly_pay|switch_to_pay_as_you_go)|
+        (renewal auto_renew_monthly_pay|auto_renew_yearly_pay|cancel|
+                 renew_current_users_monthly_pay|renew_current_users_yearly_pay|
+                 switch_to_pay_as_you_go)|
         (seats <NumberOfSeats> [<MaximumNumberOfSeats>])|
-        (plan annual_monthly_pay|annual_yearly_pay|flexible|trial [deal <String>] [purchaseorderid <String>] [seats <NumberOfSeats> [<MaximumNumberOfSeats>]])
+        (plan annual_monthly_pay|annual_yearly_pay|flexible|trial [deal <String>]
+        [purchaseorderid <String>] [seats <NumberOfSeats> [<MaximumNumberOfSeats>]])
 gam delete resoldsubscription <CustomerID> <SKUID> cancel|downgrade|transfer_to_direct
 ```
 ## Display Resold Subscriptions
 ```
 gam info resoldsubscription <CustomerID> <SKUID>
-gam show resoldsubscriptions [customerid <CustomerID>] [customer_auth_token <String>] [customer_prefix <String>]
-gam print resoldsubscriptions [todrive <ToDriveAttribute>*] [customerid <CustomerID>] [customer_auth_token <String>] [customer_prefix <String>]
+gam show resoldsubscriptions
+        [customerid <CustomerID>] [customer_auth_token <String>] [customer_prefix <String>]
+gam print resoldsubscriptions [todrive <ToDriveAttribute>*]
+        [customerid <CustomerID>] [customer_auth_token <String>] [customer_prefix <String>]
 ```
