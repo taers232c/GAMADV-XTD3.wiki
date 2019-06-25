@@ -22,7 +22,8 @@
 <PrinterID> ::= <String>
 <PrinterIDList> ::= "<PrinterID>(,<PrinterID>)*"
 <PrinterIDEntity> ::= <PrinterIDList> | <FileSelector> | <CSVkmdSelector>
-<QueryPrinter> ::= <String> See: https://developers.google.com/cloud-print/docs/appInterfaces#search
+<QueryPrinter> ::= <String>
+        See: https://developers.google.com/cloud-print/docs/appInterfaces#search
 <QueryPrinterList> ::= "<QueryPrinter>(,<QueryPrinter>)*"
 
 <PrinterAttribute> ::=
@@ -54,9 +55,13 @@
         queuedjobscount
 <PrinterExtraFieldsList> ::= "<PrinterExtraFields>(,<PrinterExtraFields>)*"
 
-<PrinterACLScope> ::= <EmailAddress>|user:<EmailAdress>|group:<EmailAddress>|domain:<DomainName>|domain|public
+<PrinterACLScope> ::=
+        <EmailAddress>|
+        user:<EmailAdress>|group:<EmailAddress>
+        domain:<DomainName>|domain|
+        public
 <PrinterACLScopeList> ::= "<PrinterACLScope>(,<PrinterACLScope>)*"
-<PrinterACLScopeEntity> ::= <PrinterACLScopeList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+<PrinterACLScopeEntity> ::= <PrinterACLScopeList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 ```
 ## Manage printers
 ```
@@ -68,12 +73,14 @@ gam delete printer|printers <PrinterIDEntity>
 gam info printer|printers <PrinterIDEntity> [everything] [extrafields <PrinterExtraFieldList>] 
 
 gam print printer|printers [todrive <ToDriveAttribute>*]
-        [(query <QueryPrinter>)|(queries <QueryPrinterList>)] [type <String>] [status <String>]
+        [(query <QueryPrinter>)|(queries <QueryPrinterList>)]
+        [type <String>] [status <String>]
         [extrafields <PrinterExtraFieldList>] [delimiter <Character>]
 ```
 ## Add printer shares
 ```
-gam printer|printers <PrinterIDEntity> create|add user|manager|owner [usersonly|groupsonly] <PrinterACLScopeEntity> [notify]
+gam printer|printers <PrinterIDEntity> create|add user|manager|owner
+        [usersonly|groupsonly] <PrinterACLScopeEntity> [notify]
 gam printer|printers <PrinterIDEntity> create|add print public
 ```
 When `<PrinterACLScopeEntity>` specifies a group or groups:
@@ -92,7 +99,8 @@ When `<PrinterACLScopeEntity>` specifies a group or groups:
 ## Synchronize printer shares
 A synchronize  operation gets the current shares for a printer and compares it to the `<PrinterACLScopeEntity>`.
 ```
-gam printer|printers <PrinterIDEntity> sync user|manager|owner [usersonly|groupsonly] [addonly|removeonly] <PrinterACLScopeEntity> [notify]
+gam printer|printers <PrinterIDEntity> sync user|manager|owner
+        [usersonly|groupsonly] [addonly|removeonly] <PrinterACLScopeEntity> [notify]
 ```
 When `<PrinterACLScopeEntity>` specifies a group or groups:
 * `usersonly` - Only the user members from the specified groups are added/deleted
