@@ -20,7 +20,10 @@
 <TeamDriveACLRole> ::= commenter|contentmanager|fileorganizer|organizer|reader|writer
 <TeamDriveID> ::= <String>
 <TeamDriveName> ::= <String>
-<TeamDriveEntity> ::= <TeamDriveID> | (teamdriveid <TeamDriveID>) | (teamdriveid:<TeamDriveID>) | (teamdrive <TeamDriveName>) | (teamdrive:<TeamDriveName>)
+<TeamDriveEntity> ::=
+        <TeamDriveID>|
+        (teamdriveid <TeamDriveID>)|(teamdriveid:<TeamDriveID>)|
+        (teamdrive <TeamDriveName>)|(teamdrive:<TeamDriveName>)
 
 <TeamDriveFieldName> ::=
         backgroundimagefile|
@@ -62,9 +65,11 @@ The user that creates a Team Drive is given the permission role organizer for th
 ```
 gam <UserTypeEntity> show teamdrivethemes
 gam <UserTypeEntity> create teamdrive <Name>
-        [(theme|themeid <String>) | ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
+        [(theme|themeid <String>)|
+         ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
 gam <UserTypeEntity> update teamdrive <TeamDriveEntity> [adminaccess|asadmin] [name <Name>]
-        [(theme|themeid <String>) | ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
+        [(theme|themeid <String>)|
+         ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
         [<TeamDriveRestrictionsSubfieldName> <Boolean>]
 ```
 * `themeid` - a Team Drive themeId obtained from `show teamdrivethemes`
@@ -80,9 +85,12 @@ gam <UserTypeEntity> unhide teamdrive <TeamDriveEntity>
 ## Display Team Drives
 ```
 gam <UserTypeEntity> show teamdriveinfo <TeamDriveEntity>
-gam <UserTypeEntity> info teamdrive <TeamDriveEntity> [fields <TeamDriveFieldNameList>] [formatjson]
-gam <UserTypeEntity> show teamdriveinfo <TeamDriveEntity> [fields <TeamDriveFieldNameList>] [formatjson]
-gam <UserTypeEntity> show teamdrives [matchname <RegularExpression>] (role <TeamDriveACLRole>)*
+gam <UserTypeEntity> info teamdrive <TeamDriveEntity>
+        [fields <TeamDriveFieldNameList>] [formatjson]
+gam <UserTypeEntity> show teamdriveinfo <TeamDriveEntity>
+        [fields <TeamDriveFieldNameList>] [formatjson]
+gam <UserTypeEntity> show teamdrives
+        [matchname <RegularExpression>] (role <TeamDriveACLRole>)*
         [fields <TeamDriveFieldNameList>] [formatjson]
 ```
 By default, Gam displays all Teams Drives accessible by the user.
@@ -92,7 +100,8 @@ By default, Gam displays all Teams Drives accessible by the user.
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam <UserTypeEntity> print teamdrives [matchname <RegularExpression>] (role <TeamDriveACLRole>)* [todrive <ToDriveAttribute>*]
+gam <UserTypeEntity> print teamdrives [todrive <ToDriveAttribute>*]
+        [matchname <RegularExpression>] (role <TeamDriveACLRole>)*
         [fields <TeamDriveFieldNameList>] [formatjson] [quotechar <Character>]
 ```
 By default, Gam displays all Teams Drives accessible by the user.
@@ -111,37 +120,25 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Manage Team Drive access
 These commands must be issued by a user with Team Drive permission role organizer.
 ```
-gam <UserTypeEntity> add drivefileacl <DriveFileEntity> anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>)
-	(role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])] [expires|expiration <Time>] [sendemail] [emailmessage <String>] [showtitles]
+gam <UserTypeEntity> add drivefileacl <DriveFileEntity>
+        anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>)
+	(role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])]
+        [expires|expiration <Time>] [sendemail] [emailmessage <String>] [showtitles]
 gam <UserTypeEntity> update drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
-	(role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])] [expires|expiration <Time>] [removeexpiration [<Boolean>]] [showtitles]
-gam <UserTypeEntity> delete drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail> [showtitles]
-gam <UserTypeEntity> add permissions <DriveFileEntity> <DriveFilePermissionEntity> [expires|expiration <Time>] [sendemail] [emailmessage <String>]
+	(role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])]
+        [expires|expiration <Time>] [removeexpiration [<Boolean>]] [showtitles]
+gam <UserTypeEntity> delete drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
+        [showtitles]
+gam <UserTypeEntity> add permissions <DriveFileEntity> <DriveFilePermissionEntity>
+        [expires|expiration <Time>] [sendemail] [emailmessage <String>]
 gam <UserTypeEntity> delete permissions <DriveFileEntity> <DriveFilePermissionIDEntity>
-```
-### Examples
-Formatting of commands from [Manage Team Drive Access](https://github.com/taers232c/GAMADV-XTD3/wiki/Domain-Administrator-Team-Drives#manage-team-drive-access) is used in some examples here.
-First, get the permissions on the Shared drive with a command like
-```
-gam print drivefileacls 0ADjoeAB1cdedUk9PVA oneitemperrow
-```
-Remove a user from a Shared drive if you know the shared drive id and the email of the user
-```
-gam delete permissions 0ADjoeAB1cdedUk9PVA user@domain.com
-```
-Remove a user if you know the shared drive id and the permission id
-```
-gam delete permissions 0ADjoeAB1cdedUk9PVA 13655127123357456583
-```
-Often, membership to the Shared drive is only via Group membership. In this case, remove a user that has membership via a group with
-```
-gam update group group@domain.com delete user@domain.com
 ```
 ## Display Team Drive access
 These commands must be issued by a user with Team Drive permission role organizer.
 ```
 gam <UserTypeEntity> show drivefileacl <DriveFileEntity> [adminaccess|asadmin] [showtitles] (orderby <DriveFileOrderByFieldName> [ascending|descending])*
-gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttribute>*] [oneitemperrow] [showtitles] (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttribute>*]
+        [oneitemperrow] [showtitles] (orderby <DriveFileOrderByFieldName> [ascending|descending])*
 ```
 ## Delete empty folders on a Team Drive
 ```
