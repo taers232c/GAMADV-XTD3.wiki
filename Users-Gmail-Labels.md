@@ -81,7 +81,8 @@ gam <UserTypeEntity> delete|del label|labels <LabelName>|regex:<RegularExpressio
 ## Display labels
 ```
 gam <UserTypeEntity> show labels|label
-        [onlyuser [<Boolean>]] [showcounts [<Boolean>]] [nested [<Boolean>]] [display allfields|basename|fullname]
+        [onlyuser [<Boolean>]] [showcounts [<Boolean>]]
+        [nested [<Boolean>]] [display allfields|basename|fullname]
 gam <UserTypeEntity> print labels|label [todrive <ToDriveAttribute>*]
         [onlyuser [<Boolean>]] [showcounts [<Boolean>]]
 
