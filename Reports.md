@@ -87,8 +87,10 @@ Customer reports are generaly available up to two days before the current date.
 <CustomerServiceNameList> ::= "<CustomerServiceName>(,<CustomerServiceName>)*"
 
 gam report <customers|customer|domain> [todrive <ToDriveAttributes>*]
-        [(date <Date>)|(range <Date> <Date>)] [nodatechange | (fulldatarequired all|<CustomerServiceNameList>)]
-        [(fields|parameters <String>)|(services <CustomerServiceNameList>)] [noauthorizedapps]
+        [(date <Date>)|(range <Date> <Date>)]
+        [nodatechange|(fulldatarequired all|<CustomerServiceNameList>)]
+        [(fields|parameters <String>)|(services <CustomerServiceNameList>)]
+        [noauthorizedapps]
 ```
 Specify the report date.
 * `date <Date>` - A single date; there is one API call
@@ -148,7 +150,8 @@ User reports are generaly available up to 14 days before the current date.
 
 gam report <users|user> [todrive <ToDriveAttributes>*]
         [(user all|<UserItem>)|(orgunit|org|ou <OrgUnitPath>)|(select <UserTypeEntity>)]
-        [(date <Date>)|(range <Date> <Date>)] [nodatechange | (fulldatarequired all|<UserServiceNameList>)]
+        [(date <Date>)|(range <Date> <Date>)]
+        [nodatechange|(fulldatarequired all|<UserServiceNameList>)]
         [filtertime.* <Time>] [filter|filters <String>]
         [(fields|parameters <String>)|(services <UserServiceNameList>)]
         [aggregatebydate [Boolean]]
