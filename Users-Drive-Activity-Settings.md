@@ -72,9 +72,11 @@ Drive Activity API v1 will be deprecated in December 2019.
 GAMADV-XTD can do local filtering when Drive Activity API v1 is used.
 ```
 gam <UserTypeEntity> print|show driveactivity [v2] [todrive <ToDriveAttributes>*]
-        [(fileid <DriveFileID>) | (folderid <DriveFolderID>) |
-         (drivefilename <DriveFileName>) | (drivefoldername <DriveFolderName>) | (query <QueryDriveFile>)]
-        [start|starttime <Date>|<Time>] [end|endtime <Date>|<Time>] [action|actions [not] <DriveActivityActionList>]
+        [(fileid <DriveFileID>)|(folderid <DriveFolderID>)|
+         (drivefilename <DriveFileName>)|(drivefoldername <DriveFolderName>)|
+         (query <QueryDriveFile>)]
+        [start|starttime <Date>|<Time>] [end|endtime <Date>|<Time>]
+        [action|actions [not] <DriveActivityActionList>]
         [formatjson] [quotechar <Character>]
 ```
 By default, Drive Activity API v1 is used; the `v2` option selects Drive Activity API v2.
@@ -107,8 +109,12 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 
 ## Display drive settings
 ```
-gam <UserTypeEntity> print drivesettings [todrive <ToDriveAttribute>*] [allfields|<DriveSettingsFieldName>*|(fields <DriveSettingsFieldNameList>)] [delimiter <Character>]
-gam <UserTypeEntity> show drivesettings [allfields|<DriveSettingsFieldName>*|(fields <DriveSettingsFieldNameList>)] [delimiter <Character>]
+gam <UserTypeEntity> print drivesettings [todrive <ToDriveAttribute>*]
+        [allfields|<DriveSettingsFieldName>*|(fields <DriveSettingsFieldNameList>)]
+        [delimiter <Character>]
+gam <UserTypeEntity> show drivesettings
+        [allfields|<DriveSettingsFieldName>*|(fields <DriveSettingsFieldNameList>)]
+        [delimiter <Character>]
 ```
 If no fields are selected, these fields will be displayed:
     `name,appInstalled,largestChangeId,limit,maxUploadSize,permissionId,rootFolderId,usage,usageInDrive,usageInDriveTrash`
