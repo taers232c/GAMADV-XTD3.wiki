@@ -17,7 +17,8 @@
 <PrintJobIDList> ::= "<PrintJobID>(,<PrintJobID>)*"
 <PrintJobEntity> ::= <PrintJobIDList> | <FileSelector> | <CSVkmdSelector>
 
-<QueryPrintJob> ::= <String> See: https://developers.google.com/cloud-print/docs/appInterfaces#parameters_3
+<QueryPrintJob> ::= <String>
+        See: https://developers.google.com/cloud-print/docs/appInterfaces#parameters_3
 <QueryPrintJobList> ::= "<QueryPrintJob>(,<QueryPrintJob>)*"
 <PrintJobAge> ::= <Number>(m|h|d|w)
 <PrintJobOrderByFieldName> ::=
@@ -34,7 +35,8 @@ gam printjob|printjobs <PrintJobEntity> resubmit <PrinterID>
 ## Download print jobs
 ```
 gam printjob|printjobs <PrinterID>|any fetch
-        [(query <QueryPrintJob>)|(queries <QueryPrintJobList>)] [olderthan|newerthan <PrintJobAge>] [status <PrintJobStatus>]
+        [(query <QueryPrintJob>)|(queries <QueryPrintJobList>)]
+        [olderthan|newerthan <PrintJobAge>] [status <PrintJobStatus>]
         [orderby <PrintJobOrderByFieldName> [ascending|descending]]
         [owner|user <EmailAddress>]
         [limit <Number>] [drivedir|(targetfolder <FilePath>)]
@@ -42,7 +44,8 @@ gam printjob|printjobs <PrinterID>|any fetch
 ## Display print jobs
 ```
 gam print printjob|printjobs [todrive <ToDriveAttribute>*] [printer|printerid <PrinterID>]
-        [(query <QueryPrintJob>)|(queries <QueryPrintJobList>)] [olderthan|newerthan <PrintJobAge>] [status <PrintJobStatus>]
+        [(query <QueryPrintJob>)|(queries <QueryPrintJobList>)]
+        [olderthan|newerthan <PrintJobAge>] [status <PrintJobStatus>]
         [orderby <PrintJobOrderByFieldName> [ascending|descending]]
         [owner|user <EmailAddress>]
         [limit <Number>] [delimiter <Character>]
