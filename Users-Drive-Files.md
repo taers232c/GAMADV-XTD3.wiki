@@ -177,7 +177,8 @@
         trashinguser.permissionid|
         trashinguser.photolink|
         trashinguser.picture
-
+```
+```
 <DriveFieldName> ::=
         alternatelink|
         appdatacontents|
@@ -432,18 +433,15 @@ gam <UserTypeEntity> print filepath <DriveFileEntity> [todrive <ToDriveAttribute
 ### Team Drive extensions
 To display information about Team Drives and Team Drive files, `<DriveFileEntity>` is extended:
 ```
-    <TeamDriveIDEntity> ::= (teamdriveid <DriveFileItem>) | (teamdriveid:<DriveFileItem>)
-    <TeamDriveNameEntity> ::= (teamdrive <TeamDriveName>) | (teamdrive:<TeamDriveName>)
-    <TeamDriveFileNameEntity> ::= (teamdrivefilename <DriveFileName>) | (teamdrivefilename:<DriveFileName>)
-    <TeamDriveFileQueryEntity> ::= (teamdrivequery <QueryDriveFile>) | (teamdrivequery:<QueryDriveFile>)
+    <TeamDriveIDEntity> ::= (teamdriveid <DriveFileItem>)|(teamdriveid:<DriveFileItem>)
+    <TeamDriveNameEntity> ::= (teamdrive <TeamDriveName>)|(teamdrive:<TeamDriveName>)
+    <TeamDriveFileNameEntity> ::= (teamdrivefilename <DriveFileName>)|(teamdrivefilename:<DriveFileName>)
+    <TeamDriveFileQueryEntity> ::= (teamdrivequery <QueryDriveFile>)|(teamdrivequery:<QueryDriveFile>)
     <DriveFileEntity> ::=
         <TeamDriveIDEntity> |
         <TeamDriveNameEntity> |
         <TeamDriveFileNameEntity>|
         <TeamDriveFileQueryEntity>
-    gam <UserTypeEntity> show fileinfo <DriveFileEntity> [filepath] [allfields|<DriveFieldName>*|(fields <DriveFiledNameList>)]
-    gam <UserTypeEntity> show filerevisions <DriveFileEntity>
-    gam <UserTypeEntity> show filepath <DriveFileEntity>
 ```
 
 ## Permission matches
@@ -588,9 +586,6 @@ To display a file tree for a Team Drive, `select <DriveFileEntity>` is extended:
         <TeamDriveIDEntity> |
         <TeamDriveNameEntity> |
         <TeamDriveFileNameEntity>
-
-    gam <UserTypeEntity> show filetree [anyowner|(showownedby any|me|others)]
-        [select <DriveFileEntity>|orphans] [depth <Number>] (orderby <DriveOrderByFieldName> [ascending|descending])*
 ```
 ### Examples
 Show full file tree including the file id and mimetype:
@@ -734,11 +729,6 @@ To display a file list for a Team Drive, `select <DriveFileEntity>` is extended:
         <TeamDriveNameEntity> |
         <TeamDriveFileNameEntity> |
         <TeamDriveFileQueryEntity>
-
-    gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*] [corpora <CorporaAttribute>] [anyowner|(showownedby any|me|others)]
-        [query <QueryDriveFile>] [fullquery <QueryDriveFile>]
-        [select <DriveFileEntity>|orphans] [depth <Number>] (orderby <DriveOrderByFieldName> [ascending|descending])*
-        [filepath] [allfields|<DriveFieldName>*|(fields <DriveFiledNameList>)] [delimiter <String>]
 ```
 * `corpora alldrives|allteamdrives` - Lists files on Team Drives and files owned by or shared to the user.
 * `corpora domain` - Lists files shared to the user's domain.
