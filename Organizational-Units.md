@@ -55,10 +55,14 @@ See: [List Items](List-Items)
 ## Manage organizational units
 Create, update and delete organization units.
 ```
-gam create org|ou <OrgUnitPath> [description <String>] [parent <OrgUnitItem>] [inherit|noinherit|(blockinheritance <Boolean>)] [buildpath]
-gam update org|ou <OrgUnitPath> [name <String>] [description <String>] [parent <OrgUnitItem>] [inherit|noinherit|(blockinheritance <Boolean>)]
+gam create org|ou <OrgUnitPath> [description <String>]
+        [parent <OrgUnitItem>] [inherit|noinherit|(blockinheritance <Boolean>)]
+        [buildpath]
+gam update org|ou <OrgUnitPath> [name <String>] [description <String>]
+        [parent <OrgUnitItem>] [inherit|noinherit|(blockinheritance <Boolean>)]
 gam delete org|ou <OrgUnitPath>
-gam update orgs|ous <OrgUnitEntity> [name <String>] [description <String>] [parent <OrgUnitItem>] [inherit|noinherit|(blockinheritance <Boolean>)]
+gam update orgs|ous <OrgUnitEntity> [name <String>] [description <String>]
+        [parent <OrgUnitItem>] [inherit|noinherit|(blockinheritance <Boolean>)]
 gam delete orgs|ous <OrgUnitEntity>
 ```
 
@@ -91,8 +95,10 @@ When adding ChromeOS devices to an OU, Gam uses a batch method to speed up proce
 
 For `<CrOSTypeEntity>`, see: [Collections of ChromeOS Devices](Collections-of-ChromeOS-Devices)
 ```
-gam update org|ou <OrgUnitPath> add|move <CrOSTypeEntity> [quickcrosmove [<Boolean>]]
-gam update orgs|ous <OrgUnitEntity> add|move <CrOSTypeEntity> [quickcrosmove [<Boolean>]]
+gam update org|ou <OrgUnitPath> add|move <CrOSTypeEntity>
+        [quickcrosmove [<Boolean>]]
+gam update orgs|ous <OrgUnitEntity> add|move <CrOSTypeEntity>
+        [quickcrosmove [<Boolean>]]
 ```
 Google has introduced a new, faster batch method for moving CrOS devices to a new OU. The `quickcrosmove` option controls which method Gam uses.
 * `quickcrosmove not specified` - use previous batch method
@@ -110,8 +116,10 @@ When adding ChromeOS devices to an OU, Gam uses a batch method to speed up proce
 
 For `<CrOSTypeEntity>`, see: [Collections of ChromeOS Devices](Collections-of-ChromeOS-Devices)
 ```
-gam update org|ou <OrgUnitItem> sync <CrOSTypeEntity> [removetoou <OrgUnitItem>] [quickcrosmove [<Boolean>]]
-gam update orgs|ous <OrgUnitEntity> sync <CrOSTypeEntity> [removetoou <OrgUnitItem>] [quickcrosmove [<Boolean>]]
+gam update org|ou <OrgUnitItem> sync <CrOSTypeEntity> [removetoou <OrgUnitItem>]
+        [quickcrosmove [<Boolean>]]
+gam update orgs|ous <OrgUnitEntity> sync <CrOSTypeEntity> [removetoou <OrgUnitItem>]
+        [quickcrosmove [<Boolean>]]
 ```
 * CrOS devices in the `OU` but not in `<CrOSTypeEntity>` will be moved to `OU` / or the `OU` specified in removetoou <OrgUnitItem>
 * CrOS devices in `<CrOSTypeEntity>` but not in the `OU` are moved to the `OU`
@@ -147,8 +155,10 @@ By default, all users of the org units are displayed:
 ## Print organizational units
 This command displays information in CSV format.
 ```
-gam print orgs|ous [todrive <ToDriveAttribute>*] [showparent] [toplevelonly] [fromparent <OrgUnitItem>]
-        [allfields|<OrgUnitFieldName>*|(fields <OrgUnitFieldNameList>)] [convertcrnl] [batchsuborgs [<Boolean>]]
+gam print orgs|ous [todrive <ToDriveAttribute>*]
+        [showparent] [toplevelonly] [fromparent <OrgUnitItem>]
+        [allfields|<OrgUnitFieldName>*|(fields <OrgUnitFieldNameList>)]
+        [convertcrnl] [batchsuborgs [<Boolean>]]
         [mincroscount <Number>] [maxcroscount <Number>]
         [minusercount <Number>] [maxusercount <Number>]
 ```
