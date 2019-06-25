@@ -77,7 +77,8 @@ gam delete mobile <MobileEntity>
 ## Display mobile devices
 ```
 gam info mobile <MobileEntity>
-        [basic|full|allfields] <MobileFieldName>* [fields <MobileFieldNameList>] [formatjson]
+        [basic|full|allfields] <MobileFieldName>* [fields <MobileFieldNameList>]
+        [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -88,7 +89,8 @@ gam print mobile [todrive <ToDriveAttribute>*]
         [(query <QueryMobile>)|(queries <QueryMobileList>)]
         [orderby <MobileOrderByFieldName> [ascending|descending]]
         [basic|full|allfields] <MobileFieldName>* [fields <MobileFieldNameList>]
-        [delimiter <Character>] [appslimit <Number>] [listlimit <Number>] [formatjson] [quotechar <Character>]
+        [delimiter <Character>] [appslimit <Number>] [listlimit <Number>]
+        [formatjson] [quotechar <Character>]
 ```
 The `email`, `name` and `otheraccountsinfo` fields can have multiple values; the `listlimit` argument controls how these fields are displayed.
 * `listlimit -1` - print no values for the field
