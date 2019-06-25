@@ -39,8 +39,10 @@ gam audit export watch <EmailAddress> <RequestID>
 ```
 ## Manage email monitoring
 ```
-gam audit monitor create <EmailAddress> <DestEmailAddress> [begin <DateTime>] [end <DateTime>]
-        [incoming_headers] [outgoing_headers] [nochats] [nodrafts] [chat_headers] [draft_headers]
+gam audit monitor create <EmailAddress> <DestEmailAddress>
+        [begin <DateTime>] [end <DateTime>]
+        [incoming_headers] [outgoing_headers]
+        [nochats] [nodrafts] [chat_headers] [draft_headers]
 gam audit monitor delete <EmailAddress> <DestEmailAddress>
 gam audit monitor list <EmailAddress>
 ```
