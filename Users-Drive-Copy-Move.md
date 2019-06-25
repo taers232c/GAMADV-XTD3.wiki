@@ -41,7 +41,8 @@
 ```
 ## Copy files and folders
 ```
-gam <UserTypeEntity> copy drivefile <DriveFileEntity> [newfilename <DriveFileName>] [summary [<Boolean>]]
+gam <UserTypeEntity> copy drivefile <DriveFileEntity> [newfilename <DriveFileName>]
+        [summary [<Boolean>]]
         <DriveFileCopyAttribute>* [mergewithparent [<Boolean>]] [recursive [depth <Number>]]
         [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
         [duplicatefolders merge|duplicatename|uniquename|skip]
@@ -135,7 +136,8 @@ Use the `summary` option to get a two-line summary of the actions performed.
 
 ## Move files and folders
 ```
-gam <UserTypeEntity> move drivefile <DriveFileEntity> [newfilename <DriveFileName>] [summary [<Boolean>]]
+gam <UserTypeEntity> move drivefile <DriveFileEntity> [newfilename <DriveFileName>]
+        [summary [<Boolean>]]
         <DriveFileMoveAttribute>* [mergewithparent|mergewithparentretain [<Boolean>]]
         [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
         [duplicatefolders merge|duplicatename|uniquename|skip]
