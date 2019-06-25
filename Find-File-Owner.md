@@ -17,13 +17,15 @@ These commands use the Reports API audit activity and may not find the owner if 
 If you specify a `<DriveFileID>`, there will be at most one line of output. If you specify a `<DriveFileName>`, there will be
 one line of output for each distinct file with that name.
 ```
-gam show ownership <DriveFileID>|(drivefilename <DriveFileName>) [formatjson]
+gam show ownership <DriveFileID>|(drivefilename <DriveFileName>)
+        [formatjson]
 ```
 By default, Gam displays the information as a list of keys and values.
 * `formatjson` - Display the output in JSON notation
 
 ```
-gam print ownership <DriveFileID>|(drivefilename <DriveFileName>) [todrive <ToDriveAttribute>*] [formatjson] [quotechar <Character>]
+gam print ownership <DriveFileID>|(drivefilename <DriveFileName>) [todrive <ToDriveAttribute>*]
+        [formatjson] [quotechar <Character>]
 ```
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format.
 * `formatjson` - Display the fields in JSON format.
