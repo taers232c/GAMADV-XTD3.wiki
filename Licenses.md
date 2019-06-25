@@ -60,7 +60,9 @@ By default, license counts are displayed for all Google products; use these opti
 
 ## Display licenses
 ```
-gam print licenses [todrive <ToDriveAttributes>*] [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)|allskus|gsuite] [countsonly]
+gam print licenses [todrive <ToDriveAttributes>*]
+        [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)|allskus|gsuite]
+        [countsonly]
 ```
 By default, licenses are displayed for all Google products; use these options to select which producte/SKU licenses to display:
 * `products|product <ProductIDList>` - Select specific products
