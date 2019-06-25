@@ -125,10 +125,10 @@
 
 <MessageID> ::= <String>
 <MessageIDList> ::= "<MessageID>(,<MessageID>)*"
-<MessageIDEntity> ::= <MessageIDList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+<MessageIDEntity> ::= <MessageIDList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <ThreadID> ::= <String>
 <ThreadIDList> ::= "<ThreadID>(,<ThreadID>)*"
-<ThreadIDEntity> ::= <ThreadIDList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+<ThreadIDEntity> ::= <ThreadIDList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 ```
 ## Draft Import Insert messages
 Add a draft message to a user's mailbox.
@@ -141,7 +141,8 @@ gam <UserTypeEntity> draft message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <Str
 ```
 Import a message into a user's mailbox, with standard email delivery scanning and classification similar to receiving via SMTP.
 ```
-gam <UserTypeEntity> import message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)* (addlabel <LabelName>)*
+gam <UserTypeEntity> import message (<SMTPDateHeader> <Time>)*
+        (<SMTPHeader> <String>)* (header <String> <String>)* (addlabel <LabelName>)*
         (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
         (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <Charset>])*
@@ -149,7 +150,8 @@ gam <UserTypeEntity> import message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <St
 ```
 Insert a message into a user's mailbox similar to IMAP APPEND, bypassing most scanning and classification.
 ```
-gam <UserTypeEntity> insert message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)* (addlabel <LabelName>)*
+gam <UserTypeEntity> insert message (<SMTPDateHeader> <Time>)*
+        (<SMTPHeader> <String>)* (header <String> <String>)* (addlabel <LabelName>)*
         (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
         (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <Charset>])*
@@ -172,13 +174,25 @@ The arguments `deleted`, `nevermarkspam` and `processforcalendar` all default to
 
 ## Manage messages/threads
 ```
-gam <UserTypeEntity> archive messages <GroupItem> (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+ [quick|notquick] [doit] [max_to_archive <Number>])|(ids <MessageIDEntity>)
-gam <UserTypeEntity> delete messages|threads (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+ [quick|notquick] [doit] [max_to_delete <Number>])|(ids <MessageIDEntity>)
-gam <UserTypeEntity> modify messages|threads (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+ [quick|notquick] [doit] [max_to_modify <Number>])|(ids <MessageIDEntity>)
+gam <UserTypeEntity> archive messages <GroupItem>
+        (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+
+         [quick|notquick] [doit] [max_to_archive <Number>])|(ids <MessageIDEntity>)
+gam <UserTypeEntity> delete messages|threads
+        (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+
+         [quick|notquick] [doit] [max_to_delete <Number>])|(ids <MessageIDEntity>)
+gam <UserTypeEntity> modify messages|threads
+        (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+
+         [quick|notquick] [doit] [max_to_modify <Number>])|(ids <MessageIDEntity>)
         (addlabel <LabelName>)* (removelabel <LabelName>)*
-gam <UserTypeEntity> spam messages|threads (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+ [quick|notquick] [doit] [max_to_spam <Number>])|(ids <MessageIDEntity>)
-gam <UserTypeEntity> trash messages|threads (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+ [quick|notquick] [doit] [max_to_trash <Number>])|(ids <MessageIDEntity>)
-gam <UserTypeEntity> untrash messages|threads (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+ [quick|notquick] [doit] [max_to_untrash <Number>])|(ids <MessageIDEntity>)
+gam <UserTypeEntity> spam messages|threads
+        (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+
+         [quick|notquick] [doit] [max_to_spam <Number>])|(ids <MessageIDEntity>)
+gam <UserTypeEntity> trash messages|threads
+        (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+
+         [quick|notquick] [doit] [max_to_trash <Number>])|(ids <MessageIDEntity>)
+gam <UserTypeEntity> untrash messages|threads
+        (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+
+         [quick|notquick] [doit] [max_to_untrash <Number>])|(ids <MessageIDEntity>)
 ```
 ### Manage a specific set of messages
 * `ids <MessageIDEntity>` - A list of message ids
@@ -193,10 +207,18 @@ To speed up fetching, specify `quick` and only `max_to_process` of the matching 
 
 ## Display messages/threads
 ```
-gam <UserTypeEntity> show messages|threads (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])* [quick|notquick] [max_to_show <Number>] [includespamtrash])|(ids <MessageIDEntity>)
-        [countsonly] [headers all|<SMTPHeaderList>] [showlabels] [showbody] [showsize] [showsnippet] [showattachments [attachmentnamepattern <RegularExpression>]]
-gam <UserTypeEntity> print messages|threads (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])* [quick|notquick] [max_to_print <Number>] [includespamtrash])|(ids <MessageIDEntity>)
-        [countsonly] [headers all|<SMTPHeaderList>] [showlabels] [showbody] [showsize] [showsnippet] [convertcrnl] [delimiter <Character>] [todrive <ToDriveAttribute>*]
+gam <UserTypeEntity> show messages|threads
+        (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])*
+         [quick|notquick] [max_to_show <Number>] [includespamtrash])|(ids <MessageIDEntity>)
+        [countsonly] [headers all|<SMTPHeaderList>]
+        [showlabels] [showbody] [showsize] [showsnippet]
+        [showattachments [attachmentnamepattern <RegularExpression>]]
+gam <UserTypeEntity> print messages|threads [todrive <ToDriveAttribute>*]
+        (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])*
+         [quick|notquick] [max_to_print <Number>] [includespamtrash])|(ids <MessageIDEntity>)
+        [countsonly] [headers all|<SMTPHeaderList>]
+        [showlabels] [showbody] [showsize] [showsnippet]
+        [convertcrnl] [delimiter <Character>]
 ```
 ### Display all messages
 By default, Gam displays all messages.
