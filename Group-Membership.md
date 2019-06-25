@@ -22,8 +22,9 @@
 <UniqueID> ::= uid:<String>
 <GroupItem> ::= <EmailAddress>|<UniqueID>|<String>
 <GroupList> ::= "<GroupItem>(,<GroupItem>)*"
-<GroupEntity> ::= <GroupList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
-<QueryGroup> ::= <String> See: https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
+<GroupEntity> ::= <GroupList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
+<QueryGroup> ::= <String>
+        See: https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
 
 <MembersFieldName> ::=
         email|useremail|
@@ -37,8 +38,10 @@
 ```
 ## Add members to a group
 ```
-gam update group|groups <GroupEntity> create|add [owner|manager|member] [usersonly|groupsonly] [notsuspended|suspended]
-        [[delivery] allmail|abridged|daily|digest|none|nomail|disabled] [preview] <UserTypeEntity>
+gam update group|groups <GroupEntity> create|add [owner|manager|member]
+        [usersonly|groupsonly] [notsuspended|suspended]
+        [[delivery] allmail|abridged|daily|digest|none|nomail|disabled]
+        [preview] <UserTypeEntity>
 ```
 When `<UserTypeEntity>` specifies a group or groups:
 * `usersonly` - Only the user members from the specified groups are added
@@ -67,7 +70,9 @@ gam config batch_size 20 inter_batch_wait 1 update group testgroup@domain.com ad
 ```
 ## Delete members from a group
 ```
-gam update group|groups <GroupEntity> delete|remove [owner|manager|member] [usersonly|groupsonly] [preview] <UserTypeEntity>
+gam update group|groups <GroupEntity> delete|remove [owner|manager|member]
+        [usersonly|groupsonly]
+        [preview] <UserTypeEntity>
 ```
 `owner|manager|member` is ignored, deletions take place regardless of role.
 
@@ -88,8 +93,10 @@ gam config batch_size 20 inter_batch_wait 2 update group testgroup@domain.com de
 ## Synchronize members in a group
 A synchronize operation gets the current membership for a group and does adds and deletes as necessary to make it match `<UserTypeEntity>`.
 ```
-gam update group|groups <GroupEntity> sync [owner|manager|member] [usersonly|groupsonly] [addonly|removeonly] [notsuspended|suspended]
-        [[delivery] allmail|abridged|daily|digest|none|nomail|disabled] [preview] <UserTypeEntity>
+gam update group|groups <GroupEntity> sync [owner|manager|member]
+        [usersonly|groupsonly] [addonly|removeonly] [notsuspended|suspended]
+        [[delivery] allmail|abridged|daily|digest|none|nomail|disabled]
+        [preview] <UserTypeEntity>
 ```
 If `owner|manager|member` is not specified, `member` is assumed.
 
@@ -147,7 +154,8 @@ the group members of the group are unaffected.
 
 ## Delete members from a group by role
 ```
-gam update group|groups <GroupEntity> clear [member] [manager] [owner] [notsuspended|suspended]
+gam update group|groups <GroupEntity> clear [member] [manager] [owner]
+        [notsuspended|suspended]
 ```
 If none of `member`, `manager`, or `owner` are specified, `member` is assumed.
 
@@ -165,8 +173,10 @@ gam config batch_size 20 inter_batch_wait 2 update group testgroup@domain.com cl
 ```
 ## Update member roles and delivery options
 ```
-gam update group|groups <GroupEntity> update [owner|manager|member] [usersonly|groupsonly]
-        [[delivery] allmail|abridged|daily|digest|none|nomail|disabled] [preview] [createifnotfound] <UserTypeEntity>
+gam update group|groups <GroupEntity> update [owner|manager|member]
+        [usersonly|groupsonly]
+        [[delivery] allmail|abridged|daily|digest|none|nomail|disabled]
+        [preview] [createifnotfound] <UserTypeEntity>
 ```
 There are two items that can be updated: role and delivery. If neither option is specified,
 the users are updated to members; this is the behavior from previous versions. Otherwise,
@@ -202,10 +212,6 @@ gam redirect stdout ./OwnerUpdates.txt redirect stderr stdout update group csvkm
 ```
 You can also do `create|add`, `delete` and `update` in this manner.
 
-Starting with version 4.82.02, you can combine these three commands into one if desired.
-```
-gam redirect stdout ./GroupUpdates.txt redirect stderr stdout update group csvkmd ./GroupMembers.csv keyfield group subkeyfield role datafield email sync csvdata email
-```
 ## Display member delivery options
 
 At the moment, the Google API does not provide delivery information when you list the members of a group, you must
@@ -219,12 +225,15 @@ gam info member|group-members <UserTypeEntity> <GroupEntity>
 ```
 
 gam print group-members [todrive <ToDriveAttribute>*]
-        [domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|[group|group_ns <GroupItem>]|[select <GroupEntity>]
+        [([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|
+         (group|group_ns|group_susp <GroupItem>)|
+         (select <GroupEntity>)]
         [showownedby <UserItem>]
         [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>]
         [descriptionmatchpattern <RegularExpression>] [notsuspended]
         [members] [managers] [owners] [membernames] <MembersFieldName>*
-        [fields <MembersFieldNameList>] [userfields <UserFieldNameList>] [recursive [noduplicates]] [nogroupemail]
+        [fields <MembersFieldNameList>] [userfields <UserFieldNameList>]
+        [recursive [noduplicates]] [nogroupemail]
         [peoplelookup|(peoplelookupuser <EmailAddress>)]
 ```
 By default, the group membership of all groups in the account are displayed, these options allow selection of subsets of groups:
@@ -232,7 +241,8 @@ By default, the group membership of all groups in the account are displayed, the
 * `member <UserItem>` - Limit display to groups that contain `<UserItem>` as a member; mutually exclusive with `query <QueryGroup>`
 * `query <QueryGroup>` - Limit display to groups that match <QueryGroup>, matching is done at Google; mutually exclusive with `member <UserItem>`
 * `group <GroupItem>` - Limit display to the single group `<GroupItem>`
-* `group_ns <GroupItem>` - Limit display to the single group `<GroupItem>`, do not display suspended members
+* `group_ns <GroupItem>` - Limit display to the single group `<GroupItem>`, display non-suspended members
+* `group_susp <GroupItem>` - Limit display to the single group `<GroupItem>`, display suspended members
 * `select <GroupEntity>` - Limit display to the groups specified in `<GroupEntity>`
 * `showownedby <UserItem>` - Limit display to groups owned by `<UserItem>`
 
@@ -280,7 +290,9 @@ Displaying membership of multiple groups or recursive expansion may result in mu
 ## Display group membership in hierarchical format
 ```
 gam show group-members
-        ([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|[group|group_ns <GroupItem>]|[select <GroupEntity>]
+        [([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|
+         (group|group_ns|group_susp <GroupItem>)|
+         (select <GroupEntity>)]
         [showownedby <UserItem>]
         [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>]
         [descriptionmatchpattern <RegularExpression>] [notsuspended]
@@ -291,7 +303,8 @@ By default, the group membership of all groups in the account are displayed, the
 * `member <UserItem>` - Limit display to groups that contain `<UserItem>` as a member
 * `query <QueryGroup>` - Limit display to groups that match <QueryGroup>, matching is done at Google; mutually exclusive with `member <UserItem>`
 * `group <GroupItem>` - Limit display to the single group `<GroupItem>`
-* `group_ns <GroupItem>` - Limit display to the single group `<GroupItem>`, do not display suspended members
+* `group_ns <GroupItem>` - Limit display to the single group `<GroupItem>`, display non-suspended members
+* `group_susp <GroupItem>` - Limit display to the single group `<GroupItem>`, display suspended members
 * `select <GroupEntity>` - Limit display to the groups specified in `<GroupEntity>`
 * `showownedby <UserItem>` - Limit display to groups owned by `<UserItem>`
 
