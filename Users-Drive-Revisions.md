@@ -20,9 +20,11 @@
 <DriveFileRevisionID> ::= <String>
 <DriveFileRevisionIDList> ::= "<DriveFileRevisionID>(,<DriveFileRevisionID>)*"
 <DriveFileRevisionIDEntity> ::=
-        (<DriveFileRevisionID>) | (id <DriveFileRevisionID>) | (id:<DriveFileRevisionID>) | (ids <DriveFileRevisionIDList>) | (ids:<DriveFileRevisionIDList>) |
-        (first|last|allexceptfirst|allexceptlast <Number>) |
-        (before|after <Time>) | (range <Time> <Time>)
+        (<DriveFileRevisionID>)|
+        (id <DriveFileRevisionID>)|(id:<DriveFileRevisionID>)|
+        (ids <DriveFileRevisionIDList>)|(ids:<DriveFileRevisionIDList>)|
+        (first|last|allexceptfirst|allexceptlast <Number>)|
+        (before|after <Time>)|(range <Time> <Time>)
 
 <RevisionsFieldName> ::=
         filesize|
@@ -53,8 +55,8 @@
 
 ## Delete file revisions
 ```
-gam <UserTypeEntity> delete filerevisions <DriveFileEntity> select <DriveFileRevisionIDEntity> [previewdelete]
-        [showtitles] [doit] [max_to_delete <Number>]
+gam <UserTypeEntity> delete filerevisions <DriveFileEntity> select <DriveFileRevisionIDEntity>
+        [previewdelete] [showtitles] [doit] [max_to_delete <Number>]
 ```
 * `showtitles` - output file title as well as file id in messages; this requires an additional API call per file.
 * `previewdelete` - output revisions to be deleted but do not delete them
@@ -73,10 +75,16 @@ the following adjustments are made:
 
 ## Display file revisions
 ```
-gam <UserTypeEntity> show filerevisions <DriveFileEntity> [select <DriveFileRevisionIDEntity>] [previewdelete]
-        [showtitles] [<RevisionsFieldName>*|(fields <RevisionsFieldNameList>)] (orderby <DriveFileOrderByFieldName> [ascending|descending])*
-gam <UserTypeEntity> print filerevisions <DriveFileEntity> [todrive <ToDriveAttribute>*] [select <DriveFileRevisionIDEntity>] [previewdelete]
-        [showtitles] [oneitemperrow] [<RevisionsFieldName>*|(fields <RevisionsFieldNameList>)] (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+gam <UserTypeEntity> show filerevisions <DriveFileEntity>
+        [select <DriveFileRevisionIDEntity>]
+        [previewdelete] [showtitles]
+        [<RevisionsFieldName>*|(fields <RevisionsFieldNameList>)]
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+gam <UserTypeEntity> print filerevisions <DriveFileEntity> [todrive <ToDriveAttribute>*]
+        [select <DriveFileRevisionIDEntity>]
+        [previewdelete] [showtitles] [oneitemperrow]
+        [<RevisionsFieldName>*|(fields <RevisionsFieldNameList>)]
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])*
 ```
 When `select <DriveFileRevisionIDEntity>` is omitted, all revisions are displayed. When `select <DriveFileRevisionIDEntity>`is specified, `previewdelete` will make the list of revisions displayed match the list that would be processed by `delete filerevisions`.
 
