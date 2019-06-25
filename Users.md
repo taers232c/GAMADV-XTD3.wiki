@@ -191,7 +191,7 @@ For example, you are given a CSV file Users.csv with these headers: email,firstn
 ```
 gam csv Users.csv gam update user ~email firstname ~firstname lastname ~lastname password ~password ou ~ou createifnotfound notify ~altemail
 ```
-The existing users will be updated and the new users will be created; if `notify` is specified, a notification email message is sent as in `Create a user`.
+The existing users will be updated and the new users will be created; if `notify` is specified, a notification email message is sent as in (#create-a-user).
 
 ## Update a user's name
 When updating a user's name, always update both the `firstname/givenname` and the `lastname/familyname` fields. If you only update one of the fields, the other will be cleared.
