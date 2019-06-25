@@ -35,9 +35,12 @@
         themeid
 <TeamDriveFieldNameList> ::= "<TeamDriveFieldName>(,<TeamDriveFieldName>)*"
 
-<TeamDriveIDEntity> ::= (<DriveFileItem>) | (teamdriveid <DriveFileItem>) | (teamdriveid:<DriveFileItem>)
-<TeamDriveNameEntity> ::= (teamdrive <TeamDriveName>) | (teamdrive:<TeamDriveName>)
-<TeamDriveAdminQueryEntity> ::= (teamdriveadminquery <QueryTeamDrive>) | (teamdriveadminquery:<QueryTeamDrive>)
+<TeamDriveIDEntity> ::=
+        <DriveFileItem>|(teamdriveid <DriveFileItem>)|(teamdriveid:<DriveFileItem>)
+<TeamDriveNameEntity> ::=
+        (teamdrive <TeamDriveName>)|(teamdrive:<TeamDriveName>)
+<TeamDriveAdminQueryEntity> ::=
+        (teamdriveadminquery <QueryTeamDrive>)|(teamdriveadminquery:<QueryTeamDrive>)
 
 <TeamDriveEntityAdmin> ::=
         <TeamDriveIDEntity> |
