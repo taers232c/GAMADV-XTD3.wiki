@@ -24,7 +24,7 @@ gam <UserTypeEntity> update photo
 ```
 By default, the user's photo will be uploaded from the current working directory.
 * `drivedir` - The photo will be uploaded from the directory specified by `drive_dir` in gam.cfg
-* `sourcefolder <FilePath> - The photo will be uploaded from `<FilePath>`
+* `sourcefolder <FilePath>` - The photo will be uploaded from `<FilePath>`
 
 By default, the user's photo will be named <UserEmailAddress>.jpg
 * `filename <FileNamePattern>` - The uploaded file name is <FileNamePattern>
@@ -38,7 +38,7 @@ gam <UserTypeEntity> get photo
 ```
 By default, the user's photo will be downloaded into the current working directory.
 * `drivedir` - The photo will be downloaded to the directory specified by `drive_dir` in gam.cfg
-* `targetfolder <FilePath> - The photo will be downloaded to `<FilePath>`
+* `targetfolder <FilePath>` - The photo will be downloaded to `<FilePath>`
 
 By default, the user's photo will be named <UserEmailAddress>.jpg
 * `filename <FileNamePattern>` - The downloaded file name will be <FileNamePattern>
