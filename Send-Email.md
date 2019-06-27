@@ -16,7 +16,7 @@
 ```
 gam sendemail <EmailAddressEntity> [from <UserItem>] [replyto <EmailAddress>]
         [cc <EmailAddressEntity>] [bcc <EmailAddressEntity>] [singlemessage [<Boolean>]]
-        [subject <String>] [message|body <String>|(file <FileName> [charset <CharSet>])]
+        [subject <String>] (message <String>)|(file <FileName> [charset <CharSet>])
         (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
 ```
 By default, emails will be sent from the admin user named in oauth2.txt, override this with the `from <UserItem>` option.
