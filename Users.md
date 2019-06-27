@@ -6,6 +6,7 @@
 - [Create a user](#create-a-user)
 - [Update a user](#update-a-user)
 - [Special case processing for update user](#special-case-processing-for-update-user)
+- [User attribute `replace <Tag> <UserReplacement>` processing](Tag-Replace)
 - [Update a user's name](#update-a-users-name)
 - [Update a user's password](#update-a-users-password)
 - [Update a user's primary email address](#update-a-users-primary-email-address)
@@ -126,6 +127,7 @@
 gam create user <EmailAddress> <UserAttribute>*
         [notify <EmailAddress>] [subject <String>]
             [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
+            (replace <Tag> <UserReplacement>)*
 ```
 You can send a message with account details to an email address when creating a user; this might be the user's secondary email address.
 * `notify <EmailAddress>]` - Specify recipient
@@ -138,6 +140,10 @@ In the subject and message, these strings will be replaced with the specified va
 * `#username#` - portion of user's email address before @
 * `#domain#` - portion of user's email after after @
 * `#password#` - password
+
+You can use `replace <Tag> <UserReplacement>` to provide additional information in the message and subject.
+Note that the only user field values that are available are those specified in the command; in particular,
+`name/fullname` is not available.
 
 If subject is not specified, the following value will be used:
 *    `Welcome to #domain#`
@@ -161,24 +167,30 @@ gam update user <UserItem> <UserAttribute>
             [columndelimiter <Character>] [quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
-        [createifnotfound] [notify <EmailAddress>] [subject <String>]
+        [createifnotfound]
+            [notify <EmailAddress>] [subject <String>]
             [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
+            (replace <Tag> <UserReplacement>)*
 gam update users <UserTypeEntity> <UserAttribute>*
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
         [updateoufromgroup <FileName> [charset <String>]
             [columndelimiter <Character>][quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
-        [createifnotfound] [notify <EmailAddress>] [subject <String>]
+        [createifnotfound]
+            [notify <EmailAddress>] [subject <String>]
             [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
+            (replace <Tag> <UserReplacement>)*
 gam <UserTypeEntity> update users <UserAttribute>*
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
         [updateoufromgroup <FileName> [charset <String>]
             [columndelimiter <Character>] [quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
-        [createifnotfound] [notify <EmailAddress>] [subject <String>]
+        [createifnotfound]
+            [notify <EmailAddress>] [subject <String>]
             [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
+            (replace <Tag> <UserReplacement>)*
 ```
 
 ## Special case processing for update user

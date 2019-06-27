@@ -105,6 +105,26 @@ gam sendemail <EmailAddressEntity> [from <UserItem>] [replyto <EmailAddress>]
 ## User attribute `replace <Tag> <UserReplacement>` processing
 These commands allow simple text replacement in the message/signature as well as substitution of select user attributes.
 ```
+gam create user <EmailAddress> <UserAttribute>*
+        [notify <EmailAddress>] [subject <String>]
+            [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
+            (replace <Tag> <UserReplacement>)*
+gam update user <UserItem> <UserAttribute>
+        [updateprimaryemail <RegularExpression> <EmailReplacement>]
+        [updateoufromgroup <FileName> [charset <String>]
+            [columndelimiter <Character>] [quotechar <Character>]
+            [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
+        [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
+        [createifnotfound] [notify <EmailAddress>] [subject <String>]
+            [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
+            (replace <Tag> <UserReplacement>)*
+
+gam <UserTypeEntity> draft message (<SMTPDateHeader> <Time>)*
+        (<SMTPHeader> <String>)* (header <String> <String>)*
+        (addlabel <LabelName>)* [labels <LabelNameList>]
+        (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
+        (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
+        (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <CharSet>])*
 gam <UserTypeEntity> import message (<SMTPDateHeader> <Time>)*
         (<SMTPHeader> <String>)*
         (header <String> <String>)*

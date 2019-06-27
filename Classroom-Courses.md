@@ -164,15 +164,31 @@ See: [Lists and Collections](Lists-and-Collections)
 The options `name <String>` and `teacher <UserItem>` are required when creating a class.
 ```
 gam create course [id|alias <CourseAlias>] <CourseAttribute>*
-        [copyfrom <CourseID> [announcementstates <CourseAnnouncementStateList>] [workstates <CourseWorkStateList>] [members none|all|students|teachers]]
+        [copyfrom <CourseID>
+            [announcementstates <CourseAnnouncementStateList>]
+            [workstates <CourseWorkStateList>] [markpublishedasdraft [<Boolean>]] [removeduedate [<Boolean>]]
+            [members none|all|students|teachers]]
 
 gam update course <CourseID> <CourseAttribute>+
-        [copyfrom <CourseID> [announcementstates <CourseAnnouncementStateList>] [workstates <CourseWorkStateList>] [members none|all|students|teachers]]
+        [copyfrom <CourseID>
+            [announcementstates <CourseAnnouncementStateList>]
+            [workstates <CourseWorkStateList>] [markpublishedasdraft [<Boolean>]] [removeduedate [<Boolean>]]
+            [members none|all|students|teachers]]
 gam update courses <CourseEntity> <CourseAttribute>+
-        [copyfrom <CourseID> [announcementstates <CourseAnnouncementStateList>] [workstates <CourseWorkStateList>] [members none|all|students|teachers]]
+        [copyfrom <CourseID>
+            [announcementstates <CourseAnnouncementStateList>]
+            [workstates <CourseWorkStateList>] [markpublishedasdraft [<Boolean>]] [removeduedate [<Boolean>]]
+            [members none|all|students|teachers]]
 ```
-`copyfrom <CourseID> [announcementstates <CourseAnnouncementStateList>] [workstates <CourseWorkStateList>] [members none|all|students|teachers]`
-allows copying of course announcements, work and members from one course to another.
+`copyfrom <CourseID>` allows copying of course announcements, work and members from one course to another.
+* `announcementstates <CourseAnnouncementStateList>` - Copy class announcements with the specified states
+* `workstates <CourseWorkStateList>` - Copy class work with the specified states
+    * `markpublishedasdraft false` - Do not relabel published work as draft; this is the default
+    * `markpublishedasdraft|markpublishedasdraft true` - Relabel published work as draft
+    * `removeduedate false` - Do not remove due dates; this is the default
+    * `removeduedate|removeduedate true` - Remove due dates
+* `members none|all|students|teachers`
+
 
 ## Delete courses
 Classes can only be deleted when they are in the ARCHIVED state; to delete a class, you can update its state to ARCHIVED

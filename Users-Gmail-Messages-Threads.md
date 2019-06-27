@@ -133,8 +133,8 @@
 ## Draft Import Insert messages
 Add a draft message to a user's mailbox.
 ```
-gam <UserTypeEntity> draft message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)*
-        (header <String> <String>)*
+gam <UserTypeEntity> draft message (<SMTPDateHeader> <Time>)*
+        (<SMTPHeader> <String>)* (header <String> <String>)*
         (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
         (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <CharSet>])*
@@ -142,7 +142,8 @@ gam <UserTypeEntity> draft message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <Str
 Import a message into a user's mailbox, with standard email delivery scanning and classification similar to receiving via SMTP.
 ```
 gam <UserTypeEntity> import message (<SMTPDateHeader> <Time>)*
-        (<SMTPHeader> <String>)* (header <String> <String>)* (addlabel <LabelName>)*
+        (<SMTPHeader> <String>)* (header <String> <String>)*
+        (addlabel <LabelName>)* [labels <LabelNameList>]
         (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
         (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <Charset>])*
@@ -151,7 +152,8 @@ gam <UserTypeEntity> import message (<SMTPDateHeader> <Time>)*
 Insert a message into a user's mailbox similar to IMAP APPEND, bypassing most scanning and classification.
 ```
 gam <UserTypeEntity> insert message (<SMTPDateHeader> <Time>)*
-        (<SMTPHeader> <String>)* (header <String> <String>)* (addlabel <LabelName>)*
+        (<SMTPHeader> <String>)* (header <String> <String>)*
+        (addlabel <LabelName>)* [labels <LabelNameList>]
         (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
         (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <Charset>])*
