@@ -3,6 +3,7 @@
 - [Collections of ChromeOS Devices](Collections-of-ChromeOS-Devices)
 - [Definitions](#definitions)
 - [Manage ChromeOS devices](#manage-chromeos-devices)
+- [Action ChromeOS devices](#action-chromeos-devices)
 - [Display ChromeOS devices](#display-chromeos-devices)
 - [Download a ChromeOS device file](#download-a-chromeos-device-file)
 - [Print ChromeOS devices](#print-chromeos-devices)
@@ -32,13 +33,6 @@
         (notes <String>)|(updatenotes <String>)|
         (org|ou <OrgUnitPath>)|
         (user <Name>)
-
-<CrOSAction> ::=
-        deprovision_same_model_replace|
-        deprovision_different_model_replace|
-        deprovision_retiring_device|
-        disable|
-        reenable
 
 <CrOSFieldName> ::=
         activetimeranges|timeranges|
@@ -83,10 +77,17 @@
 <CrOSOrderByFieldName> ::=
         lastsync|location|notes|serialnumber|status|supportenddate|user
 ```
+<CrOSAction> ::=
+        deprovision_same_model_replace|
+        deprovision_different_model_replace|
+        deprovision_retiring_device|
+        disable|
+        reenable
+```
 ## Manage ChromeOS devices
 ```
-gam update cros <CrOSEntity> (<CrOSAttribute>+ [quickcrosmove [<Boolean>]])|(action <CrOSAction> [acknowledge_device_touch_requirement])
-gam <CrOSTypeEntity> update (<CrOSAttribute>+ [quickcrosmove [<Boolean>]])|(action <CrOSAction> [acknowledge_device_touch_requirement])
+gam update cros <CrOSEntity> <CrOSAttribute>+ [quickcrosmove [<Boolean>]]
+gam <CrOSTypeEntity> update <CrOSAttribute>+ [quickcrosmove [<Boolean>]]
 ```
 Google has introduced a new, faster method for moving CrOS devices to a new OU. The `quickcrosmove` option controls which method Gam uses.
 * `quickcrosmove not specified` - use individual method
@@ -117,6 +118,15 @@ this command will add a new line of notes to the front of the existing notes:
 ```
 gam csv UpdateCrOS.csv gam update cros ~deviceId updatenotes "~~notes~~\n#notes#"
 ```
+## Action ChromeOS devices
+```
+gam update cros <CrOSEntity> action <CrOSAction> [acknowledge_device_touch_requirement]
+gam <CrOSTypeEntity> update action <CrOSAction> [acknowledge_device_touch_requirement]
+```
+As deprovisioning ChromeOS devices in not reversible, you must enter `acknowledge_device_touch_requirement`
+when `<CrOSAction>` is `deprovision_same_model_replace`, `deprovision_different_model_replace` or
+`deprovision_retiring_device`.
+
 ## Display ChromeOS devices
 ```
 gam info cros <CrOSEntity> [guessaue] [nolists] [listlimit <Number>] [start <Date>] [end <Date>]
