@@ -155,10 +155,10 @@
 <AccessToken> ::= <String>
 <AlertID> ::= <String>
 <ASPID> ::= <String>
+<BuildingID> ::= <String>|id:<String>
 <CalendarACLScope> ::=
         <EmailAddress>|user:<EmailAddress>|group:<EmailAddress>|
         domain:<DomainName>)|domain|default
-<BuildingID> ::= <String>|id:<String>
 <CalendarColorIndex> ::= <Number in range 1-24>
 <CalendarItem> ::= <EmailAddress>|<String>
 <ChatRoom> ::= <String>
@@ -178,6 +178,7 @@
 <CourseState> ::= active|archived|provisioned|declined
 <CourseSubmissionID> ::= <Number>
 <CourseSubmissionState> ::= new|created|turned_in|returned|reclaimed_by_student
+<CourseTopicID> ::= <Number>
 <CourseWorkID> ::= <Number>
 <CourseWorkState> ::= draft|published|deleted
 <CrOSID> ::= <String>

@@ -82,10 +82,11 @@ When the `removeonly` option is specified:
 
 ## Display course membership
 ```
-gam print course-participants [todrive <ToDriveAttribute>*] (course|class <CourseID>)*|([teacher <UserItem>] [student <UserItem>]) [states <CourseStateList>]
+gam print course-participants [todrive <ToDriveAttribute>*]
+        (course|class <CourseID>)*|([teacher <UserItem>] [student <UserItem>]) [states <CourseStateList>]
         [show all|students|teachers] [formatjson] [quotechar <Character>]
 ```
-By default, the `print` command displays participant information about all courses.
+By default, the `print course-participants` command displays participant information about all courses.
 
 To get participant information for a specific set of courses, use the following option; it can be repeated to select multiple courses.
 * `(course|class <CourseID>)*` - Display courses with the specified `<CourseID>`.
