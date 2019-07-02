@@ -30,7 +30,7 @@
 <ContactID> ::= <String>
 <ContactIDList> ::= "<ContactID>(,<ContactID>)*"
 <ContactEntity> ::=
-        <ContactIDList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <ContactIDList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <UserContactSelection> ::=
         [query <QueryContact>] [(selectcontactgroup <ContactGroupItem>)|selectothercontacts]
         [emailmatchpattern <RegularExpression>] [emailmatchtype work|home|other|<String>]
@@ -40,7 +40,7 @@
 <ContactGroupItem> ::= <ContactGroupID>|<ContactGroupName>
 <ContactGroupList> ::= "<ContactGroupItem>(,<ContactGroupItem>)*"
 <ContactGroupEntity> ::=
-        <ContactGroupList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <ContactGroupList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 ```
 ```
 <ContactBasicAttribute> ::=
@@ -70,13 +70,15 @@
 ```
 <ContactMultiAttribute> ::=
         (address work|home|other|<String>
-                ((formatted|unstructured <String>)|(streetaddress <String>)|
-                (pobox <String>)| (neighborhood <String>)|(locality <String>)|
-                (region <String>)|(postalcode <String>)| (country <String>))*
+                (formatted|unstructured <String>)|(streetaddress <String>)|
+                (pobox <String>)|(neighborhood <String>)|(locality <String>)|
+                (region <String>)|(postalcode <String>)|(country <String>)*
                 notprimary|primary)|
-        (calendar work|home|free-busy|<String> <URL> notprimary|primary)|
+        (calendar work|home|free-busy|<String> <URL>
+                notprimary|primary)|
         (contactgroup clear|<ContactGroupItem>)|
-        (email work|home|other|<String> <EmailAddress> notprimary|primary)|
+        (email work|home|other|<String> <EmailAddress>
+                notprimary|primary)|
         (event anniversary|other|<String> <Date>)|
         (externalid account|customer|network|organization|<String> <String>)|
         (hobby <String>)|
@@ -85,15 +87,15 @@
                 notprimary|primary)|
         (jot work|home|other|keywords|user> <String>)|
         (organization work|other|<String> <String>
-                ((location <String>)|(department <String>)|(title <String>)|
-                (jobdescription <String>)| (symbol <String>))*
+                (location <String>)|(department <String>)|(title <String>)|
+                (jobdescription <String>)|(symbol <String>)*
                 notprimary|primary)|
         (phone work|home|other|fax|work_fax|home_fax|other_fax|main|company_main|
-                assistant|mobile|work_mobile| pager|work_pager|car|radio|callback|
+                assistant|mobile|work_mobile|pager|work_pager|car|radio|callback|
                 isdn|telex|tty_tdd|<String> <String>
                 notprimary|primary)|
         (relation spouse|child|mother|father|parent|brother|sister|friend|relative|
-                domestic_partner| manager|assistant|referred_by|partner|<String> <String>)|
+                domestic_partner|manager|assistant|referred_by|partner|<String> <String>)|
         (userdefinedfield <String> <String>)|
         (website home_page|blog|profile|work|home|other|ftp|reservations|
                 app_install_page|<String> <URL> notprimary|primary)

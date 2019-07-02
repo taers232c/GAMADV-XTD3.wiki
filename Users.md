@@ -109,7 +109,7 @@
                 [fulltimeequivalent <Integer>]
                 notprimary|primary)|
         (phone [type assistant|callback|car|company_main|grand_central|home|
-                home_fax|isdn|main| mobile|other|other_fax|pager|radio|telex|tty_tdd|
+                home_fax|isdn|main|mobile|other|other_fax|pager|radio|telex|tty_tdd|
                 work|work_fax|work_mobile|work_pager|(custom <String>)]
                 [value <String>]
                 notprimary|primary)|
@@ -428,7 +428,7 @@ gam print users [todrive <ToDriveAttribute>*]
         [orderby <UserOrderByFieldName> [ascending|descending]]
         [groups] [license|licenses|licence|licences]
         [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
-        [userview] [allfields|basic|full | (<UserFieldName>* | fields <UserFieldNameList>)]
+        [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
         [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>]
         [issuspended <Boolean>]
 ```
@@ -445,14 +445,14 @@ gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
         [orderby <UserOrderByFieldName> [ascending|descending]]
         [groups] [license|licenses|licence|licences]
         [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
-        [userview] [allfields|basic|full | (<UserFieldName>* | fields <UserFieldNameList>)]
+        [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
         [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>]
         [issuspended <Boolean>]
 gam <UserTypeEntity> print users [todrive <ToDriveAttribute>*]
         [orderby <UserOrderByFieldName> [ascending|descending]]
         [groups] [license|licenses|licence|licences]
         [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
-        [userview] [allfields|basic|full | (<UserFieldName>* | fields <UserFieldNameList>)]
+        [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
         [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>]
         [issuspended <Boolean>]
 ```
@@ -481,7 +481,7 @@ By default, the entries in lists of groups and licenses are separated by the `cs
 
 In the output, primaryEmail is the always the first column; these options control the sorting of the remaining columns.
 * `allfields|basic|full` - All other columns are sorted by name.
-* `<UserFieldName>* | fields <UserFieldNameList>` - The columns appear in the order that the fields are specified.
+* `<UserFieldName>*|fields <UserFieldNameList>` - The columns appear in the order that the fields are specified.
 * `sortheaders` - All other columns are sorted by name.
 
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
