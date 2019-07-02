@@ -83,44 +83,68 @@
         (suspended <Boolean>)|
         (<SchemaName>.<FieldName> [multivalued|multivalue|value|multinonempty
                                   [type home|other|work|(custom <String>)]] <String>)
+```
+```
 <UserMultiAttribute> ::=
-        (address clear|(type home|other|work|(custom <String>)
-                        [unstructured|formatted <String>]
-                        [pobox <String>] [extendedaddress <String>] [streetaddress <String>]
-                        [locality <String>] [region <String>] [postalcode <String>]
-                        [country <String>] [countrycode <String>] notprimary|primary))|
-        (otheremail clear|(home|other|work|<String> <String>))|
-        (externalid clear|(account|customer|login_id|network|organization|<String> <String>))|
-        (im clear|(type home|other|work|(custom <String>)
-                  protocol aim|gtalk|icq|jabber|msn|net_meeting|qq|
-                  skype|yahoo|(custom_protocol <String>) <String> [notprimary|primary]))|
-        (keyword clear|(mission|occupation|outlook|(custom <string>) <String>))|
-        (location clear|(type default|desk|<String> area <String>
-                         [building|buildingid <String>] [floor|floorname <String>]
-                         [section|floorsection <String>] [desk|deskcode <String>] endlocation))|
-        (organization clear|([type domain_only|school|unknown|work] [customtype <String>]
-                             [name <String>] [title <String>] [department <String>]
-                             [symbol <String>] [costcenter <String>] [location <String>]
-                             [description <String>] [domain <String>]
-                             [fulltimeequivalent <Integer>] notprimary|primary))|
-        (phone clear|([type assistant|callback|car|company_main|grand_central|home|
-                       home_fax|isdn|main| mobile|other|other_fax|pager|radio|telex|tty_tdd|
-                       work|work_fax|work_mobile|work_pager|(custom <String>)]
-                      [value <String>] notprimary|primary))|
-        (posix clear|(username <String> uid <Integer> gid <Integer> [system|systemid <String>]
-                      [home|homedirectory <String>] [shell <String>]
-                      [gecos <String>] [os|operatingSystemType linux|unspecified|windows]
-                      [primary <Boolean>] endposix))|
-        (relation clear|(admin_assistant|assistant|brother|child|domestic_partner|
-                         dotted-line_manager|exec_assistant|father|friend|manager|mother|
-                         parent|partner|referred_by|relative|sister|spouse|<String> <String>))|
-        (sshkeys clear|(key <String> [expires <Integer>] endssh))|
-        (website clear|(app_install_page|blog|ftp|home|home_page|other|
-                        profile|reservations|resume|work|<String> <URL> [notprimary|primary]))
+        (address type home|other|work|(custom <String>)
+                [unstructured|formatted <String>]
+                [pobox <String>] [extendedaddress <String>] [streetaddress <String>]
+                [locality <String>] [region <String>] [postalcode <String>]
+                [country <String>] [countrycode <String>]
+                notprimary|primary)|
+        (otheremail home|other|work|<String> <String>)|
+        (externalid account|customer|login_id|network|organization|<String> <String>)|
+        (im type home|other|work|(custom <String>)
+                protocol aim|gtalk|icq|jabber|msn|net_meeting|qq|
+                skype|yahoo|(custom_protocol <String>) <String>
+                notprimary|primary)|
+        (keyword mission|occupation|outlook|(custom <string>) <String>)|
+        (location type default|desk|<String> area <String>
+                [building|buildingid <String>] [floor|floorname <String>]
+                [section|floorsection <String>] [desk|deskcode <String>] endlocation)|
+        (organization [type domain_only|school|unknown|work] [customtype <String>]
+                [name <String>] [title <String>] [department <String>]
+                [symbol <String>] [costcenter <String>] [location <String>]
+                [description <String>] [domain <String>]
+                [fulltimeequivalent <Integer>]
+                notprimary|primary)|
+        (phone [type assistant|callback|car|company_main|grand_central|home|
+                home_fax|isdn|main| mobile|other|other_fax|pager|radio|telex|tty_tdd|
+                work|work_fax|work_mobile|work_pager|(custom <String>)]
+                [value <String>]
+                notprimary|primary)|
+        (posix username <String> uid <Integer> gid <Integer> [system|systemid <String>]
+                [home|homedirectory <String>] [shell <String>]
+                [gecos <String>] [os|operatingSystemType linux|unspecified|windows]
+                [primary <Boolean>] endposix)|
+        (relation admin_assistant|assistant|brother|child|domestic_partner|
+                dotted-line_manager|exec_assistant|father|friend|manager|mother|
+                parent|partner|referred_by|relative|sister|spouse|<String> <String>)|
+        (sshkeys key <String> [expires <Integer>] endssh)|
+        (website app_install_page|blog|ftp|home|home_page|other|
+                profile|reservations|resume|work|<String> <URL>
+                notprimary|primary)
+
+<UserClearAttribute> ::=
+        (address clear)|
+        (otheremail clear)|
+        (externalid clear)|
+        (im clear)|
+        (keyword clear)|
+        (location clear)|
+        (organization clear)|
+        (phone clear)|
+        (posix clear)|
+        (relation clear)|
+        (sshkeys clear)|
+        (website clear)
+```
+```
 <UserAttribute> ::=
         (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])|
         <UserBasicAttribute>|
-        <UserMultiAttribute>
+        <UserMultiAttribute>|
+        <UserClearAttribute>
 ```
 ## Create a user
 ```

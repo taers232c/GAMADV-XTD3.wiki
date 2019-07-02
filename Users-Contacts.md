@@ -43,31 +43,15 @@
         <ContactGroupList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 ```
 ```
-<ContactAttribute> ::=
+<ContactBasicAttribute> ::=
         (additionalname|middlename <String>)|
-        (address clear|(work|home|other|<String>
-                        ((formatted|unstructured <String>)|(streetaddress <String>)|
-                         (pobox <String>)| (neighborhood <String>)|(locality <String>)|
-                         (region <String>)|(postalcode <String>)| (country <String>))*
-                         notprimary|primary))|
         (billinginfo <String>)|
         (birthday <Date>)|
-        (calendar clear|(work|home|free-busy|<String> <URL> notprimary|primary))|
-        (contactgroup clear|<ContactGroupItem>)|
         (directoryserver <String>)|
-        (email clear|(work|home|other|<String> <EmailAddress> notprimary|primary))|
-        (event clear|(anniversary|other|<String> <Date>))|
-        (externalid clear|(account|customer|network|organization|<String> <String>))|
         (familyname|lastname <String>)|
         (gender female|male)|
         (givenname|firstname <String>)|
-        (hobby clear|(<String>))|
-        (im clear|(work|home|other|<String>
-                   aim|gtalk|icq|jabber|msn|net_meeting|qq|
-                   skype|yahoo <String> notprimary|primary))|
         (initials <String>)|
-        (jot clear|(work|home|other|keywords|user> <String>))|
-        (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])|
         (language <Language>)|
         (location <String>)|
         (maidenname <String>)|
@@ -76,24 +60,66 @@
         (nickname <String>)|
         (note <String>|(file <FileName> [charset <Charset>]))|
         (occupation <String>)|
-        (organization clear|(work|other|<String> <String>
-                             ((location <String>)|(department <String>)|(title <String>)|
-                              (jobdescription <String>)| (symbol <String>))*
-                              notprimary|primary))|
-        (phone clear|(work|home|other|fax|work_fax|home_fax|other_fax|main|company_main|
-                      assistant|mobile|work_mobile| pager|work_pager|car|radio|callback|
-                      isdn|telex|tty_tdd|<String> <String> notprimary|primary))|
         (prefix <String>)|
         (priority low|normal|high)
-        (relation clear|(spouse|child|mother|father|parent|brother|sister|friend|relative|
-                         domestic_partner| manager|assistant|referred_by|partner|<String> <String>))|
         (sensitivity confidential|normal|personal|private)
         (shortname <String>)|
         (subject <String>)|
-        (suffix <String>)|
-        (userdefinedfield clear|(<String> <String>))|
-        (website clear|(home_page|blog|profile|work|home|other|ftp|reservations|
-                        app_install_page|<String> <URL> notprimary|primary))
+        (suffix <String>)
+```
+```
+<ContactMultiAttribute> ::=
+        (address work|home|other|<String>
+                ((formatted|unstructured <String>)|(streetaddress <String>)|
+                (pobox <String>)| (neighborhood <String>)|(locality <String>)|
+                (region <String>)|(postalcode <String>)| (country <String>))*
+                notprimary|primary)|
+        (calendar work|home|free-busy|<String> <URL> notprimary|primary)|
+        (contactgroup clear|<ContactGroupItem>)|
+        (email work|home|other|<String> <EmailAddress> notprimary|primary)|
+        (event anniversary|other|<String> <Date>)|
+        (externalid account|customer|network|organization|<String> <String>)|
+        (hobby <String>)|
+        (im work|home|other|<String>
+                aim|gtalk|icq|jabber|msn|net_meeting|qq|skype|yahoo <String>
+                notprimary|primary)|
+        (jot work|home|other|keywords|user> <String>)|
+        (organization work|other|<String> <String>
+                ((location <String>)|(department <String>)|(title <String>)|
+                (jobdescription <String>)| (symbol <String>))*
+                notprimary|primary)|
+        (phone work|home|other|fax|work_fax|home_fax|other_fax|main|company_main|
+                assistant|mobile|work_mobile| pager|work_pager|car|radio|callback|
+                isdn|telex|tty_tdd|<String> <String>
+                notprimary|primary)|
+        (relation spouse|child|mother|father|parent|brother|sister|friend|relative|
+                domestic_partner| manager|assistant|referred_by|partner|<String> <String>)|
+        (userdefinedfield <String> <String>)|
+        (website home_page|blog|profile|work|home|other|ftp|reservations|
+                app_install_page|<String> <URL> notprimary|primary)
+
+<ContactClearAttribute> ::=
+        (address clear)|
+        (calendar clear)|
+        (contactgroup clear)|
+        (email clear)|
+        (event clear)|
+        (externalid clear)|
+        (hobby clear)|
+        (im clear)|
+        (jot clear)|
+        (organization clear)|
+        (phone clear)|
+        (relation clear)|
+        (userdefinedfield clear)|
+        (website clear)
+```
+```
+<ContactAttribute> ::=
+        (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])|
+        <ContactBasicAttribute>|
+        <ContactMultiAttribute>|
+        <ContactClearAttribute>
 ```
 ```
 <ContactFieldName> ::=
