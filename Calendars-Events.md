@@ -384,7 +384,8 @@ gam calendar|calendars <CalendarEntity> empty calendartrash
 
 ## Display calendar events
 ```
-gam calendar <CalendarEntity> info events <EventEntity> [maxinstances <Number>] [fields <EventFieldNameList>] [formatjson]
+gam calendar <CalendarEntity> info events <EventEntity> [maxinstances <Number>] [fields <EventFieldNameList>]
+        [formatjson]
 ```
 * `maxinstances -1` - Default, display base event
 * `maxinstances 0` - Display all instances of a recurring event
@@ -393,21 +394,26 @@ gam calendar <CalendarEntity> info events <EventEntity> [maxinstances <Number>] 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam calendar <CalendarEntity> show events <EventEntity> <EventDisplayProperty>* [fields <EventFieldNameList>] [formatjson]
+gam calendar <CalendarEntity> show events <EventEntity> <EventDisplayProperty>* [fields <EventFieldNameList>]
+        [countsonly] [formatjson]
 ```
 Any `<EventSelectProperty>` options must precede all other options.
 
 `<EventDisplayProperty> orderby starttime` is only valid with `<EventSelectProperty> singleevents`.
+
+By default, Gam displays event details, use `countsonly` to display only the number of events.
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam calendar <CalendarEntity> print events <EventEntity> <EventDisplayProperty>* [fields <EventFieldNameList>]
-         [formatjson] [quotechar <Character>] [todrive <ToDriveAttribute>*]
+         [countsonly] [formatjson] [quotechar <Character>] [todrive <ToDriveAttribute>*]
 ```
 Any `<EventSelectProperty>` options must precede all other options.
 
 `<EventDisplayProperty> orderby starttime` is only valid with `<EventSelectProperty> singleevents`.
+
+By default, Gam displays event details, use `countsonly` to display only the number of events.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
