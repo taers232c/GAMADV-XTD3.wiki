@@ -105,13 +105,23 @@ There are six row value filter types:
 * `notregex:<RegularExpression>` - Used on fields with text; field value must not match `<RegularExpression>`
 
 ### Examples
-You want o list of groups with 100 or more direct members.
+You want a list of groups with 100 or more direct members.
 ```
 gam config csv_output_row_filter "'directMembersCount:count>100'" print groups fields directmemberscount
 ```
-You want o list of users created in the last 30 days.
+You want a list of users created in the last 30 days.
 ```
 gam config csv_output_row_filter "'creationTime:date>=-30d'" print users fields creationtime
+```
+You want a the names of users directly in the OU /Test, you do not want users in any sub-OUs of /Test.
+* The Google API will only supply users in an OU and sub-OUs, GAM has to filter out the users in the sub-OU.
+```
+gam config csv_output_row_filter "'orgUnitPath:regex:^/Test$'" print users query "orgUnitPath=/Test" fields name,ou
+```
+You want a the names of female users directly in the OU /Test, you do not want users in any sub-OUs of /Test.
+* The Google API will only supply users in an OU and sub-OUs, GAM has to filter out the users in the sub-OU.
+```
+gam config csv_output_row_filter "'orgUnitPath:regex:^/Test$','gender:regex:female'" print users query "orgUnitPath=/Test" fields name,ou,gender
 ```
 You want a list of groups not created by an administrator.
 ```
