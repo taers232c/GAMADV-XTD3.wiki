@@ -78,11 +78,10 @@ gam create vaultexport|export matter <MatterItem> [name <String>] corpus drive|m
         (accounts <EmailAddressEntity>) | (orgunit|org|ou <OrgUnitPath>) | (teamdrives <TeamDriveIDList>) | (rooms <RoomList>) | everyone
         [scope <all_data|held_data|unprocessed_data>]
         [terms <String>] [start|starttime <Date>|<Time>] [end|endtime <Date>|<Time>] [timezone <TimeZone>]
-        [excludedrafts <Boolean>] [format mbox|pst]
+        [excludedrafts <Boolean>] [format mbox|pst] [showconfidentialmodecontent <Boolean>]
         [includerooms <Boolean>]
-        [includeteamdrives <Boolean>] [driveversiondate <Date>|<Time>]
-        [includeaccessinfo <Boolean>]
-        [showdetails]
+        [includeteamdrives <Boolean>] [driveversiondate <Date>|<Time>] [includeaccessinfo <Boolean>]
+        [region any|europe|us] [showdetails]
 ```
 <MatterItem> specifies the matter name or ID the export should be associated with.
 
@@ -108,9 +107,6 @@ Specify the scope of data to include in the export:
 * `held_data` - Data on Hold
 * `unprocessed_data` - Data not processed
 
-For `corpus mail`, you can specify search terms to limit the scope of data:
-* `terms <String>` - [Vault search](https://support.google.com/vault/answer/2474474)
-
 Specify time limits on the scope of data:
 * `start|starttime <Date>|<Time>` - The start time range for the search query. These timestamps are in GMT and rounded down to the start of the given date.
 * `end|endtime <Date>|<Time>` - The end time range for the search query. These timestamps are in GMT and rounded down to the start of the given date.
@@ -129,13 +125,22 @@ For `corpus hangouts_chat` you can specify advanced search options:
 * `includerooms False` - Do not include rooms, this is the default
 * `includerooms True` - Include rooms
 
+For `corpus mail`, you can specify search terms to limit the scope of data:
+* `terms <String>` - [Vault search](https://support.google.com/vault/answer/2474474)
+
 For `corpus mail`, you can specify whether to exclude draft messages:
 * `excludedrafts False` - Do not exclude drafts, this is the default
 * `excludedrafts Truw` - Exclude drafts
 
-For `corpus mail` and `corpus hangouts_chat`, you can specfiy the format of the exported data:
+For `corpus mail`, you can specify whether to export confidential mode content:
+* `showconfidentialmodecontent false` - Do not export confidential mode content
+* `showconfidentialmodecontent true` - Export confidential mode content
+
+For `corpus mail`, `corpus groups` and `corpus hangouts_chat`, you can specfiy the format of the exported data:
 * `format mbox` - Export in MBOX format, this is the default
 * `format pst` - Export in PST format
+
+Use the `region any|europe|us` option to specify the export location.
 
 Use the `showdetails` option to have the full details of the export displayed.
 
