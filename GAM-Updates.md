@@ -1,7 +1,7 @@
 ### 4.88.12
 
 Added options `region any|europe|us` and `showconfidentialmodecontent <Boolean>` to `gam create vaultexport|export matter`.
-The `region any|europe|us` does not work at the moment; the Reports API appears to have a bug.
+The `region any|europe|us` option requires G Suite Enterprise or G Suite Business licenses.
 
 ### 4.88.11
 

@@ -140,7 +140,7 @@ For `corpus mail`, `corpus groups` and `corpus hangouts_chat`, you can specfiy t
 * `format mbox` - Export in MBOX format, this is the default
 * `format pst` - Export in PST format
 
-Use the `region any|europe|us` option to specify the export location.
+Use the `region any|europe|us` option to specify the export location; it requires G Suite Enterprise or G Suite Business licenses.
 
 Use the `showdetails` option to have the full details of the export displayed.
 
