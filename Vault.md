@@ -75,7 +75,7 @@ gam print vaultmatters|matters [todrive <ToDriveAttribute>*] [basic|full]
 Create a Google Vault export request.
 ```
 gam create vaultexport|export matter <MatterItem> [name <String>] corpus drive|mail|groups|hangouts_chat
-        (accounts <EmailAddressEntity>) | (orgunit|org|ou <OrgUnitPath>) | (teamdrives <TeamDriveIDList>) | (rooms <RoomList>) | everyone
+        (accounts <EmailAddressEntity>) | (orgunit|org|ou <OrgUnitPath>) | (shareddrives|teamdrives <TeamDriveIDList>) | (rooms <RoomList>) | everyone
         [scope <all_data|held_data|unprocessed_data>]
         [terms <String>] [start|starttime <Date>|<Time>] [end|endtime <Date>|<Time>] [timezone <TimeZone>]
         [excludedrafts <Boolean>] [format mbox|pst] [showconfidentialmodecontent <Boolean>]
@@ -98,7 +98,7 @@ Specify the corpus of data, this option is required::
 Specify the search method, this option is required:
 * `accounts <EmailAddressEntity>` - Search all accounts specified in `<EmailAddressEntity>`
 * `orgunit|org|ou <OrgUnitPath>` - Search all accounts in the OU `<OrgUnitPath>`
-* `teamdrives <TeamDriveIDList>` - Search for all accounts in the Team Drives specified in `<TeamDriveList>`
+* `shareddrives|teamdrives <TeamDriveIDList>` - Search for all accounts in the Shared/Team Drives specified in `<TeamDriveList>`
 * `rooms <RoomList>` - Search in the Room specified in the chatr rooms specified in `<RoomList>`
 * `everyone` - Search for all accounts in the organization
 
