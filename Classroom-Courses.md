@@ -199,7 +199,7 @@ gam update courses <CourseEntity> <CourseAttribute>+
             [members none|all|students|teachers]]
 ```
 `copyfrom <CourseID>` allows copying of course announcements, work, topics and members from one course to another.
-* Accouncements - De default, no course announcements are copied
+* Accouncements - By default, no course announcements are copied
     * `announcementstates <CourseAnnouncementStateList>` - Copy class announcements with the specified states
 * Work - By default, no course work is copied
     * `workstates <CourseWorkStateList>` - Copy class work with the specified states
