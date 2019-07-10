@@ -198,16 +198,25 @@ gam update courses <CourseEntity> <CourseAttribute>+
             [copytopics [<Boolean>]]
             [members none|all|students|teachers]]
 ```
-`copyfrom <CourseID>` allows copying of course announcements, work and members from one course to another.
-* `announcementstates <CourseAnnouncementStateList>` - Copy class announcements with the specified states
-* `workstates <CourseWorkStateList>` - Copy class work with the specified states
-    * `markpublishedasdraft false` - Do not relabel published work as draft; this is the default
-    * `markpublishedasdraft|markpublishedasdraft true` - Relabel published work as draft
-    * `removeduedate false` - Do not remove due dates; this is the default
-    * `removeduedate|removeduedate true` - Remove due dates
-* `copytopics false` - Do not copy topics; this is the default; If topics are not copied, references to them will be deleted from class work that is copied
-* `copytopics|copytopice true` - Copy topics
-* `members none|all|students|teachers`
+`copyfrom <CourseID>` allows copying of course announcements, work, topics and members from one course to another.
+* Accouncements - De default, no course announcements are copied
+    * `announcementstates <CourseAnnouncementStateList>` - Copy class announcements with the specified states
+* Work - By default, no course work is copied
+    * `workstates <CourseWorkStateList>` - Copy class work with the specified states
+        * `markpublishedasdraft false` - Do not relabel published work as draft; this is the default
+        * `markpublishedasdraft|markpublishedasdraft true` - Relabel published work as draft
+        * `removeduedate false` - Do not remove due dates; this is the default
+        * `removeduedate|removeduedate true` - Remove due dates
+* Topics - By default, no course topics are copied; if topics are not copied, references to them will be deleted from class work that is copied
+    * `copytopics false` - No course topics are copies
+    * `copytopics|copytopics true` - Copy topics
+* Members - By default, no course members are copied
+    * `members none` - No course members are copied
+    * `members all` - Copy course students and teachers
+    * `members students` - Copy students
+    * `members teachers` - Copy teachers
+
+The Classroom API does not support course materials of type `form`, they will not be copied.
 
 ## Delete courses
 Classes can only be deleted when they are in the ARCHIVED state; to delete a class, you can update its state to ARCHIVED
