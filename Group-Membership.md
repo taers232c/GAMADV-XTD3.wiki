@@ -204,11 +204,9 @@ Suppose you have a CSV file (GroupMembers.csv) with headers: group,role,email
 
 Each row contains a group email address, member role (OWNER, MEMBER, MANAGER) and a member email address.
 
-The following commands will synchronize the membership for all groups and roles.
+The following command will synchronize the membership for all groups and roles.
 ```
-gam redirect stdout ./MemberUpdates.txt redirect stderr stdout update group csvkmd ./GroupMembers.csv keyfield group matchfield role MEMBER datafield email sync member csvdata email
-gam redirect stdout ./ManagerUpdates.txt redirect stderr stdout update group csvkmd ./GroupMembers.csv keyfield group matchfield role MANAGER datafield email sync manager csvdata email
-gam redirect stdout ./OwnerUpdates.txt redirect stderr stdout update group csvkmd ./GroupMembers.csv keyfield group matchfield role OWNER datafield email sync owner csvdata email
+gam redirect stdout ./MemberUpdates.txt redirect stderr stdout update group csvkmd GroupMembers.csv keyfield group subkeyfield role datafield email sync csvdata email
 ```
 You can also do `create|add`, `delete` and `update` in this manner.
 
