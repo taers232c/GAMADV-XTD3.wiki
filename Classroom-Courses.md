@@ -218,6 +218,8 @@ gam update courses <CourseEntity> <CourseAttribute>+
 
 The Classroom API does not support course materials of type `form`, they will not be copied.
 
+The Classroom API does not support stand-alone course material (+Create Material), it will not be copied.
+
 ## Delete courses
 Classes can only be deleted when they are in the ARCHIVED state; to delete a class, you can update its state to ARCHIVED
 and then delete it or you can specify that it be archived as part of the delete command.
@@ -385,6 +387,8 @@ gam print course-work [todrive <ToDriveAttribute>*]
         [timefilter creationtime|updatetime|scheduledtime] [start|starttime <Date>|<Time>] [end|endtime <Date>|<Time>]
 ```
 By default, the `print course-work` command displays course work information for all courses.
+
+The Classroom API does not support stand-alone course material (+Create Material), it will not be displayed.
 
 To get course work information for a specific set of courses, use the following option; it can be repeated to select multiple courses.
 * `(course|class <CourseEntity>)*` - Display courses with the IDs specified in `<CourseEntity>`.
