@@ -1,3 +1,7 @@
+### 4.89.01
+
+Added the ability to select fields in `gam print/show drivefileacls` and `gam print/show teamdriveacls`.
+
 ### 4.89.00
 
 Fixed bug `gam print sheetrange` that caused a trap.

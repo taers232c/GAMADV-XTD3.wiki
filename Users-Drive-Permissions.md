@@ -17,6 +17,25 @@
 <UniqueID> ::= uid:<String>
 <UserItem> ::= <EmailAddress>|<UniqueID>|<String>
 
+<DrivePermissionsFieldName> ::=
+        additionalroles|
+        allowfilediscovery|
+        deleted|
+        displayname|
+        domain|
+        emailaddress|
+        expirationdate|
+        expirationtime|
+        id|
+        name|
+        permissiondetails|
+        photolink|
+        role|
+        teamdrivepermissiondetails|
+        type|
+        withlink
+<DrivePermissionsFieldNameList> ::= "<DrivePermissionsFieldName>(,<DrivePermissionsFieldName>)*"
+
 <DriveOrderByFieldName> ::=
         createddate|createdtime|
         folder|
@@ -71,11 +90,13 @@ gam <UserTypeEntity> delete permissions <DriveFileEntity> <DriveFilePermissionID
 gam <UserTypeEntity> info drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
         [showtitles] [formatjson]
 gam <UserTypeEntity> show drivefileacls <DriveFileEntity>
-        [oneitemperrow] [showtitles] [formatjson]
+        [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
-gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttribute>*]
-        [oneitemperrow] [showtitles] [formatjson] [quotechar <Character>]
+        [formatjson]
+gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttributes>*]
+        [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+        [formatjson] [quotechar <Character>]
 ```
 With `print drivefileacls` or `show drivefileacls formatjson`, the ACLs selected for display are all output on one row/line as a repeating item with the matching file id.
 When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching file id. This simplifies processing the CSV file with subsequent Gam commands.
