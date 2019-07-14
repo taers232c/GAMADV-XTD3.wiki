@@ -20,13 +20,12 @@
         additionalroles|
         allowfilediscovery|
         deleted|
-        displayname|
+        displayname|name
         domain|
         emailaddress|
         expirationdate|
         expirationtime|
         id|
-        name|
         permissiondetails|
         photolink|
         role|
