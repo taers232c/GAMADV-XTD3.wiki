@@ -17,8 +17,8 @@
 - [Users - Tokens](Users-Tokens)
 
 ## Calendars
-- [Users - Calendars - List](Users-Calendars-List)
 - [Users - Calendars](Users-Calendars)
+- [Users - Calendars - List](Users-Calendars-List)
 - [Users - Calendars - Access](Users-Calendars-Access)
 - [Users - Calendars - Events](Users-Calendars-Events)
 - [Users - Calendars - Transfer](Users-Calendars-Transfer)
