@@ -15,11 +15,12 @@ Metasyntactic symbols
 + item may appear one or more times
 | separates alternative items
 ```
+## Items
+* [Basic](Basic-Items)
+* [Lists](List-Items)
 
-* [Basic Items](Basic-Items)
-* [List Items](List-Items)
-
-* [Collections of ChromeOS Devices](Collections-of-ChromeOS-Devices)
-* [Collections of Users](Collections-of-Users)
-* [Collections of Items](Collections-of-Items)
-* [List](List)
+## Collections
+* [ChromeOS Devices](Collections-of-ChromeOS-Devices)
+* [Users](Collections-of-Users)
+* [Items](Collections-of-Items)
+* [Verify Collections](List)
