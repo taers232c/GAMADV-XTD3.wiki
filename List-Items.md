@@ -1,10 +1,6 @@
 ## List Items
-- [BNF Syntax](#bnf-syntax)
 - [Lists of basic items](#lists-of-basic-items)
 - [Quoting rules](#quoting-rules)
-
-## BNF Syntax
-* https://en.wikipedia.org/wiki/Backus-Naur_Form
 
 ## Lists of basic items
 [Basic Items](Basic-Items)

@@ -1,11 +1,7 @@
 # Basic Items
-- [BNF Syntax](#bnf-syntax)
 - [Primitives](#primitives)
 - [Items built from primitives](#items-built-from-primitives)
 - [Named items](#named-items)
-
-## BNF Syntax
-* https://en.wikipedia.org/wiki/Backus-Naur_Form
 
 ## Primitives
 ```

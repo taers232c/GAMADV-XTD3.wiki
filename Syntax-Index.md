@@ -1,11 +1,13 @@
-# BNF Syntax
+# Syntax
+
+## BNF Syntax
 This Wiki describes the GAM command line syntax in modified BNF, see https://en.wikipedia.org/wiki/Backus-Naur_Form
 Skip the History section and start reading at Introduction.
 
 Items on the command line are space separated, when an actual space character is required, it will be indicated by ```<Space>```.
 If an item contains spaces, it should be surrounded by ".
 
-## Metasyntactic symbols
+Metasyntactic symbols
 ```
 [] optional item
 () group items
@@ -14,3 +16,10 @@ If an item contains spaces, it should be surrounded by ".
 | separates alternative items
 ```
 
+* [Basic Items](Basic-Items)
+* [List Items](List-Items)
+
+* [Collections of ChromeOS Devices](Collections-of-ChromeOS-Devices)
+* [Collections of Users](Collections-of-Users)
+* [Collections of Items](Collections-of-Items)
+* [List](List)
