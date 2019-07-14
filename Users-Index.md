@@ -1,6 +1,9 @@
-# Users Index
+# Users
 
-## Manage
+## Select Users
+- [Collections of Users](Collections-of-Users)
+
+## Manage Users
 - [Users](Users)
 - [Users - Deprovision](Users-Deprovision)
 - [Users - Groups](Users-Groups)
