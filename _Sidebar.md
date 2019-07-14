@@ -29,6 +29,7 @@
 * [Calendars](Calendars-Index)
 * [ChromeOS Devices](ChromeOS-Devices)
 * [Classroom](Classroom-Index)
+* [Contacts](Contacts-Index)
 * [Customer](Customer)
 * [Domains](Domains)
 * [Email Auditing](Email-Auditing)
