@@ -27,6 +27,7 @@
 - [Users - Contacts](Users-Contacts)
 
 ## Drive
+- [Drive File Selection](Drive-File-Selection)
 - [Users - Drive - Activity/Settings](Users-Drive-Activity-Settings)
 - [Users - Drive - Cleanup](Users-Drive-Cleanup)
 - [Users - Drive - Copy/Move](Users-Drive-Copy-Move)

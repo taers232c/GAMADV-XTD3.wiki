@@ -16,7 +16,6 @@
 * [Bulk Processing](Bulk-Processing)
 * [CSV Print Filtering](CSV-Print-Filtering)
 * [List](List)
-* [Drive File Selection](Drive-File-Selection)
 * [Todrive](Todrive)
 * [Administrators](Administrators)
 * [Alert Center](Alert-Center)
