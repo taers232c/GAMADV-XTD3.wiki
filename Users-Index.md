@@ -1,13 +1,13 @@
 # Users Index
 
-## Directly 
+## Manage
 - [Users](Users)
 - [Users - Deprovision](Users-Deprovision)
+- [Users - Groups](Users-Groups)
 
 ## Attributes
 - [Users - Application Specific Passwords](Users-Application-Specific-Passwords)
 - [Users - Backup Verification Codes](Users-Backup-Verification-Codes)
-- [Users - Groups](Users-Groups)
 - [Users - Licenses](Users-Licenses)
 - [Users - Photo](Users-Photo)
 - [Users - Profile Sharing](Users-Profile-Sharing)
