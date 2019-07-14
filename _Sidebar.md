@@ -4,7 +4,6 @@
 * [Other Resources](Other-Resources)
 * [Install/Configure](Install-Index)
 * [Drive REST API v3](Drive-REST-API-v3)
-* [Python Regular Expressions](Python-Regular-Expressions)
 * [Syntax](Syntax-Index)
 * [GAM Return Codes](GAM-Return-Codes)
 * [Meta Commands and File Redirection](Meta-Commands-and-File-Redirection)

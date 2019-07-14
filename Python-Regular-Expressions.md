@@ -1,5 +1,4 @@
 # Python Regular Expressions
-- [Python regular expression documentation](#python-regular-expression-documentation)
 
 ## Python regular expression documentation
 * https://docs.python.org/3.7/library/re.html

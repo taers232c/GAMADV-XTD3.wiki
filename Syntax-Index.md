@@ -16,11 +16,14 @@ Metasyntactic symbols
 | separates alternative items
 ```
 ## Items
-* [Basic](Basic-Items)
-* [Lists](List-Items)
+- [Basic](Basic-Items)
+- [Lists](List-Items)
 
 ## Collections
-* [ChromeOS Devices](Collections-of-ChromeOS-Devices)
-* [Users](Collections-of-Users)
-* [Items](Collections-of-Items)
-* [Verify Collections](List)
+- [ChromeOS Devices](Collections-of-ChromeOS-Devices)
+- [Users](Collections-of-Users)
+- [Items](Collections-of-Items)
+- [Verify Collections](List)
+
+## Python Regular Expressions
+- [Python Regular Expressions](Python-Regular-Expressions)
