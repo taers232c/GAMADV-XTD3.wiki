@@ -280,10 +280,12 @@ gam print teamdriveacls [todrive <ToDriveAttribute>*]
         [user|group <EmailAddress> [checkgroups]] (role <TeamDriveACLRole>)*
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
 ```
+By defalt, all Steam Drives are displayed; use the following options to select a subset of Team Drives:
 * `matchname <RegularExpression>` - Retrieve Team Drives with names that match a pattern.
 * `user|group <EmailAddress> [checkgroups]` - Display ACLs for the specified `<EmailAddress>` only; if there is no ACL for `<EmailAddress>` and `checkgroups` is specified, display any ACLs for groups that have `<EmailAddress>` as a member.
 * `role <TeamDriveACLRole>` - Display ACLs for the specified roles only.
-* `oneitemperrow` - By default, all ACLs for each Team Drive are output on a single row; this option causes each Team Drive/ACL pair to be output on a separate row.
+
+When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching Team Drive id and name. This simplifies processing the CSV file with subsequent Gam commands.
 
 The command `gam print teamdriveacls user <EmailAddress>` executes quickly when `<EmailAddress>` is in your domain because there is an API call that lists all of the Team Drives accessible by `<EmailAddress>`. All other variants of the commands have to make a separate API call for all Team Drives in the domain to get the ACLs.
 
@@ -301,10 +303,12 @@ gam <UserTypeEntity> print teamdriveacls [todrive <ToDriveAttribute>*]
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         adminaccess
 ```
+By defalt, all Steam Drives are displayed; use the following options to select a subset of Team Drives:
 * `matchname <RegularExpression>` - Retrieve Team Drives with names that match a pattern.
 * `user|group <EmailAddress> [checkgroups]` - Display ACLs for the specified `<EmailAddress>` only; if there is no ACL for `<EmailAddress>` and `checkgroups` is specified, display any ACLs for groups that have `<EmailAddress>` as a member.
 * `role <TeamDriveACLRole>` - Display ACLs for the specified roles only.
-* `oneitemperrow` - By default, all ACLs for each Team Drive are output on a single row; this option causes each Team Drive/ACL pair to be output on a separate row.
+
+When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching Team Drive id and name. This simplifies processing the CSV file with subsequent Gam commands.
 
 The command `gam print teamdriveacls user <EmailAddress>` executes quickly when `<EmailAddress>` is in your domain because there is an API call that lists all of the Team Drives accessible by `<EmailAddress>`. All other variants of the commands have to make a separate API call for all Team Drives in the domain to get the ACLs.
 
