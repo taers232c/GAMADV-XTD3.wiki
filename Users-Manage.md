@@ -1,4 +1,4 @@
-# Users
+# Users - Manage
 - [API documentation](#api-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Collections of Users](Collections-of-Users)
