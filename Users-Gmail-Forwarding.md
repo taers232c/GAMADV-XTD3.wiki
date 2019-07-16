@@ -48,3 +48,7 @@ gam <UserTypeEntity> print forward|forwards [enabledonly] [todrive <ToDriveAttri
 
 ```
 * `enabledonly` - Do not display users with forwarding disabled.
+
+Here's an example of how to get a list of all users with forwarding enabled and send that list to a Google Sheet, and to use multiprocessing to speed it up a little. Limiting the number of parallel threads to 5 to not be rate-limited by the API.
+
+`gam config auto_batch_min 1 num_threads 5 redirect csv ./forwards.csv multiprocess all users print forwards enabledonly todrive`
