@@ -52,3 +52,7 @@ gam <UserTypeEntity> print forward|forwards [enabledonly] [todrive <ToDriveAttri
 Here's an example of how to get a list of all users with forwarding enabled and send that list to a Google Sheet, and to use multiprocessing to speed it up a little. Limiting the number of parallel threads to 5 to not be rate-limited by the API.
 
 `gam config auto_batch_min 1 num_threads 5 redirect csv ./forwards.csv multiprocess all users print forwards enabledonly todrive`
+
+Here's an example of getting the same type of list but instead based of a list of staff OUs, where the header in the local file StaffOUs.csv is OU.
+
+`gam config auto_batch_min 1 num_threads 5 redirect csv ./StaffForwards.csv multiprocess csvdatafile ous_ns StaffOUs.csv:OU print forwards enabledonly todrive`
