@@ -494,10 +494,16 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 gam <UserTypeEntity> update calattendees <UserCalendarEntity> <EventEntity> [anyorganizer]
         [<EventNotificationAttribute>] [doit]
         (csv <FileName>|(gsheet <UserGoogleSheet>))*
-        (add <EmailAddress>)* (delete <EmailAddress>)* (replace <EmailAddress> <EmailAddress>)*
+        (delete <EmailAddress>)*
+        (deleteentity <EmailAddressEntity>)*
+        (add <EmailAddress>)*
+        (addentity <EmailAddressEntity>)*
         (addstatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>)*
+        (addentitystatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddressEntity>)*
+        (replace <EmailAddress> <EmailAddress>)*
         (replacestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress> <EmailAddress>)*
         (updatestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>)*
+        (updateentitystatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddressEntity>)*
 ```
 By default, only events organized by the user are selected.
 * `anyorganizer|allevents` - All events are selected.
@@ -512,18 +518,22 @@ By default, only events organized by the user are selected.
     * `<EmailAddress>,delete` - Delete an attendee
     * `<EmailAddress>,<EmailAddress>,<AttendeeAttendance>,<AttendeeStatus>` - Replace the attendee in the first `<EmailAddress>` with the  attendee in the second `<EmailAddress>`
     * `<EmailAddress>,update,<AttendeeAttendance>,<AttendeeStatus>` - Update an attendee
-* `add <EmailAddress>` - Add an attendee
 * `delete <EmailAddress>` - Delete an attendee
-* `replace <EmailAddress> <EmailAddress>` - Replace the attendee in the first `<EmailAddress>` with the  attendee in the second `<EmailAddress>`
+* `deleteentity <EmailAddressEntity>` - Delete multiple attendees
+* `add <EmailAddress>` - Add an attendee
+* `addentity <EmailAddressEntity>` - Add multiple attendees
 * `addstatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>` - Add an attendee
+* `addentitystatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddressEntity>` - Add multiple attendees
+* `replace <EmailAddress> <EmailAddress>` - Replace the attendee in the first `<EmailAddress>` with the  attendee in the second `<EmailAddress>`
 * `replacestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress> <EmailAddress>` - Replace the attendee in the first `<EmailAddress>` with the  attendee in the second `<EmailAddress>`
 * `updatestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>` - Update an attendee
+* `updateentitystatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddressEntity>` - Update multiple attendees
 
-For `add` and `addstatus`:
+For `add`, `addstatus` and `addentitystatus`:
 * `<AttendeeAttendance>` - Default is `required`
-* `<AttendanceStatus>` - Default is`needsaction`
+* `<AttendanceStatus>` - Default is `needsaction`
 
-For `replace`, `replacestatus` and `updatestatus`:
+For `replace`, `replacestatus`, `updatestatus` and `updateentitystatus`:
 * `<AttendeeAttendance>` - Default is no change from current value
 * `<AttendanceStatus>` - Default is no change from current value
 

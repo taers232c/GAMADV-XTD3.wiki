@@ -30,7 +30,8 @@ Important!!! If you are upgrading from a GAM version before 4.85.00, see: [Updat
 
 ## Definitions
 ```
-<ProjectID> ::= <String> # Must match this Python Regular Expression: [a-z][a-z0-9-]{4,28}[a-z0-9]
+<ProjectID> ::= <String>
+        Must match this Python Regular Expression: [a-z][a-z0-9-]{4,28}[a-z0-9]
 ```
 ## Notes
 
