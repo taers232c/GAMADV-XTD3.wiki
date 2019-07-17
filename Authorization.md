@@ -43,15 +43,18 @@ Create a new project to create and download two files: client_secrets.json for t
 On-screen instructions lead you through the process.
 ```
 gam create project [<EmailAddress>] [<ProjectID>]
+gam create project [admin <EmailAddress>] [project <ProjectID>] [parent <String>]
 ```
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
 * `<ProjectID>` - A Google API project ID; if omitted, a project ID will be created with the form: gam-project-abc-def-jki
+* `parent <String>` - A Resource Manager folder name
 
 ## Use an existing project for GAM authorization
 Use an existing project to create and download two files: client_secrets.json for the Client and oauth2service.json for the Service Account.
 On-screen instructions lead you through the process.
 ```
 gam use project [<EmailAddress>] [<ProjectID>]
+gam use project [admin <EmailAddress>] [project <ProjectID>]
 ```
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
 * `<ProjectID>` - A Google API project ID; if omitted, you will be prompted for the project ID
