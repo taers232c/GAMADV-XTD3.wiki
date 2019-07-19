@@ -20,7 +20,7 @@
         (<TeamDriveNameEntity> <TeamDriveFileNameEntity>) <SheetName>
 
 <UserTypeEntity> ::=
-        (all users)|
+        (all users|users_ns|users_susp|users_ns_susp)|
         (user <UserItem>)|
         (users <UserList>)|
         (domains|domains_ns|domains_susp <DomainNameListList>)|
@@ -80,6 +80,13 @@ Use these options to select users for GAM commands.
 
 ###  All non-suspended Users
 * `all users`
+* `all users_ns`
+
+###  All suspended Users
+* `all users_susp`
+
+###  All non-suspended and suspended Users
+* `all users_ns_susp`
 
 ###  A single User
 * `user <UserItem>`
