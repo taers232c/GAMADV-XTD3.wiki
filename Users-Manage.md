@@ -382,6 +382,9 @@ gam <UserTypeEntity> info users [quick] [noaliases] [nogroups] [nolicenses|nolic
         [userview] <UserFieldName>* [fields <UserFieldNameList>]
         [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
 ```
+Unlike all other GAM commands, a `<UserTypeEntity>` value of `all users` is actually `all users_ns_susp` not `all users_ns`.
+This is backwards compatibilty issue.
+
 By default, Gam makes additional API calls for each user to get more information; you can selectively eliminate these calls to improve performance.
 * `noaliases` - Do not get alias information
 * `nogroups` - Do not get group membership information
