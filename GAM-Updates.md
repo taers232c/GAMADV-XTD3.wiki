@@ -1,3 +1,13 @@
+### 4.89.04
+
+Executable versions of GAMADV-XTD3 now use Python 3.7.4 and are built with PyInstaller 3.5.
+
+Clean up windows-build.bat; rename Windows installation files:
+* gamadv-xtd3-4.wx.yz-windows-x86.msi - 32 bit Windows Installer
+* gamadv-xtd3-4.wx.yz-windows-x86.zip - 32 bit Windows ZIP file
+* gamadv-xtd3-4.wx.yz-windows-x86_64.msi - 64 bit Windows Installer
+* gamadv-xtd3-4.wx.yz-windows-x86_64.msi - 64 bit Windows ZIP file
+
 ### 4.89.03
 
 Added options to `<UserTypeEntity>` to allow a greater selection of users based on suspension status:
