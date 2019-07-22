@@ -18,12 +18,12 @@ You can download the current GAMADV-XTD3 release from the [GitHub Releases](http
   - Start a terminal session and cd to the install directory.
 
 * Executable Archive, Manual, Mac OS 10.10, 10.11
- - `gamadv-xtd3-4.wx.yz-macos-10.10-11.tar`
+  - `gamadv-xtd3-4.wx.yz-macos-10.10-11.tar`
   - Download the archive, extract the contents into some directory.
   - Start a terminal session and cd to the install directory.
 
 * Executable Archive, Manual, Mac OS 10.12, 10.13, 10.14
- - `gamadv-xtd3-4.wx.yz-macos-10.12-13.tar`
+  - `gamadv-xtd3-4.wx.yz-macos-10.12-13.tar`
   - Download the archive, extract the contents into some directory.
   - Start a terminal session and cd to the install directory.
 
@@ -33,7 +33,7 @@ You can download the current GAMADV-XTD3 release from the [GitHub Releases](http
   - Start a terminal session and cd to the install directory.
 
 * Executable Installer, Manual, Windows 32 bit
- - `gamadv-xtd3-4.wx.yz-windows-x86.msi`
+  - `gamadv-xtd3-4.wx.yz-windows-x86.msi`
   - Download the installer and run it.
   - Start a Command Prompt/PowerShell session and cd to the install directory.
 
@@ -43,10 +43,12 @@ You can download the current GAMADV-XTD3 release from the [GitHub Releases](http
   - Start a terminal session and cd to the install directory.
 
 * Executable Installer, Manual, Windows 64 bit
- - `gamadv-xtd3-4.wx.yz-windows-x86_64.msi`
+  - `gamadv-xtd3-4.wx.yz-windows-x86_64.msi`
   - Download the installer and run it.
   - Start a Command Prompt/PowerShell session and cd to the install directory.
 
-* Source, all platforms - Source code(zip), Source code(tar.gz)
+* Source, all platforms
+  - `Source code(zip)`
+  - `Source code(tar.gz)`
   - Download the archive, extract the contents into some directory.
   - Start a terminal/Command Prompt/PowerShell session and cd to the install directory.
