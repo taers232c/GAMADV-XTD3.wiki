@@ -4,6 +4,7 @@
 - [Definitions](#definitions)
 - [Draft Import Insert messages](#draft-import-insert-messages)
 - [Manage messages/threads](#manage-messagesthreads)
+- [Delete messages by Message-Id](#delete-messages-by-message-id)
 - [Display messages/threads](#display-messagesthreads)
 - [User attribute `replace <Tag> <UserReplacement>` processing](Tag-Replace)
 
@@ -206,6 +207,17 @@ gam <UserTypeEntity> untrash messages|threads
 
 By default, Gam fetches all matching messages from Google and then processes only `max_to_process` of them.
 To speed up fetching, specify `quick` and only `max_to_process` of the matching messages will be fetched. You must still specify `doit` to perform the operation.
+
+## Delete messages by Message-Id
+Sometimes multiple users in your domain receive an inappropriate message that you'd like to delete.
+From any user that received the message, you have to obtain the Message-Id:
+```
+Message-Id: <B1A91373-49E1-4235-8290-3E991E998A76@domain.com>
+```
+To delete the message for all users:
+```
+gam config auto_batch_min 1 all users delete message query "rfc822msgid:<B1A91373-49E1-4235-8290-3E991E998A76@domain.com>" doit
+```
 
 ## Display messages/threads
 ```
