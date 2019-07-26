@@ -10,10 +10,10 @@ and all necessary authentications.
 ## Linux and Mac OS and Google Cloud Shell
 
 This example assumes that GAMADV-XTD3 has been installed in /usr/local/gamadv-xtd3.
-If you've installed GAMADV-XTD3 in another diretory, subtitute that value in the directions.
+If you've installed GAMADV-XTD3 in another diretory, substitute that value in the directions.
 
 Set environment variable OLDGAMPATH to point to the existing Gam directory; /usr/local/gam will be used in this example.
-If your existing Gam is in another directory, subtitute that value in the directions.
+If your existing Gam is in another directory, substitute that value in the directions.
 ```
 admin@server:/usr/local/gamadv-xtd3$ export OLDGAMPATH=/usr/local/gam
 ```
@@ -382,10 +382,10 @@ admin@server:/usr/local/gamadv-xtd3$
 ## Windows
 
 This example assumes that GAMADV-XTD3 has been installed in C:\GAMADV-XTD3.
-If you've installed GAMADV-XTD3 in another diretory, subtitute that value in the directions.
+If you've installed GAMADV-XTD3 in another diretory, substitute that value in the directions.
 
 Set environment variable OLDGAMPATH to point to the existing Gam directory; C:\GAM will be used in this example.
-If your existing Gam is in another directory, subtitute that value in the directions.
+If your existing Gam is in another directory, substitute that value in the directions.
 ```
 C:\GAMADV-XTD3>set OLDGAMPATH=C:\GAM
 ```
@@ -523,11 +523,15 @@ C:\GAMADV-XTD3>dir %HOMEPATH%\.gam
                5 File(s)          4,065 bytes
                3 Dir(s)  110,532,538,368 bytes free
 ```
-### Do you have a browser?
-If your computer doesn't support a browser, execute this command:
+### Do you have a compatible browser?
+If the computer on which you are running GAM does not have access to a browser or
+your default browser is Internet Explorer or Edge, issue this command:
 ```
-C:\GAMADV-XTD3>gam config no_browser true save
+C:\GAMADV-X>gam config no_browser true save
 ```
+You will be given instructions on how to get the authorization on another computer and apply it locally.
+Or, if you're on a PC and have Firefox or Chrome, you can perform the steps locally.
+
 ### Update your project to include the additional APIs that GAMADV-XTD3 uses.
 ```
 C:\GAMADV-XTD3>gam update project

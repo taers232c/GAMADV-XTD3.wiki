@@ -36,25 +36,34 @@ Important!!! If you are upgrading from a GAM version before 4.85.00, see: [Updat
 ## Notes
 
 In all of the project commands, `<EmailAddress>` can be omitted; you will be prompted for a value. If you want to use
-any of the options after `<EmailAddress>`, you must enter `<EmailAddress>` or `""` as a placeholder.
+any of the options after `<EmailAddress>`, you must enter `""` as a placeholder. If you enter a value, it must be a
+full address, i.e., user@domain.com,
 
 ## Create a new project for GAM authorization
 Create a new project to create and download two files: client_secrets.json for the Client and oauth2service.json for the Service Account.
 On-screen instructions lead you through the process.
 ```
-gam create project [<EmailAddress>] [<ProjectID>]
 gam create project [admin <EmailAddress>] [project <ProjectID>] [parent <String>]
+```
+* `admin <EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
+* `project <ProjectID>` - A Google API project ID; if omitted, a project ID will be created with the form: gam-project-abc-def-jki
+* `parent <String>` - A Resource Manager folder name
+```
+gam create project [<EmailAddress>] [<ProjectID>]
 ```
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
 * `<ProjectID>` - A Google API project ID; if omitted, a project ID will be created with the form: gam-project-abc-def-jki
-* `parent <String>` - A Resource Manager folder name
 
 ## Use an existing project for GAM authorization
 Use an existing project to create and download two files: client_secrets.json for the Client and oauth2service.json for the Service Account.
 On-screen instructions lead you through the process.
 ```
-gam use project [<EmailAddress>] [<ProjectID>]
 gam use project [admin <EmailAddress>] [project <ProjectID>]
+```
+* `admin <EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
+* `project <ProjectID>` - A Google API project ID; if omitted, you will be prompted for the project ID
+```
+gam use project [<EmailAddress>] [<ProjectID>]
 ```
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
 * `<ProjectID>` - A Google API project ID; if omitted, you will be prompted for the project ID

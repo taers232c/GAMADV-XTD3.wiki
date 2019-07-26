@@ -72,8 +72,16 @@
 ## Manage mobile devices
 ```
 gam update mobile <MobileEntity> action <MobileAction>
+        [doit] [matchusers <UserTypeEntity>]
 gam delete mobile <MobileEntity>
+        [doit] [matchusers <UserTypeEntity>]
 ```
+If more that one device is specified in `<MobileEntity>`, the `doit` option must be used
+to enable execution.
+
+The `matchusers <UserTypeEntity>` option disables execution on devices that don't have
+have an email address contained in that list.
+
 ## Display mobile devices
 ```
 gam info mobile <MobileEntity>

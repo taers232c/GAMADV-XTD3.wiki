@@ -10,7 +10,7 @@ and all necessary authentications.
 ## Linux and Mac OS and Google Cloud Shell
 
 This example assumes that GAMADV-XTD3 has been installed in /usr/local/gamadv-xtd3.
-If you've installed GAMADV-XTD3 in another directory, subtitute that value in the directions.
+If you've installed GAMADV-XTD3 in another directory, substitute that value in the directions.
 
 ### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
 ```
@@ -380,7 +380,7 @@ admin@server:/usr/local/gamadv-xtd3$
 ## Windows
 
 This example assumes that GAMADV-XTD3 has been installed in C:\GAMADV-XTD3.
-If you've installed GAMADV-XTD3 in another directory, subtitute that value in the directions.
+If you've installed GAMADV-XTD3 in another directory, substitute that value in the directions.
 
 ### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
 ```
@@ -470,11 +470,15 @@ C:\GAMADV-XTD3>dir %HOMEPATH%\.gam
                3 Dir(s)  110,532,562,944 bytes free
 C:\GAMADV-XTD3>
 ```
-### Do you have a browser?
-If your computer doesn't support a browser, execute this command:
+### Do you have a compatible  browser?
+If the computer on which you are running GAM does not have access to a browser or
+your default browser is Internet Explorer or Edge, issue this command:
 ```
 C:\GAMADV-XTD3>gam config no_browser true save
 ```
+You will be given instructions on how to get the authorization on another computer and apply it locally.
+Or, if you're on a PC and have Firefox or Chrome, you can perform the steps locally.
+
 ### Create your project.
 ```
 C:\GAMADV-XTD3>gam create project
