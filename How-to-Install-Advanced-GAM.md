@@ -382,8 +382,7 @@ admin@server:/usr/local/gamadv-xtd3$
 This example assumes that GAMADV-XTD3 has been installed in C:\GAMADV-XTD3.
 If you've installed GAMADV-XTD3 in another directory, subtitute that value in the directions.
 
-Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
-###
+### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
 ```
 C:\GAMADV-XTD3>gam config verify
 Created: /Users/admin/.gam
