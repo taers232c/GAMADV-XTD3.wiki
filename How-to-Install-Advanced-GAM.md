@@ -4,14 +4,15 @@ and all necessary authentications.
 
 - [Downloads](Downloads)
 - [GAM Configuration](gam.cfg)
-- [Linux and Mac OS](#linux-and-mac-os)
+- [Linux and Mac OS and Google Cloud Shell](#linux-and-mac-os-and-google_cloud_shell)
 - [Windows](#windows)
 
-## Linux and Mac OS
+## Linux and Mac OS and Google Cloud Shell
 
 This example assumes that GAMADV-XTD3 has been installed in /usr/local/gamadv-xtd3.
+If you've installed GAMADV-XTD3 in another directory, subtitute that value in the directions.
 
-Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
+### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
 ```
 admin@server:/usr/local/gamadv-xtd3$ ./gam config verify
 Created: /Users/admin/.gam
@@ -82,7 +83,7 @@ Section: DEFAULT
 
 admin@server:/usr/local/gamadv-xtd3$ 
 ```
-Verify initialization, this was a successful installation.
+### Verify initialization, this was a successful installation.
 ```
 admin@server:/usr/local/gamadv-xtd3$ ls -l ~/.gam
 total 48
@@ -91,7 +92,12 @@ drwxr-x---+ 2 admin  staff    68 Mar  3 09:23 gamcache
 -rw-rw-rw-+ 1 admin  staff     0 Mar  3 09:23 oauth2.txt.lock
 admin@server:/usr/local/gamadv-xtd3$ 
 ```
-Create your project.
+### Do you have a browser?
+If your computer doesn't support a browser, Google Cloud Shell for instance, execute this command:
+```
+admin@server:/usr/local/gamadv-xtd3$ gam config no_browser true save
+```
+### Create your project.
 ```
 admin@server:/usr/local/gamadv-xtd3$ gam create project
 WARNING: Config File: /Users/admin/.gam/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/.gam/oauth2.txt, Not Found
@@ -156,7 +162,7 @@ That's it! Your GAM Project is created and ready to use.
 
 admin@server:/usr/local/gamadv-xtd3$ 
 ```
-Enable GAMADV-XTD3 client access.
+### Enable GAMADV-XTD3 client access.
 
 You select a list of scopes, GAM uses a browser to get final authorization from Google for these scopes and
 writes the credentials into the file oauth2.txt.
@@ -228,7 +234,7 @@ Client OAuth2 File: /Users/admin/.gam/oauth2.txt, Created
 
 admin@server:/usr/local/gamadv-xtd3$ 
 ```
-Enable GAMADV-XTD3 service account access.
+### Enable GAMADV-XTD3 service account access.
 ```
 admin@server:/usr/local/gamadv-xtd3$ ./gam user testuser1@domain.com check serviceaccount
 User: testuser1@domain.com, Check 16 Scopes
@@ -275,7 +281,7 @@ The link shown in the error message should take you directly to the authorizatio
 If not, in the Admin console, click `Security`, click `Show more`, click `Advanced settings`, click `Manage API client access`.
 Paste SVCACCTID in the `Client Name` box and the complete list of scopes in the `One or More API Scopes` box, click `Authorize`.
 
-Verify GAMADV-XTD3 service account access.
+### Verify GAMADV-XTD3 service account access.
 
 Wait a moment and then perform the following command; it it still fails, wait a bit longer, it can sometimes take serveral minutes
 for the authorization to complete.
@@ -374,8 +380,10 @@ admin@server:/usr/local/gamadv-xtd3$
 ## Windows
 
 This example assumes that GAMADV-XTD3 has been installed in C:\GAMADV-XTD3.
+If you've installed GAMADV-XTD3 in another directory, subtitute that value in the directions.
 
 Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
+###
 ```
 C:\GAMADV-XTD3>gam config verify
 Created: /Users/admin/.gam
@@ -446,7 +454,7 @@ Section: DEFAULT
 
 C:\GAMADV-XTD3>
 ```
-Verify initialization, this was a successful installation.
+### Verify initialization, this was a successful installation.
 ```
 C:\GAMADV-XTD3>dir %HOMEPATH%\.gam
  Volume in drive C has no label.
@@ -463,7 +471,12 @@ C:\GAMADV-XTD3>dir %HOMEPATH%\.gam
                3 Dir(s)  110,532,562,944 bytes free
 C:\GAMADV-XTD3>
 ```
-Create your project.
+### Do you have a browser?
+If your computer doesn't support a browser, execute this command:
+```
+C:\GAMADV-XTD3>gam config no_browser true save
+```
+### Create your project.
 ```
 C:\GAMADV-XTD3>gam create project
 WARNING: Config File: /Users/admin/.gam/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/.gam/oauth2.txt, Not Found
@@ -528,7 +541,7 @@ That's it! Your GAM Project is created and ready to use.
 
 C:\GAMADV-XTD3>
 ```
-Enable GAMADV-XTD3 client access.
+### Enable GAMADV-XTD3 client access.
 
 If the PC on which you are running GAM does not have access to a browser or if
 your default browser is Internet Explorer or Edge, issue this command:
@@ -599,7 +612,7 @@ Client OAuth2 File: C:\Users\Administrator\.gam\oauth2.txt, Created
 
 C:\GAMADV-XTD3>
 ```
-Enable GAMADV-XTD3 service account access.
+### Enable GAMADV-XTD3 service account access.
 ```
 C:\GAMADV-XTD3>gam user testuser1@domain.com check serviceaccount
 User: testuser1@domain.com, Check 16 Scopes
@@ -648,7 +661,7 @@ The link shown in the error message should take you directly to the authorizatio
 If not, in the Admin console, click `Security`, click `Show more`, click `Advanced settings`, click `Manage API client access`.
 Paste SVCACCTID in the `Client Name` box and the complete list of scopes in the `One or More API Scopes` box, click `Authorize`.
 
-Verify GAMADV-XTD3 service account access.
+### Verify GAMADV-XTD3 service account access.
 
 Wait a moment and then perform the following command; it it still fails, wait a bit longer, it can sometimes take serveral minutes
 for the authorization to complete.

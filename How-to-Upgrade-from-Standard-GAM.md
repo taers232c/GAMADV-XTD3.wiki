@@ -4,13 +4,16 @@ and all necessary authentications.
 
 - [Downloads](Downloads)
 - [GAM Configuration](gam.cfg)
-- [Linux and Mac OS](#linux-and-mac-os)
+- [Linux and Mac OS and Google Cloud Shell](#linux-and-mac-os-and-google_cloud_shell)
 - [Windows](#windows)
 
-## Linux and Mac OS
+## Linux and Mac OS and Google Cloud Shell
 
 This example assumes that GAMADV-XTD3 has been installed in /usr/local/gamadv-xtd3.
+If you've installed GAMADV-XTD3 in another diretory, subtitute that value in the directions.
+
 Set environment variable OLDGAMPATH to point to the existing Gam directory; /usr/local/gam will be used in this example.
+If your existing Gam is in another directory, subtitute that value in the directions.
 ```
 admin@server:/usr/local/gamadv-xtd3$ export OLDGAMPATH=/usr/local/gam
 ```
@@ -114,6 +117,11 @@ drwxr-x---+ 2 admin  staff    68 Mar  3 09:23 gamcache
 -rw-rw-rw-+ 1 admin  staff     0 Mar  3 09:23 oauth2.txt.lock
 -rw-r-----+ 1 admin  staff  2377 Mar  3 09:23 oauth2service.json
 ```
+### Do you have a browser?
+If your computer doesn't support a browser, Google Cloud Shell for instance, execute this command:
+```
+admin@server:/usr/local/gamadv-xtd3$ gam config no_browser true save
+```
 ### Update your project to include the additional APIs that GAMADV-XTD3 uses.
 ```
 admin@server:/usr/local/gamadv-xtd3$ gam update project
@@ -162,9 +170,9 @@ You will be given instructions on how to get the authorization on another comput
 admin@server:/usr/local/gamadv-xtd3$ rm -f ~/.gam/oauth2.txt
 admin@server:/usr/local/gamadv-xtd3$ ./gam version
 WARNING: Config File: /Users/admin/.gam/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/.gam/oauth2.txt, Not Found
-GAM 4.85.00 - https://github.com/taers232c/GAMADV-XTD3
+GAM 4.89.07 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
-Python 3.7.3 64-bit final
+Python 3.7.4 64-bit final
 google-api-python-client 1.7.8
 httplib2 0.12.1
 auth2client 4.1.3
@@ -374,11 +382,14 @@ admin@server:/usr/local/gamadv-xtd3$
 ## Windows
 
 This example assumes that GAMADV-XTD3 has been installed in C:\GAMADV-XTD3.
+If you've installed GAMADV-XTD3 in another diretory, subtitute that value in the directions.
+
 Set environment variable OLDGAMPATH to point to the existing Gam directory; C:\GAM will be used in this example.
+If your existing Gam is in another directory, subtitute that value in the directions.
 ```
 C:\GAMADV-XTD3>set OLDGAMPATH=C:\GAM
 ```
-Verify that OLDGAMPATH points to the correct location.
+### Verify that OLDGAMPATH points to the correct location.
 ```
 C:\GAMADV-XTD3>dir %OLDGAMPATH%\*.json
  Volume in drive C has no label.
@@ -512,6 +523,11 @@ C:\GAMADV-XTD3>dir %HOMEPATH%\.gam
                5 File(s)          4,065 bytes
                3 Dir(s)  110,532,538,368 bytes free
 ```
+### Do you have a browser?
+If your computer doesn't support a browser, execute this command:
+```
+C:\GAMADV-XTD3>gam config no_browser true save
+```
 ### Update your project to include the additional APIs that GAMADV-XTD3 uses.
 ```
 C:\GAMADV-XTD3>gam update project
@@ -559,9 +575,9 @@ or, if you have Firefox or Chrome, you can perform the steps locally.
 C:\GAMADV-XTD3>del %HOMEPATH%\.gam\oauth2.txt
 C:\GAMADV-XTD3>gam version
 WARNING: Config File: C:\Users\Administrator\.gam\gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: C:\Users\Administrator\.gam\oauth2.txt, Not Found
-GAM 4.85.00 - https://github.com/taers232c/GAMADV-XTD3
+GAM 4.89.07 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
-Python 2.7.16 64-bit final
+Python 3.7.4 64-bit final
 google-api-python-client 1.7.8
 httplib2 0.12.1
 auth2client 4.1.3
