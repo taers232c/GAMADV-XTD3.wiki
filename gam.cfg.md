@@ -465,19 +465,20 @@ You have five clients: main, foo, goo, shared1 and shared2; 90% of your work is 
 * Clients main, foo and goo have distinct oauth2service.json and client_secrets.json files.
 * Clients shared1 and shared2 have shared oauth2service.json and client_secrets.json files.
 * All clients have distinct oauth2.txt files.
-* The files for foo, goo, shared1 and shared2 have prefixes to indicate the client; the main files do not have prefixes.
+* The files for foo, and goo are in sub-directories.
+* The files shared1 and shared2 have prefixes to indicate the client; the main files do not have prefixes.
 * All files are in OldGamPath. You have been using the environment variables CLIENTSECRETS, OAUTHFILE and OAUTHSERVICEFILE
 to specify the client on which to operate. You have:
     - client_secrets.json, oauth2.txt, oauth2service.json
-    - foo_client_secrets.json, foo_oauth2.txt, foo_oauth2service.json
-    - goo_client_secrets.json, goo_oauth2.txt, goo_oauth2service.json
+    - foo/ient_secrets.json, foo/oauth2.txt, foo/oauth2service.json
+    - goo/client_secrets.json, goo/oauth2.txt, goo/oauth2service.json
     - shared_client_secrets.json, shared_oauth2service.json
     - shared1_oauth2.txt, shared2_oauth2.txt
 
 client_secrets.json, oauth2.txt, oauth2service.json, extra_args.txt were copied to their new location
 when you initially executed the command: gam select default verify
 
-Copy the prefixed files to GamConfigDir by hand as necessary.
+Copy the subdirectory and prefixed files to GamConfigDir by hand as necessary.
 
 Edit gam.cfg to set up additional clients; it should look like this when complete.
 ```
@@ -550,16 +551,12 @@ user_service_account_access_only = false
 [foo]
 domain = foo.com
 customer_id = 1111111111
-oauth2service_json = foo_oauth2service.json
-client_secrets_json = foo_client_secrets.json
-oauth2_txt = foo_oauth2.txt
+config_dir = foo
 
 [goo]
 domain = goo.com
 customer_id = 2222222222
-oauth2service_json = goo_oauth2service.json
-client_secrets_json = goo_client_secrets.json
-oauth2_txt = goo_oauth2.txt
+config_dir = goo
 
 [shared1]
 domain = shared1.org

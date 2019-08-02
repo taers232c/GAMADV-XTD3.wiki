@@ -68,16 +68,16 @@ No filtering.
 ```
 gam print users name
 primaryEmail,name.givenName,name.familyName,name.fullName
-testuser1@rdschool.org,Test,User1,Test User1
-testuser2@rdschool.org,Test,User2,Test User2
+testuser1@domain.com,Test,User1,Test User1
+testuser2@domain.com,Test,User2,Test User2
 ...
 ```
 With filtering.
 ```
 gam config csv_output_header_filter "primaryEmail,name.fullName" print users name
 primaryEmail,name.fullName
-testuser1@rdschool.org,Test User1
-testuser2@rdschool.org,Test User2
+testuser1@domain.com,Test User1
+testuser2@domain.com,Test User2
 ...
 ```
 
@@ -131,15 +131,15 @@ You want a list of users with phone numbers in the area code 510; the number can
 ```
 gam config csv_output_header_filter "primaryEmail,name.fullName,phones.*value" csv_output_row_filter "'phones.\d+.value:regex:(?:\(510\) )|(?:510-)\d{3}-\d{4}'" print users name phones
 primaryEmail,name.fullName,phones.0.value
-testuser1@rdschool.org,Test User1,(510) 555-1212
-testuser2@rdschool.org,Test User2,510-555-1212
+testuser1@domain.com,Test User1,(510) 555-1212
+testuser2@domain.com,Test User2,510-555-1212
 ```
 You want a list of users not in the organization cost center "Tech Support".
 ```
 gam config csv_output_header_filter "primaryEmail,name.fullName,orgUnitPath,organizations.*costCenter" csv_output_row_filter 'organizations.*costCenter:notregex:"Tech Support"' print users fields name,ou,organizations
 primaryEmail,name.fullName,orgUnitPath,organizations.0.costCenter
-testuser1@rdschool.org,Test User1,/Test,Sales
-testuser2@rdschool.org,Test User2,/Test,Development
+testuser1@domain.com,Test User1,/Test,Sales
+testuser2@domain.com,Test User2,/Test,Development
 ```
 ## Saving filters in gam.cfg
 If you define a value for `csv_output_header_filter` or `csv_output_row_filter` in the `[DEFAULT]` section of `gam.cfg`,
@@ -149,8 +149,31 @@ it will apply to every `gam print` command which is probably not desirable. You 
 csv_output_header_filter = primaryEmail,name.fullName,phones.*value
 csv_output_row_filter = 'phones.\d+.value:regex:(?:\(510\) )|(?:510-)\d{3}-\d{4}'
 
-$ gam select Filter510 print users name phone
+$ gam selectfilter Filter510 print users name phone
 primaryEmail,name.fullName,phones.0.value
-testuser1@rdschool.org,Test User1,(510) 555-1212
-testuser2@rdschool.org,Test User2,510-555-1212
+testuser1@domain.com,Test User1,(510) 555-1212
+testuser2@domain.com,Test User2,510-555-1212
+```
+
+If you have multiple customers or domains in separate sections of gam.cfg, you use `select` to choose the customer/domain
+and `selectfilter` to choose a filter.
+```
+[foo]
+domain = foo.com
+customer_id = 1111111111
+config_dir = foo
+
+[goo]
+domain = goo.com
+customer_id = 2222222222
+config_dir = goo
+
+[Filter510]
+csv_output_header_filter = primaryEmail,name.fullName,phones.*value
+csv_output_row_filter = 'phones.\d+.value:regex:(?:\(510\) )|(?:510-)\d{3}-\d{4}'
+
+$ gam select foo selectfilter Filter510 print users name phone
+primaryEmail,name.fullName,phones.0.value
+testuser1@foo.com,Test User1,(510) 555-1212
+testuser2@foo.com,Test User2,510-555-1212
 ```
