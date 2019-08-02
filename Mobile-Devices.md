@@ -76,8 +76,7 @@ gam update mobile <MobileEntity> action <MobileAction>
 gam delete mobile <MobileEntity>
         [doit] [matchusers <UserTypeEntity>]
 ```
-If more that one device is specified in `<MobileEntity>`, the `doit` option must be used
-to enable execution.
+If `<MobileEntity>` uses a query, the `doit` option must be used to enable execution.
 
 The `matchusers <UserTypeEntity>` option disables execution on devices that don't have
 have an email address contained in that list.
