@@ -47,6 +47,26 @@ You can download the current GAMADV-XTD3 release from the [GitHub Releases](http
   - Download the installer and run it.
   - Start a Command Prompt/PowerShell session and cd to the install directory.
 
+* Executable Archive, Manual, Windows (Old Versions, e.g., Server 2008) 32 bit
+  - `gamadv-xtd3-4.wx.yz-windows-x86.zip`
+  - Download the archive, extract the contents into some directory.
+  - Start a terminal session and cd to the install directory.
+
+* Executable Installer, Manual, Windows (Old Versions, e.g., Server 2008) 32 bit
+  - `gamadv-xtd3-4.wx.yz-windows-x86.msi`
+  - Download the installer and run it.
+  - Start a Command Prompt/PowerShell session and cd to the install directory.
+
+* Executable Archive, Manual, Windows (Old Versions, e.g., Server 2008) 64 bit
+  - `gamadv-xtd3-4.wx.yz-windows-x86_64.zip`
+  - Download the archive, extract the contents into some directory.
+  - Start a terminal session and cd to the install directory.
+
+* Executable Installer, Manual, Windows (Old Versions, e.g., Server 2008) 64 bit
+  - `gamadv-xtd3-4.wx.yz-windows-x86_64.msi`
+  - Download the installer and run it.
+  - Start a Command Prompt/PowerShell session and cd to the install directory.
+
 * Source, all platforms
   - `Source code(zip)`
   - `Source code(tar.gz)`
