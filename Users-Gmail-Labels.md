@@ -70,7 +70,7 @@ gam user user@domain.com update label search "^Foo$" replace "Bar" merge keepold
 ```
 If you want to use part of an old label name in the new label name, you isolate the portion of the old label name you want to keep
 and indicate in the new label name where the isolated portion goes. In `search <RegularExpression>` there should be at least one instance of a
-parenthesized expression, e.g., `(.*)`. In `replace <LabelReplacement>`, `\1`, '\2`, ... indicate where the isolated portions go.
+parenthesized expression, e.g., `(.*)`. In `replace <LabelReplacement>`, `\1`, `\2`, ... indicate where the isolated portions go.
 ```
 gam user user@domain.com update label search "^INBOX/(.*)$" replace "O365/\1"
 ```
