@@ -202,7 +202,7 @@ gam <UserTypeEntity> untrash messages|threads
 
 ### Manage a selected set of messages
 * `((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+` - Criteria to select messages
-* `max_to_xxx` - Limit the number of messages that will be processed
+* `max_to_xxx` - Limit the number of messages that will be processed; use a value of 0 for no limit
 * `doit` - No messages are processed unless you specify `doit`. By not specifying `doit`, you can preview the messages selected to verify that the results match your expectations.
 
 By default, Gam fetches all matching messages from Google and then processes only `max_to_process` of them.
