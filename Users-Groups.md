@@ -39,6 +39,8 @@ gam user billy@domain.com delete groups
 ```
 
 ## Display users group membership
+It takes one API call to get the list of groups to which a user belongs and one API call per group to get the user's role.
+
 Display data in CSV format.
 ```
 gam <UserTypeEntity> print groups [roles <GroupRoleList>] [domain <DomainName>] [todrive <ToDriveAttributes>*]
