@@ -179,6 +179,8 @@ See https://developers.google.com/admin-sdk/directory/v1/guides/search-users
 
 `<QueryUserList>` may require special quoting based on whether the queries contain spaces, commas or single quotes
 
+Note that the results are all users who match one or more of the queries. In other words this is "OR" logic, and you get the union of all matching results.
+
 For quoting rules, see: [List Items](List-Items)
 
 ### Users in a flat file/Google Doc
