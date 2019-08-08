@@ -294,6 +294,7 @@ For each row, the value from the GradYear column is matched against the `keypatt
 Example 1, print users based on multiple queries.
 
 `gam queries "orgTitle=Specialist,orgTitle=Technician" print users allfields`
+
 `gam queries "\"orgName='Sales Org' orgTitle=Manager\",\"orgName='Marketing Org'\"" print users allfields`
 
 Example 2, print information about users in two Org Units that contain spaces in their names.
