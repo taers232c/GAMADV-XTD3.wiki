@@ -51,7 +51,7 @@ By default, all groups to which a member belongs are displayed, these options al
 * `roles <GroupRoleList>` - Limit display to those groups for which the user has a specific role
 * `domain <DomainName>` - Limit display to groups in the domain `<DomainName>`
 
-### Excamples
+### Examples
 ```
 $ gam users testuser1,testuser2 show groups
 User: testuser1@domain.com, Show maximum of 6 Groups (1/2)
