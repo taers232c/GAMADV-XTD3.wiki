@@ -50,3 +50,53 @@ gam <UserTypeEntity> show groups [roles <GroupRoleList>] [domain <DomainName>]
 By default, all groups to which a member belongs are displayed, these options allow selection of subsets of groups:
 * `roles <GroupRoleList>` - Limit display to those groups for which the user has a specific role
 * `domain <DomainName>` - Limit display to groups in the domain `<DomainName>`
+
+### Excamples
+```
+$ gam users testuser1,testuser2 show groups
+User: testuser1@domain.com, Show maximum of 6 Groups (1/2)
+  Group: testgroup1@domain.com, Role: OWNER (1/6)
+  Group: testgroup2@domain.com, Role: MEMBER (2/6)
+  Group: testgroup3@domain.com, Role: MEMBER (3/6)
+  Group: testgroup@domain.net, Role: MEMBER (4/6)
+  Group: testgroup@domain.com, Role: MEMBER (5/6)
+  Group: testnet@domain.net, Role: MEMBER (6/6)
+User: testuser2@domain.com, Show maximum of 3 Groups (2/2)
+  Group: testgroup2@domain.com, Role: OWNER (1/3)
+  Group: testgroup3@domain.com, Role: MEMBER (2/3)
+  Group: testgroup@domain.com, Role: MEMBER (3/3)
+
+$ gam users testuser1,testuser2 print groups
+User,Group,Role
+testuser1@domain.com,testgroup1@domain.com,OWNER
+testuser1@domain.com,testgroup2@domain.com,MEMBER
+testuser1@domain.com,testgroup3@domain.com,MEMBER
+testuser1@domain.com,testgroup@domain.net,MEMBER
+testuser1@domain.com,testgroup@domain.com,MEMBER
+testuser1@domain.com,testnet@domain.net,MEMBER
+testuser2@domain.com,testgroup2@domain.com,OWNER
+testuser2@domain.com,testgroup3@domain.com,MEMBER
+testuser2@domain.com,testgroup@domain.com,MEMBER
+
+$ gam users testuser1,testuser2 show groups roles owner
+User: testuser1@domain.com, Show maximum of 6 Groups (1/2)
+  Group: testgroup1@domain.com, Role: OWNER (1/6)
+User: testuser2@domain.com, Show maximum of 3 Groups (2/2)
+  Group: testgroup2@domain.com, Role: OWNER (1/3)
+
+$ gam users testuser1,testuser2 print groups roles owner
+User,Group,Role
+testuser1@domain.com,testgroup1@domain.com,OWNER
+testuser2@domain.com,testgroup2@domain.com,OWNER
+
+$ gam users testuser1,testuser2 show groups domain domain.net
+User: testuser1@domain.com, Show maximum of 2 Groups (1/2)
+  Group: testgroup@domain.net, Role: MEMBER (1/2)
+  Group: testnet@domain.net, Role: MEMBER (2/2)
+User: testuser2@domain.com, Show maximum of 0 Groups (2/2)
+
+$ gam users testuser1,testuser2 print groups domain domain.net
+User,Group,Role
+testuser1@domain.com,testgroup@domain.net,MEMBER
+testuser1@domain.com,testnet@domain.net,MEMBER
+```
