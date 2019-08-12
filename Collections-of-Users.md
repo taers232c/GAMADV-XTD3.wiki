@@ -297,7 +297,7 @@ Example 1, print users who are specialists or technicians:
 
 `gam queries "orgTitle=Specialist,orgTitle=Technician" print users allfields`
 
-Example 2, print users in the sales org, marketing org, on have a title of manager:
+Example 2, print users in the sales org, marketing org, or have a title of manager:
 
 `gam queries "\"orgName='Sales Org' orgTitle=Manager\",\"orgName='Marketing Org'\"" print users allfields`
 
