@@ -293,12 +293,14 @@ For each row, the value from the GradYear column is matched against the `keypatt
 
 ## Examples using multiple queries or Org Units
 
-Example 1, print users based on multiple queries.
+Example 1, print users who are specialists or technicians:
 
 `gam queries "orgTitle=Specialist,orgTitle=Technician" print users allfields`
 
+Example 2, print users in the sales org, marketing org, on have a title of manager:
+
 `gam queries "\"orgName='Sales Org' orgTitle=Manager\",\"orgName='Marketing Org'\"" print users allfields`
 
-Example 2, print information about users in two Org Units that contain spaces in their names.
+Example 2, print users in either of two Org Units that contain spaces in their names.
 
-`gam ous "'/Students/Middle School/2018','/Students/Middle School/2019'" print users allfields`
+`gam queries "'/Students/Middle School/2018','/Students/Middle School/2019'" print users allfields`
