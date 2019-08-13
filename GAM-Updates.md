@@ -3,6 +3,15 @@
 Added `mobile_max_results` to `gam.cfg`; when retrieving lists of mobile devices from the API,
 how many should be retrieved in each chunk. The default and maximum is 100.
 
+Added code to check for out-of-range `xxx_max_results` values in `gam.cfg`. If you get a message like this:
+```
+WARNING: Config File: /Users/GAMUser/.gam/gam.cfg, Section: DEFAULT, Item: device_max_results, Value: 500, Expected: integer 1<=x<=200, Used: 200
+```
+Gam will properly execute your command. You should correct the value like this:
+```
+gam select default config device_max_results 200 save
+```
+
 ### 4.90.02
 
 Update `gam <UserTypeEntity> print/show groups` to handle case where a user in a group has no role.
