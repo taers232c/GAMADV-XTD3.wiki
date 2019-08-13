@@ -180,10 +180,10 @@ debug_level
         Default: 0
         Signal file: GamConfigDir/debug.gam
 device_max_results
-        When retrieving lists of ChromeOS/Mobile devices from API,
+        When retrieving lists of ChromeOS devices from API,
         how many should be retrieved in each chunk
-        Default: 100
-        Range: 1 - 1000
+        Default: 200
+        Range: 1 - 200
         Environment variable: GAM_DEVICE_MAX_RESULTS
 domain
         Google Domain
@@ -225,17 +225,23 @@ member_max_results
         When retrieving lists of Google Group members from API,
         how many should be retrieved in each chunk
         Default: 200
-        Range: 1 - 10000
+        Range: 1 - 200
 message_batch_size
         When deleting or modifying Gmail messages,
         how many should be processed in each batch
-        Default: 1000
+        Default: 50
         Range: 1 - 1000
 message_max_results
         When retrieving lists of Gmail messages from API,
         how many should be retrieved in each chunk
         Default: 1000
         Range: 1 - 10000
+mobile_max_results
+        When retrieving lists of Mobile devices from API,
+        how many should be retrieved in each chunk
+        Default: 100
+        Range: 1 - 100
+        Environment variable: GAM_MOBILEE_MAX_RESULTS
 never_time
         The value to be substituted whenever a Google datetime variable
         has the value "1970-01-01T00:00:00.000Z"
@@ -369,7 +375,7 @@ Section: DEFAULT
   csv_output_users_audit = false
   customer_id =
   debug_level = 0
-  device_max_results = 500
+  device_max_results = 200
   domain =
   drive_dir = /Users/admin/Downloads
   drive_max_results = 1000
@@ -379,8 +385,9 @@ Section: DEFAULT
   extra_args =
   inter_batch_wait = 0
   member_max_results = 200
-  message_batch_size = 1000
+  message_batch_size = 50
   message_max_results = 1000
+  mobile_max_results = 100
   never_time = Never
   no_browser = false
   no_cache = false
@@ -508,7 +515,7 @@ csv_output_row_filter = ''
 csv_output_users_audit = false
 customer_id = 0000000000
 debug_level = 0
-device_max_results = 500
+device_max_results = 200
 domain = main.com
 drive_dir = /Users/admin/Downloads
 drive_max_results = 1000
@@ -518,8 +525,9 @@ event_max_results = 250
 extra_args =
 inter_batch_wait = 0
 member_max_results = 200
-message_batch_size = 1000
+message_batch_size = 50
 message_max_results = 1000
+mobile_max_results = 100
 never_time = Never
 no_browser = false
 no_cache = false
