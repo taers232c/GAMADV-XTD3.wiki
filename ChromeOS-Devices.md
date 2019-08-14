@@ -36,7 +36,7 @@
 
 <CrOSFieldName> ::=
         activetimeranges|timeranges|
-        annotatedassetid|assedid|asset|
+        annotatedassetid|assetid|asset|
         annotatedlocation|location|
         annotateduser|user|
         bootmode|
