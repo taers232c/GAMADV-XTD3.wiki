@@ -54,6 +54,8 @@
         phones|phone|
         posixaccounts|posix|
         primaryemail|username|
+        recoveryemail|
+        recoveryphone|
         relations|relation|
         sshpublickeys|ssh|sshkeys|
         suspended|
@@ -80,6 +82,8 @@
         (note clear|([text_html|text_plain] <String>|(file <FileName> [charset <Charset>])))|
         (org|ou|orgunitpath <OrgUnitPath>)
         (password random|<Password>)|
+        (recoveryemail <EmailAddress>)|
+        (recoveryphone <string>)|
         (suspended <Boolean>)|
         (<SchemaName>.<FieldName> [multivalued|multivalue|value|multinonempty
                                   [type home|other|work|(custom <String>)]] <String>)
