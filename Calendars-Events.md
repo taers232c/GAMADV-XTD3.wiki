@@ -149,6 +149,7 @@
 <PropertyKey> ::= <String>
 <PropertyValue> ::= <String>
 <TimeZone> ::= <String>
+        See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 <EventAttribute> ::=
         (anyonecanaddself [<Boolean>])|

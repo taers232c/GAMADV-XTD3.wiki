@@ -39,16 +39,20 @@
         annotatedassetid|assetid|asset|
         annotatedlocation|location|
         annotateduser|user|
+        autoupdateexpiration|
         bootmode|
         cpustatusreports|
         devicefiles|
         deviceid|
         diskvolumereports|
+        dockmacaddress|
         ethernetmacaddress|
+        ethernetmacaddress0|
         firmwareversion|
         lastenrollmenttime|
         lastsync|
         macaddress|
+        manufacturedate|
         meid|
         model|
         notes|
@@ -229,6 +233,7 @@ that repeat with multiple subvalues each, yielding a large number of columns tha
 * `guessaue` - Output columns `guessedAUEDate` and `guessedAUEModel` that indicate the Auto Update Expiration information for the device. You should compare `model` and `guessedAUEModel` to verify that the proper date has been
 determined.
     * See: https://support.google.com/chrome/a/answer/6220366
+    * Google recently (2019-08) added a field, `autoUpdateExpiration`, that shows the Auto Update Expiration date.
 
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
