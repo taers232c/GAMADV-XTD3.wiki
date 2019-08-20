@@ -163,7 +163,7 @@ writes the credentials into the file oauth2.txt.
 
 If the computer on which you are running GAM does not have access to a browser, issue this command:
 ```
-gam config no_browser true oauth request
+gam config no_browser true oauth create
 ```
 You will be given instructions on how to get the authorization on another computer and apply it locally.
 ```
@@ -529,9 +529,6 @@ your default browser is Internet Explorer or Edge, issue this command:
 ```
 C:\GAMADV-X>gam config no_browser true save
 ```
-You will be given instructions on how to get the authorization on another computer and apply it locally.
-Or, if you're on a PC and have Firefox or Chrome, you can perform the steps locally.
-
 ### Update your project to include the additional APIs that GAMADV-XTD3 uses.
 ```
 C:\GAMADV-XTD3>gam update project
@@ -571,10 +568,14 @@ Create oauth2.txt; it must be deleted and recreated because it is in a different
 If the PC on which you are running GAM does not have access to a browser or if
 your default browser is Internet Explorer or Edge, issue this command:
 ```
-gam config no_browser true oauth request
+gam config no_browser true oauth create
 ```
-You will be given instructions on how to get the authorization on another computer and apply it locally;
-or, if you have Firefox or Chrome, you can perform the steps locally.
+You will be given instructions on how to get the authorization; this involves a long URL that must be copied/pasted.
+Older versions of Command Prompt and PowerShell (Windows 7/8, Server 2008) can't properly copy/paste multi line strings;
+GAM writes the long URL into the file `gamoauthurl.txt` in the folder with the GAM executable.
+You can open the file with Notepad/Wordpad, do a control-A to select the text, control-C to copy the text,
+start a browser and paste the URL (control-V) into the address bar. Authenticate and copy the Verification code
+back to your Command Prompt/PowerShell window.
 ```
 C:\GAMADV-XTD3>del %HOMEPATH%\.gam\oauth2.txt
 C:\GAMADV-XTD3>gam version
