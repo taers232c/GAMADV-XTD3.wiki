@@ -3,7 +3,7 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
-- [Create user contacts](#manage-user-contacts)
+- [Create user contacts](#create-user-contacts)
 - [Update user contacts](#update-user-contacts)
 - [Delete user contacts](#delete-user-contacts)
 - [Clear old email addresses from contacts](#clear-old-email-addresses-from-contacts)
