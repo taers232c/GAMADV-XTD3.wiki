@@ -199,6 +199,8 @@ these contact groups will be removed from the current contact group list for the
 
 When `contactgroup` is specified, `addcontactgroup` and `removecontactgroup` are ignored.
 
+You can clear all contact groups from a contact with `contactgroup clear`.
+
 ## Delete user contacts
 ```
 gam <UserTypeEntity> delete contacts <ContactEntity>|<UserContactSelection>
