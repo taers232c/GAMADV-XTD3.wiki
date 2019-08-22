@@ -2,10 +2,11 @@
 - [API documentation](#api-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
-- [Manage domain shared contacts](#manage-domain-shared-contacts)
+- [Create domain shared contacts](#manage-domain-shared-contacts)
+- [Update domain shared contacts](#update-domain-shared-contacts)
+- [delete domain shared contacts](#delete-domain-shared-contacts)
 - [Clear old email addresses from contacts](#clear-old-email-addresses-from-contacts)
 - [Delete duplicate email addresses from contacts](#delete-duplicate-email-addresses-from-contacts)
-- [Manage domain shared contacts](#manage-domain-shared-contacts)
 - [Manage domain contact photos](#manage-domain-contact-photos)
 - [Display domain shared contacts](#display-domain-shared-contacts)
 - [Display global address list](#display-global-address-list)
@@ -156,10 +157,16 @@
 <ContactOrderByFieldName> ::=
         lastmodified
 ```
-## Manage domain shared contacts
+## Create domain shared contacts
 ```
 gam create contact <ContactAttribute>+
+```
+## Update domain shared contacts
+```
 gam update contacts <ContactEntity>|<ContactSelection> <ContactAttribute>+
+```
+## Delete domain shared contacts
+```
 gam delete contacts <ContactEntity>|<ContactSelection>
 ```
 ## Clear old email addresses from contacts

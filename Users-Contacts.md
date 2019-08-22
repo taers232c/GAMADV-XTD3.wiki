@@ -3,7 +3,9 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
-- [Manage user contacts](#manage-user-contacts)
+- [Create user contacts](#manage-user-contacts)
+- [Update user contacts](#update-user-contacts)
+- [Delete user contacts](#delete-user-contacts)
 - [Clear old email addresses from contacts](#clear-old-email-addresses-from-contacts)
 - [Delete duplicate email addresses from contacts](#delete-duplicate-email-addresses-from-contacts)
 - [Manage user contact photos](#manage-user-contact-photos)
@@ -76,7 +78,6 @@
                 notprimary|primary)|
         (calendar work|home|free-busy|<String> <URL>
                 notprimary|primary)|
-        (contactgroup clear|<ContactGroupItem>)|
         (email work|home|other|<String> <EmailAddress>
                 notprimary|primary)|
         (event anniversary|other|<String> <Date>)|
@@ -170,11 +171,36 @@
 <ContactGroupAttribute> ::=
         (name <String>)
 ```
-## Manage user contacts
+## Create user contacts
 ```
 gam <UserTypeEntity> create contact <ContactAttribute>+
-gam <UserTypeEntity> update contacts <ContactEntity> <ContactAttribute>+
-gam <UserTypeEntity> update contacts <UserContactSelection> endquery <ContactAttribute>+
+        (contactgroup <ContactGroupItem>)*
+```
+You may specify zero or more contact groups with `(contactgroup <ContactGroupItem>)*`;
+these contact groups define the complete contact group list for the contact.
+
+## Update user contacts
+```
+gam <UserTypeEntity> update contacts <ContactEntity>|(<UserContactSelection> endquery) <ContactAttribute>+
+        (contactgroup <ContactGroupItem>)*|((addcontactgroup <ContactGroupItem>)* (removecontactgroup <ContactGroupItem>)*)
+```
+User contacts may be assigned to Contact Groups or may be unassigned and appear under Other Contacts. The Contacts API
+allows selection of contacts by Contact Group; in Gam you specify `selectcontactgroup <ContactGroupItem>`. However, the API
+does not allow selection of contacts from the Other Contacts section. If you specify `selectothercontacts`, then GAM will select only the contacts from "Other Contacts".
+
+You may specify zero or more contact groups with `(contactgroup <ContactGroupItem>)*`;
+these contact groups define the complete contact group list for the contact.
+
+You may specify zero or more contact groups with `(addcontactgroup <ContactGroupItem>)*`;
+these contact groups will be added to the current contact group list for the contact.
+
+You may specify zero or more contact groups with `(removecontactgroup <ContactGroupItem>)*`;
+these contact groups will be removed from the current contact group list for the contact.
+
+When `contactgroup` is specified, `addcontactgroup` and `removecontactgroup` are ignored.
+
+## Delete user contacts
+```
 gam <UserTypeEntity> delete contacts <ContactEntity>|<UserContactSelection>
 ```
 User contacts may be assigned to Contact Groups or may be unassigned and appear under Other Contacts. The Contacts API
