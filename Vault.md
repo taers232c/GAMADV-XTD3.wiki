@@ -29,8 +29,12 @@
         See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 <UniqueID> ::= uid:<String>
 <ExportItem> ::= <UniqueID>|<String>
+<ExportStatus> ::= completed|failed|inprogrsss
+<ExportStatusList> ::= "<ExportStatus>(,<ExportStatus>)*"
 <HoldItem> ::= <UniqueID>|<String>
 <MatterItem> ::= <UniqueID>|<String>
+<MatterState> ::= open|closed|deleted
+<MatterStateList> ::= "<MatterState>(,<MatterState>)*"
 
 <QueryVaultCorpus> ::= <String> See: https://developers.google.com/vault/reference/rest/v1/matters.holds#CorpusQuery
 
@@ -70,9 +74,12 @@ Vault Matters can be in one of three states: `OPEN`, `CLOSED` and `DELETED`. The
 ## Display Vault Matters
 ```
 gam info vaultmatter|matter <MatterItem>
-gam show vaultmatters|matters [basic|full]
-gam print vaultmatters|matters [todrive <ToDriveAttribute>*] [basic|full]
+
+gam print vaultmatters|matters [todrive <ToDriveAttributes>*] [basic|full] [matterstate <MatterStateList>]
+gam show vaultmatters|matters [basic|full] [matterstate <MatterStateList>]
 ```
+For `show` and `print`, all matters are displayed by default; use `matterstate <MatterStateList>` to display matters filtered by state.
+
 ## Create Vault Exports
 Create a Google Vault export request.
 ```
@@ -176,10 +183,14 @@ This will only be successful if there is one main Zip file in the export.
 ```
 gam info vaultexport|export <ExportItem> matter <MatterItem>
 gam info vaultexport|export <MatterItem> <ExportItem>
-gam show vaultexports|exports [matter|matters <MatterItemList>] [shownames]
-gam print vaultexports|exports [todrive <ToDriveAttribute>*] [matter|matters <MatterItemList>] [shownames]
+gam print vaultexports|exports [todrive <ToDriveAttributes>*]
+        [matters <MatterItemList>] [exportstatus <ExportStatusList>] [shownames]
+gam show vaultexports|exports
+        [matters <MatterItemList>] [exportstatus <ExportStatusList>] [shownames]
 ```
 For `show` and `print`, exports for all matters are displayed by default; use `matter|matters <MatterItemList>` to display exports for a specific set of matters.
+
+For `show` and `print`, all exports are displayed by default; use `exportstatus <ExportStatusList>` to display exports filtered by status.
 
 The `shownames` argument controls whether account and org unit names are displayed; additional API calls are required to get the names.
 
@@ -268,8 +279,8 @@ The types of email addresses in `<EmailItemList>` is determined by the value of 
 ```
 gam info vaulthold|hold <HoldItem> matter <MatterItem> [shownames]
 gam info vaulthold|hold <MatterItem> <HoldItem> [shownames]
-gam show vaultholds|holds [matter|matters <MatterItemList>] [shownames]
 gam print vaultholds|holds [todrive <ToDriveAttribute>*] [matter|matters <MatterItemList>] [shownames]
+gam show vaultholds|holds [matter|matters <MatterItemList>] [shownames]
 ```
 Vault holds can only be displayed in `OPEN` matters.
 

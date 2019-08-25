@@ -41,7 +41,8 @@
 gam update group|groups <GroupEntity> create|add [owner|manager|member]
         [usersonly|groupsonly] [notsuspended|suspended]
         [[delivery] allmail|abridged|daily|digest|none|nomail|disabled]
-        [preview] <UserTypeEntity>
+        [preview]
+        <UserTypeEntity>
 ```
 When `<UserTypeEntity>` specifies a group or groups:
 * `usersonly` - Only the user members from the specified groups are added
@@ -72,7 +73,8 @@ gam config batch_size 20 inter_batch_wait 1 update group testgroup@domain.com ad
 ```
 gam update group|groups <GroupEntity> delete|remove [owner|manager|member]
         [usersonly|groupsonly]
-        [preview] <UserTypeEntity>
+        [preview]
+        <UserTypeEntity>
 ```
 `owner|manager|member` is ignored, deletions take place regardless of role.
 
@@ -95,8 +97,10 @@ A synchronize operation gets the current membership for a group and does adds an
 ```
 gam update group|groups <GroupEntity> sync [owner|manager|member]
         [usersonly|groupsonly] [addonly|removeonly] [notsuspended|suspended]
+        [removedomainnostatusmembers]
         [[delivery] allmail|abridged|daily|digest|none|nomail|disabled]
-        [preview] <UserTypeEntity>
+        [preview]
+        <UserTypeEntity>
 ```
 If `owner|manager|member` is not specified, `member` is assumed.
 
@@ -107,6 +111,10 @@ When `<UserTypeEntity>` specifies a group or groups:
 By default, when synchronizing members from groups or organization units, all users, whether suspended or not, are included.
 * `notsuspended` - Do not include suspended users, this is common
 * `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+
+The `removedomainnostatusmembers` option is used to remove members from the group that are in your domain but have no status.
+These members were added to the group before the user or group that they represent was created.
+Your domain is defined as the value from `domain` in `gam.cfg` if it is defined, or, if not, the domain of your G Suite Admin in oauth2.txt.
 
 You can set the `delivery` option for the new members:
 * `allmail` - All messages, delivered as soon as they arrive
@@ -155,13 +163,25 @@ the group members of the group are unaffected.
 ## Delete members from a group by role
 ```
 gam update group|groups <GroupEntity> clear [member] [manager] [owner]
-        [notsuspended|suspended]
+        [usersonly|groupsonly] [notsuspended|suspended]
+        [removedomainnostatusmembers]
+        [preview]
 ```
 If none of `member`, `manager`, or `owner` are specified, `member` is assumed.
+
+By default, when clearing members from a group, all members, whether users or groups, ar included.
+* `usersonly` - Clear only the user members
+* `groupsonly` - Clear only the group members
 
 By default, when clearing members from a group, all members, whether suspended or not, are included.
 * `notsuspended` - Clear only non-suspended members, this is not common
 * `suspended` - Clear only suspended users, this is common
+
+The `removedomainnostatusmembers` option is used to clear members from the group that are in your domain but have no status.
+These members were added to the group before the user or group that they represent was created.
+Your domain is defined as the value from `domain` in `gam.cfg` if it is defined, or, if not, the domain of your G Suite Admin in oauth2.txt.
+
+If `preview` is specified, the deletes will be previewed but not executed.
 
 Gam deletes the members in batches and pauses between batches in order to avoid exceeding Google's quota limits. The size of the batch
 is set in `gam.cfg/batch_size` and the pause in `gam.cfg/inter_watch_wait`. For delete, values of 20 and 2 seem to give reasonable results.
@@ -176,7 +196,9 @@ gam config batch_size 20 inter_batch_wait 2 update group testgroup@domain.com cl
 gam update group|groups <GroupEntity> update [owner|manager|member]
         [usersonly|groupsonly]
         [[delivery] allmail|abridged|daily|digest|none|nomail|disabled]
-        [preview] [createifnotfound] <UserTypeEntity>
+        [createifnotfound]
+        [preview]
+        <UserTypeEntity>
 ```
 There are two items that can be updated: role and delivery. If neither option is specified,
 the users are updated to members; this is the behavior from previous versions. Otherwise,
@@ -195,9 +217,9 @@ You can set the `delivery` option for the updated members:
 * `none|nomail` - No messages
 * `disabled` - Remove subscription; this is what the documentation says, it's not clear what it means
 
-If `preview` is specified, the changes will be previewed but not executed.
-
 If, when attempting to update the role of a group member, the group member is not found, the `createifnotfound` option causes Gam to add the member with the specified role.
+
+If `preview` is specified, the changes will be previewed but not executed.
 
 ## Bulk membership changes
 Suppose you have a CSV file (GroupMembers.csv) with headers: group,role,email
@@ -209,6 +231,13 @@ The following command will synchronize the membership for all groups and roles.
 gam redirect stdout ./MemberUpdates.txt redirect stderr stdout update group csvkmd GroupMembers.csv keyfield group subkeyfield role datafield email sync csvdata email
 ```
 You can also do `create|add`, `delete` and `update` in this manner.
+
+If you want to update a specific role, you can do one of the following.
+```
+gam redirect stdout ./MemberUpdates.txt redirect stderr stdout update group csvkmd ./GroupMembers.csv keyfield group matchfield role MEMBER datafield email sync member csvdata email
+gam redirect stdout ./ManagerUpdates.txt redirect stderr stdout update group csvkmd ./GroupMembers.csv keyfield group matchfield role MANAGER datafield email sync manager csvdata email
+gam redirect stdout ./OwnerUpdates.txt redirect stderr stdout update group csvkmd ./GroupMembers.csv keyfield group matchfield role OWNER datafield email sync owner csvdata email
+```
 
 ## Display member delivery options
 

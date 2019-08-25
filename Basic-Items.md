@@ -69,14 +69,15 @@
 <MimeTypeShortcut> ::=
         gdoc|gdocument|
         gdrawing|
+        gfile|
         gfolder|gdirectory|
         gform|
         gfusion|
         gmap|
         gpresentation|
         gscript|
-        gsite|
-        gsheet|gspreadsheet
+        gsheet|gspreadsheet|
+        gsite
 <MimeTypeName> ::= application|audio|font|image|message|model|multipart|text|video
 <MimeType> ::= <MimeTypeShortcut>|(<MimeTypeName>/<String>)
 <ProductID> ::=
@@ -85,7 +86,7 @@
         Google-Coordinate|
         Google-Drive-storage|
         Google-Vault|
-        101001|101005|101031
+        101001|101005|101006|101031|101033|101034
 <SKUID> ::=
         cloudidentity|identity|1010010001|
         cloudidentitypremium|identitypremium|1010050001|
@@ -93,12 +94,19 @@
         gafb|gafw|basic|gsuitebasic|Google-Apps-For-Business|
         gafg|gsuitegovernment|gsuitegov|Google-Apps-For-Government|
         gams|postini|gsuitegams|gsuitepostini|gsuitemessagesecurity|Google-Apps-For-Postini|
-        gal|lite|gsuitelite|Google-Apps-Lite|
-        gau|unlimited|gsuitebusiness|Google-Apps-Unlimited|
-        gae|enterprise|gsuiteenterprise|1010020020|
+        gal|gsl|lite|gsuitelite|Google-Apps-Lite|
+        gau|gsb|unlimited|gsuitebusiness|Google-Apps-Unlimited|
+        gae|gse|enterprise|gsuiteenterprise|1010020020|
         gsefe|e4e|gsuiteenterpriseeducation|1010310002|
+        gsefes|e4es|gsuiteenterpriseeducationstudent|1010310003|
+        gsbau|businessarchived|gsuitebusinessarchived|1010340002|
+        gseau|enterprisearchived|gsuiteenterprisearchived|1010340001|
+        gvstarter|voicestarter|googlevoicestarter|1010330003|
+        gvstandard|voicestandard|googlevoicestandard|1010330004|
+        gvpremier|voicepremier|googlevoicepremier|1010330002|
         chrome|cdm|googlechromedevicemanagement|Google-Chrome-Device-Management|
         coordinate|googlecoordinate|Google-Coordinate|
+        d4e|driveenterprise|drive4enterprise|1010060001|
         drive20gb|20gb|googledrivestorage20gb|Google-Drive-storage-20GB|
         drive50gb|50gb|googledrivestorage50gb|Google-Drive-storage-50GB|
         drive200gb|200gb|googledrivestorage200gb|Google-Drive-storage-200GB|
@@ -130,17 +138,17 @@
         never|
         today
 <DateTime> ::=
-        <Year>-<Month>-<Day>T<Hour>:<Minute> |
+        <Year>-<Month>-<Day>(<Space>|T)<Hour>:<Minute> |
         (+|-)<Number>(m|h|d|w|y) |
         never|
         now|today
 <Time> ::=
-        <Year>-<Month>-<Day>T<Hour>:<Minute>:<Second>[.<MilliSeconds>](Z|(+|-(<Hour>:<Minute>))) |
+        <Year>-<Month>-<Day>(<Space>|T)<Hour>:<Minute>:<Second>[.<MilliSeconds>](Z|(+|-(<Hour>:<Minute>))) |
         (+|-)<Number>(m|h|d|w|y) |
         never|
         now|today
 <RegularExpression> ::= <String>
-        See: https://docs.python.org/2/library/re.html>
+        See: https://docs.python.org/3.7/library/re.html
 <ProjectID> ::= <String>
         Must match this Python Regular Expression: [a-z][a-z0-9-]{4,28}[a-z0-9]
 <SiteName> ::= [a-z,0-9,-]+
@@ -171,7 +179,7 @@
 <CourseAnnouncementState> ::= draft|published|deleted
 <CourseID> ::= <Number>|d:<CourseAlias>
 <CourseParticipantType> ::= teacher|teachers|student|students
-<CourseState> ::= active|archived|provisioned|declined
+<CourseState> ::= active|archived|provisioned|declined|suspended
 <CourseSubmissionID> ::= <Number>
 <CourseSubmissionState> ::= new|created|turned_in|returned|reclaimed_by_student
 <CourseTopicID> ::= <Number>
@@ -182,7 +190,11 @@
 <DomainAlias> ::= <String>
 <DomainName> ::= <String>(.<String>)+
 <DriveFileACLRole> ::=
-        commenter|contentmanager|editor|fileorganizer|organizer|owner|reader|writer
+        commenter|
+        contentmanager|fileorganizer|
+        contributor|editor|writer|
+        manager|organizer|owner|
+        reader|viewer
 <DriveFileID> ::= <String>
 <DriveFileURL> ::=
         https://docs.google.com/a/<DomainName>/document/d/<DriveFileID>/<String>
@@ -205,6 +217,8 @@
 <EventColorIndex> ::= <Number in range 1-11>
 <EventID> ::= <String>
 <EventName> ::= <String>
+<ExportItem> ::= <UniqueID>|<String>
+<ExportStatus> ::= completed|failed|inprogrsss
 <FeatureName> ::= <String>
 <FieldName> ::= <String>
 <FileName> ::= <String>
@@ -225,6 +239,7 @@
 <LabelReplacement> ::= <String>
 <Marker> ::= <String>
 <MatterItem> ::= <UniqueID>|<String>
+<MatterState> ::= open|closed|deleted
 <MaximumNumberOfSeats> ::= <Number>
 <MessageID> ::= <String>
 <MobileID> ::= <String>
@@ -294,10 +309,13 @@
 <ToDriveAttribute> ::=
         (tduser <EmailAddress>)|
         (tdtitle <String>)|
+        (tddescription <String>)|
+        (tdsheet <String>)|
         (tdparent id:<DriveFolderID>|<DriveFolderName>)|(tdfileid <DriveFileID>)
         (tdtimestamp [<Boolean>] [tddaysoffset <Number>] [tdhoursoffset <Number])|
         (tdlocalcopy [<Boolean>])|
-        (tdnobrowser [<Boolean>])
+        (tdnobrowser [<Boolean>])|
+        (tdnoemail [<Boolean>])
 <TransferID> ::= <String>
 <URI> ::= <String>
 <URL> ::= <String>
