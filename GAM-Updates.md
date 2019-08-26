@@ -1,6 +1,6 @@
 ### 4.93.00
 
-Added option `matterstate <MatterStateList>` to `gam print/show vaultnatters` to allow
+Added option `matterstate <MatterStateList>` to `gam print/show vaultmatters` to allow
 display of Vault matters filtered by state.
 See: https://github.com/taers232c/GAMADV-XTD3/wiki/Vault#display-vault-matters
 
