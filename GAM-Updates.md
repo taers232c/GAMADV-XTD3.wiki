@@ -8,7 +8,7 @@ Added option `exportstatus <ExportStatusList>` to `gam print/show vaultexports` 
 display of Vault exports filtered by status.
 See: https://github.com/taers232c/GAMADV-XTD3/wiki/Vault#display-vault-exports
 
-Added `removedomainnostatusmembers` to `gam update group sync/clear`. This option
+Added `remove_domain_nostatus_members` to `gam update group sync/clear`. This option
 is used to remove members from the group that are in your domain but have no status.
 These members were added to the group before the user or group that they represent was created.
 See: https://github.com/taers232c/GAMADV-XTD3/wiki/Group-Membership#synchronize-members-in-a-group

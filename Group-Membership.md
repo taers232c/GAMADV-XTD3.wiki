@@ -97,7 +97,7 @@ A synchronize operation gets the current membership for a group and does adds an
 ```
 gam update group|groups <GroupEntity> sync [owner|manager|member]
         [usersonly|groupsonly] [addonly|removeonly] [notsuspended|suspended]
-        [removedomainnostatusmembers]
+        [remove_domain_nostatus_members]
         [[delivery] allmail|abridged|daily|digest|none|nomail|disabled]
         [preview]
         <UserTypeEntity>
@@ -112,7 +112,7 @@ By default, when synchronizing members from groups or organization units, all us
 * `notsuspended` - Do not include suspended users, this is common
 * `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
 
-The `removedomainnostatusmembers` option is used to remove members from the group that are in your domain but have no status.
+The `remove_domain_nostatus_members` option is used to remove members from the group that are in your domain but have no status.
 These members were added to the group before the user or group that they represent was created.
 Your domain is defined as the value from `domain` in `gam.cfg` if it is defined, or, if not, the domain of your G Suite Admin in oauth2.txt.
 
@@ -164,7 +164,7 @@ the group members of the group are unaffected.
 ```
 gam update group|groups <GroupEntity> clear [member] [manager] [owner]
         [usersonly|groupsonly] [notsuspended|suspended]
-        [removedomainnostatusmembers]
+        [remove_domain_nostatus_members]
         [preview]
 ```
 If none of `member`, `manager`, or `owner` are specified, `member` is assumed.
@@ -177,7 +177,7 @@ By default, when clearing members from a group, all members, whether suspended o
 * `notsuspended` - Clear only non-suspended members, this is not common
 * `suspended` - Clear only suspended users, this is common
 
-The `removedomainnostatusmembers` option is used to clear members from the group that are in your domain but have no status.
+The `remove_domain_nostatus_members` option is used to clear members from the group that are in your domain but have no status.
 These members were added to the group before the user or group that they represent was created.
 Your domain is defined as the value from `domain` in `gam.cfg` if it is defined, or, if not, the domain of your G Suite Admin in oauth2.txt.
 
