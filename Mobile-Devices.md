@@ -7,6 +7,7 @@
 
 ## API documentation
 * https://developers.google.com/admin-sdk/directory/v1/reference/mobiledevices
+* https://support.google.com/a/answer/7549103
 
 ## Definitions
 ```
@@ -109,6 +110,15 @@ The `applications` field can have multiple values; the `appslimit` argument cont
 * `appslimit -1` - print no values for the field, default
 * `appslimit 0` - print all values for the field
 * `appslinit N` - print the first N values for the field
+
+To AND query terms, put all of your terms in one query:
+```
+gam print mobile query "manufacturer:Meizu os:Android 7.0.0"
+```
+To OR query terms, put the terms im multiple queries:
+```
+gam print mobile queries "'model:iPhone 6','model:samsung'"
+```
 
 `delimiter` - The items in the `applications`, `email`, `name` and `otheraccountsinfo` fields are separated by `delimiter`, it defaults to the value of `csv_output_field_delimiter` in `gam.cfg`.
 
