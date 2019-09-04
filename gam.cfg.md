@@ -312,6 +312,9 @@ tls_min_version
         The minimum TLS version to use in https connections
         This variable is only used in GAMADV-XTD3
 	Default: ''
+todrive_clientaccess
+        Enable/disable use of client access rather than service account access when uploading files with todrive
+        Default: False
 todrive_conversion
         Enable/disable conversion of CSV files to Google Sheets when todrive is specified
         Default: True
@@ -406,6 +409,7 @@ Section: DEFAULT
   timezone = utc
   tls_max_version = ''
   tls_min_version = 'TLSv1_2'
+  todrive_clientaccess = false
   todrive_conversion = true
   todrive_localcopy = false
   todrive_nobrowser = false
@@ -546,6 +550,7 @@ show_multiprocess_info = false
 timezone = utc
 tls_max_version = ''
 tls_min_version = 'TLSv1_2'
+todrive_clientaccess = false
 todrive_conversion = true
 todrive_localcopy = false
 todrive_nobrowser = false
