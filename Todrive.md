@@ -2,6 +2,7 @@
 - [Introduction](#introduction)
 - [Config file options](#config-file-options)
 - [Command line options](#command-line-options)
+- [Client access](#client-access)
 
 ## Introduction
 Gam print commands allow the results to be uploaded to Google Drive instead of being saved locally.
@@ -72,3 +73,14 @@ Generate a list of user IDs and names, title the file "User IDs and Names", uplo
 ```
 gam print users todrive tdtitle "User IDs and Names" tduser usermgr@domain.com tdparent "GAM Reports" tdtimestamp true id name
 ```
+## Client access
+By default, `todrive` uses service account access to upload files, set sheet names and send email notifications.
+In special circumstances, you may want to set up a Gam user with no service account access but want to allow the use of `todrive`.
+To accomodate this situation, set `todrive_clientaccess` to true and client access will be used to perform these actions.
+This requires that additional scopes be enabled with `gam aouth create`.
+```
+[*] 37)  Drive API - todrive_clientaccess
+[*] 38)  Gmail API - todrive_clientaccess
+[*] 39)  Sheets API - todrive_clientaccess
+```
+When `todrive_clientaccess` is true, `todrive_user\tduser` is ignored, all actions are performed as the user specified in `oauth2.txt`.
