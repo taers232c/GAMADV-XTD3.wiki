@@ -1,6 +1,6 @@
 # Todrive
 - [Introduction](#introduction)
-- [gam.cfg options](#gam_cfg-options)
+- [Config file options](#config-file-options)
 - [Command line options](#command-line-options)
 
 ## Introduction
@@ -9,7 +9,8 @@ By default, Gam titles the uploaded file: "Domain Name - Data Type"; Data Type d
 
 You can modify the default todrive behavior with options in `gam.cfg` or on the command line.
 
-## gam.cfg options
+## Config file options
+You can specify most `todrive` options in `gam.cfg`.
 ```
 todrive_clientaccess
         Enable/disable use of client access rather than service account access when uploading files with todrive
