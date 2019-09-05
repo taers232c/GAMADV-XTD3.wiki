@@ -1,13 +1,13 @@
 # Todrive
 - [Introduction](#introduction)
-- [gam.cfg options](#gam.cfg-options)
+- [gam.cfg options](#gam_cfg-options)
 - [Command line options](#command-line-options)
 
 ## Introduction
 Gam print commands allow the results to be uploaded to Google Drive instead of being saved locally.
 By default, Gam titles the uploaded file: "Domain Name - Data Type"; Data Type describes the data being uploaded, e.g. Groups, Orgs, Users. It is uploaded to the root folder of the admin user named in `oauth2.txt`.
 
-You can modify the default todrive behavior with options in `gam'cfg` or on the command line.
+You can modify the default todrive behavior with options in `gam.cfg` or on the command line.
 
 ## gam.cfg options
 ```
