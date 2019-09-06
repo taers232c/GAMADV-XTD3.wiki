@@ -13,17 +13,12 @@ You can download the current GAMADV-XTD3 release from the [GitHub Releases](http
     - `bash <(curl -s -S -L https://git.io/fhZWP) -l -d <Path>`
 
 * Executable Archive, Manual, Linux/Google Cloud Shell
-  - `gamadv-xtd3-4.wx.yz-linux-x86_64.tar.xz, gamadv-xtd3-4.wx.yz-debian-x86_64.tar.xz`
+  - `gamadv-xtd3-4.wx.yz-linux-x86_64-glibc2.1x.tar.xz, gamadv-xtd3-4.wx.yz-linux-x86_64-legacy.tar.xz`
   - Download the archive, extract the contents into some directory.
   - Start a terminal session and cd to the install directory.
 
-* Executable Archive, Manual, Mac OS 10.10, 10.11
-  - `gamadv-xtd3-4.wx.yz-macos-10.10-11.tar`
-  - Download the archive, extract the contents into some directory.
-  - Start a terminal session and cd to the install directory.
-
-* Executable Archive, Manual, Mac OS 10.12, 10.13, 10.14
-  - `gamadv-xtd3-4.wx.yz-macos-10.12-13.tar`
+* Executable Archive, Manual, Mac OS 10.10, 10.11, 10.12, 10.13, 10.14
+  - `gamadv-xtd3-4.wx.yz-macos-10.xy-x86_64.tar`
   - Download the archive, extract the contents into some directory.
   - Start a terminal session and cd to the install directory.
 
