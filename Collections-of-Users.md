@@ -5,7 +5,6 @@
 - [Examples using CSV files to update the membership of a group](#examples-using-csv-files-to-update-the-membership-of-a-group)
 - [Examples using CSV files to print users from groups](#examples-using-CSV-files-to-print-users-from-groups)
 - [Examples using multiple queries or Org Units](#examples-using-multiple-queries-or-org-units)
-- [Extended Example](#extended-example)
 
 ## Definitions
 [Basic Items](Basic-Items)
