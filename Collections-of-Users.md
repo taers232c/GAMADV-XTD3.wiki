@@ -2,7 +2,8 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
 - [User Type Entity](#user-type-entity)
-- [Examples using CSV files](#examples-using-csv-files)
+- [Examples using CSV files to update the membership of a group](#examples-using-csv-files-to-update-the-membership-of-a-group)
+- [Examples using CSV files to print users from groups](#examples-using-CSV-files-to-print-users-from-groups)
 - [Examples using multiple queries or Org Units](#examples-using-multiple-queries-or-org-units)
 - [Extended Example](#extended-example)
 
@@ -254,7 +255,68 @@ For quoting rules, see: [List Items](List-Items)
 ### Users from data fields identified in a `csvkmd` argument
 * `csvdata <FieldName>(:<FieldName>*)`
 
-## Examples using CSV files
+## Examples using CSV files to update the membership of a group
+
+Example 1, the file Users.txt has a single column of email addresses, there is no header row.
+```
+user1@domain.com
+user2@domain.com
+...
+
+gam update group group@domain.com sync members file Users.txt
+```
+
+Example 2, the CSV file Users.csv has one column of email addresses lebelled Email.
+```
+Email
+user1@domain.com
+user2@domain.com
+...
+
+gam update group group@domain.com sync members csvfile Users.csv:Email
+```
+
+Example 3, the CSV file Users.csv has two columns of email addresses lebelled Email1 and Email2.
+```
+Email1,Email2
+user1@domain.com,user2@domain.com
+user3@domain.com,user4@domain.com
+...
+
+gam update group group@domain.com sync members csvfile Users.csv:Email1:Email2
+```
+
+Example 4, the file Groups.txt has a single column of group email addresses, there is no header row.
+You want to add the members of those group.
+```
+group1@domain.com
+group2@domain.com
+...
+
+gam update group group@domain.com sync members datafile groups Groups.txt
+```
+
+Example 5, the CSV file Groups.csv has a single column of group email addresses labelled Group.
+You want to add the members of those group.
+```
+Group
+group1@domain.com
+group2@domain.com
+...
+
+gam update group group@domain.com sync members csvdatafile groups Groups.csv:Group
+```
+
+Example 6, the CSV file GroupMembers.csv has headers: group,role,email
+
+Each row contains a group email address, member role (OWNER, MEMBER, MANAGER) and a member email address.
+
+The following command will synchronize the membership for all groups and roles.
+```
+gam redirect stdout ./MemberUpdates.txt redirect stderr stdout update group csvkmd GroupMembers.csv keyfield group subkeyfield role datafield email sync csvdata email
+```
+
+## Examples using CSV files to print users from groups
 
 You want to print the membership of a collection of parent groups at your school based on graduation year.
 
@@ -301,6 +363,6 @@ Example 2, print users in the sales org, marketing org, or have a title of manag
 
 `gam queries "\"orgName='Sales Org' orgTitle=Manager\",\"orgName='Marketing Org'\"" print users allfields`
 
-Example 2, print users in either of two Org Units that contain spaces in their names.
+Example 3, print users in either of two Org Units that contain spaces in their names.
 
 `gam queries "'/Students/Middle School/2018','/Students/Middle School/2019'" print users allfields`
