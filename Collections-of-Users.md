@@ -286,7 +286,7 @@ gam update group group@domain.com sync members csvfile Users.csv:Email1:Email2
 ```
 
 Example 4, the file Groups.txt has a single column of group email addresses, there is no header row.
-You want to add the members of those group.
+You want to sync with the members of those groups.
 ```
 group1@domain.com
 group2@domain.com
@@ -296,7 +296,7 @@ gam update group group@domain.com sync members datafile groups Groups.txt
 ```
 
 Example 5, the CSV file Groups.csv has a single column of group email addresses labelled Group.
-You want to add the members of those group.
+You want to sync with the members of those groups.
 ```
 Group
 group1@domain.com
