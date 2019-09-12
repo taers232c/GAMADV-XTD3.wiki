@@ -12,6 +12,19 @@ and all necessary authentications.
 This example assumes that GAMADV-XTD3 has been installed in /usr/local/gamadv-xtd3.
 If you've installed GAMADV-XTD3 in another directory, substitute that value in the directions.
 
+### Set an alias
+You should set an alias to point to GAMADV-XTD3 so you don't have to always operate from
+the GAMADV-XTD3 directory. Add the following line:
+```
+alias gam="/usr/local/gamadv-xtd3/gam"
+```
+to one of these files if you're running bash or an equivalent file if you're running some other shell:
+```
+~/.bash_aliases
+~/.bash_profile
+~/.bashrc
+```
+
 ### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
 ```
 admin@server:/usr/local/gamadv-xtd3$ ./gam config verify
@@ -381,6 +394,23 @@ admin@server:/usr/local/gamadv-xtd3$
 
 This example assumes that GAMADV-XTD3 has been installed in C:\GAMADV-XTD3.
 If you've installed GAMADV-XTD3 in another directory, substitute that value in the directions.
+
+## Set system path
+You should set the system path to point to GAMADV-XTD3 so you don't have to always operate from
+the GAMADV-XTD3 directory. 
+```
+Start Control Panel
+Click System
+Click Advanced system settings
+Click Environment Variables...
+Click Path under System variables
+Click New
+Enter C:\GAMADV-XTD3
+Click OK
+Click OK
+Click OK
+Exit Control Panel
+```
 
 ### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
 ```

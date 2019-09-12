@@ -12,6 +12,24 @@ and all necessary authentications.
 This example assumes that GAMADV-XTD3 has been installed in /usr/local/gamadv-xtd3.
 If you've installed GAMADV-XTD3 in another diretory, substitute that value in the directions.
 
+### Set an alias
+You should set an alias to point to GAMADV-XTD3 so you don't have to always operate from
+the GAMADV-XTD3 directory. Add the following line:
+```
+alias gam="/usr/local/gamadv-xtd3/gam"
+```
+to one of these files if you're running bash or an equivalent file if you're running some other shell:
+```
+~/.bash_aliases
+~/.bash_profile
+~/.bashrc
+```
+
+If you already have a gam alias for standard GAM and want to run it and GAMADV-XTD3, give your new alias a different name:
+```
+alias gam3="/usr/local/gamadv-xtd3/gam"
+```
+
 Set environment variable OLDGAMPATH to point to the existing Gam directory; /usr/local/gam will be used in this example.
 If your existing Gam is in another directory, substitute that value in the directions.
 ```
@@ -383,6 +401,34 @@ admin@server:/usr/local/gamadv-xtd3$
 
 This example assumes that GAMADV-XTD3 has been installed in C:\GAMADV-XTD3.
 If you've installed GAMADV-XTD3 in another diretory, substitute that value in the directions.
+
+## Set system path
+You should set the system path to point to GAMADV-XTD3 so you don't have to always operate from
+the GAMADV-XTD3 directory. 
+```
+Start Control Panel
+Click System
+Click Advanced system settings
+Click Environment Variables...
+Click Path under System variables
+Click Edit...
+```
+If you have an existing entry referencing standard GAM:
+```
+Click that entry
+Click Edit
+Modify the entry to be C:\GAMADV-XTD3
+```
+If you don't have an existing entry referencing standard GAM:
+```
+Click New
+Enter C:\GAMADV-XTD3
+```
+Click OK
+Click OK
+Click OK
+Exit Control Panel
+```
 
 Set environment variable OLDGAMPATH to point to the existing Gam directory; C:\GAM will be used in this example.
 If your existing Gam is in another directory, substitute that value in the directions.
