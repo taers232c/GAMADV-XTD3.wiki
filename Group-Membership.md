@@ -23,6 +23,10 @@
 <GroupItem> ::= <EmailAddress>|<UniqueID>|<String>
 <GroupList> ::= "<GroupItem>(,<GroupItem>)*"
 <GroupEntity> ::= <GroupList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
+<GroupRole> :;= owner|manager|member
+<GroupRoleList> ::= "<GroupRole>(,<GroupRole>)*"
+<GroupType> :;= customer|group|user
+<GroupTypeList> ::= "<GroupType>(,<GroupType>)*"
 <QueryGroup> ::= <String>
         See: https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
 
@@ -255,10 +259,10 @@ gam print group-members [todrive <ToDriveAttribute>*]
         [([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|
          (group|group_ns|group_susp <GroupItem>)|
          (select <GroupEntity>)]
-        [showownedby <UserItem>]
+        [showownedby <UserItem>] [types <GroupTypeList>]
         [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>]
         [descriptionmatchpattern <RegularExpression>] [notsuspended]
-        [members] [managers] [owners] [membernames] <MembersFieldName>*
+        [roles <GroupRoleList>] [members] [managers] [owners] [membernames] <MembersFieldName>*
         [fields <MembersFieldNameList>] [userfields <UserFieldNameList>]
         [recursive [noduplicates]] [nogroupemail]
         [peoplelookup|(peoplelookupuser <EmailAddress>)]
@@ -284,9 +288,14 @@ By default, suspended members of groups are displayed, use this option to suppre
 * `notsuspended` - Do not display suspended members
 
 By default, all members, managers and owners in the group are displayed; these options modify that behavior:
+* `roles <GroupRoleList>` - Display specified roles
 * `members` - Display members
 * `managers` - Display managers
 * `owners` - Display owners
+
+By default, all types of members (customer, group, user) in the group are displayed; this option modifies that behavior:
+(When `recursive` is specified, the default is to only display type user members.)
+* `types <GroupTypeList>` - Display specified types
 
 By default, the ID, role, email address, type and status of each member is displayed along with the group email address;
 these options specify which fields to display:
@@ -320,10 +329,10 @@ gam show group-members
         [([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|
          (group|group_ns|group_susp <GroupItem>)|
          (select <GroupEntity>)]
-        [showownedby <UserItem>]
+        [showownedby <UserItem>] [types <GroupTypeList>]
         [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>]
         [descriptionmatchpattern <RegularExpression>] [notsuspended]
-        [members] [managers] [owners] [depth <Number>]
+        [roles <GroupRoleList>] [members] [managers] [owners] [depth <Number>]
 ```
 By default, the group membership of all groups in the account are displayed, these options allow selection of subsets of groups:
 * `domain <DomainName>` - Limit display to groups in the domain `<DomainName>`
@@ -346,11 +355,31 @@ By default, suspended members of groups are displayed, use this option to suppre
 * `notsuspended` - Do not display suspended members
 
 By default, all members, managers and owners in the group are displayed; these options modify that behavior:
+* `roles <GroupRoleList>` - Display specified roles
 * `members` - Display members
 * `managers` - Display managers
 * `owners` - Display owners
+
+By default, all types of members (customer, group, user) in the group are displayed; this option modifies that behavior:
+* `types <GroupTypeList>` - Display specified types
 
 The `depth <Number>` argument controls the depth to which nested groups are displayed.
 * `depth -1` - all groups in the selected group and below are displayed; this is the default.
 * `depth 0` - the groups within a selected group are displayed, no descendants are displayed.
 * `depth N` - the groups within the selected group and those groups N levels below the selected group are displayed.
+
+### Display group structure
+To see a group's structure of nested groups use the `type group` option.
+```
+$ gam show group-members group testgroup5 types group
+Group: testgroup5@domain.com
+  MEMBER, GROUP, testgroup1@domain.com, ACTIVE
+    MEMBER, GROUP, testgroup2@domain.com, ACTIVE
+  MEMBER, GROUP, testgroup3@domain.com, ACTIVE
+    MEMBER, GROUP, testgroup2@domain.com, ACTIVE
+    MEMBER, GROUP, testgroup4@domain.com, ACTIVE
+```
+To show the structure of all groups you can do the following; it will be time consuming for a large number of groups.
+```
+gam redirect stdout ./groups.txt show group-members types group
+```
