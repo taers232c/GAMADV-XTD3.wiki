@@ -4,7 +4,7 @@ and all necessary authentications.
 
 - [Downloads](Downloads)
 - [GAM Configuration](gam.cfg)
-- [Linux and Mac OS and Google Cloud Shell](#linux-and-mac-os-and-google_cloud_shell)
+- [Linux and Mac OS and Google Cloud Shell](#linux-and-mac-os-and-google-cloud-shell)
 - [Windows](#windows)
 
 ## Linux and Mac OS and Google Cloud Shell
@@ -395,7 +395,7 @@ admin@server:/usr/local/gamadv-xtd3$
 This example assumes that GAMADV-XTD3 has been installed in C:\GAMADV-XTD3.
 If you've installed GAMADV-XTD3 in another directory, substitute that value in the directions.
 
-## Set system path
+### Set system path
 You should set the system path to point to GAMADV-XTD3 so you don't have to always operate from
 the GAMADV-XTD3 directory. 
 ```
