@@ -293,9 +293,10 @@ By default, all members, managers and owners in the group are displayed; these o
 * `managers` - Display managers
 * `owners` - Display owners
 
-By default, all types of members (customer, group, user) in the group are displayed; this option modifies that behavior:
-(When `recursive` is specified, the default is to only display type user members.)
+By default, all types of members (customer, group, user) in the group are displayed; when `recursive` is specified,
+the default is to only display type user members. This option modifies those behaviors:
 * `types <GroupTypeList>` - Display specified types
+
 
 By default, the ID, role, email address, type and status of each member is displayed along with the group email address;
 these options specify which fields to display:
