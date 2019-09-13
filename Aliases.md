@@ -1,5 +1,6 @@
 # Aliases
 - [API documentation](#api-documentation)
+- [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
 - [Manage aliases](#manage-aliases)
 - [Delete all of a user's aliases](#delete-all-of-a-users-aliases)
@@ -34,12 +35,14 @@ gam <UserTypeEntity> delete aliases
 gam info alias|aliases <EmailAddressEntity>
 gam print aliases [todrive <ToDriveAttribute>*]
         [(query <QueryUser>)|(queries <QueryUserList>)]
+        [aliasmatchpattern <RegularExpression>]
         [shownoneditable] [nogroups] [nousers]
 ```
 By default, all group and user aliases are printed.
 * `nogroups` - Print only user aliases
 * `nousers` - Print only group aliases
 * `(query <QueryUser>)|(queries <QueryUserList>)` - Print aliases for selected users
+* `aliasmatchpattern <RegularExpression>` - Print aliases that match a pattern
 
 Use `shownoneditable` to list non-editable alias email addresses; these are typically outside of the account's primary domain or subdomains.
 
