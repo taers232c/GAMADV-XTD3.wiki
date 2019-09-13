@@ -424,6 +424,7 @@ If you don't have an existing entry referencing standard GAM:
 Click New
 Enter C:\GAMADV-XTD3
 ```
+```
 Click OK
 Click OK
 Click OK
