@@ -1,6 +1,6 @@
 ### 4.94.11
 
-Fix bug that caused trap in `gam print messages showbody` when a message has no body.
+Fixed bug that caused trap in `gam print messages showbody` when a message has no body.
 
 ### 4.94.10
 
