@@ -608,6 +608,7 @@ gam <UserTypeEntity> show filecounts
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
         [filenamematchpattern <RegularExpression>]
         (<PermissionMatch>)* [<PermissionMatchMode>] [<PermissionMatchAction>]
+        [summary none|only|plus]
 gam <UserTypeEntity> print filecounts [todrive <ToDriveAttribute>*]
         [corpora <CorporaAttribute>] [anyowner|(showownedby any|me|others)]
         [query <QueryDriveFile>] [fullquery <QueryDriveFile>] [<DriveFileQueryShortcut>]
@@ -616,6 +617,7 @@ gam <UserTypeEntity> print filecounts [todrive <ToDriveAttribute>*]
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
         [filenamematchpattern <RegularExpression>]
         (<PermissionMatch>)* [<PermissionMatchMode>] [<PermissionMatchAction>]
+        [summary none|only|plus]
 ```
 * `corpora alldrives|allteamdrives` - Lists files on Team Drives and files owned by or shared to the user.
 * `corpora domain` - Lists files shared to the user's domain.
@@ -644,6 +646,12 @@ The `minimumfilesize <Integer>` option allows you to limit the display to files 
 The `filenamematchpattern <RegularExpression>` option allows you to limit the display to files whose name matches `<RegularExpression>`.
 
 Use [Permission matches](#permission-matches) to limit the display to files with matching permissions.
+
+By default, file counts for individual users are displayed; the `summary` option offers alternatives
+that can display of a summarization of file counts across all users specified in the command.
+* `none` - No summary is displayed; this is the default
+* `only` - Only the summary is displayed, no individual user file counts are displayed
+* `plus` - The summary is displayed in addition to the individual user file counts
 
 ## Display file lists
 Display a list of file/folder details in CSV format.
