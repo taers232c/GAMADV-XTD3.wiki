@@ -2,6 +2,7 @@
 
 Added `execute <Command> <ArgumentList>` to `gam tbatch` commands. This allows you to execute
 non-GAM commands in the batch.
+* [Bulk Processing](Bulk-Processing) Batch files
 
 ### 4.94.13
 

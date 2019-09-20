@@ -33,7 +33,7 @@ Batch files can contain the following types of lines:
 * commit-batch - GAM waits for all current running gam commands to complete before proceeding
 * print \<String\> - Print \<String\> on stderr
 
-Tbatch files can also contain the following lines:
+Tbatch files can also contain the following line:
 * execute \<Command\> \<ArgumentList\> - Execute an arbitrary command; use the full path to specify \<Command\>
 
 ### Example
