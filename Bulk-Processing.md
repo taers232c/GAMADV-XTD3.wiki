@@ -34,7 +34,7 @@ Batch files can contain the following types of lines:
 * print \<String\> - Print \<String\> on stderr
 
 Tbatch files can also contain the following lines:
-* execute \<Command\> \<ArgumentList\> - Execute an arbitrary command
+* execute \<Command\> \<ArgumentList\> - Execute an arbitrary command; use the full path to specify \<Command\>
 
 ### Example
 * You need to create accounts for your new students and assign them to groups based on their graduation year.
