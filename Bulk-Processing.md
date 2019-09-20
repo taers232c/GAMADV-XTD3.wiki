@@ -27,11 +27,14 @@ gam tbatch <FileName>|-|(gdoc <UserGoogleDoc>) [charset <Charset>] [showcmds [<B
 * `gdoc <UserGoogleDoc>` - A Google Doc containing Gam commands
 
 Batch files can contain the following types of lines:
-* Blank lines - ignored
-* \# Comment line - ignored
-* gam command - executed
-* commit-batch - gam waits for all current running gam commands to complete before proceeding
-* print \<String\> - \<String\> displayed on stderr
+* Blank lines - Ignored
+* \# Comment line - Ignored
+* gam \<GAMArgumentList\> - Execute a GAM command 
+* commit-batch - GAM waits for all current running gam commands to complete before proceeding
+* print \<String\> - Print \<String\> on stderr
+
+Tbatch files can also contain the following lines:
+* execute \<Command\> \<ArgumentList\> - Execute an arbitrary command
 
 ### Example
 * You need to create accounts for your new students and assign them to groups based on their graduation year.
