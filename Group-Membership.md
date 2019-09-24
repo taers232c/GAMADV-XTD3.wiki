@@ -258,14 +258,15 @@ gam info member|group-members <UserTypeEntity> <GroupEntity>
 gam print group-members [todrive <ToDriveAttribute>*]
         [([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|
          (group|group_ns|group_susp <GroupItem>)|
-         (select <GroupEntity>)]
+         (select <GroupEntity>)] [notsuspended|suspended]
         [showownedby <UserItem>] [types <GroupTypeList>]
         [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>]
-        [descriptionmatchpattern <RegularExpression>] [notsuspended]
+        [descriptionmatchpattern <RegularExpression>]
         [roles <GroupRoleList>] [members] [managers] [owners] [membernames] <MembersFieldName>*
         [fields <MembersFieldNameList>] [userfields <UserFieldNameList>]
         [recursive [noduplicates]] [nogroupemail]
         [peoplelookup|(peoplelookupuser <EmailAddress>)]
+        [includederivedmembership]
 ```
 By default, the group membership of all groups in the account are displayed, these options allow selection of subsets of groups:
 * `domain <DomainName>` - Limit display to groups in the domain `<DomainName>`
@@ -284,8 +285,9 @@ These options further limit the list of groups selected above:
 * `namematchpattern <RegularExpression>` - Limit display to groups whose name matches `<RegularExpression>`
 * `descriptionmatchpattern <RegularExpression>` - Limit display to groups whose description matches `<RegularExpression>`
 
-By default, suspended members of groups are displayed, use this option to suppress display of suspended members:
-* `notsuspended` - Do not display suspended members
+By default, when displaying members from a group, all members, whether suspended or not, are included.
+* `notsuspended` - Display only non-suspended members
+* `suspended` - Display only suspended members
 
 By default, all members, managers and owners in the group are displayed; these options modify that behavior:
 * `roles <GroupRoleList>` - Display specified roles
@@ -296,7 +298,6 @@ By default, all members, managers and owners in the group are displayed; these o
 By default, all types of members (customer, group, user) in the group are displayed; when `recursive` is specified,
 the default is to only display type user members. This option modifies those behaviors:
 * `types <GroupTypeList>` - Display specified types
-
 
 By default, the ID, role, email address, type and status of each member is displayed along with the group email address;
 these options specify which fields to display:
@@ -324,16 +325,24 @@ The `recursive` option adds two columns, level and subgroup, to the output:
 Displaying membership of multiple groups or recursive expansion may result in multiple instances of the same user being displayed; these multiple instances can be reduced to one entry.
 * `noduplicates` - Reduce multiple instances of the same user to the first instance
 
+The `includederivedmembership` option is an alternative to `recursive`; it causes the API to expand type GROUP and type CUSTOMER
+members to display their constituent members while still displaying the original member.
+
+The options `recursive noduplicates` and `includederivedmembership types user noduplicates` return the same list of users.
+The `includederivedmembership` option makes less API calls but doesn't show level and subgroup information.
+Expanding a member of type CUSTOMER may produce a large volume of data as it will display all users in your domain.
+
 ## Display group membership in hierarchical format
 ```
 gam show group-members
         [([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|
          (group|group_ns|group_susp <GroupItem>)|
-         (select <GroupEntity>)]
+         (select <GroupEntity>)] [notsuspended|suspended]
         [showownedby <UserItem>] [types <GroupTypeList>]
         [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>]
-        [descriptionmatchpattern <RegularExpression>] [notsuspended]
+        [descriptionmatchpattern <RegularExpression>]
         [roles <GroupRoleList>] [members] [managers] [owners] [depth <Number>]
+        [includederivedmembership]
 ```
 By default, the group membership of all groups in the account are displayed, these options allow selection of subsets of groups:
 * `domain <DomainName>` - Limit display to groups in the domain `<DomainName>`
@@ -352,8 +361,9 @@ These options further limit the list of groups selected above:
 * `namematchpattern <RegularExpression>` - Limit display to groups whose name matches `<RegularExpression>`
 * `descriptionmatchpattern <RegularExpression>` - Limit display to groups whose description matches `<RegularExpression>`
 
-By default, suspended members of groups are displayed, use this option to suppress display of suspended members:
-* `notsuspended` - Do not display suspended members
+By default, when displaying members from a group, all members, whether suspended or not, are included.
+* `notsuspended` - Display only non-suspended members
+* `suspended` - Display only suspended members
 
 By default, all members, managers and owners in the group are displayed; these options modify that behavior:
 * `roles <GroupRoleList>` - Display specified roles
@@ -364,10 +374,18 @@ By default, all members, managers and owners in the group are displayed; these o
 By default, all types of members (customer, group, user) in the group are displayed; this option modifies that behavior:
 * `types <GroupTypeList>` - Display specified types
 
-The `depth <Number>` argument controls the depth to which nested groups are displayed.
+By default, members of type GROUP are recursively expanded to show their constituent members. (Members of
+type CUSTOMER are not expanded.) The `depth <Number>` argument controls the depth to which nested groups are displayed.
 * `depth -1` - all groups in the selected group and below are displayed; this is the default.
 * `depth 0` - the groups within a selected group are displayed, no descendants are displayed.
 * `depth N` - the groups within the selected group and those groups N levels below the selected group are displayed.
+
+The `includederivedmembership` option causes the API to expand type GROUP and type CUSTOMER
+members to display their constituent members while still displaying the original member.
+
+The options `types user` and `includederivedmembership types user` return the same list of users.
+The `includederivedmembership` option makes less API calls but doesn't show hierarchy.
+Expanding a member of type CUSTOMER may produce a large volume of data as it will display all users in your domain.
 
 ### Display group structure
 To see a group's structure of nested groups use the `type group` option.

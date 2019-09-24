@@ -214,9 +214,10 @@ Group: testgroup4@domain.com, Updated
 This command displays information as an indented list of keys and values.
 ```
 gam info group|groups <GroupEntity> [members] [managers] [owners]
-        [nousers] [quick] [noaliases] [groups]
-        [basic] <GroupFieldName>* [fields <GroupFieldNameList>]
-        [nodeprecated] [formatjson]
+        [nousers|notsuspended|suspended] [quick] [noaliases] [groups]
+        [includederivedmembership]
+        [basic] <GroupFieldName>* [fields <GroupFieldNameList>] [nodeprecated]
+        [formatjson]
 ```
 By default, all members, managers and owners in the group are displayed; these options modify that behavior:
 * `members` - Display members
@@ -244,8 +245,8 @@ This command displays information in CSV format.
 ```
 gam print groups [todrive <ToDriveAttribute>*]
         [([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|
-         (select <GroupEntity>)]
-        [showownedby <UserItem>]
+         (select <GroupEntity>)] [notsuspended|suspended]
+        [showownedby <UserItem>] [includederivedmembership]
         [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>]
         [descriptionmatchpattern <RegularExpression>] (matchsetting [not] <GroupAttribute>)*
         [maxresults <Number>]
@@ -275,6 +276,9 @@ These options further limit the list of groups selected above:
 * You can specify multiple `matchsetting` options for the same `<GroupAttribute>`, it is a match if the group has any of the `<GroupAttribute>` values.
 * You can specify multiple `matchsetting not` options for the same `<GroupAttribute>`, it is a match if the group has none of the `<GroupAttribute>` values.
 
+When retrieving lists of Google Gropus from API, how many should be retrieved in each API call.
+* `maxresults <Number>` - How many groups to retrieve in each API call; default is 200.
+
 By default, only the group email address is displayed, these options specify what group fields to display:
 * `basic` - These fields `id,name,description,directMembersCount,aliases,nonEditableAliases,adminCreated` are displayed
 * `allfields` - All group fields are displayed
@@ -298,6 +302,10 @@ By default, no members, managers or owners in the group are displayed; these opt
 * `owners` - Display list of owners
 * `ownerscount` - Display count of owners but not individual owners
 * `countsonly` - Change any `members`, `managers` or `owners` options to `memberscount`, `managerscount` or `ownerscount`
+
+By default, when displaying members from a group, all members, whether suspended or not, are included.
+* `notsuspended` - Display only non-suspended members
+* `suspended` - Display only suspended members
 
 The column headings depend on the value of `gam.cfg/print_native_names`;
 * `False` - Admin_Created,Aliases,NonEditableAliases,Description,DirectMembersCount,Email,ID,Name

@@ -45,7 +45,7 @@ If a signal file is located, the associated variable is set True, otherwise Fals
 ```
 activity_max_results
         When retrieving lists of Google Drive activities from API,
-        how many should be retrieved in each chunk
+        how many should be retrieved in each API call
         Default: 100
         Range: 1 - 500
         Environment variable: GAM_ACTIVITY_MAX_RESULTS
@@ -92,7 +92,7 @@ charset
         Environment variable: GAM_CHARSET
 classroom_max_results
         When retrieving lists of Google Classroom items from API,
-        how many should be retrieved in each chunk
+        how many should be retrieved in each API call
         Default: 0 (Google defined limit)
         Range: 0 - 1000
 client_secrets_json
@@ -106,7 +106,7 @@ config_dir
         Environment variable: GAMUSERCONFIGDIR
 contact_max_results
         When retrieving lists of Google Contacts from API,
-        how many should be retrieved in each chunk
+        how many should be retrieved in each API call
         Default: 100
         Range: 1 - 10000
 csv_input_column_delimiter
@@ -181,7 +181,7 @@ debug_level
         Signal file: GamConfigDir/debug.gam
 device_max_results
         When retrieving lists of ChromeOS devices from API,
-        how many should be retrieved in each chunk
+        how many should be retrieved in each API call
         Default: 200
         Range: 1 - 200
         Environment variable: GAM_DEVICE_MAX_RESULTS
@@ -195,7 +195,7 @@ drive_dir
         Environment variable: GAMDRIVEDIR
 drive_max_results
         When retrieving lists of Drive files/folders from API,
-        how many should be retrieved in each chunk
+        how many should be retrieved in each API call
         Default: 1000
         Range: 1 - 1000
         Environment variable: GAM_DRIVE_MAX_RESULTS
@@ -210,7 +210,7 @@ email_batch_size
         Range: 1 - 100
 event_max_results
         When retrieving lists of Calendar events from API,
-        how many should be retrieved in each chunk
+        how many should be retrieved in each API call
         Default: 250
         Range: 1 - 2500
 extra_args
@@ -223,7 +223,7 @@ inter_batch_wait
         Range: 0 - 60
 member_max_results
         When retrieving lists of Google Group members from API,
-        how many should be retrieved in each chunk
+        how many should be retrieved in each API call
         Default: 200
         Range: 1 - 200
 message_batch_size
@@ -233,12 +233,12 @@ message_batch_size
         Range: 1 - 1000
 message_max_results
         When retrieving lists of Gmail messages from API,
-        how many should be retrieved in each chunk
+        how many should be retrieved in each API call
         Default: 1000
         Range: 1 - 10000
 mobile_max_results
         When retrieving lists of Mobile devices from API,
-        how many should be retrieved in each chunk
+        how many should be retrieved in each API call
         Default: 100
         Range: 1 - 100
         Environment variable: GAM_MOBILEE_MAX_RESULTS
@@ -339,7 +339,7 @@ todrive_user
         Default: '' which becomes admin user in oauth2.txt
 user_max_results
         When retrieving lists of Users from API,
-        how many should be retrieved in each chunk
+        how many should be retrieved in each API call
         Default: 500
         Range: 1 - 500
         Environment variable: GAM_USER_MAX_RESULTS
