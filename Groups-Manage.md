@@ -215,7 +215,6 @@ This command displays information as an indented list of keys and values.
 ```
 gam info group|groups <GroupEntity> [members] [managers] [owners]
         [nousers|notsuspended|suspended] [quick] [noaliases] [groups]
-        [includederivedmembership]
         [basic] <GroupFieldName>* [fields <GroupFieldNameList>] [nodeprecated]
         [formatjson]
 ```
@@ -246,7 +245,7 @@ This command displays information in CSV format.
 gam print groups [todrive <ToDriveAttribute>*]
         [([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|
          (select <GroupEntity>)] [notsuspended|suspended]
-        [showownedby <UserItem>] [includederivedmembership]
+        [showownedby <UserItem>]
         [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>]
         [descriptionmatchpattern <RegularExpression>] (matchsetting [not] <GroupAttribute>)*
         [maxresults <Number>]

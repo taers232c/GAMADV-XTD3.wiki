@@ -5,8 +5,9 @@ activeTimeRanges, recentUsers, deviceFiles, cpuStatusReports, diskVolumeReports,
 there is one value of each each type per row, this allows for trivial sorting by those columns. The `onerow`
 option puts all of the list field values on one row.
 
-Added option `includederivedmembership` to `gam info group`, `gam print/show group-members` and
-`gam print groups`. This option causes the API to list indirect members of groups.
+Added option `includederivedmembership` to `gam print/show group-members`.
+This option causes the API to list indirect members of groups.
+* [Groups - Membership](Group-Membership)
 
 ### 4.94.15
 

@@ -33,7 +33,7 @@ Do not base64 encode your public key file, Gam performs this operation for you.
 gam audit export request <EmailAddress> [begin <DateTime>] [end <DateTime>]
         [search <QueryGmail>] [headersonly] [includedeleted]
 gam audit export delete <EmailAddress> <RequestID>
-gam audit export download <EmailAddress> <RequestID>
+gam audit export download <EmailAddress> <RequestID> [targetfolder <FilePath>]
 gam audit export status [<EmailAddress> <RequestID>]
 gam audit export watch <EmailAddress> <RequestID>
 ```
