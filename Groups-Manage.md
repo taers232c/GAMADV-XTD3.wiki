@@ -248,6 +248,7 @@ gam print groups [todrive <ToDriveAttribute>*]
         [showownedby <UserItem>]
         [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>]
         [descriptionmatchpattern <RegularExpression>] (matchsetting [not] <GroupAttribute>)*
+        [admincreatedmatch <Boolean>]
         [maxresults <Number>]
         [allfields|([basic] [settings] <GroupFieldName>* [fields <GroupFieldNameList>])]
         [nodeprecated]
@@ -268,6 +269,8 @@ These options further limit the list of groups selected above:
 * `emailmatchpattern <RegularExpression>` - Limit display to groups whose email address matches `<RegularExpression>`
 * `namematchpattern <RegularExpression>` - Limit display to groups whose name matches `<RegularExpression>`
 * `descriptionmatchpattern <RegularExpression>` - Limit display to groups whose description matches `<RegularExpression>`
+* `admincreatedmatch True` - Limit display to groups created by administrators
+* `admincreatedmatch False` - Limit display to groups created by users
 * `matchsetting <GroupAttribute>` - Limit display to groups that have `<GroupAttribute>`
 * `matchsetting not <GroupAttribute>` - Limit display to groups that do not have `<GroupAttribute>`
 
