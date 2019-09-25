@@ -516,11 +516,11 @@ Section: DEFAULT
 ```
 ### Verify initialization, this was a successful installation.
 ```
-C:\GAMADV-XTD3>dir %HOMEPATH%\.gam
+C:\GAMADV-XTD3>dir %GAMCFGDIR%
  Volume in drive C has no label.
  Volume Serial Number is 663F-DA8B
 
- Directory of c:\Users\Administrator\.gam
+ Directory of C:\GAMConfig
 
 03/03/2017  10:16 AM    <DIR>          .
 03/03/2017  10:16 AM    <DIR>          ..
@@ -537,11 +537,11 @@ C:\GAMADV-XTD3>
 ```
 If the verification looks like this, then you'll have to copy client_secrets.json and oauth2service.json manually.
 ```
-C:\GAMADV-XTD3>dir %HOMEPATH%\.gam
+C:\GAMADV-XTD3>dir %GAMCFGDIR%
  Volume in drive C has no label.
  Volume Serial Number is 663F-DA8B
 
- Directory of c:\Users\Administrator\.gam
+ Directory of C:\GAMConfig
 
 03/03/2017  10:19 AM    <DIR>          .
 03/03/2017  10:19 AM    <DIR>          ..
@@ -558,11 +558,11 @@ C:\GAMADV-XTD3>copy %OLDGAMPATH%\client_secrets.json %HOMEPATH%\.gam\
 C:\GAMADV-XTD3>copy %OLDGAMPATH%\oauth2service.json %HOMEPATH%\.gam\
         1 file(s) copied.
 
-C:\GAMADV-XTD3>dir %HOMEPATH%\.gam
+C:\GAMADV-XTD3>dir %GAMCFGDIR%
  Volume in drive C has no label.
  Volume Serial Number is 663F-DA8B
 
- Directory of c:\Users\Administrator\.gam
+ Directory of C:\GAMConfig
 
 03/03/2017  10:20 AM    <DIR>          .
 03/03/2017  10:20 AM    <DIR>          ..
