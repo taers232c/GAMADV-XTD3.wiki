@@ -69,7 +69,7 @@ Section: DEFAULT
   csv_output_users_audit = false
   customer_id = my_customer
   debug_level = 0
-  device_max_results = 500
+  device_max_results = 200
   domain = ''
   drive_dir = /Users/admin/Downloads
   drive_max_results = 1000
@@ -188,7 +188,7 @@ You will be given instructions on how to get the authorization on another comput
 admin@server:/usr/local/gamadv-xtd3$ rm -f ~/.gam/oauth2.txt
 admin@server:/usr/local/gamadv-xtd3$ ./gam version
 WARNING: Config File: /Users/admin/.gam/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/.gam/oauth2.txt, Not Found
-GAM 4.89.07 - https://github.com/taers232c/GAMADV-XTD3
+GAM 4.94.17 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.7.4 64-bit final
 google-api-python-client 1.7.8
@@ -363,7 +363,7 @@ Section: DEFAULT
   csv_output_users_audit = false
   customer_id = C01234567
   debug_level = 0
-  device_max_results = 500
+  device_max_results = 200
   domain = domain.com
   drive_dir = /Users/admin/Downloads
   drive_max_results = 1000
@@ -399,10 +399,18 @@ admin@server:/usr/local/gamadv-xtd3$
 
 ## Windows
 
-This example assumes that GAMADV-XTD3 has been installed in C:\GAMADV-XTD3.
-If you've installed GAMADV-XTD3 in another diretory, substitute that value in the directions.
+This example assumes that GAMADV-XTD3 has been installed in C:\GAMADV-XTD3; if you've installed
+GAMADV-XTD3 in another directory, substitute that value in the directions.
 
-### Set system path
+This example assumes that the GAM configuration directory will be C:\GAMConfig; If you've chosen
+another directory, substitute that value in the directions.
+Make the C:\GAMConfig directory before proceeding.
+
+This example assumes that the GAM working directory will be C:\GAMWork; If you've chosen
+another directory, substitute that value in the directions.
+Make the C:\GAMWork directory before proceeding.
+
+### Set system path and GAM configuration directory
 You should set the system path to point to GAMADV-XTD3 so you don't have to always operate from
 the GAMADV-XTD3 directory. 
 ```
@@ -412,19 +420,16 @@ Click Advanced system settings
 Click Environment Variables...
 Click Path under System variables
 Click Edit...
-```
 If you have an existing entry referencing standard GAM:
-```
-Click that entry
-Click Edit
-Modify the entry to be C:\GAMADV-XTD3
-```
-If you don't have an existing entry referencing standard GAM:
-```
+  Click that entry
+  Click Delete
+If C:\GAMADV-XTD3 is already on the Path, skip the next three steps
+  Click New
+  Enter C:\GAMADV-XTD3
+  Click OK
 Click New
-Enter C:\GAMADV-XTD3
-```
-```
+Set Variable name: GAMCFGDIR
+Set Variable value: C:\GAMConfig
 Click OK
 Click OK
 Click OK
@@ -453,23 +458,23 @@ C:\GAMADV-XTD3>dir %OLDGAMPATH%\*.json
 ```
 ### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
 ```
-C:\GAMADV-XTD3>gam config verify
-Created: C:\Users\Administrator\.gam
-Created: C:\Users\Administrator\.gam\gamcache
-Copied: C:\GAM\oauth2service.json, To: C:\Users\Administrator\.gam\oauth2service.json
-Copied: C:\GAM\oauth2.txt, To: C:\Users\administrator\.gam\oauth2.txt
-Copied: C:\GAM\client_secrets.json, To: C:\Users\Administrator\.gam\client_secrets.json
-Config File: C:\Users\Administrator\.gam\gam.cfg, Initialized
+C:\GAMADV-XTD3>gam config drive_dir C:\GAMWork verify
+Created: C:\GamConfig
+Created: C:\GamConfig\gamcache
+Copied: C:\GAM\oauth2service.json, To: C:\GamConfig\oauth2service.json
+Copied: C:\GAM\oauth2.txt, To: C:\GAMConfig\oauth2.txt
+Copied: C:\GAM\client_secrets.json, To: C:\GamConfig\client_secrets.json
+Config File: C:\GamConfig\gam.cfg, Initialized
 Section: DEFAULT
   activity_max_results = 100
   auto_batch_min = 0
   batch_size = 50
-  cache_dir = C:\Users\Administrator\.gam\gamcache
+  cache_dir = C:\GamConfig\gamcache
   cache_discovery_only = true
   charset = mbcs
   classroom_max_results = 0
-  client_secrets_json = client_secrets.json ; C:\Users\Administrator\.gam\client_secrets.json
-  config_dir = C:\Users\Administrator\.gam
+  client_secrets_json = client_secrets.json ; C:\GamConfig\client_secrets.json
+  config_dir = C:\GamConfig
   contact_max_results = 100
   csv_input_column_delimiter = ,
   csv_output_column_delimiter = ,
@@ -478,9 +483,9 @@ Section: DEFAULT
   csv_output_users_audit = false
   customer_id = my_customer
   debug_level = 0
-  device_max_results = 500
+  device_max_results = 200
   domain = ''
-  drive_dir = C:\Users\Administrator\Downloads
+  drive_dir = C:\GAMWork
   drive_max_results = 1000
   drive_v3_native_names = false
   email_batch_size = 100
@@ -494,8 +499,8 @@ Section: DEFAULT
   no_update_check = false
   no_verify_ssl = false
   num_threads = 5
-  oauth2_txt = oauth2.txt ; C:\Users\Administrator\.gam\oauth2.txt
-  oauth2service_json = oauth2service.json ; C:\Users\Administrator\.gam\oauth2service.json
+  oauth2_txt = oauth2.txt ; C:\GamConfig\oauth2.txt
+  oauth2service_json = oauth2service.json ; C:\GamConfig\oauth2service.json
   section = ''
   show_convert_cr_nl = false
   show_counts_min = 1
@@ -626,8 +631,8 @@ back to your Command Prompt/PowerShell window.
 ```
 C:\GAMADV-XTD3>del %HOMEPATH%\.gam\oauth2.txt
 C:\GAMADV-XTD3>gam version
-WARNING: Config File: C:\Users\Administrator\.gam\gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: C:\Users\Administrator\.gam\oauth2.txt, Not Found
-GAM 4.89.07 - https://github.com/taers232c/GAMADV-XTD3
+WARNING: Config File: C:\GamConfig\gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: C:\GamConfig\oauth2.txt, Not Found
+GAM 4.94.17 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.7.4 64-bit final
 google-api-python-client 1.7.8
@@ -693,7 +698,7 @@ If your browser is on a different machine then press CTRL+C,
 set no_browser = true in gam.cfg and re-run this command.
 
 Authentication successful.
-Client OAuth2 File: C:\Users\Administrator\.gam\oauth2.txt, Created
+Client OAuth2 File: C:\GamConfig\oauth2.txt, Created
 ```
 ### Enable GAMADV-XTD3 service account access.
 ```
@@ -783,17 +788,17 @@ Default Language: en
 ...
 
 C:\GAMADV-XTD3>gam config customer_id C01234567 domain domain.com timezone local no_update_check true save verify
-Config File: C:\Users\Administrator\.gam\gam.cfg, Saved
+Config File: C:\GamConfig\gam.cfg, Saved
 Section: DEFAULT
   activity_max_results = 100
   auto_batch_min = 0
   batch_size = 50
-  cache_dir = C:\Users\Administrator\.gam\gamcache
+  cache_dir = C:\GamConfig\gamcache
   cache_discovery_only = true
   charset = mbcs
   classroom_max_results = 0
-  client_secrets_json = client_secrets.json ; C:\Users\Administrator\.gam\client_secrets.json
-  config_dir = C:\Users\Administrator\.gam
+  client_secrets_json = client_secrets.json ; C:\GamConfig\client_secrets.json
+  config_dir = C:\GamConfig
   contact_max_results = 100
   csv_input_column_delimiter = ,
   csv_output_column_delimiter = ,
@@ -802,9 +807,9 @@ Section: DEFAULT
   csv_output_users_audit = false
   customer_id = C01234567
   debug_level = 0
-  device_max_results = 500
+  device_max_results = 200
   domain = domain.com
-  drive_dir = C:\Users\Administrator\Downloads
+  drive_dir = C:\GAMWork
   drive_max_results = 1000
   drive_v3_native_names = false
   email_batch_size = 100
@@ -818,8 +823,8 @@ Section: DEFAULT
   no_update_check = true
   no_verify_ssl = false
   num_threads = 5
-  oauth2_txt = oauth2.txt ; C:\Users\Administrator\.gam\oauth2.txt
-  oauth2service_json = oauth2service.json ; C:\Users\Administrator\.gam\oauth2service.json
+  oauth2_txt = oauth2.txt ; C:\GamConfig\oauth2.txt
+  oauth2service_json = oauth2service.json ; C:\GamConfig\oauth2service.json
   section = ''
   show_convert_cr_nl = false
   show_counts_min = 1
