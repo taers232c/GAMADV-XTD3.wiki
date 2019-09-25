@@ -262,6 +262,7 @@ gam print group-members [todrive <ToDriveAttribute>*]
         [showownedby <UserItem>] [types <GroupTypeList>]
         [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>]
         [descriptionmatchpattern <RegularExpression>]
+        [admincreatedmatch <Boolean>]
         [roles <GroupRoleList>] [members] [managers] [owners] [membernames] <MembersFieldName>*
         [fields <MembersFieldNameList>] [userfields <UserFieldNameList>]
         [recursive [noduplicates]] [nogroupemail]
@@ -284,6 +285,8 @@ These options further limit the list of groups selected above:
 * `emailmatchpattern <RegularExpression>` - Limit display to groups whose email address matches `<RegularExpression>`
 * `namematchpattern <RegularExpression>` - Limit display to groups whose name matches `<RegularExpression>`
 * `descriptionmatchpattern <RegularExpression>` - Limit display to groups whose description matches `<RegularExpression>`
+* `admincreatedmatch True` - Limit display to groups created by administrators
+* `admincreatedmatch False` - Limit display to groups created by users
 
 By default, when displaying members from a group, all members, whether suspended or not, are included.
 * `notsuspended` - Display only non-suspended members
@@ -341,6 +344,7 @@ gam show group-members
         [showownedby <UserItem>] [types <GroupTypeList>]
         [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>]
         [descriptionmatchpattern <RegularExpression>]
+        [admincreatedmatch <Boolean>]
         [roles <GroupRoleList>] [members] [managers] [owners] [depth <Number>]
         [includederivedmembership]
 ```
@@ -360,6 +364,8 @@ These options further limit the list of groups selected above:
 * `emailmatchpattern <RegularExpression>` - Limit display to groups whose email address matches `<RegularExpression>`
 * `namematchpattern <RegularExpression>` - Limit display to groups whose name matches `<RegularExpression>`
 * `descriptionmatchpattern <RegularExpression>` - Limit display to groups whose description matches `<RegularExpression>`
+* `admincreatedmatch True` - Limit display to groups created by administrators
+* `admincreatedmatch False` - Limit display to groups created by users
 
 By default, when displaying members from a group, all members, whether suspended or not, are included.
 * `notsuspended` - Display only non-suspended members
