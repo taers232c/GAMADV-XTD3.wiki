@@ -400,7 +400,8 @@ another directory, substitute that value in the directions.
 Make the C:\GAMConfig directory before proceeding.
 
 This example assumes that the GAM working directory will be C:\GAMWork; If you've chosen
-another directory, substitute that value in the directions.
+another directory, substitute that value in the directions. You will store your GAM related
+data in this folder and execute GAM commands from this folder.
 Make the C:\GAMWork directory before proceeding.
 
 ### Set system path and GAM configuration directory
