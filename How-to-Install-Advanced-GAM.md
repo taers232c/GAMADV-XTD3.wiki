@@ -9,14 +9,14 @@ and all necessary authentications.
 
 ## Linux and Mac OS and Google Cloud Shell
 
-This example assumes that GAMADV-XTD3 has been installed in /usr/local/gamadv-xtd3.
+This example assumes that GAMADV-XTD3 has been installed in /Users/admin/bin/gamadv-xtd3.
 If you've installed GAMADV-XTD3 in another directory, substitute that value in the directions.
 
 ### Set an alias
 You should set an alias to point to GAMADV-XTD3 so you don't have to always operate from
 the GAMADV-XTD3 directory. Add the following line:
 ```
-alias gam="/usr/local/gamadv-xtd3/gam"
+alias gam="/Users/admin/bin/gamadv-xtd3/gam"
 ```
 to one of these files if you're running bash or an equivalent file if you're running some other shell:
 ```
@@ -27,7 +27,7 @@ to one of these files if you're running bash or an equivalent file if you're run
 
 ### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
 ```
-admin@server:/usr/local/gamadv-xtd3$ ./gam config verify
+admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam config verify
 Created: /Users/admin/.gam
 Created: /Users/admin/.gam/gamcache
 Config File: /Users/admin/.gam/gam.cfg, Initialized
@@ -94,25 +94,25 @@ Section: DEFAULT
   todrive_user = ''
   user_max_results = 500
 
-admin@server:/usr/local/gamadv-xtd3$ 
+admin@server:/Users/admin/bin/gamadv-xtd3$ 
 ```
 ### Verify initialization, this was a successful installation.
 ```
-admin@server:/usr/local/gamadv-xtd3$ ls -l ~/.gam
+admin@server:/Users/admin/bin/gamadv-xtd3$ ls -l ~/.gam
 total 48
 -rw-r-----+ 1 admin  staff  1069 Mar  3 09:23 gam.cfg
 drwxr-x---+ 2 admin  staff    68 Mar  3 09:23 gamcache
 -rw-rw-rw-+ 1 admin  staff     0 Mar  3 09:23 oauth2.txt.lock
-admin@server:/usr/local/gamadv-xtd3$ 
+admin@server:/Users/admin/bin/gamadv-xtd3$ 
 ```
 ### Do you have a browser?
 If your computer doesn't support a browser, Google Cloud Shell for instance, execute this command:
 ```
-admin@server:/usr/local/gamadv-xtd3$ gam config no_browser true save
+admin@server:/Users/admin/bin/gamadv-xtd3$ gam config no_browser true save
 ```
 ### Create your project.
 ```
-admin@server:/usr/local/gamadv-xtd3$ gam create project
+admin@server:/Users/admin/bin/gamadv-xtd3$ gam create project
 WARNING: Config File: /Users/admin/.gam/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/.gam/oauth2.txt, Not Found
 WARNING: Config File: /Users/admin/.gam/gam.cfg, Section: DEFAULT, Item: oauth2service_json, Value: /Users/admin/.gam/oauth2service.json, Not Found
 WARNING: Config File: /Users/admin/.gam/gam.cfg, Section: DEFAULT, Item: client_secrets_json, Value: /Users/admin/.gam/client_secrets.json, Not Found
@@ -173,7 +173,7 @@ Click OK to close "OAuth client" popup if it's still open.
 Press Enter when done...
 That's it! Your GAM Project is created and ready to use.
 
-admin@server:/usr/local/gamadv-xtd3$ 
+admin@server:/Users/admin/bin/gamadv-xtd3$ 
 ```
 ### Enable GAMADV-XTD3 client access.
 
@@ -186,7 +186,7 @@ gam config no_browser true oauth request
 ```
 You will be given instructions on how to get the authorization on another computer and apply it locally.
 ```
-admin@server:/usr/local/gamadv-xtd3$ gam oauth create
+admin@server:/Users/admin/bin/gamadv-xtd3$ gam oauth create
 
 Select the authorized scopes by entering a number.
 Append an 'r' to grant read-only access or an 'a' to grant action-only access.
@@ -245,11 +245,11 @@ set no_browser = true in gam.cfg and re-run this command.
 Authentication successful.
 Client OAuth2 File: /Users/admin/.gam/oauth2.txt, Created
 
-admin@server:/usr/local/gamadv-xtd3$ 
+admin@server:/Users/admin/bin/gamadv-xtd3$ 
 ```
 ### Enable GAMADV-XTD3 service account access.
 ```
-admin@server:/usr/local/gamadv-xtd3$ ./gam user testuser1@domain.com check serviceaccount
+admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam user testuser1@domain.com check serviceaccount
 User: testuser1@domain.com, Check 16 Scopes
   Scope: https://mail.google.com/                                      , Checked: FAIL (1/16)
   Scope: https://sites.google.com/feeds                                , Checked: FAIL (2/16)
@@ -299,7 +299,7 @@ Paste SVCACCTID in the `Client Name` box and the complete list of scopes in the 
 Wait a moment and then perform the following command; it it still fails, wait a bit longer, it can sometimes take serveral minutes
 for the authorization to complete.
 ```
-admin@server:/usr/local/gamadv-xtd3$ gam user testuser1@domain.com check serviceaccount
+admin@server:/Users/admin/bin/gamadv-xtd3$ gam user testuser1@domain.com check serviceaccount
 User: testuser1@domain.com, Check 16 Scopes
   Scope: https://mail.google.com/                                      , Checked: PASS (1/16)
   Scope: https://sites.google.com/feeds                                , Checked: PASS (2/16)
@@ -320,7 +320,7 @@ User: testuser1@domain.com, Check 16 Scopes
 All scopes passed!
 Service Account Client name: SVCACCTID is fully authorized.
 
-admin@server:/usr/local/gamadv-xtd3$ 
+admin@server:/Users/admin/bin/gamadv-xtd3$ 
 ```
 ### Update gam.cfg with some basic values
 * `customer_id` - Having this data keeps Gam from having to make extra API calls
@@ -328,7 +328,7 @@ admin@server:/usr/local/gamadv-xtd3$
 * `timezone local` - Gam will convert all UTC times to your local timezone
 * `no_update_check true` - Gam will not make automatic version update checks
 ```
-admin@server:/usr/local/gamadv-xtd3$ ./gam info domain
+admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam info domain
 Customer ID: C01234567
 Primary Domain: domain.com
 Customer Creation Time: 2007-06-06T15:47:55.444Z
@@ -336,7 +336,7 @@ Primary Domain Verified: True
 Default Language: en
 ...
 
-admin@server:/usr/local/gamadv-xtd3$ ./gam config customer_id C01234567 domain domain.com timezone local no_update_check true save verify
+admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam config customer_id C01234567 domain domain.com timezone local no_update_check true save verify
 Config File: /Users/admin/.gam/gam.cfg, Saved
 Section: DEFAULT
   activity_max_results = 100
@@ -387,7 +387,7 @@ Section: DEFAULT
   todrive_user = ''
   user_max_results = 500
 
-admin@server:/usr/local/gamadv-xtd3$ 
+admin@server:/Users/admin/bin/gamadv-xtd3$ 
 ```
 
 ## Windows
