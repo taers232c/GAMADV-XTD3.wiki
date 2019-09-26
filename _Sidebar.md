@@ -62,6 +62,7 @@
 * [Users - Calendars - Access](Users-Calendars-Access)
 * [Users - Calendars - Events](Users-Calendars-Events)
 * [Users - Calendars - Transfer](Users-Calendars-Transfer)
+* [Users - Classroom - Profile](Users-Classroom-Profile)
 * [Users - Contacts](Users-Contacts)
 * [Users - Drive - File Selection](Drive-File-Selection)
 * [Users - Drive - Activity/Settings](Users-Drive-Activity-Settings)

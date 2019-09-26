@@ -1,3 +1,10 @@
+### 4.94.18
+
+Added commands to display classroom user profiles.
+```
+gam <UserTypeEntity> print classroomprofile [todrive <ToDriveAttribute>*]
+gam <UserTypeEntity> show classroomprofile
+```
 ### 4.94.17
 
 Added option `[admincreatedmatch <Boolean>]` to `gam print groups` and `gam print/show group-members`
