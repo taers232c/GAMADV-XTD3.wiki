@@ -9,12 +9,39 @@ and all necessary authentications.
 
 ## Linux and Mac OS and Google Cloud Shell
 
+In these examples, the user home folder is shown as /Users/admin; adjust according to your
+specific situation; e.g., /home/administrator.
+
 This example assumes that GAMADV-XTD3 has been installed in /Users/admin/bin/gamadv-xtd3.
 If you've installed GAMADV-XTD3 in another directory, substitute that value in the directions.
 
+The default GAM confguration directory is /Users/admin/.gam; for more flexibility you
+probably want to select a non-hidden location. This example assumes that the GAM
+configuration directory will be /Users/admin/GAMConfig; If you've chosen another directory,
+substitute that value in the directions.
+
+Add the following line:
+```
+export GAMCFGDIR="/Users/admin/GAMConfig"
+```
+to one of these files if you're running bash or an equivalent file if you're running some other shell:
+```
+~/.bash_profile
+~/.bashrc
+```
+* Make the /Users/admin/GAMConfig directory before proceeding.
+
+You should extablish a GAM working directory; you will store your GAM related
+data in this folder and execute GAM commands from this folder. You should not use
+/Users/admin/bin/gamadv-xtd3 or /Users/admin/GAMConfig for this purpose.
+This example assumes that the GAM working directory will be /Users/admin/GAMWork; If you've chosen
+another directory, substitute that value in the directions.
+* Make the /Users/admin/GAMWork directory before proceeding.
+
 ### Set an alias
-You should set an alias to point to GAMADV-XTD3 so you don't have to always operate from
-the GAMADV-XTD3 directory. Add the following line:
+You should set an alias to point to /Users/admin/bin/gamadv-xtd3/gam so you can operate from the /Users/admin/GAMWork directory.
+
+Add the following line:
 ```
 alias gam="/Users/admin/bin/gamadv-xtd3/gam"
 ```
@@ -27,10 +54,11 @@ to one of these files if you're running bash or an equivalent file if you're run
 
 ### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
 ```
-admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam config verify
-Created: /Users/admin/.gam
-Created: /Users/admin/.gam/gamcache
-Config File: /Users/admin/.gam/gam.cfg, Initialized
+admin@server:~$ cd /Users/admin/bin/gamadv-xtd3
+admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam config drive_dir /Users/admin/GAMWork verify
+Created: /Users/admin/GAMConfig
+Created: /Users/admin/GAMConfig/gamcache
+Config File: /Users/admin/GAMConfig/gam.cfg, Initialized
 Section: DEFAULT
   activity_max_results = 100
   api_calls_rate_check = false
@@ -38,12 +66,12 @@ Section: DEFAULT
   auto_batch_min = 0
   batch_size = 50
   cacerts_pem = ''
-  cache_dir = /Users/admin/.gam/gamcache
+  cache_dir = /Users/admin/GAMConfig/gamcache
   cache_discovery_only = true
   charset = utf-8
   classroom_max_results = 0
-  client_secrets_json = client_secrets.json ; /Users/admin/.gam/client_secrets.json
-  config_dir = /Users/admin/.gam
+  client_secrets_json = client_secrets.json ; /Users/admin/GAMConfig/client_secrets.json
+  config_dir = /Users/admin/GAMConfig
   contact_max_results = 100
   csv_input_column_delimiter = ,
   csv_input_quote_char = '"'
@@ -57,7 +85,7 @@ Section: DEFAULT
   debug_level = 0
   device_max_results = 200
   domain = ''
-  drive_dir = /Users/admin/Downloads
+  drive_dir = /Users/admin/GAMWork
   drive_max_results = 1000
   drive_v3_native_names = true
   email_batch_size = 50
@@ -74,9 +102,8 @@ Section: DEFAULT
   no_verify_ssl = false
   num_tbatch_threads = 2
   num_threads = 5
-  oauth2_txt = oauth2.txt ; /Users/admin/.gam/oauth2.txt
-  oauth2service_json = oauth2service.json ; /Users/admin/.gam/oauth2service.json
-  print_native_names = true
+  oauth2_txt = oauth2.txt ; /Users/admin/GAMConfig/oauth2.txt
+  oauth2service_json = oauth2service.json ; /Users/admin/GAMConfig/oauth2service.json
   section = ''
   show_api_calls_retry_data = false
   show_convert_cr_nl = false
@@ -93,8 +120,6 @@ Section: DEFAULT
   todrive_timestamp = false
   todrive_user = ''
   user_max_results = 500
-
-admin@server:/Users/admin/bin/gamadv-xtd3$ 
 ```
 ### Verify initialization, this was a successful installation.
 ```
@@ -113,9 +138,9 @@ admin@server:/Users/admin/bin/gamadv-xtd3$ gam config no_browser true save
 ### Create your project.
 ```
 admin@server:/Users/admin/bin/gamadv-xtd3$ gam create project
-WARNING: Config File: /Users/admin/.gam/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/.gam/oauth2.txt, Not Found
-WARNING: Config File: /Users/admin/.gam/gam.cfg, Section: DEFAULT, Item: oauth2service_json, Value: /Users/admin/.gam/oauth2service.json, Not Found
-WARNING: Config File: /Users/admin/.gam/gam.cfg, Section: DEFAULT, Item: client_secrets_json, Value: /Users/admin/.gam/client_secrets.json, Not Found
+WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/GAMConfig/oauth2.txt, Not Found
+WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, Item: oauth2service_json, Value: /Users/admin/GAMConfig/oauth2service.json, Not Found
+WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, Item: client_secrets_json, Value: /Users/admin/GAMConfig/client_secrets.json, Not Found
 
 What is your G Suite admin email address? admin@domain.com
 
@@ -243,7 +268,7 @@ If your browser is on a different machine then press CTRL+C,
 set no_browser = true in gam.cfg and re-run this command.
 
 Authentication successful.
-Client OAuth2 File: /Users/admin/.gam/oauth2.txt, Created
+Client OAuth2 File: /Users/admin/GAMConfig/oauth2.txt, Created
 
 admin@server:/Users/admin/bin/gamadv-xtd3$ 
 ```
@@ -337,57 +362,68 @@ Default Language: en
 ...
 
 admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam config customer_id C01234567 domain domain.com timezone local no_update_check true save verify
-Config File: /Users/admin/.gam/gam.cfg, Saved
+Config File: /Users/admin/GAMConfig/gam.cfg, Saved
 Section: DEFAULT
   activity_max_results = 100
+  api_calls_rate_check = false
+  api_calls_rate_limit = 100
   auto_batch_min = 0
   batch_size = 50
-  cache_dir = /Users/admin/.gam/gamcache
+  cacerts_pem = ''
+  cache_dir = /Users/admin/GAMConfig/gamcache
   cache_discovery_only = true
-  charset = mbcs
+  charset = utf-8
   classroom_max_results = 0
-  client_secrets_json = client_secrets.json ; /Users/admin/.gam/client_secrets.json
-  config_dir = /Users/admin/.gam
+  client_secrets_json = client_secrets.json ; /Users/admin/GAMConfig/client_secrets.json
+  config_dir = /Users/admin/GAMConfig
   contact_max_results = 100
   csv_input_column_delimiter = ,
+  csv_input_quote_char = '"'
   csv_output_column_delimiter = ,
   csv_output_convert_cr_nl = false
   csv_output_field_delimiter = ' '
+  csv_output_line_terminator = lf
+  csv_output_quote_char = '"'
   csv_output_users_audit = false
   customer_id = C01234567
   debug_level = 0
   device_max_results = 200
   domain = domain.com
-  drive_dir = /Users/admin/Downloads
+  drive_dir = /Users/admin/GAMWork
   drive_max_results = 1000
-  drive_v3_native_names = false
-  email_batch_size = 100
+  drive_v3_native_names = true
+  email_batch_size = 50
+  event_max_results = 250
   extra_args = ''
+  inter_batch_wait = 0
   member_max_results = 200
-  message_batch_size = 1000
-  message_max_results = 1000
+  message_batch_size = 50
+  message_max_results = 500
   never_time = Never
   no_browser = false
   no_cache = false
   no_update_check = true
   no_verify_ssl = false
+  num_tbatch_threads = 2
   num_threads = 5
-  oauth2_txt = oauth2.txt ; /Users/admin/.gam/oauth2.txt
-  oauth2service_json = oauth2service.json ; /Users/admin/.gam/oauth2service.json
+  oauth2_txt = oauth2.txt ; /Users/admin/GAMConfig/oauth2.txt
+  oauth2service_json = oauth2service.json ; /Users/admin/GAMConfig/oauth2service.json
   section = ''
+  show_api_calls_retry_data = false
   show_convert_cr_nl = false
   show_counts_min = 1
   show_gettings = true
+  show_gettings_got_nl = false
   show_multiprocess_info = false
   timezone = local
   todrive_conversion = true
   todrive_localcopy = false
+  todrive_nobrowser = false
+  todrive_noemail = true
   todrive_parent = root
   todrive_timestamp = false
   todrive_user = ''
   user_max_results = 500
-
-admin@server:/Users/admin/bin/gamadv-xtd3$ 
 ```
 
 ## Windows
@@ -395,18 +431,21 @@ admin@server:/Users/admin/bin/gamadv-xtd3$
 This example assumes that GAMADV-XTD3 has been installed in C:\GAMADV-XTD3; if you've installed
 GAMADV-XTD3 in another directory, substitute that value in the directions.
 
-This example assumes that the GAM configuration directory will be C:\GAMConfig; If you've chosen
-another directory, substitute that value in the directions.
-Make the C:\GAMConfig directory before proceeding.
+The default GAM confguration directory is C:\Users\<UserName>\.gam; for more flexibility you
+probably want to select a non user-specific location. This example assumes that the GAM
+configuration directory will be C:\GAMConfig; If you've chosen another directory,
+substitute that value in the directions.
+* Make the C:\GAMConfig directory before proceeding.
 
+You should extablish a GAM working directory; you will store your GAM related
+data in this folder and execute GAM commands from this folder. You should not use
+C:\GAMADV-XTD3 or C:\GAMConfig for this purpose.
 This example assumes that the GAM working directory will be C:\GAMWork; If you've chosen
-another directory, substitute that value in the directions. You will store your GAM related
-data in this folder and execute GAM commands from this folder.
-Make the C:\GAMWork directory before proceeding.
+another directory, substitute that value in the directions.
+* Make the C:\GAMWork directory before proceeding.
 
 ### Set system path and GAM configuration directory
-You should set the system path to point to GAMADV-XTD3 so you don't have to always operate from
-the GAMADV-XTD3 directory. 
+You should set the system path to point to C:\GAMADV-XTD3 so you can operate from the C:\GAMWork directory.
 ```
 Start Control Panel
 Click System
@@ -429,6 +468,7 @@ Exit Control Panel
 
 ### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
 ```
+C:>cd C:\GAMADV-XTD3
 C:\GAMADV-XTD3>gam config drive_dir C:\GAMWork verify
 Created: C:\GAMConfig
 Created: C:\GAMConfig\gamcache
@@ -459,7 +499,7 @@ Section: DEFAULT
   debug_level = 0
   device_max_results = 200
   domain = ''
-  drive_dir = C:\GamWork
+  drive_dir = C:\GAMWork
   drive_max_results = 1000
   drive_v3_native_names = true
   email_batch_size = 50
@@ -478,7 +518,6 @@ Section: DEFAULT
   num_threads = 5
   oauth2_txt = oauth2.txt ; C:\GAMConfig\oauth2.txt
   oauth2service_json = oauth2service.json ; C:\GAMConfig\oauth2service.json
-  print_native_names = true
   section = ''
   show_api_calls_retry_data = false
   show_convert_cr_nl = false
@@ -495,8 +534,6 @@ Section: DEFAULT
   todrive_timestamp = false
   todrive_user = ''
   user_max_results = 500
-
-C:\GAMADV-XTD3>
 ```
 ### Verify initialization, this was a successful installation.
 ```
@@ -754,52 +791,63 @@ C:\GAMADV-XTD3>gam config customer_id C01234567 domain domain.com timezone local
 Config File: C:\GAMConfig\gam.cfg, Saved
 Section: DEFAULT
   activity_max_results = 100
+  api_calls_rate_check = false
+  api_calls_rate_limit = 100
   auto_batch_min = 0
   batch_size = 50
+  cacerts_pem = ''
   cache_dir = C:\GAMConfig\gamcache
   cache_discovery_only = true
-  charset = mbcs
+  charset = utf-8
   classroom_max_results = 0
   client_secrets_json = client_secrets.json ; C:\GAMConfig\client_secrets.json
   config_dir = C:\GAMConfig
   contact_max_results = 100
   csv_input_column_delimiter = ,
+  csv_input_quote_char = '"'
   csv_output_column_delimiter = ,
   csv_output_convert_cr_nl = false
   csv_output_field_delimiter = ' '
+  csv_output_line_terminator = lf
+  csv_output_quote_char = '"'
   csv_output_users_audit = false
   customer_id = C01234567
   debug_level = 0
   device_max_results = 200
   domain = domain.com
-  drive_dir = c:\GAMWork
+  drive_dir = C:\GAMWork
   drive_max_results = 1000
-  drive_v3_native_names = false
-  email_batch_size = 100
+  drive_v3_native_names = true
+  email_batch_size = 50
+  event_max_results = 250
   extra_args = ''
+  inter_batch_wait = 0
   member_max_results = 200
-  message_batch_size = 1000
-  message_max_results = 1000
+  message_batch_size = 50
+  message_max_results = 500
   never_time = Never
   no_browser = false
   no_cache = false
   no_update_check = true
   no_verify_ssl = false
+  num_tbatch_threads = 2
   num_threads = 5
   oauth2_txt = oauth2.txt ; C:\GAMConfig\oauth2.txt
   oauth2service_json = oauth2service.json ; C:\GAMConfig\oauth2service.json
   section = ''
+  show_api_calls_retry_data = false
   show_convert_cr_nl = false
   show_counts_min = 1
   show_gettings = true
+  show_gettings_got_nl = false
   show_multiprocess_info = false
   timezone = local
   todrive_conversion = true
   todrive_localcopy = false
+  todrive_nobrowser = false
+  todrive_noemail = true
   todrive_parent = root
   todrive_timestamp = false
   todrive_user = ''
   user_max_results = 500
-
-C:\GAMADV-XTD3>
 ```
