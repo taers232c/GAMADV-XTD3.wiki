@@ -120,6 +120,8 @@ Section: DEFAULT
   todrive_timestamp = false
   todrive_user = ''
   user_max_results = 500
+
+admin@server:/Users/admin/bin/gamadv-xtd3$
 ```
 ### Verify initialization, this was a successful installation.
 ```
@@ -314,6 +316,8 @@ https://www.googleapis.com/auth/gmail.modify,
 https://www.googleapis.com/auth/gmail.settings.basic,
 https://www.googleapis.com/auth/gmail.settings.sharing,
 https://www.googleapis.com/auth/spreadsheets
+
+admin@server:/Users/admin/bin/gamadv-xtd3$
 ```
 The link shown in the error message should take you directly to the authorization screen.
 If not, in the Admin console, click `Security`, click `Show more`, click `Advanced settings`, click `Manage API client access`.
@@ -349,7 +353,7 @@ admin@server:/Users/admin/bin/gamadv-xtd3$
 ```
 ### Update gam.cfg with some basic values
 * `customer_id` - Having this data keeps Gam from having to make extra API calls
-* `domain` - This allows to omit the domain portion of email addresses
+* `domain` - This allows you to omit the domain portion of email addresses
 * `timezone local` - Gam will convert all UTC times to your local timezone
 * `no_update_check true` - Gam will not make automatic version update checks
 ```
@@ -424,6 +428,8 @@ Section: DEFAULT
   todrive_timestamp = false
   todrive_user = ''
   user_max_results = 500
+
+admin@server:/Users/admin/bin/gamadv-xtd3$
 ```
 
 ## Windows
@@ -534,6 +540,8 @@ Section: DEFAULT
   todrive_timestamp = false
   todrive_user = ''
   user_max_results = 500
+
+C:\GAMADV-XTD3>
 ```
 ### Verify initialization, this was a successful installation.
 ```
@@ -772,10 +780,12 @@ User: testuser1@domain.com, Check 16 Scopes
   Scope: https://www.googleapis.com/auth/spreadsheets                  , Checked: PASS (16/16)
 All scopes passed!
 Service Account Client name: SVCACCTID is fully authorized.
+
+C:\GAMADV-XTD3>
 ```
 ### Update gam.cfg with some basic values
 * `customer_id` - Having this data keeps Gam from having to make extra API calls
-* `domain` - This allows to omit the domain portion of email addresses
+* `domain` - This allows you to omit the domain portion of email addresses
 * `timezone local` - Gam will convert all UTC times to your local timezone
 * `no_update_check true` - Gam will not make automatic version update checks
 ```
@@ -850,4 +860,6 @@ Section: DEFAULT
   todrive_timestamp = false
   todrive_user = ''
   user_max_results = 500
+
+C:\GAMADV-XTD3>
 ```
