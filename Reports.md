@@ -71,19 +71,20 @@ Limit the number of activities downloaded per API call; infrequently used.
 Customer reports are generaly available up to two days before the current date.
 ```
 <CustomerServiceName> ::=
-      accounts|
-      app_maker|
-      apps_scripts|
-      calendar|
-      classroom|
-      cros|
-      device_management|
-      docs|
-      drive|
-      gmail|
-      meet|
-      mobile|
-      sites
+        accounts|
+        app_maker|
+        apps_scripts|
+        calendar|
+        classroom|
+        cros|
+        device_management|
+        docs|
+        drive|
+        gmail|
+        gplus|
+        meet|
+        mobile|
+        sites
 <CustomerServiceNameList> ::= "<CustomerServiceName>(,<CustomerServiceName>)*"
 
 gam report <customers|customer|domain> [todrive <ToDriveAttributes>*]
@@ -141,11 +142,11 @@ date,gmail:num_emails_received,gmail:num_emails_sent
 User reports are generaly available up to 14 days before the current date.
 ```
 <UserServiceName> ::=
-      accounts|
-      classroom|
-      docs|
-      drive|
-      gmail
+        accounts|
+        classroom|
+        docs|
+        drive|
+        gmail
 <UserServiceNameList> ::= "<UserServiceName>(,<UserServiceName>)*"
 
 gam report <users|user> [todrive <ToDriveAttributes>*]
