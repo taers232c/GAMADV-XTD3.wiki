@@ -1,5 +1,6 @@
 # Todrive
 - [Introduction](#introduction)
+- [Definitions](#definitions)
 - [Config file options](#config-file-options)
 - [Command line options](#command-line-options)
 - [Client access](#client-access)
@@ -10,6 +11,21 @@ By default, Gam titles the uploaded file: "Domain Name - Data Type"; Data Type d
 
 You can modify the default todrive behavior with options in `gam.cfg` or on the command line.
 
+## Definitions
+```
+<Language> ::=
+        ach|af|ag|ak|am|ar|az|be|bem|bg|bn|br|bs|ca|chr|ckb|co|crs|cs|cy|da|de|
+        ee|el|en|en-gb|en-us|eo|es|es-419|et|eu|fa|fi|fo|fr|fr-ca|fy|
+        ga|gaa|gd|gl|gn|gu|ha|haw|he|hi|hr|ht|hu|hy|ia|id|ig|in|is|it|iw|ja|jw|
+        ka|kg|kk|km|kn|ko|kri|ku|ky|la|lg|ln|lo|loz|lt|lua|lv|
+        mfe|mg|mi|mk|ml|mn|mo|mr|ms|mt|my|ne|nl|nn|no|nso|ny|nyn|oc|om|or|
+        pa|pcm|pl|ps|pt-br|pt-pt|qu|rm|rn|ro|ru|rw|
+        sd|sh|si|sk|sl|sn|so|sq|sr|sr-me|st|su|sv|sw|
+        ta|te|tg|th|ti|tk|tl|tn|to|tr|tt|tum|tw|
+        ug|uk|ur|uz|vi|wo|xh|yi|yo|zh-cn|zh-hk|zh-tw|zu
+<TimeZone> ::= <String>
+        See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+```
 ## Config file options
 You can specify most `todrive` options in `gam.cfg`.
 ```
@@ -22,6 +38,9 @@ todrive_conversion
 todrive_localcopy
         Enable/disable saving a local copy of CSV files when todrive is specified
         Default: False
+tdlocale
+        The Spreadsheet settings Locale value.
+	Default: ''
 todrive_nobrowser
         Enable/disable opening a browser when todrive is specified
         Default: False
@@ -35,6 +54,9 @@ todrive_parent
 todrive_timestamp
         Enable/disable adding a timestamp to the title of CSV files when todrive is specified
         Default: False
+tdtimezone
+        The Spreadsheet settings Timezone value.
+	Default: ''
 todrive_user
         Email address of user to receive CSV files when todrive is specified
         Default: '' which becomes admin user in oauth2.txt
@@ -48,23 +70,27 @@ direct the uploaded file to a particular user and location and add a timestamp t
 <ToDriveAttribute> ::=
         (tddescription <String>)|
         (tdlocalcopy [<Boolean>])|
+        (tdlocale <Language>)|
         (tdnobrowser [<Boolean>])|
-        (tdnoemail [<Boolean>])
+        (tdnoemail [<Boolean>])|
         (tdparent id:<DriveFolderID>|<DriveFolderName>)|(tdfileid <DriveFileID>)
         (tdsheet <String>)|
-        (tdtimestamp [<Boolean>] [tddaysoffset <Number>] [tdhoursoffset <Number])
+        (tdtimestamp [<Boolean>] [tddaysoffset <Number>] [tdhoursoffset <Number])|
+        (tdtimezone <TimeZone>)|
         (tdtitle <String>)|
-        (tduser <EmailAddress>)|
+        (tduser <EmailAddress>)
 ```
+* `tddaysoffset` and `tdhoursoffset` - Values that subtract time from the timestamp, they default to 0. A possible use for these values is as documentation to reflect the end of the time period that the uploaded report covers.
 * `tddescription` - The description for the uploaded file, if not specified, the command line that created the file is used.
+* `tdfileid` - An existing/writable file for the uploaded file; it takes precedence over `tdparent`.
 * `tdlocalcopy` - Should a local copy of the CSV file be saved in addition to the file uploaded to Google Drive; if not specified, the `todrive_localcopy` value from gam.cfg is used.
+* `tdlocale <Language>` - The Spreadsheet settings Locale value.
 * `tdnobrowser` - If False, a browser is opened to view the file uploaded to Google Drive; if not specified, the `todrive_nobrowser` value from gam.cfg is used.
 * `tdnoemail` - If False, an email is sent to `tduser` informing them of name and URL of the uploaded file; if not specified, the `todrive_noemail` value from gam.cfg is used.
 * `tdparent` - An existing/writable parent folder for the uploaded file; if not specified, the `todrive_parent` value from gam.cfg is used; that value defaults to the root folder.
-* `tdfileid` - An existing/writable file for the uploaded file; it takes precedence over `tdparent`.
 * `tdsheet` - The sheet name for the uploaded file if it is uploaded as a Google Sheet, if not specified, the tdtitle is used.
 * `tdtimestamp` - Should a timestamp (of the time the file is uploaded to Google) be added to the title of the uploaded file; if not specified, the `todrive_timestamp` value from gam.cfg is used, that value defaults to False.
-* `tddaysoffset` and `tdhoursoffset` - Values that subtract time from the timestamp, they default to 0. A possible use for these values is as documentation to reflect the end of the time period that the uploaded report covers.
+* `tdtimezone <TimeZone>` - The Spreadsheet settings Timezone value. See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 * `tdtitle` - The title for the uploaded file, if not specified, the Gam default title is used.
 * `tduser` - The user to receive the uploaded file; if not specified, the `todrive_user` value from gam.cfg is used; that value defaults to the user named in oauth2.txt.
 

@@ -321,6 +321,9 @@ todrive_conversion
 todrive_localcopy
         Enable/disable saving a local copy of CSV files when todrive is specified
         Default: False
+tdlocale
+        The Spreadsheet settings Locale value.
+	Default: ''
 todrive_nobrowser
         Enable/disable opening a browser when todrive is specified
         Default: False
@@ -334,6 +337,9 @@ todrive_parent
 todrive_timestamp
         Enable/disable adding a timestamp to the title of CSV files when todrive is specified
         Default: False
+tdtimezone
+        The Spreadsheet settings Timezone value.
+	Default: ''
 todrive_user
         Email address of user to receive CSV files when todrive is specified
         Default: '' which becomes admin user in oauth2.txt
@@ -412,10 +418,12 @@ Section: DEFAULT
   todrive_clientaccess = false
   todrive_conversion = true
   todrive_localcopy = false
+  todrive_locale = ''
   todrive_nobrowser = false
   todrive_noemail = true
   todrive_parent = root
   todrive_timestamp = false
+  todrive_timezone = ''
   todrive_user = ''
   user_max_results = 500
   user_service_account_access_only = false
@@ -553,10 +561,12 @@ tls_min_version = 'TLSv1_2'
 todrive_clientaccess = false
 todrive_conversion = true
 todrive_localcopy = false
+todrive_locale = ''
 todrive_nobrowser = false
 todrive_noemail = true
 todrive_parent = root
 todrive_timestamp = false
+todrive_timezone = ''
 todrive_user = ''
 user_max_results = 500
 user_service_account_access_only = false

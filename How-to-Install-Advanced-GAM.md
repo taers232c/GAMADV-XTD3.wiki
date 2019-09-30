@@ -114,10 +114,12 @@ Section: DEFAULT
   timezone = utc
   todrive_conversion = true
   todrive_localcopy = false
+  todrive_locale = ''
   todrive_nobrowser = false
   todrive_noemail = true
   todrive_parent = root
   todrive_timestamp = false
+  todrive_user = ''
   todrive_user = ''
   user_max_results = 500
 
@@ -422,10 +424,12 @@ Section: DEFAULT
   timezone = local
   todrive_conversion = true
   todrive_localcopy = false
+  todrive_locale = ''
   todrive_nobrowser = false
   todrive_noemail = true
   todrive_parent = root
   todrive_timestamp = false
+  todrive_user = ''
   todrive_user = ''
   user_max_results = 500
 
@@ -534,10 +538,12 @@ Section: DEFAULT
   timezone = utc
   todrive_conversion = true
   todrive_localcopy = false
+  todrive_locale = ''
   todrive_nobrowser = false
   todrive_noemail = true
   todrive_parent = root
   todrive_timestamp = false
+  todrive_timezone = ''
   todrive_user = ''
   user_max_results = 500
 
@@ -854,10 +860,12 @@ Section: DEFAULT
   timezone = local
   todrive_conversion = true
   todrive_localcopy = false
+  todrive_locale = ''
   todrive_nobrowser = false
   todrive_noemail = true
   todrive_parent = root
   todrive_timestamp = false
+  todrive_timezone = ''
   todrive_user = ''
   user_max_results = 500
 

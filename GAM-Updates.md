@@ -1,3 +1,12 @@
+### 4.94.22
+
+Fixed bug that caused trap when `gam config timezone` specified an invalid value.
+
+Added `tdlocale <Language>` and `tdtimezone <TimeZone>` to `<ToDriveAttribute>`.
+Added `todrive_locale` and `todrive_timezone` to `gam.cfg`.
+These settings are used to set Spreadsheet settings for files uploaded with `todrive`.
+* [Todrive](Todrive)
+
 ### 4.94.21
 
 Added `gplus` to `<CustomerServiceName>` which is used in `gam report domain`.
