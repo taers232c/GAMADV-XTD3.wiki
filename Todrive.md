@@ -40,7 +40,8 @@ todrive_localcopy
         Default: False
 tdlocale
         The Spreadsheet settings Locale value.
-	Default: ''
+        See <Language>
+        Default: ''
 todrive_nobrowser
         Enable/disable opening a browser when todrive is specified
         Default: False
@@ -57,7 +58,7 @@ todrive_timestamp
 tdtimezone
         The Spreadsheet settings Timezone value.
         See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-	Default: ''
+        Default: ''
 todrive_user
         Email address of user to receive CSV files when todrive is specified
         Default: '' which becomes admin user in oauth2.txt
