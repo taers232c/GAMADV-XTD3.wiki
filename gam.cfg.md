@@ -321,7 +321,7 @@ todrive_conversion
 todrive_localcopy
         Enable/disable saving a local copy of CSV files when todrive is specified
         Default: False
-tdlocale
+todrive_locale
         The Spreadsheet settings Locale value.
 	Default: ''
 todrive_nobrowser
@@ -337,8 +337,9 @@ todrive_parent
 todrive_timestamp
         Enable/disable adding a timestamp to the title of CSV files when todrive is specified
         Default: False
-tdtimezone
+todrive_timezone
         The Spreadsheet settings Timezone value.
+        See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 	Default: ''
 todrive_user
         Email address of user to receive CSV files when todrive is specified

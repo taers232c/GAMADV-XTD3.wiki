@@ -56,6 +56,7 @@ todrive_timestamp
         Default: False
 tdtimezone
         The Spreadsheet settings Timezone value.
+        See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 	Default: ''
 todrive_user
         Email address of user to receive CSV files when todrive is specified
