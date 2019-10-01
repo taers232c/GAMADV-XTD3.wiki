@@ -104,7 +104,7 @@ todrive_localcopy
         Default: False
 tdlocale
         The Spreadsheet settings Locale value.
-        See <Language>
+        See <Locale>
         Default: ''
 todrive_nobrowser
         Enable/disable opening a browser when todrive is specified
@@ -136,7 +136,7 @@ direct the uploaded file to a particular user and location and add a timestamp t
 <ToDriveAttribute> ::=
         (tddescription <String>)|
         (tdlocalcopy [<Boolean>])|
-        (tdlocale <Language>)|
+        (tdlocale <Locale>)|
         (tdnobrowser [<Boolean>])|
         (tdnoemail [<Boolean>])|
         (tdparent id:<DriveFolderID>|<DriveFolderName>)|(tdfileid <DriveFileID>)
@@ -150,7 +150,7 @@ direct the uploaded file to a particular user and location and add a timestamp t
 * `tddescription` - The description for the uploaded file, if not specified, the command line that created the file is used.
 * `tdfileid` - An existing/writable file for the uploaded file; it takes precedence over `tdparent`.
 * `tdlocalcopy` - Should a local copy of the CSV file be saved in addition to the file uploaded to Google Drive; if not specified, the `todrive_localcopy` value from gam.cfg is used.
-* `tdlocale <Language>` - The Spreadsheet settings Locale value.
+* `tdlocale <Locale>` - The Spreadsheet settings Locale value.
 * `tdnobrowser` - If False, a browser is opened to view the file uploaded to Google Drive; if not specified, the `todrive_nobrowser` value from gam.cfg is used.
 * `tdnoemail` - If False, an email is sent to `tduser` informing them of name and URL of the uploaded file; if not specified, the `todrive_noemail` value from gam.cfg is used.
 * `tdparent` - An existing/writable parent folder for the uploaded file; if not specified, the `todrive_parent` value from gam.cfg is used; that value defaults to the root folder.
