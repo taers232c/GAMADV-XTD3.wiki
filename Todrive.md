@@ -12,6 +12,7 @@ By default, Gam titles the uploaded file: "Domain Name - Data Type"; Data Type d
 You can modify the default todrive behavior with options in `gam.cfg` or on the command line.
 
 ## Definitions
+```
 <Locale> ::=
         ''|    #Not defined
         ar_eg| #Arabic, Egypt
