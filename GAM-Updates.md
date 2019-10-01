@@ -1,3 +1,7 @@
+### 4.94.23
+
+Define `<Locale>` values.
+
 ### 4.94.22
 
 Fixed bug that caused trap when `gam config timezone` specified an invalid value.
