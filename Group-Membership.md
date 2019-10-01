@@ -168,18 +168,23 @@ the group members of the group are unaffected.
 ```
 gam update group|groups <GroupEntity> clear [member] [manager] [owner]
         [usersonly|groupsonly] [notsuspended|suspended]
+        [emailclearpattern|emailretainpattern <RegularExpression>]
         [remove_domain_nostatus_members]
         [preview]
 ```
 If none of `member`, `manager`, or `owner` are specified, `member` is assumed.
 
-By default, when clearing members from a group, all members, whether users or groups, ar included.
+By default, when clearing members from a group, all members, whether users or groups, are included.
 * `usersonly` - Clear only the user members
 * `groupsonly` - Clear only the group members
 
 By default, when clearing members from a group, all members, whether suspended or not, are included.
 * `notsuspended` - Clear only non-suspended members, this is not common
 * `suspended` - Clear only suspended users, this is common
+
+Members that have met the above qualifications to be cleared can be further qualifed by their email address.
+* `emailclearpattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will be cleared; others will be retained
+* `emailretainpattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will be retained; others will be cleared
 
 The `remove_domain_nostatus_members` option is used to clear members from the group that are in your domain but have no status.
 These members were added to the group before the user or group that they represent was created.
