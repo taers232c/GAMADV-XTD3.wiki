@@ -223,6 +223,7 @@ The following attributes are equivalent:
 ```
 ## Event selection
 These are the possible values for `<EventEntity>`; you either specify event IDs or properties used to select events.
+If none of the following options are selected, all events are selected.
 * `id|eventid <EventId>` - A single event ID
 * `event|events <EventIdList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVSubkeySelector> | <CSVDataSelector>)` - A collection of event IDs: [Collections of Items](Collections-of-Items)
 * `<EventSelectProperty>* <EventMatchProperty>*` - Properties used to select events
@@ -269,7 +270,7 @@ and must have the specified values.
 ```
 gam calendar <CalendarEntity> add event [id <String>] <EventCreateAttribute>+
 gam calendar <CalendarEntity> import event icaluid <iCalUID> <EventImportAttribute>+
-gam calendar <CalendarEntity> update event <EventEntity> <EventUpdateAttribute>+
+gam calendar <CalendarEntity> update event [<EventEntity>] <EventUpdateAttribute>+
 ```
 You can specify multiple attachments; `<String>` is the title of the attachment and `<URL>` is a sharable link from Google Drive.
 You must specify all attachments in each command, you can not incrementally add attachments. You delete all attachments with the `clearattachments` option.
@@ -356,8 +357,8 @@ Calendar: testuser1@domain.com, Show Info 1 Event
 ```
 ## Delete selected calendar events
 ```
-gam calendar <CalendarEntity> delete event <EventEntity> [doit] [notifyattendees]
-gam calendar <CalendarEntity> purge events <EventEntity> [doit] [notifyattendees]
+gam calendar <CalendarEntity> delete event [<EventEntity>] [doit] [notifyattendees]
+gam calendar <CalendarEntity> purge events [<EventEntity>] [doit] [notifyattendees]
 ```
 No events are deleted unless you specify the `doit` option; omit `doit` to verify that you properly selected the events to delete.
 
@@ -373,7 +374,7 @@ gam calendar <CalendarEntity> wipe events
 
 ## Move calendar events to another calendar
 ```
-gam calendar <CalendarEntity> move event <EventEntity> to <CalendarItem> [notifyattendees]
+gam calendar <CalendarEntity> move event [<EventEntity>] to <CalendarItem> [notifyattendees]
 ```
 
 ## Empty calendar trash
@@ -385,7 +386,7 @@ gam calendar|calendars <CalendarEntity> empty calendartrash
 
 ## Display calendar events
 ```
-gam calendar <CalendarEntity> info events <EventEntity> [maxinstances <Number>] [fields <EventFieldNameList>]
+gam calendar <CalendarEntity> info events [<EventEntity>] [maxinstances <Number>] [fields <EventFieldNameList>]
         [formatjson]
 ```
 * `maxinstances -1` - Default, display base event
@@ -395,7 +396,7 @@ gam calendar <CalendarEntity> info events <EventEntity> [maxinstances <Number>] 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam calendar <CalendarEntity> show events <EventEntity> <EventDisplayProperty>* [fields <EventFieldNameList>]
+gam calendar <CalendarEntity> show events [<EventEntity>] <EventDisplayProperty>* [fields <EventFieldNameList>]
         [countsonly] [formatjson]
 ```
 Any `<EventSelectProperty>` options must precede all other options.
@@ -407,7 +408,7 @@ By default, Gam displays event details, use `countsonly` to display only the num
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam calendar <CalendarEntity> print events <EventEntity> <EventDisplayProperty>* [fields <EventFieldNameList>]
+gam calendar <CalendarEntity> print events [<EventEntity>] <EventDisplayProperty>* [fields <EventFieldNameList>]
          [countsonly] [formatjson] [quotechar <Character>] [todrive <ToDriveAttribute>*]
 ```
 Any `<EventSelectProperty>` options must precede all other options.

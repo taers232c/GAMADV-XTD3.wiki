@@ -282,6 +282,7 @@ These are the possible values for `<UserCalendarEntity>`.
 
 ## Event selection
 These are the possible values for `<EventEntity>`; you either specify event IDs or properties used to select events.
+If none of the following options are selected, all events are selected.
 * `id|eventid <EventId>` - A single event ID
 * `event|events <EventIdList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVSubkeySelector> | <CSVDataSelector>)` - A collection of event IDs: [Collections of Items](Collections-of-Items)
 * `<EventSelectProperty>* <EventMatchProperty>*` - Properties used to select events
@@ -328,7 +329,7 @@ and must have the specified values.
 ```
 gam <UserTypeEntity> add event <UserCalendarEntity> [id <String>] <EventCreateAttribute>+
 gam <UserTypeEntity> import event <UserCalendarEntity> icaluid <iCalUID> <EventImportAttribute>+
-gam <UserTypeEntity> update events <UserCalendarEntity> <EventEntity> <EventUpdateAttribute>+
+gam <UserTypeEntity> update events <UserCalendarEntity> [<EventEntity>] <EventUpdateAttribute>+
 ```
 You can specify multiple attachments; `<String>` is the title of the attachment and `<URL>` is a sharable link from Google Drive.
 You must specify all attachments in each command, you can not incrementally add attachments. You delete all attachments with the `clearattachments` option.
@@ -422,8 +423,8 @@ User: testuser1@domain.com, Show Info Events in 1 Calendar
 ```
 ## Delete selected calendar events
 ```
-gam <UserTypeEntity> delete events <UserCalendarEntity> <EventEntity> [doit] [notifyattendees]
-gam <UserTypeEntity> purge events <UserCalendarEntity> <EventEntity> [doit] [notifyattendees]
+gam <UserTypeEntity> delete events <UserCalendarEntity> [<EventEntity>] [doit] [notifyattendees]
+gam <UserTypeEntity> purge events <UserCalendarEntity> [<EventEntity>] [doit] [notifyattendees]
 ```
 No events are deleted unless you specify the `doit` option; omit `doit` to verify that you properly selected the events to delete.
 
@@ -439,7 +440,7 @@ gam <UserTypeEntity> wipe events <UserCalendarEntity>
 
 ## Move calendar events to another calendar
 ```
-gam <UserTypeEntity> move events <UserCalendarEntity> <EventEntity> to <CalendarItem> [notifyattendees]
+gam <UserTypeEntity> move events <UserCalendarEntity> [<EventEntity>] to <CalendarItem> [notifyattendees]
 ```
 
 ## Empty calendar trash
@@ -451,7 +452,7 @@ gam <UserTypeEntity> empty calendartrash <UserCalendarEntity>
 
 ## Display calendar events
 ```
-gam <UserTypeEntity> info events <UserCalendarEntity> <EventEntity> [maxinstances <Number>]
+gam <UserTypeEntity> info events <UserCalendarEntity> [<EventEntity>] [maxinstances <Number>]
         [fields <EventFieldNameList>]
         [formatjson]
 ```
@@ -462,7 +463,7 @@ gam <UserTypeEntity> info events <UserCalendarEntity> <EventEntity> [maxinstance
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam <UserTypeEntity> show events <UserCalendarEntity> <EventEntity> <EventDisplayProperty>*
+gam <UserTypeEntity> show events <UserCalendarEntity> [<EventEntity>] <EventDisplayProperty>*
         [fields <EventFieldNameList>]
         [countsonly] [formatjson]
 ```
@@ -475,7 +476,7 @@ By default, Gam displays event details, use `countsonly` to display only the num
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam <UserTypeEntity> print events <UserCalendarEntity> <EventEntity> <EventDisplayProperty>*
+gam <UserTypeEntity> print events <UserCalendarEntity> [<EventEntity>] <EventDisplayProperty>*
          [fields <EventFieldNameList>]
          [countsonly] [formatjson] [quotechar <Character>] [todrive <ToDriveAttribute>*]
 ```
@@ -493,7 +494,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 
 ## Update calendar event attendees
 ```
-gam <UserTypeEntity> update calattendees <UserCalendarEntity> <EventEntity> [anyorganizer]
+gam <UserTypeEntity> update calattendees <UserCalendarEntity> [<EventEntity>] [anyorganizer]
         [<EventNotificationAttribute>] [doit]
         (csv <FileName>|(gsheet <UserGoogleSheet>))*
         (delete <EmailAddress>)*
