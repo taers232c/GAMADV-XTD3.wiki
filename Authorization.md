@@ -231,7 +231,6 @@ https://www.googleapis.com/auth/apps.groups.migration
 gam user <EmailAddress> check serviceaccount (scope|scopes <APIScopeURLList>)*
 ```
 * `<EmailAddress>` - A non-G Suite administrator.
-
-Use `scopes <APIScopeURLList>` to verify/enable service account access for a set of specific scopes rather than the full
+* `scopes <APIScopeURLList>` - Verify/enable service account access for a set of specific scopes rather than the full
 set of scopes that GAM is capable of using.
 
