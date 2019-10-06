@@ -202,11 +202,6 @@ gam oauth|oauth2 import <FileName>
 
 Verify that the Service Account credentials have been authorized. If they have not, you will be given instructions
 as to how to perform the authorization.
-```
-gam user <EmailAddress> check serviceaccount (scope|scopes <APIScopeURLList>)*
-```
-* `<EmailAddress>` - A non-G Suite administrator.
-
 By default, the following scopes are verified:
 ```
 https://mail.google.com/
@@ -231,4 +226,12 @@ This scope is verified when `user_service_account_access_only = true` in `gam.cf
 ```
 https://www.googleapis.com/auth/apps.groups.migration
 ```
-You can verify specific scopes by using the `scope|scopes <APIScopeURLList>` option.
+
+```
+gam user <EmailAddress> check serviceaccount (scope|scopes <APIScopeURLList>)*
+```
+* `<EmailAddress>` - A non-G Suite administrator.
+
+Use `scopes <APIScopeURLList>` to verify/enable service account access for a set of specific scopes rather than the full
+set of scopes that GAM is capable of using.
+

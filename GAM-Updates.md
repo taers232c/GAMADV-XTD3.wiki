@@ -1,7 +1,8 @@
 ### 4.95.02
 
 Following Jay's lead, added `scope|scopes <APIScopeURLList>` option to `gam check serviceaccount`.
-This allows you to check that service account access is enabled for specific scopes.
+This allows you to enable service account access for a set of specific scopes rather than the full
+set of scopes that GAM is capable of using.
 * [Authorization](Authorization) Manage GAM Service Account access
 
 When `no_update_check = false` in `gam.cfg` and a GAM update is available, execution will not be interrupted;
