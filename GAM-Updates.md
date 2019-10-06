@@ -1,3 +1,12 @@
+### 4.95.03
+
+Added options `memberemaildisplaypattern|memberemailskippattern <RegularExpression>` to `gam print/show group-members`
+to allow displaying members based on their email address.
+* `memberemaildisplaypattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will be displayed; others will not be displayed
+* `memberemailskippattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will not be displayed; others will be displayed
+* [Groups - Membership](Group-Membership) Display group membership in CSV format
+* [Groups - Membership](Group-Membership) Display group membership in hierarchical format
+
 ### 4.95.02
 
 Following Jay's lead, added `scope|scopes <APIScopeURLList>` option to `gam check serviceaccount`.
@@ -18,6 +27,7 @@ Added options `emailclearpattern|emailretainpattern <RegularExpression>` to `gam
 to allow clearing members based on their email address.
 * `emailclearpattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will be cleared; others will be retained
 * `emailretainpattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will be retained; others will be cleared
+* [Groups - Membership](Group-Membership) Delete members from a group by role
 
 ### 4.94.24
 

@@ -269,6 +269,7 @@ gam print group-members [todrive <ToDriveAttribute>*]
         [descriptionmatchpattern <RegularExpression>]
         [admincreatedmatch <Boolean>]
         [roles <GroupRoleList>] [members] [managers] [owners] [membernames] <MembersFieldName>*
+        [memberemaildisplaypattern|memberemailskippattern <RegularExpression>]
         [fields <MembersFieldNameList>] [userfields <UserFieldNameList>]
         [recursive [noduplicates]] [nogroupemail]
         [peoplelookup|(peoplelookupuser <EmailAddress>)]
@@ -302,6 +303,10 @@ By default, all members, managers and owners in the group are displayed; these o
 * `members` - Display members
 * `managers` - Display managers
 * `owners` - Display owners
+
+Members that have met the above qualifications to be displayed can be further qualifed by their email address.
+* `memberemaildisplaypattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will be displayed; others will not be displayed
+* `memberemailskippattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will not be displayed; others will be displayed
 
 By default, all types of members (customer, group, user) in the group are displayed; when `recursive` is specified,
 the default is to only display type user members. This option modifies those behaviors:
@@ -351,6 +356,7 @@ gam show group-members
         [descriptionmatchpattern <RegularExpression>]
         [admincreatedmatch <Boolean>]
         [roles <GroupRoleList>] [members] [managers] [owners] [depth <Number>]
+        [memberemaildisplaypattern|memberemailskippattern <RegularExpression>]
         [includederivedmembership]
 ```
 By default, the group membership of all groups in the account are displayed, these options allow selection of subsets of groups:
@@ -384,6 +390,10 @@ By default, all members, managers and owners in the group are displayed; these o
 
 By default, all types of members (customer, group, user) in the group are displayed; this option modifies that behavior:
 * `types <GroupTypeList>` - Display specified types
+
+Members that have met the above qualifications to be displayed can be further qualifed by their email address.
+* `memberemaildisplaypattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will be displayed; others will not be displayed
+* `memberemailskippattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will not be displayed; others will be displayed
 
 By default, members of type GROUP are recursively expanded to show their constituent members. (Members of
 type CUSTOMER are not expanded.) The `depth <Number>` argument controls the depth to which nested groups are displayed.
