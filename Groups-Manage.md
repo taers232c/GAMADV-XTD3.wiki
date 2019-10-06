@@ -30,6 +30,10 @@
 <GroupItem> ::= <EmailAddress>|<UniqueID>|<String>
 <GroupList> ::= "<GroupItem>(,<GroupItem>)*"
 <GroupEntity> ::= <GroupList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+<GroupRole> :;= owner|manager|member
+<GroupRoleList> ::= "<GroupRole>(,<GroupRole>)*"
+<GroupType> :;= customer|group|user
+<GroupTypeList> ::= "<GroupType>(,<GroupType>)*"
 <QueryGroup> ::= <String> See: https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
 
 <GroupSettingsAttribute> ::=
@@ -213,9 +217,13 @@ Group: testgroup4@domain.com, Updated
 ## Display information about individual groups
 This command displays information as an indented list of keys and values.
 ```
-gam info group|groups <GroupEntity> [members] [managers] [owners]
-        [nousers|notsuspended|suspended] [quick] [noaliases] [groups]
+gam info group|groups <GroupEntity>
+        [nousers] [quick] [noaliases] [groups]
         [basic] <GroupFieldName>* [fields <GroupFieldNameList>] [nodeprecated]
+        [roles <GroupRoleList>] [members] [managers] [owners]
+        [notsuspended|suspended
+        [types <GroupTypeList>]
+        [memberemaildisplaypattern|memberemailskippattern <RegularExpression>]
         [formatjson]
 ```
 By default, all members, managers and owners in the group are displayed; these options modify that behavior:
@@ -223,6 +231,17 @@ By default, all members, managers and owners in the group are displayed; these o
 * `managers` - Display managers
 * `owners` - Display owners
 * `nousers` or `quick` - Do not display any members, managers or owners
+
+By default, when displaying members from a group, all members, whether suspended or not, are included.
+* `notsuspended` - Display only non-suspended members
+* `suspended` - Display only suspended members
+
+By default, when displaying members from a group, all types of members (customer, group, user) in the group are displayed; this option modifies that behavior:
+* `types <GroupTypeList>` - Display specified types
+
+Members that have met the above qualifications to be displayed can be further qualifed by their email address.
+* `memberemaildisplaypattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will be displayed; others will not be displayed
+* `memberemailskippattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will not be displayed; others will be displayed
 
 By default, all group aliases are displayed, these options modify that behavior:
 * `noaliases` or `quick` - Do not display group aliases
@@ -244,7 +263,7 @@ This command displays information in CSV format.
 ```
 gam print groups [todrive <ToDriveAttribute>*]
         [([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|
-         (select <GroupEntity>)] [notsuspended|suspended]
+         (select <GroupEntity>)]
         [showownedby <UserItem>]
         [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>]
         [descriptionmatchpattern <RegularExpression>] (matchsetting [not] <GroupAttribute>)*
@@ -252,7 +271,10 @@ gam print groups [todrive <ToDriveAttribute>*]
         [maxresults <Number>]
         [allfields|([basic] [settings] <GroupFieldName>* [fields <GroupFieldNameList>])]
         [nodeprecated]
-        [members|memberscount] [managers|managerscount] [owners|ownerscount] [countsonly]
+        [roles <GroupRoleList>] [members|memberscount] [managers|managerscount] [owners|ownerscount] [countsonly]
+        [notsuspended|suspended]
+        [types <GroupTypeList>]
+        [memberemaildisplaypattern|memberemailskippattern <RegularExpression>]
         [convertcrnl] [delimiter <Character>] [sortheaders]
         [formatjson] [quotechar <Character>]
 ```
@@ -308,6 +330,13 @@ By default, no members, managers or owners in the group are displayed; these opt
 By default, when displaying members from a group, all members, whether suspended or not, are included.
 * `notsuspended` - Display only non-suspended members
 * `suspended` - Display only suspended members
+
+By default, when displaying members from a group, all types of members (customer, group, user) in the group are displayed; this option modifies that behavior:
+* `types <GroupTypeList>` - Display specified types
+
+Members that have met the above qualifications to be displayed can be further qualifed by their email address.
+* `memberemaildisplaypattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will be displayed; others will not be displayed
+* `memberemailskippattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will not be displayed; others will be displayed
 
 The column headings depend on the value of `gam.cfg/print_native_names`;
 * `False` - Admin_Created,Aliases,NonEditableAliases,Description,DirectMembersCount,Email,ID,Name

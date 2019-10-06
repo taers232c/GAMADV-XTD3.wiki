@@ -263,12 +263,14 @@ gam info member|group-members <UserTypeEntity> <GroupEntity>
 gam print group-members [todrive <ToDriveAttribute>*]
         [([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|
          (group|group_ns|group_susp <GroupItem>)|
-         (select <GroupEntity>)] [notsuspended|suspended]
-        [showownedby <UserItem>] [types <GroupTypeList>]
+         (select <GroupEntity>)]
+        [showownedby <UserItem>]
         [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>]
         [descriptionmatchpattern <RegularExpression>]
         [admincreatedmatch <Boolean>]
         [roles <GroupRoleList>] [members] [managers] [owners] [membernames] <MembersFieldName>*
+        [notsuspended|suspended]
+        [types <GroupTypeList>]
         [memberemaildisplaypattern|memberemailskippattern <RegularExpression>]
         [fields <MembersFieldNameList>] [userfields <UserFieldNameList>]
         [recursive [noduplicates]] [nogroupemail]
@@ -294,23 +296,23 @@ These options further limit the list of groups selected above:
 * `admincreatedmatch True` - Limit display to groups created by administrators
 * `admincreatedmatch False` - Limit display to groups created by users
 
-By default, when displaying members from a group, all members, whether suspended or not, are included.
-* `notsuspended` - Display only non-suspended members
-* `suspended` - Display only suspended members
-
 By default, all members, managers and owners in the group are displayed; these options modify that behavior:
 * `roles <GroupRoleList>` - Display specified roles
 * `members` - Display members
 * `managers` - Display managers
 * `owners` - Display owners
 
-Members that have met the above qualifications to be displayed can be further qualifed by their email address.
-* `memberemaildisplaypattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will be displayed; others will not be displayed
-* `memberemailskippattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will not be displayed; others will be displayed
-
 By default, all types of members (customer, group, user) in the group are displayed; when `recursive` is specified,
 the default is to only display type user members. This option modifies those behaviors:
 * `types <GroupTypeList>` - Display specified types
+
+By default, when displaying members from a group, all members, whether suspended or not, are included.
+* `notsuspended` - Display only non-suspended members
+* `suspended` - Display only suspended members
+
+Members that have met the above qualifications to be displayed can be further qualifed by their email address.
+* `memberemaildisplaypattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will be displayed; others will not be displayed
+* `memberemailskippattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will not be displayed; others will be displayed
 
 By default, the ID, role, email address, type and status of each member is displayed along with the group email address;
 these options specify which fields to display:
@@ -350,12 +352,14 @@ Expanding a member of type CUSTOMER may produce a large volume of data as it wil
 gam show group-members
         [([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|
          (group|group_ns|group_susp <GroupItem>)|
-         (select <GroupEntity>)] [notsuspended|suspended]
-        [showownedby <UserItem>] [types <GroupTypeList>]
+         (select <GroupEntity>)]
+        [showownedby <UserItem>]
         [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>]
         [descriptionmatchpattern <RegularExpression>]
         [admincreatedmatch <Boolean>]
         [roles <GroupRoleList>] [members] [managers] [owners] [depth <Number>]
+        [notsuspended|suspended]
+        [types <GroupTypeList>]
         [memberemaildisplaypattern|memberemailskippattern <RegularExpression>]
         [includederivedmembership]
 ```
@@ -378,15 +382,15 @@ These options further limit the list of groups selected above:
 * `admincreatedmatch True` - Limit display to groups created by administrators
 * `admincreatedmatch False` - Limit display to groups created by users
 
-By default, when displaying members from a group, all members, whether suspended or not, are included.
-* `notsuspended` - Display only non-suspended members
-* `suspended` - Display only suspended members
-
 By default, all members, managers and owners in the group are displayed; these options modify that behavior:
 * `roles <GroupRoleList>` - Display specified roles
 * `members` - Display members
 * `managers` - Display managers
 * `owners` - Display owners
+
+By default, when displaying members from a group, all members, whether suspended or not, are included.
+* `notsuspended` - Display only non-suspended members
+* `suspended` - Display only suspended members
 
 By default, all types of members (customer, group, user) in the group are displayed; this option modifies that behavior:
 * `types <GroupTypeList>` - Display specified types
