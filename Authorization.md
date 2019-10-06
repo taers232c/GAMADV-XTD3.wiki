@@ -30,6 +30,8 @@ Important!!! If you are upgrading from a GAM version before 4.85.00, see: [Updat
 
 ## Definitions
 ```
+<APIScopeURL> ::= <String>
+<APIScopeURLList> ::= "<APIScopeURL>(,<APIScopeURL>)*"
 <ProjectID> ::= <String>
         Must match this Python Regular Expression: [a-z][a-z0-9-]{4,28}[a-z0-9]
 ```
@@ -201,6 +203,32 @@ gam oauth|oauth2 import <FileName>
 Verify that the Service Account credentials have been authorized. If they have not, you will be given instructions
 as to how to perform the authorization.
 ```
-gam user <EmailAddress> check serviceaccount
+gam user <EmailAddress> check serviceaccount (scope|scopes <APIScopeURLList>)*
 ```
 * `<EmailAddress>` - A non-G Suite administrator.
+
+By default, the following scopes are verified:
+```
+https://mail.google.com/
+https://sites.google.com/feeds
+https://www.google.com/m8/feeds
+https://www.googleapis.com/auth/activity
+https://www.googleapis.com/auth/apps.alerts
+https://www.googleapis.com/auth/calendar
+https://www.googleapis.com/auth/classroom.announcements
+https://www.googleapis.com/auth/classroom.coursework.students
+https://www.googleapis.com/auth/classroom.rosters
+https://www.googleapis.com/auth/classroom.topics
+https://www.googleapis.com/auth/contacts
+https://www.googleapis.com/auth/drive
+https://www.googleapis.com/auth/drive.activity
+https://www.googleapis.com/auth/gmail.modify
+https://www.googleapis.com/auth/gmail.settings.basic
+https://www.googleapis.com/auth/gmail.settings.sharing
+https://www.googleapis.com/auth/spreadsheets
+```
+This scope is verified when `user_service_account_access_only = true` in `gam.cfg`.
+```
+https://www.googleapis.com/auth/apps.groups.migration
+```
+You can verify specific scopes by using the `scope|scopes <APIScopeURLList>` option.
