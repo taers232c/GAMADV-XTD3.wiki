@@ -97,7 +97,7 @@ gam print mobile [todrive <ToDriveAttribute>*]
         [(query <QueryMobile>)|(queries <QueryMobileList>)]
         [orderby <MobileOrderByFieldName> [ascending|descending]]
         [basic|full|allfields] <MobileFieldName>* [fields <MobileFieldNameList>]
-        [delimiter <Character>] [appslimit <Number>] [listlimit <Number>]
+        [delimiter <Character>] [appslimit <Number>] [oneappperrow] [listlimit <Number>]
         [formatjson] [quotechar <Character>]
 ```
 The `email`, `name` and `otheraccountsinfo` fields can have multiple values; the `listlimit` argument controls how these fields are displayed.
@@ -110,6 +110,9 @@ The `applications` field can have multiple values; the `appslimit` argument cont
 * `appslimit -1` - print no values for the field, default
 * `appslimit 0` - print all values for the field
 * `appslinit N` - print the first N values for the field
+
+For a device with many applications, displaying all of the applications on one row can make an excessively long field;
+use the `oneappperrow` option to have each application be  displayed on a separate row with all of the other mobile device fields.
 
 To AND query terms, put all of your terms in one query:
 ```
