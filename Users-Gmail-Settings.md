@@ -4,11 +4,9 @@
 - [Definitions](#definitions)
 - [Manage IMAP/POP](#manage-imappop)
 - [Manage Language](#manage-language)
-- [Manage miscellaneous settings](#manage-miscellaneous-settings)
 
 ## API Documentation
 * https://developers.google.com/gmail/api/v1/reference/users/settings
-* https://developers.google.com/admin-sdk/email-settings/
 
 ## Definitions
 ```
@@ -38,14 +36,4 @@ This command changes the language for Gmail.
 ```
 gam <UserTypeEntity> language <Language>
 gam <UserTypeEntity> show language
-```
-## Manage miscellaneous settings
-These commands will be deprecated on October 16, 2019.
-```
-gam <UserTypeEntity> arrows <Boolean>
-gam <UserTypeEntity> pagesize 25|50|100
-gam <UserTypeEntity> shortcuts <Boolean>
-gam <UserTypeEntity> snippets <Boolean>
-gam <UserTypeEntity> utf|utf8|utf-8|unicode <Boolean>
-gam <UserTypeEntity> webclips <Boolean>
 ```
