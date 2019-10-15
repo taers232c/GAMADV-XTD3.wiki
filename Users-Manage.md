@@ -5,18 +5,24 @@
 - [Definitions](#definitions)
 - [Create a user](#create-a-user)
 - [Update a user](#update-a-user)
-- [Special case processing for update user](#special-case-processing-for-update-user)
-- [User attribute `replace <Tag> <UserReplacement>` processing](Tag-Replace)
-- [Update a user's name](#update-a-users-name)
-- [Update a user's password](#update-a-users-password)
-- [Update a user's primary email address](#update-a-users-primary-email-address)
-- [Update a user's attributes with JSON data](#update-a-users-attributes-with-JSON-data)
-- [Update a user's OU based on group membership](#update-a-users-OU-based-on-group-membership)
+  - [Special case processing for update user](#special-case-processing-for-update-user)
+  - [User attribute `replace <Tag> <UserReplacement>` processing](Tag-Replace)
+  - [Update a user's name](#update-a-users-name)
+  - [Update a user's password](#update-a-users-password)
+  - [Update a user's primary email address](#update-a-users-primary-email-address)
+  - [Update a user's attributes with JSON data](#update-a-users-attributes-with-JSON-data)
+  - [Update a user's OU based on group membership](#update-a-users-OU-based-on-group-membership)
 - [Delete or suspend users](#delete-or-suspend-users)
 - [Display information about users](#display-information-about-users)
 - [Print user primary email addresses](#print-user-primary-email-addresses)
+    - [Print no header row and primaryEmail for specified users](#print-no-header-row-and-primaryemail-for-specified-users)
+    - [Print a header row and primaryEmail for all users](#print-a-header-row-and-primaryemail-for-all-users)
 - [Print user details](#print-user-details)
+    - [Print a header row and fields for selected users](#print-a-header-row-and-fields-for-selected-users)
+    - [Print a header row and fields for users specified by `<UserTypeEntity>`](#print-a-header-row-and-fields-for-users-specified-by--UserTypeEntity-)
 - [Print user domain counts](#print-user-domain-counts)
+    - [Print domain counts for users in a specific domain and/or selected by a query](#print-domain-counts-for-users-in-a-specific-domain-and-or-selected-by-a-query)
+    - [Print domain counts for users specified by `<UserTypeEntity>`](#print-domain-counts-for-users-specified-by--UserTypeEntity-)
 
 ## API documentation
 * https://developers.google.com/admin-sdk/directory/v1/reference/users
@@ -321,7 +327,7 @@ You provide a CSV file that associates OU paths with group email addresses:
 * Each group can only reference one OU
 * Multiple groups can reference the same OU
 
-### Sample CSV file GroupOrgUnitMap.csv:
+### Sample CSV file GroupOrgUnitMap.csv
 ```
 Group,OrgUnit
 groupx1@domain.com,/Path/To/OUx
@@ -413,19 +419,19 @@ By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 
 ## Print user primary email addresses
-### Print no header row and primaryEmail for specified users.
+### Print no header row and primaryEmail for specified users
 ```
 gam <UserTypeEntity> print
 gam <UserTypeEntity> print users
 ```
 
-### Print a header row and primaryEmail for all users.
+### Print a header row and primaryEmail for all users
 ```
 gam print users
 ```
 
 ## Print user details
-### Print a header row and fields for selected users.
+### Print a header row and fields for selected users
 
 See: https://developers.google.com/admin-sdk/directory/v1/guides/search-users
 ```
@@ -446,7 +452,7 @@ Use these options to select users; if none are chosen, all users in the account 
 * `deleted_only|only_deleted` - Only display deleted users
 * `issuspended <Boolean>` - Limit users based on their status
 
-### Print a header row and fields for users specified by `<UserTypeEntity>,` e.g, a group or organizational unit.
+### Print a header row and fields for users specified by `<UserTypeEntity>`
 ```
 gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
         [orderby <UserOrderByFieldName> [ascending|descending]]
