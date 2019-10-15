@@ -1,6 +1,6 @@
 # Other Resources
 
-The following are links to contributions of others in support of GAMADV-X/GAMADV-XTD.
+The following are links to contributions of others in support of GAMADV-XTD3.
 
 Thank you.
 
