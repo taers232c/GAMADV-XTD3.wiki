@@ -19,10 +19,10 @@
     - [Print a header row and primaryEmail for all users](#print-a-header-row-and-primaryemail-for-all-users)
 - [Print user details](#print-user-details)
     - [Print a header row and fields for selected users](#print-a-header-row-and-fields-for-selected-users)
-    - [Print a header row and fields for users specified by `<UserTypeEntity>`](#print-a-header-row-and-fields-for-users-specified-by--UserTypeEntity-)
+    - [Print a header row and fields for users specified by `<UserTypeEntity>`](#print-a-header-row-and-fields-for-users-specified-by-UserTypeEntity)
 - [Print user domain counts](#print-user-domain-counts)
     - [Print domain counts for users in a specific domain and/or selected by a query](#print-domain-counts-for-users-in-a-specific-domain-and-or-selected-by-a-query)
-    - [Print domain counts for users specified by `<UserTypeEntity>`](#print-domain-counts-for-users-specified-by--UserTypeEntity-)
+    - [Print domain counts for users specified by `<UserTypeEntity>`](#print-domain-counts-for-users-specified-by-UserTypeEntity)
 
 ## API documentation
 * https://developers.google.com/admin-sdk/directory/v1/reference/users
@@ -508,7 +508,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 
 ## Print user domain counts
 Print a CSV file with headers `domain,count` that gives the number of users in each domain
-### Print domain counts for users in a specific domain and/or selected by a query.
+### Print domain counts for users in a specific domain and/or selected by a query
 ```
 gam print users [todrive <ToDriveAttribute>*]
         ([domain <DomainName>] [(query <QueryUser>)|(queries <QueryUserList>)]
@@ -518,7 +518,7 @@ gam print users [todrive <ToDriveAttribute>*]
 ```
 If none of the options `domain`, `query`, `queries`, `select` or `issuspended` are specified, domain counts are printed for all users in the account.
 
-### Print domain counts for users specified by `<UserTypeEntity>`, e.g, a group or organizational unit.
+### Print domain counts for users specified by `<UserTypeEntity>`
 ```
 gam <UserTypeEntity> print users [todrive <ToDriveAttribute>*]
         [formatjson] [quotechar <Character>] [countonly]
