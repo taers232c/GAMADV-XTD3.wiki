@@ -18,6 +18,8 @@ accounts:gsuite_unlimited_total_licenses
 accounts:gsuite_unlimited_used_licenses
 accounts:vault_total_licenses
 ```
+Note: These attributes and values only display on non-education G Suite accounts.
+
 ### 4.95.08
 
 Handle `permissionDenied` error in `gam update project`.
