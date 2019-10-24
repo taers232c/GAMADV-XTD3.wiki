@@ -103,9 +103,10 @@ gam version simple
 4.96.00
 ```
 In Linux/MacOS you can do:
+```
 VER=`gam version simple`
 echo $VER
-
+```
 Print the current version of Gam and address of this Wiki
 ```
 gam help
