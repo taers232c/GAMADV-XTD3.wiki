@@ -234,9 +234,9 @@ You will be given instructions on how to get the authorization on another comput
 admin@server:/Users/admin/bin/gamadv-xtd3$ rm -f ~/.gam/oauth2.txt
 admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam version
 WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/GAMConfig/oauth2.txt, Not Found
-GAM 4.94.17 - https://github.com/taers232c/GAMADV-XTD3
+GAM 4.96.00 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
-Python 3.7.4 64-bit final
+Python 3.8.0 64-bit final
 google-api-python-client 1.7.8
 httplib2 0.12.1
 auth2client 4.1.3
@@ -724,9 +724,9 @@ back to your Command Prompt/PowerShell window.
 C:\GAMADV-XTD3>del %HOMEPATH%\.gam\oauth2.txt
 C:\GAMADV-XTD3>gam version
 WARNING: Config File: C:\GAMConfig\gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: C:\GAMConfig\oauth2.txt, Not Found
-GAM 4.94.17 - https://github.com/taers232c/GAMADV-XTD3
+GAM 4.96.00 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
-Python 3.7.4 64-bit final
+Python 3.8.0 64-bit final
 google-api-python-client 1.7.8
 httplib2 0.12.1
 auth2client 4.1.3
