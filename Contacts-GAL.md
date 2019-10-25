@@ -32,7 +32,9 @@
 <ContactEntity> ::=
         <ContactIDList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <ContactSelection> ::=
-        [query <QueryContact>] [emailmatchpattern <RegularExpression>] [emailmatchtype work|home|other|<String>] [updated_min <Date>]
+        [query <QueryContact>]
+        [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
+        [updated_min <Date>]
 ```
 ```
 <ContactBasicAttribute> ::=
@@ -172,7 +174,7 @@ gam delete contacts <ContactEntity>|<ContactSelection>
 ## Clear old email addresses from contacts
 ```
 gam clear contacts <ContactEntity>|<ContactSelection>
-        [emailclearpattern <RegularExpression>] [emailcleartype work|home|other|<String>]
+        [emailclearpattern <RegularExpression> [emailcleartype work|home|other|<String>]]
         [delete_cleared_contacts_with_no_emails]
 ```
 Typically, you would select contacts by `emailmatchpattern <RegularExpression>` (and optionally `emailmatchtype work|home|other|<String>`),

@@ -35,7 +35,7 @@
         <ContactIDList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <UserContactSelection> ::=
         [query <QueryContact>] [(selectcontactgroup <ContactGroupItem>)|selectothercontacts]
-        [emailmatchpattern <RegularExpression>] [emailmatchtype work|home|other|<String>]
+        [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
         [updated_min <Date>]
 <ContactGroupID> ::= id:<String>
 <ContactGroupName> ::= <String>
@@ -212,7 +212,7 @@ does not allow selection of contacts from the Other Contacts section. If you spe
 ## Clear old email addresses from contacts
 ```
 gam <UserTypeEntity> clear contacts <ContactEntity>|<UserContactSelection>
-        [emailclearpattern <RegularExpression>] [emailcleartype work|home|other|<String>]
+        [emailclearpattern <RegularExpression> [emailcleartype work|home|other|<String>]]
         [delete_cleared_contacts_with_no_emails]
 ```
 Typically, you would select contacts by `emailmatchpattern <RegularExpression>` (and optionally `emailmatchtype work|home|other|<String>`),
