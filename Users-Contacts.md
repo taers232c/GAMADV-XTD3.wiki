@@ -35,7 +35,8 @@
 <ContactEntity> ::=
         <ContactIDList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <UserContactSelection> ::=
-        [query <QueryContact>] [(selectcontactgroup <ContactGroupItem>)|selectothercontacts]
+        [query <QueryContact>]
+        [(selectcontactgroup <ContactGroupItem>)|selectothercontacts]
         [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
         [updated_min <Date>]
 <ContactGroupID> ::= id:<String>
@@ -188,7 +189,8 @@ You specify contacts by ID or by selection qualifiers.
 <ContactEntity> ::=
         <ContactIDList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <UserContactSelection> ::=
-        [query <QueryContact>] [(selectcontactgroup <ContactGroupItem>)|selectothercontacts]
+        [query <QueryContact>]
+        [(selectcontactgroup <ContactGroupItem>)|selectothercontacts]
         [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
         [updated_min <Date>]
 ```
