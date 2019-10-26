@@ -4,6 +4,7 @@
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Create user contacts](#create-user-contacts)
+- [Select user contacts](#select-user-contacts)
 - [Update user contacts](#update-user-contacts)
 - [Delete user contacts](#delete-user-contacts)
 - [Clear old email addresses from contacts](#clear-old-email-addresses-from-contacts)
@@ -179,6 +180,27 @@ gam <UserTypeEntity> create contact <ContactAttribute>+
 You may specify zero or more contact groups with `(contactgroup <ContactGroupItem>)*`;
 these contact groups define the complete contact group list for the contact.
 
+## Select user contacts
+You specify contacts by ID or by selection qualifiers.
+```
+<ContactID> ::= <String>
+<ContactIDList> ::= "<ContactID>(,<ContactID>)*"
+<ContactEntity> ::=
+        <ContactIDList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
+<UserContactSelection> ::=
+        [query <QueryContact>] [(selectcontactgroup <ContactGroupItem>)|selectothercontacts]
+        [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
+        [updated_min <Date>]
+```
+Selection qualifiers may be combined.
+* `query <QueryContact>` - Fulltext query on contacts data fields. See: https://developers.google.com/contacts/v3/reference#contacts-query-parameters-reference
+* `selectcontactgroup <ContactGroupItem>` - Specify a specific contact group
+* `selectothercontacts` - Specify the "Other Contacts" group
+* `emailmatchpattern <RegularExpression>` - Select contacts that have an email address matching `<RegularExpression>`
+* `emailmatchpattern <RegularExpression> emailmatchtype work|home|other|<String>` - Select contacts that have an email address matching `<RegularExpression>` and a specific type
+* `emailmatchpattern ".*" emailmatchtype work|home|other|<String>` - Select contacts that have any email address with a specific type
+* `updated_min <Date>` - Swelewct contacts updated since `<Date>`
+
 ## Update user contacts
 ```
 gam <UserTypeEntity> update contacts <ContactEntity>|(<UserContactSelection> endquery) <ContactAttribute>+
@@ -217,7 +239,8 @@ gam <UserTypeEntity> clear contacts <ContactEntity>|<UserContactSelection>
 ```
 Typically, you would select contacts by `emailmatchpattern <RegularExpression>` (and optionally `emailmatchtype work|home|other|<String>`),
 then the matching email addresses will be cleared from the user's contact's email list. The contact itself is updated, not deleted.
-Email addresses that don't match will be unaffected.
+Email addresses that don't match will be unaffected. If you want to clear all email addresses of a particular type,
+use `emailmatchpattern ".*" emailmatchtype work|home|other|<String>`.
 
 You can specify `emailclearpattern <RegularExpression>` (and optionally `emailcleartype work|home|other|<String>`) if you want to
 clear email addresses other than the ones used to match the contacts or if you specify `<ContactEntity>`.

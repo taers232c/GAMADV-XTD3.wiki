@@ -3,6 +3,7 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
 - [Create domain shared contacts](#create-domain-shared-contacts)
+- [Select domain shared contacts](#select-domain-shared-contacts)
 - [Update domain shared contacts](#update-domain-shared-contacts)
 - [Delete domain shared contacts](#delete-domain-shared-contacts)
 - [Clear old email addresses from contacts](#clear-old-email-addresses-from-contacts)
@@ -163,6 +164,25 @@
 ```
 gam create contact <ContactAttribute>+
 ```
+## Select domain shared contacts
+You specify contacts by ID or by selection qualifiers.
+```
+<ContactID> ::= <String>
+<ContactIDList> ::= "<ContactID>(,<ContactID>)*"
+<ContactEntity> ::=
+        <ContactIDList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
+<ContactSelection> ::=
+        [query <QueryContact>]
+        [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
+        [updated_min <Date>]
+```
+Selection qualifiers may be combined.
+* `query <QueryContact>` - Fulltext query on contacts data fields. See: https://developers.google.com/contacts/v3/reference#contacts-query-parameters-reference
+* `emailmatchpattern <RegularExpression>` - Select contacts that have an email address matching `<RegularExpression>`
+* `emailmatchpattern <RegularExpression> emailmatchtype work|home|other|<String>` - Select contacts that have an email address matching `<RegularExpression>` and a specific type
+* `emailmatchpattern ".*" emailmatchtype work|home|other|<String>` - Select contacts that have any email address with a specific type
+* `updated_min <Date>` - Select contacts updated since `<Date>`
+
 ## Update domain shared contacts
 ```
 gam update contacts <ContactEntity>|<ContactSelection> <ContactAttribute>+
@@ -179,7 +199,8 @@ gam clear contacts <ContactEntity>|<ContactSelection>
 ```
 Typically, you would select contacts by `emailmatchpattern <RegularExpression>` (and optionally `emailmatchtype work|home|other|<String>`),
 then the matching email addresses will be cleared from the domiain contact's email list. The contact itself is updated, not deleted.
-Email addresses that don't match will be unaffected.
+Email addresses that don't match will be unaffected. If you want to clear all email addresses of a particular type,
+use `emailmatchpattern ".*" emailmatchtype work|home|other|<String>`.
 
 You can specify `emailclearpattern <RegularExpression>` (and optionally `emailcleartype work|home|other|<String>`) if you want to
 clear email addresses other than the ones used to match the contacts or if you specify `<ContactEntity>`.
