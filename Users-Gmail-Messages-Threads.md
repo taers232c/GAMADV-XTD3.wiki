@@ -137,10 +137,10 @@ Using a query to select messages by subject requires some attention in order to 
 * https://support.google.com/mail/answer/7190
 
 To select messages with all of the words (`word1`, `word2` and `word3`) in the subject, regardless of location or order, use:
-`query "subject:word1 word2 word3"
+`query "subject:word1 word2 word3"`
 
 To select messages with exactly (`word1 word2 word3`) in the subject, use:
-`query "subject:\"word1 word2 word3\""
+`query "subject:\"word1 word2 word3\""`
 
 ## Draft Import Insert messages
 Add a draft message to a user's mailbox.
