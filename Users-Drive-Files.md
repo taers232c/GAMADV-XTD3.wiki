@@ -13,6 +13,7 @@
 - [Display file tree](#display-file-tree)
 - [Display file counts](#display-file-counts)
 - [Display file lists](#display-file-lists)
+- [Handle empty file lists](#handle-empty-file-lists)
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
@@ -661,7 +662,7 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         [((query <QueryDriveFile>)|(fullquery <QueryDriveFile>)|<DriveFileQueryShortcut>)|
           (select <DriveFileEntityListTree> [selectsubquery <QueryDriveFile>]
            [norecursion|(depth <Number>)] [showparent])]
-        (querytime.* <Time>)* [maxfiles <Integer>]
+        (querytime.* <Time>)* [maxfiles <Integer>] [nodataheaders <String>]
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
         [filenamematchpattern <RegularExpression>]
         (<PermissionMatch>)* [<PermissionMatchMode>] [<PermissionMatchAction>]
@@ -938,3 +939,50 @@ testuser@domain.com,Bottom Sheet 12,1,My Drive/Top Folder/Middle Folder 1/Bottom
 testuser@domain.com,Bottom Folder 11,1,My Drive/Top Folder/Middle Folder 1/Bottom Folder 11
 testuser@domain.com,Bottom Sheet 11,1,My Drive/Top Folder/Middle Folder 1/Bottom Folder 11/Bottom Sheet 11
 ```
+
+## Handle empty file lists
+When you execute a `gam print filelist` command with a query or permission match, there may be no files output;
+in this case, there is only a header row: `Owner'. Subsequent gam commands to process the file will fail.
+```
+$ gam redirect csv ./Files.csv user user@domain.com print filelist query "name contains 'abcd'" fields id,name 
+Getting all Drive Files/Folders that match query ('me' in owners and name contains 'abcd') for user@domain.com
+Got 0 Drive Files/Folders that matched query ('me' in owners and name contains 'abcd') for user@domain.com...
+$ more Files.csv
+Owner
+$ gam csv Files.csv gam user ~Owner show fileinfo ~id permissions
+Command: /Users/admin/bin/gam csv Files.csv gam user ~Owner show fileinfo >>>~id<<< permissions
+
+ERROR: Header "id" not found in CSV headers of "Owner".
+Help: Syntax in file /Users/admin/bin/gam/GamCommands.txt
+Help: Documentation is at https://github.com/taers232c/GAMADV-XTD3/wiki
+```
+
+Now, the fields you select will be output on the header row and the subsequent command will not fail.
+```
+$ gam redirect csv ./Files.csv user user@domain.com print filelist query "name contains 'abcd'" fields id,name
+Getting all Drive Files/Folders that match query ('me' in owners and name contains 'abcd') for user@domain.com
+Got 0 Drive Files/Folders that matched query ('me' in owners and name contains 'abcd') for user@domain.com...
+$ more Files.csv
+Owner,id,name
+$ gam csv Files.csv gam user ~Owner show fileinfo ~id permissions
+$
+```
+
+If you specify `allfields`, a predefined set of headers are output.
+```
+$ gam redirect csv ./Files.csv user user@domain.com print filelist query "name contains 'abcd'" allfields
+Getting all Drive Files/Folders that match query ('me' in owners and name contains 'abcd') for user@domain.com
+Got 0 Drive Files/Folders that matched query ('me' in owners and name contains 'abcd') for user@domain.com...
+$ more Files.csv
+Owner,id,name,owners.0.emailAddress,permissions,permissions.0.allowFileDiscovery,permissions.0.deleted,permissions.0.displayName,permissions.0.domain,permissions.0.emailAddress,permissions.0.expirationTime,permissions.0.id,permissions.0.permissionDetails,permissions.0.photoLink,permissions.0.role,permissions.0.teamDrivePermissionDetails,permissions.0.type
+```
+
+You can also specify the headers you want in the case that there are no files selected; your script could test for this value.
+```
+$ gam redirect csv ./Files.csv user user@domain.com print filelist query "name contains 'abcd'" allfields nodataheaders "BadNews-NoData"
+Getting all Drive Files/Folders that match query ('me' in owners and name contains 'abcd') for user@domain.com
+Got 0 Drive Files/Folders that matched query ('me' in owners and name contains 'abcd') for user@domain.com...
+$ more Files.csv
+BadNews-NoData
+```
+
