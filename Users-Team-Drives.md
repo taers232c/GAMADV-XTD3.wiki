@@ -18,6 +18,7 @@
 ## Definitions
 ```
 <TeamDriveACLRole> ::= commenter|contentmanager|fileorganizer|organizer|reader|writer
+<TeamDriveACLRoleList> ::= "<TeamDriveACLRole>(,<TeamDriveACLRole>)*"
 <TeamDriveID> ::= <String>
 <TeamDriveName> ::= <String>
 <TeamDriveEntity> ::=
@@ -90,23 +91,23 @@ gam <UserTypeEntity> info teamdrive <TeamDriveEntity>
 gam <UserTypeEntity> show teamdriveinfo <TeamDriveEntity>
         [fields <TeamDriveFieldNameList>] [formatjson]
 gam <UserTypeEntity> show teamdrives
-        [matchname <RegularExpression>] (role <TeamDriveACLRole>)*
+        [matchname <RegularExpression>] (role|roles <TeamDriveACLRoleList>)*
         [fields <TeamDriveFieldNameList>] [formatjson]
 ```
 By default, Gam displays all Teams Drives accessible by the user.
 * `matchname <RegularExpression>` - Display Team Drives with names that match a pattern.
-* `(role <TeamDriveACLRole>)* - Display Team Drives where the user has one of the specified roles.
+* `(role|roles <TeamDriveACLRoleList>)* - Display Team Drives where the user has one of the specified roles.
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam <UserTypeEntity> print teamdrives [todrive <ToDriveAttribute>*]
-        [matchname <RegularExpression>] (role <TeamDriveACLRole>)*
+        [matchname <RegularExpression>] (role|roles <TeamDriveACLRoleList>)*
         [fields <TeamDriveFieldNameList>] [formatjson] [quotechar <Character>]
 ```
 By default, Gam displays all Teams Drives accessible by the user.
 * `matchname <RegularExpression>` - Display Team Drives with names that match a pattern.
-* `(role <TeamDriveACLRole>)* - Display Team Drives where the user has one of the specified roles.
+* `(role|roles <TeamDriveACLRoleList>)* - Display Team Drives where the user has one of the specified roles.
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
@@ -136,10 +137,27 @@ gam <UserTypeEntity> delete permissions <DriveFileEntity> <DriveFilePermissionID
 ## Display Team Drive access
 These commands must be issued by a user with Team Drive permission role organizer.
 ```
-gam <UserTypeEntity> show drivefileacl <DriveFileEntity> [adminaccess|asadmin] [showtitles] (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+gam <UserTypeEntity> show drivefileacl <DriveFileEntity>
+        [adminaccess|asadmin] [showtitles] (orderby <DriveFileOrderByFieldName> [ascending|descending])*
 gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttribute>*]
-        [oneitemperrow] [showtitles] (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+        [adminaccess|asadmin] [showtitles] (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+        [oneitemperrow]
+gam <UserTypeEntity> show teamdriveacls
+        [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
+        [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
+        [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+gam <UserTypeEntity> print teamdriveacls [todrive <ToDriveAttribute>*]
+        [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
+        [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
+        [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
 ```
+By defalt, all Team Drives are displayed; use the following options to select a subset of Team Drives:
+* `matchname <RegularExpression>` - Retrieve Team Drives with names that match a pattern.
+* `user|group <EmailAddress> [checkgroups]` - Display ACLs for the specified `<EmailAddress>` only; if there is no ACL for `<EmailAddress>` and `checkgroups` is specified, display any ACLs for groups that have `<EmailAddress>` as a member.
+* `role|roles <TeamDriveACLRoleList>` - Display ACLs for the specified roles only.
+
+When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching Team Drive id and name. This simplifies processing the CSV file with subsequent Gam commands.
+
 ## Delete empty folders on a Team Drive
 ```
 gam <UserTypeEntity> delete emptydrivefolders <TeamDriveEntity>

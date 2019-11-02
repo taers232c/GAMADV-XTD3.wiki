@@ -1,5 +1,19 @@
 ### 4.96.06
 
+Added `drivename` to `<DriveFieldName>`; this allows you to display Shared(Team) Drive names in `gam print filelist`
+and `gam show fileinfo`. If you use `allfields` instead of a field list, use `showdrivename` to display Shared(Team) Drive names.
+An additional API call is required to get each Shared(Team) Drive name; the names are cached so there is only one additional
+API call per Shared(Team) Drive.
+
+For example:
+```
+gam user user@domain.com show fileinfo name "Test File" fields id,name,driveid,drivename
+gam user user@domain.com show fileinfo name "Test File" allfields showdrivename
+gam user user@domain.com show fileinfo name "Test File" showdrivename
+gam user user@domain.com print filelist corpora onlyteamdrives fields id,name,driveid,drivename
+gam user user@domain.com print filelist corpora onlyteamdrives allfields showdrivename
+```
+
 When you execute a `gam print filelist` command with a query or permission match, there may be no files output;
 in this case, there is only a header row: `Owner'. Subsequent gam commands to process the file will fail.
 ```
@@ -15,7 +29,6 @@ ERROR: Header "id" not found in CSV headers of "Owner".
 Help: Syntax in file /Users/admin/bin/gam/GamCommands.txt
 Help: Documentation is at https://github.com/taers232c/GAMADV-XTD3/wiki
 ```
-
 Now, the fields you select will be output on the header row and the subsequent command will not fail.
 ```
 $ gam redirect csv ./Files.csv user user@domain.com print filelist query "name contains 'abcd'" fields id,name
@@ -26,7 +39,6 @@ Owner,id,name
 $ gam csv Files.csv gam user ~Owner show fileinfo ~id permissions
 $
 ```
-
 If you specify `allfields`, a predefined set of headers are output.
 ```
 $ gam redirect csv ./Files.csv user user@domain.com print filelist query "name contains 'abcd'" allfields
@@ -35,7 +47,6 @@ Got 0 Drive Files/Folders that matched query ('me' in owners and name contains '
 $ more Files.csv
 Owner,id,name,owners.0.emailAddress,permissions,permissions.0.allowFileDiscovery,permissions.0.deleted,permissions.0.displayName,permissions.0.domain,permissions.0.emailAddress,permissions.0.expirationTime,permissions.0.id,permissions.0.permissionDetails,permissions.0.photoLink,permissions.0.role,permissions.0.teamDrivePermissionDetails,permissions.0.type
 ```
-
 You can also specify the headers you want in the case that there are no files selected; your script could test for this value.
 ```
 $ gam redirect csv ./Files.csv user user@domain.com print filelist query "name contains 'abcd'" allfields nodataheaders "BadNews-NoData"
@@ -44,7 +55,6 @@ Got 0 Drive Files/Folders that matched query ('me' in owners and name contains '
 $ more Files.csv
 BadNews-NoData
 ```
-
 ### 4.96.05
 
 Fixed `gam <CrOSTypeEntity> print cros deviceid` and `gam <UserTypeEntity> print users primaryEmail`

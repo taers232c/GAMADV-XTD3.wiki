@@ -192,6 +192,8 @@
         copyrequireswriterpermission|
         createddate|createdtime|
         description|
+        driveid|
+        drivename|
         editable|
         explicitlytrashed|
         fileextension|
@@ -238,6 +240,7 @@
         spaces|
         starred|
         teamdriveid|
+        teamdrivename|
         thumbnaillink|
         thumbnailversion|
         title|
@@ -422,15 +425,26 @@ gam <UserTypeEntity> untrash drivefile <DriveFileEntity>
 ```
 
 ## Display file information
+Display file details.
 ```
 gam <UserTypeEntity> show fileinfo <DriveFileEntity>
-        [filepath] [allfields|<DriveFieldName>*]
+        [filepath] [allfields|<DriveFieldName>*] [showdrivename]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+```
+When `allfields` is specified (or no fields are specified), use `showdrivename` to display Shared(Team) Drive names.
+An additional API call is required to get each Shared(Team) Drive name; the names are cached so there is only one additional
+API call per Shared(Team) Drive.
+
+Display file paths.
+```
 gam <UserTypeEntity> show filepath <DriveFileEntity>
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
 gam <UserTypeEntity> print filepath <DriveFileEntity> [todrive <ToDriveAttribute>*]
         [oneitemperrow] (orderby <DriveFileOrderByFieldName> [ascending|descending])*
 ```
+By default, when printing file paths, all paths for a file are displayed on the same row; use `oneitemperrow` to
+have each file path displayed on a separate row.
+
 ### Team Drive extensions
 To display information about Team Drives and Team Drive files, `<DriveFileEntity>` is extended:
 ```
@@ -666,7 +680,7 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
         [filenamematchpattern <RegularExpression>]
         (<PermissionMatch>)* [<PermissionMatchMode>] [<PermissionMatchAction>]
-        [filepath|fullpath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
+        [filepath|fullpath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)] [showdrivename]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>]
 ```
 * `corpora alldrives|allteamdrives` - Lists files on Team Drives and files owned by or shared to the user.
@@ -729,6 +743,10 @@ By default, only the fields `id` and `webViewLink` are displayed.
 * `fields <DriveFieldNameList>` - Select a list of fields for display
 * `orderby <DriveFileOrderByFieldName> [ascending|descending])*` - Select the order in which the files are displayed
 * `delimiter <Character>` - Specifiy the character to separate items in the fields: `permissionIds, spaces`
+
+When `allfields` is specified, use `showdrivename` to display Shared(Team) Drive names.
+An additional API call is required to get each Shared(Team) Drive name; the names are cached so there is only one additional
+API call per Shared(Team) Drive.
 
 ### Team Drive extensions
 To display a file list for a Team Drive, `select <DriveFileEntity>` is extended:
@@ -985,4 +1003,3 @@ Got 0 Drive Files/Folders that matched query ('me' in owners and name contains '
 $ more Files.csv
 BadNews-NoData
 ```
-

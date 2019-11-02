@@ -36,6 +36,7 @@
 
 <QueryTeamDrive> ::= <String> See: https://developers.google.com/drive/api/v3/search-parameters
 <TeamDriveACLRole> ::= commenter|contentmanager|fileorganizer|organizer|reader|writer
+<TeamDriveACLRoleList> ::= "<TeamDriveACLRole>(,<TeamDriveACLRole>)*"
 <TeamDriveID> ::= <String>
 <TeamDriveName> ::= <String>
 <TeamDriveEntity> ::=
@@ -147,7 +148,7 @@ gam <UserTypeEntity> show teamdriveinfo <TeamDriveEntity> adminaccess
         [fields <TeamDriveFieldNameList>] [formatjson]
 gam <UserTypeEntity> show teamdrives
         [adminaccess|asadmin [teamdriveadminquery|query <QueryTeamDrive>]]
-        [matchname <RegularExpression>] (role <TeamDriveACLRole>)*
+        [matchname <RegularExpression>] (role|roles <TeamDriveACLRoleList>)*
         [fields <TeamDriveFieldNameList>] [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
@@ -155,7 +156,7 @@ By default, Gam displays the information as an indented list of keys and values.
 ```
 gam <UserTypeEntity> print teamdrives [todrive <ToDriveAttribute>*]
         [adminaccess|asadmin [teamdriveadminquery|query <QueryTeamDrive>]]
-        [matchname <RegularExpression>] (role <TeamDriveACLRole>)*
+        [matchname <RegularExpression>] (role|roles <TeamDriveACLRoleList>)*
         [fields <TeamDriveFieldNameList>] [formatjson] [quotechar <Character>]
 ```
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
@@ -273,44 +274,40 @@ In these commands, the Google administrator named in oauth2.txt is used.
 ```
 gam show teamdriveacls
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
-        [user|group <EmailAddress> [checkgroups]] (role <TeamDriveACLRole>)*
+        [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
         [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
 gam print teamdriveacls [todrive <ToDriveAttribute>*]
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
-        [user|group <EmailAddress> [checkgroups]] (role <TeamDriveACLRole>)*
+        [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
 ```
 By defalt, all Steam Drives are displayed; use the following options to select a subset of Team Drives:
 * `matchname <RegularExpression>` - Retrieve Team Drives with names that match a pattern.
 * `user|group <EmailAddress> [checkgroups]` - Display ACLs for the specified `<EmailAddress>` only; if there is no ACL for `<EmailAddress>` and `checkgroups` is specified, display any ACLs for groups that have `<EmailAddress>` as a member.
-* `role <TeamDriveACLRole>` - Display ACLs for the specified roles only.
+* `role|roles <TeamDriveACLRoleList>` - Display ACLs for the specified roles only.
 
 When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching Team Drive id and name. This simplifies processing the CSV file with subsequent Gam commands.
-
-The command `gam print teamdriveacls user <EmailAddress>` executes quickly when `<EmailAddress>` is in your domain because there is an API call that lists all of the Team Drives accessible by `<EmailAddress>`. All other variants of the commands have to make a separate API call for all Team Drives in the domain to get the ACLs.
 
 ### Named administrator access
 In these commands, you specify an administrator and then indicate that you want domain administrator access with the adminaccess option.
 ```
 gam <UserTypeEntity> show teamdriveacls
         teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
-        [user|group <EmailAddress> [checkgroups]] (role <TeamDriveACLRole>)*
+        [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
         [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         adminaccess
 gam <UserTypeEntity> print teamdriveacls [todrive <ToDriveAttribute>*]
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
-        [user|group <EmailAddress> [checkgroups]] (role <TeamDriveACLRole>)*
+        [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         adminaccess
 ```
-By defalt, all Steam Drives are displayed; use the following options to select a subset of Team Drives:
+By defalt, all Team Drives are displayed; use the following options to select a subset of Team Drives:
 * `matchname <RegularExpression>` - Retrieve Team Drives with names that match a pattern.
 * `user|group <EmailAddress> [checkgroups]` - Display ACLs for the specified `<EmailAddress>` only; if there is no ACL for `<EmailAddress>` and `checkgroups` is specified, display any ACLs for groups that have `<EmailAddress>` as a member.
-* `role <TeamDriveACLRole>` - Display ACLs for the specified roles only.
+* `role|roles <TeamDriveACLRoleList>` - Display ACLs for the specified roles only.
 
 When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching Team Drive id and name. This simplifies processing the CSV file with subsequent Gam commands.
-
-The command `gam print teamdriveacls user <EmailAddress>` executes quickly when `<EmailAddress>` is in your domain because there is an API call that lists all of the Team Drives accessible by `<EmailAddress>`. All other variants of the commands have to make a separate API call for all Team Drives in the domain to get the ACLs.
 
 ### Examples
 Print ACLs for all Team Drives in the organization created after November 1, 2017.
