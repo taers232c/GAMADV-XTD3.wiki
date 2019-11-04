@@ -287,21 +287,25 @@ If not specified, `<FileNamePattern>` defaults to `#contactid#.jpg`.
 ## Display user contacts
 ```
 gam <UserTypeEntity> info contacts <ContactEntity>
-        [basic|full] [showgroups]
+        [basic|full|countsonly] [showgroups]
         [fields <ContactFieldNameList>] [formatjson]
 gam <UserTypeEntity> show contacts <UserContactSelection>
-        [basic|full] [showgroups] [showdeleted]
+        [basic|full|countsonly] [showgroups] [showdeleted]
         [orderby <ContactOrderByFieldName> [ascending|descending]]
         [fields <ContactFieldNameList>] [formatjson]
 ```
+If `countsonly` is specified, no contact fields are displayed, just the number of contacts.
+
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam <UserTypeEntity> print contacts [todrive <ToDriveAttribute>*] <UserContactSelection>
-        [basic|full] [showgroups] [showdeleted]
+        [basic|full|countsonly] [showgroups] [showdeleted]
         [orderby <ContactOrderByFieldName> [ascending|descending]]
         [fields <ContactFieldNameList>] [formatjson] [quotechar <Character>]
 ```
+If `countsonly` is specified, no contact fields are displayed, just the number of contacts.
+
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
 
