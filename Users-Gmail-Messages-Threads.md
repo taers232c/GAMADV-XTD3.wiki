@@ -2,7 +2,7 @@
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
-- [Subject queries](#subject-queries)
+- [Subject and label queries](#subject-and-label-queries)
 - [Draft Import Insert messages](#draft-import-insert-messages)
 - [Manage messages/threads](#manage-messagesthreads)
 - [Delete messages by Message-Id](#delete-messages-by-message-id)
@@ -132,8 +132,8 @@
 <ThreadIDList> ::= "<ThreadID>(,<ThreadID>)*"
 <ThreadIDEntity> ::= <ThreadIDList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 ```
-## Subject queries
-Using a query to select messages by subject requires some attention in order to achieve the desired effect.
+## Subject and label queries
+Using a query to select messages by subject or label requires some attention in order to achieve the desired effect.
 * https://support.google.com/mail/answer/7190
 
 To select messages with all of the words (`word1`, `word2` and `word3`) in the subject, regardless of location or order, use:
@@ -141,6 +141,11 @@ To select messages with all of the words (`word1`, `word2` and `word3`) in the s
 
 To select messages with exactly (`word1 word2 word3`) in the subject, use:
 * `query "subject:\"word1 word2 word3\""`
+
+To select messages with a label containing `(` or `{`, you have to replace these characters with `-` in the query.
+You can also replace ` `, `/`, `)` and `}` with `-` but it doesn't seem to be required.
+
+* `query "label:Foo -Bar-"` - Select messages with label `Foo (Bar)`
 
 ## Draft Import Insert messages
 Add a draft message to a user's mailbox.
