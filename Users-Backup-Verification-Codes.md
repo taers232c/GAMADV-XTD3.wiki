@@ -17,6 +17,12 @@ gam <UserTypeEntity> delete|del backupcodes|backupcode|verificationcodes
 gam <UserTypeEntity> show backupcodes|backupcode|verificationcodes
 
 ```
+Gam displays the information as an indented list of keys and values.
+
 Exit Status of 0 indicates no errors, and backup codes are sent to stdout.
 
 Exit status of 60 indicates no errors, and that no backup codes are available for this user.
+```
+gam <UserTypeEntity> print backupcodes|backupcode|verificationcodes [todrive <ToDriveAttributes>*] [delimiter <Character>]
+```
+Gam displays the information in CSV form.
