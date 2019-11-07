@@ -26,3 +26,5 @@ Exit status of 60 indicates no errors, and that no backup codes are available fo
 gam <UserTypeEntity> print backupcodes|backupcode|verificationcodes [todrive <ToDriveAttributes>*] [delimiter <Character>]
 ```
 Gam displays the information in CSV form.
+
+* `delimiter <Character>` - Separate `verificationCodes` entries with `<Character>`; the default value is `csv_output_field_delimiter` from `gam.cfg`.
