@@ -201,7 +201,7 @@ gam update user <UserItem> <UserAttribute>
             [columndelimiter <Character>] [quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
-        [createifnotfound]
+        [createifnotfound] [notfoundpassword random|<Password>]
             [notify <EmailAddress>] [subject <String>]
             [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
             (replace <Tag> <UserReplacement>)*
@@ -211,7 +211,7 @@ gam update users <UserTypeEntity> <UserAttribute>*
             [columndelimiter <Character>][quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
-        [createifnotfound]
+        [createifnotfound] [notfoundpassword random|<Password>]
             [notify <EmailAddress>] [subject <String>]
             [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
             (replace <Tag> <UserReplacement>)*
@@ -221,7 +221,7 @@ gam <UserTypeEntity> update users <UserAttribute>*
             [columndelimiter <Character>] [quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
-        [createifnotfound]
+        [createifnotfound] [notfoundpassword random|<Password>]
             [notify <EmailAddress>] [subject <String>]
             [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
             (replace <Tag> <UserReplacement>)*
@@ -237,7 +237,13 @@ For example, you are given a CSV file Users.csv with these headers: email,firstn
 ```
 gam csv Users.csv gam update user ~email firstname ~firstname lastname ~lastname password ~password ou ~ou createifnotfound notify ~altemail
 ```
-The existing users will be updated and the new users will be created; if `notify` is specified, a notification email message is sent as in (#create-a-user).
+The existing users (including their passwords) will be updated and the new users will be created; if `notify` is specified, a notification email message is sent as in (#create-a-user).
+
+If you don't want to update the passwords of the existing users but must must supply a password for newly created users, use the `notfoundpassword` option.
+```
+gam csv Users.csv gam update user ~email firstname ~firstname lastname ~lastname notfoundpassword ~password ou ~ou createifnotfound notify ~altemail
+```
+The existing users (but not their passwords) will be updated and the new users will be created; if `notify` is specified, a notification email message is sent as in (#create-a-user).
 
 ## Update a user's name
 When updating a user's name, always update both the `firstname/givenname` and the `lastname/familyname` fields. If you only update one of the fields, the other will be cleared.
