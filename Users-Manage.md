@@ -28,6 +28,9 @@
 * https://developers.google.com/admin-sdk/directory/v1/reference/users
 
 ## Definitions
+<GroupItem> ::= <EmailAddress>|<UniqueID>|<String>
+<GroupList> ::= "<GroupItem>(,<GroupItem>)*"
+<GroupRole> ::= owner|manager|member
 ```
 <UserFieldName> ::=
         addresses|address|
@@ -152,6 +155,7 @@
 ```
 <UserAttribute> ::=
         (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])|
+        (groups [<GroupRole>] <GroupList>)|
         <UserBasicAttribute>|
         <UserMultiAttribute>|
         <UserClearAttribute>
@@ -195,7 +199,7 @@ By default, messages are sent as plain text, use `html` or `html true` to indica
 
 ## Update a user
 ```
-gam update user <UserItem> <UserAttribute>
+gam update user <UserItem> <UserAttribute>*
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
         [updateoufromgroup <FileName> [charset <String>]
             [columndelimiter <Character>] [quotechar <Character>]

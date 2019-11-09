@@ -23,9 +23,9 @@
 <GroupItem> ::= <EmailAddress>|<UniqueID>|<String>
 <GroupList> ::= "<GroupItem>(,<GroupItem>)*"
 <GroupEntity> ::= <GroupList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
-<GroupRole> :;= owner|manager|member
+<GroupRole> ::= owner|manager|member
 <GroupRoleList> ::= "<GroupRole>(,<GroupRole>)*"
-<GroupType> :;= customer|group|user
+<GroupType> ::= customer|group|user
 <GroupTypeList> ::= "<GroupType>(,<GroupType>)*"
 <QueryGroup> ::= <String>
         See: https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
@@ -42,7 +42,7 @@
 ```
 ## Add members to a group
 ```
-gam update group|groups <GroupEntity> create|add [owner|manager|member]
+gam update group|groups <GroupEntity> create|add [<GroupRole>]
         [usersonly|groupsonly] [notsuspended|suspended]
         [[delivery] allmail|abridged|daily|digest|none|nomail|disabled]
         [preview]
@@ -75,12 +75,12 @@ gam config batch_size 20 inter_batch_wait 1 update group testgroup@domain.com ad
 ```
 ## Delete members from a group
 ```
-gam update group|groups <GroupEntity> delete|remove [owner|manager|member]
+gam update group|groups <GroupEntity> delete|remove [<GroupRole>]
         [usersonly|groupsonly]
         [preview]
         <UserTypeEntity>
 ```
-`owner|manager|member` is ignored, deletions take place regardless of role.
+`<GroupRole>` is ignored, deletions take place regardless of role.
 
 When `<UserTypeEntity>` specifies a group or groups:
 * `usersonly` - Only the user members from the specified groups are deleted
@@ -99,14 +99,14 @@ gam config batch_size 20 inter_batch_wait 2 update group testgroup@domain.com de
 ## Synchronize members in a group
 A synchronize operation gets the current membership for a group and does adds and deletes as necessary to make it match `<UserTypeEntity>`.
 ```
-gam update group|groups <GroupEntity> sync [owner|manager|member]
+gam update group|groups <GroupEntity> sync [<GroupRole>]
         [usersonly|groupsonly] [addonly|removeonly] [notsuspended|suspended]
         [remove_domain_nostatus_members]
         [[delivery] allmail|abridged|daily|digest|none|nomail|disabled]
         [preview]
         <UserTypeEntity>
 ```
-If `owner|manager|member` is not specified, `member` is assumed.
+If `<GroupRole>` is not specified, `member` is assumed.
 
 When `<UserTypeEntity>` specifies a group or groups:
 * `usersonly` - Only the user members from the specified groups are added/deleted
@@ -202,7 +202,7 @@ gam config batch_size 20 inter_batch_wait 2 update group testgroup@domain.com cl
 ```
 ## Update member roles and delivery options
 ```
-gam update group|groups <GroupEntity> update [owner|manager|member]
+gam update group|groups <GroupEntity> update [<GroupRole>]
         [usersonly|groupsonly]
         [[delivery] allmail|abridged|daily|digest|none|nomail|disabled]
         [createifnotfound]
