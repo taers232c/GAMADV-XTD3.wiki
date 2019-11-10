@@ -155,7 +155,6 @@
 ```
 <UserAttribute> ::=
         (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])|
-        (groups [<GroupRole>] <GroupList>)|
         <UserBasicAttribute>|
         <UserMultiAttribute>|
         <UserClearAttribute>
@@ -163,10 +162,13 @@
 ## Create a user
 ```
 gam create user <EmailAddress> <UserAttribute>*
+        (groups <GroupRole> <GroupList>)*
         [notify <EmailAddress>] [subject <String>]
             [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
             (replace <Tag> <UserReplacement>)*
 ```
+The user will be added to the groups specified by `groups <GroupRole> <GroupList>`.
+
 You can send a message with account details to an email address when creating a user; this might be the user's secondary email address.
 * `notify <EmailAddress>]` - Specify recipient
 
@@ -205,7 +207,7 @@ gam update user <UserItem> <UserAttribute>*
             [columndelimiter <Character>] [quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
-        [createifnotfound] [notfoundpassword random|<Password>]
+        [createifnotfound] [notfoundpassword random|<Password>] (groups <GroupRole> <GroupList>)*
             [notify <EmailAddress>] [subject <String>]
             [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
             (replace <Tag> <UserReplacement>)*
@@ -215,7 +217,7 @@ gam update users <UserTypeEntity> <UserAttribute>*
             [columndelimiter <Character>][quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
-        [createifnotfound] [notfoundpassword random|<Password>]
+        [createifnotfound] [notfoundpassword random|<Password>] (groups <GroupRole> <GroupList>)*
             [notify <EmailAddress>] [subject <String>]
             [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
             (replace <Tag> <UserReplacement>)*
@@ -225,17 +227,20 @@ gam <UserTypeEntity> update users <UserAttribute>*
             [columndelimiter <Character>] [quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
-        [createifnotfound] [notfoundpassword random|<Password>]
+        [createifnotfound] [notfoundpassword random|<Password>] (groups <GroupRole> <GroupList>)*
             [notify <EmailAddress>] [subject <String>]
             [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
             (replace <Tag> <UserReplacement>)*
 ```
+
+The `group <GroupRole> <GroupList>` option only applies if `createifnotfound` is specified and the user has to be created; see below.
 
 ## Special case processing for update user
 
 Some information systems output a CSV file of user data that can be used to create Google users but there is no indication as to which users are new. If you try to create all of
 the users you'll get `duplicate` errors for the existing users; if you try to update all of the users you'll get `not found` errors for the new users.
 The `createifnotfound` option causes Gam to create the new users if the `givenname`, `familyname` and `password` options are specified and `<UserItem>` or `<UserTypeEntity>` specify a single user.
+The user will be added to the groups specified by `groups <GroupRole> <GroupList>`.
 
 For example, you are given a CSV file Users.csv with these headers: email,firstname,lastname,password,ou,altemail
 ```

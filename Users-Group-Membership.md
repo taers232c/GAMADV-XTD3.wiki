@@ -3,6 +3,7 @@
 - [Collections of Users](Collections-of-Users)
 - [Add users to groups](#add-users-to-groups)
 - [Delete users from groups](#delete-users-from-groups)
+- [Synchronoze users group membership](#synchronoze-users-group-membership)
 - [Display users group membership](#display-users-group-membership)
 
 ## Definitions
@@ -17,27 +18,140 @@
 <GroupRoleList> ::= "<GroupRole>(,<GroupRole>)*"
 ```
 ## Add users to groups
+Add each user in `<UserTypeEntity>` to all of the groups specified by `<GroupEntity>` with role `<GroupRole>`..
+If `<GroupRole>` is not specified, `member` is assumed.
 ```
-gam <UserTypeEntity> add group|groups [member|manager|owner] <GroupEntity>
+gam <UserTypeEntity> add group|groups [<GroupRole>] <GroupEntity>
 ```
-Add each user in `<UserTypeEntity>` to all of the groups specified by `<GroupEntity>` with the given role; if no role is specified, the user will be added as a member.
-### Example
-Add users Tom and Jerry to the tech support group.
+
+### Basic Example
+Add users Tom and Jerry as members to the tech support group.
 ```
 gam users tom@domain.com,jerry@domain.com add groups techsupport@domain.com
 ```
+### Advanced Example
+Use a CSV file to specify users, groups and roles.
+```
+$ more UserGroupRole.csv
+User,Group,Role
+testuser1@domain.com,testgroup1@domain.com,owner
+testuser1@domain.com,testgroup2@domain.com,manager
+testuser1@domain.com,testgroup3@domain.com,member
+testuser1@domain.com,testgroup4@domain.com,member
+testuser2@domain.com,testgroup1@domain.com,member
+testuser2@domain.com,testgroup2@domain.com,manager
+testuser3@domain.com,testgroup1@domain.com,member
+testuser3@domain.com,testgroup2@domain.com,owner
+$ gam csvkmd users UserGroupRole.csv keyfield User subkeyfield Role datafield Group add groups csvdata Group
+User: testuser1@domain.com, Add to 1 Group as OWNER (1/3)
+  Group: testgroup1@domain.com, Owner: testuser1@domain.com, Added
+User: testuser1@domain.com, Add to 1 Group as MANAGER (1/3)
+  Group: testgroup2@domain.com, Manager: testuser1@domain.com, Added
+User: testuser1@domain.com, Add to 2 Groups as MEMBER (1/3)
+  Group: testgroup3@domain.com, Member: testuser1@domain.com, Added (1/2)
+  Group: testgroup4@domain.com, Member: testuser1@domain.com, Added (2/2)
+User: testuser2@domain.com, Add to 1 Group as MEMBER (2/3)
+  Group: testgroup1@domain.com, Member: testuser2@domain.com, Added
+User: testuser2@domain.com, Add to 1 Group as MANAGER (2/3)
+  Group: testgroup2@domain.com, Manager: testuser2@domain.com, Added
+User: testuser3@domain.com, Add to 1 Group as MEMBER (3/3)
+  Group: testgroup1@domain.com, Member: testuser3@domain.com, Added
+User: testuser3@domain.com, Add to 1 Group as OWNER (3/3)
+  Group: testgroup2@domain.com, Owner: testuser3@domain.com, Added
+```
 
 ## Delete users from groups
+Delete each user in `<UserTypeEntity>` from all of the groups specified by `<GroupEntity>`.
+If `<GroupEntity>` is not specified, the user will be deleted from all groups of which it is a member.
 ```
 gam <UserTypeEntity> delete|del group|groups [<GroupEntity>]
 ```
-Delete each user in `<UserTypeEntity>` from all of the groups specified by `<GroupEntity>`; if `<GroupEntity>` is not specified, the user will be deleted from all groups of which it is a member.
-## Example
-Delete user Billy from all groups of which he is a member.
+### Basic Example
+Delete user Billy from all groups to which he belomgs.
 ```
 gam user billy@domain.com delete groups
 ```
-
+### Advanced Example
+Use a CSV file to specify users and groups.
+```
+$ more UserGroupRole.csv
+User,Group,Role
+testuser1@domain.com,testgroup1@domain.com,owner
+testuser1@domain.com,testgroup2@domain.com,manager
+testuser1@domain.com,testgroup3@domain.com,member
+testuser1@domain.com,testgroup4@domain.com,member
+testuser2@domain.com,testgroup1@domain.com,member
+testuser2@domain.com,testgroup2@domain.com,manager
+testuser3@domain.com,testgroup1@domain.com,member
+testuser3@domain.com,testgroup2@domain.com,owner
+$ gam csvkmd users UserGroupRole.csv keyfield User datafield Group delete groups csvdata Group
+User: testuser1@domain.com, Delete from 4 Groups (1/3)
+  Group: testgroup1@domain.com, Member: testuser1@domain.com, Deleted (1/4)
+  Group: testgroup2@domain.com, Member: testuser1@domain.com, Deleted (2/4)
+  Group: testgroup3@domain.com, Member: testuser1@domain.com, Deleted (3/4)
+  Group: testgroup4@domain.com, Member: testuser1@domain.com, Deleted (4/4)
+User: testuser2@domain.com, Delete from 2 Groups (2/3)
+  Group: testgroup1@domain.com, Member: testuser2@domain.com, Deleted (1/2)
+  Group: testgroup2@domain.com, Member: testuser2@domain.com, Deleted (2/2)
+User: testuser3@domain.com, Delete from 2 Groups (3/3)
+  Group: testgroup1@domain.com, Member: testuser3@domain.com, Deleted (1/2)
+  Group: testgroup2@domain.com, Member: testuser3@domain.com, Deleted (2/2)
+```
+## Synchronoze users group membership
+For each user in `<UserTypeEntity>` get their current group membership and do adds and deletes as necessary to match `<GroupEntity>` with role `<GroupRole>`.
+If `<GroupRole>` is not specified, `member` is assumed.
+```
+gam <UserTypeEntity> sync group|groups [<GroupRole>] <GroupEntity>
+```
+### Basic Example
+Synchronize users Tom and Jerry to only be members of the tech support group.
+```
+gam users tom@domain.com,jerry@domain.com sync groups techsupport@domain.com
+```
+### Advanced Example
+```
+# Current membership
+$ gam csvkmd users UserGroupRole.csv keyfield User print groups
+User,Group,Role
+testuser1@domain.com,testgroup1@domain.com,OWNER
+testuser1@domain.com,testgroup2@domain.com,MANAGER
+testuser1@domain.com,testgroup3@domain.com,MEMBER
+testuser1@domain.com,testgroup4@domain.com,MEMBER
+testuser1@domain.com,testgroup5@domain.com,MEMBER
+testuser2@domain.com,testgroup1@domain.com,MEMBER
+testuser2@domain.com,testgroup2@domain.com,MEMBER
+testuser3@domain.com,testgroup1@domain.com,MEMBER
+# Desired membership
+$ more UserGroupRole.csv
+User,Group,Role
+testuser1@domain.com,testgroup1@domain.com,owner
+testuser1@domain.com,testgroup2@domain.com,manager
+testuser1@domain.com,testgroup3@domain.com,member
+testuser1@domain.com,testgroup4@domain.com,member
+testuser2@domain.com,testgroup1@domain.com,member
+testuser2@domain.com,testgroup2@domain.com,manager
+testuser3@domain.com,testgroup1@domain.com,member
+testuser3@domain.com,testgroup2@domain.com,owner
+# Perform sync
+$ gam csvkmd users UserGroupRole.csv keyfield User subkeyfield Role datafield Group sync groups csvdata Group
+User: testuser1@domain.com, Remove from 1 Group (1/3)
+  Group: testgroup5@domain.com, Member: testuser1@domain.com, Removed
+User: testuser2@domain.com, Update in 1 Group (2/3)
+  Group: testgroup2@domain.com, Manager: testuser2@domain.com, Updated
+User: testuser3@domain.com, Add to 1 Group (3/3)
+  Group: testgroup2@domain.com, Owner: testuser3@domain.com, Added
+# Result
+$ gam csvkmd users UserGroupRole.csv keyfield User print groups
+User,Group,Role
+testuser1@domain.com,testgroup1@domain.com,OWNER
+testuser1@domain.com,testgroup2@domain.com,MANAGER
+testuser1@domain.com,testgroup3@domain.com,MEMBER
+testuser1@domain.com,testgroup4@domain.com,MEMBER
+testuser2@domain.com,testgroup1@domain.com,MEMBER
+testuser2@domain.com,testgroup2@domain.com,MANAGER
+testuser3@domain.com,testgroup1@domain.com,MEMBER
+testuser3@domain.com,testgroup2@domain.com,OWNER
+```
 ## Display users group membership
 It takes one API call to get the list of groups to which a user belongs and one API call per group to get the user's role.
 
