@@ -21,7 +21,7 @@
 Add each user in `<UserTypeEntity>` to all of the groups specified by `<GroupEntity>` with role `<GroupRole>`..
 If `<GroupRole>` is not specified, `member` is assumed.
 ```
-gam <UserTypeEntity> add group|groups [<GroupRole>] <GroupEntity>
+gam <UserTypeEntity> add group|groups ([<GroupRole>] <GroupEntity>)*
 ```
 
 ### Basic Example
@@ -101,7 +101,7 @@ User: testuser3@domain.com, Delete from 2 Groups (3/3)
 For each user in `<UserTypeEntity>` get their current group membership and do adds and deletes as necessary to match `<GroupEntity>` with role `<GroupRole>`.
 If `<GroupRole>` is not specified, `member` is assumed.
 ```
-gam <UserTypeEntity> sync group|groups [<GroupRole>] <GroupEntity>
+gam <UserTypeEntity> sync group|groups ([<GroupRole>] <GroupEntity>)*
 ```
 ### Basic Example
 Synchronize users Tom and Jerry to only be members of the tech support group.
