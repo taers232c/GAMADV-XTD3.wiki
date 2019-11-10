@@ -1,4 +1,4 @@
-# Users - Groups
+# Users - Group Membership
 - [Definitions](#definitions)
 - [Collections of Users](Collections-of-Users)
 - [Add users to groups](#add-users-to-groups)

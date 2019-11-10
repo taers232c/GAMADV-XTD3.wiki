@@ -83,7 +83,7 @@
 * [Users - Gmail - S/MIME](Users-Gmail-S-MIME)
 * [Users - Gmail - SendAs/Signature/Vacation](Users-Gmail-Send-As-Signature-Vacation)
 * [Users - Gmail - Settings](Users-Gmail-Settings)
-* [Users - Groups](Users-Groups)
+* [Users - Group - Membership](Users-Group-Membership)
 * [Users - Spreadsheets](Users-Spreadsheets)
 * [Users - Team Drives](Users-Team-Drives)
 * [Vault](Vault)
