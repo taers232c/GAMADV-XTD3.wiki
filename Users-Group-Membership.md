@@ -18,16 +18,21 @@
 <GroupRoleList> ::= "<GroupRole>(,<GroupRole>)*"
 ```
 ## Add users to groups
-Add each user in `<UserTypeEntity>` to all of the groups specified by `<GroupEntity>` with role `<GroupRole>`..
+Add each user in `<UserTypeEntity>` to all of the groups specified by `([<GroupRole>] <GroupEntity>)+`.
 If `<GroupRole>` is not specified, `member` is assumed.
 ```
-gam <UserTypeEntity> add group|groups ([<GroupRole>] <GroupEntity>)*
+gam <UserTypeEntity> add group|groups ([<GroupRole>] <GroupEntity>)+
 ```
 
 ### Basic Example
-Add users Tom and Jerry as members to the tech support group.
 ```
-gam users tom@domain.com,jerry@domain.com add groups techsupport@domain.com
+$ gam user testuser1@domain.com add groups owner testgroup1@domain.com manager testgroup2@domain.com member testgroup3@domain.com,testgroup4@domain.com
+User: testuser1@domain.com, Add to 4 Groups
+  Group: testgroup1@domain.com, Owner: testuser1@domain.com, Added (1/4)
+  Group: testgroup2@domain.com, Manager: testuser1@domain.com, Added (2/4)
+  Group: testgroup3@domain.com, Member: testuser1@domain.com, Added (3/4)
+  Group: testgroup4@domain.com, Member: testuser1@domain.com, Added (4/4)
+
 ```
 ### Advanced Example
 Use a CSV file to specify users, groups and roles.
@@ -67,9 +72,13 @@ If `<GroupEntity>` is not specified, the user will be deleted from all groups of
 gam <UserTypeEntity> delete|del group|groups [<GroupEntity>]
 ```
 ### Basic Example
-Delete user Billy from all groups to which he belomgs.
 ```
-gam user billy@domain.com delete groups
+$ gam user testuser1@domain.com delete groups
+User: testuser1@domain.com, Delete from 4 Groups
+  Group: testgroup1@domain.com, Member: testuser1@domain.com, Deleted (1/4)
+  Group: testgroup2@domain.com, Member: testuser1@domain.com, Deleted (2/4)
+  Group: testgroup3@domain.com, Member: testuser1@domain.com, Deleted (3/4)
+  Group: testgroup4@domain.com, Member: testuser1@domain.com, Deleted (4/4)
 ```
 ### Advanced Example
 Use a CSV file to specify users and groups.
@@ -98,15 +107,35 @@ User: testuser3@domain.com, Delete from 2 Groups (3/3)
   Group: testgroup2@domain.com, Member: testuser3@domain.com, Deleted (2/2)
 ```
 ## Synchronoze users group membership
-For each user in `<UserTypeEntity>` get their current group membership and do adds and deletes as necessary to match `<GroupEntity>` with role `<GroupRole>`.
+For each user in `<UserTypeEntity>` get their current group membership and do adds and deletes as necessary to match `([<GroupRole>] <GroupEntity>)+`.
 If `<GroupRole>` is not specified, `member` is assumed.
 ```
-gam <UserTypeEntity> sync group|groups ([<GroupRole>] <GroupEntity>)*
+gam <UserTypeEntity> sync group|groups ([<GroupRole>] <GroupEntity>)+
 ```
 ### Basic Example
-Synchronize users Tom and Jerry to only be members of the tech support group.
 ```
-gam users tom@domain.com,jerry@domain.com sync groups techsupport@domain.com
+# Current membership                                                                                                                                                                                                                                                                                                           
+$ gam user testuser1@domain.com print groups
+User,Group,Role
+testuser1@domain.com,testgroup2@domain.com,MEMBER
+testuser1@domain.com,testgroup3@domain.com,MEMBER
+testuser1@domain.com,testgroup4@domain.com,MEMBER
+testuser1@domain.com,testgroup5@domain.com,MEMBER
+# Desired membership                                                                                                                                                                                                                                                                                                           
+$ gam user testuser1@domain.com sync groups owner testgroup1@domain.com manager testgroup2@domain.com member testgroup3@domain.com,testgroup4@domain.com
+User: testuser1@domain.com, Remove from 1 Group
+  Group: testgroup5@domain.com, Member: testuser1@domain.com, Removed
+User: testuser1@domain.com, Add to 1 Group
+  Group: testgroup1@domain.com, Owner: testuser1@domain.com, Added
+User: testuser1@domain.com, Update in 1 Group
+  Group: testgroup2@domain.com, Manager: testuser1@domain.com, Updated
+# Result                                                                                                                                                                                                                                                                                                                       
+$ gam user testuser1@domain.com print groups
+User,Group,Role
+testuser1@domain.com,testgroup1@domain.com,OWNER
+testuser1@domain.com,testgroup2@domain.com,MANAGER
+testuser1@domain.com,testgroup3@domain.com,MEMBER
+testuser1@domain.com,testgroup4@domain.com,MEMBER
 ```
 ### Advanced Example
 ```
