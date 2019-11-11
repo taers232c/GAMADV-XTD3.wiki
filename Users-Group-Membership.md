@@ -184,13 +184,13 @@ testuser3@domain.com,testgroup2@domain.com,OWNER
 ## Display users group membership
 It takes one API call to get the list of groups to which a user belongs and one API call per group to get the user's role.
 
-Display data in CSV format.
-```
-gam <UserTypeEntity> print groups [roles <GroupRoleList>] [domain <DomainName>] [todrive <ToDriveAttributes>*]
-```
 Display data as an indented list.
 ```
 gam <UserTypeEntity> show groups [roles <GroupRoleList>] [domain <DomainName>]
+```
+Display data in CSV format.
+```
+gam <UserTypeEntity> print groups [roles <GroupRoleList>] [domain <DomainName>] [todrive <ToDriveAttributes>*]
 ```
 By default, all groups to which a member belongs are displayed, these options allow selection of subsets of groups:
 * `roles <GroupRoleList>` - Limit display to those groups for which the user has a specific role
