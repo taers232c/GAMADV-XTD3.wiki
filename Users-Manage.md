@@ -28,6 +28,12 @@
 * https://developers.google.com/admin-sdk/directory/v1/reference/users
 
 ## Definitions
+<DeliverySetting> ::=
+        allmail|
+        abridged|daily|
+        digest|
+        disabled|
+        none|nomail
 <GroupItem> ::= <EmailAddress>|<UniqueID>|<String>
 <GroupList> ::= "<GroupItem>(,<GroupItem>)*"
 <GroupRole> ::= owner|manager|member
@@ -162,12 +168,12 @@
 ## Create a user
 ```
 gam create user <EmailAddress> <UserAttribute>*
-        (groups <GroupRole> <GroupList>)*
+        (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
         [notify <EmailAddress>] [subject <String>]
             [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
             (replace <Tag> <UserReplacement>)*
 ```
-The user will be added to the groups specified by `groups <GroupRole> <GroupList>`.
+The user will be added to the groups specified by `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>`.
 
 You can send a message with account details to an email address when creating a user; this might be the user's secondary email address.
 * `notify <EmailAddress>]` - Specify recipient
@@ -207,7 +213,7 @@ gam update user <UserItem> <UserAttribute>*
             [columndelimiter <Character>] [quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
-        [createifnotfound] [notfoundpassword random|<Password>] (groups <GroupRole> <GroupList>)*
+        [createifnotfound] [notfoundpassword random|<Password>] (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
             [notify <EmailAddress>] [subject <String>]
             [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
             (replace <Tag> <UserReplacement>)*
@@ -217,7 +223,7 @@ gam update users <UserTypeEntity> <UserAttribute>*
             [columndelimiter <Character>][quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
-        [createifnotfound] [notfoundpassword random|<Password>] (groups <GroupRole> <GroupList>)*
+        [createifnotfound] [notfoundpassword random|<Password>] (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
             [notify <EmailAddress>] [subject <String>]
             [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
             (replace <Tag> <UserReplacement>)*
@@ -227,13 +233,13 @@ gam <UserTypeEntity> update users <UserAttribute>*
             [columndelimiter <Character>] [quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
-        [createifnotfound] [notfoundpassword random|<Password>] (groups <GroupRole> <GroupList>)*
+        [createifnotfound] [notfoundpassword random|<Password>] (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
             [notify <EmailAddress>] [subject <String>]
             [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
             (replace <Tag> <UserReplacement>)*
 ```
 
-The `group <GroupRole> <GroupList>` option only applies if `createifnotfound` is specified and the user has to be created; see below.
+The `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>` option only applies if `createifnotfound` is specified and the user has to be created; see below.
 
 ## Special case processing for update user
 

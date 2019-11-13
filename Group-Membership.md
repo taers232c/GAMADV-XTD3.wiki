@@ -17,6 +17,12 @@
 
 ## Definitions
 ```
+<DeliverySetting> ::=
+        allmail|
+        abridged|daily|
+        digest|
+        disabled|
+        none|nomail
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
 <UniqueID> ::= uid:<String>
@@ -44,7 +50,7 @@
 ```
 gam update group|groups <GroupEntity> create|add [<GroupRole>]
         [usersonly|groupsonly] [notsuspended|suspended]
-        [[delivery] allmail|abridged|daily|digest|none|nomail|disabled]
+        [[delivery] <DeliverySetting>]
         [preview]
         <UserTypeEntity>
 ```
@@ -102,7 +108,7 @@ A synchronize operation gets the current membership for a group and does adds an
 gam update group|groups <GroupEntity> sync [<GroupRole>]
         [usersonly|groupsonly] [addonly|removeonly] [notsuspended|suspended]
         [remove_domain_nostatus_members]
-        [[delivery] allmail|abridged|daily|digest|none|nomail|disabled]
+        [[delivery] <DeliverySetting>]
         [preview]
         <UserTypeEntity>
 ```
@@ -204,7 +210,7 @@ gam config batch_size 20 inter_batch_wait 2 update group testgroup@domain.com cl
 ```
 gam update group|groups <GroupEntity> update [<GroupRole>]
         [usersonly|groupsonly]
-        [[delivery] allmail|abridged|daily|digest|none|nomail|disabled]
+        [[delivery] <DeliverySetting>]
         [createifnotfound]
         [preview]
         <UserTypeEntity>

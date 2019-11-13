@@ -3,11 +3,18 @@
 - [Collections of Users](Collections-of-Users)
 - [Add users to groups](#add-users-to-groups)
 - [Delete users from groups](#delete-users-from-groups)
+- [Update users group roles and delivery settings](#update-users-group-roles-and-delivery-settings)
 - [Synchronoze users group membership](#synchronoze-users-group-membership)
 - [Display users group membership](#display-users-group-membership)
 
 ## Definitions
 ```
+<DeliverySetting> ::=
+        allmail|
+        abridged|daily|
+        digest|
+        disabled|
+        none|nomail
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
 <UniqueID> ::= uid:<String>
@@ -21,7 +28,7 @@
 Add each user in `<UserTypeEntity>` to all of the groups specified by `([<GroupRole>] <GroupEntity>)+`.
 If `<GroupRole>` is not specified, `member` is assumed.
 ```
-gam <UserTypeEntity> add group|groups ([<GroupRole>] <GroupEntity>)+
+gam <UserTypeEntity> add group|groups ([<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)+
 ```
 
 ### Basic Example
@@ -37,32 +44,53 @@ User: testuser1@domain.com, Add to 4 Groups
 ### Advanced Example
 Use a CSV file to specify users, groups and roles.
 ```
+# Desired state
 $ more UserGroupRole.csv
-User,Group,Role
-testuser1@domain.com,testgroup1@domain.com,owner
-testuser1@domain.com,testgroup2@domain.com,manager
-testuser1@domain.com,testgroup3@domain.com,member
-testuser1@domain.com,testgroup4@domain.com,member
-testuser2@domain.com,testgroup1@domain.com,member
-testuser2@domain.com,testgroup2@domain.com,manager
-testuser3@domain.com,testgroup1@domain.com,member
-testuser3@domain.com,testgroup2@domain.com,owner
-$ gam csvkmd users UserGroupRole.csv keyfield User subkeyfield Role datafield Group add groups csvdata Group
-User: testuser1@domain.com, Add to 1 Group as OWNER (1/3)
+User,Group,Role,Status,Delivery
+testuser1@domain.com,testgroup1@domain.com,OWNER,ACTIVE,DIGEST
+testuser1@domain.com,testgroup2@domain.com,MANAGER,ACTIVE,DAILY
+testuser1@domain.com,testgroup3@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup4@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser2@domain.com,testgroup1@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser2@domain.com,testgroup2@domain.com,MANAGER,ACTIVE,ALL_MAIL
+testuser3@domain.com,testgroup1@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser3@domain.com,testgroup2@domain.com,OWNER,ACTIVE,NONE
+
+# Current state
+$ gam csvkmd users UserGroupRole.csv keyfield User print groups
+User,Group,Role,Status,Delivery
+
+# Add users to groups
+$ gam redirect stdout - multiprocess csv UserGroupRole.csv gam user ~User add group ~Role ~Delivery ~Group
+Using 5 processes...
+User: testuser1@domain.com, Add to 1 Group
   Group: testgroup1@domain.com, Owner: testuser1@domain.com, Added
-User: testuser1@domain.com, Add to 1 Group as MANAGER (1/3)
-  Group: testgroup2@domain.com, Manager: testuser1@domain.com, Added
-User: testuser1@domain.com, Add to 2 Groups as MEMBER (1/3)
-  Group: testgroup3@domain.com, Member: testuser1@domain.com, Added (1/2)
-  Group: testgroup4@domain.com, Member: testuser1@domain.com, Added (2/2)
-User: testuser2@domain.com, Add to 1 Group as MEMBER (2/3)
+User: testuser1@domain.com, Add to 1 Group
+  Group: testgroup4@domain.com, Member: testuser1@domain.com, Added
+User: testuser2@domain.com, Add to 1 Group
   Group: testgroup1@domain.com, Member: testuser2@domain.com, Added
-User: testuser2@domain.com, Add to 1 Group as MANAGER (2/3)
-  Group: testgroup2@domain.com, Manager: testuser2@domain.com, Added
-User: testuser3@domain.com, Add to 1 Group as MEMBER (3/3)
+User: testuser1@domain.com, Add to 1 Group
+  Group: testgroup3@domain.com, Member: testuser1@domain.com, Added
+User: testuser1@domain.com, Add to 1 Group
+  Group: testgroup2@domain.com, Manager: testuser1@domain.com, Added
+User: testuser3@domain.com, Add to 1 Group
   Group: testgroup1@domain.com, Member: testuser3@domain.com, Added
-User: testuser3@domain.com, Add to 1 Group as OWNER (3/3)
+User: testuser2@domain.com, Add to 1 Group
+  Group: testgroup2@domain.com, Manager: testuser2@domain.com, Added
+User: testuser3@domain.com, Add to 1 Group
   Group: testgroup2@domain.com, Owner: testuser3@domain.com, Added
+
+# Final state
+$ gam csvkmd users UserGroupRole.csv keyfield User print groups
+User,Group,Role,Status,Delivery
+testuser1@domain.com,testgroup1@domain.com,OWNER,ACTIVE,DIGEST
+testuser1@domain.com,testgroup2@domain.com,MANAGER,ACTIVE,DAILY
+testuser1@domain.com,testgroup3@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup4@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser2@domain.com,testgroup1@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser2@domain.com,testgroup2@domain.com,MANAGER,ACTIVE,ALL_MAIL
+testuser3@domain.com,testgroup1@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser3@domain.com,testgroup2@domain.com,OWNER,ACTIVE,NONE
 ```
 
 ## Delete users from groups
@@ -83,17 +111,20 @@ User: testuser1@domain.com, Delete from 4 Groups
 ### Advanced Example
 Use a CSV file to specify users and groups.
 ```
-$ more UserGroupRole.csv
-User,Group,Role
-testuser1@domain.com,testgroup1@domain.com,owner
-testuser1@domain.com,testgroup2@domain.com,manager
-testuser1@domain.com,testgroup3@domain.com,member
-testuser1@domain.com,testgroup4@domain.com,member
-testuser2@domain.com,testgroup1@domain.com,member
-testuser2@domain.com,testgroup2@domain.com,manager
-testuser3@domain.com,testgroup1@domain.com,member
-testuser3@domain.com,testgroup2@domain.com,owner
-$ gam csvkmd users UserGroupRole.csv keyfield User datafield Group delete groups csvdata Group
+# Current state
+$ gam csvkmd users UserGroupRole.csv keyfield User print groups
+User,Group,Role,Status,Delivery
+testuser1@domain.com,testgroup1@domain.com,OWNER,ACTIVE,DIGEST
+testuser1@domain.com,testgroup2@domain.com,MANAGER,ACTIVE,DAILY
+testuser1@domain.com,testgroup3@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup4@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser2@domain.com,testgroup1@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser2@domain.com,testgroup2@domain.com,MANAGER,ACTIVE,ALL_MAIL
+testuser3@domain.com,testgroup1@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser3@domain.com,testgroup2@domain.com,OWNER,ACTIVE,NONE
+
+# Delete users from groups
+$ gam csvkmd users UserGroupRole.csv keyfield User delete groups
 User: testuser1@domain.com, Delete from 4 Groups (1/3)
   Group: testgroup1@domain.com, Member: testuser1@domain.com, Deleted (1/4)
   Group: testgroup2@domain.com, Member: testuser1@domain.com, Deleted (2/4)
@@ -105,6 +136,58 @@ User: testuser2@domain.com, Delete from 2 Groups (2/3)
 User: testuser3@domain.com, Delete from 2 Groups (3/3)
   Group: testgroup1@domain.com, Member: testuser3@domain.com, Deleted (1/2)
   Group: testgroup2@domain.com, Member: testuser3@domain.com, Deleted (2/2)
+
+# Final state
+$ gam csvkmd users UserGroupRole.csv keyfield User print groups
+User,Group,Role,Status,Delivery
+```
+## Update users group roles and delivery settings
+For each user in `<UserTypeEntity>` update their current group role and delivery settings.
+```
+gam <UserTypeEntity> update groups ([<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)+
+```
+### Example
+```
+# Current state
+$ gam csvkmd users UserGroupRole.csv keyfield User print groups
+User,Group,Role,Status,Delivery
+testuser1@domain.com,testgroup1@domain.com,OWNER,ACTIVE,DIGEST
+testuser1@domain.com,testgroup2@domain.com,MANAGER,ACTIVE,DAILY
+testuser1@domain.com,testgroup3@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup4@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser2@domain.com,testgroup1@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser2@domain.com,testgroup2@domain.com,MANAGER,ACTIVE,ALL_MAIL
+testuser3@domain.com,testgroup1@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser3@domain.com,testgroup2@domain.com,OWNER,ACTIVE,NONE
+
+# Desired changes
+$ more UserGroupRoleNew.csv
+User,Group,Role,Status,Delivery
+testuser1@domain.com,testgroup2@domain.com,OWNER,ACTIVE,DIGEST
+testuser2@domain.com,testgroup2@domain.com,MANAGER,ACTIVE,DAILY
+testuser3@domain.com,testgroup2@domain.com,OWNER,ACTIVE,DIGEST
+
+# Update roles/delivery settings
+$ gam redirect stdout - multiprocess csv UserGroupRoleNew.csv gam user ~User update group ~Role ~Delivery ~Group
+Using 3 processes...
+User: testuser2@domain.com, Update to 1 Group
+  Group: testgroup2@domain.com, Manager: testuser2@domain.com, Updated
+User: testuser3@domain.com, Update to 1 Group
+  Group: testgroup2@domain.com, Owner: testuser3@domain.com, Updated
+User: testuser1@domain.com, Update to 1 Group
+  Group: testgroup2@domain.com, Owner: testuser1@domain.com, Updated
+
+# Final state
+$ gam csvkmd users UserGroupRole.csv keyfield User print groups
+User,Group,Role,Status,Delivery
+testuser1@domain.com,testgroup1@domain.com,OWNER,ACTIVE,DIGEST
+testuser1@domain.com,testgroup2@domain.com,OWNER,ACTIVE,DIGEST
+testuser1@domain.com,testgroup3@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup4@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser2@domain.com,testgroup1@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser2@domain.com,testgroup2@domain.com,MANAGER,ACTIVE,DAILY
+testuser3@domain.com,testgroup1@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser3@domain.com,testgroup2@domain.com,OWNER,ACTIVE,DIGEST
 ```
 ## Synchronoze users group membership
 For each user in `<UserTypeEntity>` get their current group membership and do adds and deletes as necessary to match `([<GroupRole>] <GroupEntity>)+`.
@@ -114,14 +197,15 @@ gam <UserTypeEntity> sync group|groups ([<GroupRole>] <GroupEntity>)+
 ```
 ### Basic Example
 ```
-# Current membership                                                                                                                                                                                                                                                                                                           
+# Current state
 $ gam user testuser1@domain.com print groups
 User,Group,Role
-testuser1@domain.com,testgroup2@domain.com,MEMBER
-testuser1@domain.com,testgroup3@domain.com,MEMBER
-testuser1@domain.com,testgroup4@domain.com,MEMBER
-testuser1@domain.com,testgroup5@domain.com,MEMBER
-# Desired membership                                                                                                                                                                                                                                                                                                           
+testuser1@domain.com,testgroup2@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup3@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup4@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup5@domain.com,MEMBER,ACTIVE,ALL_MAIL
+
+# Update membership
 $ gam user testuser1@domain.com sync groups owner testgroup1@domain.com manager testgroup2@domain.com member testgroup3@domain.com,testgroup4@domain.com
 User: testuser1@domain.com, Remove from 1 Group
   Group: testgroup5@domain.com, Member: testuser1@domain.com, Removed
@@ -129,60 +213,97 @@ User: testuser1@domain.com, Add to 1 Group
   Group: testgroup1@domain.com, Owner: testuser1@domain.com, Added
 User: testuser1@domain.com, Update in 1 Group
   Group: testgroup2@domain.com, Manager: testuser1@domain.com, Updated
-# Result                                                                                                                                                                                                                                                                                                                       
+
+# Final state
 $ gam user testuser1@domain.com print groups
 User,Group,Role
-testuser1@domain.com,testgroup1@domain.com,OWNER
-testuser1@domain.com,testgroup2@domain.com,MANAGER
-testuser1@domain.com,testgroup3@domain.com,MEMBER
-testuser1@domain.com,testgroup4@domain.com,MEMBER
+testuser1@domain.com,testgroup1@domain.com,OWNER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup2@domain.com,MANAGER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup3@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup4@domain.com,MEMBER,ACTIVE,ALL_MAIL
 ```
 ### Advanced Example
 ```
-# Current membership
+# Current state
 $ gam csvkmd users UserGroupRole.csv keyfield User print groups
-User,Group,Role
-testuser1@domain.com,testgroup1@domain.com,OWNER
-testuser1@domain.com,testgroup2@domain.com,MANAGER
-testuser1@domain.com,testgroup3@domain.com,MEMBER
-testuser1@domain.com,testgroup4@domain.com,MEMBER
-testuser1@domain.com,testgroup5@domain.com,MEMBER
-testuser2@domain.com,testgroup1@domain.com,MEMBER
-testuser2@domain.com,testgroup2@domain.com,MEMBER
-testuser3@domain.com,testgroup1@domain.com,MEMBER
-# Desired membership
+User,Group,Role,Status,Delivery
+testuser1@domain.com,testgroup1@domain.com,OWNER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup2@domain.com,MANAGER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup3@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup4@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup5@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser2@domain.com,testgroup1@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser2@domain.com,testgroup2@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser3@domain.com,testgroup1@domain.com,MEMBER,ACTIVE,ALL_MAIL
+
+# Desired state
 $ more UserGroupRole.csv
-User,Group,Role
-testuser1@domain.com,testgroup1@domain.com,owner
-testuser1@domain.com,testgroup2@domain.com,manager
-testuser1@domain.com,testgroup3@domain.com,member
-testuser1@domain.com,testgroup4@domain.com,member
-testuser2@domain.com,testgroup1@domain.com,member
-testuser2@domain.com,testgroup2@domain.com,manager
-testuser3@domain.com,testgroup1@domain.com,member
-testuser3@domain.com,testgroup2@domain.com,owner
-# Perform sync
+User,Group,Role,Status,Delivery
+testuser1@domain.com,testgroup1@domain.com,OWNER,ACTIVE,DIGEST
+testuser1@domain.com,testgroup2@domain.com,MANAGER,ACTIVE,DAILY
+testuser1@domain.com,testgroup3@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup4@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser2@domain.com,testgroup1@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser2@domain.com,testgroup2@domain.com,MANAGER,ACTIVE,ALL_MAIL
+testuser3@domain.com,testgroup1@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser3@domain.com,testgroup2@domain.com,OWNER,ACTIVE,NONE
+
+# Update membership
 $ gam csvkmd users UserGroupRole.csv keyfield User subkeyfield Role datafield Group sync groups csvdata Group
 User: testuser1@domain.com, Remove from 1 Group (1/3)
   Group: testgroup5@domain.com, Member: testuser1@domain.com, Removed
-User: testuser2@domain.com, Update in 1 Group (2/3)
+User: testuser2@domain.com, Update to 1 Group (2/3)
   Group: testgroup2@domain.com, Manager: testuser2@domain.com, Updated
 User: testuser3@domain.com, Add to 1 Group (3/3)
   Group: testgroup2@domain.com, Owner: testuser3@domain.com, Added
-# Result
+
+# Intermediate state
 $ gam csvkmd users UserGroupRole.csv keyfield User print groups
-User,Group,Role
-testuser1@domain.com,testgroup1@domain.com,OWNER
-testuser1@domain.com,testgroup2@domain.com,MANAGER
-testuser1@domain.com,testgroup3@domain.com,MEMBER
-testuser1@domain.com,testgroup4@domain.com,MEMBER
-testuser2@domain.com,testgroup1@domain.com,MEMBER
-testuser2@domain.com,testgroup2@domain.com,MANAGER
-testuser3@domain.com,testgroup1@domain.com,MEMBER
-testuser3@domain.com,testgroup2@domain.com,OWNER
+User,Group,Role,Status,Delivery
+testuser1@domain.com,testgroup1@domain.com,OWNER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup2@domain.com,MANAGER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup3@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup4@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser2@domain.com,testgroup1@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser2@domain.com,testgroup2@domain.com,MANAGER,ACTIVE,ALL_MAIL
+testuser3@domain.com,testgroup1@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser3@domain.com,testgroup2@domain.com,OWNER,ACTIVE,ALL_MAIL
+
+# Update roles/delivery settings
+$ gam redirect stdout - multiprocess csv UserGroupRole.csv gam user ~User update group ~Role ~Delivery ~Group
+Using 5 processes...
+User: testuser2@domain.com, Update to 1 Group
+  Group: testgroup1@domain.com, Member: testuser2@domain.com, Updated
+User: testuser1@domain.com, Update to 1 Group
+  Group: testgroup4@domain.com, Member: testuser1@domain.com, Updated
+User: testuser1@domain.com, Update to 1 Group
+  Group: testgroup3@domain.com, Member: testuser1@domain.com, Updated
+User: testuser1@domain.com, Update to 1 Group
+  Group: testgroup2@domain.com, Manager: testuser1@domain.com, Updated
+User: testuser1@domain.com, Update to 1 Group
+  Group: testgroup1@domain.com, Owner: testuser1@domain.com, Updated
+User: testuser3@domain.com, Update to 1 Group
+  Group: testgroup1@domain.com, Member: testuser3@domain.com, Updated
+User: testuser2@domain.com, Update to 1 Group
+  Group: testgroup2@domain.com, Manager: testuser2@domain.com, Updated
+User: testuser3@domain.com, Update to 1 Group
+  Group: testgroup2@domain.com, Owner: testuser3@domain.com, Updated
+
+# Final state
+$ gam csvkmd users UserGroupRole.csv keyfield User print groups
+User,Group,Role,Status,Delivery
+testuser1@domain.com,testgroup1@domain.com,OWNER,ACTIVE,DIGEST
+testuser1@domain.com,testgroup2@domain.com,MANAGER,ACTIVE,DAILY
+testuser1@domain.com,testgroup3@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup4@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser2@domain.com,testgroup1@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser2@domain.com,testgroup2@domain.com,MANAGER,ACTIVE,ALL_MAIL
+testuser3@domain.com,testgroup1@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser3@domain.com,testgroup2@domain.com,OWNER,ACTIVE,NONE
+
 ```
 ## Display users group membership
-It takes one API call to get the list of groups to which a user belongs and one API call per group to get the user's role.
+It takes one API call to get the list of groups to which a user belongs and one API call per group to get the user's role and delivery settings.
 
 Display data as an indented list.
 ```
@@ -198,41 +319,31 @@ By default, all groups to which a member belongs are displayed, these options al
 
 ### Examples
 ```
-$ gam users testuser1,testuser2 show groups
-User: testuser1@domain.com, Show maximum of 6 Groups (1/2)
-  Group: testgroup1@domain.com, Role: OWNER (1/6)
-  Group: testgroup2@domain.com, Role: MEMBER (2/6)
-  Group: testgroup3@domain.com, Role: MEMBER (3/6)
-  Group: testgroup@domain.net, Role: MEMBER (4/6)
-  Group: testgroup@domain.com, Role: MEMBER (5/6)
-  Group: testnet@domain.net, Role: MEMBER (6/6)
-User: testuser2@domain.com, Show maximum of 3 Groups (2/2)
-  Group: testgroup2@domain.com, Role: OWNER (1/3)
-  Group: testgroup3@domain.com, Role: MEMBER (2/3)
-  Group: testgroup@domain.com, Role: MEMBER (3/3)
+$ gam user testuser1@domain.com show groups
+User: testuser1@domain.com, Show 4 Groups
+  Group: testgroup1@domain.com, Role: OWNER, Status: ACTIVE, Delivery: DIGEST (1/4)
+  Group: testgroup2@domain.com, Role: MANAGER, Status: ACTIVE, Delivery: DAILY (2/4)
+  Group: testgroup3@domain.com, Role: MEMBER, Status: ACTIVE, Delivery: ALL_MAIL (3/4)
+  Group: testgroup4@domain.com, Role: MEMBER, Status: ACTIVE, Delivery: ALL_MAIL (4/4)
 
-$ gam users testuser1,testuser2 print groups
-User,Group,Role
-testuser1@domain.com,testgroup1@domain.com,OWNER
-testuser1@domain.com,testgroup2@domain.com,MEMBER
-testuser1@domain.com,testgroup3@domain.com,MEMBER
-testuser1@domain.com,testgroup@domain.net,MEMBER
-testuser1@domain.com,testgroup@domain.com,MEMBER
-testuser1@domain.com,testnet@domain.net,MEMBER
-testuser2@domain.com,testgroup2@domain.com,OWNER
-testuser2@domain.com,testgroup3@domain.com,MEMBER
-testuser2@domain.com,testgroup@domain.com,MEMBER
+$ gam user testuser1@domain.com print groups
+User,Group,Role,Status,Delivery
+testuser1@domain.com,testgroup1@domain.com,OWNER,ACTIVE,DIGEST
+testuser1@domain.com,testgroup2@domain.com,MANAGER,ACTIVE,DAILY
+testuser1@domain.com,testgroup3@domain.com,MEMBER,ACTIVE,ALL_MAIL
+testuser1@domain.com,testgroup4@domain.com,MEMBER,ACTIVE,ALL_MAIL
 
-$ gam users testuser1,testuser2 show groups roles owner
-User: testuser1@domain.com, Show maximum of 6 Groups (1/2)
-  Group: testgroup1@domain.com, Role: OWNER (1/6)
-User: testuser2@domain.com, Show maximum of 3 Groups (2/2)
-  Group: testgroup2@domain.com, Role: OWNER (1/3)
+$ gam csvkmd users UserGroupRole.csv keyfield User show groups role owner
+User: testuser1@domain.com, Show maximum of 4 Groups (1/3)
+  Group: testgroup1@domain.com, Role: OWNER, Status: ACTIVE, Delivery: DIGEST (1/4)
+User: testuser2@domain.com, Show maximum of 2 Groups (2/3)
+User: testuser3@domain.com, Show maximum of 2 Groups (3/3)
+  Group: testgroup2@domain.com, Role: OWNER, Status: ACTIVE, Delivery: NONE (2/2)
 
-$ gam users testuser1,testuser2 print groups roles owner
-User,Group,Role
-testuser1@domain.com,testgroup1@domain.com,OWNER
-testuser2@domain.com,testgroup2@domain.com,OWNER
+$ gam csvkmd users UserGroupRole.csv keyfield User print groups role owner
+User,Group,Role,Status,Delivery
+testuser1@domain.com,testgroup1@domain.com,OWNER,ACTIVE,DIGEST
+testuser3@domain.com,testgroup2@domain.com,OWNER,ACTIVE,NONE
 
 $ gam users testuser1,testuser2 show groups domain domain.net
 User: testuser1@domain.com, Show maximum of 2 Groups (1/2)

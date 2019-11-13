@@ -187,6 +187,12 @@
 <CourseWorkState> ::= draft|published|deleted
 <CrOSID> ::= <String>
 <CustomerID> ::= <String>
+<DeliverySetting> ::=
+        allmail|
+        abridged|daily|
+        digest|
+        disabled|
+        none|nomail
 <DomainAlias> ::= <String>
 <DomainName> ::= <String>(.<String>)+
 <DriveFileACLRole> ::=
