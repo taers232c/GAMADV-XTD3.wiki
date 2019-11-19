@@ -36,8 +36,43 @@
 <MatterState> ::= open|closed|deleted
 <MatterStateList> ::= "<MatterState>(,<MatterState>)*"
 
-<QueryVaultCorpus> ::= <String> See: https://developers.google.com/vault/reference/rest/v1/matters.holds#CorpusQuery
+<QueryVaultCorpus> ::= <String>
+        See: https://developers.google.com/vault/reference/rest/v1/matters.holds#CorpusQuery
 
+<VaultExportFieldName> ::=
+        cloudstoragesink|
+        createtime|
+        exportoptions|
+        id|
+        matterid|
+        name|
+        query|
+        requester|
+        requester.displayname|
+        requester.email|
+        stats|
+        stats.exportedArtifactCount|
+        stats.sizeinbytes|
+        stats.totalartifactcount|
+        status
+<VaultExportFieldNameList> ::= "<VaultExportFieldName>(,<VaultExportFieldName>)*"
+
+<VaultHoldFieldName> ::=
+        accounts|
+        accounts.acountid|
+	accounts.email|
+        accounts.firstname|
+        accounts.holdtime|
+        accounts.lastname|
+        corpus|
+        holdid|
+        name|
+        orgunit|
+        orgunit.holdtime|
+        orgunit.orgunitid|
+        query|
+        updatetime
+<VaultHoldFieldNameList> ::= "<VaultHoldFieldName>(,<VaultHoldFieldName>)*"
 ```
 You specify matters, exports and holds by ID (`<UniqueID>`) or name (`<String>`). The API requires an ID, so if you specify a name,
 GAM has to make additional API calls to convert the name to an ID.
@@ -73,11 +108,13 @@ Vault Matters can be in one of three states: `OPEN`, `CLOSED` and `DELETED`. The
 
 ## Display Vault Matters
 ```
-gam info vaultmatter|matter <MatterItem>
-
+gam info vaultmatter|matter <MatterItem> [basic|full]
 gam print vaultmatters|matters [todrive <ToDriveAttributes>*] [basic|full] [matterstate <MatterStateList>]
 gam show vaultmatters|matters [basic|full] [matterstate <MatterStateList>]
 ```
+* `basic` - Display `matterId`, `name`, `description` and `state` fields.
+* `full` - Display `matterpermissions` in addition to `basic` fields; this is the default.
+
 For `show` and `print`, all matters are displayed by default; use `matterstate <MatterStateList>` to display matters filtered by state.
 
 ## Create Vault Exports
@@ -182,11 +219,15 @@ This will only be successful if there is one main Zip file in the export.
 ## Display Vault Exports
 ```
 gam info vaultexport|export <ExportItem> matter <MatterItem>
+        [fields <VaultExportFieldNameList>] [shownames]
 gam info vaultexport|export <MatterItem> <ExportItem>
+        [fields <VaultExportFieldNameList>] [shownames]
 gam print vaultexports|exports [todrive <ToDriveAttributes>*]
-        [matters <MatterItemList>] [exportstatus <ExportStatusList>] [shownames]
+        [matters <MatterItemList>] [exportstatus <ExportStatusList>]
+        [fields <VaultExportFieldNameList>] [shownames]
 gam show vaultexports|exports
-        [matters <MatterItemList>] [exportstatus <ExportStatusList>] [shownames]
+        [matters <MatterItemList>] [exportstatus <ExportStatusList>]
+        [fields <VaultExportFieldNameList>] [shownames]
 ```
 For `show` and `print`, exports for all matters are displayed by default; use `matter|matters <MatterItemList>` to display exports for a specific set of matters.
 
@@ -277,10 +318,14 @@ The types of email addresses in `<EmailItemList>` is determined by the value of 
 
 ## Display Vault Holds
 ```
-gam info vaulthold|hold <HoldItem> matter <MatterItem> [shownames]
-gam info vaulthold|hold <MatterItem> <HoldItem> [shownames]
-gam print vaultholds|holds [todrive <ToDriveAttribute>*] [matter|matters <MatterItemList>] [shownames]
-gam show vaultholds|holds [matter|matters <MatterItemList>] [shownames]
+gam info vaulthold|hold <HoldItem> matter <MatterItem>
+        [fields <VaultHoldFieldNameList>] [shownames]
+gam info vaulthold|hold <MatterItem> <HoldItem>
+        [fields <VaultHoldFieldNameList>] [shownames]
+gam print vaultholds|holds [todrive <ToDriveAttributes>*] [matters <MatterItemList>]
+        [fields <VaultHoldFieldNameList>] [shownames]
+gam show vaultholds|holds [matters <MatterItemList>]
+        [fields <VaultHoldFieldNameList>] [shownames]
 ```
 Vault holds can only be displayed in `OPEN` matters.
 
