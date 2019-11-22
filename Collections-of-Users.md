@@ -177,8 +177,14 @@ See https://developers.google.com/admin-sdk/directory/v1/guides/search-users
 
 See https://developers.google.com/admin-sdk/directory/v1/guides/search-users
 
-`<QueryUserList>` may require special quoting based on whether the queries contain spaces, commas or single quotes
+`<QueryUserList>` may require special quoting based on whether the queries contain spaces, commas or single quotes.
 
+* Surround `<QueryUserList>` with " "
+* Surround each query with \" \", separate the queries with commas.
+
+```
+queries "\"orgUnitPath='/Path/To/OU 1' isSuspended=False\",\"orgUnitPath='/Path/To/OU 2' isSuspended=False\",\"orgUnitPath='/Path/To/OU 3' isSuspended=False\""
+```
 Note that the results are all users who match one or more of the queries. In other words this is "OR" logic, and you get the union of all matching results.
 
 For quoting rules, see: [List Items](List-Items)
@@ -322,8 +328,8 @@ You want to print the membership of a collection of parent groups at your school
 Example 1, CSV File Group.csv, exactly the data you want, `keypattern` and `keyvalue` are not required.
 ```
 Group
-2017-parents@domain.com
-2018-parents@domain.com
+2020-parents@domain.com
+2021-parents@domain.com
 ...
 ```
 For each row, the value from the Group column is used as the group name.
@@ -333,8 +339,8 @@ For each row, the value from the Group column is used as the group name.
 Example 2, CSV File GradYear.csv, you have to convert GradYear to group name `GradYear-parents@domain.com`, `keyvalue` is required.
 ```
 GradYear
-2017
-2018
+2020
+2021
 ...
 ```
 For each row, the value from the GradYear column replaces the keyField name in the `keyvalue` argument and that value is used as the group name.
@@ -344,8 +350,8 @@ For each row, the value from the GradYear column replaces the keyField name in t
 Example 3, CSV File GradYear.csv, you have to convert GradYear to group name `LastTwoDigitsOfGradYear-parents@domain.com`, `keypattern` and `keyvalue` are required.
 ```
 GradYear
-2017
-2018
+2020
+2021
 ...
 ```
 For each row, the value from the GradYear column is matched against the `keypattern` and the matched segments are substituted into the `keyvalue` argument and that value is used as the group name.
@@ -364,4 +370,4 @@ Example 2, print users in the sales org, marketing org, or have a title of manag
 
 Example 3, print users in either of two Org Units that contain spaces in their names.
 
-`gam queries "'/Students/Middle School/2018','/Students/Middle School/2019'" print users allfields`
+`gam queries "'/Students/Middle School/2021','/Students/Middle School/2019'" print users allfields`
