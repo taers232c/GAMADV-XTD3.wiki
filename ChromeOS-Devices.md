@@ -2,6 +2,7 @@
 
 - [ChromeOS Devices](#chromeos-devices)
   - [API documentation](#api-documentation)
+  - [Collections of ChromeOS Devices](Collections-of-ChromeOS-Devices)
   - [Definitions](#definitions)
   - [Manage ChromeOS devices](#manage-chromeos-devices)
     - [Example: Move CrOS devices from one OU to another](#example-move-cros-devices-from-one-ou-to-another)
