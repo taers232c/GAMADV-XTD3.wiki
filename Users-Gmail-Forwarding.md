@@ -7,6 +7,7 @@
 - [Display forwarding addresses](#display-forwarding-addresses)
 - [Manage forwarding](#manage-forwarding)
 - [Display forwarding](#display-forwarding)
+- [Examples](#examples)
 
 ## API documentation
 * https://developers.google.com/gmail/api/v1/reference/users/settings/forwardingAddresses
@@ -50,10 +51,17 @@ gam <UserTypeEntity> print forward|forwards [enabledonly] [todrive <ToDriveAttri
 * `enabledonly` - Do not display users with forwarding disabled.
 
 ## Examples
-Here's an example of how to get a list of all users with forwarding enabled and send that list to a Google Sheet, and to use multiprocessing to speed it up a little. Limiting the number of parallel threads to 5 to not be rate-limited by the API.
 
-`gam config auto_batch_min 1 num_threads 5 redirect csv ./forwards.csv multiprocess all users print forwards enabledonly todrive`
+This will show all active forwards to user@domain.com.
+`gam config auto_batch_min 1 csv_output_row_filter "forwardTo:regex:user@domain.com" num_threads 5 redirect csv ./UserActiveForwards.csv multiprocess all users print forwards enabledonly`
 
-Here's an example of getting the same type of list but instead based of a list of staff OUs, where the header in the local file StaffOUs.csv is OU.
+This will show all possible forwards to user@domain.com.
+`gam config auto_batch_min 1 csv_output_row_filter "forwardingEmail:regex:user@domain.com" num_threads 5 redirect csv ./UserPossibleForwards.csv multiprocess all users print forwardingaddresses`
+
+Get a list of all users with forwarding enabled and send that list to a Google Sheet, and use multiprocessing to speed it up a little. Limiting the number of parallel threads to 5 to not be rate-limited by the API.
+
+`gam config auto_batch_min 1 num_threads 5 redirect csv ./AllForwards.csv multiprocess all users print forwards enabledonly todrive`
+
+Get the same type of list but instead based on a list of staff OUs, where the header in the local file StaffOUs.csv is OU.
 
 `gam config auto_batch_min 1 num_threads 5 redirect csv ./StaffForwards.csv multiprocess csvdatafile ous_ns StaffOUs.csv:OU print forwards enabledonly todrive`
