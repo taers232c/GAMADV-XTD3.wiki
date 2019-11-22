@@ -99,6 +99,15 @@ See https://support.google.com/chrome/a/answer/1698333
 
 See https://support.google.com/chrome/a/answer/1698333
 
+`<QueryCrOSList>` may require special quoting based on whether the queries contain spaces, commas or single quotes.
+
+* Surround `<QueryCrOSList>` with " "
+* Surround each query with \" \", separate the queries with commas.
+
+```
+queries "\"orgUnitPath='/Path/To/OU 1'\",\"orgUnitPath='/Path/To/OU 2'\",\"orgUnitPath='/Path/To/OU 3'\""
+```
+
 ### Chrome OS deviceIds in a flat file/Google Doc
 * `crosfile (<FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>])`
     * `<FileName>` - A flat file containing a single ChromeOS deviceId per row
@@ -185,8 +194,8 @@ You want to print information about ChromeOS devices at your school from Org Uni
 Example 1, CSV File OrgUnit.csv, exactly the data you want, `keypattern` and `keyvalue` are not required.
 ```
 OrgUnit
-/Students/2017
-/Students/2018
+/Students/2020
+/Students/2021
 ...
 ```
 For each row, the value from the OrgUnit column is used as the Org Unit  name.
@@ -196,8 +205,8 @@ For each row, the value from the OrgUnit column is used as the Org Unit  name.
 Example 2, CSV File GradYear.csv, you have to convert GradYear to Org Unit name `/Students/GradYear`, `keyvalue` is required.
 ```
 GradYear
-2017
-2018
+2020
+2021
 ...
 ```
 For each row, the value from the GradYear column replaces the keyField name in the `keyvalue` argument and that value is used as the Org Unit name.
@@ -207,8 +216,8 @@ For each row, the value from the GradYear column replaces the keyField name in t
 Example 3, CSV File GradYear.csv, you have to convert GradYear to Org Unit name `/Students/LastTwoDigitsOfGradYear`, `keypattern` and `keyvalue` are required.
 ```
 GradYear
-2017
-2018
+2020
+2021
 ...
 ```
 For each row, the value from the GradYear column is matched against the `keypattern` and the matched segments are substituted into the `keyvalue` argument and that value is used as the Org Unit name.
@@ -223,4 +232,4 @@ Example 1, print information about all ChromeOS devices with a serial number tha
 
 Example 2, print information about all ChromeOS devices in two Org Units that contain spaces in their names.
 
-`gam cros_ous "'/Students/Middle School/2018','/Students/Middle School/2019'" print cros allfields nolists`
+`gam cros_ous "'/Students/Middle School/2021','/Students/Middle School/2019'" print cros allfields nolists`
