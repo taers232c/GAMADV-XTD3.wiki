@@ -2,7 +2,6 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
 - [CrOS Type Entity](#cros-type-entity)
-- [Special quoting required](#special-quoting-required)
 - [Examples using CSV files](#examples-using-csv-files)
 - [Examples using multiple queries or Org Units](#examples-using-multiple-queries-or-org-units)
 
