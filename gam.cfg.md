@@ -14,7 +14,7 @@ In the following discussion, these names will be used to refer to directories:
 * OldGamPath: Location of previous version of gam.py or gam.exe
 * GamPath: Location of new version of gam.py or gam.exe
 * GamCfgDir: Location of gam.cfg
-* GamConfigDir: Location of client_secrets.json, oauth2.txt, oauth2service.json, extra_args.txt
+* GamConfigDir: Location of client_secrets.json, oauth2.txt, oauth2service.json and extra_args.txt
 * GamCacheDir: Google API cache files
 * GamDriveDir: Files downloaded with gam user <User> get drivefile <DriveFileID> when targetfolder <FilePath> is not specified
 
@@ -100,8 +100,8 @@ client_secrets_json
         Default: GamConfigDir/client_secrets.json
         Environment variable: CLIENTSECRETS
 config_dir
-        GAM config directory containing client_secrets.json, oauth2.txt, oauth2service.json,
-        extra_args.txt
+        GAM config directory containing client_secrets.json, oauth2.txt, oauth2service.json
+        and extra_args.txt
         Default: ~/.gam
         Environment variable: GAMUSERCONFIGDIR
 contact_max_results
@@ -480,20 +480,15 @@ redirect stderr <FileName> [append]
         GAM output to stderr will be written to <FileName>
 ```
 Here is a sample multiple domain/client example.
-You have five clients: main, foo, goo, shared1 and shared2; 90% of your work is with client main.
+You have three clients: main, foo and goo; 90% of your work is with client main.
 
 * Clients main, foo and goo have distinct oauth2service.json and client_secrets.json files.
-* Clients shared1 and shared2 have shared oauth2service.json and client_secrets.json files.
-* All clients have distinct oauth2.txt files.
-* The files for foo, and goo are in sub-directories.
-* The files shared1 and shared2 have prefixes to indicate the client; the main files do not have prefixes.
+* The files for foo and goo are in sub-directories.
 * All files are in OldGamPath. You have been using the environment variables CLIENTSECRETS, OAUTHFILE and OAUTHSERVICEFILE
 to specify the client on which to operate. You have:
     - client_secrets.json, oauth2.txt, oauth2service.json
     - foo/ient_secrets.json, foo/oauth2.txt, foo/oauth2service.json
     - goo/client_secrets.json, goo/oauth2.txt, goo/oauth2service.json
-    - shared_client_secrets.json, shared_oauth2service.json
-    - shared1_oauth2.txt, shared2_oauth2.txt
 
 client_secrets.json, oauth2.txt, oauth2service.json, extra_args.txt were copied to their new location
 when you initially executed the command: gam select default verify
@@ -581,20 +576,6 @@ config_dir = foo
 domain = goo.com
 customer_id = 2222222222
 config_dir = goo
-
-[shared1]
-domain = shared1.org
-customer_id = 3333333333
-oauth2service_json = shared_oauth2service.json
-client_secrets_json = shared_client_secrets.json
-oauth2_txt = shared1_oauth2.txt
-
-[shared2]
-domain = shared2.org
-customer_id = 4444444444
-oauth2service_json = shared_oauth2service.json
-client_secrets_json = shared_client_secrets.json
-oauth2_txt = shared2_oauth2.txt
 ```
 To get information about your main client, don't select a section.
 ```
@@ -609,8 +590,8 @@ $gam select foo info domain
 Google Apps Domain: foo.com
 Customer ID: 1111111111
 ...
-$gam select shared2 info domain
-Google Apps Domain: shared2.org
+$gam select goo info domain
+Google Apps Domain: goo.org
 Customer ID: 4444444444
 ...
 ```
@@ -669,8 +650,6 @@ Section,AdminUser
 default,admin
 foo,fooadmin
 goo,gooadmin
-shared1,admin1
-shared2,admin2
 ```
 For each of the domains, you want to get user information about the domain administrator.
 ```
@@ -716,28 +695,26 @@ Suppose you have the following CSV file, InfoDomains.csv:
 Section,Domain,AdminUser
 foo,foo.com,googleadmin
 goo,goo.com,admin
-shared1,shared1.org,admin1
-shared2,shared2.org,admin2
 ```
 For each of the domains, you want to get user information about the domain administrator. GAM writes this information
 to stdout, so you'll redirect stdout. In the first case, you want all of the output in a single file so stdout is
-redirected to a file before the loop command.
+redirected to a file before the csv command.
 ```
-$gam redirect stdout InfoDomainAdmins.lst append loop InfoDomains.csv gam select ~Section info user "~AdminUser" nolicenses
+$gam redirect stdout InfoDomainAdmins.lst multiprocess csv InfoDomains.csv gam select ~Section info user "~AdminUser" nolicenses
 ```
 In the second case, you want the output for each domain administrator in a separate file so stdout is redirected after
-the loop command.
+the csv command.
 ```
-$gam loop InfoDomains.csv select ~Section redirect stdout Info-~~Domain~~-Admin.lst info user "~AdminUser" nolicenses
+$gam csv InfoDomains.csv select ~Section redirect stdout Info-~~Domain~~-Admin.lst info user "~AdminUser" nolicenses
 ```
 For each of the domains, you also want to list the Google Drive files for the domain administrator. GAM writes this information
 to a csv file, so you'll redirect csv output. In the first case, you want all of the output in a single file so csv output is
-redirected to a file before the loop command.
+redirected to a file before the csv command.
 ```
-$gam redirect csv FilesDomainAdmins.csv append loop InfoDomains.csv gam select ~Section user "~AdminUser" show filelist id
+$gam redirect csv FilesDomainAdmins.csv multiprocess csv  InfoDomains.csv gam select ~Section user "~AdminUser" show filelist id
 ```
 In the second case, you want the output for each domain administrator in a separate file so csv output is redirected after
-the loop command.
+the csv command.
 ```
-$gam loop InfoDomains.csv select ~Section redirect csv Files-~~Domain~~-Admin.csv user "~AdminUser" show filelist id
+$gam csv InfoDomains.csv select ~Section redirect csv Files-~~Domain~~-Admin.csv user "~AdminUser" show filelist id
 ```

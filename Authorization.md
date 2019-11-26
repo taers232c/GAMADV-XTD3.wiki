@@ -6,6 +6,7 @@
 - [Notes](#notes)
 - [Create a new project for GAM authorization](#create-a-new-project-for-gam-authorization)
 - [Use an existing project for GAM authorization](#use-an-existing-project-for-gam-authorization)
+- [Add additional Service Accounts to a project](#add-additional-service-accounts-to-a-project)
 - [Update an existing project for GAM authorization](#update-an-existing-project-for-gam-authorization)
 - [Delete an existing project for GAM authorization](#delete-an-existing-project-for-gam-authorization)
 - [Display projects](#display-projects)
@@ -15,7 +16,9 @@
 - [Verify GAM Client credentials](#verify-gam-client-credentials)
 - [Export GAM Client credentials](#export-gam-client-credentials)
 - [Import GAM Client credentials](#import-gam-client-credentials)
-- [Manage GAM Service Account access](#manage-gam-service-account-access)
+- [Full GAM Service Account access](#full-gam-service-account-access)
+- [Selective GAM Service Account access](#selective-gam-service-account-access)
+- [Configure Limited Access](#configure-limited-access)
 
 ## Introduction
 GAM requires authorization to perform tasks on your domain; the tasks break down into two categories.
@@ -27,12 +30,15 @@ Important!!! If you are upgrading from a GAM version before 4.85.00, see: [Updat
 ## API documentation
 * https://cloud.google.com/resource-manager/reference/rest/v1/projects/create
 * https://cloud.google.com/resource-manager/reference/rest/v1/projects/list
+* https://developers.google.com/gmail/api/auth/scopes
 
 ## Definitions
 ```
 <APIScopeURL> ::= <String>
 <APIScopeURLList> ::= "<APIScopeURL>(,<APIScopeURL>)*"
 <ProjectID> ::= <String>
+        Must match this Python Regular Expression: [a-z][a-z0-9-]{4,28}[a-z0-9]
+<ServiceAccountName> ::= <String>
         Must match this Python Regular Expression: [a-z][a-z0-9-]{4,28}[a-z0-9]
 ```
 ## Notes
@@ -70,6 +76,22 @@ gam use project [<EmailAddress>] [<ProjectID>]
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
 * `<ProjectID>` - A Google API project ID; if omitted, you will be prompted for the project ID
 
+## Add additional Service Accounts to a project
+You can add additional service accounts to a project and assign it specific access scopes. This command
+creates a new oauth2service.json file; it will not overwrite an existing file so you must rename the existing
+file or define a new section in `gam.cfg` that refrences a different `oauth2service_json` or `config_dir`.
+```
+gam addsvcacct project [<EmailAddress>] [gam|<ProjectID>|(filter <String>)]
+        name <ServiceAccountName> [displayname <String>]
+```
+By default, the service account will be added to the project project referenced in oauth2.txt; use these options to select other projects.
+* `gam` - Update projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`
+* `<ProjectID>` - A Google API project ID
+* `filter <String>` - A filter to select projects accessible by the administrator; see the API documentation
+
+After adding an additional service account, you can select specific access scopes for it.
+[Selective GAM Service Account access](#selective-gam-service-account-access)
+
 ## Update an existing project for GAM authorization
 This command is used when GAM has added new capabilities that require additional APIs to be added to your project.
 ```
@@ -77,7 +99,7 @@ gam update project [<EmailAddress>] [gam|<ProjectID>|(filter <String>)]
 ```
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
 
-By default, the project referenced in oauth2.txt will be updates; use these options to select other projects.
+By default, the project referenced in oauth2.txt will be updated; use these options to select other projects.
 * `gam` - Update projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`
 * `<ProjectID>` - A Google API project ID
 * `filter <String>` - A filter to select projects accessible by the administrator; see the API documentation
@@ -198,39 +220,174 @@ GAM can import oauth2.txt files generated with the `gam oauth export` command.
 ```
 gam oauth|oauth2 import <FileName>
 ```
-## Manage GAM Service Account access
+## Full GAM Service Account access
 
 Verify that the Service Account credentials have been authorized. If they have not, you will be given instructions
 as to how to perform the authorization.
 By default, the following scopes are verified:
 ```
-https://mail.google.com/
-https://sites.google.com/feeds
-https://www.google.com/m8/feeds
-https://www.googleapis.com/auth/activity
-https://www.googleapis.com/auth/apps.alerts
-https://www.googleapis.com/auth/calendar
-https://www.googleapis.com/auth/classroom.announcements
-https://www.googleapis.com/auth/classroom.coursework.students
-https://www.googleapis.com/auth/classroom.rosters
-https://www.googleapis.com/auth/classroom.topics
-https://www.googleapis.com/auth/contacts
-https://www.googleapis.com/auth/drive
-https://www.googleapis.com/auth/drive.activity
-https://www.googleapis.com/auth/gmail.modify
-https://www.googleapis.com/auth/gmail.settings.basic
-https://www.googleapis.com/auth/gmail.settings.sharing
-https://www.googleapis.com/auth/spreadsheets
+https://mail.google.com/,
+https://sites.google.com/feeds,
+https://www.google.com/m8/feeds,
+https://www.googleapis.com/auth/apps.alerts,
+https://www.googleapis.com/auth/calendar,
+https://www.googleapis.com/auth/classroom.announcements,
+https://www.googleapis.com/auth/classroom.coursework.students,
+https://www.googleapis.com/auth/classroom.rosters,
+https://www.googleapis.com/auth/classroom.topics,
+https://www.googleapis.com/auth/cloudprint,
+https://www.googleapis.com/auth/contacts,
+https://www.googleapis.com/auth/drive,
+https://www.googleapis.com/auth/drive.activity,
+https://www.googleapis.com/auth/gmail.modify,
+https://www.googleapis.com/auth/gmail.readonly,
+https://www.googleapis.com/auth/gmail.settings.basic,
+https://www.googleapis.com/auth/gmail.settings.sharing,
+https://www.googleapis.com/auth/spreadsheets,
+https://www.googleapis.com/auth/userinfo.email
 ```
 This scope is verified when `user_service_account_access_only = true` in `gam.cfg`.
 ```
 https://www.googleapis.com/auth/apps.groups.migration
 ```
-
+Verify/enable service account access for the default list of scopes.
 ```
 gam user <EmailAddress> check serviceaccount (scope|scopes <APIScopeURLList>)*
 ```
 * `<EmailAddress>` - A non-G Suite administrator.
-* `scopes <APIScopeURLList>` - Verify/enable service account access for a set of specific scopes rather than the full
-set of scopes that GAM is capable of using.
+* `scopes <APIScopeURLList>` - Verify/enable service account access for a set of specific scopes rather than the
+default list.
 
+## Selective GAM Service Account access
+
+Verify/enable service account access for a selected list of scopes rather than the default list.
+```
+gam user <EmailAddress> update serviceaccount
+```
+* `<EmailAddress>` - A non-G Suite administrator.
+
+## Configure Limited Access
+You can configure GAM to allow users limited access to your domain via GAM.
+You can limit both client and service account access.
+You can repeat these steps if you want to configure multiple limited users;
+substitute a unique value for `limited` in each of the steps.
+
+On your computer, perform these initial steps:
+
+Make a subdirectory `limited` under the directory specified in `gam.cfg config_dir`
+
+Create a new section at the end of your `gam.cfg` file.
+```
+[limited]
+config_dir = limited
+```
+Copy `client_secrets.json` to the `limited` subdirectory
+
+Select the `limited` section
+```
+gam select limited save
+```
+
+### Limited Client Access
+Perform these steps to allow limited client access:
+
+Configure `todrive` to allow uploading of files to the limited user's Google Drive.
+```
+gam config todrive_user limited@domain.com save
+```
+If you are not going to allow the limited user any service account access,
+perform the following command so that the user can upload files with `todrive` using client access.
+```
+gam config todrive_clientaccess true save
+```
+
+Authorize the desired client access scopes; this will create `oauth2.txt`.
+Login as a Google super admin not as the limited user.
+
+```
+gam oauth create
+```
+
+### No Client Access
+Perform these steps to allow no client access:
+
+Configure `todrive` to allow uploading of files to the limited user's Google Drive.
+```
+gam config todrive_user limited@domain.com todrive_clientaccess false save
+```
+
+Configure for service account access only.
+```
+gam config user_service_account_access_only true save
+```
+
+Make a `oauth2.txt` file in the 'limited` subdirectory with a single line as follows:
+```
+{"file_version": 2, "credentials": {"gam": ""}}
+```
+This will prevent the limited user from having any client access.
+
+### Limited Service Account Access
+Perform these steps:
+
+Create a a new service account in your project that will be used for the limited user;
+this will create `outh2service.json`.
+```
+gam addsvcacct project name "gam-limited"
+```
+
+Authorize the  desired scopes; this will update `oauth2service.json` with the list of authorized scopes.
+Follow the directions to authorize the scopes; remember, you will login to the Admin console as a current
+Google administrator.
+```
+gam user limited@domain.com update serviceaccount
+```
+If you disable a scope that was previously enabled, all of the remaining scopes will pass.
+However, you should still go to the Admin console and update the client so that only the scopes
+you've enabled are authorized.
+
+### No Service Account Access
+Perform these steps:
+
+Make a `oauth2service.json` file in the 'limited` subdirectory with a single line as follows:
+```
+{}
+```
+
+### Test Client and Service Account access on your computer
+
+Issue various Gam commands to verify that the limited user has only the desired access.
+Repeat previous steps as required. Once testing is complete, perform the following step
+to prevent the limited user from creating/updating `oauth2.txt`.
+
+Edit the `client_secrets.json` file in the 'limited` subdirectory to have a single line as follows:
+```
+{}
+```
+
+### Install GAM on the limited user's computer
+Install GAM on the limited user's computer; it can be a different OS than your computer;
+if asked by the installer, indicate:
+* that you do not want to set up a project
+* that you are performing an update
+
+Build the GAM configuration directory; this can be different than on your computer;
+make a subdirectory `limited` under that directory.
+Set the GAMCFGDIR environment variable to point to the GAM configuration directory.
+
+Copy `gam.cfg` from your computer to the GAM configuration directory on the limited user's computer.
+Edit `gam.cfg` and remove any sections other than `[DEFAULT]` and `[limited]`.
+
+Copy `client_secrets.json`, `oauth2.txt` and `oauth2service.json` from the `limited` subdirectory on your computer to the 'limited` subdirectory on the limited user's computer.
+
+### Test Client and Service Account access on the con-administrator computer
+
+Issue various Gam commands to verify that the limited user has only the desired access.
+If you need to make changes, make them on your computer and then re-copy `client_secrets.json`, `oauth2.txt` and `oauth2service.json` to the limited user's computer.
+
+### Unselect `limited` section on your computer.
+Once you have finished setting up authorizations for the limited user, you need to reset your `gam.cfg` to point to your default section or another section.
+```
+gam select default save
+gam select <Section> save
+```
