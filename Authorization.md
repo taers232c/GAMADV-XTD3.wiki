@@ -376,7 +376,13 @@ make a subdirectory `limited` under that directory.
 Set the GAMCFGDIR environment variable to point to the GAM configuration directory.
 
 Copy `gam.cfg` from your computer to the GAM configuration directory on the limited user's computer.
-Edit `gam.cfg` and remove any sections other than `[DEFAULT]` and `[limited]`.
+Edit `gam.cfg` 
+* Remove any sections other than `[DEFAULT]` and `[limited]`
+* If the GAM configuration directory on the limited users computer is different than that on yours, update these values in the [DEFAULT] section:
+    * cache_dir
+    * config_dir
+* You may also want to update the GAM downloads directory:
+    * drive_dir
 
 Copy `client_secrets.json`, `oauth2.txt` and `oauth2service.json` from the `limited` subdirectory on your computer to the 'limited` subdirectory on the limited user's computer.
 
