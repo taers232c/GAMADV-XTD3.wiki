@@ -95,8 +95,8 @@ gam delete guardian|guardians <GuardianItem> <StudentItem>
 ```
 
 ## Synchronize guardians
-Gam deletes any pending guardian invitations and accepted guardians that are not in <GuardianEntity> and sends
-invitations to the members in <GuardianEntity> that don't have a pending invitation or have not accepted.
+Gam deletes any pending guardian invitations and accepted guardians that are not in `<GuardianEntity>` and sends
+invitations to the members in `<GuardianEntity>` that don't have a pending invitation or have not accepted.
 ```
 gam <UserTypeEntity> sync guardian|guardians <GuardianEntity>
 ```
