@@ -73,7 +73,7 @@ gam loop <FileName>|-|(gsheet <UserGoogleSheet>) [charset <Charset>] [columndeli
 * `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings.
 * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
 
-You can make substitutions in <GAMArgumentList> with values from the CSV file.
+You can make substitutions in `<GAMArgumentList>` with values from the CSV file.
 - An argument containing exactly `~xxx` is replaced by the value of field xxx
 - An argument containing instances of `~~xxx~~` has `~~xxx~~` replaced by the value of field xxx
 - An argument containing instances of `~~xxx~!~pattern~!~replacement~~` has `~~xxx~!~pattern~!~replacement~~` replaced by re.sub(pattern, replacement, value of field xxx) See: https://docs.python.org/2/library/re.html
