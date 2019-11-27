@@ -302,7 +302,7 @@ gam config todrive_clientaccess true save
 ```
 
 Authorize the desired client access scopes; this will create `oauth2.txt`.
-Login as a Google super admin not as the limited user.
+Login as a current Google administrator not as the limited user.
 
 ```
 gam oauth create
@@ -333,7 +333,7 @@ Perform these steps:
 Create a a new service account in your project that will be used for the limited user;
 this will create `outh2service.json`.
 ```
-gam addsvcacct project name "gam-limited"
+gam addsvcacct project name "gam-limited" displayname "GAM Limited"
 ```
 
 Authorize the  desired scopes; this will update `oauth2service.json` with the list of authorized scopes.
