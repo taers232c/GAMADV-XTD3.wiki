@@ -183,6 +183,12 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
+### Example
+Print all resources and their owners.
+```
+gam config csv_output_row_filter "role:regex:owner" redirect csv Resource.csv print resources acls
+```
+
 ## Manage resource calendar ACLs
 These commands operate on a single resource calendar.
 ```
