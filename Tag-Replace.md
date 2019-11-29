@@ -190,7 +190,7 @@ The file SigTemplate.txt contains:
 {RT}Address: {address}<br />{/RT}
 {RT}Department: {department}, Title: {title}<br />{/RT}
 {RT}Location: Building: {building}, Floor: {floor}, Section: {section}, Desk: {desk}<br />{/RT}
-{RTL}{RT}Office: {officephone} {/RT}{RT}Mobile: {mobilephone}{/RT}<br />{RTL}
+{RTL}{RT}Office: {officephone} {/RT}{RT}Mobile: {mobilephone}{/RT}<br />{/RTL}
 Email: {email}</p>
 </div>
 ```
