@@ -302,8 +302,11 @@ gam config todrive_clientaccess true save
 ```
 
 Authorize the desired client access scopes; this will create `oauth2.txt`.
+If you are not going to allow the limited user any service account access,
 Login as the limited user; you must have assigned Admin API Privileges to the limited user
 in the Admin console under Admin roles,
+
+If the limited user will have service account access, login as a Google admin.
 
 ```
 gam oauth create
