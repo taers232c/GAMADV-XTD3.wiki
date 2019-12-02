@@ -389,9 +389,11 @@ if asked by the installer, indicate:
 * that you do not want to set up a project
 * that you are performing an update
 
-Build the GAM configuration directory; this can be different than on your computer;
-make a subdirectory `limited` under that directory.
-Set the GAMCFGDIR environment variable to point to the GAM configuration directory.
+Make the necessary directories.
+* Make the GAM configuration directory; this can be different than on your computer.
+* Set the GAMCFGDIR environment variable to point to the GAM configuration directory.
+* Make a subdirectory `gamcache` under the GAM configuration directory.
+* Make a subdirectory `limited` under the GAM configuration directory.
 
 Copy `gam.cfg` from your computer to the GAM configuration directory on the limited user's computer.
 Edit `gam.cfg` 
