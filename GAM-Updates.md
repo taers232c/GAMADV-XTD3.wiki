@@ -1,6 +1,6 @@
 ### 4.97.04
 
-In `gam copy drivefile`, do not copy permissions marked `deleted`.
+In `gam copy/move drivefile`, do not copy permissions marked `deleted`.
 
 ### 4.97.03
 
