@@ -2,7 +2,7 @@
 
 Added additional Service Account scopes to `gam update serviceaccount` so that a user can be given access
 to the Drive and Sheets APIs for use with `todrive` without gaining access to other user's files/sheets.
-* https://github.com/taers232c/GAMADV-XTD3/wiki/Authorization
+* https://github.com/taers232c/GAMADV-XTD3/wiki/Authorization#configure-limited-access
 
 ### 4.97.02
 
