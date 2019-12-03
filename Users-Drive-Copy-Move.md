@@ -42,7 +42,7 @@
 ## Copy files and folders
 ```
 gam <UserTypeEntity> copy drivefile <DriveFileEntity> [newfilename <DriveFileName>]
-        [summary [<Boolean>]]
+        [summary [<Boolean>]] [excludetrashed]
         <DriveFileCopyAttribute>* [mergewithparent [<Boolean>]] [recursive [depth <Number>]]
         [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
         [duplicatefolders merge|duplicatename|uniquename|skip]
@@ -55,6 +55,8 @@ The files/folders specified by `<DriveFileEntity>` are referred to as `source`, 
 The files/folders specified by `<DriveFileEntity>` are referred to as `top`; when a folder is being copied recursively, the files/folders that it contains are referred as `sub`.
 
 At its simplest, you copy files/folders by giving the copy a new name and parent location.
+
+By default, files/folders in the Trash are copied; use `excludetrashed` to prevent these files/folders from being copied.
 
 When copying folders, you have three modes of operation:
 
