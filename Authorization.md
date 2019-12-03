@@ -30,7 +30,7 @@ Important!!! If you are upgrading from a GAM version before 4.85.00, see: [Updat
 ## API documentation
 * https://cloud.google.com/resource-manager/reference/rest/v1/projects/create
 * https://cloud.google.com/resource-manager/reference/rest/v1/projects/list
-* https://developers.google.com/gmail/api/auth/scopes
+* https://developers.google.com/identity/protocols/googlescopes
 
 ## Definitions
 ```
