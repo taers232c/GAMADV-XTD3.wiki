@@ -10,12 +10,13 @@
 <EmailAddress> ::= <String>@<DomainName>
 <EmailAddressList> ::= "<Recipient>(,<Recipient>)*"
 <EmailAddressEntity> ::= <EmailAddressList> | <FileSelector> | <CSVkmdSelector>
+<RecipientEntity> ::= <EmailAddressEntity> | (select <UserTypeEntity>)
 <UserItem> ::= <EmailAddress>|<UniqueID>|<String>
 ```
 ## Send an email
 ```
-gam sendemail <EmailAddressEntity> [from <UserItem>] [replyto <EmailAddress>]
-        [cc <EmailAddressEntity>] [bcc <EmailAddressEntity>] [singlemessage [<Boolean>]]
+gam sendemail <RecipientEntity> [from <UserItem>] [replyto <EmailAddress>]
+        [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage [<Boolean>]]
         [subject <String>] (message <String>)|(file <FileName> [charset <CharSet>])
         (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
 ```
@@ -27,8 +28,8 @@ By default, messages are sent as plain text, use `html` or `html true` to indica
 
 By default, a separate email is sent to each recipient; this isolates the recipient email addresses.
 If any of these options are specified, a single email will be sent to all of the recipients:
-* `cc <EmailAddressEntity>`
-* `bcc <EmailAddressEntity>`
+* `cc <RecipientEntity>`
+* `bcc <RecipientEntity>`
 * `singlemessage True`
 
 ## Send an email to notify a person of their new GSuite account
@@ -70,8 +71,8 @@ If you want a language/organization specific message, use a template file: `mess
 
 ## Send an email from multiple users
 ```
-gam <UserTypeEntity> sendemail [recipient|to <EmailAddressEntity>] [replyto <EmailAddress>]
-        [cc <EmailAddressEntity>] [bcc <EmailAddressEntity>] [singlemessage [<Boolean>]]
+gam <UserTypeEntity> sendemail [recipient|to <RecipientEntity>] [replyto <EmailAddress>]
+        [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage [<Boolean>]]
         [subject <String>]
         (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
@@ -88,7 +89,7 @@ By default, messages are sent as plain text, use `htmlmessage', 'htmlfile' or `h
 
 By default, a separate email is sent to each recipient; this isolates the recipient email addresses.
 If any of these options are specified, a single email will be sent to all of the recipients:
-* `cc <EmailAddressEntity>`
-* `bcc <EmailAddressEntity>`
+* `cc <RecipientEntity>`
+* `bcc <RecipientEntity>`
 * `singlemessage True`
 
