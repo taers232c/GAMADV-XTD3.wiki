@@ -42,7 +42,11 @@ The only `<VariableName>`s recognized in this `<Section>` are: `csv_output_heade
   - Values are determined in this order: Current section, DEFAULT section, Program default
 
 # File Redirection
-You can redirect CSV file output and stdout/stderr output to files. By using redirect, you have more control over the output from gam. The `multiprocess` subargument allows the multiple processes started by gam csv to write intelligently to a redirected CSV/stdout/stderr file. You can redirect stdout and stderr to null and stderr can be redirected to stdout.
+You can redirect CSV file output and stdout/stderr output to files. By using redirect, you have more control over the output from gam.
+
+The `multiprocess` subargument allows the multiple processes started by gam csv to write intelligently to a redirected CSV/stdout/stderr file.
+
+You can redirect stdout and stderr to null and stderr can be redirected to stdout.
 ```
 <Redirect> ::=
         redirect csv <FileName> [multiprocess] [append] [noheader] [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>] |
@@ -53,6 +57,11 @@ You can redirect CSV file output and stdout/stderr output to files. By using red
         redirect stderr stdout [multiprocess]
 ```
 For `redirect csv`, the optional arguments must appear in the order shown.
+
+By setting `<FileName>` to `-`, you can redirect to stdout/stderr rather than a file; this is typically used when `multiprocess` is specified.
+* `redirect csv - multiprocess` - Send CSV output to stdout; intelligently aggregate data by process
+* `redirect stdout - multiprocess` - Send normal output stdout; intelligently aggregate data by process
+* `redirect stderr - multiprocess` - Send `getting` messages and error messages to stderr; intelligently aggregate data by process
 
 If `<FileName>` specifies a relative path, the file will be put in the directory specified by `drive_dir` in gam.cfg. Specify `./<FileName>` to put the file in your current working directory.
 
