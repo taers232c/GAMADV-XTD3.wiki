@@ -68,7 +68,7 @@ gam loop <FileName>|-|(gsheet <UserGoogleSheet>) [charset <Charset>] [columndeli
 * `<FileName>` - A CSV file and the one or more columns that contain data
 * `-` - The one or more columns that contain data from stdin
 * `gsheet <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain data
-* `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
+* `columndelimiter <Character>` - Columns are separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
 * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
 * `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings.
 * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
