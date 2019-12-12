@@ -203,6 +203,7 @@
         contributor|editor|writer|
         manager|organizer|owner|
         reader|viewer
+<DriveFileACLType> ::= anyone|domain|group|user
 <DriveFileID> ::= <String>
 <DriveFileURL> ::=
         https://docs.google.com/a/<DomainName>/document/d/<DriveFileID>/<String>
@@ -299,7 +300,7 @@
 <SchemaName> ::= <String>
 <Section> ::= <String>
 <SerialNumber> ::= <String>
-<SheetName> ::= <String>
+<SheetEntity> ::= <String>|id:<Number>
 <SiteACLScope> ::=
         <EmailAddress>|user:<EmailAdress>|group:<EmailAddress>|
         domain:<DomainName>|domain|default

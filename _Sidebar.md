@@ -40,6 +40,7 @@
 * [Licenses](Licenses)
 * [Mobile Devices](Mobile-Devices)
 * [Organizational Units](Organizational-Units)
+* [Permission matches](Permission-Matches)
 * [Printers](Printers)
 * [Print Jobs](Print-Jobs)
 * [Reports](Reports)
