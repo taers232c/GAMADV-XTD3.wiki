@@ -98,5 +98,5 @@ pm type group emailaddress group@domain.com em pm not type user user@domain.com 
 
 Process all files shared with domain.com either directly or via a user or group.
 ```
-pm domain domain.com em pm emailaddress ".*@comain.com" em
+pm domain domain.com em pm emailaddress ".*@domain.com" em
 ```
