@@ -3,7 +3,10 @@
 - [Definitions](#definitions)
 - [Config file options](#config-file-options)
 - [Command line options](#command-line-options)
-- [Client access](#client-access)
+- [Redirect CSV](#redirect-csv)
+- [Limited Service Account Access](#limited-service-account-access)
+- [No Service Account Access](#no-service-account-access)
+* [Authorization](Authorization)
 
 ## Introduction
 Gam print commands allow the results to be uploaded to Google Drive instead of being saved locally.
@@ -87,6 +90,7 @@ You can modify the default todrive behavior with options in `gam.cfg` or on the 
         zh_cn| #Simplified Chinese, China
         zh_hk| #Traditional Chinese, Hong Kong SAR China
         zh_tw  #Traditional Chinese, Taiwan
+<SheetEntity> ::= <String>|id:<Number>
 <TimeZone> ::= <String>
         See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 ```
@@ -140,10 +144,11 @@ direct the uploaded file to a particular user and location and add a timestamp t
         (tdnobrowser [<Boolean>])|
         (tdnoemail [<Boolean>])|
         (tdparent id:<DriveFolderID>|<DriveFolderName>)|(tdfileid <DriveFileID>)
-        (tdsheet <String>)|
+        (tdsheet <SheetEntity>)|
         (tdtimestamp [<Boolean>] [tddaysoffset <Number>] [tdhoursoffset <Number])|
         (tdtimezone <TimeZone>)|
         (tdtitle <String>)|
+        (tdupdatesheet [<Boolean>])|
         (tduser <EmailAddress>)
 ```
 * `tddaysoffset` and `tdhoursoffset` - Values that subtract time from the timestamp, they default to 0. A possible use for these values is as documentation to reflect the end of the time period that the uploaded report covers.
@@ -154,25 +159,82 @@ direct the uploaded file to a particular user and location and add a timestamp t
 * `tdnobrowser` - If False, a browser is opened to view the file uploaded to Google Drive; if not specified, the `todrive_nobrowser` value from gam.cfg is used.
 * `tdnoemail` - If False, an email is sent to `tduser` informing them of name and URL of the uploaded file; if not specified, the `todrive_noemail` value from gam.cfg is used.
 * `tdparent` - An existing/writable parent folder for the uploaded file; if not specified, the `todrive_parent` value from gam.cfg is used; that value defaults to the root folder.
-* `tdsheet` - The sheet name for the uploaded file if it is uploaded as a Google Sheet, if not specified, the tdtitle is used.
+* `tdsheet <String>` - The sheet name in the uploaded file if it is uploaded as a Google Sheet, if not specified, the tdtitle is used.
+    * When used with `tdfileid` but not `tdupdatesheet`, an existing sheet of the same name will be replaced and assigned a new sheet ID. All other sheets will be deleted.
+    * When used with `tdfileid` and `tdupdatesheet`, an existing sheet of the same name will be updated and retain its sheet ID. All other sheets are unaffected.
+* `tdsheet id:<Number>` - The sheet ID in an existing spreadsheet file.
+    * Only used with `tdfileid` and `tdupdatesheet`.
+    * An existing sheet will be updated and retain its sheet ID. All other sheets are unaffected.
 * `tdtimestamp` - Should a timestamp (of the time the file is uploaded to Google) be added to the title of the uploaded file; if not specified, the `todrive_timestamp` value from gam.cfg is used, that value defaults to False.
 * `tdtimezone <TimeZone>` - The Spreadsheet settings Timezone value. See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 * `tdtitle` - The title for the uploaded file, if not specified, the Gam default title is used.
+* `tdupdatesheet` - In conjunction with `tdfileid` and `tdsheet` or `tdsheetid`, an existing sheet in an existing/writeable file is updated.
 * `tduser` - The user to receive the uploaded file; if not specified, the `todrive_user` value from gam.cfg is used; that value defaults to the user named in oauth2.txt.
 
-## Example
+## Redirect CSV
+You can specify `todrive` options in conjunction with `redirect csv`.
+```
+redirect csv <FileName> [multiprocess] [append] [noheader] [charset <Charset>]
+             [columndelimiter <Character>] [quotechar <Character>]
+             [todrive <ToDriveAttribute>*]
+```
+If you are doing `redirect csv <FileName> multiprocess`, it is more efficient to specify `todrive <ToDriveAttribute>*` as part of
+the redirect as verification of the `todrive` settings, which can invole several API calls, is done once rather than in each of the subprocesses.
+
+## Examples
 Generate a list of user IDs and names, title the file "User IDs and Names", upload it to the "GAM Reports" folder of usermgr@domain.com, add a timestamp to the title.
 ```
-gam print users todrive tdtitle "User IDs and Names" tduser usermgr@domain.com tdparent "GAM Reports" tdtimestamp true id name
+gam print users fields id,name todrive tdtitle "User IDs and Names" tdtimestamp true tduser usermgr@domain.com tdparent "GAM Reports"
 ```
-## Client access
+
+Generate a list of CrOS devices and update an existing sheet in a Google spreadsheet. The sheet ID is preserved so other appplications can access the data using the file ID and sheet ID.
+By setting 'tdtimestamp true`, the file name will the updated to reflect the time of execution, but the file ID will not change.
+```
+gam redirect csv - todrive tdtitle "CrOS" tdtimestamp true tdfileid 12345-mizZ6Q2vP1rcHQH3tAZQt_NVB2EOxmS2SU3yM tdsheet id:0 tdupdatesheet true print cros fields deviceId,notes,orgUnitPath,serialNumber,osversion
+```
+
+For a collection of users, generate a list of files shared with anyone; combine the output for all users into a single file.
+```
+gam redirect csv - multiprocess todrive tdtitle AnyoneShares-All csv Users.csv gam user ~primaryEmail print filelist fields id,name,permissions pm type anyone em
+```
+
+For a collection of users, generate a list of files shared with anyone; generate a separate file for each user.
+The two forms of the command are equivalent.
+```
+gam csv Users.csv gam redirect csv - todrive tdtitle "AnyoneShares-~~primaryEmail~~" user ~primaryEmail print filelist fields id,name,permissions pm type anyone em
+
+gam csv Users.csv gam user ~primaryEmail print filelist fields id,name,permissions pm type anyone em todrive tdtitle "AnyoneShares-~~primaryEmail~~" 
+```
+
+## Limited Service Account Access
+If you want to limit a user's service account access but still allow `todrive',
+issue the following command and authorize the additional service account APIs:
+```
+gam user user@domain.com update serviceaccount`
+
+Authorize these APIs:
+
+Drive API - todrive
+Gmail API - Send Messages - including todrive
+Sheets API - todrive
+```
+
+## No Service Account Access
 By default, `todrive` uses service account access to upload files, set sheet names and send email notifications.
-In special circumstances, you may want to set up a Gam user with no service account access but want to allow the use of `todrive`.
-To accomodate this situation, set `todrive_clientaccess` to true and client access will be used to perform these actions.
-This requires that additional scopes be enabled with `gam aouth create`.
+
+If it is not possible to allow the user any service account access (this is not common),
+perform the following command so that the user can upload files with `todrive` using client access.
 ```
-[*] 37)  Drive API - todrive_clientaccess
-[*] 38)  Gmail API - todrive_clientaccess
-[*] 39)  Sheets API - todrive_clientaccess
+gam config todrive_clientaccess true save
+```
+Issue the following command and authorize the additional client access APIs:
+```
+gam oauth create
+
+Authorize these APIs:
+Drive API - todrive_clientaccess
+Gmail API - todrive_clientaccess
+Sheets API - todrive_clientaccess
 ```
 When `todrive_clientaccess` is true, `todrive_user\tduser` is ignored, all actions are performed as the user specified in `oauth2.txt`.
+
