@@ -1,6 +1,7 @@
 # Users - Drive - Permissions
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
+- [Permission Matches](Permission-Matches)
 - [Definitions](#definitions)
 - [Manage file permissions/sharing](#manage-file-permissionssharing)
 - [Display file permissions/sharing](#display-file-permissionssharing)
@@ -53,6 +54,7 @@
 
 <DriveFileACLRole> ::=
         commenter|contentmanager|editor|fileorganizer|organizer|owner|reader|writer
+<DriveFileACLType> ::= anyone|domain|group|user
 <DriveFilePermission> ::=
         anyone|anyonewithlink|
         user:<EmailAddress>|group:<EmailAddress>|
@@ -66,11 +68,22 @@
 <DriveFilePermissionIDList> ::=
         "<DriveFilePermissionID>(,<DriveFilePermissionID>)*"
 <DriveFilePermissionEntity> ::=
-        <DriveFilePermissionList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
+         <DriveFilePermissionList> |
+         (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>]) |
+         <FileSelector> |
+         <CSVFileSelector> |
+         <CSVkmdSelector> |
+         <CSVDataSelector>
 <DriveFilePermissionIDEntity> ::=
-        <DriveFilePermissionIDList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
+         <DriveFilePermissionIDList> |
+         (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>]) |
+         <FileSelector> |
+         <CSVFileSelector> |
+         <CSVkmdSelector> |
+         <CSVDataSelector>
 ```
 ## Manage file permissions/sharing
+Process single ACLs.
 ```
 gam <UserTypeEntity> add drivefileacl <DriveFileEntity>
         anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>)
@@ -81,20 +94,39 @@ gam <UserTypeEntity> update drivefileacl <DriveFileEntity> <DriveFilePermissionI
         [showtitles] [nodetails]
 gam <UserTypeEntity> delete|del drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
         [showtitles]
+```
+
+Process multiple ACLs.
+```
 gam <UserTypeEntity> add permissions <DriveFileEntity> <DriveFilePermissionEntity>
         [expiration <Time>] [sendemail] [emailmessage <String>]
+        <PermissionMatch>* [<PermissionMatchAction>]
 gam <UserTypeEntity> delete permissions <DriveFileEntity> <DriveFilePermissionIDEntity>
+        <PermissionMatch>* [<PermissionMatchAction>]
 ```
+Permission matching only applies when `(json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])`
+is used.
+
+When adding permissions from JSON data, there is a default match: `pm not role owner em` that disables ownership changes.
+If you want to process all permissions, enter `pm em` to clear the default match.
+
+When adding permissions from JSON data, permissions with `deleted` true are never processed.
+
+When deleting permissions from JSON data, permissions with role `owner` true are never processed.
+
+
 ## Display file permissions/sharing
 ```
 gam <UserTypeEntity> info drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
         [showtitles] [formatjson]
 gam <UserTypeEntity> show drivefileacls <DriveFileEntity>
-        [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        <PermissionMatch>* [<PermissionMatchAction>]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson]
 gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttributes>*]
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        <PermissionMatch>* [<PermissionMatchAction>]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson] [quotechar <Character>]
 ```
