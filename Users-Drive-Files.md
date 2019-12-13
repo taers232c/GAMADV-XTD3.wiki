@@ -2,6 +2,7 @@
 - [API documentation](#api-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Collections of Users](Collections-of-Users)
+- [Permission Matches](Permission-Matches)
 - [Definitions](#definitions)
 - [Create files](#create-files)
 - [Create folders](#create-folders)
@@ -9,7 +10,6 @@
 - [Download files](#download-files)
 - [Delete files](#delete-files)
 - [Display file information](#display-file-information)
-- [Permission matches](#permission-matches)
 - [Display file tree](#display-file-tree)
 - [Display file counts](#display-file-counts)
 - [Display file lists](#display-file-lists)
@@ -26,6 +26,7 @@
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
 <DriveFileRevisionID> ::= <String>
+<SheetEntity> ::= <String>|id:<Number>
 <UniqueID> ::= uid:<String>
 <UserItem> ::= <EmailAddress>|<UniqueID>|<String>
 <Time> ::=
@@ -46,6 +47,7 @@
         contributor|editor|writer|
         manager|organizer|owner|
         reader|viewer
+<DriveFileACLType> ::= anyone|domain|group|user
 
 <MimeTypeShortcut> ::=
         gdoc|gdocument|
@@ -321,6 +323,7 @@ user Fred@yourdomain.com create drivefile drivefilename FooFolder mimetype gfold
 gam <UserTypeEntity> update drivefile <DriveFileEntity>
         [copy] [retainname|(newfilename <DriveFileName>)]
         <DriveFileUpdateAttribute>*
+        [gsheet|csvsheet <SheetEntity>] [charset <CharSet>] [columndelimiter <Character>]
 ```
 These are the naming rules:
 * `update drivefile drivefilename "GoogleFile.csv" localfile "NewLocalFile.csv"` - Google Drive file "GoogleFile.csv" is renamed "NewLocalFile.csv"
@@ -341,19 +344,28 @@ You can add/remove parent folders without affecting other parent folders.
 * `addparentname|removeparentname <DriveFolderName>` - Perform the query: `"'me' in owners and name='<DriveFolderName>'"` to convert `<DriveFolderName>` to its `<DriveFolderID>`.
 * `addanyownerparentname|removeanyownerparentname <DriveFolderName>` - Perform the query: `"name='<DriveFolderName>'"` to convert `<DriveFolderName>` to its `<DriveFolderID>`.
 
+You can update a specific sheet within a Google spreadsheet.
+* `gsheet|csvsheet <String>` - Specify a sheet by name in a Google Sheets file to be updated
+* `gsheet|csvsheet id:<Number>` - Specify a sheet by ID in a Google Sheets file to be updated
+* `charset <CharSet>` - Specify the character set of the local file; if not specified, the value of `charset` from `gam.cfg` will be used
+* `columndelimiter <Character>` - Columns are separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
+If you want the Google spreadsheet to retain its name, specify: `retainname localfile LocalFile.csv`.
+
 ## Download files
+
 ```
 gam <UserTypeEntity> get drivefile <DriveFileEntity> [revision <DriveFileRevisionID>]
-        [(format <FileFormatList>)|(csvsheet <String>)] [exportsheetaspdf <String>]
+        [(format <FileFormatList>)|(gsheet|csvsheet <SheetEntity>)] [exportsheetaspdf <String>]
         [targetfolder <FilePath>] [targetname -|<FileName>] [overwrite [<Boolean>]] [showprogress]
 ```
 By default, Google Docs/Sheets/Slides are converted to Open Office format when downloaded. If you want a
 different format for these files or are downloading a different type of file, you must specify the format.
 * `format <FileFormatList>` - Specify a list of formats, the downloaded file will be converted to the first applicable format
-* `csvsheet <String>` - Specify a sheet in a Google Sheets file to be downloaded in CSV format
+* `gsheet|csvsheet <String>` - Specify a sheet by name in a Google Sheets file to be downloaded in CSV format
+* `gsheet|csvsheet id:<Number>` - Specify a sheet by ID in a Google Sheets file to be downloaded in CSV format
 
 You can download Google Sheets into PDF files; `exportsheetaspdf <String>` specifies formatting options.
-* All sheets will be downloaded, use `csvsheet <String>` to download a specific sheet
+* All sheets will be downloaded, use `gsheet|csvsheet <String>|id:<Number>` to download a specific sheet
 * Page order: &pageorder=1|2
     * 1 = Down, then over
     * 2 = Over, then down
@@ -459,86 +471,6 @@ To display information about Team Drives and Team Drive files, `<DriveFileEntity
         <TeamDriveFileQueryEntity>
 ```
 
-## Permission matches
-In the `print/show filecounts/filelists/filetree` commands you can limit the files counted/displayed by specifying permissions
-that the file must/must not have.
-
-Permission matching is expensive on Team Drives as retrieving the permissions requires a separate API call per file.
-```
-<PermissionMatch> ::=
-        permissionmatch|pm [not]
-            [type anyone|user|group|domain] [role <DriveFileACLRole>]
-            [allowfilediscovery|withlink <Boolean>]
-            [emailaddress <RegularExpression>] [domain <RegularExpression>]
-            [name|displayname <RegularExpression>]
-            [expirationstart <Time>] [expirationend <Time>]
-            [deleted <Boolean>]
-        endmatch|em
-<PermissionMatchMode> ::=
-        permissionmatchmode|pmm or|and
-<PermissionMatchAction> ::=
-        permissionmatchaction|pma process|skip
-```
-You can define multiple permission matches; each match specifies a set of required fields/values. By default, a permission
-matches if all of its fields/values match the required fields/values. You can negate the match with `not`.
-
-* `permissionmatch` - Start of permission match definition.
-* `not` - Negate the match.
-* `type anyone|user|group|domain` - The type of the grantee.
-* `role <DriveFileACLRole>` - The role granted by this permission.
-* `allowfilediscovery|withlink <Boolean>` - Whether a link is required or whether the file can be discovered through search.
-* `emailaddress <RegularExpression>` - For types user and group, the required email address.
-* `domain <RegularExpression>` - For type domain, the required domain name. For types user and group, the required domain name in the email address.
-* `name|displayname <RegularExpression>` - For types domain, user and group, the displayable name.
-* `expirationstart <Time>` - For types user and group, will the permission expire on or after <Time>.
-* `expirationend <Time>` - For types user and group, will the permission expire before or on <Time>.
-* `deleted <Boolean>` - For types user and groups, has the user or droup been deleted.
-* `endmatch` - End of permission match definition
-
-* `permissionmatchmode or` - If any <PermissionMatch> matches, then there is a permissions match. This is the default.
-* `permissionmatchmode and` - If all <PermissionMatch> match, then there is a permissions match.
-
-* `permissionmatchaction process` - If the permissions match, count/display the file. This is the default.
-* `permissionmatchaction skip` - If the permissions match, do not count/display the file.
-
-### Examples
-Process all files with permissions type anyone:
-```
-permissionmatch type anyone endmatch
-```
-
-Process all files except those with permissions type anyone:
-```
-permissionmatch type anyone endmatch
-permissionmatchaction skip
-```
-Process all files with write access for group@domain.com or user@domain.com:
-```
-permissionmatch role writer type group emailaddress group@domain.com endmatch
-permissionmatch role writer type user emailaddress user@domain.com endmatch
-```
-Process all files with write access for group@domain.com and user@domain.com:
-```
-permissionmatch role writer type group emailaddress group@domain.com endmatch
-permissionmatch role writer type user emailaddress user@domain.com endmatch
-permissionmatchmode and
-```
-Process all files where neither user1@domain.com or user2@domain.com have access:
-```
-permissionmatch type user emailaddress user1@domain.com endmatch
-permissionmatch type user emailaddress user2@domain.com endmatch
-permissionmatchaction skip
-```
-or you can use regular expressions
-```
-permissionmatch type user emailaddress "user[1|2]@domain.com" endmatch
-permissionmatchaction skip
-```
-Process all files shared with group group@domain.com and not shared with user user@domain.com:
-```
-pm type group emailaddress group@domain.com em pm not type user user@domain.com em pmm and
-```
-
 ## Display file tree
 Display a list of file/folder names indented to show structure.
 ```
@@ -556,7 +488,7 @@ gam <UserTypeEntity> print filetree [todrive <ToDriveAttributes>*]
         [select <DriveFileEntityListTree>] [selectsubquery <QueryDriveFile>] [depth <Number>]
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
         [filenamematchpattern <RegularExpression>]
-        (<PermissionMatch>)* [<PermissionMatchMode>] [<PermissionMatchAction>]
+        <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [fields <FileTreeFieldNameList>] [delimiter <Character>]
         [noindent]
@@ -565,7 +497,7 @@ gam <UserTypeEntity> show filetree
         [select <DriveFileEntityListTree>] [selectsubquery <QueryDriveFile>] [depth <Number>]
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
         [filenamematchpattern <RegularExpression>]
-        (<PermissionMatch>)* [<PermissionMatchMode>] [<PermissionMatchAction>]
+        <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
         (orderby <DriveOrderByFieldName> [ascending|descending])*
         [fields <FileTreeFieldNameList>] [delimiter <Character>]
 ```
@@ -622,7 +554,7 @@ gam <UserTypeEntity> show filecounts
         (querytime.* <Time>)*
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
         [filenamematchpattern <RegularExpression>]
-        (<PermissionMatch>)* [<PermissionMatchMode>] [<PermissionMatchAction>]
+        <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
         [summary none|only|plus]
 gam <UserTypeEntity> print filecounts [todrive <ToDriveAttribute>*]
         [corpora <CorporaAttribute>] [anyowner|(showownedby any|me|others)]
@@ -631,7 +563,7 @@ gam <UserTypeEntity> print filecounts [todrive <ToDriveAttribute>*]
         (querytime.* <Time>)*
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
         [filenamematchpattern <RegularExpression>]
-        (<PermissionMatch>)* [<PermissionMatchMode>] [<PermissionMatchAction>]
+        <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
         [summary none|only|plus]
 ```
 * `corpora alldrives|allteamdrives` - Lists files on Team Drives and files owned by or shared to the user.
@@ -679,7 +611,7 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         (querytime.* <Time>)* [maxfiles <Integer>] [nodataheaders <String>]
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
         [filenamematchpattern <RegularExpression>]
-        (<PermissionMatch>)* [<PermissionMatchMode>] [<PermissionMatchAction>]
+        <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
         [filepath|fullpath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)] [showdrivename]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>]
 ```

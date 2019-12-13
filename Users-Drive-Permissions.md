@@ -83,7 +83,7 @@
          <CSVDataSelector>
 ```
 ## Manage file permissions/sharing
-Process single ACLs.
+### Process single ACLs.
 ```
 gam <UserTypeEntity> add drivefileacl <DriveFileEntity>
         anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>)
@@ -96,7 +96,13 @@ gam <UserTypeEntity> delete|del drivefileacl <DriveFileEntity> <DriveFilePermiss
         [showtitles]
 ```
 
-Process multiple ACLs.
+By default, when an ACL is added/updated, GAM outputs details of the ACL. The `nodetails` option
+suppresses this output.
+
+By default, the file ID is displayed in the output; to see the file name, use the 'showtitles`
+option; this requires an additional API call per file.
+
+### Process multiple ACLs.
 ```
 gam <UserTypeEntity> add permissions <DriveFileEntity> <DriveFilePermissionEntity>
         [expiration <Time>] [sendemail] [emailmessage <String>]
@@ -104,8 +110,8 @@ gam <UserTypeEntity> add permissions <DriveFileEntity> <DriveFilePermissionEntit
 gam <UserTypeEntity> delete permissions <DriveFileEntity> <DriveFilePermissionIDEntity>
         <PermissionMatch>* [<PermissionMatchAction>]
 ```
-Permission matching only applies when `(json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])`
-is used.
+Permission matching only applies when the `(json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])`
+variant of `<DriveFilePermissionEntity>` and `<DriveFilePermissionIDEntity>` is used.
 
 When adding permissions from JSON data, there is a default match: `pm not role owner em` that disables ownership changes.
 If you want to process all permissions, enter `pm em` to clear the default match.
@@ -113,7 +119,6 @@ If you want to process all permissions, enter `pm em` to clear the default match
 When adding permissions from JSON data, permissions with `deleted` true are never processed.
 
 When deleting permissions from JSON data, permissions with role `owner` true are never processed.
-
 
 ## Display file permissions/sharing
 ```
@@ -130,6 +135,11 @@ gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttr
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson] [quotechar <Character>]
 ```
+By default, the file ID is displayed in the output; to see the file name, use the 'showtitles`
+option; this requires an additional API call per file.
+
+Use `<PermissionMatch>* [<PermissionMatchAction>]` to display a subset of the ACLs.
+
 With `print drivefileacls` or `show drivefileacls formatjson`, the ACLs selected for display are all output on one row/line as a repeating item with the matching file id.
 When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching file id. This simplifies processing the CSV file with subsequent Gam commands.
 
