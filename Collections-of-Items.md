@@ -15,6 +15,7 @@
 [List Items](List-Items)
 
 [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
+`gdoc <UserGoogleDoc>` and `gsheet <UserGoogleSheet>`
 
 ## FileSelector
 A flat file containing a single Item per row.

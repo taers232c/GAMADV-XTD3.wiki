@@ -15,6 +15,7 @@ The variables `num_threads`, `num_tbatch_threads` and `auto_batch_min` in `gam.c
 
 ## Definitions
 [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
+`gdoc <UserGoogleDoc>` and `gsheet <UserGoogleSheet>`
 
 ## Batch files
 There are two types of batch processing, one that uses processes and one that uses threads. Using processes is higher performance but `gam csv` commands are not supported.

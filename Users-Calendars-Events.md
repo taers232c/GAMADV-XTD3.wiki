@@ -20,6 +20,7 @@
 
 ## Definitions
 [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
+`gdoc <UserGoogleDoc>` and `gsheet <UserGoogleSheet>`
 
 ```
 <DomainName> ::= <String>(.<String>)+

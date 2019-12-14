@@ -57,7 +57,7 @@ You select the file containing the data with the following methods:
 
 If a file name is specified, it must resolve to a single file ID; otherwise an error is generated.
 
-If a Shared Drive name is specified, it must resolve to a single Shared DRive ID; otherwise an error is generated.
+If a Shared Drive name is specified, it must resolve to a single Shared Drive ID; otherwise an error is generated.
 
 ## Sheet selection
 You select a sheet with its ID or name; it is verified to exist within the Google Sheet.
