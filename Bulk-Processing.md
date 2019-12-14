@@ -1,7 +1,9 @@
 # Bulk Processing
+- [Introduction](#introduction)
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [GAM Configuration](gam.cfg)
 - [Meta Commands and File Redirection](Meta-Commands-and-File-Redirection)
+- [Definitions](#definitions)
 - [Batch files](#batch-files)
 - [CSV files](#csv-files)
 - [CSV files with redirection and select](#csv-files-with-redirection-and-select)
@@ -11,14 +13,14 @@
 Batch and CSV file processing can improve performance by executing Gam commands in parallel.
 The variables `num_threads`, `num_tbatch_threads` and `auto_batch_min` in `gam.cfg` control parallelism.
 
+## Definitions
+[Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
+
 ## Batch files
 There are two types of batch processing, one that uses processes and one that uses threads. Using processes is higher performance but `gam csv` commands are not supported.
 * `gam batch` - gam commands are run as processes, gam csv commands are not allowed in the batch file
 * `gam tbatch` - gam commands are run as threads, gam csv commands are allowed in the batch file
 ```
-<UserGoogleDoc> ::=
-        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<TeamDriveNameEntity> <TeamDriveFileNameEntity>)
-
 gam batch <FileName>|-|(gdoc <UserGoogleDoc>) [charset <Charset>] [showcmds [<Boolean>]]
 gam tbatch <FileName>|-|(gdoc <UserGoogleDoc>) [charset <Charset>] [showcmds [<Boolean>]]
 ```
@@ -54,9 +56,6 @@ gam redirect stdout ./NewStudents.out redirect stderr ./NewStudents.err tbatch N
 ```
 ## CSV files
 ```
-<UserGoogleSheet> ::=
-        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity> <SheetName>
-
 gam csv <FileName>|-|(gsheet <UserGoogleSheet>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
         (matchfield|skipfield <FieldName> <RegularExpression>)* gam <GAMArgumentList>
 

@@ -11,6 +11,7 @@
 * [Drive REST API v3](Drive-REST-API-v3)
 * [Syntax](Syntax-Index)
 * [GAM Return Codes](GAM-Return-Codes)
+* [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
 * [Meta Commands and File Redirection](Meta-Commands-and-File-Redirection)
 * [Bulk Processing](Bulk-Processing)
 * [CSV Print Filtering](CSV-Print-Filtering)

@@ -13,14 +13,9 @@
 [Basic Items](Basic-Items)
 
 [List Items](List-Items)
-```
-<UserGoogleDoc> ::=
-        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|
-        (<TeamDriveNameEntity> <TeamDriveFileNameEntity>)
-<UserGoogleSheet> ::=
-        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|
-        (<TeamDriveNameEntity> <TeamDriveFileNameEntity>) <SheetName>
-```
+
+[Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
+
 ## FileSelector
 A flat file containing a single Item per row.
 ```

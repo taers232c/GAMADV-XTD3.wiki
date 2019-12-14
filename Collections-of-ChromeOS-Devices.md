@@ -10,14 +10,8 @@
 
 [List Items](List-Items)
 
+[Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
 ```
-<UserGoogleDoc> ::=
-        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|
-        <TeamDriveNameEntity> <TeamDriveFileNameEntity>)
-<UserGoogleSheet> ::=
-        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|
-        (<TeamDriveNameEntity> <TeamDriveFileNameEntity>) <SheetName>
-
 <CrOSTypeEntity> ::=
         (all cros)|
         (cros <CrOSIDList>)|

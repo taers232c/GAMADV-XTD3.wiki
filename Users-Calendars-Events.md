@@ -19,6 +19,8 @@
 * https://developers.google.com/calendar/v3/reference/events/import
 
 ## Definitions
+[Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
+
 ```
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
@@ -39,9 +41,6 @@
         See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 <UniqueID> ::= uid:<String>
 <UserItem> ::= <EmailAddress>|<UniqueID>|<String>
-
-<UserGoogleSheet> ::=
-        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity> <SheetName>
 
 <CalendarACLRole> ::=
         editor|freebusy|freebusyreader|owner|reader|writer
