@@ -50,7 +50,10 @@ verificayion os complete, use the following steps to authorize his project.
 * Go to https://admin.google.com/AdminHome?hl=en#Oauth2ScopeManagement:subtab=trusted
 * Click the yellow + Circle at bottom right.
 * For app type select "Web Application"
-* For OAuth2 Client ID put: 297408095146-fug707qsjv4ikron0hugpevbrjhkmsk7.apps.googleusercontent.com
+* For OAuth2 Client ID put:
+```
+297408095146-fug707qsjv4ikron0hugpevbrjhkmsk7.apps.googleusercontent.com
+```
 
 If you are going to create a project from a Google Cloud Platform, verify the following steps:
 * Access the admin console and go to Apps -> Additional Google Services 
