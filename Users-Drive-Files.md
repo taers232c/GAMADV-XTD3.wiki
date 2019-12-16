@@ -614,6 +614,7 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
         [filepath|fullpath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)] [showdrivename]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>]
+        [formatjson] [quotechar <Character>]
 ```
 * `corpora alldrives|allteamdrives` - Lists files on Team Drives and files owned by or shared to the user.
 * `corpora domain` - Lists files shared to the user's domain.
@@ -679,6 +680,12 @@ By default, only the fields `id` and `webViewLink` are displayed.
 When `allfields` is specified, use `showdrivename` to display Shared(Team) Drive names.
 An additional API call is required to get each Shared(Team) Drive name; the names are cached so there is only one additional
 API call per Shared(Team) Drive.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
 ### Team Drive extensions
 To display a file list for a Team Drive, `select <DriveFileEntity>` is extended:
