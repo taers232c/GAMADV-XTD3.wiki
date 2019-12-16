@@ -45,7 +45,13 @@ Important!!! If you are upgrading from a GAM version before 4.85.00, see: [Updat
 
 In all of the project commands, `<EmailAddress>` can be omitted; you will be prompted for a value. If you want to use
 any of the options after `<EmailAddress>`, you must enter `""` as a placeholder. If you enter a value, it must be a
-full address, i.e., user@domain.com,
+full address, i.e., user@domain.com.
+
+If you are going to create a project from a Google Cloud Platform, verify the following steps:
+* Access the admin console and go to Apps -> Additional Google Services 
+* Look for the service "Google Cloud Platform" and click in the box next to it 
+* In the top right corner click "ON"
+* Confirm you want to turn it on in the pop-up box.
 
 ## Create a new project for GAM authorization
 Create a new project to create and download two files: `client_secrets.json` for the Client and `oauth2service.json` for the Service Account.
