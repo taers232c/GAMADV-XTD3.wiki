@@ -95,7 +95,6 @@ gam <UserTypeEntity> update drivefileacl <DriveFileEntity> <DriveFilePermissionI
 gam <UserTypeEntity> delete|del drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
         [showtitles]
 ```
-
 By default, when an ACL is added/updated, GAM outputs details of the ACL. The `nodetails` option
 suppresses this output.
 
@@ -125,7 +124,7 @@ When deleting permissions from JSON data, permissions with role `owner` true are
 gam <UserTypeEntity> info drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
         [showtitles] [formatjson]
 gam <UserTypeEntity> show drivefileacls <DriveFileEntity>
-        [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         <PermissionMatch>* [<PermissionMatchAction>]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson]

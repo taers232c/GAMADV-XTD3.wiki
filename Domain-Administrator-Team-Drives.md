@@ -187,6 +187,7 @@ gam user admin@domain.com print teamdrives
 These commands are used to manage the ACLs on Team Drives themselves, not the files/folders on the Team Drives.
 ### oauth2.txt administrator access
 In these commands, the Google administrator named in oauth2.txt is used.
+### Process single ACLs.
 ```
 gam add drivefileacl <TeamDriveEntityAdmin>
         anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>)
@@ -198,12 +199,34 @@ gam update drivefileacl <TeamDriveEntityAdmin> <DriveFilePermissionIDorEmail>
         [showtitles] [nodetails]
 gam delete drivefileacl <TeamDriveEntityAdmin> <DriveFilePermissionIDorEmail>
         [showtitles]
+```
+By default, when an ACL is added/updated, GAM outputs details of the ACL. The `nodetails` option
+suppresses this output.
+
+By default, the file ID is displayed in the output; to see the file name, use the 'showtitles`
+option; this requires an additional API call per file.
+
+### Process multiple ACLs.
+```
 gam add permissions <TeamDriveEntityAdmin> <DriveFilePermissionEntity>
         [expires|expiration <Time>] [sendemail] [emailmessage <String>]
+        <PermissionMatch>* [<PermissionMatchAction>]
 gam delete permissions <TeamDriveEntityAdmin> <DriveFilePermissionIDEntity>
+        <PermissionMatch>* [<PermissionMatchAction>]
 ```
+Permission matching only applies when the `(json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])`
+variant of `<DriveFilePermissionEntity>` and `<DriveFilePermissionIDEntity>` is used.
+
+When adding permissions from JSON data, there is a default match: `pm not role owner em` that disables ownership changes.
+If you want to process all permissions, enter `pm em` to clear the default match.
+
+When adding permissions from JSON data, permissions with `deleted` true are never processed.
+
+When deleting permissions from JSON data, permissions with role `owner` true are never processed.
+
 ### Named administrator access
 In these commands, you specify an administrator and then indicate that you want domain administrator access with the adminaccess option.
+### Process single ACLs.
 ```
 gam <UserTypeEntity> create|add drivefileacl <TeamDriveEntityAdmin>
         anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>)
@@ -216,10 +239,31 @@ gam <UserTypeEntity> update drivefileacl <TeamDriveEntityAdmin> <DriveFilePermis
         [showtitles] [nodetails] adminaccess
 gam <UserTypeEntity> delete drivefileacl <TeamDriveEntityAdmin> <DriveFilePermissionIDorEmail>
         [showtitles] adminaccess
+```
+By default, when an ACL is added/updated, GAM outputs details of the ACL. The `nodetails` option
+suppresses this output.
+
+By default, the file ID is displayed in the output; to see the file name, use the 'showtitles`
+option; this requires an additional API call per file.
+
+### Process multiple ACLs.
+```
 gam <UserTypeEntity> create|add permissions <TeamDriveEntityAdmin> <DriveFilePermissionEntity>
         [expires|expiration <Time>] [sendemail] [emailmessage <String>] adminaccess
+        <PermissionMatch>* [<PermissionMatchAction>]
 gam <UserTypeEntity> delete permissions <TeamDriveEntityAdmin> <DriveFilePermissionIDEntity> adminaccess
+        <PermissionMatch>* [<PermissionMatchAction>]
 ```
+Permission matching only applies when the `(json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])`
+variant of `<DriveFilePermissionEntity>` and `<DriveFilePermissionIDEntity>` is used.
+
+When adding permissions from JSON data, there is a default match: `pm not role owner em` that disables ownership changes.
+If you want to process all permissions, enter `pm em` to clear the default match.
+
+When adding permissions from JSON data, permissions with `deleted` true are never processed.
+
+When deleting permissions from JSON data, permissions with role `owner` true are never processed.
+
 ## Display Team Drive access for specific Team Drives
 These commands are used to display the ACLs on Team Drives themselves, not the files/folders on the Team Drives.
 ### oauth2.txt administrator access
@@ -229,10 +273,12 @@ gam info drivefileacl <TeamDriveEntityAdmin> <DriveFilePermissionIDorEmail>
         [showtitles] [formatjson]
 gam show drivefileacls <DriveFileEntity>
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        <PermissionMatch>* [<PermissionMatchAction>]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson]
 gam print drivefileacls <DriveFileEntity> [todrive <ToDriveAttributes>*]
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        <PermissionMatch>* [<PermissionMatchAction>]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson] [quotechar <Character>]
 ```
@@ -275,11 +321,13 @@ In these commands, the Google administrator named in oauth2.txt is used.
 gam show teamdriveacls
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
         [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
-        [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        [formatjson] [quotechar <Character>]
 gam print teamdriveacls [todrive <ToDriveAttribute>*]
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
         [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        [formatjson] [quotechar <Character>]
 ```
 By defalt, all Steam Drives are displayed; use the following options to select a subset of Team Drives:
 * `matchname <RegularExpression>` - Retrieve Team Drives with names that match a pattern.
@@ -295,12 +343,12 @@ gam <UserTypeEntity> show teamdriveacls
         teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
         [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
         [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
-        adminaccess
+        [formatjson] [quotechar <Character>] adminaccess
 gam <UserTypeEntity> print teamdriveacls [todrive <ToDriveAttribute>*]
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
         [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
-        adminaccess
+        [formatjson] [quotechar <Character>] adminaccess
 ```
 By defalt, all Team Drives are displayed; use the following options to select a subset of Team Drives:
 * `matchname <RegularExpression>` - Retrieve Team Drives with names that match a pattern.

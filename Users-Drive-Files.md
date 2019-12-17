@@ -186,6 +186,7 @@
         alternatelink|
         appdatacontents|
         appproperties|
+        basicpermissions|
         cancomment|
         canreadrevisions|
         capabilities|
@@ -260,7 +261,30 @@
         webviewlink|
         writerscanshare
 <DriveFieldNameList> ::= "<DriveFieldName>(,<DriveFieldName>)*"
+```
+`basicpermissions` is equivalent to:
+```
+permissions.allowFileDiscovery,
+permissions.deleted,
+permissions.domain,
+permissions.emailAddress,
+permissions.expirationTime,
+permissions.id,
+permissions.role,
+permissions.type
+```
+In particular, this omits these fields:
+```
+permissions.displayName,
+permissions.permissionDetails,
+permissions.photoLink,
+permissions.teamDrivePermissionDetails
+```
+This allows you to select the essential permission fields without enumerating them. Of course,
+you can specify `permissions` to get all of the fields, enumerate the specific fields you want or
+specify `basicpermissions` and additional permission fields, e.g., `permissions.displayName`.
 
+```
 <DriveOrderByFieldName> ::=
         createddate|createdtime|
         folder|

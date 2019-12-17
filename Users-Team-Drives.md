@@ -120,6 +120,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 
 ## Manage Team Drive access
 These commands must be issued by a user with Team Drive permission role organizer.
+### Process single ACLs.
 ```
 gam <UserTypeEntity> add drivefileacl <DriveFileEntity>
         anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>)
@@ -130,26 +131,55 @@ gam <UserTypeEntity> update drivefileacl <DriveFileEntity> <DriveFilePermissionI
         [expires|expiration <Time>] [removeexpiration [<Boolean>]] [showtitles]
 gam <UserTypeEntity> delete drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
         [showtitles]
+```
+By default, when an ACL is added/updated, GAM outputs details of the ACL. The `nodetails` option
+suppresses this output.
+
+By default, the file ID is displayed in the output; to see the file name, use the 'showtitles`
+option; this requires an additional API call per file.
+
+### Process multiple ACLs.
+```
 gam <UserTypeEntity> add permissions <DriveFileEntity> <DriveFilePermissionEntity>
         [expires|expiration <Time>] [sendemail] [emailmessage <String>]
+        <PermissionMatch>* [<PermissionMatchAction>]
 gam <UserTypeEntity> delete permissions <DriveFileEntity> <DriveFilePermissionIDEntity>
+        <PermissionMatch>* [<PermissionMatchAction>]
 ```
+Permission matching only applies when the `(json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])`
+variant of `<DriveFilePermissionEntity>` and `<DriveFilePermissionIDEntity>` is used.
+
+When adding permissions from JSON data, there is a default match: `pm not role owner em` that disables ownership changes.
+If you want to process all permissions, enter `pm em` to clear the default match.
+
+When adding permissions from JSON data, permissions with `deleted` true are never processed.
+
+When deleting permissions from JSON data, permissions with role `owner` true are never processed.
+
 ## Display Team Drive access
 These commands must be issued by a user with Team Drive permission role organizer.
 ```
 gam <UserTypeEntity> show drivefileacl <DriveFileEntity>
-        [adminaccess|asadmin] [showtitles] (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+        [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        <PermissionMatch>* [<PermissionMatchAction>]
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+        [formatjson] [adminaccess|asadmin]
 gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttribute>*]
-        [adminaccess|asadmin] [showtitles] (orderby <DriveFileOrderByFieldName> [ascending|descending])*
-        [oneitemperrow]
+        [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        <PermissionMatch>* [<PermissionMatchAction>]
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+        [formatjson] [quotechar <Character>] [adminaccess|asadmin]
+        
 gam <UserTypeEntity> show teamdriveacls
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
         [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
-        [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        [formatjson] [quotechar <Character>]
 gam <UserTypeEntity> print teamdriveacls [todrive <ToDriveAttribute>*]
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
         [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        [formatjson] [quotechar <Character>]
 ```
 By defalt, all Team Drives are displayed; use the following options to select a subset of Team Drives:
 * `matchname <RegularExpression>` - Retrieve Team Drives with names that match a pattern.
