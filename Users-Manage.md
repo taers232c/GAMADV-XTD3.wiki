@@ -42,6 +42,7 @@
         addresses|address|
         agreedtoterms|agreed2terms|
         aliases|
+        archived|
         changepasswordatnextlogin|changepassword|
         creationtime|
         customerid|
@@ -84,6 +85,7 @@
 ```
 <UserBasicAttribute> ::=
         (agreed2terms|agreedtoterms <Boolean>)|
+        (archived <Boolean>)|
         (changepassword|changepasswordatnextlogin <Boolean>)|
         (crypt|sha|sha1|sha-1|md5|nohash)|
         (customerid <String>)|
