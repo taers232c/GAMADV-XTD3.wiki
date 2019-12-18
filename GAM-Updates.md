@@ -1,6 +1,6 @@
 ### 4.97.14
 
-Update instructions for creating a project as Google has changed the flow slightly.
+Updated instructions for creating a project as Google has changed the flow slightly.
 
 ### 4.97.13
 
