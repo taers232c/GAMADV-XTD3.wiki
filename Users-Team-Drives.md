@@ -109,6 +109,13 @@ By default, Gam displays all Teams Drives accessible by the user.
 * `matchname <RegularExpression>` - Display Team Drives with names that match a pattern.
 * `(role|roles <TeamDriveACLRoleList>)* - Display Team Drives where the user has one of the specified roles.
 
+The Google Drive API does not list roles for Team Drives so GAM generates a role from the capabilities:
+* `commenter - canComment: True, canEdit: False`
+* `fileOrganizer - canAddChildren: True, canManageMembers: False`
+* `organizer - canManageMembers: True`
+* `reader - canCopy': True, canComment: False`
+* `writer - canEdit: True, canManageMembers: False`
+
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
 
