@@ -198,10 +198,6 @@ The following attributes are equivalent:
         sendnotifications false - sendupdates none
         sendnotifications true - sendupdates all
 
-<EventCreateAttribute> ::=
-        <EventAttribute>|
-        <EventNotificationAttribute>
-
 <EventImportAttribute> ::=
         <EventAttribute>|
         (organizername <String>)|
@@ -209,7 +205,6 @@ The following attributes are equivalent:
 
 <EventUpdateAttribute> ::=
         <EventAttribute>|
-        <EventNotificationAttribute>|
         clearattachments|
         (clearprivateproperty <PropertyKey>)|
         (clearsharedproperty <PropertyKey>)
@@ -268,9 +263,9 @@ and must have the specified values.
 
 ## Add, import and update calendar events
 ```
-gam calendar <CalendarEntity> add event [id <String>] <EventCreateAttribute>+
+gam calendar <CalendarEntity> add event [id <String>] <EventCreateAttribute>+ [<EventNotificationAttribute>]
 gam calendar <CalendarEntity> import event icaluid <iCalUID> <EventImportAttribute>+
-gam calendar <CalendarEntity> update event [<EventEntity>] <EventUpdateAttribute>+
+gam calendar <CalendarEntity> update event [<EventEntity>] <EventUpdateAttribute>+ [<EventNotificationAttribute>]
 ```
 You can specify multiple attachments; `<String>` is the title of the attachment and `<URL>` is a sharable link from Google Drive.
 You must specify all attachments in each command, you can not incrementally add attachments. You delete all attachments with the `clearattachments` option.
@@ -357,8 +352,8 @@ Calendar: testuser1@domain.com, Show Info 1 Event
 ```
 ## Delete selected calendar events
 ```
-gam calendar <CalendarEntity> delete event [<EventEntity>] [doit] [notifyattendees]
-gam calendar <CalendarEntity> purge events [<EventEntity>] [doit] [notifyattendees]
+gam calendar <CalendarEntity> delete event [<EventEntity>] [doit] [<EventNotificationAttribute>]
+gam calendar <CalendarEntity> purge events [<EventEntity>] [doit] [<EventNotificationAttribute>]
 ```
 No events are deleted unless you specify the `doit` option; omit `doit` to verify that you properly selected the events to delete.
 
@@ -374,7 +369,7 @@ gam calendar <CalendarEntity> wipe events
 
 ## Move calendar events to another calendar
 ```
-gam calendar <CalendarEntity> move event [<EventEntity>] to <CalendarItem> [notifyattendees]
+gam calendar <CalendarEntity> move event [<EventEntity>] destination|to <CalendarItem> [<EventNotificationAttribute>]
 ```
 
 ## Empty calendar trash
@@ -426,9 +421,9 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ### Old format commands
 These commands are backwards compatible with basic Gam.
 ```
-gam calendar <CalendarEntity> addevent <EventCreateAttribute>+
-gam calendar <CalendarEntity> deleteevent (id|eventid <EventID>)+ [doit] [notifyattendees|(sendnotifications <Boolean>)|(sendupdates all|externalonly|none)]
-gam calendar <CalendarEntity> moveevent (id|eventid <EventID>)+ destination <CalendarItem> [notifyattendees|(sendnotifications <Boolean>)|(sendupdates all|externalonly|none)]
+gam calendar <CalendarEntity> addevent <EventAttribute>+ [<EventNotificationAttribute>]
+gam calendar <CalendarEntity> deleteevent (id|eventid <EventID>)+ [doit] [<EventNotificationAttribute>]
+gam calendar <CalendarEntity> moveevent (id|eventid <EventID>)+ destination <CalendarItem> [<EventNotificationAttribute>]
 gam calendar <CalendarEntity> wipe
 gam calendar <CalendarEntity> printevents <EventSelectProperty>* <EventDisplayProperty>* [fields <EventFieldNameList>]
          [formatjson] [quotechar <Character>] [todrive <ToDriveAttribute>*]

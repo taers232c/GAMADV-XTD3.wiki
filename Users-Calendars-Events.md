@@ -240,10 +240,6 @@ The following attributes are equivalent:
         sendnotifications false - sendupdates none
         sendnotifications true - sendupdates all
 
-<EventCreateAttribute> ::=
-        <EventAttribute>|
-        <EventNotificationAttribute>
-
 <EventImportAttribute> ::=
         <EventAttribute>|
         (organizername <String>)|
@@ -251,7 +247,6 @@ The following attributes are equivalent:
 
 <EventUpdateAttribute> ::=
         <EventAttribute>|
-        <EventNotificationAttribute>|
         clearattachments|
         (clearprivateproperty <PropertyKey>)|
         (clearsharedproperty <PropertyKey>)
@@ -327,9 +322,9 @@ and must have the specified values.
 
 ## Add, import and update calendar events
 ```
-gam <UserTypeEntity> add event <UserCalendarEntity> [id <String>] <EventCreateAttribute>+
+gam <UserTypeEntity> add event <UserCalendarEntity> [id <String>] <EventAttribute>+ [<EventNotificationAttribute>]
 gam <UserTypeEntity> import event <UserCalendarEntity> icaluid <iCalUID> <EventImportAttribute>+
-gam <UserTypeEntity> update events <UserCalendarEntity> [<EventEntity>] <EventUpdateAttribute>+
+gam <UserTypeEntity> update events <UserCalendarEntity> [<EventEntity>] <EventUpdateAttribute>+ [<EventNotificationAttribute>]
 ```
 You can specify multiple attachments; `<String>` is the title of the attachment and `<URL>` is a sharable link from Google Drive.
 You must specify all attachments in each command, you can not incrementally add attachments. You delete all attachments with the `clearattachments` option.
@@ -423,8 +418,8 @@ User: testuser1@domain.com, Show Info Events in 1 Calendar
 ```
 ## Delete selected calendar events
 ```
-gam <UserTypeEntity> delete events <UserCalendarEntity> [<EventEntity>] [doit] [notifyattendees]
-gam <UserTypeEntity> purge events <UserCalendarEntity> [<EventEntity>] [doit] [notifyattendees]
+gam <UserTypeEntity> delete events <UserCalendarEntity> [<EventEntity>] [doit] [<EventNotificationAttribute>]
+gam <UserTypeEntity> purge events <UserCalendarEntity> [<EventEntity>] [doit] [<EventNotificationAttribute>]
 ```
 No events are deleted unless you specify the `doit` option; omit `doit` to verify that you properly selected the events to delete.
 
@@ -440,7 +435,7 @@ gam <UserTypeEntity> wipe events <UserCalendarEntity>
 
 ## Move calendar events to another calendar
 ```
-gam <UserTypeEntity> move events <UserCalendarEntity> [<EventEntity>] to <CalendarItem> [notifyattendees]
+gam <UserTypeEntity> move events <UserCalendarEntity> [<EventEntity>] destination|to <CalendarItem> [<EventNotificationAttribute>]
 ```
 
 ## Empty calendar trash
