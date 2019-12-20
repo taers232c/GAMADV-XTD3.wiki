@@ -165,6 +165,8 @@
         (guestscanmodify <Boolean>)|
         (guestscanseeotherguests <Boolean>)|
         guestscantseeotherguests|
+        (json [charset <Charset>] <JSONData>)|
+        (json file <FileName> [charset <Charset>])|
         (jsonattendees [charset <Charset>] <JSONData>)|(jsonattendees file <FileName> [charset <Charset>])|
         (location <String>)|
         (noreminders|(reminder email|popup|sms <Number>))|
@@ -391,26 +393,32 @@ gam calendar <CalendarEntity> info events [<EventEntity>] [maxinstances <Number>
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam calendar <CalendarEntity> show events [<EventEntity>] <EventDisplayProperty>* [fields <EventFieldNameList>]
+gam calendar <CalendarEntity> show events [<EventEntity>] <EventDisplayProperty>*
+        [fields <EventFieldNameList>]
         [countsonly] [formatjson]
 ```
 Any `<EventSelectProperty>` options must precede all other options.
 
 `<EventDisplayProperty> orderby starttime` is only valid with `<EventSelectProperty> singleevents`.
 
-By default, Gam displays event details, use `countsonly` to display only the number of events.
-
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
+
+By default, Gam displays event details, use `countsonly` to display only the number of events. `formatjson` does not apply in this case.
+
 ```
-gam calendar <CalendarEntity> print events [<EventEntity>] <EventDisplayProperty>* [fields <EventFieldNameList>]
+gam calendar <CalendarEntity> print events [<EventEntity>] <EventDisplayProperty>*
+         [fields <EventFieldNameList>]
          [countsonly] [formatjson] [quotechar <Character>] [todrive <ToDriveAttribute>*]
 ```
 Any `<EventSelectProperty>` options must precede all other options.
 
 `<EventDisplayProperty> orderby starttime` is only valid with `<EventSelectProperty> singleevents`.
 
-By default, Gam displays event details, use `countsonly` to display only the number of events.
+By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
+* `formatjson` - Display the fields in JSON format.
+
+By default, Gam displays event details, use `countsonly` to display only the number of events. `formatjson` does not apply in this case.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
