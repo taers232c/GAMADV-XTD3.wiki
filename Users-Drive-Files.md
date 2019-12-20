@@ -515,7 +515,7 @@ gam <UserTypeEntity> print filetree [todrive <ToDriveAttributes>*]
         <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [fields <FileTreeFieldNameList>] [delimiter <Character>]
-        [noindent]
+        [excludetrashed] [noindent]
 gam <UserTypeEntity> show filetree
         [anyowner|(showownedby any|me|others)]
         [select <DriveFileEntityListTree>] [selectsubquery <QueryDriveFile>] [depth <Number>]
@@ -524,6 +524,7 @@ gam <UserTypeEntity> show filetree
         <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
         (orderby <DriveOrderByFieldName> [ascending|descending])*
         [fields <FileTreeFieldNameList>] [delimiter <Character>]
+        [excludetrashed]
 ```
 By default, the file tree starting at the root and all orphans are shown.
 * `select <DriveFileEntityListTree>` - All files in the selected folder and below are shown.
@@ -537,6 +538,8 @@ The `depth <Number>` argument controls which files or folders within a selected 
 By default, all types of files and folders are displayed. You can specify a list of MIME types to display or a list of MIME types to suppress.
 * `showmimetype <MimeTypeList>` - Display files and folders with the specified MIME types.
 * `showmimetype not <MimeTypeList>` - Display files and folders with MIME types other than those specified.
+
+Use the `excludetrashed` option to suppress display of files in the trash.
 
 The `minimumfilesize <Integer>` option allows you to limit the display to files with binary content of size >= `<Integer>`.
 
