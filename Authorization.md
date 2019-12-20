@@ -43,18 +43,6 @@ Important!!! If you are upgrading from a GAM version before 4.85.00, see: [Updat
 ```
 ## Notes
 
-Gam's project commands use a special project from Jay to create/modify your projects. At the moment,
-this project is awaiting verification from Google so it can prompt you for authorization; until that
-verificayion os complete, use the following steps to authorize his project.
-
-* Go to https://admin.google.com/AdminHome?hl=en#Oauth2ScopeManagement:subtab=trusted
-* Click the yellow + Circle at bottom right.
-* For app type select "Web Application"
-* For OAuth2 Client ID put:
-```
-297408095146-fug707qsjv4ikron0hugpevbrjhkmsk7.apps.googleusercontent.com
-```
-
 If you are going to create a project from a Google Cloud Platform, verify the following steps:
 * Access the admin console and go to Apps -> Additional Google Services 
 * Look for the service "Google Cloud Platform" and click in the box next to it 
