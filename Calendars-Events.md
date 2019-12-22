@@ -365,6 +365,7 @@ calendar events. This is achieved by creating a temporary calendar, deleting the
 and then deleting the temporary calendar.
 
 ## Delete all calendar events
+`<CalendarEntity>` must specify a user's primary calendar.
 ```
 gam calendar <CalendarEntity> wipe events
 ```
