@@ -11,7 +11,7 @@ visibility  set in a single Gam command.
         restrictions.teammembersonly
 gam <UserTypeEntity> create|add teamdrive <Name>
         [(theme|themeid <String>) | ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
-        [<TeamDriveRestrictionsSubfieldName> <Boolean>]
+        (<TeamDriveRestrictionsSubfieldName> <Boolean>)*
         [hide <Boolean>]
 ```
 ### 4.97.19

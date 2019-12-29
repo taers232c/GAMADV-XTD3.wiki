@@ -93,7 +93,7 @@ In these commands, the Google administrator named in oauth2.txt is used.
 gam update teamdrive <TeamDriveEntity> [name <Name>]
         [(theme|themeid <String>)|
          ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
-        [<TeamDriveRestrictionsFieldName> <Boolean>]
+        (<TeamDriveRestrictionsFieldName> <Boolean>)*
 ```
 ### Named administrator access
 In these commands, you specify an administrator and then indicate that you want domain administrator access with the adminaccess option.
@@ -101,7 +101,7 @@ In these commands, you specify an administrator and then indicate that you want 
 gam <UserTypeEntity> update teamdrive <TeamDriveEntity> [adminaccess|asadmin] [name <Name>]
         [(theme|themeid <String>)|
          ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
-        [<TeamDriveRestrictionsFieldName> <Boolean>]
+        (<TeamDriveRestrictionsFieldName> <Boolean>)*
 ```
 * `themeid` - a Team Drive themeId obtained from `show teamdrivethemes`
 * `customtheme` - set the backgroundImageFile property described here:  https://developers.google.com/drive/v3/reference/teamdrives

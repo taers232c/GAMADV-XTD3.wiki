@@ -68,12 +68,12 @@ gam <UserTypeEntity> show teamdrivethemes
 gam <UserTypeEntity> create teamdrive <Name>
         [(theme|themeid <String>)|
          ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
-        [<TeamDriveRestrictionsSubfieldName> <Boolean>]
+        (<TeamDriveRestrictionsSubfieldName> <Boolean>)*
         [hide <Boolean>]
 gam <UserTypeEntity> update teamdrive <TeamDriveEntity> [adminaccess|asadmin] [name <Name>]
         [(theme|themeid <String>)|
          ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
-        [<TeamDriveRestrictionsSubfieldName> <Boolean>]
+        (<TeamDriveRestrictionsSubfieldName> <Boolean>)*
 ```
 * `themeid` - a Team Drive themeId obtained from `show teamdrivethemes`
 * `customtheme` - set the backgroundImageFile property described here:  https://developers.google.com/drive/v3/reference/teamdrives
