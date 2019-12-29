@@ -300,6 +300,7 @@
 <SchemaName> ::= <String>
 <Section> ::= <String>
 <SerialNumber> ::= <String>
+<ServiceAccountKey> ::= <String>
 <SheetEntity> ::= <String>|id:<Number>
 <SiteACLScope> ::=
         <EmailAddress>|user:<EmailAdress>|group:<EmailAddress>|
