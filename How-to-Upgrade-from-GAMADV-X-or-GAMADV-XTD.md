@@ -207,7 +207,7 @@ https://admin.google.com/domain.com/AdminHome?#OGX:ManageOauthClients
 admin@server:/Users/admin/bin/gamadv-xtd3$
 ```
 The link shown in the error message should take you directly to the authorization screen.
-If not, in the Admin console, click `Security`, click `Show more`, click `Advanced settings`, click `Manage API client access`.
+If not, in the Admin console, click `Security`, click `Advanced settings`, click `Manage API client access`.
 Paste SVCACCTID in the `Client Name` box and the complete list of scopes in the `One or More API Scopes` box, click `Authorize`.
 
 ### Verify GAMADV-XTD3 service account access.
@@ -451,7 +451,7 @@ https://admin.google.com/domain.com/AdminHome?#OGX:ManageOauthClients
 C:\GAMADV-XTD3>
 ```
 The link shown in the error message should take you directly to the authorization screen.
-If not, in the Admin console, click `Security`, click `Show more`, click `Advanced settings`, click `Manage API client access`.
+If not, in the Admin console, click `Security`, click `Advanced settings`, click `Manage API client access`.
 Paste SVCACCTID in the `Client Name` box and the complete list of scopes in the `One or More API Scopes` box, click `Authorize`.
 
 ### Verify GAMADV-XTD3 service account access.
