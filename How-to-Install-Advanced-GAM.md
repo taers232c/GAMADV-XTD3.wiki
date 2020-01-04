@@ -183,23 +183,18 @@ Please go to:
 
 https://console.developers.google.com/apis/credentials?project=gam-project-abc-def-ghi
 
-1. Click the blue "Create credentials" button. Choose "OAuth client ID".
-2. Click the blue "Configure consent screen" button. Enter "GAM" for "Application name".
-3. Leave other fields blank. Click "Save" button.
-4. Choose "Other". Enter a desired value for "Name". Click the blue "Create" button.
-5. Copy your "client ID" value.
-
+1. Enter "GAM" for "Application name".
+2. Leave other fields blank. Click "Save" button.
+3. Choose "Other". Enter "GAM" for "Name". Click the blue "Create" button.
+4. Copy your "client ID" value.
 
 Enter your Client ID: 
 CLIENTID.apps.googleusercontent.com
 
-Now go back to your browser and copy your client secret.
+5. Go back to your browser and copy your "client secret" value.
 Enter your Client Secret: 
 CLIENTSECRET
-Almost there! Now please switch back to your browser and:
-
-Click OK to close "OAuth client" popup if it's still open.
-Press Enter when done...
+6. Go back to your browser and click OK to close the "OAuth client" popup if it\'s still open.
 That's it! Your GAM Project is created and ready to use.
 
 admin@server:/Users/admin/bin/gamadv-xtd3$ 
