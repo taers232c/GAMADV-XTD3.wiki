@@ -186,8 +186,8 @@ https://console.developers.google.com/apis/credentials?project=gam-project-abc-d
 1. Click the blue "Create credentials" button. Choose "OAuth client ID".
 2. Click the blue "Configure consent screen" button. Enter "GAM" for "Application name".
 3. Leave other fields blank. Click "Save" button.
-3. Choose "Other". Enter a desired value for "Name". Click the blue "Create" button.
-4. Copy your "client ID" value.
+4. Choose "Other". Enter a desired value for "Name". Click the blue "Create" button.
+5. Copy your "client ID" value.
 
 
 Enter your Client ID: 
