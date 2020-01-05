@@ -37,7 +37,7 @@
   - [todrive Service Account access](#todrive-service-account-access)
   - [No Service Account access possible](#no-service-account-access-possible)
   - [Test Client and Service Account access on your computer](#test-client-and-service-account-access-on-your-computer)
-  - [Install GAM on the limited user's computer](#install-gam-on-the-limited-user-s-computer)
+  - [Install GAM on the limited users computer](#install-gam-on-the-limited-users-computer)
   - [Test Client and Service Account access on the non-administrator computer](#test-client-and-service-account-access-on-the-non-administrator-computer)
   - [Unselect limited section on your computer.](#unselect-limited-section-on-your-computer)
 
@@ -599,7 +599,7 @@ Edit the `client_secrets.json` file in the 'limited` subdirectory to have a sing
 {}
 ```
 
-## Install GAM on the limited user's computer
+## Install GAM on the limited users computer
 Install GAM on the limited user's computer; it can be a different OS than your computer;
 if asked by the installer, indicate:
 * that you do not want to set up a project
