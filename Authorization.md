@@ -37,9 +37,9 @@
   - [todrive Service Account access](#todrive-service-account-access)
   - [No Service Account access possible](#no-service-account-access-possible)
   - [Test Client and Service Account access on your computer](#test-client-and-service-account-access-on-your-computer)
-  - [Install GAM on the limited user's computer](#install-gam-on-the-limited-user's-computer)
+  - [Install GAM on the limited user's computer](#install-gam-on-the-limited-user-s-computer)
   - [Test Client and Service Account access on the non-administrator computer](#test-client-and-service-account-access-on-the-non-administrator-computer)
-  - [Unselect `limited` section on your computer.](#unselect-`limited`-section-on-your-computer)
+  - [Unselect limited section on your computer.](#unselect-limited-section-on-your-computer)
 
 ## Introduction
 GAM requires authorization to perform tasks on your domain; the tasks break down into two categories:
@@ -627,7 +627,7 @@ Copy `client_secrets.json`, `oauth2.txt` and `oauth2service.json` from the `limi
 Issue various Gam commands to verify that the limited user has only the desired access.
 If you need to make changes, make them on your computer and then re-copy `client_secrets.json`, `oauth2.txt` and `oauth2service.json` to the limited user's computer.
 
-## Unselect `limited` section on your computer.
+## Unselect limited section on your computer.
 Once you have finished setting up authorizations for the limited user, you need to reset your `gam.cfg` to point to your default section or another section.
 ```
 gam select default save
