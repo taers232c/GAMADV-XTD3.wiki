@@ -22,8 +22,8 @@
   - [Delete Service Accounts from projects](#delete-service-accounts-from-projects)
   - [Display Service Accounts for projects](#display-service-accounts-for-projects)
 - [Manage Service Account keys](#manage-service-account-keys)
-  - [Create a new Service Account key](#create-a-new-service-account-key
-  - [Update an existing Service Account key](#`update-an-existing-service-account-key))
+  - [Create a new Service Account key](#create-a-new-service-account-key)
+  - [Update an existing Service Account key](#update-an-existing-service-account-key)
   - [Replace all existing Service Account keys](#replace-all-existing-service-account-keys)
   - [Delete Service Account keys](#delete-service-account-keys)
   - [Display Service Account keys](#display-service-account-keys)
