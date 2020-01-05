@@ -410,7 +410,7 @@ The two forms of the command are equivalent; the second form is used by Basic Ga
 ```
 gam replace sakeys [(algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|(localkeysize 1024|2048|4096)]
 gam rotate sakeys retain_none [(algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|(localkeysize 1024|2048|4096)]
-
+```
 ## Delete Service Account keys
 You can delete Service Accounts keys thus revoking access for that key. Generally, you will
 delete a service account key for a distributed copy of an `oauth2service.json` file to disable
