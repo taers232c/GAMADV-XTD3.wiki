@@ -4,33 +4,57 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
 - [Notes](#notes)
-- [Create a new project for GAM authorization](#create-a-new-project-for-gam-authorization)
-- [Use an existing project for GAM authorization](#use-an-existing-project-for-gam-authorization)
-- [Add additional Service Accounts to a project](#add-additional-service-accounts-to-a-project)
-- [Update an existing project for GAM authorization](#update-an-existing-project-for-gam-authorization)
-- [Delete an existing project for GAM authorization](#delete-an-existing-project-for-gam-authorization)
-- [Display projects](#display-projects)
-- [Create GAM Client credentials](#create-gam-client-credentials)
-- [Update GAM Client credentials](#update-gam-client-credentials)
-- [Delete GAM Client credentials](#delete-gam-client-credentials)
-- [Verify GAM Client credentials](#verify-gam-client-credentials)
-- [Export GAM Client credentials](#export-gam-client-credentials)
-- [Import GAM Client credentials](#import-gam-client-credentials)
-- [Full GAM Service Account access](#full-gam-service-account-access)
-- [Selective GAM Service Account access](#selective-gam-service-account-access)
-- [Configure Limited Access](#configure-limited-access)
+- [Manage Projects](#manage-projects)
+  - [Create a new project for GAM authorization](#create-a-new-project-for-gam-authorization)
+  - [Use an existing project for GAM authorization](#use-an-existing-project-for-gam-authorization)
+  - [Update an existing project for GAM authorization](#update-an-existing-project-for-gam-authorization)
+  - [Delete an existing project for GAM authorization](#delete-an-existing-project-for-gam-authorization)
+  - [Display projects](#display-projects)
+- [Manage Client credentials](#manage-client-credentials)
+  - [Create Client credentials](#create-client-credentials)
+  - [Update Client credentials](#update-client-credentials)
+  - [Delete Client credentials](#delete-client-credentials)
+  - [Verify Client credentials](#verify-client-credentials)
+  - [Export Client credentials](#export-client-credentials)
+  - [Import Client credentials](#import-client-credentials)
+- [Manage Service Accounts](#manage-service-accounts)
+  - [Add Service Accounts to projects](#add-service-accounts-to-projects)
+  - [Delete Service Accounts from projects](#delete-service-accounts-from-projects)
+  - [Display Service Accounts for projects](#display-service-accounts-for-projects)
+- [Manage Service Account keys](#manage-service-account-keys)
+  - [Create a new Service Account key](#create-a-new-service-account-key
+  - [Update an existing Service Account key](#`update-an-existing-service-account-key))
+  - [Replace all existing Service Account keys](#replace-all-existing-service-account-keys)
+  - [Delete Service Account keys](#delete-service-account-keys)
+  - [Display Service Account keys](#display-service-account-keys)
+- [Manage Service Account access](#manage-service-account-access)
+  - [Full Service Account access](#full-service-account-access)
+  - [Selective Service Account access](#selective-service-account-access)
+- [Configure Limited access](#configure-limited-access)
+  - [Limited Client access](#limited-client-access)
+  - [No Client access](#no-client-access)
+  - [Limited Service Account access](#limited-service-account-access)
+  - [todrive Service Account access](#todrive-service-account-access)
+  - [No Service Account access possible](#no-service-account-access-possible)
+  - [Test Client and Service Account access on your computer](#test-client-and-service-account-access-on-your-computer)
+  - [Install GAM on the limited user's computer](#install-gam-on-the-limited-user's-computer)
+  - [Test Client and Service Account access on the non-administrator computer](#test-client-and-service-account-access-on-the-non-administrator-computer)
+  - [Unselect `limited` section on your computer.](#unselect-`limited`-section-on-your-computer)
 
 ## Introduction
-GAM requires authorization to perform tasks on your domain; the tasks break down into two categories.
+GAM requires authorization to perform tasks on your domain; the tasks break down into two categories:
 * Client - Manipulate objects in the domain; the Client acts on its own behalf to perform the tasks. Examples: add a user, update a group, delete a class, share a printer.
 * Service Account - Manipulate objects that belong to users; the Service Account acts on behalf of the user to perform the tasks. Examples: view user files, calendars.
 
-Important!!! If you are upgrading from a GAM version before 4.85.00, see: [Update GAM Client credentials](#update-gam-client-credentials)
+You create projects that define these authorizations.
+
+Important!!! If you are upgrading from a GAM version before 4.85.00, see: [Update Client credentials](#update-gam-client-credentials)
 
 ## API documentation
 * https://cloud.google.com/resource-manager/reference/rest/v1/projects/create
 * https://cloud.google.com/resource-manager/reference/rest/v1/projects/list
 * https://developers.google.com/identity/protocols/googlescopes
+* https://cloud.google.com/iam/docs/understanding-service-accounts
 
 ## Definitions
 ```
@@ -38,8 +62,17 @@ Important!!! If you are upgrading from a GAM version before 4.85.00, see: [Updat
 <APIScopeURLList> ::= "<APIScopeURL>(,<APIScopeURL>)*"
 <ProjectID> ::= <String>
         Must match this Python Regular Expression: [a-z][a-z0-9-]{4,28}[a-z0-9]
+<ProjectName> ::= <String>
+        Must match this Python Regular Expression: [a-zA-Z0-9 '"!-]{4,30}
 <ServiceAccountName> ::= <String>
         Must match this Python Regular Expression: [a-z][a-z0-9-]{4,28}[a-z0-9]
+<ServiceAccountDisplayName> ::= <String>
+        Maximum of 100 characters
+<ServiceAccountDescrition> ::= <String>
+        Maximum of 256 chcracters
+<ServiceAccountEmail> ::= <ServiceAccountName>@<ProjectID>.iam.gserviceaccount.com
+<ServiceAccountUniqueID> ::= <Number>
+<ServiceAccountKey> ::= <String>
 ```
 ## Notes
 
@@ -49,101 +82,124 @@ If you are going to create a project from a Google Cloud Platform, verify the fo
 * In the top right corner click "ON"
 * Confirm you want to turn it on in the pop-up box.
 
-In all of the project commands, `<EmailAddress>` can be omitted; you will be prompted for a value. If you want to use
-any of the options after `<EmailAddress>`, you must enter `""` as a placeholder. If you enter a value, it must be a
-full address, i.e., user@domain.com.
+## Manage Projects
+In all of the project commands, the G Suite administrator`<EmailAddress>` can be omitted; you will be prompted for a value.
+You must enter a full address, i.e., user@domain.com.
 
 ## Create a new project for GAM authorization
 Create a new project to create and download two files: `client_secrets.json` for the Client and `oauth2service.json` for the Service Account.
 On-screen instructions lead you through the process.
-```
-gam create project [admin <EmailAddress>] [project <ProjectID>] [parent <String>]
-```
-* `admin <EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
-* `project <ProjectID>` - A Google API project ID; if omitted, a project ID will be created with the form: gam-project-abc-def-jki
-* `parent <String>` - A Resource Manager folder name
+
+### Default values
+* `<ProjectID>` - "gam-project-abc-def-jki" where "abc-def-ghi" are randomly generated
+* `<ProjectName>` - "GAM Project"
+* `<ServiceAccountName>` - `<ProjectID>`
+* `<ServiceAccountDisplayName>` - `<ProjectName>`
+* `<ServiceAccountDescription>` - `<ServiceAccountDisplayName>`
+
+### Basic
+Create a project with default values for the project and service account.
 ```
 gam create project [<EmailAddress>] [<ProjectID>]
 ```
-* `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
-* `<ProjectID>` - A Google API project ID; if omitted, a project ID will be created with the form: gam-project-abc-def-jki
+* `<EmailAddress>` - G Suite administrator; if omitted, you will be prompted for the address
+* `<ProjectID>` - A new Google project ID; if omitted, a default value will be used
 
+### Advanced
+Create a project with user-specified values for the project and service account.
+```
+gam create project [admin <EmailAddress>] [project <ProjectID>]
+        [projectname <ProjectName>] [parent <String>]
+        [saname <ServiceAccountName>] [sadisplayname <ServiceAccountDisplayName>]
+        [sadescription <ServiceAccountDescription>]
+```
+* `admin <EmailAddress>` - G Suite administrator; if omitted, you will be prompted for the address
+* `project <ProjectID>` - A new Google project ID; if omitted, a default value will be used
+* `projectname <ProjectName>` - Google project name
+* `parent <String>` - A Resource Manager folder name
+* `saname <ServiceAccountName>` - Service account name; combined with `<ProjectID>` to form `<ServiceAccountEmail>`
+* `sadisplayname <ServiceAccountDisplayName>` - Service account display name
+* `sadescription <ServiceAccountDescription>` - Service account description
+```
 ## Use an existing project for GAM authorization
 Use an existing project to create and download two files: `client_secrets.json` for the Client and `oauth2service.json` for the Service Account.
 On-screen instructions lead you through the process.
+### Default values
+* `<ServiceAccountName>` - `<ProjectID>`
+* `<ServiceAccountDisplayName>` - `<ProjectName>`
+* `<ServiceAccountDescription>` - `<ServiceAccountDisplayName>`
+
+### Basic
+Use an existing project with default values for the service account.
+```
+gam use project [<EmailAddress>] [project <ProjectID>]
+```
+* `<EmailAddress>` - G Suite administrator; if omitted, you will be prompted for the address
+* `<ProjectID>` - An existing Google project ID; if omitted, you will be prompted for the ID
+
+### Advanced
+Use an existing project with user-specified values for the service account.
 ```
 gam use project [admin <EmailAddress>] [project <ProjectID>]
+        [saname <ServiceAccountName>] [sadisplayname <ServiceAccountDisplayName>]
+        [sadescription <ServiceAccountDescription>]
 ```
-* `admin <EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
-* `project <ProjectID>` - A Google API project ID; if omitted, you will be prompted for the project ID
-```
-gam use project [<EmailAddress>] [<ProjectID>]
-```
-* `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
-* `<ProjectID>` - A Google API project ID; if omitted, you will be prompted for the project ID
-
-## Add additional Service Accounts to a project
-You can add additional service accounts to a project and assign it specific access APIs. This command
-creates a new `oauth2service.json` file; it will not overwrite an existing file so you must rename the existing
-file or define a new section in `gam.cfg` that refrences a different `oauth2service_json` or `config_dir`.
-```
-gam addsvcacct project [<EmailAddress>] [gam|<ProjectID>|(filter <String>)]
-        name <ServiceAccountName> [displayname <String>]
-```
-By default, the service account will be added to the project project referenced in `oauth2.txt`; use these options to select other projects.
-* `gam` - Update projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`
-* `<ProjectID>` - A Google API project ID
-* `filter <String>` - A filter to select projects accessible by the administrator; see the API documentation
-
-The `name <ServiceAccountName>` option is required, `<ServiceAccountName>` must be unique within the project
-and must consist of letters, digits and dashes.
-
-After adding an additional service account, you can select specific access APIs for it.
-[Selective GAM Service Account access](#selective-gam-service-account-access)
+* `admin <EmailAddress>` - G Suite administrator; if omitted, you will be prompted for the address
+* `project <ProjectID>` - An existing Google project ID; if omitted, you will be prompted for the ID
+* `saname <ServiceAccountName>` - Service account name; combined with `<ProjectID>` to form `<ServiceAccountEmail>`
+* `sadisplayname <ServiceAccountDisplayName>` - Service account display name
+* `sadescription <ServiceAccountDescription>` - Service account description
 
 ## Update an existing project for GAM authorization
 This command is used when GAM has added new capabilities that require additional APIs to be added to your project.
 ```
-gam update project [<EmailAddress>] [gam|<ProjectID>|(filter <String>)]
+gam update project [<EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
 ```
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
 
-By default, the project referenced in `oauth2.txt` will be updated; use these options to select other projects.
-* `gam` - Update projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`
+Use these options to select projects.
+* `current` - The project referenced in `client_secret.json`; this is the default
+* `gam` - Projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`
 * `<ProjectID>` - A Google API project ID
 * `filter <String>` - A filter to select projects accessible by the administrator; see the API documentation
 
 ## Delete an existing project for GAM authorization
 ```
-gam delete project [<EmailAddress>] [gam|<ProjectID>|(filter <String>)]
+gam delete project [<EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
 ```
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
 
-By default, the project referenced in `oauth2.txt` will be deleted; use these options to select other projects.
-* `gam` - Delete projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`
+Use these options to select projects.
+* `current` - The project referenced in `client_secret.json`; this is the default
+* `gam` - Projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`
 * `<ProjectID>` - A Google API project ID
 * `filter <String>` - A filter to select projects accessible by the administrator; see the API documentation
 
 ## Display projects
-Display Google API projects.
+Display Google API projects as an indented list of keys and values.
 ```
-gam show projects [<EmailAddress>] [all|gam|<ProjectID>|(filter <String>)]
+gam show projects [<EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
 ```
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
 
-By default, projects created by Gam will be displayed; use these options to select other projects.
-* `all` - Display all projects accessible by the administrator
-* `gam` - Display projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`; this is the default
+Use these options to select projects.
+* `all` - All projects accessible by the administrator; this is the default
+* `current` - The project referenced in `client_secret.json`
+* `gam` - Projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`
 * `<ProjectID>` - A Google API project ID
 * `filter <String>` - A filter to select projects accessible by the administrator; see the API documentation
+
+Display Google API projects as columns of fields.
 ```
-gam print projects [<EmailAddress>] [all|gam|<ProjectID>|(filter <String>)] [todrive <ToDriveAttributes>*] [formatjson] [quotechar <Character>]
+gam print projects [<EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
+        [todrive <ToDriveAttributes>*] [formatjson] [quotechar <Character>]
 ```
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
 
-By default, projects created by Gam will be displayed; use these options to select other projects.
-* `all` - Display all projects accessible by the administrator
-* `gam` - Display projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`; this is the default
+Use these options to select projects.
+* `all` - All projects accessible by the administrator; this is the default
+* `current` - The project referenced in `client_secret.json`
+* `gam` - Projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`
 * `<ProjectID>` - A Google API project ID
 * `filter <String>` - A filter to select projects accessible by the administrator; see the API documentation
 
@@ -156,7 +212,9 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
-## Create GAM Client credentials
+## Manage Client credentials
+
+## Create Client credentials
 ```
 gam oauth|oauth2 create|request [<EmailAddress>]
 ```
@@ -174,7 +232,7 @@ gam config no_browser true oauth request [<EmailAddress>]
 You will be given instructions on how to get the authorization on another computer and apply it locally.
 Or, if you're on a PC and have Firefox or Chrome, you can perform the steps locally.
 
-## Update GAM Client credentials
+## Update Client credentials
 Due to an earlier Google limitation, GAM had to authorize Client access in two steps. That limitation has been eliminated and now GAM can authorize
 Client access in one step. This change requires a one-time update of the client access file `oauth2.txt`. If you are running any Advanced GAM version before
 `4.85.00`, perform the following command:
@@ -195,13 +253,13 @@ gam config no_browser true oauth update
 You will be given instructions on how to get the authorization on another computer and apply it locally.
 Or, if you're on a PC and have Firefox or Chrome, you can perform the steps locally.
 
-## Delete GAM Client credentials
+## Delete Client credentials
 ```
 gam oauth|oauth2 delete|revoke
 ```
 Revoke the credentials in the file `oauth2.txt` and then delete the file.
 
-## Verify GAM Client credentials
+## Verify Client credentials
 ```
 <AccessToken> ::= <String>
 <IDToken> ::= <String>
@@ -211,7 +269,7 @@ The Client Secret is not shown by default, user `showsecret` to have it displaye
 
 These options are used for debugging: `accesstoken <AccessToken> idtoken <IDToken> showdetails`.
 
-## Export GAM Client credentials
+## Export Client credentials
 
 The client credentials are stored in a specially formatted `oauth2.txt` file that is base64 encoded.
 GAM can export `oauth2.txt` into a JSON formatted file so its contents can be viewed.
@@ -220,13 +278,164 @@ gam oauth|oauth2 export [<FileName>]
 ```
 If `<FileName>` is omitted, the JSON data is written to stdout.
 
-## Import GAM Client credentials
+## Import Client credentials
 
 GAM can import `oauth2.txt` files generated with the `gam oauth export` command.
 ```
 gam oauth|oauth2 import <FileName>
 ```
-## Full GAM Service Account access
+
+## Manage Service Accounts
+In all of the service account commands, the G Suite administrator`<EmailAddress>` can be omitted; you will be prompted for a value.
+You must enter a full address, i.e., user@domain.com.
+
+## Add Service Accounts to projects
+You can add additional service accounts to a project and assign it specific access APIs. This command
+creates a new `oauth2service.json` file; it will not overwrite an existing file so you must rename the existing
+file or define a new section in `gam.cfg` that refrences a different `oauth2service_json` or `config_dir`.
+
+### Default values
+* `<ServiceAccountName>` - "gam-svcacct-abc-def-jki" where "abc-def-ghi" are randomly generated
+* `<ServiceAccountDisplayName>` - `<ServiceAccountName>`
+* `<ServiceAccountDescription>` - `<ServiceAccountDisplayName>`
+```
+gam add svcacct [<EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
+        [saname <ServiceAccountName>] [sadisplayname <ServiceAccountDisplayName>]
+        [sadescription <ServiceAccountDescription>]
+```
+* `<EmailAddress>` - G Suite administrator; if omitted, you will be prompted for the address
+
+Use these options to select projects.
+* `current` - The project referenced in `client_secret.json`; this is the default
+* `gam` - Projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`
+* `<ProjectID>` - A Google API project ID
+* `filter <String>` - A filter to select projects accessible by the administrator; see the API documentation
+
+Use these options to select user-specified values..
+* `saname <ServiceAccountName>` - Service account name; combined with `<ProjectID>` to form `<ServiceAccountEmail>`
+* `sadisplayname <ServiceAccountDisplayName>` - Service account display name
+* `sadescription <ServiceAccountDescription>` - Service account description
+
+After adding an additional service account, you can select specific access APIs for it.
+[Selective Service Account access](#selective-service-account-access)
+
+## Delete Service Accounts from projects
+```
+gam delete svcacct [<EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
+        (saemail <ServiceAccountEmail>)|(saname <ServiceAccountName>)|(sauniqueid <ServiceAccountUniqueID>)
+```
+* `<EmailAddress>` - G Suite administrator; if omitted, you will be prompted for the address
+
+Use these options to select projects.
+* `current` - The project referenced in `client_secret.json`; this is the default
+* `gam` - Projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`
+* `<ProjectID>` - A Google API project ID
+* `filter <String>` - A filter to select projects accessible by the administrator; see the API documentation
+
+## Display Service Accounts for projects
+Display Service Accounts as an indented list of keys and values.
+```
+gam show svcaccts [<EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
+```
+Display Service Accounts as columns of fields.
+```
+gam print svcaccts [<EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
+        [todrive <ToDriveAttributes>*] [formatjson] [quotechar <Character>]
+```
+* `<EmailAddress>` - G Suite administrator; if omitted, you will be prompted for the address
+
+Use these options to select projects.
+* `all` - All projects accessible by the administrator; this is the default
+* `current` - The project referenced in `client_secret.json`
+* `gam` - Projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`
+* `<ProjectID>` - A Google API project ID
+* `filter <String>` - A filter to select projects accessible by the administrator; see the API documentation
+
+## Manage Service Account keys
+The `oauth2service.json` file contains a private key that is used to authenticate Service Account access.
+This private key will be referred to as the `current` privte key.
+
+Each Service Account in a project typically has one private key but it can have multiple keys; this might be the
+case if you have several users with Gam access where they will all access the same Service Account but with different keys.
+You will distribute different `oauth2service.json` files to each user, each with its own private key.
+
+There are several methods for generating private keys:
+* `algorithm KEY_ALG_RSA_1024` - Google generates a 1024 bit key; not recommended
+* `algorithm KEY_ALG_RSA_2048` - Google generates a 2048 bit key
+* `localkeysize 1024` - Gam generates a 1024 bit key; this is not recommended
+* `localkeysize 2048` - Gam generates a 2048 bit key; this is the default
+* `localkeysize 4096` - Gam generates a 4096 bit key
+
+## Create a new Service Account key
+Create a new Service Account private key; all existing private keys remain valid.
+The `oauth2service.json` file is updated with the new private key.
+
+Keep a good record of where each Service Account key is used as the keys themselves do not record this information.
+
+The two forms of the command are equivalent; the second form is used by Basic Gam.
+```
+gam create sakey [(algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|(localkeysize 1024|2048|4096)]
+gam rotate sakey retain_existing [(algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|(localkeysize 1024|2048|4096)]
+```
+To distribute `oauth2service.json` files with unique private keys perform the following steps:
+```
+copy oauth2service.json to oauth2service.save
+repeat
+  gam rotate sakeys retain_existing
+  distribute updated oauth2service.json file
+  copy oauth2service.save to oauth2service.json
+```
+
+## Update an existing Service Account key
+Revoke the current Service Account key and replace it with a new private key; all other private keys remain valid.
+The `oauth2service.json` file is updated with the new private key. If you had previously distributed
+this `oauth2service.json` file to other users, you must redistribute the updated file as the private key
+in the distributed copies has been revoked.
+
+The two forms of the command are equivalent; the second form is used by Basic Gam.
+```
+gam update sakey [(algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|(localkeysize 1024|2048|4096)]
+gam rotate sakey relace_current [(algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|(localkeysize 1024|2048|4096)]
+```
+## Replace all existing Service Account keys
+Create a new Service Account private key; all existing private keys are revoked.
+The `oauth2service.json` file is updated with the new private key. If you had previously distributed
+any `oauth2service.json` file to other users, you must redistribute the updated file as the private key
+in the distributed copies has been revoked.
+
+This command can be used if your Service Account keys have been compromised; all existing private keys are revoked.
+
+The two forms of the command are equivalent; the second form is used by Basic Gam.
+```
+gam replace sakeys [(algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|(localkeysize 1024|2048|4096)]
+gam rotate sakeys retain_none [(algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|(localkeysize 1024|2048|4096)]
+
+## Delete Service Account keys
+You can delete Service Accounts keys thus revoking access for that key. Generally, you will
+delete a service account key for a distributed copy of an `oauth2service.json` file to disable
+that user's service account access.
+
+You can disable your current Service Account key if you specify the `doit` argument. This is your
+acknowledgement that you will have to manually create a new Service Account key in the Developer's Console.
+```
+gam delete sakeys <ServiceAccountKeyList>+ [doit]
+```
+## Display Service Account keys
+There are system keys and user keys; user keys are what Gam uses; GCP uses system keys.
+
+Display Service Account keys as an indented list of keys and values.
+```
+gam show sakeys [all|system|user]
+```
+* `all` - Display system and user keys; this is the default
+* `system` - Display system keys
+* `user` - Display user keys
+
+The private key currently being used in `oauth2service.json` will be marked as `usedToAuthenticateThisRequest: True`.
+
+## Manage Service Account access
+
+## Full Service Account access
 
 Verify that the Service Account credentials have been authorized. If they have not, you will be given instructions
 as to how to perform the authorization.
@@ -264,7 +473,7 @@ gam user <EmailAddress> check serviceaccount (scope|scopes <APIScopeURLList>)*
 * `scopes <APIScopeURLList>` - Verify/enable service account access for a set of specific scopes rather than the
 default list.
 
-## Selective GAM Service Account access
+## Selective Service Account access
 
 Verify/enable service account access for a selected list of APIs rather than the default list.
 ```
@@ -272,7 +481,7 @@ gam user <EmailAddress> update serviceaccount
 ```
 * `<EmailAddress>` - A non-G Suite administrator.
 
-## Configure Limited Access
+## Configure Limited access
 You can configure GAM to allow users limited access to your domain via GAM.
 You can limit both client and service account access.
 You can repeat these steps if you want to configure multiple limited users;
@@ -294,7 +503,7 @@ Select the `limited` section
 gam select limited save
 ```
 
-### Limited Client Access
+## Limited Client access
 Perform these steps to allow limited client access:
 
 Configure `todrive` to allow uploading of files to the limited user's Google Drive.
@@ -318,7 +527,7 @@ If the limited user will have service account access, login as a Google admin.
 gam oauth create
 ```
 
-### No Client Access
+## No Client access
 Perform these steps to allow no client access:
 
 Configure `todrive` to allow uploading of files to the limited user's Google Drive.
@@ -337,13 +546,13 @@ Make a `oauth2.txt` file in the 'limited` subdirectory with a single line as fol
 ```
 This will prevent the limited user from having any client access.
 
-### Limited Service Account Access
+## Limited Service Account access
 Perform these steps:
 
 Create a a new service account in your project that will be used for the limited user;
 this will create `outh2service.json`.
 ```
-gam addsvcacct project name "gam-limited" displayname "GAM Limited"
+gam add svcacct name "gam-limited" displayname "GAM Limited"
 ```
 
 Authorize the  desired APIs; this will update `oauth2service.json` with the list of authorized APIs.
@@ -356,7 +565,7 @@ If you disable a scope that was previously enabled, all of the remaining APIs wi
 However, you should still go to the Admin console and update the client so that only the APIs
 you've enabled are authorized.
 
-### todrive Service Account Access
+## todrive Service Account access
 If the limited user is going to use `todrive`, authorize these APIs:
 ```
 Drive API - todrive
@@ -369,7 +578,7 @@ If the limited user is allowed access to other user's files/sheets, authorize th
 Drive API (supports readonly)
 Sheets API (supports readonly)
 ```
-### No Service Account Access possible
+## No Service Account access possible
 If it is not possible to allow the limited user any service account access (this is not common),
 perform these steps:
 
@@ -378,7 +587,7 @@ Make a `oauth2service.json` file in the 'limited` subdirectory with a single lin
 {}
 ```
 
-### Test Client and Service Account access on your computer
+## Test Client and Service Account access on your computer
 
 Issue various Gam commands to verify that the limited user has only the desired access.
 Repeat previous steps as required. Once testing is complete, perform the following step
@@ -389,7 +598,7 @@ Edit the `client_secrets.json` file in the 'limited` subdirectory to have a sing
 {}
 ```
 
-### Install GAM on the limited user's computer
+## Install GAM on the limited user's computer
 Install GAM on the limited user's computer; it can be a different OS than your computer;
 if asked by the installer, indicate:
 * that you do not want to set up a project
@@ -412,12 +621,12 @@ Edit `gam.cfg`
 
 Copy `client_secrets.json`, `oauth2.txt` and `oauth2service.json` from the `limited` subdirectory on your computer to the 'limited` subdirectory on the limited user's computer.
 
-### Test Client and Service Account access on the con-administrator computer
+## Test Client and Service Account access on the non-administrator computer
 
 Issue various Gam commands to verify that the limited user has only the desired access.
 If you need to make changes, make them on your computer and then re-copy `client_secrets.json`, `oauth2.txt` and `oauth2service.json` to the limited user's computer.
 
-### Unselect `limited` section on your computer.
+## Unselect `limited` section on your computer.
 Once you have finished setting up authorizations for the limited user, you need to reset your `gam.cfg` to point to your default section or another section.
 ```
 gam select default save
