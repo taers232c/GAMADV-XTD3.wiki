@@ -24,6 +24,10 @@ gam show svcaccts [<EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>
 gam print svcaccts [<EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
         [todrive <ToDriveAttributes>*] [formatjson] [quotechar <Character>]
 ```
+Note: this form of the command to add a Service Account has been replaced by the form show above:
+```
+gam addsvcacct project [<EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
+```
 See: https://github.com/taers232c/GAMADV-XTD3/wiki/Authorization#manage-service-accounts
 
 Starting from Jay's initial concept, added commands to manage Service Account keys.
