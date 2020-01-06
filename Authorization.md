@@ -467,7 +467,9 @@ This scope is verified when `user_service_account_access_only = true` in `gam.cf
 https://www.googleapis.com/auth/apps.groups.migration
 ```
 Verify/enable service account access for the default list of APIs.
+The two forms of the command are equivalent.
 ```
+gam check svcacct <UserTypeEntity> (scope|scopes <APIScopeURLList>)*
 gam user <EmailAddress> check serviceaccount (scope|scopes <APIScopeURLList>)*
 ```
 * `<EmailAddress>` - A non-G Suite administrator.
@@ -477,7 +479,9 @@ default list.
 ## Selective Service Account access
 
 Verify/enable service account access for a selected list of APIs rather than the default list.
+The two forms of the command are equivalent.
 ```
+gam update svcacct <UserTypeEntity> 
 gam user <EmailAddress> update serviceaccount
 ```
 * `<EmailAddress>` - A non-G Suite administrator.

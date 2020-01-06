@@ -1,3 +1,17 @@
+### 4.98.01
+
+Added new forms of commands to check Service Account scopes that are
+equivalent to the old forms; the old forms are still defined.
+```
+New
+gam check svcacct <UserTypeEntity> (scope|scopes <APIScopeURLList>)*
+gam update svcacct <UserTypeEntity> 
+
+Old
+gam <UserTypeEntity> check serviceaccount (scope|scopes <APIScopeURLList>)*
+gam <UserTypeEntity> update serviceaccount
+```
+
 ### 4.98.00
 
 Added options `saname <ServiceAccountName>`, `sadisplayname <ServiceAccountDisplayName>` and `sadescription <ServiceAccountDescription>`
