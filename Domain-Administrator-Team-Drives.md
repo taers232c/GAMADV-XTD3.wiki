@@ -6,7 +6,7 @@
 - [Manage Team Drives](#manage-team-drives)
   - [Create a Team Drive](#create-a-team-drive)
   - [Delete a Team Drive](#delete-a-team-drive)
-  - [Change Team Drive visibility]{#change-team-drive-visibility)
+  - [Change Team Drive visibility](#change-team-drive-visibility)
   - [Update Team Drive settings](#update-team-drive-settings)
 - [Display Team Drives](#display-team-drives)
 - [Manage Team Drive access](#manage-team-drive-access)
