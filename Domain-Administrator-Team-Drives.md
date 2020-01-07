@@ -125,7 +125,7 @@ gam <UserTypeEntity> create teamdrive <Name> [adminaccess|asadmin]
 * `<TeamDriveRestrictionsSubfieldName> <Boolean>` - Set Team Drive Restrictions
 * `hide <Boolean>` - Set Team Drive visibility
 
-```
+
 ## Delete a Team Drive
 ```
 gam delete teamdrive <TeamDriveEntity>
