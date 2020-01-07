@@ -4,6 +4,10 @@
 - [Introduction](#introduction)
 - [Display Team Drive themes](#display-team-drive-themes)
 - [Manage Team Drives](#manage-team-drives)
+  - [Create a Team Drive](#create-a-team-drive)
+  - [Delete a Team Drive](#delete-a-team-drive)
+  - [Change Team Drive visibility]{#change-team-drive-visibility)
+  - [Update Team Drive settings](#update-team-drive-settings)
 - [Display Team Drives](#display-team-drives)
 - [Manage Team Drive access](#manage-team-drive-access)
 - [Display Team Drive access for specific Team Drives](#display-team-drive-access-for-specific-Team-Drives)
@@ -86,6 +90,58 @@ Two forms of the commands are available:
 gam show teamdrivethemes
 ```
 ## Manage Team Drives
+
+## Create a Team Drive
+### oauth2.txt administrator access
+In these commands, the Google administrator named in oauth2.txt is used.
+
+The user that creates a Team Drive is given the permission role organizer for the Team Drive,
+```
+gam create teamdrive <Name>
+        [(theme|themeid <String>)|
+         ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
+        (<TeamDriveRestrictionsSubfieldName> <Boolean>)*
+        [hide <Boolean>]
+```
+* `themeid` - a Team Drive themeId obtained from `show teamdrivethemes`
+* `customtheme` - set the backgroundImageFile property described here:  https://developers.google.com/drive/v3/reference/teamdrives
+* `color` - set the Team Drive color
+* `<TeamDriveRestrictionsSubfieldName> <Boolean>` - Set Team Drive Restrictions
+* `hide <Boolean>` - Set Team Drive visibility
+
+### Named administrator access
+In these commands, you specify an administrator and then indicate that you want domain administrator access with the adminaccess option.
+
+```
+gam <UserTypeEntity> create teamdrive <Name> [adminaccess|asadmin]
+        [(theme|themeid <String>)|
+         ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
+        (<TeamDriveRestrictionsSubfieldName> <Boolean>)*
+        [hide <Boolean>]
+```
+* `themeid` - a Team Drive themeId obtained from `show teamdrivethemes`
+* `customtheme` - set the backgroundImageFile property described here:  https://developers.google.com/drive/v3/reference/teamdrives
+* `color` - set the Team Drive color
+* `<TeamDriveRestrictionsSubfieldName> <Boolean>` - Set Team Drive Restrictions
+* `hide <Boolean>` - Set Team Drive visibility
+
+```
+## Delete a Team Drive
+```
+gam delete teamdrive <TeamDriveEntity>
+gam <UserTypeEntity> delete teamdrive <TeamDriveEntity>
+```
+
+## Change Team Drive visibility
+```
+gam hide teamdrive <TeamDriveEntity>
+gam <UserTypeEntity> hide teamdrive <TeamDriveEntity>
+
+gam  unhide teamdrive <TeamDriveEntity>
+gam <UserTypeEntity> unhide teamdrive <TeamDriveEntity>
+```
+## Update Team Drive settings
+
 These commands are used to set basic Team Drive settings.
 ### oauth2.txt administrator access
 In these commands, the Google administrator named in oauth2.txt is used.
