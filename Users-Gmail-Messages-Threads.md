@@ -15,8 +15,7 @@
 * https://developers.google.com/gmail/api/v1/reference/users/drafts/create
 * https://developers.google.com/gmail/api/v1/reference/users/messages/import
 * https://developers.google.com/gmail/api/v1/reference/users/messages/insert
-* https://developers.google.com/gmail/api/v1/reference/users/messages
-* https://developers.google.com/gmail/api/v1/reference/users/threads
+* https://support.google.com/mail/answer/7190
 
 ## Definitions
 ```
