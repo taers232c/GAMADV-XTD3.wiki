@@ -1,3 +1,9 @@
+### 4.98.02
+
+Added `adminaccess|asadmin` option to `gam <UserTypeEntity> create teamdrive` so that when a Team Drive is created with restrictions,
+admin access can be set if desired. Admin access must be used to set `restrictions.adminmanagedrestrictions` and the user
+specified in `<UserTypeEntity>` must be a domain administrator.
+
 ### 4.98.01
 
 Added new forms of commands to check Service Account scopes that are
