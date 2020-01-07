@@ -26,8 +26,10 @@
 
 ## API documentation
 * https://developers.google.com/admin-sdk/directory/v1/reference/users
+* https://developers.google.com/admin-sdk/directory/v1/guides/search-users
 
 ## Definitions
+```
 <DeliverySetting> ::=
         allmail|
         abridged|daily|
@@ -37,6 +39,10 @@
 <GroupItem> ::= <EmailAddress>|<UniqueID>|<String>
 <GroupList> ::= "<GroupItem>(,<GroupItem>)*"
 <GroupRole> ::= owner|manager|member
+
+<QueryUser> ::= <String>
+        See: https://developers.google.com/admin-sdk/directory/v1/guides/search-users
+```
 ```
 <UserFieldName> ::=
         addresses|address|
