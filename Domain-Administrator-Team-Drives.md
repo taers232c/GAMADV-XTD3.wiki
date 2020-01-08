@@ -5,9 +5,9 @@
 - [Display Team Drive themes](#display-team-drive-themes)
 - [Manage Team Drives](#manage-team-drives)
   - [Create a Team Drive](#create-a-team-drive)
+  - [Update Team Drive settings](#update-team-drive-settings)
   - [Delete a Team Drive](#delete-a-team-drive)
   - [Change Team Drive visibility](#change-team-drive-visibility)
-  - [Update Team Drive settings](#update-team-drive-settings)
 - [Display Team Drives](#display-team-drives)
 - [Manage Team Drive access](#manage-team-drive-access)
 - [Display Team Drive access for specific Team Drives](#display-team-drive-access-for-specific-Team-Drives)
@@ -125,21 +125,6 @@ gam <UserTypeEntity> create teamdrive <Name> [adminaccess|asadmin]
 * `<TeamDriveRestrictionsSubfieldName> <Boolean>` - Set Team Drive Restrictions
 * `hide <Boolean>` - Set Team Drive visibility
 
-
-## Delete a Team Drive
-```
-gam delete teamdrive <TeamDriveEntity>
-gam <UserTypeEntity> delete teamdrive <TeamDriveEntity>
-```
-
-## Change Team Drive visibility
-```
-gam hide teamdrive <TeamDriveEntity>
-gam <UserTypeEntity> hide teamdrive <TeamDriveEntity>
-
-gam  unhide teamdrive <TeamDriveEntity>
-gam <UserTypeEntity> unhide teamdrive <TeamDriveEntity>
-```
 ## Update Team Drive settings
 
 These commands are used to set basic Team Drive settings.
@@ -164,6 +149,20 @@ gam <UserTypeEntity> update teamdrive <TeamDriveEntity> [adminaccess|asadmin] [n
 * `color` - set the Team Drive color
 * `<TeamDriveRestrictionsFieldName> <Boolean>` - Set Team Drive Restrictions
 
+## Delete a Team Drive
+```
+gam delete teamdrive <TeamDriveEntity>
+gam <UserTypeEntity> delete teamdrive <TeamDriveEntity>
+```
+
+## Change Team Drive visibility
+```
+gam hide teamdrive <TeamDriveEntity>
+gam <UserTypeEntity> hide teamdrive <TeamDriveEntity>
+
+gam  unhide teamdrive <TeamDriveEntity>
+gam <UserTypeEntity> unhide teamdrive <TeamDriveEntity>
+```
 ## Display Team Drives
 These commands are used to get information about Team Drives themselves, not the files/folders on the Team Drives.
 
