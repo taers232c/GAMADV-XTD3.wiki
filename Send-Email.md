@@ -40,8 +40,8 @@ when both `smtp_username` and `smtp_password` are defined; otherwise, the connec
 The `smtp_password` can be specified as a plain text string or a Base64 encoded string.
 * `plain text gam.cfg` - `smtp_password = password`
 * `plain text command line` - `gam config smtp_password password save`
-* `Base64 gam.cfg` - `smtp_password = b'base64string'``
-* `Base64 command line` - `gam config smtp_password = "b'base64string'" save
+* `Base64 gam.cfg` - `smtp_password = b'base64string'`
+* `Base64 command line` - `gam config smtp_password = "b'base64string'"` save
 
 ## G Suite SMTP relay service
 You can have GAM use SMTP in conjunction with the G Suite SMTP relay service.
