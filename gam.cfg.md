@@ -48,7 +48,6 @@ activity_max_results
         how many should be retrieved in each API call
         Default: 100
         Range: 1 - 500
-        Environment variable: GAM_ACTIVITY_MAX_RESULTS
 api_calls_rate_check = false
         Should rate of Google API calls per 100 seconds be checked
         Default: False
@@ -184,7 +183,6 @@ device_max_results
         how many should be retrieved in each API call
         Default: 200
         Range: 1 - 200
-        Environment variable: GAM_DEVICE_MAX_RESULTS
 domain
         Google Domain
         Default: Blank
@@ -198,7 +196,6 @@ drive_max_results
         how many should be retrieved in each API call
         Default: 1000
         Range: 1 - 1000
-        Environment variable: GAM_DRIVE_MAX_RESULTS
 drive_v3_native_names
         Enable/disable use of Drive API v3 native column names
         in all gam print/show commands related to Google Drive
@@ -241,7 +238,6 @@ mobile_max_results
         how many should be retrieved in each API call
         Default: 100
         Range: 1 - 100
-        Environment variable: GAM_MOBILEE_MAX_RESULTS
 never_time
         The value to be substituted whenever a Google datetime variable
         has the value "1970-01-01T00:00:00.000Z"
@@ -259,7 +255,6 @@ no_update_check
         Signal file: GamConfigDir/noupdatecheck.txt
 no_verify_ssl
         Disable SSL certificate validation
-        Signal file: GamConfigDir/noverifyssl.txt
 num_tbatch_threads
         Number of threads for gam tbatch
         Default: 2
@@ -300,6 +295,18 @@ show_gettings_got_nl
 show_multiprocess_info
         Enable/disable showing multiprocess info in redirected stdout/stderr with gam csv
         Default: False
+smtp_fqdn
+        Fully qualified domain name used in SMTP EHLO command
+        Default: ''
+smtp_host
+        SMTP host name
+        Default: ''
+smtp_password
+        SMTP authentication password
+        Default: ''
+smtp_username
+        SMTP authentication username
+        Default: ''
 timezone
         Specify time conversion
         Default: utc
@@ -349,7 +356,6 @@ user_max_results
         how many should be retrieved in each API call
         Default: 500
         Range: 1 - 500
-        Environment variable: GAM_USER_MAX_RESULTS
 user_service_account_access_only
         Used by consultants that do not have client access to client domains,
         but only service account access to manage user content: files, messages, calendars.
@@ -413,6 +419,10 @@ Section: DEFAULT
   show_gettings = true
   show_gettings_got_nl = false
   show_multiprocess_info = false
+  smtp_fqdn = ''
+  smtp_host = ''
+  smtp_password = ''
+  smtp_username = ''
   timezone = utc
   tls_max_version = ''
   tls_min_version = 'TLSv1_2'
@@ -551,6 +561,10 @@ show_counts_min = 1
 show_gettings = true
 show_gettings_got_nl = false
 show_multiprocess_info = false
+smtp_fqdn = ''
+smtp_host = ''
+smtp_password = ''
+smtp_username = ''
 timezone = utc
 tls_max_version = ''
 tls_min_version = 'TLSv1_2'

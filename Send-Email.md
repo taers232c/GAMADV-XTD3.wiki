@@ -1,9 +1,17 @@
 # Send Email
+- [API documentation](#api-documentation)
 - [Definitions](#definitions)
+- [Use Gmail API to send messages](#use-gmail-api-to-send-messages)
+- [Use SMTP to send messages](#use-smtp-to-send-messages)
+- [G Suite SMTP relay service](#g-suite-smtp-relay-service)
 - [Send an email](#send-an-email)
 - [Send an email to notify a person of their new GSuite account](#send-an-email-to-notify-a-person-of-their-new-gsuite-account)
-- [Send an email from multiple users](#send-an-email-from-multiple-users)
+- [Send an email from or to multiple users](#send-an-email-from-or-to-multiple-users)
 - [Simple `replace <Tag> <String>` processing](Tag-Replace)
+
+## API documentation
+* https://developers.google.com/gmail/api/v1/reference/users/messages
+* https://support.google.com/a/answer/176600?hl=en
 
 ## Definitions
 ```
@@ -13,6 +21,46 @@
 <RecipientEntity> ::= <EmailAddressEntity> | (select <UserTypeEntity>)
 <UserItem> ::= <EmailAddress>|<UniqueID>|<String>
 ```
+## Use Gmail API to send messages
+By default, GAM uses the Gmail API to send email messages. Typically, Service Account access is used
+but Client access will be used when `gam.cfg todrive_clientaccess = True`.
+
+## Use SMTP to send messages
+Alternatively, GAM can use SMTP to send email messages. Messages are always sent on port 587 using `starttls`.
+
+There are four `gam.cfg` variables used to configure SMTP.
+* `smtp-fqdn` - Fully qualified domain name used in SMTP EHLO command; default is to use system FQDN
+* `smtp-host` - The host name or IP address of the SMTP server
+* `smtp-username` - The username used for SMTP authentication; default is to not use authentication
+* `smtp-password` - The password used for SMTP authentication; default is to not use authentication
+
+GAM uses SMTP to send email messages when `smtp-host` is defined. SMTP authentication is performed
+when both `smtp_username` and `smtp_password` are defined; otherwise, the connection is made without authentication.
+
+The `smtp_password` can be specified as a plain text string or a Base64 encoded string.
+* `plain text gam.cfg` - `smtp_password = password`
+* `plain text command line` - `gam config smtp_password password save`
+* `Base64 gam.cfg` - `smtp_password = b'base64string'``
+* `Base64 command line` - `gam config smtp_password = "b'base64string'" save
+
+## G Suite SMTP relay service
+You can have GAM use SMTP in conjunction with the G Suite SMTP relay service.
+Configure it at Admin Console/Apps/G Suite/Gmail/Advanced settings/Routing/SMTP relay service/ADD ANOTHER
+* Give the service a name, e.g., "GAM SMTP"
+* `1. Allowed senders` - `Only addresses in my domain`
+* `2. Authentication`
+  * Check `Only accept mail from the specified IP addresses`
+  * Click `Add IP Range`
+  * `Description` - Describe the IP address, e.g., "GAM Server IP"
+  * `IP address/range` - Enter the public IP address of your GAM server, e.g., 1.2.3.4/32
+  * Check `Enabled`
+  * Click `SAVE`
+  * Check/uncheck `Require SMTP Authentication` as desired. If check, `smtp-passwrod` must be a Gmail Application Specific password`
+* `3. Encryption`
+  * Check `Require TLS encryption`
+* Click `ADD SETTING`
+* Click `SAVE` in the lower right
+
 ## Send an email
 ```
 gam sendemail <RecipientEntity> [from <UserItem>] [replyto <EmailAddress>]
@@ -69,7 +117,7 @@ If `message` is not specified, the following value will be used:
 
 If you want a language/organization specific message, use a template file: `message file <FileName> [charset <CharSet>]`
 
-## Send an email from multiple users
+## Send an email from or to multiple users
 ```
 gam <UserTypeEntity> sendemail [recipient|to <RecipientEntity>] [replyto <EmailAddress>]
         [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage [<Boolean>]]
