@@ -69,11 +69,12 @@ Configure it at Admin Console/Apps/G Suite/Gmail/Advanced settings/Routing/SMTP 
 ## Send an email
 ```
 gam sendemail <RecipientEntity> [from <UserItem>] [replyto <EmailAddress>]
-        [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage [<Boolean>]]
+        [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage]
         [subject <String>] (message <String>)|(file <FileName> [charset <CharSet>])
         (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
 ```
 By default, emails will be sent from the admin user named in oauth2.txt, override this with the `from <UserItem>` option.
+
 When using the Gmail API/SMTP, GAM gets no/little indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
 could not be sent to the specified recipients.
 
@@ -83,7 +84,7 @@ By default, a separate email is sent to each recipient; this isolates the recipi
 If any of these options are specified, a single email will be sent to all of the recipients:
 * `cc <RecipientEntity>`
 * `bcc <RecipientEntity>`
-* `singlemessage True`
+* `singlemessage`
 
 ## Send an email to notify a person of their new GSuite account
 You can send a message with account details to an email address when creating a user; this might be the user's secondary email address.
@@ -125,15 +126,14 @@ If you want a language/organization specific message, use a template file: `mess
 ## Send an email from users
 ```
 gam <UserTypeEntity> sendemail recipient|to <RecipientEntity> [replyto <EmailAddress>]
-        [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage [<Boolean>]]
+        [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage]
         [subject <String>]
         (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
         (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
         [newuser <EmailAddress> firstname|givenname <String> lastname|familyname <string> password <Password>]
 ```
-Emails will be sent from the users in `<UserTypeEntity>`. If no `recipient` is specified, the email is sent
-to each user in `<UserTypeEntity>`.
+Emails will be sent from the users in `<UserTypeEntity>`.
 
 When using the Gmail API/SMTP, GAM gets no/little indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
 could not be sent to the specified recipients.
@@ -144,20 +144,19 @@ By default, a separate email is sent to each recipient; this isolates the recipi
 If any of these options are specified, a single email will be sent to all of the recipients:
 * `cc <RecipientEntity>`
 * `bcc <RecipientEntity>`
-* `singlemessage True`
+* `singlemessage`
 
 ## Send an email to users
 ```
 gam <UserTypeEntity> sendemail [replyto <EmailAddress>]
-        [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage [<Boolean>]]
+        [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage]
         [subject <String>]
         (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
         (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
         [newuser <EmailAddress> firstname|givenname <String> lastname|familyname <string> password <Password>]
 ```
-Emails will be sent from the users in `<UserTypeEntity>`. If no `recipient` is specified, the email is sent
-to each user in `<UserTypeEntity>`.
+Emails will be sent to the users in `<UserTypeEntity>`.
 
 When using the Gmail API/SMTP, GAM gets no/little indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
 could not be sent to the specified recipients.
@@ -168,5 +167,5 @@ By default, a separate email is sent to each recipient; this isolates the recipi
 If any of these options are specified, a single email will be sent to all of the recipients:
 * `cc <RecipientEntity>`
 * `bcc <RecipientEntity>`
-* `singlemessage True`
+* `singlemessage`
 
