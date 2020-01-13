@@ -6,7 +6,8 @@
 - [G Suite SMTP relay service](#g-suite-smtp-relay-service)
 - [Send an email](#send-an-email)
 - [Send an email to notify a person of their new GSuite account](#send-an-email-to-notify-a-person-of-their-new-gsuite-account)
-- [Send an email from or to multiple users](#send-an-email-from-or-to-multiple-users)
+- [Send an email from users](#send-an-email-from-users)
+- [Send an email to users](#send-an-email-to-users)
 - [Simple `replace <Tag> <String>` processing](Tag-Replace)
 
 ## API documentation
@@ -59,7 +60,7 @@ Configure it at Admin Console/Apps/G Suite/Gmail/Advanced settings/Routing/SMTP 
   * `IP address/range` - Enter the public IP address of your GAM server, e.g., 1.2.3.4/32
   * Check `Enabled`
   * Click `SAVE`
-  * Check/uncheck `Require SMTP Authentication` as desired. If check, `smtp-passwrod` must be a Gmail Application Specific password`
+  * Check/uncheck `Require SMTP Authentication` as desired. If checked, `smtp-password` must be a Gmail Application Specific password
 * `3. Encryption`
   * Check `Require TLS encryption`
 * Click `ADD SETTING`
@@ -73,7 +74,7 @@ gam sendemail <RecipientEntity> [from <UserItem>] [replyto <EmailAddress>]
         (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
 ```
 By default, emails will be sent from the admin user named in oauth2.txt, override this with the `from <UserItem>` option.
-Gam gets no indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
+When using the Gmail API/SMTP, GAM gets no/little indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
 could not be sent to the specified recipients.
 
 By default, messages are sent as plain text, use `html` or `html true` to indicate that the message is HTML.
@@ -96,7 +97,7 @@ gam sendemail <EmailAddress> [from <UserItem>] [replyto <EmailAddress>]
 ```
 
 By default, emails will be sent from the admin user named in oauth2.txt, override this with the `from <UserItem>` option.
-Gam gets no indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
+When using the Gmail API/SMTP, GAM gets no/little indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
 could not be sent to the specified recipients.
 
 By default, messages are sent as plain text, use `html` or `html true` to indicate that the message is HTML.
@@ -121,9 +122,9 @@ If `message` is not specified, the following value will be used:
 
 If you want a language/organization specific message, use a template file: `message file <FileName> [charset <CharSet>]`
 
-## Send an email from or to multiple users
+## Send an email from users
 ```
-gam <UserTypeEntity> sendemail [recipient|to <RecipientEntity>] [replyto <EmailAddress>]
+gam <UserTypeEntity> sendemail recipient|to <RecipientEntity> [replyto <EmailAddress>]
         [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage [<Boolean>]]
         [subject <String>]
         (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
@@ -134,7 +135,31 @@ gam <UserTypeEntity> sendemail [recipient|to <RecipientEntity>] [replyto <EmailA
 Emails will be sent from the users in `<UserTypeEntity>`. If no `recipient` is specified, the email is sent
 to each user in `<UserTypeEntity>`.
 
-Gam gets no indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
+When using the Gmail API/SMTP, GAM gets no/little indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
+could not be sent to the specified recipients.
+
+By default, messages are sent as plain text, use `htmlmessage', 'htmlfile' or `html true` to indicate that the message is HTML.
+
+By default, a separate email is sent to each recipient; this isolates the recipient email addresses.
+If any of these options are specified, a single email will be sent to all of the recipients:
+* `cc <RecipientEntity>`
+* `bcc <RecipientEntity>`
+* `singlemessage True`
+
+## Send an email to users
+```
+gam <UserTypeEntity> sendemail [replyto <EmailAddress>]
+        [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage [<Boolean>]]
+        [subject <String>]
+        (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
+        (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
+        (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
+        [newuser <EmailAddress> firstname|givenname <String> lastname|familyname <string> password <Password>]
+```
+Emails will be sent from the users in `<UserTypeEntity>`. If no `recipient` is specified, the email is sent
+to each user in `<UserTypeEntity>`.
+
+When using the Gmail API/SMTP, GAM gets no/little indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
 could not be sent to the specified recipients.
 
 By default, messages are sent as plain text, use `htmlmessage', 'htmlfile' or `html true` to indicate that the message is HTML.
