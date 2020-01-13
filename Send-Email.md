@@ -43,6 +43,10 @@ The `smtp_password` can be specified as a plain text string or a Base64 encoded 
 * `Base64 gam.cfg` - `smtp_password = b'base64string'`
 * `Base64 command line` - `gam config smtp_password = "b'base64string'"` save
 
+To convert a plain text string to Base 64 encoded string perform the following command:
+* Windows - `powershell "[convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(\"password\"))"`
+* Linux/MacOS - `echo -n "password" | base64`
+
 ## G Suite SMTP relay service
 You can have GAM use SMTP in conjunction with the G Suite SMTP relay service.
 Configure it at Admin Console/Apps/G Suite/Gmail/Advanced settings/Routing/SMTP relay service/ADD ANOTHER
