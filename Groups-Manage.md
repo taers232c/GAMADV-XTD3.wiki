@@ -181,7 +181,7 @@ These commands allow you to create, update and delete groups.
 gam create group <EmailAddress>
         [copyfrom <GroupItem>] <GroupAttribute>*
 gam update group|groups <GroupEntity>
-        [admincreated <Boolean>] [email <EmailAddress>]
+        [email <EmailAddress>]
         [copyfrom <GroupItem>] <GroupAttribute>*
 gam delete group|groups <GroupEntity>
 ```
