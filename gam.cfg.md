@@ -312,12 +312,12 @@ timezone
         Default: utc
         Range: utc|Z|local|(+|-hh:mm)
 tls_max_version
+        Allowed values: '', tlsv1, tlsv1_0, tlsv1.0, tlsv1_1, tlsv1.1, tlsv1_2, tlsv1.2, tlsv1_3, tlsv1.3
         The maximum TLS version to use in https connections
-        This variable is only used in GAMADV-XTD3
 	Default: ''
 tls_min_version
+        Allowed values: '', tlsv1, tlsv1_0, tlsv1.0, tlsv1_1, tlsv1.1, tlsv1_2, tlsv1.2, tlsv1_3, tlsv1.3
         The minimum TLS version to use in https connections
-        This variable is only used in GAMADV-XTD3
 	Default: ''
 todrive_clientaccess
         Enable/disable use of client access rather than service account access when uploading files with todrive
