@@ -2,7 +2,7 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
 - [User Type Entity](#user-type-entity)
-- [Examples using CSV files to update the membership of a group](#examples-using-csv-files-to-update-the-membership-of-a-group)
+- [Examples using CSV files and Google Sheets  to update the membership of a group](#examples-using-csv-files-and-google-sheets-to-update-the-membership-of-a-group)
 - [Examples using CSV files to print users from groups](#examples-using-CSV-files-to-print-users-from-groups)
 - [Examples using multiple queries or Org Units](#examples-using-multiple-queries-or-org-units)
 
@@ -12,9 +12,16 @@
 [List Items](List-Items)
 
 [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
-`gdoc <UserGoogleDoc>` and `gsheet <UserGoogleSheet>`
-
 ```
+<SheetEntity> ::= <String>|id:<Number>
+
+<UserGoogleDoc> ::=
+        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<TeamDriveEntity> <TeamDriveFileNameEntity>)
+<UserGoogleSheet> ::=
+        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<TeamDriveEntity> <TeamDriveFileNameEntity>) <SheetEntity>
+
+gdoc <UserGoogleDoc>` and `gsheet <UserGoogleSheet>
+
 <UserTypeEntity> ::=
         (all users|users_ns|users_susp|users_ns_susp)|
         (user <UserItem>)|
@@ -258,7 +265,8 @@ For quoting rules, see: [List Items](List-Items)
 
 ## Examples using CSV files to update the membership of a group
 
-Example 1, the file Users.txt has a single column of email addresses, there is no header row.
+###Example 1
+The file Users.txt has a single column of email addresses, there is no header row.
 ```
 user1@domain.com
 user2@domain.com
@@ -267,7 +275,17 @@ user2@domain.com
 gam update group group@domain.com sync members file Users.txt
 ```
 
-Example 2, the CSV file Users.csv has one column of email addresses lebelled Email.
+The Google Doc `user@domain.com <DriveFileID>` has a single column of email addresses, there is no header row.
+```
+user1@domain.com
+user2@domain.com
+...
+
+gam update group group@domain.com sync members gdoc user@domain.com <DriveFileID>
+```
+
+### Example 2
+The CSV file Users.csv has one column of email addresses labelled Email.
 ```
 Email
 user1@domain.com
@@ -277,7 +295,18 @@ user2@domain.com
 gam update group group@domain.com sync members csvfile Users.csv:Email
 ```
 
-Example 3, the CSV file Users.csv has two columns of email addresses lebelled Email1 and Email2.
+The Google Sheet `user@domain.com <DriveFileID> <SheetEntity>` has one column of email addresses labelled Email.
+```
+Email
+user1@domain.com
+user2@domain.com
+...
+
+gam update group group@domain.com sync members csvfile gsheet:Email user@domain.com <DriveFileID> <SheetEntity>
+```
+
+### Example 3
+The CSV file Users.csv has two columns of email addresses labelled Email1 and Email2.
 ```
 Email1,Email2
 user1@domain.com,user2@domain.com
@@ -287,7 +316,18 @@ user3@domain.com,user4@domain.com
 gam update group group@domain.com sync members csvfile Users.csv:Email1:Email2
 ```
 
-Example 4, the file Groups.txt has a single column of group email addresses, there is no header row.
+The Google Sheet `user@domain.com <DriveFileID> <SheetEntity>` has two columns of email addresses labelled Email1 and Email2.
+```
+Email1,Email2
+user1@domain.com,user2@domain.com
+user3@domain.com,user4@domain.com
+...
+
+gam update group group@domain.com sync members csvfile gsheet:Email1:Email2 user@domain.com <DriveFileID> <SheetEntity>
+```
+
+### Example 4
+The file Groups.txt has a single column of group email addresses, there is no header row.
 You want to sync with the members of those groups.
 ```
 group1@domain.com
@@ -297,7 +337,18 @@ group2@domain.com
 gam update group group@domain.com sync members datafile groups Groups.txt
 ```
 
-Example 5, the CSV file Groups.csv has a single column of group email addresses labelled Group.
+The Google Doc `user@domain.com <DriveFileID>` has a single column of group email addresses, there is no header row.
+You want to sync with the members of those groups.
+```
+group1@domain.com
+group2@domain.com
+...
+
+gam update group group@domain.com sync members datafile groups gdoc user@domain.com <DriveFileID>
+```
+
+### Example 5
+The CSV file Groups.csv has a single column of group email addresses labelled Group.
 You want to sync with the members of those groups.
 ```
 Group
@@ -308,13 +359,34 @@ group2@domain.com
 gam update group group@domain.com sync members csvdatafile groups Groups.csv:Group
 ```
 
-Example 6, the CSV file GroupMembers.csv has headers: group,role,email
+The Google Sheet `user@domain.com <DriveFileID> <SheetEntity>` has a single column of group email addresses labelled Group.
+You want to sync with the members of those groups.
+```
+Group
+group1@domain.com
+group2@domain.com
+...
+
+gam update group group@domain.com sync members csvdatafile groups gsheet:Group user@domain.com <DriveFileID> <SheetEntity>
+```
+
+### Example 6
+The CSV file GroupMembers.csv has headers: group,role,email
 
 Each row contains a group email address, member role (OWNER, MEMBER, MANAGER) and a member email address.
 
 The following command will synchronize the membership for all groups and roles.
 ```
 gam redirect stdout ./MemberUpdates.txt redirect stderr stdout update group csvkmd GroupMembers.csv keyfield group subkeyfield role datafield email sync csvdata email
+```
+
+The Google Sheet `user@domain.com <DriveFileID> <SheetEntity>` has headers: group,role,email
+
+Each row contains a group email address, member role (OWNER, MEMBER, MANAGER) and a member email address.
+
+The following command will synchronize the membership for all groups and roles.
+```
+gam redirect stdout ./MemberUpdates.txt redirect stderr stdout update group csvkmd gsheet `user@domain.com <DriveFileID> <SheetEntity> keyfield group subkeyfield role datafield email sync csvdata email
 ```
 
 ## Examples using CSV files to print users from groups
