@@ -2,6 +2,7 @@
 - [API documentation](#api-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
+- [Notes](#notes)
 - [Add members to a group](#add-members-to-a-group)
 - [Delete members from a group](#delete-members-from-a-group)
 - [Synchronize members in a group](#synchronize-members-in-a-group)
@@ -46,6 +47,11 @@
         type
 <MembersFieldNameList> ::= "<MembersFieldName>(,<MembersFieldName>)*"
 ```
+
+## Notes
+Group membership commands involve specifying collections of users;
+for `<UserTypeEntity>`, see: [Collections of Users](Collections-of-Users)
+
 ## Add members to a group
 ```
 gam update group|groups <GroupEntity> create|add [<GroupRole>]
