@@ -48,7 +48,7 @@
 <MembersFieldNameList> ::= "<MembersFieldName>(,<MembersFieldName>)*"
 ```
 
-## Collections o Users
+## Collections of Users
 Group membership commands involve specifying collections of users;
 for `<UserTypeEntity>`, see: [Collections of Users](Collections-of-Users)
 
