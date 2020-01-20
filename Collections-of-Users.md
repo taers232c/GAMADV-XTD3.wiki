@@ -263,7 +263,7 @@ For quoting rules, see: [List Items](List-Items)
 ### Users from data fields identified in a `csvkmd` argument
 * `csvdata <FieldName>(:<FieldName>*)`
 
-## Examples using CSV files to update the membership of a group
+## Examples using CSV files and Google Sheets to update the membership of a group
 
 ###Example 1
 The file Users.txt has a single column of email addresses, there is no header row.
