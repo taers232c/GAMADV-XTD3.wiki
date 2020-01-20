@@ -2,7 +2,7 @@
 - [API documentation](#api-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
-- [Notes](#notes)
+- [Collections of Users](#collections-of-users)
 - [Add members to a group](#add-members-to-a-group)
 - [Delete members from a group](#delete-members-from-a-group)
 - [Synchronize members in a group](#synchronize-members-in-a-group)
@@ -48,7 +48,7 @@
 <MembersFieldNameList> ::= "<MembersFieldName>(,<MembersFieldName>)*"
 ```
 
-## Notes
+## Collections o Users
 Group membership commands involve specifying collections of users;
 for `<UserTypeEntity>`, see: [Collections of Users](Collections-of-Users)
 
