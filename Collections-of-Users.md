@@ -4,7 +4,7 @@
 - [User Type Entity](#user-type-entity)
 - [Examples using CSV files and Google Sheets  to update the membership of a group](#examples-using-csv-files-and-google-sheets-to-update-the-membership-of-a-group)
 - [Examples using CSV files to print users from groups](#examples-using-CSV-files-to-print-users-from-groups)
-- [Examples using multiple queries or Org Units](#examples-using-multiple-queries-or-org-units)
+- [Examples using multiple queries](#examples-using-multiple-queries)
 
 ## Definitions
 [Basic Items](Basic-Items)
@@ -426,16 +426,19 @@ For each row, the value from the GradYear column is matched against the `keypatt
 
 `gam csvkmd group GradYear.csv keyfield GradYear keypattern '20(..)' keyvalue '\1-parents@domain.com' print users`
 
-## Examples using multiple queries or Org Units
+## Examples using multiple queries
 
 Example 1, print users who are specialists or technicians:
 
 `gam queries "orgTitle=Specialist,orgTitle=Technician" print users allfields`
 
-Example 2, print users in the sales org, marketing org, or have a title of manager:
+Example 2, print users who are have the title Manager in the sales org or anyone in the marketing org:
 
 `gam queries "\"orgName='Sales Org' orgTitle=Manager\",\"orgName='Marketing Org'\"" print users allfields`
 
 Example 3, print users in either of two Org Units that contain spaces in their names.
 
-`gam queries "'/Students/Middle School/2021','/Students/Middle School/2019'" print users allfields`
+`gam queries "\"orgUnitPath='/Students/Middle School/2021'\",\"orgUnitPath='/Students/Middle School/2020'\"" print users allfields`
+
+This is equivaluent to:
+`gam ous "'/Students/Middle School/2021','/Students/Middle School/2020'" print users allfields`
