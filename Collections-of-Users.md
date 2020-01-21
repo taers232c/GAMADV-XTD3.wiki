@@ -393,7 +393,8 @@ gam redirect stdout ./MemberUpdates.txt redirect stderr stdout update group csvk
 
 You want to print the membership of a collection of parent groups at your school based on graduation year.
 
-Example 1, CSV File Group.csv, exactly the data you want, `keypattern` and `keyvalue` are not required.
+### Example 1
+The CSV File Group.csv has exactly the data you want, `keypattern` and `keyvalue` are not required.
 ```
 Group
 2020-parents@domain.com
@@ -404,7 +405,8 @@ For each row, the value from the Group column is used as the group name.
 
 `gam csvkmd groups Group.csv keyfield Group print users`
 
-Example 2, CSV File GradYear.csv, you have to convert GradYear to group name `GradYear-parents@domain.com`, `keyvalue` is required.
+### Example 2
+The CSV File GradYear.csv has graduation years; you have to convert GradYear to group name `GradYear-parents@domain.com`, `keyvalue` is required.
 ```
 GradYear
 2020
@@ -415,7 +417,8 @@ For each row, the value from the GradYear column replaces the keyField name in t
 
 `gam csvkmd group GradYear.csv keyfield GradYear keyvalue GradYear-parents@domain.com print users`
 
-Example 3, CSV File GradYear.csv, you have to convert GradYear to group name `LastTwoDigitsOfGradYear-parents@domain.com`, `keypattern` and `keyvalue` are required.
+### Example 3
+The CSV File GradYear.csv has graduation years; you have to convert GradYear to group name `LastTwoDigitsOfGradYear-parents@domain.com`, `keypattern` and `keyvalue` are required.
 ```
 GradYear
 2020
@@ -428,17 +431,25 @@ For each row, the value from the GradYear column is matched against the `keypatt
 
 ## Examples using multiple queries
 
-Example 1, print users who are specialists or technicians:
+### Example 1
+Print users who are specialists or technicians:
+```
+gam queries "orgTitle=Specialist,orgTitle=Technician" print users allfields
+```
 
-`gam queries "orgTitle=Specialist,orgTitle=Technician" print users allfields`
+### Example 2
+Print users who are have the title Manager in the sales org or anyone in the marketing org:
+```
+gam queries "\"orgName='Sales Org' orgTitle=Manager\",\"orgName='Marketing Org'\"" print users allfields
+````
 
-Example 2, print users who are have the title Manager in the sales org or anyone in the marketing org:
-
-`gam queries "\"orgName='Sales Org' orgTitle=Manager\",\"orgName='Marketing Org'\"" print users allfields`
-
-Example 3, print users in either of two Org Units that contain spaces in their names.
-
-`gam queries "\"orgUnitPath='/Students/Middle School/2021'\",\"orgUnitPath='/Students/Middle School/2020'\"" print users allfields`
+### Example 3
+Print users in either of two Org Units that contain spaces in their names.
+```
+gam queries "\"orgUnitPath='/Students/Middle School/2021'\",\"orgUnitPath='/Students/Middle School/2020'\"" print users allfields
+```
 
 This is equivaluent to:
-`gam ous "'/Students/Middle School/2021','/Students/Middle School/2020'" print users allfields`
+```
+gam ous "'/Students/Middle School/2021','/Students/Middle School/2020'" print users allfields
+```
