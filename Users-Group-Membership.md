@@ -4,7 +4,7 @@
 - [Add users to groups](#add-users-to-groups)
 - [Delete users from groups](#delete-users-from-groups)
 - [Update users group roles and delivery settings](#update-users-group-roles-and-delivery-settings)
-- [Synchronoze users group membership](#synchronoze-users-group-membership)
+- [Synchronize users group membership](#synchronize-users-group-membership)
 - [Display users group membership](#display-users-group-membership)
 
 ## Definitions
@@ -189,7 +189,7 @@ testuser2@domain.com,testgroup2@domain.com,MANAGER,ACTIVE,DAILY
 testuser3@domain.com,testgroup1@domain.com,MEMBER,ACTIVE,ALL_MAIL
 testuser3@domain.com,testgroup2@domain.com,OWNER,ACTIVE,DIGEST
 ```
-## Synchronoze users group membership
+## Synchronize users group membership
 For each user in `<UserTypeEntity>` get their current group membership and do adds and deletes as necessary to match `([<GroupRole>] <GroupEntity>)+`.
 If `<GroupRole>` is not specified, `member` is assumed.
 ```
