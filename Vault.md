@@ -1,17 +1,20 @@
 # Vault
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
-- [Create Vault Matters](#create-vault-matters)
-- [Manage Vault Matters](#manage-vault-matters)
-- [Display Vault Matters](#display-vault-matters)
-- [Create Vault Exports](#create-vault-exports)
-- [Delete Vault Exports](#delete-vault-exports)
-- [Download Vault Exports](#download-vault-exports)
-- [Display Vault Exports](#display-vault-exports)
-- [Create Vault Holds](#create-vault-holds)
-- [Update Vault Holds](#update-vault-holds)
-- [Delete Vault Holds](#delete-vault-holds)
-- [Display Vault Holds](#display-vault-holds)
+- [Vault Matters](#vault-matters)
+  - [Create Vault Matters](#create-vault-matters)
+  - [Manage Vault Matters](#manage-vault-matters)
+  - [Display Vault Matters](#display-vault-matters)
+- [Vault Exports](#vault-exports)
+  - [Create Vault Exports](#create-vault-exports)
+  - [Delete Vault Exports](#delete-vault-exports)
+  - [Download Vault Exports](#download-vault-exports)
+  - [Display Vault Exports](#display-vault-exports)
+- [Vault Holds](#vault-holds)
+  - [Create Vault Holds](#create-vault-holds)
+  - [Update Vault Holds](#update-vault-holds)
+  - [Delete Vault Holds](#delete-vault-holds)
+nn- [Display Vault Holds](#display-vault-holds)
 
 ## API documentation
 * https://developers.google.com/vault/reference/rest/
@@ -77,6 +80,7 @@
 You specify matters, exports and holds by ID (`<UniqueID>`) or name (`<String>`). The API requires an ID, so if you specify a name,
 GAM has to make additional API calls to convert the name to an ID.
 
+## Vault Matters
 ## Create Vault Matters
 Create a Google Vault matter.
 ```
@@ -117,6 +121,7 @@ gam show vaultmatters|matters [basic|full] [matterstate <MatterStateList>]
 
 For `show` and `print`, all matters are displayed by default; use `matterstate <MatterStateList>` to display matters filtered by state.
 
+## Vault Exports
 ## Create Vault Exports
 Create a Google Vault export request.
 ```
@@ -235,6 +240,7 @@ For `show` and `print`, all exports are displayed by default; use `exportstatus 
 
 The `shownames` argument controls whether account and org unit names are displayed; additional API calls are required to get the names.
 
+## Vault Holds
 ## Create Vault Holds
 ```
 gam create vaulthold|hold matter <MatterItem> [name <String>] corpus drive|mail|groups|hangouts_chat
