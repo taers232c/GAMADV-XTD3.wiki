@@ -16,6 +16,7 @@
 * https://developers.google.com/admin-sdk/directory/v1/reference/resources/calendars
 * https://developers.google.com/admin-sdk/directory/v1/reference/resources/buildings
 * https://developers.google.com/admin-sdk/directory/v1/reference/resources/features
+* https://developers.google.com/my-business/reference/rest/v4/PostalAddress
 
 As resource calendar ids can contain spaces, some care must be used when entering `<ResourceID>` and `<ResourceEntity>`.
 Suppose you have an resource calendar `Foo Bar`. To get information about it you enter the command: `gam info resource "Foo Bar"`
@@ -115,6 +116,12 @@ See [Collections of Items](Collections-of-Items)
 <ResourceFieldNameList> ::= "<ResourceFieldName>(,<ResourceFieldName>)*"
 ```
 ## Manage buildings
+When creating a building, at a minimum you must enter `address|addresslines` and `country|regioncode`.
+
+* Enter a single-line address as `address "123 Main Street"`
+* Enter a multi-line address as `addresslines "123 Main Street\nAnytown, US"`
+
+For `country|regioncode` see: http://www.unicode.org/cldr/charts/30/supplemental/territory_information.html
 ```
 gam create|add building <BuildIngID> <Name> <BuildingAttribute>*
 gam update building <BuildIngID> <BuildingAttribute>*
