@@ -40,8 +40,8 @@
 In the `print/show filecounts/filelists/filetree` commands you can limit the files counted/displayed by specifying permissions
 that the file must/must not have. Permission matching is expensive on Team Drives as retrieving the permissions requires a separate API call per file.
 
-You can define multiple `<PermissionMatches>`; each match specifies a set of required fields/values. By default, a permission
-matches if all of its fields/values match the required fields/values. You can negate the match with `not`.
+You can define multiple `<PermissionMatches>`; each match specifies a set of required fields/values. A permission
+matches if all of its fields/values match the required fields/values; you can negate the match with `not`.
 
 ### Permission Match Mode
 When you specify multiple `<PermissionMatches>`, `<PermissionMatchMode>` controls whether there is a permissions match
