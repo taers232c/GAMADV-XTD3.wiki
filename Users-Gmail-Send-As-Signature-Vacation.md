@@ -3,11 +3,11 @@
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Manage sendas](#manage-sendas)
-- [Display sendas](#manage-sendas)
+- [Display sendas](#display-sendas)
 - [Manage signature](#manage-signature)
-- [Display signature](#manage-signature)
+- [Display signature](#display-signature)
 - [Manage vacation](#manage-vacation)
-- [Display vacation](#manage-vacation)
+- [Display vacation](#display-vacation)
 - [User attribute `replace <Tag> <UserReplacement>` processing](Tag-Replace)
 
 ## API documentation
