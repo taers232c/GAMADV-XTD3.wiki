@@ -47,7 +47,7 @@ matches if all of its fields/values match the required fields/values. You can ne
 When you specify multiple `<PermissionMatches>`, `<PermissionMatchMode>` controls whether there is a permissions match
 when any or all or the `<PermissionMatches>` match.
 * `pmm or` - If any `<PermissionMatch>` matches, then there is a permissions match. This is the default.
-* `pmm and` - If all `<PermissionMatch>` match, then there is a permissions match.
+* `pmm and` - If all `<PermissionMatches>` match, then there is a permissions match.
 
 ### Permission Match Action
 `<PermissionMatchAction>` controls processing when there is a permissions match.
