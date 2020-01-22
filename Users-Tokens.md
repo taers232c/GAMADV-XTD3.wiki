@@ -2,7 +2,6 @@
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
-- [Definitions](#definitions)
 - [Delete a user's token](#delete-a-users-token)
 - [Display a user's tokens](#display-a-users-tokens)
 
