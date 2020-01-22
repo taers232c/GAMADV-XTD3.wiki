@@ -40,14 +40,19 @@
 In the `print/show filecounts/filelists/filetree` commands you can limit the files counted/displayed by specifying permissions
 that the file must/must not have. Permission matching is expensive on Team Drives as retrieving the permissions requires a separate API call per file.
 
-You can define multiple permission matches; each match specifies a set of required fields/values. By default, a permission
+You can define multiple `<PermissionMatches>`; each match specifies a set of required fields/values. By default, a permission
 matches if all of its fields/values match the required fields/values. You can negate the match with `not`.
 
+### Permission Match Mode
+When you specify multiple `<PermissionMatches>`, `<PermissionMatchMode>` controls whether there is a permissions match
+when any or all or the `<PermissionMatches>` match.
 * `pmm or` - If any <PermissionMatch> matches, then there is a permissions match. This is the default.
 * `pmm and` - If all <PermissionMatch> match, then there is a permissions match.
 
-* `pma process` - If the permissions match, count/display the file. This is the default.
-* `pma skip` - If the permissions match, do not count/display the file.
+### Permission Match Action
+`<PermissionMatchAction>` controls processing when there is a permissions match.
+* `pma process` - If there is a  permissions match, count/display the file. This is the default.
+* `pma skip` - If there is a permissions match, do not count/display the file.
 
 ## Permission Selection
 In the `print/show drivefileacls` and `create/delete permissions` commands you can limit the permissions displayed/processed.
