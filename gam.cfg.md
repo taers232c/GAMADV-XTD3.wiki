@@ -1,6 +1,7 @@
 # GAM Configuration
 - [Introduction](#introduction)
 - [Variables](#variables)
+- [Multiple Computers](#multiple-computers)
 - [Multiple Customers and Domains](#multiple-customers-and-domains)
 
 ## Introduction
@@ -439,11 +440,25 @@ Section: DEFAULT
   user_max_results = 500
   user_service_account_access_only = false
 ```
-If you (the administrator) run GAM and have multiple other users that also run GAM, you will make a gam.cfg for each user.
-To generate the initial gam.cfg for a user, log on as that user and execute the command: gam select default verify.
-This will create a gam.cfg for the user using the environment variables specific to the user. For efficiency, you
-may want to edit each users gam.cfg and set "no_update_check = true" so that GAM update checks are performed only by you.
-You might set the permissions on each users gam.cfg to be read-only so that they can't make unauthorized changes.
+
+## Multiple Computers
+You can install GAM on multiple computers, all using the same project. After installing GAM on your
+initial computer, follow these quidelines.
+
+Install GAM on the other computers; they can be on different OS's than your computer; if asked by the installer, indicate:
+* that you do not want to set up a project
+* that you are performing an update
+
+Make the GAM configuration directory:
+* Make the GAM configuration directory; this can be different than on your computer
+* Set the GAMCFGDIR environment variable to point to the GAM configuration directory
+* Copy the contents of your GAM configuration directory to the other computer
+
+Edit `gam.cfg` on the other computer
+* If the GAM configuration directory on the other computer is different than that on yours, update these values in the [DEFAULT] section:
+    * cache_dir
+    * config_dir
+    * drive_dir
 
 ## Multiple Customers and Domains
 There are three new arguments to GAM that should simplify how you use GAM with multiple clients/domains.
