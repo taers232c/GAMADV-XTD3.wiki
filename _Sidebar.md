@@ -55,7 +55,7 @@
 * [Tag Replace](Tag-Replace)
 * [Users - Manage](Users-Manage)
 * [Users - Deprovision](Users-Deprovision)
-* [Users - Groups](Users-Groups)
+* [Users - Group Membership](Users-Group-Membership)
 * [Users - Application Specific Passwords](Users-Application-Specific-Passwords)
 * [Users - Backup Verification Codes](Users-Backup-Verification-Codes)
 * [Users - Licenses](Users-Licenses)
