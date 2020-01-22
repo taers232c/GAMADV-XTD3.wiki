@@ -14,7 +14,7 @@
   - [Create Vault Holds](#create-vault-holds)
   - [Update Vault Holds](#update-vault-holds)
   - [Delete Vault Holds](#delete-vault-holds)
-nn- [Display Vault Holds](#display-vault-holds)
+  - [Display Vault Holds](#display-vault-holds)
 
 ## API documentation
 * https://developers.google.com/vault/reference/rest/
