@@ -42,6 +42,14 @@
 <QueryVaultCorpus> ::= <String>
         See: https://developers.google.com/vault/reference/rest/v1/matters.holds#CorpusQuery
 
+<VaultMatterFieldName> ::=
+        description|
+        matterid|
+        matterpermissions|
+        name|
+        state
+<VaultMatterFieldNameList> ::= "<VaultMatterFieldName>(,<VaultMatterFieldName>)*"
+
 <VaultExportFieldName> ::=
         cloudstoragesink|
         createtime|
@@ -112,14 +120,19 @@ Vault Matters can be in one of three states: `OPEN`, `CLOSED` and `DELETED`. The
 
 ## Display Vault Matters
 ```
-gam info vaultmatter|matter <MatterItem> [basic|full]
-gam print vaultmatters|matters [todrive <ToDriveAttributes>*] [basic|full] [matterstate <MatterStateList>]
-gam show vaultmatters|matters [basic|full] [matterstate <MatterStateList>]
+gam info vaultmatter|matter <MatterItem>
+        [basic|full|(fields <VaultMatterFieldNameList>)]
+gam print vaultmatters|matters [todrive <ToDriveAttributes>*] [matterstate <MatterStateList>]
+        [basic|full|(fields <VaultMatterFieldNameList>)]
+gam show vaultmatters|matters [matterstate <MatterStateList>]
+        [basic|full|(fields <VaultMatterFieldNameList>)]
 ```
+For `show` and `print`, all matters are displayed by default; use `matterstate <MatterStateList>` to display matters filtered by state.
+
+Select fields to display:
 * `basic` - Display `matterId`, `name`, `description` and `state` fields.
 * `full` - Display `matterpermissions` in addition to `basic` fields; this is the default.
-
-For `show` and `print`, all matters are displayed by default; use `matterstate <MatterStateList>` to display matters filtered by state.
+* `fields <VaultMatterFieldNameList>` - Display selected fields; `matterId` and `name` are always displayed
 
 ## Vault Exports
 ## Create Vault Exports
@@ -238,6 +251,10 @@ For `show` and `print`, exports for all matters are displayed by default; use `m
 
 For `show` and `print`, all exports are displayed by default; use `exportstatus <ExportStatusList>` to display exports filtered by status.
 
+Select fields to display:
+* By default all fields are displayed
+* `fields <VaultExportFieldNameList>` - Display selected fields; `id` and `name` are always displayed
+
 The `shownames` argument controls whether account and org unit names are displayed; additional API calls are required to get the names.
 
 ## Vault Holds
@@ -336,5 +353,9 @@ gam show vaultholds|holds [matters <MatterItemList>]
 Vault holds can only be displayed in `OPEN` matters.
 
 For `show` and `print`, holds for all matters are displayed by default; use `matter|matters <MatterItemList>` to display holds for a specific set of matters.
+
+Select fields to display:
+* By default all fields are displayed
+* `fields <VaultHoldFieldNameList>` - Display selected fields; `holdId` and `name` are always displayed
 
 The `shownames` argument controls whether account and org unit names are displayed; additional API calls are required to get the names.
