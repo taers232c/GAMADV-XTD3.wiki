@@ -7,6 +7,13 @@
 - [Manage messages/threads](#manage-messagesthreads)
 - [Delete messages by Message-Id](#delete-messages-by-message-id)
 - [Display messages/threads](#display-messagesthreads)
+  - [Display all messages](#display-all-messages)
+  - [Display a specific set of messages](#display-a-specific-set-of-messages)
+  - [Display a selected set of messages](#display-a-selected-set-of-messages)
+  - [Choose information to display](#choose-information-to-display)
+  - [Print only options](#print-only-options)
+  - [Show only options](#show-only-options)
+  - [Download attachments](#download-attachments)
 - [User attribute `replace <Tag> <UserReplacement>` processing](Tag-Replace)
 
 ## API documentation
@@ -242,6 +249,7 @@ gam <UserTypeEntity> show messages|threads
         [countsonly] [headers all|<SMTPHeaderList>]
         [showlabels] [showbody] [showsize] [showsnippet]
         [showattachments [attachmentnamepattern <RegularExpression>]]
+        [saveattachments [attachmentnamepattern <RegularExpression>]] [targetfolder <FilePath>] [overwrite [<Boolean>]]
 gam <UserTypeEntity> print messages|threads [todrive <ToDriveAttribute>*]
         (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])*
          [quick|notquick] [max_to_print <Number>] [includespamtrash])|(ids <MessageIDEntity>)
@@ -249,15 +257,15 @@ gam <UserTypeEntity> print messages|threads [todrive <ToDriveAttribute>*]
         [showlabels] [showbody] [showsize] [showsnippet]
         [convertcrnl] [delimiter <Character>]
 ```
-### Display all messages
+## Display all messages
 By default, Gam displays all messages.
 * `max_to_xxx` - Limit the number of messages that will be displayed
 * `includespamtrash` - Include messages in the Spam and Trash folders
 
-### Display a specific set of messages
+## Display a specific set of messages
 * `ids <MessageIDEntity>` - A list of message ids
 
-### Display a selected set of messages
+## Display a selected set of messages
 * `((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+` - Criteria to select messages
 * `max_to_xxx` - Limit the number of messages that will be displayed
 * `includespamtrash` - Include messages in the Spam and Trash folders
@@ -265,7 +273,7 @@ By default, Gam displays all messages.
 By default, Gam fetches only `max_to_process` matching messages from Google and then displays them.
 To see how many messages actually match, specify `notquick` and all matching messages will be fetched; only `max_to_process` of them will be displayed.
 
-### Choose information to display
+## Choose information to display
 By default, the Message ID and these SMTP headers are displayed: `Date, Subject, From, Reply-To, To, Delivered-To, Content-Type, Message-ID`.
 Use these options to customize the display.
 * `countsonly` - Display the count of the number of messages, not any message content
@@ -276,9 +284,33 @@ Use these options to customize the display.
 * `showlabels` - Display the message labels
 * `showbody` - Display the message body
 
-These options are applicable for `show`:
-* `showattachments [attachmentnamepattern <RegularExpression>]` - Display message attachemnts (MIME type text/plain); you can limit the attachments shown with `attachmentnamepattern <RegularExpression>`.
-
-These options are application for `print`:
+## Print only options
+These options are valid with `print`.
 * `convertcrnl` - In the message body, convert carriage returns to `\r` and newlines to `\n`; the default value is `csv_output_convert_cr_nl` from `gam.cfg`.
 * `delimiter <Character>` - Separate the list of labels with `<Character>`; the default value is `csv_output_field_delimiter` from `gam.cfg`.
+
+## Show only options
+These options are valid with `show'.
+
+By default, message attachment information is not displayed.
+* `showattachments` - Display message attachment content for MIME type text/plain, display filename and MIME type for other MIME types
+* `attachmentnamepattern <RegularExpression>` - Limit the attachments shown to those whose names match `<RegularExpression>`
+
+## Download attachments
+These options are valid with `show'.
+
+By default, message attachments are not downloaded.
+* `saveattachments` - Download message attachments
+* `attachmentnamepattern <RegularExpression>` - Limit the attachments downloaded to those whose names match `<RegularExpression>`
+
+By default, message attachments are downloaded to the directory specified in `gam.cfg/drive_dir`.
+* `targetfolder <FilePath>` - Specify an alternate location for the downloaded attachments
+
+The strings `#email#`, `#user#` and `#username#` will be replaced by the the user's full emailaddress or just the name portion
+in `targetfolder <FilePath>`.
+
+By default, when downloading attachments, an existing local file will not be overwritten; a numeric prefix is added to the filename.
+* `overwrite` - Overwite an existing file
+* `overwrite true` - Overwite an existing file
+* `overwrite false` - Do not overwite an existing file; add a numeric prefix and create a new file
+
