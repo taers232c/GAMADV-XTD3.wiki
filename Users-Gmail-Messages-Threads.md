@@ -249,7 +249,8 @@ gam <UserTypeEntity> show messages|threads
         [countsonly] [headers all|<SMTPHeaderList>]
         [showlabels] [showbody] [showsize] [showsnippet]
         [showattachments [attachmentnamepattern <RegularExpression>]]
-        [saveattachments [attachmentnamepattern <RegularExpression>]] [targetfolder <FilePath>] [overwrite [<Boolean>]]
+        [saveattachments [attachmentnamepattern <RegularExpression>]]
+            [targetfolder <FilePath>] [overwrite [<Boolean>]]
 gam <UserTypeEntity> print messages|threads [todrive <ToDriveAttribute>*]
         (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])*
          [quick|notquick] [max_to_print <Number>] [includespamtrash])|(ids <MessageIDEntity>)
