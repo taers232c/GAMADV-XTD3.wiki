@@ -1,4 +1,4 @@
-# Groups - Manage
+# Groups
 - [API documentation](#api-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Transition to new Group Settings](#transition-to-new-Group-settings)
