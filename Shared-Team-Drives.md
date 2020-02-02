@@ -1,4 +1,4 @@
-# Domain Administrator Team Drives
+# Domain Administrators - Shared/Team Drives
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
 - [Introduction](#introduction)

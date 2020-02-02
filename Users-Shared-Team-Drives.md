@@ -1,4 +1,4 @@
-# Users - Team Drives
+# Users - Shared/Team Drives
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)

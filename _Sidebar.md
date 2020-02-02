@@ -15,14 +15,14 @@ Notes and Information
 * [Upgrade Benefits](Upgrade-Benefits)
 * [Other Resources](Other-Resources)
 * [Drive REST API v3](Drive-REST-API-v3)
-* [Syntax](Syntax-Index)
+* [BNF Syntax](BNF-Syntax)
 * [GAM Return Codes](GAM-Return-Codes)
 
-Command Overview
+Command Processing
 * [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
-* [Meta Commands and File Redirection](Meta-Commands-and-File-Redirection)
 * [Bulk Processing](Bulk-Processing)
 * [CSV Print Filtering](CSV-Print-Filtering)
+* [Meta Commands and File Redirection](Meta-Commands-and-File-Redirection)
 * [Permission matches](Permission-Matches)
 * [Tag Replace](Tag-Replace)
 * [Todrive](Todrive)
