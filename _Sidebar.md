@@ -1,6 +1,8 @@
-Overview and Setup
+Overview/Update History
 * [GAMADV-XTD3](../wiki)
 * [GAM Updates](GAM-Updates)
+
+Installation
 * [Downloads](Downloads)
 * [How to Install Advanced GAM](How-to-Install-Advanced-GAM)
 * [How to Upgrade from Standard GAM](How-to-Upgrade-from-Standard-GAM)
