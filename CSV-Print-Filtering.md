@@ -137,10 +137,10 @@ You want a list of users created in the last 30 days.
 ```
 gam config csv_output_row_filter "'creationTime:date>=-30d'" print users fields creationtime
 ```
-You want a list of users in an OU that are consuming more that 15GB of storage.
+You want a list of users in the OU /Test that are consuming more that 15GB of storage.
 Special quoting is required because the field name contains a colon.
 ```
-gam config csv_output_row_filter "'\"accounts:used_quota_in_mb\":count>15000'" report users select ou /Path/To/OU fields accounts:used_quota_in_mb
+gam config csv_output_row_filter "'\"accounts:used_quota_in_mb\":count>15000'" report users select ou /Test fields accounts:used_quota_in_mb
 ```
 You want a the names of users directly in the OU /Test, you do not want users in any sub-OUs of /Test.
 * The Google API will only supply users in an OU and sub-OUs, GAM has to filter out the users in the sub-OU.
