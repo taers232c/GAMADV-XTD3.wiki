@@ -87,7 +87,7 @@ Customer reports are generaly available up to two days before the current date.
         sites
 <CustomerServiceNameList> ::= "<CustomerServiceName>(,<CustomerServiceName>)*"
 
-gam report <customers|customer|domain> [todrive <ToDriveAttributes>*]
+gam report customers|customer|domain [todrive <ToDriveAttributes>*]
         [(date <Date>)|(range <Date> <Date>)]
         [nodatechange|(fulldatarequired all|<CustomerServiceNameList>)]
         [(fields|parameters <String>)|(services <CustomerServiceNameList>)]
@@ -149,7 +149,7 @@ User reports are generaly available up to 14 days before the current date.
         gmail
 <UserServiceNameList> ::= "<UserServiceName>(,<UserServiceName>)*"
 
-gam report <users|user> [todrive <ToDriveAttributes>*]
+gam report users|user [todrive <ToDriveAttributes>*]
         [(user all|<UserItem>)|(orgunit|org|ou <OrgUnitPath>)|(select <UserTypeEntity>)]
         [(date <Date>)|(range <Date> <Date>)]
         [nodatechange|(fulldatarequired all|<UserServiceNameList>)]
