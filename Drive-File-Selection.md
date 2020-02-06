@@ -23,6 +23,11 @@
 <DriveFileItem> ::= <DriveFileID>|<DriveFileURL>
 <DriveFileList> ::= "<DriveFileItem>(,<DriveFileItem>)*"
 <DriveFileName> ::= <String>
+<DriveFileIDEntity> ::=
+        (<DriveFileItem>)|(id( |:)<DriveFileItem>)|(ids( |:)<DriveFileList>)
+<DriveFileNameEntity> ::=
+        (drivefilename <DriveFileName>)|(drivefilename:<DriveFileName>)|
+        (anydrivefilename <DriveFileName>)|(anydrivefilename:<DriveFileName>)
 <DriveFolderID> ::= <String>
 <DriveFolderIDList> ::= "<DriveFolderID>(,<DriveFolderID>)*"
 <DriveFolderName> ::= <String>
@@ -30,6 +35,9 @@
 <QueryDriveFile> :: = <String> See: https://developers.google.com/drive/api/v3/search-files
 <TeamDriveID> ::= <String>
 <TeamDriveName> ::= <String>
+<TeamDriveIDEntity> ::= (teamdriveid <DriveFileItem>) | (teamdriveid:<DriveFileItem>)
+<TeamDriveNameEntity> ::= (teamdrive <TeamDriveName>) | (teamdrive:<TeamDriveName>)
+<TeamDriveFileNameEntity> ::= (teamdrivefilename <DriveFileName>) | (teamdrivefilename:<DriveFileName>)
 
 <TeamDriveEntity> ::=
         <TeamDriveIDEntity> |

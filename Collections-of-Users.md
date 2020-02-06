@@ -13,6 +13,29 @@
 
 [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
 ```
+<DriveFileID> ::= <String>
+<DriveFileURL> ::=
+        https://docs.google.com/a/<DomainName>/document/d/<DriveFileID>/<String>
+        https://drive.google.com/open?id=<DriveFileID>
+        https://www.googleapis.com/drive/v2/files/<DriveFileID>
+        https://www.googleapis.com/drive/v2/folders/<DriveFileID>
+<DriveFileItem> ::= <DriveFileID>|<DriveFileURL>
+<DriveFileList> ::= "<DriveFileItem>(,<DriveFileItem>)*"
+<DriveFileName> ::= <String>
+<DriveFileIDEntity> ::=
+        (<DriveFileItem>)|(id( |:)<DriveFileItem>)|(ids( |:)<DriveFileList>)
+<DriveFileNameEntity> ::=
+        (drivefilename <DriveFileName>)|(drivefilename:<DriveFileName>)|
+        (anydrivefilename <DriveFileName>)|(anydrivefilename:<DriveFileName>)
+<TeamDriveID> ::= <String>
+<TeamDriveName> ::= <String>
+<TeamDriveIDEntity> ::= (teamdriveid <DriveFileItem>) | (teamdriveid:<DriveFileItem>)
+<TeamDriveNameEntity> ::= (teamdrive <TeamDriveName>) | (teamdrive:<TeamDriveName>)
+<TeamDriveFileNameEntity> ::= (teamdrivefilename <DriveFileName>) | (teamdrivefilename:<DriveFileName>)
+<TeamDriveEntity> ::=
+        <TeamDriveIDEntity> |
+        <TeamDriveNameEntity>
+
 <SheetEntity> ::= <String>|id:<Number>
 
 <UserGoogleDoc> ::=
