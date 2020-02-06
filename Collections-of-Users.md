@@ -2,7 +2,7 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
 - [User Type Entity](#user-type-entity)
-- [Examples using CSV files and Google Sheets  to update the membership of a group](#examples-using-csv-files-and-google-sheets-to-update-the-membership-of-a-group)
+- [Examples using CSV files and Google Sheets to update the membership of a group](#examples-using-csv-files-and-google-sheets-to-update-the-membership-of-a-group)
 - [Examples using CSV files to print users from groups](#examples-using-CSV-files-to-print-users-from-groups)
 - [Examples using multiple queries](#examples-using-multiple-queries)
 
@@ -298,13 +298,14 @@ user2@domain.com
 gam update group group@domain.com sync members file Users.txt
 ```
 
-The Google Doc `user@domain.com <DriveFileID>` has a single column of email addresses, there is no header row.
+The Google Sheet `user@domain.com <DriveFileID> <SheetEntity>` has a single column of email addresses, there is no header row.
+Define an implicit header with the `fields Email` option.
 ```
 user1@domain.com
 user2@domain.com
 ...
 
-gam update group group@domain.com sync members gdoc user@domain.com <DriveFileID>
+gam update group group@domain.com sync members csvfile gsheet:Email user@domain.com <DriveFileID> <SheetEntity> fields Email
 ```
 
 ### Example 2
