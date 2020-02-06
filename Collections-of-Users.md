@@ -289,13 +289,13 @@ For quoting rules, see: [List Items](List-Items)
 ## Examples using CSV files and Google Sheets to update the membership of a group
 
 ### Example 1
-The file Users.txt has a single column of email addresses, there is no header row.
+The file Users.csv has a single column of email addresses, there is no header row.
 ```
 user1@domain.com
 user2@domain.com
 ...
 
-gam update group group@domain.com sync members file Users.txt
+gam update group group@domain.com sync members file Users.csv
 ```
 
 The Google Sheet `user@domain.com <DriveFileID> <SheetEntity>` has a single column of email addresses, there is no header row.
@@ -306,6 +306,15 @@ user2@domain.com
 ...
 
 gam update group group@domain.com sync members csvfile gsheet:Email user@domain.com <DriveFileID> <SheetEntity> fields Email
+```
+
+The Google Doc `user@domain.com <DriveFileID>` has a single column of email addresses, there is no header row.
+```
+user1@domain.com
+user2@domain.com
+...
+
+gam update group group@domain.com sync members file gdoc user@domain.com <DriveFileID>
 ```
 
 ### Example 2
