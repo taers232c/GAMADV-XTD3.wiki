@@ -32,7 +32,7 @@
 ```
 ## Using GPG with Audits
 
-Google's Servers use GPG to encrypt files that you request via the Audit API for account activity and mailbox export. Before you can successfully request a user account activity log or mailbox export, you need to create a GPG and upload it to Google's Servers for their use.
+Google's Servers use GPG to encrypt files that you request via the Audit API for mailbox exports. Before you can successfully request a mailbox export, you need to create a GPG key and upload it to Google's Servers for their use.
 
 ### Downloading GPG
 You need a 1.4.x version of GPG.
@@ -78,7 +78,7 @@ where "Your Name" is the name you entered for yourself in the `gpg --gen-key --e
 gpg --export --armor -a "Your Name" --output <FileName>
 gam audit uploadkey <FileName>
 ```
-where "Your Name" is the name you entered for yourself in the `gpg --gen-key --expert` command. This write the GPG key into `<FileName>`, which you then upload to Google.
+where "Your Name" is the name you entered for yourself in the `gpg --gen-key --expert` command. This writes the GPG key into `<FileName>`, which you then upload to Google.
 
 ## Manage email export requests
 ```
