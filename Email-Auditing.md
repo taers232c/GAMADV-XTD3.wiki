@@ -75,7 +75,7 @@ gpg --export --armor -a "Your Name" | gam audit uploadkey
 where "Your Name" is the name you entered for yourself in the `gpg --gen-key --expert` command. This will output the GPG key and "pipe" it into GAM, telling GAM to upload the key to Google.
 
 ```
-gpg --export --armor -a "Your Name" > <FileName>
+gpg --export --armor -a "Your Name" --output <FileName>
 gam audit uploadkey <FileName>
 ```
 where "Your Name" is the name you entered for yourself in the `gpg --gen-key --expert` command. This write the GPG key into `<FileName>`, which you then upload to Google.
