@@ -6,7 +6,7 @@
     - [Windows Users](#windows-users)
     - [Linux Users](#linux-users)
     - [Mac Users](#mac-users)
-  - [Creating/Uploading the Key](#creatinguploading-the-key)
+  - [Creating the GPG Key](#creating-the-gpg-key)
   - [Uploading the GPG Key](#uploading-the-gpg-key)
 - [Manage email export requests](#manage-email-export-requests)
 - [Download email export requests](#download-email-export-requests)
@@ -50,7 +50,7 @@ if you get an error, visit your Linux Distributions website and search for instr
 #### Mac Users
 You can download a version of GPG for Macs [here](https://gpgtools.org/). Download the GPG Suite and run the package installer. The GUI suite will open. You can quit it and continue as below or use the GUI to generate your key.
 
-### Creating/Uploading the Key
+### Creating the GPG Key
 Run the command:
 ```
 gpg --gen-key --expert
