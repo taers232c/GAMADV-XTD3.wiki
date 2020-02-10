@@ -1,6 +1,6 @@
 ### 4.99.06
 
-Added additional options, 'chat' and `gcp`, and `jamboard` to `<ActivityApplicationName>` for `gam report` command.
+Added additional options, `chat` and `gcp`, and `jamboard` to `<ActivityApplicationName>` for `gam report` command.
 
 ### 4.99.05
 
