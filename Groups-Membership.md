@@ -57,7 +57,7 @@ for `<UserTypeEntity>`, see: [Collections of Users](Collections-of-Users)
 gam update group|groups <GroupEntity> create|add [<GroupRole>]
         [usersonly|groupsonly] [notsuspended|suspended]
         [[delivery] <DeliverySetting>]
-        [preview]
+        [preview] [actioncsv]
         <UserTypeEntity>
 ```
 When `<UserTypeEntity>` specifies a group or groups:
@@ -77,6 +77,9 @@ You can set the `delivery` option for the new members:
 
 If `preview` is specified, the changes will be previewed but not executed.
 
+If `actioncsv` is specified, a CSV file with columns `group,email,role,action,message` is generated
+that shows the actions performed when updating the group.
+
 Gam adds the members in batches and pauses between batches in order to avoid exceeding Google's quota limits. The size of the batch
 is set in `gam.cfg/batch_size` and the pause in `gam.cfg/inter_watch_wait`. For add, values of 20 and 1 seem to give reasonable results.
 For each batch, if the quota rate limit is exceeded, Gam increases inter_batch_wait by .25 seconds.
@@ -85,11 +88,24 @@ For example,
 ```
 gam config batch_size 20 inter_batch_wait 1 update group testgroup@domain.com add members file users.lst
 ```
+### `actioncsv` Example
+Using `actioncsv` produces a CSV file showing the actions taken.
+```
+$ gam redirect csv AddUpdates.csv update group testgroup add members actioncsv users testuser2,testuser3
+Group: testgroup@domain.com, Add 2 Members
+  Group: testgroup@domain.com, Member: testuser2@domain.com, Added: Role: MEMBER (1/2)
+  Group: testgroup@domain.com, Member: testuser3@domain.com, Add Failed: Member already exists. (2/2)
+$ more AddUpdates.csv 
+group,email,role,action,message
+testgroup@domain.com,testuser2@domain.com,MEMBER,Added,Success
+testgroup@domain.com,testuser3@domain.com,MEMBER,Add Failed,Member already exists.
+```
+
 ## Delete members from a group
 ```
 gam update group|groups <GroupEntity> delete|remove [<GroupRole>]
         [usersonly|groupsonly]
-        [preview]
+        [preview] [actioncsv]
         <UserTypeEntity>
 ```
 `<GroupRole>` is ignored, deletions take place regardless of role.
@@ -100,6 +116,9 @@ When `<UserTypeEntity>` specifies a group or groups:
 
 If `preview` is specified, the changes will be previewed but not executed.
 
+If `actioncsv` is specified, a CSV file with columns `group,email,role,action,message` is generated
+that shows the actions performed when updating the group.
+
 Gam deletes the members in batches and pauses between batches in order to avoid exceeding Google's quota limits. The size of the batch
 is set in `gam.cfg/batch_size` and the pause in `gam.cfg/inter_watch_wait`. For delete, values of 20 and 2 seem to give reasonable results.
 For each batch, if the quota rate limit is exceeded, Gam increases inter_batch_wait by .25 seconds.
@@ -108,6 +127,19 @@ For example,
 ```
 gam config batch_size 20 inter_batch_wait 2 update group testgroup@domain.com delete members file users.lst
 ```
+### `actioncsv` Example
+Using `actioncsv` produces a CSV file showing the actions taken.
+```
+$ gam redirect csv DeleteUpdates.csv update group testgroup delete members actioncsv users testuser2,testuser4
+Group: testgroup@domain.com, Remove 2 Members
+  Group: testgroup@domain.com, Member: testuser2@domain.com, Removed: Role: MEMBER (1/2)
+  Group: testgroup@domain.com, Member: testuser4@domain.com, Remove Failed: Does not exist (2/2)
+$ more DeleteUpdates.csv 
+group,email,role,action,message
+testgroup@domain.com,testuser2@domain.com,MEMBER,Removed,Success
+testgroup@domain.com,testuser4@domain.com,MEMBER,Remove Failed,Does not exist
+```
+
 ## Synchronize members in a group
 A synchronize operation gets the current membership for a group and does adds and deletes as necessary to make it match `<UserTypeEntity>`.
 ```
@@ -115,7 +147,7 @@ gam update group|groups <GroupEntity> sync [<GroupRole>]
         [usersonly|groupsonly] [addonly|removeonly] [notsuspended|suspended]
         [remove_domain_nostatus_members]
         [[delivery] <DeliverySetting>]
-        [preview]
+        [preview] [actioncsv]
         <UserTypeEntity>
 ```
 If `<GroupRole>` is not specified, `member` is assumed.
@@ -153,6 +185,9 @@ When the `removeonly` option is specified:
 
 If `preview` is specified, the changes will be previewed but not executed.
 
+If `actioncsv` is specified, a CSV file with columns `group,email,role,action,message` is generated
+that shows the actions performed when updating the group.
+
 Gam adds/deletes the members in batches and pauses between batches in order to avoid exceeding Google's quota limits. The size of the batch
 is set in `gam.cfg/batch_size` and the pause in `gam.cfg/inter_watch_wait`. For sync, values of 20 and 1 seem to give reasonable results for
 the adds but the inter_batch_wait is probably too low for the deletes; for each batch, if the quota rate limit is exceeded, Gam increases inter_batch_wait by .25 seconds.
@@ -176,13 +211,28 @@ the `update group sync` command to work: `gam csv GradeOU.csv gam update group ~
 The users from the OU are matched against the user members of the group and adds/deletes are done as necessary to synchronize them;
 the group members of the group are unaffected.
 
+### `actioncsv` Example
+Using `actioncsv` produces a CSV file showing the actions taken.
+```
+$ gam redirect csv SyncUpdates.csv update group testgroup sync members actioncsv users testuser1,testuser3,testuser4
+Getting all Members for testgroup@domain.com, may take some time on a large Group...
+Got 3 Members for testgroup@domain.com...
+Group: testgroup@domain.com, Remove 1 Member
+  Group: testgroup@domain.com, Member: testuser2@domain.com, Removed: Role: MEMBER
+Group: testgroup@domain.com, Add 1 Member
+  Group: testgroup@domain.com, Member: testuser4@domain.com, Added: Role: MEMBER
+$ more SyncUpdates.csv 
+group,email,role,action,message
+testgroup@domain.com,testuser2@domain.com,MEMBER,Removed,Success
+testgroup@domain.com,testuser4@domain.com,MEMBER,Added,Success
+```
 ## Delete members from a group by role
 ```
 gam update group|groups <GroupEntity> clear [member] [manager] [owner]
         [usersonly|groupsonly] [notsuspended|suspended]
         [emailclearpattern|emailretainpattern <RegularExpression>]
         [remove_domain_nostatus_members]
-        [preview]
+        [preview] [actioncsv]
 ```
 If none of `member`, `manager`, or `owner` are specified, `member` is assumed.
 
@@ -204,6 +254,9 @@ Your domain is defined as the value from `domain` in `gam.cfg` if it is defined,
 
 If `preview` is specified, the deletes will be previewed but not executed.
 
+If `actioncsv` is specified, a CSV file with columns `group,email,role,action,message` is generated
+that shows the actions performed when updating the group.
+
 Gam deletes the members in batches and pauses between batches in order to avoid exceeding Google's quota limits. The size of the batch
 is set in `gam.cfg/batch_size` and the pause in `gam.cfg/inter_watch_wait`. For delete, values of 20 and 2 seem to give reasonable results.
 For each batch, if the quota rate limit is exceeded, Gam increases inter_batch_wait by .25 seconds.
@@ -218,7 +271,7 @@ gam update group|groups <GroupEntity> update [<GroupRole>]
         [usersonly|groupsonly]
         [[delivery] <DeliverySetting>]
         [createifnotfound]
-        [preview]
+        [preview] [actioncsv]
         <UserTypeEntity>
 ```
 There are two items that can be updated: role and delivery. If neither option is specified,
@@ -241,6 +294,9 @@ You can set the `delivery` option for the updated members:
 If, when attempting to update the role of a group member, the group member is not found, the `createifnotfound` option causes Gam to add the member with the specified role.
 
 If `preview` is specified, the changes will be previewed but not executed.
+
+If `actioncsv` is specified, a CSV file with columns `group,email,role,action,message` is generated
+that shows the actions performed when updating the group.
 
 ## Bulk membership changes
 Suppose you have a CSV file (GroupMembers.csv) with headers: group,role,email
