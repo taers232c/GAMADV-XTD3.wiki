@@ -106,5 +106,4 @@ Service Account Access
 * [Users - Profile Sharing](Users-Profile-Sharing)
 * [Users - Shared/Team Drives](Users-Shared-Team-Drives)
 * [Users - Spreadsheets](Users-Spreadsheets)
-* [Users - Team Drives](Users-Team-Drives)
 * [Users - Tokens](Users-Tokens)
