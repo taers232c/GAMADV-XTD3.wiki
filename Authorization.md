@@ -109,11 +109,14 @@ gam create project [<EmailAddress>] [<ProjectID>]
 Create a project with user-specified values for the project and service account.
 ```
 gam create project [admin <EmailAddress>] [project <ProjectID>]
+        [appname <String>] [supportemail <EmailAddress>]
         [projectname <ProjectName>] [parent <String>]
         [saname <ServiceAccountName>] [sadisplayname <ServiceAccountDisplayName>]
         [sadescription <ServiceAccountDescription>]
 ```
 * `admin <EmailAddress>` - G Suite administrator; if omitted, you will be prompted for the address
+* `appname <String>` - Application name, defaults to `GAM`
+* `supportemail <EmailAddress>` - Adminisrator to contact about GAM authentication, defaults to `admin <EmailAddress>`
 * `project <ProjectID>` - A new Google project ID; if omitted, a default value will be used
 * `projectname <ProjectName>` - Google project name
 * `parent <String>` - A Resource Manager folder name
