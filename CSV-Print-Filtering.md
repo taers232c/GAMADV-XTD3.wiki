@@ -124,6 +124,15 @@ The filter matches if that field has the desired value. If you specify a regular
 several field names, the filter matches if any of the fields has a match. In the case of `notregex`,
 the filter matches if none of the fields has a match.
 
+When a row has a field with repeating items, the first field is a count followed by the subfields for each item; e.g.:
+```
+primaryEmail,externalIds,externalIds.0.type,externalIds.0.value,externalIds.1.type,externalIds.1.value,...
+```
+To match the count field, surround it with `^$` so that it doesn't match the subfields.
+```
+config csv_output_row_filter "'^externalIds$:countrange=1 10'"
+```
+
 All value filters must match for the row to be included in the output.
 
 These are the row value filter types:
