@@ -151,15 +151,14 @@ admin@server:/Users/admin/bin/gamadv-xtd3$ gam config no_browser true save
 ### Create your project.
 ```
 admin@server:/Users/admin/bin/gamadv-xtd3$ gam create project
-WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/GAMConfig/oauth2.txt, Not Found
-WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, Item: oauth2service_json, Value: /Users/admin/GAMConfig/oauth2service.json, Not Found
-WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, Item: client_secrets_json, Value: /Users/admin/GAMConfig/client_secrets.json, Not Found
+WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Item: client_secrets_json, Value: /Users/admin/GAMConfig/client_secrets.json, Not Found
+WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Item: oauth2service_json, Value: /Users/admin/GAMConfig/oauth2service.json, Not Found
 
 What is your G Suite admin email address? admin@domain.com
 
 Your browser has been opened to visit:
 
-    https://accounts.google.com/o/oauth2/v2/auth?client_id=CLIENTID.apps.googleusercontent.com&redirect_uri=http%3A%2F%2Flocalhost%3A8080%2F&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform&login_hint=admin%40domain.com&access_type=online&response_type=code
+    https://accounts.google.com/o/oauth2/v2/auth?client_id=CLIENTID&redirect_uri=http%3A%2F%2Flocalhost%3A8080%2F&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform&login_hint=admin%40domain.com&code_challenge=Yhr1lmXAtwClE9qs7hzXMRcnPMMOv85INAsWjWwEIAI&code_challenge_method=S256&access_type=online&response_type=code
 
 If your browser is on a different machine then press CTRL+C,
 set no_browser = true in gam.cfg and re-run this command.
@@ -167,51 +166,52 @@ set no_browser = true in gam.cfg and re-run this command.
 Authentication successful.
 Creating project "GAM Project"...
 Checking project status...
-Project: gam-project-abc-def-ghi, Enable 19 APIs
-Project: gam-project-abc-def-ghi, Enable 25 APIs
-  API: admin.googleapis.com, Enabled (1/25)
-  API: alertcenter.googleapis.com, Enabled (2/25)
-  API: appsactivity.googleapis.com, Enabled (3/25)
-  API: audit.googleapis.com, Enabled (4/25)
-  API: calendar-json.googleapis.com, Enabled (5/25)
-  API: chat.googleapis.com, Enabled (6/25)
-  API: classroom.googleapis.com, Enabled (7/25)
-  API: contacts.googleapis.com, Enabled (8/25)
-  API: drive.googleapis.com, Enabled (9/25)
-  API: driveactivity.googleapis.com, Enabled (10/25)
-  API: gmail.googleapis.com, Enabled (11/25)
-  API: groupsmigration.googleapis.com, Enabled (12/25)
-  API: groupssettings.googleapis.com, Enabled (13/25)
-  API: iam.googleapis.com, Enabled (14/25)
-  API: iamcredentials.googleapis.com, Enabled (15/25)
-  API: iap.googleapis.com, Enabled (16/25)
-  API: licensing.googleapis.com, Enabled (17/25)
-  API: people.googleapis.com, Enabled (18/25)
-  API: plus.googleapis.com, Enabled (19/25)
-  API: pubsub.googleapis.com, Enabled (20/25)
-  API: reseller.googleapis.com, Enabled (21/25)
-  API: sheets.googleapis.com, Enabled (22/25)
-  API: siteverification.googleapis.com, Enabled (23/25)
-  API: storage-api.googleapis.com, Enabled (24/25)
-  API: vault.googleapis.com, Enabled (25/25)
-  Project: gam-project-abc_def_ghi, Service Account: gam-project-abc-def_ghi@gam-project-abc-def_ghi.iam.gserviceaccount.com, Has rights to rotate own private key
-Creating Service Account
+Project: gam-project-abc-def-ghi, Enable 23 APIs
+  API: admin.googleapis.com, Enabled (1/23)
+  API: alertcenter.googleapis.com, Enabled (2/23)
+  API: appsactivity.googleapis.com, Enabled (3/23)
+  API: audit.googleapis.com, Enabled (4/23)
+  API: calendar-json.googleapis.com, Enabled (5/23)
+  API: chat.googleapis.com, Enabled (6/23)
+  API: classroom.googleapis.com, Enabled (7/23)
+  API: contacts.googleapis.com, Enabled (8/23)
+  API: drive.googleapis.com, Enabled (9/23)
+  API: driveactivity.googleapis.com, Enabled (10/23)
+  API: gmail.googleapis.com, Enabled (11/23)
+  API: groupsmigration.googleapis.com, Enabled (12/23)
+  API: groupssettings.googleapis.com, Enabled (13/23)
+  API: iam.googleapis.com, Enabled (14/23)
+  API: iap.googleapis.com, Enabled (15/23)
+  API: licensing.googleapis.com, Enabled (16/23)
+  API: people.googleapis.com, Enabled (17/23)
+  API: pubsub.googleapis.com, Enabled (18/23)
+  API: reseller.googleapis.com, Enabled (19/23)
+  API: sheets.googleapis.com, Enabled (20/23)
+  API: siteverification.googleapis.com, Enabled (21/23)
+  API: storage-api.googleapis.com, Enabled (22/23)
+  API: vault.googleapis.com, Enabled (23/23)
+Setting GAM project consent screen...
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Enabled
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Generating new private key
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Extracting public certificate
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Done generating private key and public certificate
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Service Account Key: SVCACCTKEY, Uploaded
+Service Account OAuth2 File: /Users/admin/GAMConfig/oauth2service.json, Service Account Key: SVCACCTKEY, Updated
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Has rights to rotate own private key
 Please go to:
 
-https://console.developers.google.com/apis/credentials?project=gam-project-abc-def-ghi
+https://console.cloud.google.com/apis/credentials/oauthclient?project=gam-project-abc-def-ghi
 
-1. Choose "Other".                                                                                                                                                                                                                                                                                                 
-2. Enter "GAM" or another desired value for "Name".                                                                                                                                                                                                                                                                
-3. Click the blue "Create" button.                                                                                                                                                                                                                                                                                 
-4. Copy your "client ID" value that shows on the next page.                                                                                                                                                                                                                                                        
+1. Choose "Other".
+2. Enter "GAM" or another desired value for "Name".
+3. Click the blue "Create" button.
+4. Copy your "client ID" value that shows on the next page.
 
-Enter your Client ID: 
-CLIENTID.apps.googleusercontent.com
+Enter your Client ID: CLIENTID
 
 5. Go back to your browser and copy your "client secret" value.
-Enter your Client Secret: 
-CLIENTSECRET
-6. Go back to your browser and click OK to close the "OAuth client" popup if it\'s still open.
+Enter your Client Secret: CLIENTSECRET
+6. Go back to your browser and click OK to close the "OAuth client" popup if it's still open.
 That's it! Your GAM Project is created and ready to use.
 
 admin@server:/Users/admin/bin/gamadv-xtd3$ 
@@ -593,15 +593,14 @@ C:\GAMADV-XTD3>gam config no_browser true save
 ### Create your project.
 ```
 C:\GAMADV-XTD3>gam create project
-WARNING: Config File: C:\GAMConfig\gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: C:\GAMConfig\oauth2.txt, Not Found
-WARNING: Config File: C:\GAMConfig\gam.cfg, Section: DEFAULT, Item: oauth2service_json, Value: C:\GAMConfig\oauth2service.json, Not Found
-WARNING: Config File: C:\GAMConfig\gam.cfg, Section: DEFAULT, Item: client_secrets_json, Value: C:\GAMConfig\client_secrets.json, Not Found
+WARNING: Config File: C:\GAMConfig\gam.cfg, Item: client_secrets_json, Value: C:\GAMConfig\client_secrets.json, Not Found
+WARNING: Config File: C:\GAMConfig\gam.cfg, Item: oauth2service_json, Value: C:\GAMConfig\oauth2service.json, Not Found
 
 What is your G Suite admin email address? admin@domain.com
 
 Your browser has been opened to visit:
 
-    https://accounts.google.com/o/oauth2/v2/auth?client_id=CLIENTID.apps.googleusercontent.com&redirect_uri=http%3A%2F%2Flocalhost%3A8080%2F&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform&login_hint=admin%40domain.com&access_type=online&response_type=code
+    https://accounts.google.com/o/oauth2/v2/auth?client_id=CLIENTID&redirect_uri=http%3A%2F%2Flocalhost%3A8080%2F&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform&login_hint=admin%40domain.com&code_challenge=Yhr1lmXAtwClE9qs7hzXMRcnPMMOv85INAsWjWwEIAI&code_challenge_method=S256&access_type=online&response_type=code
 
 If your browser is on a different machine then press CTRL+C,
 set no_browser = true in gam.cfg and re-run this command.
@@ -609,50 +608,52 @@ set no_browser = true in gam.cfg and re-run this command.
 Authentication successful.
 Creating project "GAM Project"...
 Checking project status...
-Project: gam-project-abc-def-ghi, Enable 25 APIs
-  API: admin.googleapis.com, Enabled (1/25)
-  API: alertcenter.googleapis.com, Enabled (2/25)
-  API: appsactivity.googleapis.com, Enabled (3/25)
-  API: audit.googleapis.com, Enabled (4/25)
-  API: calendar-json.googleapis.com, Enabled (5/25)
-  API: chat.googleapis.com, Enabled (6/25)
-  API: classroom.googleapis.com, Enabled (7/25)
-  API: contacts.googleapis.com, Enabled (8/25)
-  API: drive.googleapis.com, Enabled (9/25)
-  API: driveactivity.googleapis.com, Enabled (10/25)
-  API: gmail.googleapis.com, Enabled (11/25)
-  API: groupsmigration.googleapis.com, Enabled (12/25)
-  API: groupssettings.googleapis.com, Enabled (13/25)
-  API: iam.googleapis.com, Enabled (14/25)
-  API: iamcredentials.googleapis.com, Enabled (15/25)
-  API: iap.googleapis.com, Enabled (16/25)
-  API: licensing.googleapis.com, Enabled (17/25)
-  API: people.googleapis.com, Enabled (18/25)
-  API: plus.googleapis.com, Enabled (19/25)
-  API: pubsub.googleapis.com, Enabled (20/25)
-  API: reseller.googleapis.com, Enabled (21/25)
-  API: sheets.googleapis.com, Enabled (22/25)
-  API: siteverification.googleapis.com, Enabled (23/25)
-  API: storage-api.googleapis.com, Enabled (24/25)
-  API: vault.googleapis.com, Enabled (25/25)
-  Project: gam-project-abc_def_ghi, Service Account: gam-project-abc-def_ghi@gam-project-abc-def_ghi.iam.gserviceaccount.com, Has rights to rotate own private key
-Creating Service Account
+Project: gam-project-abc-def-ghi, Enable 23 APIs
+  API: admin.googleapis.com, Enabled (1/23)
+  API: alertcenter.googleapis.com, Enabled (2/23)
+  API: appsactivity.googleapis.com, Enabled (3/23)
+  API: audit.googleapis.com, Enabled (4/23)
+  API: calendar-json.googleapis.com, Enabled (5/23)
+  API: chat.googleapis.com, Enabled (6/23)
+  API: classroom.googleapis.com, Enabled (7/23)
+  API: contacts.googleapis.com, Enabled (8/23)
+  API: drive.googleapis.com, Enabled (9/23)
+  API: driveactivity.googleapis.com, Enabled (10/23)
+  API: gmail.googleapis.com, Enabled (11/23)
+  API: groupsmigration.googleapis.com, Enabled (12/23)
+  API: groupssettings.googleapis.com, Enabled (13/23)
+  API: iam.googleapis.com, Enabled (14/23)
+  API: iap.googleapis.com, Enabled (15/23)
+  API: licensing.googleapis.com, Enabled (16/23)
+  API: people.googleapis.com, Enabled (17/23)
+  API: pubsub.googleapis.com, Enabled (18/23)
+  API: reseller.googleapis.com, Enabled (19/23)
+  API: sheets.googleapis.com, Enabled (20/23)
+  API: siteverification.googleapis.com, Enabled (21/23)
+  API: storage-api.googleapis.com, Enabled (22/23)
+  API: vault.googleapis.com, Enabled (23/23)
+Setting GAM project consent screen...
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Enabled
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Generating new private key
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Extracting public certificate
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Done generating private key and public certificate
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Service Account Key: SVCACCTKEY, Uploaded
+Service Account OAuth2 File: C:\GAMConfig\oauth2service.json, Service Account Key: SVCACCTKEY, Updated
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Has rights to rotate own private key
 Please go to:
 
-https://console.developers.google.com/apis/credentials?project=gam-project-abc-def-ghi
+https://console.cloud.google.com/apis/credentials/oauthclient?project=gam-project-abc-def-ghi
 
-1. Choose "Other".                                                                                                                                                                                                                                                                                                 
-2. Enter "GAM" or another desired value for "Name".                                                                                                                                                                                                                                                                
-3. Click the blue "Create" button.                                                                                                                                                                                                                                                                                 
-4. Copy your "client ID" value that shows on the next page.                                                                                                                                                                                                                                                        
+1. Choose "Other".
+2. Enter "GAM" or another desired value for "Name".
+3. Click the blue "Create" button.
+4. Copy your "client ID" value that shows on the next page.
 
-Enter your Client ID: 
-CLIENTID.apps.googleusercontent.com
+Enter your Client ID: CLIENTID
 
 5. Go back to your browser and copy your "client secret" value.
-Enter your Client Secret: 
-CLIENTSECRET
-6. Go back to your browser and click OK to close the "OAuth client" popup if it\'s still open.
+Enter your Client Secret: CLIENTSECRET
+6. Go back to your browser and click OK to close the "OAuth client" popup if it's still open.
 That's it! Your GAM Project is created and ready to use.
 
 C:\GAMADV-XTD3>
