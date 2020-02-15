@@ -15,6 +15,8 @@ specific situation; e.g., /home/administrator.
 This example assumes that GAMADV-XTD3 has been installed in /Users/admin/bin/gamadv-xtd3.
 If you've installed GAMADV-XTD3 in another directory, substitute that value in the directions.
 
+### Set a confguration directory
+
 The default GAM confguration directory is /Users/admin/.gam; for more flexibility you
 probably want to select a non-hidden location. This example assumes that the GAM
 configuration directory will be /Users/admin/GAMConfig; If you've chosen another directory,
@@ -24,12 +26,17 @@ Add the following line:
 ```
 export GAMCFGDIR="/Users/admin/GAMConfig"
 ```
-to one of these files if you're running bash or an equivalent file if you're running some other shell:
+to one of these files based on your shell:
 ```
 ~/.bash_profile
 ~/.bashrc
+~/.zshrc
+~/.profile
 ```
+
 * Make the /Users/admin/GAMConfig directory before proceeding.
+
+### Set a working directory
 
 You should extablish a GAM working directory; you will store your GAM related
 data in this folder and execute GAM commands from this folder. You should not use
@@ -45,11 +52,13 @@ Add the following line:
 ```
 alias gam="/Users/admin/bin/gamadv-xtd3/gam"
 ```
-to one of these files if you're running bash or an equivalent file if you're running some other shell:
+to one of these files based on your shell:
 ```
 ~/.bash_aliases
 ~/.bash_profile
 ~/.bashrc
+~/.zshrc
+~/.profile
 ```
 
 ### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
@@ -446,11 +455,15 @@ admin@server:/Users/admin/bin/gamadv-xtd3$
 This example assumes that GAMADV-XTD3 has been installed in C:\GAMADV-XTD3; if you've installed
 GAMADV-XTD3 in another directory, substitute that value in the directions.
 
+### Set a confguration directory
+
 The default GAM confguration directory is C:\Users\<UserName>\.gam; for more flexibility you
 probably want to select a non user-specific location. This example assumes that the GAM
 configuration directory will be C:\GAMConfig; If you've chosen another directory,
 substitute that value in the directions.
 * Make the C:\GAMConfig directory before proceeding.
+
+### Set a working directory
 
 You should extablish a GAM working directory; you will store your GAM related
 data in this folder and execute GAM commands from this folder. You should not use
