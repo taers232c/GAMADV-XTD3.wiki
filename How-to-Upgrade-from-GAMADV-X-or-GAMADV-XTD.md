@@ -4,10 +4,10 @@ They will update your GAM project and all necessary authentications.
 
 - [Downloads](Downloads)
 - [GAM Configuration](gam.cfg)
-- [Linux and Mac OS and Google Cloud Shell](#linux-and-mac-os-and-google-cloud-shell)
+- [Linux and MacOS and Google Cloud Shell](#linux-and-mac-os-and-google-cloud-shell)
 - [Windows](#windows)
 
-## Linux and Mac OS and Google Cloud Shell
+## Linux and MacOS and Google Cloud Shell
 
 In these examples, the user home folder is shown as /Users/admin; adjust according to your
 specific situation; e.g., /home/administrator.
@@ -93,40 +93,41 @@ Select the authorized scopes by entering a number.
 Append an 'r' to grant read-only access or an 'a' to grant action-only access.
 
 [*]  0)  Calendar API (supports readonly)
-[*]  1)  Classroom API - Courses (supports readonly)
-[*]  2)  Classroom API - Course Announcements (supports readonly)
+[*]  1)  Classroom API - Course Announcements (supports readonly)
+[*]  2)  Classroom API - Course Topics (supports readonly)
 [*]  3)  Classroom API - Course Work/Submissions (supports readonly)
-[*]  4)  Classroom API - Student Guardians (supports readonly)
+[*]  4)  Classroom API - Courses (supports readonly)
 [*]  5)  Classroom API - Profile Emails
 [*]  6)  Classroom API - Profile Photos
 [*]  7)  Classroom API - Rosters (supports readonly)
-[*]  8)  Cloudprint API
+[*]  8)  Classroom API - Student Guardians (supports readonly)
 [*]  9)  Cloud Storage (Vault Export - read only)
-[*] 10)  Contacts API - Domain Shared and Users and GAL
-[*] 11)  Data Transfer API (supports readonly)
-[*] 12)  Directory API - Chrome OS Devices (supports readonly)
-[*] 13)  Directory API - Customers (supports readonly)
-[*] 14)  Directory API - Domains (supports readonly)
-[*] 15)  Directory API - Groups (supports readonly)
-[*] 16)  Directory API - Mobile Devices Directory (supports readonly and action)
-[*] 17)  Directory API - Organizational Units (supports readonly)
-[*] 18)  Directory API - Resource Calendars (supports readonly)
-[*] 19)  Directory API - Roles (supports readonly)
-[*] 20)  Directory API - User Schemas (supports readonly)
-[*] 21)  Directory API - User Security
-[*] 22)  Directory API - Users (supports readonly)
-[*] 23)  Email Audit API
-[*] 24)  Email Settings API - Users
+[*] 10)  Cloudprint API
+[*] 11)  Contacts API - Domain Shared and Users and GAL
+[*] 12)  Data Transfer API (supports readonly)
+[*] 13)  Directory API - Chrome OS Devices (supports readonly)
+[*] 14)  Directory API - Customers (supports readonly)
+[*] 15)  Directory API - Domains (supports readonly)
+[*] 16)  Directory API - Groups (supports readonly)
+[*] 17)  Directory API - Mobile Devices Directory (supports readonly and action)
+[*] 18)  Directory API - Organizational Units (supports readonly)
+[*] 19)  Directory API - Resource Calendars (supports readonly)
+[*] 20)  Directory API - Roles (supports readonly)
+[*] 21)  Directory API - User Schemas (supports readonly)
+[*] 22)  Directory API - User Security
+[*] 23)  Directory API - Users (supports readonly)
+[*] 24)  Email Audit API
 [*] 25)  Groups Migration API
 [*] 26)  Groups Settings API
 [*] 27)  License Manager API
 [*] 28)  People API (supports readonly)
-[*] 29)  Reports API - Audit Reports
-[*] 30)  Reports API - Usage Reports
-[*] 31)  Reseller API
-[ ] 32)  Site Verification API
-[*] 33)  Sites API
-[*] 34)  Vault API (supports readonly)
+[ ] 29)  Pub / Sub API
+[*] 30)  Reports API - Audit Reports
+[*] 31)  Reports API - Usage Reports
+[ ] 32)  Reseller API
+[*] 33)  Site Verification API
+[*] 34)  Sites API
+[*] 35)  Vault API (supports readonly)
 
      s)  Select all scopes
      u)  Unselect all scopes
@@ -178,37 +179,17 @@ Domain-Wide Delegation authentication:, User: testuser1@rdschool.org, Scopes: 19
 
 Some scopes FAILED! Please go to:
 
-https://admin.google.com/domain.com/AdminHome?#OGX:ManageOauthClients
+https://admin.google.com/domain.com/ManageOauthClients?clientScopeToAdd=https://mail.google.com/,https://sites.google.com/feeds,https://www.google.com/m8/feeds,https://www.googleapis.com/auth/activity,https://www.googleapis.com/auth/apps.alerts,https://www.googleapis.com/auth/calendar,https://www.googleapis.com/auth/classroom.announcements,https://www.googleapis.com/auth/classroom.coursework.students,https://www.googleapis.com/auth/classroom.rosters,https://www.googleapis.com/auth/classroom.topics,https://www.googleapis.com/auth/cloudprint,https://www.googleapis.com/auth/contacts,https://www.googleapis.com/auth/drive,https://www.googleapis.com/auth/drive.activity,https://www.googleapis.com/auth/gmail.modify,https://www.googleapis.com/auth/gmail.settings.basic,https://www.googleapis.com/auth/gmail.settings.sharing,https://www.googleapis.com/auth/iam,https://www.googleapis.com/auth/spreadsheets,https://www.googleapis.com/auth/userinfo.email&clientNameToAdd=SVCACCTID
 
-and grant Service Account Client name: SVCACCTID access to scopes:
-
-https://mail.google.com/,
-https://sites.google.com/feeds,
-https://www.google.com/m8/feeds,
-https://www.googleapis.com/auth/activity,
-https://www.googleapis.com/auth/apps.alerts,
-https://www.googleapis.com/auth/calendar,
-https://www.googleapis.com/auth/classroom.announcements,
-https://www.googleapis.com/auth/classroom.coursework.students,
-https://www.googleapis.com/auth/classroom.rosters,
-https://www.googleapis.com/auth/classroom.topics,
-https://www.googleapis.com/auth/cloudprint,
-https://www.googleapis.com/auth/contacts,
-https://www.googleapis.com/auth/drive,
-https://www.googleapis.com/auth/drive.activity,
-https://www.googleapis.com/auth/gmail.modify,
-https://www.googleapis.com/auth/gmail.settings.basic,
-https://www.googleapis.com/auth/gmail.settings.sharing,
-https://www.googleapis.com/auth/iam,
-https://www.googleapis.com/auth/spreadsheets,
-https://www.googleapis.com/auth/userinfo.email
-https://admin.google.com/domain.com/AdminHome?#OGX:ManageOauthClients
+You will be directed to the G Suite admin console. The Client Name and API
+Scopes fields will be pre-populated. Please click Authorize to allow these
+scopes access. After authorizing it may take some time for this test to pass so
+wait a few moments and then try this command again.
 
 admin@server:/Users/admin/bin/gamadv-xtd3$
 ```
 The link shown in the error message should take you directly to the authorization screen.
-If not, in the Admin console, click `Security`, click `Advanced settings`, click `Manage API client access`.
-Paste SVCACCTID in the `Client Name` box and the complete list of scopes in the `One or More API Scopes` box, click `Authorize`.
+If not, make sure that you are logged in as a domain admin, then re-enter the link.
 
 ### Verify GAMADV-XTD3 service account access.
 
@@ -322,7 +303,7 @@ Update oauth2.txt; it must be updated to reflect the additional capabilites of G
 If the PC on which you are running GAM does not have access to a browser or if
 your default browser is Internet Explorer or Edge, issue this command:
 ```
-gam config no_browser true oauth create
+gam config no_browser true oauth update
 ```
 You will be given instructions on how to get the authorization; this involves a long URL that must be copied/pasted.
 Older versions of Command Prompt and PowerShell (Windows 7/8, Server 2008) can't properly copy/paste multi line strings;
@@ -337,40 +318,41 @@ Select the authorized scopes by entering a number.
 Append an 'r' to grant read-only access or an 'a' to grant action-only access.
 
 [*]  0)  Calendar API (supports readonly)
-[*]  1)  Classroom API - Courses (supports readonly)
-[*]  2)  Classroom API - Course Announcements (supports readonly)
+[*]  1)  Classroom API - Course Announcements (supports readonly)
+[*]  2)  Classroom API - Course Topics (supports readonly)
 [*]  3)  Classroom API - Course Work/Submissions (supports readonly)
-[*]  4)  Classroom API - Student Guardians (supports readonly)
+[*]  4)  Classroom API - Courses (supports readonly)
 [*]  5)  Classroom API - Profile Emails
 [*]  6)  Classroom API - Profile Photos
 [*]  7)  Classroom API - Rosters (supports readonly)
-[*]  8)  Cloudprint API
+[*]  8)  Classroom API - Student Guardians (supports readonly)
 [*]  9)  Cloud Storage (Vault Export - read only)
-[*] 10)  Contacts API - Domain Shared and Users and GAL
-[*] 11)  Data Transfer API (supports readonly)
-[*] 12)  Directory API - Chrome OS Devices (supports readonly)
-[*] 13)  Directory API - Customers (supports readonly)
-[*] 14)  Directory API - Domains (supports readonly)
-[*] 15)  Directory API - Groups (supports readonly)
-[*] 16)  Directory API - Mobile Devices Directory (supports readonly and action)
-[*] 17)  Directory API - Organizational Units (supports readonly)
-[*] 18)  Directory API - Resource Calendars (supports readonly)
-[*] 19)  Directory API - Roles (supports readonly)
-[*] 20)  Directory API - User Schemas (supports readonly)
-[*] 21)  Directory API - User Security
-[*] 22)  Directory API - Users (supports readonly)
-[*] 23)  Email Audit API
-[*] 24)  Email Settings API - Users
+[*] 10)  Cloudprint API
+[*] 11)  Contacts API - Domain Shared and Users and GAL
+[*] 12)  Data Transfer API (supports readonly)
+[*] 13)  Directory API - Chrome OS Devices (supports readonly)
+[*] 14)  Directory API - Customers (supports readonly)
+[*] 15)  Directory API - Domains (supports readonly)
+[*] 16)  Directory API - Groups (supports readonly)
+[*] 17)  Directory API - Mobile Devices Directory (supports readonly and action)
+[*] 18)  Directory API - Organizational Units (supports readonly)
+[*] 19)  Directory API - Resource Calendars (supports readonly)
+[*] 20)  Directory API - Roles (supports readonly)
+[*] 21)  Directory API - User Schemas (supports readonly)
+[*] 22)  Directory API - User Security
+[*] 23)  Directory API - Users (supports readonly)
+[*] 24)  Email Audit API
 [*] 25)  Groups Migration API
 [*] 26)  Groups Settings API
 [*] 27)  License Manager API
 [*] 28)  People API (supports readonly)
-[*] 29)  Reports API - Audit Reports
-[*] 30)  Reports API - Usage Reports
-[*] 31)  Reseller API
-[ ] 32)  Site Verification API
-[*] 33)  Sites API
-[*] 34)  Vault API (supports readonly)
+[ ] 29)  Pub / Sub API
+[*] 30)  Reports API - Audit Reports
+[*] 31)  Reports API - Usage Reports
+[ ] 32)  Reseller API
+[*] 33)  Site Verification API
+[*] 34)  Sites API
+[*] 35)  Vault API (supports readonly)
 
      s)  Select all scopes
      u)  Unselect all scopes
@@ -422,37 +404,17 @@ Domain-Wide Delegation authentication:, User: testuser1@rdschool.org, Scopes: 19
 
 Some scopes FAILED! Please go to:
 
-https://admin.google.com/domain.com/AdminHome?#OGX:ManageOauthClients
+https://admin.google.com/domain.com/ManageOauthClients?clientScopeToAdd=https://mail.google.com/,https://sites.google.com/feeds,https://www.google.com/m8/feeds,https://www.googleapis.com/auth/activity,https://www.googleapis.com/auth/apps.alerts,https://www.googleapis.com/auth/calendar,https://www.googleapis.com/auth/classroom.announcements,https://www.googleapis.com/auth/classroom.coursework.students,https://www.googleapis.com/auth/classroom.rosters,https://www.googleapis.com/auth/classroom.topics,https://www.googleapis.com/auth/cloudprint,https://www.googleapis.com/auth/contacts,https://www.googleapis.com/auth/drive,https://www.googleapis.com/auth/drive.activity,https://www.googleapis.com/auth/gmail.modify,https://www.googleapis.com/auth/gmail.settings.basic,https://www.googleapis.com/auth/gmail.settings.sharing,https://www.googleapis.com/auth/iam,https://www.googleapis.com/auth/spreadsheets,https://www.googleapis.com/auth/userinfo.email&clientNameToAdd=SVCACCTID
 
-and grant Service Account Client name: SVCACCTID access to scopes:
-
-https://mail.google.com/,
-https://sites.google.com/feeds,
-https://www.google.com/m8/feeds,
-https://www.googleapis.com/auth/activity,
-https://www.googleapis.com/auth/apps.alerts,
-https://www.googleapis.com/auth/calendar,
-https://www.googleapis.com/auth/classroom.announcements,
-https://www.googleapis.com/auth/classroom.coursework.students,
-https://www.googleapis.com/auth/classroom.rosters,
-https://www.googleapis.com/auth/classroom.topics,
-https://www.googleapis.com/auth/cloudprint,
-https://www.googleapis.com/auth/contacts,
-https://www.googleapis.com/auth/drive,
-https://www.googleapis.com/auth/drive.activity,
-https://www.googleapis.com/auth/gmail.modify,
-https://www.googleapis.com/auth/gmail.settings.basic,
-https://www.googleapis.com/auth/gmail.settings.sharing,
-https://www.googleapis.com/auth/iam,
-https://www.googleapis.com/auth/spreadsheets,
-https://www.googleapis.com/auth/userinfo.email
-https://admin.google.com/domain.com/AdminHome?#OGX:ManageOauthClients
+You will be directed to the G Suite admin console. The Client Name and API
+Scopes fields will be pre-populated. Please click Authorize to allow these
+scopes access. After authorizing it may take some time for this test to pass so
+wait a few moments and then try this command again.
 
 C:\GAMADV-XTD3>
 ```
 The link shown in the error message should take you directly to the authorization screen.
-If not, in the Admin console, click `Security`, click `Advanced settings`, click `Manage API client access`.
-Paste SVCACCTID in the `Client Name` box and the complete list of scopes in the `One or More API Scopes` box, click `Authorize`.
+If not, make sure that you are logged in as a domain admin, then re-enter the link.
 
 ### Verify GAMADV-XTD3 service account access.
 

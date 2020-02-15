@@ -4,10 +4,10 @@ and all necessary authentications.
 
 - [Downloads](Downloads)
 - [GAM Configuration](gam.cfg)
-- [Linux and Mac OS and Google Cloud Shell](#linux-and-mac-os-and-google-cloud-shell)
+- [Linux and MacOS and Google Cloud Shell](#linux-and-mac-os-and-google-cloud-shell)
 - [Windows](#windows)
 
-## Linux and Mac OS and Google Cloud Shell
+## Linux and MacOS and Google Cloud Shell
 
 In these examples, the user home folder is shown as /Users/admin; adjust according to your
 specific situation; e.g., /home/administrator.
@@ -159,34 +159,42 @@ Authentication successful.
 Creating project "GAM Project"...
 Checking project status...
 Project: gam-project-abc-def-ghi, Enable 19 APIs
-  API: admin.googleapis.com, Enabled (1/19)
-  API: alertcenter.googleapis.com, Enabled (2/19)
-  API: appsactivity.googleapis.com, Enabled (3/19)
-  API: audit.googleapis.com, Enabled (4/19)
-  API: calendar-json.googleapis.com, Enabled (5/19)
-  API: classroom.googleapis.com, Enabled (6/19)
-  API: contacts.googleapis.com, Enabled (7/19)
-  API: drive.googleapis.com, Enabled (8/19)
-  API: driveactivity.googleapis.com, Enabled (9/19)
-  API: gmail.googleapis.com, Enabled (10/19)
-  API: groupsmigration.googleapis.com, Enabled (11/19)
-  API: groupssettings.googleapis.com, Enabled (12/19)
-  API: licensing.googleapis.com, Enabled (13/19)
-  API: people.googleapis.com, Enabled (14/19)
-  API: reseller.googleapis.com, Enabled (15/19)
-  API: sheets.googleapis.com, Enabled (16/19)
-  API: siteverification.googleapis.com, Enabled (17/19)
-  API: storage-api.googleapis.com, Enabled (18/19)
-  API: vault.googleapis.com, Enabled (19/19)
+Project: gam-project-abc-def-ghi, Enable 25 APIs
+  API: admin.googleapis.com, Enabled (1/25)
+  API: alertcenter.googleapis.com, Enabled (2/25)
+  API: appsactivity.googleapis.com, Enabled (3/25)
+  API: audit.googleapis.com, Enabled (4/25)
+  API: calendar-json.googleapis.com, Enabled (5/25)
+  API: chat.googleapis.com, Enabled (6/25)
+  API: classroom.googleapis.com, Enabled (7/25)
+  API: contacts.googleapis.com, Enabled (8/25)
+  API: drive.googleapis.com, Enabled (9/25)
+  API: driveactivity.googleapis.com, Enabled (10/25)
+  API: gmail.googleapis.com, Enabled (11/25)
+  API: groupsmigration.googleapis.com, Enabled (12/25)
+  API: groupssettings.googleapis.com, Enabled (13/25)
+  API: iam.googleapis.com, Enabled (14/25)
+  API: iamcredentials.googleapis.com, Enabled (15/25)
+  API: iap.googleapis.com, Enabled (16/25)
+  API: licensing.googleapis.com, Enabled (17/25)
+  API: people.googleapis.com, Enabled (18/25)
+  API: plus.googleapis.com, Enabled (19/25)
+  API: pubsub.googleapis.com, Enabled (20/25)
+  API: reseller.googleapis.com, Enabled (21/25)
+  API: sheets.googleapis.com, Enabled (22/25)
+  API: siteverification.googleapis.com, Enabled (23/25)
+  API: storage-api.googleapis.com, Enabled (24/25)
+  API: vault.googleapis.com, Enabled (25/25)
+  Project: gam-project-abc_def_ghi, Service Account: gam-project-abc-def_ghi@gam-project-abc-def_ghi.iam.gserviceaccount.com, Has rights to rotate own private key
 Creating Service Account
 Please go to:
 
 https://console.developers.google.com/apis/credentials?project=gam-project-abc-def-ghi
 
-1. Enter "GAM" for "Application name".
-2. Leave other fields blank. Click "Save" button.
-3. Choose "Other". Enter "GAM" for "Name". Click the blue "Create" button.
-4. Copy your "client ID" value.
+1. Choose "Other".                                                                                                                                                                                                                                                                                                 
+2. Enter "GAM" or another desired value for "Name".                                                                                                                                                                                                                                                                
+3. Click the blue "Create" button.                                                                                                                                                                                                                                                                                 
+4. Copy your "client ID" value that shows on the next page.                                                                                                                                                                                                                                                        
 
 Enter your Client ID: 
 CLIENTID.apps.googleusercontent.com
@@ -216,46 +224,47 @@ Select the authorized scopes by entering a number.
 Append an 'r' to grant read-only access or an 'a' to grant action-only access.
 
 [*]  0)  Calendar API (supports readonly)
-[*]  1)  Classroom API - Courses (supports readonly)
-[*]  2)  Classroom API - Course Announcements (supports readonly)
+[*]  1)  Classroom API - Course Announcements (supports readonly)
+[*]  2)  Classroom API - Course Topics (supports readonly)
 [*]  3)  Classroom API - Course Work/Submissions (supports readonly)
-[*]  4)  Classroom API - Student Guardians (supports readonly)
+[*]  4)  Classroom API - Courses (supports readonly)
 [*]  5)  Classroom API - Profile Emails
 [*]  6)  Classroom API - Profile Photos
 [*]  7)  Classroom API - Rosters (supports readonly)
-[*]  8)  Cloudprint API
+[*]  8)  Classroom API - Student Guardians (supports readonly)
 [*]  9)  Cloud Storage (Vault Export - read only)
-[*] 10)  Contacts API - Domain Shared and Users and GAL
-[*] 11)  Data Transfer API (supports readonly)
-[*] 12)  Directory API - Chrome OS Devices (supports readonly)
-[*] 13)  Directory API - Customers (supports readonly)
-[*] 14)  Directory API - Domains (supports readonly)
-[*] 15)  Directory API - Groups (supports readonly)
-[*] 16)  Directory API - Mobile Devices Directory (supports readonly and action)
-[*] 17)  Directory API - Organizational Units (supports readonly)
-[*] 18)  Directory API - Resource Calendars (supports readonly)
-[*] 19)  Directory API - Roles (supports readonly)
-[*] 20)  Directory API - User Schemas (supports readonly)
-[*] 21)  Directory API - User Security
-[*] 22)  Directory API - Users (supports readonly)
-[*] 23)  Email Audit API
-[*] 24)  Email Settings API - Users
+[*] 10)  Cloudprint API
+[*] 11)  Contacts API - Domain Shared and Users and GAL
+[*] 12)  Data Transfer API (supports readonly)
+[*] 13)  Directory API - Chrome OS Devices (supports readonly)
+[*] 14)  Directory API - Customers (supports readonly)
+[*] 15)  Directory API - Domains (supports readonly)
+[*] 16)  Directory API - Groups (supports readonly)
+[*] 17)  Directory API - Mobile Devices Directory (supports readonly and action)
+[*] 18)  Directory API - Organizational Units (supports readonly)
+[*] 19)  Directory API - Resource Calendars (supports readonly)
+[*] 20)  Directory API - Roles (supports readonly)
+[*] 21)  Directory API - User Schemas (supports readonly)
+[*] 22)  Directory API - User Security
+[*] 23)  Directory API - Users (supports readonly)
+[*] 24)  Email Audit API
 [*] 25)  Groups Migration API
 [*] 26)  Groups Settings API
 [*] 27)  License Manager API
 [*] 28)  People API (supports readonly)
-[*] 29)  Reports API - Audit Reports
-[*] 30)  Reports API - Usage Reports
-[*] 31)  Reseller API
-[ ] 32)  Site Verification API
-[*] 33)  Sites API
-[*] 34)  Vault API (supports readonly)
+[ ] 29)  Pub / Sub API
+[*] 30)  Reports API - Audit Reports
+[*] 31)  Reports API - Usage Reports
+[ ] 32)  Reseller API
+[*] 33)  Site Verification API
+[*] 34)  Sites API
+[*] 35)  Vault API (supports readonly)
 
      s)  Select all scopes
      u)  Unselect all scopes
      e)  Exit without changes
      c)  Continue to authorization
-Please enter 0-35[a|r] or s|u|e|c: c
+Please enter 0-35[a|r] or s|u|e|c: 
 
 What is your G Suite admin email address? admin@domain.com
 
@@ -274,51 +283,44 @@ admin@server:/Users/admin/bin/gamadv-xtd3$
 ### Enable GAMADV-XTD3 service account access.
 ```
 admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam user testuser1@domain.com check serviceaccount
-User: testuser1@domain.com, Check 16 Scopes
-  Scope: https://mail.google.com/                                      , Checked: FAIL (1/16)
-  Scope: https://sites.google.com/feeds                                , Checked: FAIL (2/16)
-  Scope: https://www.google.com/m8/feeds                               , Checked: FAIL (3/16)
-  Scope: https://www.googleapis.com/auth/activity                      , Checked: FAIL (4/16)
-  Scope: https://www.googleapis.com/auth/apps.alerts                   , Checked: FAIL (5/16)
-  Scope: https://www.googleapis.com/auth/calendar                      , Checked: FAIL (6/16)
-  Scope: https://www.googleapis.com/auth/classroom.announcements       , Checked: FAIL (7/16)
-  Scope: https://www.googleapis.com/auth/classroom.coursework.students , Checked: FAIL (8/16)
-  Scope: https://www.googleapis.com/auth/classroom.rosters             , Checked: FAIL (9/16)
-  Scope: https://www.googleapis.com/auth/contacts                      , Checked: FAIL (10/16)
-  Scope: https://www.googleapis.com/auth/drive                         , Checked: FAIL (11/16)
-  Scope: https://www.googleapis.com/auth/drive.activity                , Checked: FAIL (12/16)
-  Scope: https://www.googleapis.com/auth/gmail.modify                  , Checked: FAIL (13/16)
-  Scope: https://www.googleapis.com/auth/gmail.settings.basic          , Checked: FAIL (14/16)
-  Scope: https://www.googleapis.com/auth/gmail.settings.sharing        , Checked: FAIL (15/16)
-  Scope: https://www.googleapis.com/auth/spreadsheets                  , Checked: FAIL (16/16)
-ERROR: Some scopes failed! Please go to:
+System time status:
+  Your system time differs from www.googleapis.com by less than 1 second    PASS
+Service Account Private Key Authentication:
+  Authentication                                                            PASS
+Domain-Wide Delegation authentication:, User: testuser@rdschool.org, Scopes: 19
+  https://mail.google.com/                                                  FAIL (1/19)
+  https://sites.google.com/feeds                                            FAIL (2/19)
+  https://www.google.com/m8/feeds                                           FAIL (3/19)
+  https://www.googleapis.com/auth/activity                                  FAIL (4/19)
+  https://www.googleapis.com/auth/apps.alerts                               FAIL (5/19)
+  https://www.googleapis.com/auth/calendar                                  FAIL (6/19)
+  https://www.googleapis.com/auth/classroom.announcements                   FAIL (7/19)
+  https://www.googleapis.com/auth/classroom.coursework.students             FAIL (8/19)
+  https://www.googleapis.com/auth/classroom.rosters                         FAIL (9/19)
+  https://www.googleapis.com/auth/classroom.topics                          FAIL (10/19)
+  https://www.googleapis.com/auth/cloudprint                                FAIL (11/19)
+  https://www.googleapis.com/auth/contacts                                  FAIL (12/19)
+  https://www.googleapis.com/auth/drive                                     FAIL (13/19)
+  https://www.googleapis.com/auth/drive.activity                            FAIL (14/19)
+  https://www.googleapis.com/auth/gmail.modify                              FAIL (15/19)
+  https://www.googleapis.com/auth/gmail.settings.basic                      FAIL (16/19)
+  https://www.googleapis.com/auth/gmail.settings.sharing                    FAIL (17/19)
+  https://www.googleapis.com/auth/iam                                       FAIL (18/19)
+  https://www.googleapis.com/auth/spreadsheets                              FAIL (19/19)
+Some scopes FAILED!
+To authorize them, please go to:
 
-https://admin.google.com/domain.com/AdminHome?#OGX:ManageOauthClients
+https://admin.google.com/domain.com/ManageOauthClients?clientScopeToAdd=https://mail.google.com/,https://sites.google.com/feeds,https://www.google.com/m8/feeds,https://www.googleapis.com/auth/activity,https://www.googleapis.com/auth/apps.alerts,https://www.googleapis.com/auth/calendar,https://www.googleapis.com/auth/classroom.announcements,https://www.googleapis.com/auth/classroom.coursework.students,https://www.googleapis.com/auth/classroom.rosters,https://www.googleapis.com/auth/classroom.topics,https://www.googleapis.com/auth/cloudprint,https://www.googleapis.com/auth/contacts,https://www.googleapis.com/auth/drive,https://www.googleapis.com/auth/drive.activity,https://www.googleapis.com/auth/gmail.modify,https://www.googleapis.com/auth/gmail.settings.basic,https://www.googleapis.com/auth/gmail.settings.sharing,https://www.googleapis.com/auth/iam,https://www.googleapis.com/auth/spreadsheets,https://www.googleapis.com/auth/userinfo.email&clientNameToAdd=SVCACCTID
 
-and grant Service Account Client name: SVCACCTID access to scopes:
-
-https://mail.google.com/,
-https://sites.google.com/feeds,
-https://www.google.com/m8/feeds,
-https://www.googleapis.com/auth/activity,
-https://www.googleapis.com/auth/apps.alerts,
-https://www.googleapis.com/auth/calendar,
-https://www.googleapis.com/auth/classroom.announcements,
-https://www.googleapis.com/auth/classroom.coursework.students,
-https://www.googleapis.com/auth/classroom.rosters,
-https://www.googleapis.com/auth/contacts,
-https://www.googleapis.com/auth/drive,
-https://www.googleapis.com/auth/drive.activity,
-https://www.googleapis.com/auth/gmail.modify,
-https://www.googleapis.com/auth/gmail.settings.basic,
-https://www.googleapis.com/auth/gmail.settings.sharing,
-https://www.googleapis.com/auth/spreadsheets
+You will be directed to the G Suite admin console. The Client Name and API
+Scopes fields will be pre-populated. Please click Authorize to allow these
+scopes access. After authorizing it may take some time for this test to pass so
+wait a few moments and then try this command again.
 
 admin@server:/Users/admin/bin/gamadv-xtd3$
 ```
 The link shown in the error message should take you directly to the authorization screen.
-If not, in the Admin console, click `Security`, click `Advanced settings`, click `Manage API client access`.
-Paste SVCACCTID in the `Client Name` box and the complete list of scopes in the `One or More API Scopes` box, click `Authorize`.
+If not, make sure that you are logged in as a domain admin, then re-enter the link.
 
 ### Verify GAMADV-XTD3 service account access.
 
@@ -326,24 +328,32 @@ Wait a moment and then perform the following command; it it still fails, wait a 
 for the authorization to complete.
 ```
 admin@server:/Users/admin/bin/gamadv-xtd3$ gam user testuser1@domain.com check serviceaccount
-User: testuser1@domain.com, Check 16 Scopes
-  Scope: https://mail.google.com/                                      , Checked: PASS (1/16)
-  Scope: https://sites.google.com/feeds                                , Checked: PASS (2/16)
-  Scope: https://www.google.com/m8/feeds                               , Checked: PASS (3/16)
-  Scope: https://www.googleapis.com/auth/activity                      , Checked: PASS (4/16)
-  Scope: https://www.googleapis.com/auth/apps.alerts                   , Checked: PASS (5/16)
-  Scope: https://www.googleapis.com/auth/calendar                      , Checked: PASS (6/16)
-  Scope: https://www.googleapis.com/auth/classroom.announcements       , Checked: PASS (7/16)
-  Scope: https://www.googleapis.com/auth/classroom.coursework.students , Checked: PASS (8/16)
-  Scope: https://www.googleapis.com/auth/classroom.rosters             , Checked: PASS (9/16)
-  Scope: https://www.googleapis.com/auth/contacts                      , Checked: PASS (10/16)
-  Scope: https://www.googleapis.com/auth/drive                         , Checked: PASS (11/16)
-  Scope: https://www.googleapis.com/auth/drive.activity                , Checked: PASS (12/16)
-  Scope: https://www.googleapis.com/auth/gmail.modify                  , Checked: PASS (13/16)
-  Scope: https://www.googleapis.com/auth/gmail.settings.basic          , Checked: PASS (14/16)
-  Scope: https://www.googleapis.com/auth/gmail.settings.sharing        , Checked: PASS (15/16)
-  Scope: https://www.googleapis.com/auth/spreadsheets                  , Checked: PASS (16/16)
-All scopes passed!
+System time status:
+  Your system time differs from www.googleapis.com by less than 1 second    PASS
+Service Account Private Key Authentication:
+  Authentication                                                            PASS
+Domain-Wide Delegation authentication:, User: testuser1@rdschool.org, Scopes: 19
+  https://mail.google.com/                                                  PASS (1/19)
+  https://sites.google.com/feeds                                            PASS (2/19)
+  https://www.google.com/m8/feeds                                           PASS (3/19)
+  https://www.googleapis.com/auth/activity                                  PASS (4/19)
+  https://www.googleapis.com/auth/apps.alerts                               PASS (5/19)
+  https://www.googleapis.com/auth/calendar                                  PASS (6/19)
+  https://www.googleapis.com/auth/classroom.announcements                   PASS (7/19)
+  https://www.googleapis.com/auth/classroom.coursework.students             PASS (8/19)
+  https://www.googleapis.com/auth/classroom.rosters                         PASS (9/19)
+  https://www.googleapis.com/auth/classroom.topics                          PASS (10/19)
+  https://www.googleapis.com/auth/cloudprint                                PASS (11/19)
+  https://www.googleapis.com/auth/contacts                                  PASS (12/19)
+  https://www.googleapis.com/auth/drive                                     PASS (13/19)
+  https://www.googleapis.com/auth/drive.activity                            PASS (14/19)
+  https://www.googleapis.com/auth/gmail.modify                              PASS (15/19)
+  https://www.googleapis.com/auth/gmail.settings.basic                      PASS (16/19)
+  https://www.googleapis.com/auth/gmail.settings.sharing                    PASS (17/19)
+  https://www.googleapis.com/auth/iam                                       PASS (18/19)
+  https://www.googleapis.com/auth/spreadsheets                              PASS (19/19)
+All scopes PASSED!
+
 Service Account Client name: SVCACCTID is fully authorized.
 
 admin@server:/Users/admin/bin/gamadv-xtd3$ 
@@ -586,35 +596,42 @@ set no_browser = true in gam.cfg and re-run this command.
 Authentication successful.
 Creating project "GAM Project"...
 Checking project status...
-Project: gam-project-abc-def-ghi, Enable 19 APIs
-  API: admin.googleapis.com, Enabled (1/19)
-  API: alertcenter.googleapis.com, Enabled (2/19)
-  API: appsactivity.googleapis.com, Enabled (3/19)
-  API: audit.googleapis.com, Enabled (4/19)
-  API: calendar-json.googleapis.com, Enabled (5/19)
-  API: classroom.googleapis.com, Enabled (6/19)
-  API: contacts.googleapis.com, Enabled (7/19)
-  API: drive.googleapis.com, Enabled (8/19)
-  API: driveactivity.googleapis.com, Enabled (9/19)
-  API: gmail.googleapis.com, Enabled (10/19)
-  API: groupsmigration.googleapis.com, Enabled (11/19)
-  API: groupssettings.googleapis.com, Enabled (12/19)
-  API: licensing.googleapis.com, Enabled (13/19)
-  API: people.googleapis.com, Enabled (14/19)
-  API: reseller.googleapis.com, Enabled (15/19)
-  API: sheets.googleapis.com, Enabled (16/19)
-  API: siteverification.googleapis.com, Enabled (17/19)
-  API: storage-api.googleapis.com, Enabled (18/19)
-  API: vault.googleapis.com, Enabled (19/19)
+Project: gam-project-abc-def-ghi, Enable 25 APIs
+  API: admin.googleapis.com, Enabled (1/25)
+  API: alertcenter.googleapis.com, Enabled (2/25)
+  API: appsactivity.googleapis.com, Enabled (3/25)
+  API: audit.googleapis.com, Enabled (4/25)
+  API: calendar-json.googleapis.com, Enabled (5/25)
+  API: chat.googleapis.com, Enabled (6/25)
+  API: classroom.googleapis.com, Enabled (7/25)
+  API: contacts.googleapis.com, Enabled (8/25)
+  API: drive.googleapis.com, Enabled (9/25)
+  API: driveactivity.googleapis.com, Enabled (10/25)
+  API: gmail.googleapis.com, Enabled (11/25)
+  API: groupsmigration.googleapis.com, Enabled (12/25)
+  API: groupssettings.googleapis.com, Enabled (13/25)
+  API: iam.googleapis.com, Enabled (14/25)
+  API: iamcredentials.googleapis.com, Enabled (15/25)
+  API: iap.googleapis.com, Enabled (16/25)
+  API: licensing.googleapis.com, Enabled (17/25)
+  API: people.googleapis.com, Enabled (18/25)
+  API: plus.googleapis.com, Enabled (19/25)
+  API: pubsub.googleapis.com, Enabled (20/25)
+  API: reseller.googleapis.com, Enabled (21/25)
+  API: sheets.googleapis.com, Enabled (22/25)
+  API: siteverification.googleapis.com, Enabled (23/25)
+  API: storage-api.googleapis.com, Enabled (24/25)
+  API: vault.googleapis.com, Enabled (25/25)
+  Project: gam-project-abc_def_ghi, Service Account: gam-project-abc-def_ghi@gam-project-abc-def_ghi.iam.gserviceaccount.com, Has rights to rotate own private key
 Creating Service Account
 Please go to:
 
 https://console.developers.google.com/apis/credentials?project=gam-project-abc-def-ghi
 
-1. Enter "GAM" for "Application name".
-2. Leave other fields blank. Click "Save" button.
-3. Choose "Other". Enter "GAM" for "Name". Click the blue "Create" button.
-4. Copy your "client ID" value.
+1. Choose "Other".                                                                                                                                                                                                                                                                                                 
+2. Enter "GAM" or another desired value for "Name".                                                                                                                                                                                                                                                                
+3. Click the blue "Create" button.                                                                                                                                                                                                                                                                                 
+4. Copy your "client ID" value that shows on the next page.                                                                                                                                                                                                                                                        
 
 Enter your Client ID: 
 CLIENTID.apps.googleusercontent.com
@@ -647,46 +664,47 @@ Select the authorized scopes by entering a number.
 Append an 'r' to grant read-only access or an 'a' to grant action-only access.
 
 [*]  0)  Calendar API (supports readonly)
-[*]  1)  Classroom API - Courses (supports readonly)
-[*]  2)  Classroom API - Course Announcements (supports readonly)
+[*]  1)  Classroom API - Course Announcements (supports readonly)
+[*]  2)  Classroom API - Course Topics (supports readonly)
 [*]  3)  Classroom API - Course Work/Submissions (supports readonly)
-[*]  4)  Classroom API - Student Guardians (supports readonly)
+[*]  4)  Classroom API - Courses (supports readonly)
 [*]  5)  Classroom API - Profile Emails
 [*]  6)  Classroom API - Profile Photos
 [*]  7)  Classroom API - Rosters (supports readonly)
-[*]  8)  Cloudprint API
+[*]  8)  Classroom API - Student Guardians (supports readonly)
 [*]  9)  Cloud Storage (Vault Export - read only)
-[*] 10)  Contacts API - Domain Shared and Users and GAL
-[*] 11)  Data Transfer API (supports readonly)
-[*] 12)  Directory API - Chrome OS Devices (supports readonly)
-[*] 13)  Directory API - Customers (supports readonly)
-[*] 14)  Directory API - Domains (supports readonly)
-[*] 15)  Directory API - Groups (supports readonly)
-[*] 16)  Directory API - Mobile Devices Directory (supports readonly and action)
-[*] 17)  Directory API - Organizational Units (supports readonly)
-[*] 18)  Directory API - Resource Calendars (supports readonly)
-[*] 19)  Directory API - Roles (supports readonly)
-[*] 20)  Directory API - User Schemas (supports readonly)
-[*] 21)  Directory API - User Security
-[*] 22)  Directory API - Users (supports readonly)
-[*] 23)  Email Audit API
-[*] 24)  Email Settings API - Users
+[*] 10)  Cloudprint API
+[*] 11)  Contacts API - Domain Shared and Users and GAL
+[*] 12)  Data Transfer API (supports readonly)
+[*] 13)  Directory API - Chrome OS Devices (supports readonly)
+[*] 14)  Directory API - Customers (supports readonly)
+[*] 15)  Directory API - Domains (supports readonly)
+[*] 16)  Directory API - Groups (supports readonly)
+[*] 17)  Directory API - Mobile Devices Directory (supports readonly and action)
+[*] 18)  Directory API - Organizational Units (supports readonly)
+[*] 19)  Directory API - Resource Calendars (supports readonly)
+[*] 20)  Directory API - Roles (supports readonly)
+[*] 21)  Directory API - User Schemas (supports readonly)
+[*] 22)  Directory API - User Security
+[*] 23)  Directory API - Users (supports readonly)
+[*] 24)  Email Audit API
 [*] 25)  Groups Migration API
 [*] 26)  Groups Settings API
 [*] 27)  License Manager API
 [*] 28)  People API (supports readonly)
-[*] 29)  Reports API - Audit Reports
-[*] 30)  Reports API - Usage Reports
-[*] 31)  Reseller API
-[ ] 32)  Site Verification API
-[*] 33)  Sites API
-[*] 34)  Vault API (supports readonly)
+[ ] 29)  Pub / Sub API
+[*] 30)  Reports API - Audit Reports
+[*] 31)  Reports API - Usage Reports
+[ ] 32)  Reseller API
+[*] 33)  Site Verification API
+[*] 34)  Sites API
+[*] 35)  Vault API (supports readonly)
 
      s)  Select all scopes
      u)  Unselect all scopes
      e)  Exit without changes
      c)  Continue to authorization
-Please enter 0-35[a|r] or s|u|e|c: c
+Please enter 0-35[a|r] or s|u|e|c: 
 
 What is your G Suite admin email address? admin@domain.com
 
