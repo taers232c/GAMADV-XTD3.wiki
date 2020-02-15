@@ -138,19 +138,19 @@ All value filters must match for the row to be included in the output.
 These are the row value filter types:
 * `count<Operator><Number>` - Used on fields with numbers; a blank field will not match
 * `countrange=<Number> <Number>` - Used on fields with numbers; a blank field will not match
-  * The field value must be `>=` the left `<Number>` and `<` the right `<Number>`
+  * The field value must be `>=` the left `<Number>` and `<=` the right `<Number>`
 * `countrange!=<Number> <Number>` - Used on fields with numbers; a blank field will not match
-  * The field value must be `<` the left `<Number>` or `>=` the right `<Number>`
+  * The field value must be `<` the left `<Number>` or `>` the right `<Number>`
 * `date<Operator><Date>` - Used on fields with dates or times; only the date portion of a time field is compared; a blank field will not match
 * `daterange=<Date> <Date>` - Used on fields with dates or times; only the date portion of a time field is compared; a blank field will not match
-  * The field value must be `>=` the left `<Date>` and `<` the right `<Date>`
+  * The field value must be `>=` the left `<Date>` and `<=` the right `<Date>`
 * `daterange!=<Date> <Date>` - Used on fields with dates or times; only the date portion of a time field is compared; a blank field will not match
-  * The field value must be `<` the left `<Date>` or `>=` the right `<Date>`
+  * The field value must be `<` the left `<Date>` or `>` the right `<Date>`
 * `time<Operator><Time>` - Used on fields with times; a blank field will not match
 * `timerange=<Time> <Time>` - Used on fields with times; a blank field will not match
-  * The field value must be `>=` the left `<Time>` and `<` the right `<Time>`
+  * The field value must be `>=` the left `<Time>` and `<=` the right `<Time>`
 * `timerange!=<Time> <Time>` - Used on fields with times; a blank field will not match
-  * The field value must be `<` the left `<Time>` or `>=` the right `<Time>`
+  * The field value must be `<` the left `<Time>` or `>` the right `<Time>`
 * `boolean:<Boolean>` - Used on fields with Boolean values; a blank field is considered False
 * `regex:<RegularExpression>` - Used on fields with text; field value must match `<RegularExpression>`
 * `notregex:<RegularExpression>` - Used on fields with text; field value must not match `<RegularExpression>`
