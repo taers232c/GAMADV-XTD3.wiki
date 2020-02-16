@@ -12,6 +12,11 @@ these values.
 Updated `gam.cfg` `csv_output_row_filter` to allow range checking on counts, dates, and times.
 See: https://github.com/taers232c/GAMADV-XTD3/wiki/CSV-Print-Filtering#column-row-filtering
 
+For example, to list files a user created in the last six months of 2019:
+```
+gam config csv_output_row_filter "'createdTime:daterange=2019-07-01 2019-12-31'" user user@domain.com print filelist fields id,name,createdtime
+```
+
 ### 4.99.08
 
 Added `actioncsv` option to `gam update groups`. This will produce a CSV file with columns `group,email,role,action,message`
