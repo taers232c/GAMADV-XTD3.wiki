@@ -1,3 +1,9 @@
+### 4.99.10
+
+Updated `gam create/update sheet` and `gam append/update sheetrange` to be able to read JSON data from
+a file as well as the command line.
+See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Spreadsheets
+
 ### 4.99.09
 
 Following Jay's lead, simplified `gam create project` and `gam <UserTypeEntity> check serviceaccount`.

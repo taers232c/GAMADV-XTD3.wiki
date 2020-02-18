@@ -2,6 +2,7 @@
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
+- [JSON data quoting](#json-data-quoting)
 - [Create spreadsheets](#create-spreadsheets)
 - [Update spreadsheets](#update-spreadsheets)
 - [Display information about spreadsheets](#display-information-about-spreadsheets)
@@ -28,14 +29,6 @@
 * The following right-hand side characters are literal: `{}[],'":`
 * The following right-hand side characters are part of the meta-syntax: `<>()*|`
 ```
-<SpreadsheetRange> ::= <String>
-<SpreadsheetValue> ::= "<String>"|<Number>|true|false
-<SpreadsheetValueList> ::= [<SpreadsheetValue>(,<SpreadsheetValue>)*]
-<SpreadsheetJSONRangeValues> ::=
-        '{"range": <SpreadsheetRange>, "values": [<SpreadsheetValueList>(,<SpreadsheetValueList>)*],
-          "majorDimension": "ROWS|COLUMNS"}'
-<SpreadsheetJSONRangeValuesList> ::=
-        '[<SpreadsheetJSONRangeValues>(,<SpreadsheetJSONRangeValues>)*]'
 <SpreadsheetJSONCreateRequest> ::=
         '{"properties": {<SpreadsheetProperties>}, "sheets": [{<Sheet>}(,{<Sheet>})*],
           "namedRanges": [{<NamedRange>}(,{<NamedRange>})*],
@@ -44,24 +37,97 @@
         '{"requests": [{<Request>}(,{<Request>})], "includeSpreadsheetInResponse": true|false,
           "responseRanges": ["<SpreadsheetRange>"(,"<SpreadsheetRange>")],
           "responseIncludeGridData": true|false}
+<SpreadsheetRange> ::= <String>
+<SpreadsheetValue> ::= "<String>"|<Number>|true|false
+<SpreadsheetValueList> ::= [<SpreadsheetValue>(,<SpreadsheetValue>)*]
+<SpreadsheetJSONRangeValues> ::=
+        '{"range": <SpreadsheetRange>, "values": [<SpreadsheetValueList>(,<SpreadsheetValueList>)*],
+          "majorDimension": "ROWS|COLUMNS"}'
+<SpreadsheetJSONRangeValuesList> ::=
+        '[<SpreadsheetJSONRangeValues>(,<SpreadsheetJSONRangeValues>)*]'
+```
+## JSON data quoting
+When entering JSON data from the command line, different quoting rules apply based on OS.
+
+### Linux/Mac OS
+Surround entire argument in single quotes.
+```
+gam user testuser@domain.com update sheetranges drivefilename TestSheet json '[{"range": "A1:C1", "values": [[1, 2, 3]], "majorDimension": "ROWS"}, {"range": "A3:C3", "values": [["10/01/2017 10:30:00", true, 6]], "majorDimension": "ROWS"}]' userentered includevaluesinresponse
+```
+### Windows PowerShell
+Surround entire argument in single quotes; guard double quotes with backslah.
+```
+gam user testuser@domain.com update sheetranges drivefilename TestSheet json '[{\"range\": \"A1:C1\", \"values\": [[1, 2, 3]], \"majorDimension\": \"ROWS\"}, {\"range\": \"A3:C3\", \"values\": [[\"10/01/2017 10:30:00\", true, 6]], \"majorDimension\": \"ROWS\"}]' userentered includevaluesinresponse
+```
+### Windows Command Prompt
+Surround entire argument in double quotes; guard double quotes with backslah.
+```
+gam user testuser@domain.com update sheetranges drivefilename TestSheet json "[{\"range\": \"A1:C1\", \"values\": [[1, 2, 3]], \"majorDimension\": \"ROWS\"}, {\"range\": \"A3:C3\", \"values\": [[\"10/01/2017 10:30:00\", true, 6]], \"majorDimension\": \"ROWS\"}]" userentered includevaluesinresponse
+```
+### JSON file
+When entering data from a JSON file, no special quoting is required.
+```
+File Sheet.json contains:
+[{"range": "A1:C1", "values": [[1, 2, 3]], "majorDimension": "ROWS"}, {"range": "A3:C3", "values": [["10/01/2017 10:30:00", true, 6]], "majorDimension": "ROWS"}]
+
+gam user testuser@domain.com update sheetranges drivefilename TestSheet json file Sheet.json
+```
+### A field with JSON data from a CSV file
+Surround data in single quotes.
+```
+CSV file Sheet.csv contains:
+User,spreadsheetId,JSON
+user@domain.com,1MOq6umgWSM7NF8-CQ-Aj3_n1DIu_GvyCcuLxxxxxx,'[{"range": "Sheet1!A1:C1", "values": [["1", "2", "3"]], "majorDimension": "ROWS"}, {"range": "Sheet1!A3:C3", "values": [["10/01/2017 10:30:00", true, "6"]], "majorDimension": "ROWS"}]'
+
+gam csv Sheet.csv quotechar "'" gam user ~User update sheetranges ~spreadsheetId json ~JSON userentered includevaluesinresponse
 ```
 ## Create spreadsheets
 ```
-gam <UserTypeEntity> create sheet json <SpreadsheetJSONCreateRequest> [formatjson]
+gam <UserTypeEntity> create|add sheet
+        ((json [charset <Charset>] <SpreadsheetJSONCreateRequest>) |
+         (json file <FileName> [charset <Charset>]))
+        [formatjson]
         ((parentid <DriveFolderID>)|
          (parentname <DriveFolderName>)|
-         (anyownerparentname <DriveFolderName>))
+         (anyownerparentname <DriveFolderName>)|
+         (teamdriveparentid <DriveFolderID>)|
+         (teamdriveparent <TeamDriveName>)|
+         (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
+         (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>))|
+         (teamdriveparentid <DriveFolderID>)|(teamdriveparent <TeamDriveName>)|
+         (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
+         (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>))
 ```
+The JSON data can be read from a command line argument or a file. On the command line, the
+JSON data is enclosed in single quotes; these should not be present when the JSON data is read from a file.
+
+The output is formatted for human readability. Use the following option to produce JSON output for program parsing.
+* `formatjson` - Display output in JSON format.
+
 The Google Sheets API creates the spreadheet in the user's root folder; use the following options to have Gam
 assign the spreadsheet to a different location. If the assignment fails, the spreadsheet is left in the root folder.
 * `parentid <DriveFolderID>` - Folder ID.
 * `parentname <DriveFolderName>` - Folder name; the folder must be owned by `<UserTypeEntity>`.
 * `anyownerparentname <DriveFolderName>` - Folder name; the folder can be owned by any user, `<UserTypeEntity>` must be able to write to the folder.
+* `teamdriveparentid <DriveFolderID>` - Team Drive folder ID; when used alone, this indicates a specfic Team Drive folder.
+* `teamdriveparent <TeamDriveName>` - Team Drive name; when used alone, this indicates the root level of the Team Drive.
+* `teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>` - A Team Drive ID and a folder name  on that Team Drive.
+* `teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>` - A Team Drive name and a folder name on that Team Drive.
+* If none of the parent options are specified, the parent folder is the root folder.
 
 ## Update spreadsheets
 ```
-gam <UserTypeEntity> update sheet <DriveFileEntity> json <SpreadsheetJSONUpdateRequest> [formatjson]
+gam <UserTypeEntity> update sheet <DriveFileEntity>
+        ((json [charset <Charset>] <SpreadsheetJSONUpdateRequest>) |
+         (json file <FileName> [charset <Charset>]))
+        [formatjson]
 ```
+The JSON data can be read from a command line argument or a file. On the command line, the
+JSON data is enclosed in single quotes; these should not be present when the JSON data is read from a file.
+
+The output is formatted for human readability. Use the following option to produce JSON output for program parsing.
+* `formatjson` - Display output in JSON format.
+
 ## Display information about spreadsheets
 ```
 gam <UserTypeEntity> info sheet <DriveFileEntity> (range <SpreadsheetRange>)* [includegriddata [<Boolean>]] [formatjson]
@@ -69,16 +135,22 @@ gam <UserTypeEntity> info sheet <DriveFileEntity> (range <SpreadsheetRange>)* [i
 ## Append/update values in a spreadsheet
 ```
 gam <UserTypeEntity> append sheetrange <DriveFileEntity>
-        json <SpreadsheetJSONRangeValues>|<SpreadsheetJSONRangeValuesList> [overwrite|insertrows]
+        ((json [charset <Charset>] <SpreadsheetJSONRangeValues>|<SpreadsheetJSONRangeValuesList>) |
+         (json file <FileName> [charset <Charset>]))
+        [overwrite|insertrows]
         [raw|userentered] [formula|formattedvalue|unformattedvalue] [serialnumber|formattedstring]
         [includevaluesinresponse [<Boolean>]] [formatjson]
 gam <UserTypeEntity> update sheetrange <DriveFileEntity>
-        (json <SpreadsheetJSONRangeValues>|<SpreadsheetJSONRangeValuesList>)+
+        ((json [charset <Charset>] <SpreadsheetJSONRangeValues>|<SpreadsheetJSONRangeValuesList>)+
+         (json file <FileName> [charset <Charset>])+)
         [raw|userentered] [formula|formattedvalue|unformattedvalue] [serialnumber|formattedstring]
         [includevaluesinresponse [<Boolean>]] [formatjson]
 ```
 * `append` - Only one range can be specified.
 * `update` - Multiple ranges can be specified.
+
+The JSON data can be read from a command line argument or a file. On the command line, the
+JSON data is enclosed in single quotes; these should not be present when the JSON data is read from a file.
 
 Specify how data is to be appended to the spreadsheet; the default is `insertrows`.
 * `overwrite` - The new data overwrites existing data in the areas it is written.
@@ -103,30 +175,6 @@ Specify how date and time values should be rendered in the output; the default i
 With `append` and `update`, the output is formatted for human readability. Use the following option to produce JSON output for program parsing.
 * `formatjson` - Display output in JSON format.
 
-### Example, read values from the command line
-Linux/Mac OS
-```
-gam user testuser@domain.com update sheetranges drivefilename TestSheet json '[{"range": "A1:C1", "values": [[1, 2, 3]], "majorDimension": "ROWS"}, {"range": "A3:C3", "values": [["10/01/2017 10:30:00", true, 6]], "majorDimension": "ROWS"}]' userentered includevaluesinresponse
-```
-Windows PowerShell
-```
-gam user testuser@domain.com update sheetranges drivefilename TestSheet json '[{\"range\": \"A1:C1\", \"values\": [[1, 2, 3]], \"majorDimension\": \"ROWS\"}, {\"range\": \"A3:C3\", \"values\": [[\"10/01/2017 10:30:00\", true, 6]], \"majorDimension\": \"ROWS\"}]' userentered includevaluesinresponse
-```
-Windows Command Prompt
-```
-gam user testuser@domain.com update sheetranges drivefilename TestSheet json "[{\"range\": \"A1:C1\", \"values\": [[1, 2, 3]], \"majorDimension\": \"ROWS\"}, {\"range\": \"A3:C3\", \"values\": [[\"10/01/2017 10:30:00\", true, 6]], \"majorDimension\": \"ROWS\"}]" userentered includevaluesinresponse
-```
-### Example, read values from a CSV file
-All platforms.
-
-Assume the following CSV file UserSpreadsheetUpdate.csv
-```
-User,spreadsheetId,JSON
-testuser1@rdschool.org,1MOq6umgWSM7NF8-CQ-Aj3_n1DIu_GvyCcuLxxxxxx,'[{"range": "Sheet1!A1:C1", "values": [["1", "2", "3"]], "majorDimension": "ROWS"}, {"range": "Sheet1!A3:C3", "values": [["10/01/2017 10:30:00", true, "6"]], "majorDimension": "ROWS"}]'
-testuser2@rdschool.org,1Un109lubaCm7ggs07W-dUBvkCpTuuKs-WZUVxxxxx,'[{"range": "Sheet1!A1:C1", "values": [["4", "5", "6"]], "majorDimension": "ROWS"}, {"range": "Sheet1!A3:C3", "values": [["10/02/2017 10:30:00", false, "6"]], "majorDimension": "ROWS"}]'
-
-gam csv UserSpreadsheetUpdate.csv quotechar "'" gam user ~User update sheetranges ~spreadsheetId json ~JSON userentered includevaluesinresponse
-```
 ## Clear values in a spreadsheet
 ```
 gam <UserTypeEntity> clear sheetrange <DriveFileEntity> (range <SpreadsheetRange>)+
