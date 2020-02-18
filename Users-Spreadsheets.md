@@ -98,8 +98,7 @@ gam <UserTypeEntity> create|add sheet
          (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
          (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>))
 ```
-The JSON data can be read from a command line argument or a file. On the command line, the
-JSON data is enclosed in single quotes; these should not be present when the JSON data is read from a file.
+The JSON data can be read from a command line argument or a file.
 
 The output is formatted for human readability. Use the following option to produce JSON output for program parsing.
 * `formatjson` - Display output in JSON format.
@@ -149,8 +148,7 @@ gam <UserTypeEntity> update sheetrange <DriveFileEntity>
 * `append` - Only one range can be specified.
 * `update` - Multiple ranges can be specified.
 
-The JSON data can be read from a command line argument or a file. On the command line, the
-JSON data is enclosed in single quotes; these should not be present when the JSON data is read from a file.
+The JSON data can be read from a command line argument or a file.
 
 Specify how data is to be appended to the spreadsheet; the default is `insertrows`.
 * `overwrite` - The new data overwrites existing data in the areas it is written.
