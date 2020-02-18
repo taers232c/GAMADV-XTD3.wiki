@@ -81,13 +81,13 @@ gam <UserTypeEntity> delete|del label|labels <LabelName>|regex:<RegularExpressio
 ## Display labels
 ```
 gam <UserTypeEntity> show labels|label
-        [onlyuser [<Boolean>]] [showcounts [<Boolean>]]
+        [useronly|onlyuser [<Boolean>]] [showcounts [<Boolean>]]
         [nested [<Boolean>]] [display allfields|basename|fullname]
 gam <UserTypeEntity> print labels|label [todrive <ToDriveAttribute>*]
-        [onlyuser [<Boolean>]] [showcounts [<Boolean>]]
+        [useronly|onlyuser [<Boolean>]] [showcounts [<Boolean>]]
 
 ```
-* `onlyuser` - Do not display system labels.
+* `useronly|onlyuser` - Do not display system labels.
 * `showCounts` - The fields: messagesTotal, messagesUnread, threadsTotal and threadsUnread are displayed.
 * `nested` - This causes nested labels to be indented under their parent label to allow the hierarchy to be more clearly visible.
 * If `display` is not specified or `display allfields` is specified, the full name of the label and the fields (type, id, labelListVisibility, messageListVisibility) are displayed.
