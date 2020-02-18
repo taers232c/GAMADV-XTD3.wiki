@@ -11,6 +11,9 @@
   - [Display a specific set of messages](#display-a-specific-set-of-messages)
   - [Display a selected set of messages](#display-a-selected-set-of-messages)
   - [Choose information to display](#choose-information-to-display)
+    - [Display message content](#display-message-content)
+    - [Display message count](#display-message-count)
+    - [Display label counts](#display-label-counts)
   - [Print only options](#print-only-options)
   - [Show only options](#show-only-options)
   - [Download attachments](#download-attachments)
@@ -246,7 +249,8 @@ gam config auto_batch_min 1 all users delete message query "rfc822msgid:<B1A9137
 gam <UserTypeEntity> show messages|threads
         (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])*
          [quick|notquick] [max_to_show <Number>] [includespamtrash])|(ids <MessageIDEntity>)
-        [countsonly] [headers all|<SMTPHeaderList>]
+        [countsonly|positivecountsonly] [useronly]
+        [headers all|<SMTPHeaderList>]
         [showlabels] [showbody] [showsize] [showsnippet]
         [showattachments [attachmentnamepattern <RegularExpression>]]
         [saveattachments [attachmentnamepattern <RegularExpression>]]
@@ -254,7 +258,8 @@ gam <UserTypeEntity> show messages|threads
 gam <UserTypeEntity> print messages|threads [todrive <ToDriveAttribute>*]
         (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])*
          [quick|notquick] [max_to_print <Number>] [includespamtrash])|(ids <MessageIDEntity>)
-        [countsonly] [headers all|<SMTPHeaderList>]
+        [countsonly|positivecountsonly] [useronly]
+        [headers all|<SMTPHeaderList>]
         [showlabels] [showbody] [showsize] [showsnippet]
         [convertcrnl] [delimiter <Character>]
 ```
@@ -277,13 +282,24 @@ To see how many messages actually match, specify `notquick` and all matching mes
 ## Choose information to display
 By default, the Message ID and these SMTP headers are displayed: `Date, Subject, From, Reply-To, To, Delivered-To, Content-Type, Message-ID`.
 Use these options to customize the display.
-* `countsonly` - Display the count of the number of messages, not any message content
-* `showsnippet` - Display the message snippet
+
+### Display message content
 * `headers all` - Display all SMTP headers
 * `headers <SMTPHeaderList>` - Display only the SMTP headers listed
-* `showsize` - Display the message size
-* `showlabels` - Display the message labels
 * `showbody` - Display the message body
+* `showlabels` - Display the message labels
+  * `useronly` - Do not display system labels
+* `showsize` - Display the message size
+* `showsnippet` - Display the message snippet
+
+### Display message count
+* `countsonly` - Display the count of the number of messages
+
+### Display label counts
+* `showlabels` - Display the message labels
+* `countsonly` - Display all message label counts
+* `positivecountsonly` - Display message label counts that are greater than 0
+* `useronly` - Do not display system labels
 
 ## Print only options
 These options are valid with `print`.
