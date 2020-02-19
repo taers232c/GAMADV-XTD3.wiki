@@ -2348,7 +2348,7 @@ This is for backwards compatibility with GAMADV-X; the actual field names are sh
 ### 4.65.03
 
 Currently, when you add a delegate for a user, the delegate is enabled to access the user's mail. Google is changing the Gmail API
-so that the delegate is also enabled to access the user's contacts. Existing contacts must be updated to acquire this additional access.
+so that the delegate is also enabled to access the user's contacts. Existing delegates must be updated to acquire this additional access.
 ```
 gam <UserTypeEntity> update delegate|delegates [<UserEntity>]
 ```

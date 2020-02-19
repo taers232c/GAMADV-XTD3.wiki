@@ -2,7 +2,9 @@
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
-- [Manage delegates](#manage-delegates)
+- [Create delegates](#create-delegates)
+- [Delete delegates](#delete-delegates)
+- [Update delegates](#update-delegates)
 - [Display delegates](#display-delegates)
 
 ## API documentation
@@ -17,13 +19,23 @@
 <UserList> ::= "<UserItem>(,<UserItem>)*"
 <UserEntity> ::= <UserList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 ```
-## Manage delegates
+## Create delegates
+These two commands are equivalent.
 ```
 gam <UserTypeEntity> add delegate|delegates <UserEntity>
 gam <UserTypeEntity> delegate|delegates to <UserEntity>
+```
+## Delete delegates
+```
 gam <UserTypeEntity> delete|del delegate|delegates <UserEntity>
+```
+## Update delegates
+Update delegates to be able to access a user's contacts.
+```
 gam <UserTypeEntity> update delegate|delegates [<UserEntity>]
 ```
+If `<UserEntity>` is omitted, all of a user's accepted delegates are updated.
+
 ## Display delegates
 ```
 gam <UserTypeEntity> show delegates|delegate [shownames] [csv]
