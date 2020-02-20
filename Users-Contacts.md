@@ -1,5 +1,6 @@
 # User Contacts
 - [API documentation](#api-documentation)
+- [Query documentation](#query-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
@@ -16,6 +17,8 @@
 
 ## API documentation
 * https://developers.google.com/admin-sdk/domain-shared-contacts/
+
+## Query documentation
 * https://developers.google.com/google-apps/contacts/v3/reference#contacts-query-parameters-reference
 
 ## Definitions

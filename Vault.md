@@ -1,5 +1,6 @@
 # Vault
 - [API documentation](#api-documentation)
+- [Query documentation](#query-documentation)
 - [Definitions](#definitions)
 - [Vault Matters](#vault-matters)
   - [Create Vault Matters](#create-vault-matters)
@@ -19,8 +20,10 @@
 ## API documentation
 * https://developers.google.com/vault/reference/rest/
 * https://developers.google.com/vault/reference/rest/v1/matters.holds#CorpusQuery
-* https://support.google.com/vault/answer/2474474
 * https://support.google.com/vault/answer/6099459#metadata
+
+## Query documentation
+* https://support.google.com/vault/answer/2474474
 
 ## Definitions
 ```

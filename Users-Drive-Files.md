@@ -1,5 +1,6 @@
 # Users - Drive Files
 - [API documentation](#api-documentation)
+- [Query documentation](#query-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Collections of Users](Collections-of-Users)
 - [Permission Matches](Permission-Matches)
@@ -17,6 +18,8 @@
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
+
+## Query documentation
 * https://developers.google.com/drive/api/v3/search-files
 
 ## Definitions
@@ -380,7 +383,7 @@ If you want the Google spreadsheet to retain its name, specify: `retainname loca
 ```
 gam <UserTypeEntity> get drivefile <DriveFileEntity> [revision <DriveFileRevisionID>]
         [(format <FileFormatList>)|(gsheet|csvsheet <SheetEntity>)] [exportsheetaspdf <String>]
-        [targetfolder <FilePath>] [targetname -|<FileName>] [overwrite [<Boolean>]] [showprogress]
+        [targetfolder <FilePath>] [targetname -|<FileName>] [overwrite [<Boolean>]] [showprogress [<Boolean>]]
 ```
 By default, Google Docs/Sheets/Slides are converted to Open Office format when downloaded. If you want a
 different format for these files or are downloading a different type of file, you must specify the format.
@@ -442,10 +445,14 @@ By default, when getting a drivefile, an existing local file will not be overwri
 * `overwrite true` - Overwite an existing file
 * `overwrite false` - Do not overwite an existing file; add a numeric prefix and create a new file
 
-When getting a drivefile, you can show progress information with the `showprogress` option.
+When getting a drivefile, you can show download progress information with the `showprogress` option.
+* `showprogress` - Show download progress information
+* `showprogress true` - Show download progress information
+* `showprogress false` - Do not show download progress information
 
 ### Example: Download a CSV file and execute a Gam command on its contents
 Suppose you have a Google Sheets file UserSheet with multiple sheets, one of which is named NewUsers; it has a column labelled primaryEmail.
+
 The following command will download the sheet and show the name for each user in the column.
 ```
 gam user user@domain.com get drivefile drivefilename UserSheet csvsheet NewUsers targetname - | gam redirect stdout - multiprocess csv - gam info user ~primaryEmail name nogroups nolicenses

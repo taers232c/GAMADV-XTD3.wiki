@@ -1,5 +1,6 @@
 # Users - Drive - Transfer
 - [API documentation](#api-documentation)
+- [Query documentation](#query-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Introduction](#introduction)
@@ -9,8 +10,10 @@
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
-* https://developers.google.com/drive/api/v3/search-files
 * https://developers.google.com/admin-sdk/data-transfer/v1/reference/transfers
+
+## Query documentation
+* https://developers.google.com/drive/api/v3/search-files
 
 ## Definitions
 [Drive File Selection](Drive-File-Selection)

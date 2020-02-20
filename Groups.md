@@ -1,5 +1,6 @@
 # Groups
 - [API documentation](#api-documentation)
+- [Query documentation](#query-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Transition to new Group Settings](#transition-to-new-Group-settings)
 - [Collaborative Inbox](#collaborative-inbox)
@@ -13,6 +14,8 @@
 ## API documentation
 * https://developers.google.com/admin-sdk/directory/v1/reference/groups
 * https://developers.google.com/admin-sdk/groups-settings/v1/reference/groups
+
+## Query documentation
 * https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
 
 ## Transition to new Group Settings

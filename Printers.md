@@ -1,5 +1,6 @@
 # Printers
 - [API documentation](#api-documentation)
+- [Query documentation](#query-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Access](#Access)
@@ -15,8 +16,10 @@
 * https://developers.google.com/cloud-print/docs/proxyinterfaces#list
 * https://developers.google.com/cloud-print/docs/appInterfaces#extra_fields
 * https://developers.google.com/cloud-print/docs/proxyinterfaces
-* https://developers.google.com/cloud-print/docs/appInterfaces#search
 * https://developers.google.com/cloud-print/docs/shareApi
+
+## Query documentation
+* https://developers.google.com/cloud-print/docs/appInterfaces#search
 
 ## Definitions
 ```

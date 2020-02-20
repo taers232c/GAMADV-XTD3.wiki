@@ -1,5 +1,6 @@
 # Print Jobs
 - [API documentation](#api-documentation)
+- [Query documentation](#query-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Access](#Access)
@@ -10,8 +11,10 @@
 ## API documentation
 * https://developers.google.com/cloud-print/docs/appInterfaces
 * https://developers.google.com/cloud-print/docs/proxyinterfaces#fetch
-* https://developers.google.com/cloud-print/docs/appInterfaces#jobs
 * https://developers.google.com/cloud-print/docs/appInterfaces#parameters_3
+
+## Query documentation
+* https://developers.google.com/cloud-print/docs/appInterfaces#jobs
 
 ## Definitions
 ```
@@ -21,7 +24,6 @@
 <PrintJobEntity> ::= <PrintJobIDList> | <FileSelector> | <CSVkmdSelector>
 
 <QueryPrintJob> ::= <String>
-        See: https://developers.google.com/cloud-print/docs/appInterfaces#parameters_3
 <QueryPrintJobList> ::= "<QueryPrintJob>(,<QueryPrintJob>)*"
 <PrintJobAge> ::= <Number>(m|h|d|w)
 <PrintJobOrderByFieldName> ::=

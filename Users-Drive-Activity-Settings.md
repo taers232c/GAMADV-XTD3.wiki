@@ -1,5 +1,6 @@
 # Users - Drive - Activity/Settings
 - [API documentation](#api-documentation)
+- [Query documentation](#query-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Display drive activity](#display-drive-activity)
@@ -7,8 +8,10 @@
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
-* https://developers.google.com/drive/api/v3/search-files
 * https://developers.google.com/drive/activity/v1/reference/activities/list
+
+## Query documentation
+* https://developers.google.com/drive/api/v3/search-files
 * https://developers.google.com/drive/activity/v2/reference/rest/v2/activity/query
 
 ## Definitions

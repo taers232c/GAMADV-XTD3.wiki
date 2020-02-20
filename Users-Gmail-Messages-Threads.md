@@ -1,5 +1,6 @@
 # Users - Gmail - Messages/Threads
 - [API documentation](#api-documentation)
+- [Query documentation](#query-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Subject and label queries](#subject-and-label-queries)
@@ -25,6 +26,8 @@
 * https://developers.google.com/gmail/api/v1/reference/users/drafts/create
 * https://developers.google.com/gmail/api/v1/reference/users/messages/import
 * https://developers.google.com/gmail/api/v1/reference/users/messages/insert
+
+## Query documentation
 * https://support.google.com/mail/answer/7190
 
 ## Definitions

@@ -1,5 +1,6 @@
 # Aliases
 - [API documentation](#api-documentation)
+- [Query documentation](#query-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
 - [Manage aliases](#manage-aliases)
@@ -10,6 +11,8 @@
 ## API documentation
 * https://developers.google.com/admin-sdk/directory/v1/reference/users/aliases
 * https://developers.google.com/admin-sdk/directory/v1/reference/groups/aliases
+
+## Query documentation
 * https://developers.google.com/admin-sdk/directory/v1/guides/search-users
 
 ## Definitions

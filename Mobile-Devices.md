@@ -1,5 +1,6 @@
 # Mobile Devices
 - [API documentation](#api-documentation)
+- [Query documentation](#query-documentation)
 - [Definitions](#definitions)
 - [Manage mobile devices](#manage-mobile-devices)
 - [Display mobile devices](#display-mobile-devices)
@@ -7,6 +8,8 @@
 
 ## API documentation
 * https://developers.google.com/admin-sdk/directory/v1/reference/mobiledevices
+
+## Query documentation
 * https://support.google.com/a/answer/7549103
 
 ## Definitions

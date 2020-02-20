@@ -23,8 +23,8 @@
 
 ## API documentation
 
-- [https://developers.google.com/admin-sdk/directory/v1/reference/chromeosdevices](https://developers.google.com/admin-sdk/directory/v1/reference/chromeosdevices)
-- [https://support.google.com/chrome/a/answer/1698333](https://support.google.com/chrome/a/answer/1698333)
+* https://developers.google.com/admin-sdk/directory/v1/reference/
+* https://support.google.com/chrome/a/answer/1698333
 
 ## Definitions
 

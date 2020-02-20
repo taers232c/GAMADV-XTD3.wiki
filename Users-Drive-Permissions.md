@@ -1,5 +1,6 @@
 # Users - Drive - Permissions
 - [API documentation](#api-documentation)
+- [Query documentation](#query-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Permission Matches](Permission-Matches)
 - [Definitions](#definitions)
@@ -8,6 +9,8 @@
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/permissions
+
+## Query documentation
 * https://developers.google.com/drive/api/v3/search-files
 
 ## Definitions

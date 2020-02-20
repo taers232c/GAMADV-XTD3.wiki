@@ -1,5 +1,6 @@
 # Users - Drive - Revisions
 - [API documentation](#api-documentation)
+- [Query documentation](#query-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Delete file revisions](#delete-file-revisions)
@@ -7,6 +8,8 @@
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/revisions
+
+## Query documentation
 * https://developers.google.com/drive/api/v3/search-files
 
 ## Definitions

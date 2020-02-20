@@ -1,5 +1,6 @@
 # Users - Drive Files Copy/Move
 - [API documentation](#api-documentation)
+- [Query documentation](#query-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Copy files and folders](#copy-files-and-folders)
@@ -7,6 +8,8 @@
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
+
+## Query documentation
 * https://developers.google.com/drive/api/v3/search-files
 
 ## Definitions

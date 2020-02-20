@@ -1,5 +1,6 @@
 # Users - Drive - Ownership
 - [API documentation](#api-documentation)
+- [Query documentation](#query-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Transfer ownership of files that a source user owns to a target user](#transfer-ownership-of-files-that-a-source-user-owns-to-a-target-user)
@@ -7,6 +8,8 @@
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
+
+## Query documentation
 * https://developers.google.com/drive/api/v3/search-files
 
 ## Definitions

@@ -1,5 +1,6 @@
 # Users - Shared/Team Drives
 - [API documentation](#api-documentation)
+- [Query documentation](#query-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Display Team Drive themes](#display-team-drive-themes)
@@ -18,6 +19,9 @@
 ## API documentation
 * https://developers.google.com/drive/v3/reference/files
 * https://developers.google.com/drive/v3/web/manage-teamdrives#managing_team_drives_for_domain_administrators
+
+## Query documentation
+* https://developers.google.com/drive/api/v3/search-shareddrives
 
 ## Definitions
 ```
