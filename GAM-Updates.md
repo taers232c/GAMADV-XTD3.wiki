@@ -1,3 +1,8 @@
+### 4.99.16
+
+Added `showcmds` option to `gam csv` to allow monitoring of execution processing.
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Bulk-Processing
+
 ### 4.99.15
 
 Instruct user to perform `gam update project` when permission is denied to access service account keys.
