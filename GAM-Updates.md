@@ -1,3 +1,7 @@
+### 4.99.20
+
+Fixed error handling for invalid drive queries.
+
 ### 4.99.19
 
 When processing `replace <Tag> <UserReplacement>` in HTML, avoid areas that shouldn't have GAM tags,
