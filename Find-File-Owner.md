@@ -37,8 +37,8 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
 ## Display File Ownership for Old files
-If the above command fails, you can try to loop through all accounts, however this might take a long time if you are on a large G Suite Account
+If the above command fails, you can try to loop through all accounts, however this might take a long time if you are on a large G Suite Account.
 
 ```
-gam config auto_batch_min 1 redirect csv -  multiprocess redirect stderr /dev/null multiprocess all users print filelist select id <DriveFileId> fields id,name,owners.emailaddress norecursion
+gam config auto_batch_min 1 redirect csv - multiprocess redirect stderr null multiprocess all users print filelist select id <DriveFileID> fields id,name,owners.emailaddress norecursion
 ```
