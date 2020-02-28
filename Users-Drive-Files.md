@@ -560,7 +560,7 @@ By default, only the file/folder name is displayed; use the following options to
 * `fields <FileTreeFieldNameList>` - Display the selected fields.
 * `delimiter <Character>` - If any field has multiple values, separate them with `<Character>`; the default value is `csv_output_field_delimiter` from `gam.cfg`.
 
-For fields `explicitlytrashed` and `trashed', only True values are shown with `show filetree`; True and False values are shown with `print filetree`.
+For fields `explicitlytrashed` and `trashed`, only True values are shown with `show filetree`; True and False values are shown with `print filetree`.
 
 For `print filetree`, use the `noindent` option to eliminate the indentation in front of the file name.
 
