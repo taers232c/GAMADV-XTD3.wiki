@@ -1,3 +1,7 @@
+### 4.99.22
+
+Allow calendar events with `Hangouts/Meet` links to be created.
+
 ### 4.99.21
 
 Improved performance of `gam print filelist` when `query` and `showmimetype` options are used.
