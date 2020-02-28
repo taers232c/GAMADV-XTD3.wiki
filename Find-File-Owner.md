@@ -35,3 +35,10 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
+## Display File Ownership for Old files
+If the above command fails, you can try to loop through all accounts, however this might take a long time if you are on a large G Suite Account
+
+```
+gam config auto_batch_min 1 redirect csv -  multiprocess redirect stderr /dev/null multiprocess all users print filelist select id <DriveFileId> fields id,name,owners.emailaddress norecursion
+```
