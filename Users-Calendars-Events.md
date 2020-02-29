@@ -206,6 +206,7 @@
         (guestscanmodify <Boolean>)|
         (guestscanseeotherguests <Boolean>)|
         guestscantseeotherguests|
+        hangoutsmeet|
         (json [charset <Charset>] <JSONData>)|
         (json file <FileName> [charset <Charset>])|
         (jsonattendees [charset <Charset>] <JSONData>)|
