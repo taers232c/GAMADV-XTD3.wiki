@@ -474,7 +474,7 @@ gam print users [todrive <ToDriveAttribute>*]
         [groups] [license|licenses|licence|licences]
         [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
-        [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>]
+        [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>] [quoteplusphonenumbers]
         [issuspended <Boolean>]
 ```
 
@@ -491,14 +491,14 @@ gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
         [groups] [license|licenses|licence|licences]
         [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
-        [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>]
+        [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>] [quoteplusphonenumbers]
         [issuspended <Boolean>]
 gam <UserTypeEntity> print users [todrive <ToDriveAttribute>*]
         [orderby <UserOrderByFieldName> [ascending|descending]]
         [groups] [license|licenses|licence|licences]
         [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
-        [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>]
+        [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>] [quoteplusphonenumbers]
         [issuspended <Boolean>]
 ```
 
@@ -531,6 +531,10 @@ In the output, primaryEmail is the always the first column; these options contro
 
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
+
+When uploading data with `todrive`, Google Sheets generates a `Formula parse error` for phone numbers that begin with a plus sign.
+The `quoteplusphonenumbers` options causes GAM to add a single quote at the front of phone numbers that begin with a plus sign
+so that Google Sheets treats the data as plain text.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
