@@ -208,6 +208,7 @@ The following attributes are equivalent:
 <EventUpdateAttribute> ::=
         <EventAttribute>|
         clearattachments|
+        clearhangoutsmeet|
         (clearprivateproperty <PropertyKey>)|
         (clearsharedproperty <PropertyKey>)
 
@@ -270,7 +271,7 @@ gam calendar <CalendarEntity> import event icaluid <iCalUID> <EventImportAttribu
 gam calendar <CalendarEntity> update event [<EventEntity>] <EventUpdateAttribute>+ [<EventNotificationAttribute>]
 ```
 You can specify multiple attachments; `<String>` is the title of the attachment and `<URL>` is a sharable link from Google Drive.
-You must specify all attachments in each command, you can not incrementally add attachments. You delete all attachments with the `clearattachments` option.
+You must specify all attachments in each command, you can not incrementally add attachments.
 
 You can specify attendees in the following ways:
 * `attendee <EmailAddress>` - The attendee attendance is required with status `needsaction'
@@ -284,6 +285,12 @@ is that you must specify an `iCalUID`. All instances of recurring events will ha
 `iCalUID` but different `EventIDs`. The import command supports two new attributes to set the
 event organizer, but the API doesn't seem to honor the values; the organizer is set to
 the calendar owner.
+
+When updating events, you can clear existing attributes:
+* `clearattachments` - Delete all attachments
+* `clearhangoutsmeet` - Clear Hangouts/Meet link
+* `clearprivateproperty <PropertyKey>` - Clear private properties
+* `clearsharedproperty <PropertyKey>` - Clear shared properties
 
 ## Specify calendar attendees with JSON data
 Calendar events can have multiple attendees, the API requires that all attendees be specified when updating the attendee list.
