@@ -532,9 +532,12 @@ In the output, primaryEmail is the always the first column; these options contro
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
 
-When uploading data with `todrive`, Google Sheets generates a `Formula parse error` for phone numbers that begin with a plus sign.
-The `quoteplusphonenumbers` options causes GAM to add a single quote at the front of phone numbers that begin with a plus sign
-so that Google Sheets treats the data as plain text.
+When you perform `gam print users` with the following `todrive` options to update a sheet within a Google Sheets file:
+`tdfileid <DriveFileID> tdsheet <SheetEntity> tdupdatesheet`
+and your data includes international phone numbers that start with a plus sign, Google Sheets generates a `Formula parse error`
+for those phone numbers. Use option `quoteplusphonenumbers` to have GAM add a single quote at the front
+of phone numbers that begin with a plus sign to cause Google Sheets to interpret the numbers as plain text. The single
+quote remains with the phone number. This option is not required when you're not updating a sheet as the error does not occur.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
