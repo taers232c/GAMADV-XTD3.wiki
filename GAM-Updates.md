@@ -1,3 +1,7 @@
+### 4.99.26
+
+Fixed a bug where a comment line in a GAM batch file that contained an unmatched quote caused an error.
+
 ### 4.99.25
 
 When you perform `gam print users` with the following `todrive` options to update a sheet within a Google Sheets file:
