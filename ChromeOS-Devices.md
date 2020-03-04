@@ -2,6 +2,7 @@
 
 - [ChromeOS Devices](#chromeos-devices)
   - [API documentation](#api-documentation)
+  - [Query documentation](#query-documentation)
   - [Collections of ChromeOS Devices](Collections-of-ChromeOS-Devices)
   - [Definitions](#definitions)
   - [Manage ChromeOS devices](#manage-chromeos-devices)
@@ -24,6 +25,8 @@
 ## API documentation
 
 * https://developers.google.com/admin-sdk/directory/v1/reference/
+
+## Query documentation
 * https://support.google.com/chrome/a/answer/1698333
 
 ## Definitions
