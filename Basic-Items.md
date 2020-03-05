@@ -256,7 +256,7 @@
 <MobileItem> ::= <MobileID>|(query:<QueryMobile>)|(query <QueryMobile>)
 <NumberOfSeats> ::= <Number>
 <OrgUnitID> ::= id:<String>
-<OrgUnitPath> ::= /|(/<String)+
+<OrgUnitPath> ::= /|(/<String>)+
 <OrgUnitItem> ::= <OrgUnitID>|<OrgUnitPath>
 <ParameterKey> ::= <String>
 <ParameterValue> ::= <String>
@@ -322,7 +322,7 @@
         (tdtitle <String>)|
         (tddescription <String>)|
         (tdsheet <String>)|
-        (tdparent id:<DriveFolderID>|<DriveFolderName>)|(tdfileid <DriveFileID>)
+        (tdparent (id:<DriveFolderID>)|<DriveFolderName>)|(tdfileid <DriveFileID>)
         (tdtimestamp [<Boolean>] [tddaysoffset <Number>] [tdhoursoffset <Number])|
         (tdlocalcopy [<Boolean>])|
         (tdnobrowser [<Boolean>])|
