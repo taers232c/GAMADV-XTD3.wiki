@@ -38,8 +38,9 @@
         See: https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
 
 <MembersFieldName> ::=
+        delivery|deliverysettings|
         email|useremail|
-        groupemail|
+        group|groupemail|
         id|
         name|
         role|
