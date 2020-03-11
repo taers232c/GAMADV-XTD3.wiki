@@ -15,8 +15,6 @@
   - [Update Client credentials](#update-client-credentials)
   - [Delete Client credentials](#delete-client-credentials)
   - [Verify Client credentials](#verify-client-credentials)
-  - [Export Client credentials](#export-client-credentials)
-  - [Import Client credentials](#import-client-credentials)
 - [Manage Service Accounts](#manage-service-accounts)
   - [Add Service Accounts to projects](#add-service-accounts-to-projects)
   - [Delete Service Accounts from projects](#delete-service-accounts-from-projects)
@@ -272,22 +270,6 @@ gam oauth|oauth2 info|verify [showsecret] [accesstoken <AccessToken> idtoken <ID
 The Client Secret is not shown by default, user `showsecret` to have it displayed.
 
 These options are used for debugging: `accesstoken <AccessToken> idtoken <IDToken> showdetails`.
-
-## Export Client credentials
-
-The client credentials are stored in a specially formatted `oauth2.txt` file that is base64 encoded.
-GAM can export `oauth2.txt` into a JSON formatted file so its contents can be viewed.
-```
-gam oauth|oauth2 export [<FileName>]
-```
-If `<FileName>` is omitted, the JSON data is written to stdout.
-
-## Import Client credentials
-
-GAM can import `oauth2.txt` files generated with the `gam oauth export` command.
-```
-gam oauth|oauth2 import <FileName>
-```
 
 ## Manage Service Accounts
 In all of the service account commands, the G Suite administrator`<EmailAddress>` can be omitted; you will be prompted for a value.
@@ -548,7 +530,12 @@ Configure for service account access only.
 gam config user_service_account_access_only true save
 ```
 
-Make a `oauth2.txt` file in the 'limited` subdirectory with a single line as follows:
+Make a `oauth2.txt` file in the 'limited` subdirectory with a single line as follows.
+For GAM versions `5.00.00` and above:
+```
+{}
+```
+For GAM versions below `5.00.00`:
 ```
 {"file_version": 2, "credentials": {"gam": ""}}
 ```
