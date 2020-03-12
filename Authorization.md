@@ -1,6 +1,6 @@
 # Authorization
 - [Introduction](#introduction)
-- [5.00.00 Update](#5.00.00-update)
+- [Version 5 Update](#version-5-update)
 - [API documentation](#api-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
@@ -49,7 +49,7 @@ GAM requires authorization to perform tasks on your domain; the tasks break down
 
 You create projects that define these authorizations.
 
-## 5.00.00 Update
+## Version 5 Update
 GAM version `5.00.00` replaced the deprecated `oauth2client` library with the `google-auth` library.
 This change requires a one-time update of the client access file `oauth2.txt`; GAM will continue
 to use the old version of `oauth2.txt` until you perform the update. There is a small performace
