@@ -1,5 +1,6 @@
 # Authorization
 - [Introduction](#introduction)
+- [5.00.00 Update](#5.00.00.update]
 - [API documentation](#api-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
@@ -12,9 +13,11 @@
   - [Display projects](#display-projects)
 - [Manage Client credentials](#manage-client-credentials)
   - [Create Client credentials](#create-client-credentials)
+  - [Refresh Client credentials](#refresh-client-credentials)
   - [Update Client credentials](#update-client-credentials)
   - [Delete Client credentials](#delete-client-credentials)
   - [Verify Client credentials](#verify-client-credentials)
+  - [Export Client credentials](#export-client-credentials)
 - [Manage Service Accounts](#manage-service-accounts)
   - [Add Service Accounts to projects](#add-service-accounts-to-projects)
   - [Delete Service Accounts from projects](#delete-service-accounts-from-projects)
@@ -46,7 +49,24 @@ GAM requires authorization to perform tasks on your domain; the tasks break down
 
 You create projects that define these authorizations.
 
-Important!!! If you are upgrading from a GAM version before 4.85.00, see: [Update Client credentials](#update-gam-client-credentials)
+## 5.00.00 Update
+GAM version `5.00.00` replaced the deprecated `oauth2client` library with the `google-auth` library.
+This change requires a one-time update of the client access file `oauth2.txt`; GAM will continue
+to use the old version of `oauth2.txt` until you perform the update. There is a small performace
+impact until the update is performed. However, you can't use the updated version of `oauth2.txt`
+in prior versions of GAM; if you want to run GAM `5.00.00` and prior versions of GAM,
+do not perform the update until you no longer need to run the prior versions of GAM.
+
+If you are running any GAM version `4.85.00` or later, perform the following command
+to perform the update.
+```
+gam oauth refresh
+```
+If you are running any GAM version before `4.85.00`, perform the following command
+to perform the update.
+```
+gam oauth update
+```
 
 ## API documentation
 * https://cloud.google.com/resource-manager/reference/rest/v1/projects/create
@@ -222,7 +242,7 @@ gam oauth|oauth2 create|request [<EmailAddress>]
 ```
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
 
-You select a list of APIs, GAM uses a browser to get final authorization from Google for these APIs and
+Select a list of APIs; GAM uses a browser to get final authorization from Google for these APIs and
 writes the credentials into the file `oauth2.txt`.
 Make sure that the logged in user in the browser matches the specified `<EmailAddress>`.
 
@@ -235,12 +255,15 @@ You will be given instructions on how to get the authorization on another comput
 Or, if you're on a PC and have Firefox or Chrome, you can perform the steps locally.
 
 ## Update Client credentials
-Due to an earlier Google limitation, GAM had to authorize Client access in two steps. That limitation has been eliminated and now GAM can authorize
-Client access in one step. This change requires a one-time update of the client access file `oauth2.txt`. If you are running any Advanced GAM version before
-`4.85.00`, perform the following command:
 ```
-gam oauth update
+gam oauth update [<EmailAddress>]
 ```
+* `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
+
+Read API scopes from any version of `oauth2.txt` and select a list of APIs; GAM uses a browser to get final authorization from Google for these APIs and
+writes the credentials into the file `oauth2.txt`.
+Make sure that the logged in user in the browser matches the specified `<EmailAddress>`.
+
 If you have multiple sections in `gam.cfg` that reference different `oauth2.txt` files, perform an update on each section:
 ```
 gam select aaa oauth update
@@ -250,10 +273,25 @@ gam select bbb oauth update
 If the computer on which you are running GAM does not have access to a browser or if you are on a PC and
 your default browser is Internet Explorer or Edge, issue this command:
 ```
-gam config no_browser true oauth update
+gam config no_browser true oauth update [<EmailAddress>]
 ```
 You will be given instructions on how to get the authorization on another computer and apply it locally.
 Or, if you're on a PC and have Firefox or Chrome, you can perform the steps locally.
+
+## Refresh Client credentials
+If necessary, update `oauth2.txt` from versions of GAM before `5.00.00`.
+
+Refresh the expiration time in `oauth2.txt`.
+```
+gam oauth refresh
+```
+
+If you have multiple sections in `gam.cfg` that reference different `oauth2.txt` files, perform a refresh on each section:
+```
+gam select aaa oauth refresh
+gam select bbb oauth refresh
+...
+```
 
 ## Delete Client credentials
 ```
@@ -270,6 +308,19 @@ gam oauth|oauth2 info|verify [showsecret] [accesstoken <AccessToken> idtoken <ID
 The Client Secret is not shown by default, user `showsecret` to have it displayed.
 
 These options are used for debugging: `accesstoken <AccessToken> idtoken <IDToken> showdetails`.
+
+## Export Client credentials
+
+Export `oauth2.txt` in JSON form.
+```
+gam oauth|oauth2 export [<FileName>]
+```
+For GAM version `5.00.00` and later:
+* If `<FileName>` is omitted, the JSON data is written to `oauth2.txt`.
+* If `<FileName>` is `-`, the JSON data is written to stdout.
+
+For GAM versions before `5.00.00`:
+* If `<FileName>` is omitted, the JSON data is written to stdout.
 
 ## Manage Service Accounts
 In all of the service account commands, the G Suite administrator`<EmailAddress>` can be omitted; you will be prompted for a value.
@@ -530,12 +581,7 @@ Configure for service account access only.
 gam config user_service_account_access_only true save
 ```
 
-Make a `oauth2.txt` file in the 'limited` subdirectory with a single line as follows.
-For GAM versions `5.00.00` and above:
-```
-{}
-```
-For GAM versions below `5.00.00`:
+Make a `oauth2.txt` file in the 'limited` subdirectory with a single line as follows:
 ```
 {"file_version": 2, "credentials": {"gam": ""}}
 ```

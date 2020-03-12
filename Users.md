@@ -469,7 +469,7 @@ See: https://developers.google.com/admin-sdk/directory/v1/guides/search-users
 ```
 gam print users [todrive <ToDriveAttribute>*]
         ([domain <DomainName>] [(query <QueryUser>)|(queries <QueryUserList>)]
-         [deleted_only|only_deleted])
+         [limittoou <OrgUnitPath>] [deleted_only|only_deleted])
         [orderby <UserOrderByFieldName> [ascending|descending]]
         [groups] [license|licenses|licence|licences]
         [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
@@ -481,6 +481,7 @@ gam print users [todrive <ToDriveAttribute>*]
 Use these options to select users; if none are chosen, all users in the account are selected:
 * `domain <DomainName>` - Limit users to those in `<DomainName>`, others users an all domains in the account are selected
 * `(query <QueryUser>)|(queries <QueryUserList>)` - Limit users to those that match a query
+* `limittoou <OrgUnitPath>` - Limit users to those in the specified `<OrgUnitPath>`
 * `deleted_only|only_deleted` - Only display deleted users
 * `issuspended <Boolean>` - Limit users based on their status
 
@@ -551,14 +552,21 @@ Print a CSV file with headers `domain,count` that gives the number of users in e
 ```
 gam print users [todrive <ToDriveAttribute>*]
         ([domain <DomainName>] [(query <QueryUser>)|(queries <QueryUserList>)]
-         [deleted_only|only_deleted])|[select <UserTypeEntity>]
+         [limittoou <OrgUnitPath>] [deleted_only|only_deleted])
         [formatjson] [quotechar <Character>] [countonly]
         [issuspended <Boolean>]
 ```
-If none of the options `domain`, `query`, `queries`, `select` or `issuspended` are specified, domain counts are printed for all users in the account.
+Use these options to select users; if none are chosen, all users in the account are selected:
+* `domain <DomainName>` - Limit users to those in `<DomainName>`, others users an all domains in the account are selected
+* `(query <QueryUser>)|(queries <QueryUserList>)` - Limit users to those that match a query
+* `limittoou <OrgUnitPath>` - Limit users to those in the specified `<OrgUnitPath>`
+* `deleted_only|only_deleted` - Only display deleted users
+* `issuspended <Boolean>` - Limit users based on their status
 
 ### Print domain counts for users specified by `<UserTypeEntity>`
 ```
+gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
+        [formatjson] [quotechar <Character>] [countonly]
 gam <UserTypeEntity> print users [todrive <ToDriveAttribute>*]
         [formatjson] [quotechar <Character>] [countonly]
 ```
