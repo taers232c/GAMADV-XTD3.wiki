@@ -1,6 +1,6 @@
 # Authorization
 - [Introduction](#introduction)
-- [5.00.00 Update](#5-00-00-update)
+- [5.00.00 Update](#5.00.00-update)
 - [API documentation](#api-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
