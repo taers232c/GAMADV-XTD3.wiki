@@ -473,7 +473,7 @@ gam <UserTypeEntity> show events <UserCalendarEntity> [<EventEntity>] <EventDisp
         [fields <EventFieldNameList>]
         [countsonly] [formatjson]
 ```
-Any `<EventSelectProperty>` options must precede all other options.
+In `<EventEntity>`, any `<EventSelectProperty>` options must precede all other options.
 
 `<EventDisplayProperty> orderby starttime` is only valid with `<EventSelectProperty> singleevents`.
 
@@ -487,7 +487,7 @@ gam <UserTypeEntity> print events <UserCalendarEntity> [<EventEntity>] <EventDis
          [fields <EventFieldNameList>]
          [countsonly] [formatjson] [quotechar <Character>] [todrive <ToDriveAttribute>*]
 ```
-Any `<EventSelectProperty>` options must precede all other options.
+In `<EventEntity>`, any `<EventSelectProperty>` options must precede all other options.
 
 `<EventDisplayProperty> orderby starttime` is only valid with `<EventSelectProperty> singleevents`.
 

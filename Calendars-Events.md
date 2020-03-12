@@ -406,7 +406,7 @@ gam calendar <CalendarEntity> show events [<EventEntity>] <EventDisplayProperty>
         [fields <EventFieldNameList>]
         [countsonly] [formatjson]
 ```
-Any `<EventSelectProperty>` options must precede all other options.
+In `<EventEntity>`, any `<EventSelectProperty>` options must precede all other options.
 
 `<EventDisplayProperty> orderby starttime` is only valid with `<EventSelectProperty> singleevents`.
 
@@ -420,7 +420,7 @@ gam calendar <CalendarEntity> print events [<EventEntity>] <EventDisplayProperty
          [fields <EventFieldNameList>]
          [countsonly] [formatjson] [quotechar <Character>] [todrive <ToDriveAttribute>*]
 ```
-Any `<EventSelectProperty>` options must precede all other options.
+In `<EventEntity>`, any `<EventSelectProperty>` options must precede all other options.
 
 `<EventDisplayProperty> orderby starttime` is only valid with `<EventSelectProperty> singleevents`.
 
