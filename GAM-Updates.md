@@ -1,6 +1,6 @@
 ### 5.00.01
 
-Udpated code to account for Google API change that prevented clearing a user's recovery phone.
+Updated code to account for Google API change that prevented clearing a user's recovery phone.
 
 ### 5.00.00
 
