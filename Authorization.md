@@ -52,7 +52,7 @@ You create projects that define these authorizations.
 ## Version 5 Update
 GAM version `5.00.00` replaced the deprecated `oauth2client` library with the `google-auth` library.
 This change requires a one-time update of the client access file `oauth2.txt`; GAM will continue
-to use the old version of `oauth2.txt` until you perform the update. There is a small performace
+to use the old version of `oauth2.txt` until you perform the update. There is a small performance
 impact until the update is performed. However, you can't use the updated version of `oauth2.txt`
 in prior versions of GAM; if you want to run GAM `5.00.00` and prior versions of GAM,
 do not perform the update until you no longer need to run the prior versions of GAM.
