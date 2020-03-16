@@ -58,12 +58,12 @@ in prior versions of GAM; if you want to run GAM `5.00.00` and prior versions of
 do not perform the update until you no longer need to run the prior versions of GAM.
 
 If you are running any GAM version `4.85.00` or later, perform the following command
-to perform the update.
+after installing `5.00.00` to perform the update.
 ```
 gam oauth refresh
 ```
 If you are running any GAM version before `4.85.00`, perform the following command
-to perform the update.
+after installing `5.00.00` to perform the update.
 ```
 gam oauth update
 ```
