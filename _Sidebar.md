@@ -102,6 +102,7 @@ Service Account Access
 * [Users - Gmail - Settings](Users-Gmail-Settings)
 * [Users - Group Membership](Users-Group-Membership)
 * [Users - Licenses](Users-Licenses)
+* [Users - People - Profile](Users-People-Profile)
 * [Users - Photo](Users-Photo)
 * [Users - Profile Sharing](Users-Profile-Sharing)
 * [Users - Shared/Team Drives](Users-Shared-Team-Drives)

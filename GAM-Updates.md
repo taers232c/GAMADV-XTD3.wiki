@@ -1,3 +1,12 @@
+### 5.00.03
+
+Added commnds to display Google people/person profile information.
+See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-People-Profile
+
+Upgraded `googleapiclient` library to `1.7.12`.
+
+Fixed bug in `gam print groupmembers` where the `peoplelookup` option would cause an error.
+
 ### 5.00.02
 
 Updated `httplib2` library to `0.17.0` and updated code to work around issue in library where uploading files > 100MB failed.
