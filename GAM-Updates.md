@@ -1,3 +1,7 @@
+### 5.00.04
+
+Fixed bug in `gam transfer drive` that caused a trap.
+
 ### 5.00.03
 
 Added commands to display Google people/person profile information.
