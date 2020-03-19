@@ -176,6 +176,7 @@
         (privateproperty <PropertyKey> <PropertyValue>)|
         (recurrence <RRULE, EXRULE, RDATE and EXDATE line>)|
         (reminder <Number> email|popup|sms))|
+        (selectattendees [<AttendeeAttendance>] [<AttendeeStatus>] <UserTypeEntity>)|
         (sequence <Integer>)|
         (sharedproperty <PropertyKey> <PropertyValue>)|
         (source <String> <URL>)|
@@ -277,8 +278,11 @@ You must specify all attachments in each command, you can not incrementally add 
 You can specify attendees in the following ways:
 * `attendee <EmailAddress>` - The attendee attendance is required with status `needsaction'
 * `optionalattendee <EmailAddress>` - The attendee attendance is optional with status `needsaction'
-* `attendeestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>`
+* `attendeestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>` - One attendee
 *    If `<AttendeeAttendance>` is not specified, the attendee is required to attend
+*    If `<AttendeeStatus>` is not specified, `needsaction` is chosen
+* `selectattendees [<AttendeeAttendance>] [<AttendeeStatus>] <UserTypeEntity>` - Multiple attendees
+*    If `<AttendeeAttendance>` is not specified, all attendees are required to attend
 *    If `<AttendeeStatus>` is not specified, `needsaction` is chosen
 
 Importing events is similar to adding events; the principal difference
