@@ -148,6 +148,7 @@ direct the uploaded file to a particular user and location and add a timestamp t
         (tdtimestamp [<Boolean>] [tddaysoffset <Number>] [tdhoursoffset <Number])|
         (tdtimezone <TimeZone>)|
         (tdtitle <String>)|
+        (tdcellwrap clip|overflow|wrap)|
         (tdupdatesheet [<Boolean>])|
         (tduser <EmailAddress>)
 ```
@@ -168,6 +169,7 @@ direct the uploaded file to a particular user and location and add a timestamp t
 * `tdtimestamp` - Should a timestamp (of the time the file is uploaded to Google) be added to the title of the uploaded file; if not specified, the `todrive_timestamp` value from gam.cfg is used, that value defaults to False.
 * `tdtimezone <TimeZone>` - The Spreadsheet settings Timezone value. See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 * `tdtitle` - The title for the uploaded file, if not specified, the Gam default title is used.
+* `tdcellwrap clip|overflow|wrap` - The Spreadsheet cell wrapping strategy.
 * `tdupdatesheet` - In conjunction with `tdfileid` and `tdsheet` or `tdsheetid`, an existing sheet in an existing/writeable file is updated.
 * `tduser` - The user to receive the uploaded file; if not specified, the `todrive_user` value from gam.cfg is used; that value defaults to the user named in oauth2.txt.
 
