@@ -6,6 +6,7 @@
 - [Calendar selection](#calendar-selection)
 - [Event selection](#event-selection)
 - [Add, import and update calendar events](#add-import-and-update-calendar-events)
+- [Specify calendar attendees with collections of users](#specify-calendar-attendees-with-collections-of-users)
 - [Specify calendar attendees with JSON data](#specify-calendar-attendees-with-JSON-data)
 - [Delete selected calendar events](#delete-selected-calendar-events)
 - [Delete all calendar events](#delete-all-calendar-events)
@@ -355,6 +356,11 @@ When updating events, you can clear existing attributes:
 * `clearhangoutsmeet` - Clear Hangouts/Meet link
 * `clearprivateproperty <PropertyKey>` - Clear private properties
 * `clearsharedproperty <PropertyKey>` - Clear shared properties
+
+## Specify calendar attendees with collections of users
+Calendar events can have multiple attendees, the API requires that all attendees be specified when updating the attendee list.
+When creating an event, this is easy with the `selectattendees [<AttendeeAttendance>] [<AttendeeStatus>] <UserTypeEntity>` option.
+See: [Collections of Users](Collections-of-Users)
 
 ## Specify calendar attendees with JSON data
 Calendar events can have multiple attendees, the API requires that all attendees be specified when updating the attendee list.
