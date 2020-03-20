@@ -358,9 +358,9 @@ When updating events, you can clear existing attributes:
 * `clearsharedproperty <PropertyKey>` - Clear shared properties
 
 ## Specify calendar attendees with collections of users
-Calendar events can have multiple attendees, the API requires that all attendees be specified when updating the attendee list.
+Calendar events can have multiple attendees, the API requires that all attendees be specified when defining the attendee list.
 When creating an event, this is easy with the `selectattendees [<AttendeeAttendance>] [<AttendeeStatus>] <UserTypeEntity>` option.
-See: [Collections of Users](Collections-of-Users)
+* See: [Collections of Users](Collections-of-Users)
 
 ## Specify calendar attendees with JSON data
 Calendar events can have multiple attendees, the API requires that all attendees be specified when updating the attendee list.
