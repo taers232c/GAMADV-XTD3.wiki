@@ -1,3 +1,10 @@
+### Update to latest version
+To update to the latest version:
+- Do not create project or authorizations, default path `$HOME/bin`
+  - `bash <(curl -s -S -L https://git.io/fhZWP) -l`
+- Do not create project or authorizations, specify a path
+  - `bash <(curl -s -S -L https://git.io/fhZWP) -l -d <Path>`
+
 ### 5.00.09
 
 Fixed issue where excessive API cache files were being generated. Issue the following command
