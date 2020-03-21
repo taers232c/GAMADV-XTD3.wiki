@@ -5,6 +5,8 @@ To update to the latest version:
 - Do not create project or authorizations, specify a path
   - `bash <(curl -s -S -L https://git.io/fhZWP) -l -d <Path>`
 
+See the [downloads page](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for other options, including manual installation.
+
 ### 5.00.09
 
 Fixed issue where excessive API cache files were being generated. Issue the following command
