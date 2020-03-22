@@ -202,7 +202,7 @@ Please go to:
 
 https://console.cloud.google.com/apis/credentials/oauthclient?project=gam-project-abc-def-ghi
 
-1. Choose "Other".
+1. Choose "Desktop App" for "Application type".
 2. Enter "GAM" or another desired value for "Name".
 3. Click the blue "Create" button.
 4. Copy your "client ID" value that shows on the next page.
@@ -644,7 +644,7 @@ Please go to:
 
 https://console.cloud.google.com/apis/credentials/oauthclient?project=gam-project-abc-def-ghi
 
-1. Choose "Other".
+1. Choose "Desktop App" for "Application type".
 2. Enter "GAM" or another desired value for "Name".
 3. Click the blue "Create" button.
 4. Copy your "client ID" value that shows on the next page.
