@@ -1,3 +1,9 @@
+### 5.00.10
+
+Google changed the `Application type` option when creating a project; previously you chose `Other`, now you choose `Desktop App`.
+
+Fixed bug in `gam transfer drive` where action messages were incorrect.
+
 ### Update to latest version
 Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspberry Pi/ChromeOS:
 - Do not create project or authorizations, default path `$HOME/bin`
