@@ -1,9 +1,3 @@
-### 5.00.10
-
-Google changed the `Application type` option when creating a project; previously you chose `Other`, now you choose `Desktop App`.
-
-Fixed bug in `gam transfer drive` where action messages were incorrect.
-
 ### Update to latest version
 Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspberry Pi/ChromeOS:
 - Do not create project or authorizations, default path `$HOME/bin`
@@ -11,7 +5,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 - Do not create project or authorizations, specify a path
   - `bash <(curl -s -S -L https://git.io/fhZWP) -l -d <Path>`
 
-See the [downloads page](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for other options, including manual installation.
+See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for other options/Windows, including manual installation.
+
+### 5.00.10
+
+Google changed the `Application type` option when creating a project; previously you chose `Other`, now you choose `Desktop App`.
+
+Fixed bug in `gam transfer drive` where action messages were incorrect.
 
 ### 5.00.09
 
