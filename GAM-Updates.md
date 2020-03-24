@@ -9,7 +9,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 5.00.11
 
-Changed code to shorten the public key lifetime in `gam create|user project` to stay within a Google limit.
+Changed code to shorten the public key lifetime in `gam create|use project` to stay within a Google limit.
 The old lifetime value caused this error:
 ```
 ERROR: 400: 400 - The given public key has a lifetime of 315,446,400 seconds, which is longer than the max allowed lifetime of 315,360,000 seconds as specified in resource settings.
