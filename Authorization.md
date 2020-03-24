@@ -165,7 +165,7 @@ these instructions first.
 2. Setect "Internal".
 3. Click the blue "Create" button.
 4. Enter "GAM" or another desired value for "Application name".
-5. Click the blue "Create" button.
+5. Click the blue "Save" button at the bottom of the screen.
 6. Click the "Credentials" lnik in the left-hand column.
 7. Click the blue "+ CREATE CREDENTIALS" button at the top of the screen.
 8. Click OAuth client ID.
