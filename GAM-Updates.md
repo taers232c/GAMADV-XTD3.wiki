@@ -7,10 +7,6 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
-### 5.00.12
-
-Upgraded to Python 3.8.2 and OpenSSL 1.1.1e.
-
 ### 5.00.11
 
 Changed code to shorten the public key lifetime in `gam create|use project` to stay within a Google limit.
