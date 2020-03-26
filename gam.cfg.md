@@ -512,7 +512,7 @@ You have three clients: main, foo and goo; 90% of your work is with client main.
 * All files are in OldGamPath. You have been using the environment variables CLIENTSECRETS, OAUTHFILE and OAUTHSERVICEFILE
 to specify the client on which to operate. You have:
     - client_secrets.json, oauth2.txt, oauth2service.json
-    - foo/ient_secrets.json, foo/oauth2.txt, foo/oauth2service.json
+    - foo/client_secrets.json, foo/oauth2.txt, foo/oauth2service.json
     - goo/client_secrets.json, goo/oauth2.txt, goo/oauth2service.json
 
 client_secrets.json, oauth2.txt, oauth2service.json, extra_args.txt were copied to their new location
