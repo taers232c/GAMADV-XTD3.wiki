@@ -25,6 +25,36 @@
 
 ## Definitions
 ```
+<DriveFileACLRole> ::=
+        commenter|contentmanager|editor|fileorganizer|organizer|owner|reader|writer
+<DriveFileACLType> ::= anyone|domain|group|user
+<DriveFilePermission> ::=
+        anyone|anyonewithlink|
+        user:<EmailAddress>|group:<EmailAddress>|
+        domain:<DomainName>|domainwithlink:<DomainName>;<DriveFileACLRole>
+<DriveFilePermissionID> ::=
+        anyone|anyonewithlink|id:<String>
+<DriveFilePermissionIDorEmail> ::=
+        <DriveFilePermissionID>|<EmailAddress>
+<DriveFilePermissionList> ::=
+        "<DriveFilePermission>(,<DriveFilePermission)*"
+<DriveFilePermissionIDList> ::=
+        "<DriveFilePermissionID>(,<DriveFilePermissionID>)*"
+<DriveFilePermissionEntity> ::=
+         <DriveFilePermissionList> |
+         (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>]) |
+         <FileSelector> |
+         <CSVFileSelector> |
+         <CSVkmdSelector> |
+         <CSVDataSelector>
+<DriveFilePermissionIDEntity> ::=
+         <DriveFilePermissionIDList> |
+         (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>]) |
+         <FileSelector> |
+         <CSVFileSelector> |
+         <CSVkmdSelector> |
+         <CSVDataSelector>
+
 <TeamDriveACLRole> ::= commenter|contentmanager|fileorganizer|organizer|reader|writer
 <TeamDriveACLRoleList> ::= "<TeamDriveACLRole>(,<TeamDriveACLRole>)*"
 <TeamDriveID> ::= <String>
