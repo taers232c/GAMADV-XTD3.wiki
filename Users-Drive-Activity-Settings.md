@@ -80,6 +80,7 @@ gam <UserTypeEntity> print|show driveactivity [v2] [todrive <ToDriveAttributes>*
          (query <QueryDriveFile>)]
         [start|starttime <Date>|<Time>] [end|endtime <Date>|<Time>]
         [action|actions [not] <DriveActivityActionList>]
+        [allevents|combinedevents|singleevents] [groupingstrategy driveui|none]
         [formatjson] [quotechar <Character>]
 ```
 By default, Drive Activity API v1 is used; the `v2` option selects Drive Activity API v2.
@@ -100,6 +101,13 @@ Activities can be filtered by action; ; with Drive Activity API v1, GAM does the
 Google does the filtering.
 * `action|actions <DriveActivityVxActionList>` - Only display activities with the specified actions; by default, all actions are displayed
 * `action|actions not <DriveActivityVxActionList>` - Only display activities without the specified actions; by default, all actions are displayed
+
+By default, Gam calls the API to display `combinedevents` with a grouping strategy of `none` when Drive Activity API v1 is used.
+* `allevents` - Display `combinedevents` and `singleevents`
+* `combinedevents` - Display `combinedevents`; this is the default
+* `singleevents` - Display `singleevents`
+* `groupingstrategy driveui` - This must be used with `singleevents`
+* `groupingstrategy none` - This is the default
 
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
 * `formatjson` - Display the fields in JSON format.

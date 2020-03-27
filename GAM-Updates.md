@@ -7,6 +7,19 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.01.00
+
+Upgraded to Python 3.8.2 and OpenSSL 1.1.1e.
+
+Added synonyms `endtime, starttime, originalstarttime` for `end, start, originalstart` in `<EventAttribute>` and `<EventFieldName>`.
+
+Added option `groupingstrategy driveui|none` to `gam <UserTypeEntity> print|show driveactivity`; the default is `none`.
+This option is only effective when option `v2` is not specified.
+
+Added options `allevents|combinedevents|singleevents` to `gam <UserTypeEntity> print|show driveactivity` to allow selection
+of the type of events to display. The default is `combinedevents`, the only events displayed in previous versions.
+This option is only effective when option `v2` is not specified.
+
 ### 5.00.11
 
 Changed code to shorten the public key lifetime in `gam create|use project` to stay within a Google limit.
