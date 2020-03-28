@@ -198,6 +198,8 @@ In the subject and message, these strings will be replaced with the specified va
 * `#domain#` - portion of user's email after after @
 * `#password#` - password
 
+Use `\n` in `message <String>` to indicate a line break; no other special characters are recognized.
+
 You can use `replace <Tag> <UserReplacement>` to provide additional information in the message and subject.
 Note that the only user field values that are available are those specified in the command; in particular,
 `name/fullname` is not available.
