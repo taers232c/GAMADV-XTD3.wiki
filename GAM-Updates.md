@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.01.04
+
+Improved error handling when listing groups with an invalid `userKey` parameter; this is a rare event.
+
 ### 5.01.03
 
 Added commands to add and remove topics to courses.
