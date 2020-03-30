@@ -184,6 +184,7 @@
 <CourseState> ::= active|archived|provisioned|declined|suspended
 <CourseSubmissionID> ::= <Number>
 <CourseSubmissionState> ::= new|created|turned_in|returned|reclaimed_by_student
+<CourseTopic> ::= <String>
 <CourseTopicID> ::= <Number>
 <CourseWorkID> ::= <Number>
 <CourseWorkState> ::= draft|published|deleted

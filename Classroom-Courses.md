@@ -2,10 +2,11 @@
 - [API documentation](#api-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
-- [Special quoting for course aliases](#special-quoting-for-course-aliases)
+- [Special quoting for course aliases and topics](#special-quoting-for-course-aliases-and-topics)
 - [Create and update courses](#create-and-update-courses)
 - [Delete courses](#delete-courses)
 - [Manage course aliases](#manage-course-aliases)
+- [Manage course topics](#manage-course-topics)
 - [Display courses](#display-courses)
 - [Display course announcements](#display-course-announcements)
 - [Display course topics](#display-course-topics)
@@ -50,6 +51,9 @@
         <CourseSubmissionIDList>|<FileSelector>|<CSVFileSelector>|<CSVDataSelector>
 <CourseSubmissionState> ::= new|created|turned_in|returned|reclaimed_by_student
 <CourseSubmissionStateList> ::= all|"<CourseSubmissionState>(,<CourseSubmissionState>)*"
+<CourseTopic> ::= <String>
+<CourseTopicList> ::= "<CourseTopic>(,<CourseTopic>)*"
+<CourseTopicEntity> ::= <CourseTopicList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <CourseTopicID> ::= <Number>
 <CourseTopicIDList> ::= "<CourseTopicID>(,<CourseTopicID>)*"
 <CourseTopicIDEntity> ::=
@@ -153,8 +157,8 @@
         worktype
 <CourseSubmissionFieldNameList> ::= "<CourseSubmissionFieldName>(,<CourseSubmissionFieldName>)*"
 ```
-## Special quoting for course aliases
-As course aliases can contain spaces, some care must be used when entering `<CourseAliasList>`, `<CourseID>`, `<CourseIDList>` and `<CourseEntity>`.
+## Special quoting for course aliases and topics
+As course aliases and topics can contain spaces, some care must be used when entering `<CourseAliasList>` and `<CourseTopicList>`.
 
 Suppose you have a course with the alias `Math Class`. To get information about it you enter the command: `gam info course "d:Math Class"`
 
@@ -180,6 +184,7 @@ gam create course [id|alias <CourseAlias>] <CourseAttribute>*
             [announcementstates <CourseAnnouncementStateList>]
             [workstates <CourseWorkStateList>]
                 [markpublishedasdraft [<Boolean>]] [removeduedate [<Boolean>]]
+                [mapsharemodestudentcopy edit|view]
             [copytopics [<Boolean>]]
             [members none|all|students|teachers]]
 
@@ -188,6 +193,7 @@ gam update course <CourseID> <CourseAttribute>+
             [announcementstates <CourseAnnouncementStateList>]
             [workstates <CourseWorkStateList>]
                 [markpublishedasdraft [<Boolean>]] [removeduedate [<Boolean>]]
+                [mapsharemodestudentcopy edit|view]
             [copytopics [<Boolean>]]
             [members none|all|students|teachers]]
 gam update courses <CourseEntity> <CourseAttribute>+
@@ -195,6 +201,7 @@ gam update courses <CourseEntity> <CourseAttribute>+
             [announcementstates <CourseAnnouncementStateList>]
             [workstates <CourseWorkStateList>]
                 [markpublishedasdraft [<Boolean>]] [removeduedate [<Boolean>]]
+                [mapsharemodestudentcopy edit|view]
             [copytopics [<Boolean>]]
             [members none|all|students|teachers]]
 ```
@@ -207,6 +214,7 @@ gam update courses <CourseEntity> <CourseAttribute>+
         * `markpublishedasdraft|markpublishedasdraft true` - Relabel published work as draft
         * `removeduedate false` - Do not remove due dates; this is the default
         * `removeduedate|removeduedate true` - Remove due dates
+
 * Topics - By default, no course topics are copied; if topics are not copied, references to them will be deleted from class work that is copied
     * `copytopics false` - No course topics are copies
     * `copytopics|copytopics true` - Copy topics
@@ -219,6 +227,11 @@ gam update courses <CourseEntity> <CourseAttribute>+
 The Classroom API does not support course materials of type `form`, they will not be copied.
 
 The Classroom API does not support stand-alone course material (+Create Material), it will not be copied.
+
+Drive files with `shareMode` `Each student will get a copy` don't seem to be able to be copied.
+  * `mapsharemodestudentcopy edit` - Map `Each student will get a copy` to `Students can edit file`
+  * `mapsharemodestudentcopy view` - Map `Each student will get a copy` to `Students can view file`
+  * `mapsharemodestudentcopy` not specified - No `shareMode` mapping is performed, you may get an error
 
 ## Delete courses
 Classes can only be deleted when they are in the ARCHIVED state; to delete a class, you can update its state to ARCHIVED
@@ -237,6 +250,17 @@ These commands can process multiple courses.
 ```
 gam courses <CourseEntity> add alias <CourseAliasEntity>
 gam courses <CourseEntity> delete alias <CourseAliasEntity>
+```
+## Manage course topics
+These commands can process a single course.
+```
+gam course <CourseID> add topic <CourseTopic>
+gam course <CourseID> delete topic <CourseTopicID>
+```
+These commands can process multiple courses.
+```
+gam courses <CourseEntity> add topic <CourseTopicEntity>
+gam courses <CourseEntity> delete topic <CourseTopicIDEntity>
 ```
 ## Display courses
 ```

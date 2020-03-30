@@ -7,6 +7,25 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.01.03
+
+Added commands to add and remove topics to courses.
+```
+gam course <CourseID> create|add topic <CourseTopic>
+gam course <CourseID> remove topic <CourseTopicID>
+gam courses <CourseEntity> create|add topic <CourseTopicEntity>
+gam courses <CourseEntity> remove topic <CourseTopicIDEntity>
+```
+
+Added option `mapsharemodestudentcopy edit|view` to `gam create|update course copyfrom`.
+Drive files with `shareMode` `Each student will get a copy` don't seem to be able to be copied;
+this option maps that `shareMode` to `Students can edit file` or `Students can view file`.
+When this option is not used, no `shareMode` mapping is performed.
+
+Added additional error handling to `gam create|update course copyfrom`.
+
+Code cleanup.
+
 ### 5.01.02
 
 Fixed bug in `gam create|update user` where linefeed `\n` was not properly processed in `message <String>`.
