@@ -184,7 +184,7 @@ gam create course [id|alias <CourseAlias>] <CourseAttribute>*
             [announcementstates <CourseAnnouncementStateList>]
             [workstates <CourseWorkStateList>]
                 [markpublishedasdraft [<Boolean>]] [removeduedate [<Boolean>]]
-                [mapsharemodestudentcopy edit|view]
+                [mapsharemodestudentcopy edit|none|view]
             [copytopics [<Boolean>]]
             [members none|all|students|teachers]]
 
@@ -193,7 +193,7 @@ gam update course <CourseID> <CourseAttribute>+
             [announcementstates <CourseAnnouncementStateList>]
             [workstates <CourseWorkStateList>]
                 [markpublishedasdraft [<Boolean>]] [removeduedate [<Boolean>]]
-                [mapsharemodestudentcopy edit|view]
+                [mapsharemodestudentcopy edit|none|view]
             [copytopics [<Boolean>]]
             [members none|all|students|teachers]]
 gam update courses <CourseEntity> <CourseAttribute>+
@@ -201,7 +201,7 @@ gam update courses <CourseEntity> <CourseAttribute>+
             [announcementstates <CourseAnnouncementStateList>]
             [workstates <CourseWorkStateList>]
                 [markpublishedasdraft [<Boolean>]] [removeduedate [<Boolean>]]
-                [mapsharemodestudentcopy edit|view]
+                [mapsharemodestudentcopy edit|none|view]
             [copytopics [<Boolean>]]
             [members none|all|students|teachers]]
 ```
@@ -231,7 +231,7 @@ The Classroom API does not support stand-alone course material (+Create Material
 Drive files with `shareMode` `Each student will get a copy` don't seem to be able to be copied.
   * `mapsharemodestudentcopy edit` - Map `Each student will get a copy` to `Students can edit file`
   * `mapsharemodestudentcopy view` - Map `Each student will get a copy` to `Students can view file`
-  * `mapsharemodestudentcopy` not specified - No `shareMode` mapping is performed, you may get an error
+  * `mapsharemodestudentcopy none` or not specified - No `shareMode` mapping is performed, you may get an error
 
 ## Delete courses
 Classes can only be deleted when they are in the ARCHIVED state; to delete a class, you can update its state to ARCHIVED
