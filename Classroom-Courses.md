@@ -179,7 +179,7 @@ See: [Lists and Collections](Lists-and-Collections)
 ## Create and update courses
 The options `name <String>` and `teacher <UserItem>` are required when creating a class.
 ```
-gam create course [id|alias <CourseAlias>] <CourseAttribute>*
+gam create|add course [id|alias <CourseAlias>] <CourseAttribute>*
         [copyfrom <CourseID>
             [announcementstates <CourseAnnouncementStateList>]
             [workstates <CourseWorkStateList>]
@@ -187,6 +187,7 @@ gam create course [id|alias <CourseAlias>] <CourseAttribute>*
                 [mapsharemodestudentcopy edit|none|view]
             [copytopics [<Boolean>]]
             [members none|all|students|teachers]]
+            [logdrivefileids [<Boolean>>]]
 
 gam update course <CourseID> <CourseAttribute>+
         [copyfrom <CourseID>
@@ -196,6 +197,7 @@ gam update course <CourseID> <CourseAttribute>+
                 [mapsharemodestudentcopy edit|none|view]
             [copytopics [<Boolean>]]
             [members none|all|students|teachers]]
+            [logdrivefileids [<Boolean>>]]
 gam update courses <CourseEntity> <CourseAttribute>+
         [copyfrom <CourseID>
             [announcementstates <CourseAnnouncementStateList>]
@@ -204,6 +206,7 @@ gam update courses <CourseEntity> <CourseAttribute>+
                 [mapsharemodestudentcopy edit|none|view]
             [copytopics [<Boolean>]]
             [members none|all|students|teachers]]
+            [logdrivefileids [<Boolean>>]]
 ```
 `copyfrom <CourseID>` allows copying of course announcements, work, topics and members from one course to another.
 * Accouncements - By default, no course announcements are copied
@@ -223,6 +226,9 @@ gam update courses <CourseEntity> <CourseAttribute>+
     * `members all` - Copy course students and teachers
     * `members students` - Copy students
     * `members teachers` - Copy teachers
+
+When true, `logdrivefileids [<Boolean>>]` generates a CSV file with headers `courseId,ownerId,fileId' that
+lists all drive files in the course.
 
 The Classroom API does not support course materials of type `form`, they will not be copied.
 
