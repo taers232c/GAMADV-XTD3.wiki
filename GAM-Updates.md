@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.01.07
+
+Handle `ERROR: 404: notFound - Requested entity was not found.` in `gam show peopleprofile`.
+
 ### 5.01.06
 
 Fixed bug in `gam print course-submissions showuserprofile` that caused a trap.
