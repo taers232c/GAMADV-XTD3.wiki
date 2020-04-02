@@ -254,10 +254,12 @@ By default, all Team Drives are displayed; use the following options to select a
 When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching Team Drive id and name. This simplifies processing the CSV file with subsequent Gam commands.
 
 ## Delete empty folders on a Team Drive
+This command must be issued by a user with Team Drive permission role organizer.
 ```
 gam <UserTypeEntity> delete emptydrivefolders <TeamDriveEntity>
 ```
 ## Empty the trash on a Team Drive
+This command must be issued by a user with Team Drive permission role organizer.
 ```
 gam <UserTypeEntity> empty drivetrash <TeamDriveEntity>
 ```
