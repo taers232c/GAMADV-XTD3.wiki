@@ -450,10 +450,16 @@ calendar events. This is achieved by creating a temporary calendar, deleting the
 and then deleting the temporary calendar.
 
 ## Delete all calendar events
-`<UserCalendarEntity>` must specify a user's primary calendar.
+For a user's primary calendar:
 ```
-gam <UserTypeEntity> wipe events <UserCalendarEntity>
+gam <UserTypeEntity> wipe events primary
 ```
+For non-primary calendars:
+```
+gam <UserTypeEntity> delete events <UserCalendarEntity> [doit] [<EventNotificationAttribute>]
+```
+No events are deleted unless you specify the `doit` option; omit `doit` to verify that you properly selected the events to delete.
+
 
 ## Move calendar events to another calendar
 ```

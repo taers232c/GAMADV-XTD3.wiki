@@ -375,7 +375,7 @@ Calendar: testuser1@domain.com, Show Info 1 Event
 ```
 ## Delete selected calendar events
 ```
-gam calendar <CalendarEntity> delete event [<EventEntity>] [doit] [<EventNotificationAttribute>]
+gam calendar <CalendarEntity> delete events [<EventEntity>] [doit] [<EventNotificationAttribute>]
 gam calendar <CalendarEntity> purge events [<EventEntity>] [doit] [<EventNotificationAttribute>]
 ```
 No events are deleted unless you specify the `doit` option; omit `doit` to verify that you properly selected the events to delete.
@@ -386,10 +386,15 @@ calendar events. This is achieved by creating a temporary calendar, deleting the
 and then deleting the temporary calendar.
 
 ## Delete all calendar events
-`<CalendarEntity>` must specify a user's primary calendar.
+For a user's primary calendar:
 ```
 gam calendar <CalendarEntity> wipe events
 ```
+For non-primary calendars:
+```
+gam calendar <CalendarEntity> delete events [doit] [<EventNotificationAttribute>]
+```
+No events are deleted unless you specify the `doit` option; omit `doit` to verify that you properly selected the events to delete.
 
 ## Move calendar events to another calendar
 ```
