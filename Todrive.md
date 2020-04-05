@@ -3,7 +3,8 @@
 - [Definitions](#definitions)
 - [Config file options](#config-file-options)
 - [Command line options](#command-line-options)
-- [Default action](#default-action)
+- [Option details](#option-details]
+  - [Default](#default)
   - [Upload user](#upload-user)
   - [File location](#file-location)
   - [File name, file description and sheet name](#file-name-file-description-and-sheet-name)
@@ -166,31 +167,10 @@ direct the uploaded file to a particular user and location and add a timestamp t
         (tdupdatesheet [<Boolean>])|
         (tduser <EmailAddress>)
 ```
-* `tdbackupsheet (id:<Number>)|<String>` - A sheet ID/Name in an existing spreadsheet file.
-    * Only used with `tdfileid` and `tdupdatesheet`.
-    * An existing sheet will be updated with the contents of `tdsheet (id:<Number>)|<String>)` before that sheet is updated.
-* `tdcopysheet (id:<Number>|<String>` - A sheet ID/Name in an existing spreadsheet file.
-    * Only used with `tdfileid` and `tdupdatesheet`.
-    * An existing sheet will be updated with the contents of `tdsheet (id:<Number>)|<String>)` after that sheet is updated.
-* `tddaysoffset` and `tdhoursoffset` - Values that subtract time from the timestamp, they default to 0. A possible use for these values is as documentation to reflect the end of the time period that the uploaded report covers.
-* `tddescription` - The description for the uploaded file, if not specified, the command line that created the file is used.
-* `tdfileid` - An existing/writable file for the uploaded file; it takes precedence over `tdparent`.
-* `tdlocalcopy` - Should a local copy of the CSV file be saved in addition to the file uploaded to Google Drive; if not specified, the `todrive_localcopy` value from gam.cfg is used.
-* `tdlocale <Locale>` - The Spreadsheet settings Locale value.
-* `tdnobrowser` - If False, a browser is opened to view the file uploaded to Google Drive; if not specified, the `todrive_nobrowser` value from gam.cfg is used.
-* `tdnoemail` - If False, an email is sent to `tduser` informing them of name and URL of the uploaded file; if not specified, the `todrive_noemail` value from gam.cfg is used.
-* `tdsheet <String>` - The sheet name in the uploaded file if it is uploaded as a Google Sheet, if not specified, the tdtitle is used.
-    * When used with `tdfileid` but not `tdupdatesheet`, an existing sheet of the same name will be replaced and assigned a new sheet ID. All other sheets will be deleted.
-    * When used with `tdfileid` and `tdupdatesheet`, an existing sheet of the same name will be updated and retain its sheet ID. All other sheets are unaffected.
-* `tdsheet id:<Number>` - A sheet ID in an existing spreadsheet file.
-    * When used with `tdfileid` but not `tdupdatesheet`, a new sheet ID will be assigned. All other sheets will be deleted.
-    * When used with `tdfileid` and `tdupdatesheet`, an existing sheet with ID <Number> will be updated . All other sheets are unaffected.
-* `tdtimestamp` - Should a timestamp (of the time the file is uploaded to Google) be added to the title of the uploaded file; if not specified, the `todrive_timestamp` value from gam.cfg is used, that value defaults to False.
-* `tdtimezone <TimeZone>` - The Spreadsheet settings Timezone value. See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-* `tdcellwrap clip|overflow|wrap` - The Spreadsheet cell wrapping strategy.
-* `tdupdatesheet` - In conjunction with `tdfileid` and `tdsheet` or `tdsheetid`, an existing sheet in an existing/writeable file is updated.
 
-## Default action
+## Option details
+
+## Default
 By default, a new Google spreadsheet will be created.
 Gam titles the uploaded file: "Domain Name - Data Type"; Data Type describes the data being uploaded, e.g. Groups, Orgs, Users.
 It is uploaded to the root folder of the admin user named in `oauth2.txt`.
