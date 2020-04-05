@@ -4,7 +4,6 @@
 - [Config file options](#config-file-options)
 - [Command line options](#command-line-options)
 - [Option details](#option-details]
-  - [Default](#default)
   - [Upload user](#upload-user)
   - [File location](#file-location)
   - [File name, file description and sheet name](#file-name-file-description-and-sheet-name)
@@ -169,8 +168,6 @@ direct the uploaded file to a particular user and location and add a timestamp t
 ```
 
 ## Option details
-
-## Default
 By default, a new Google spreadsheet will be created.
 Gam titles the uploaded file: "Domain Name - Data Type"; Data Type describes the data being uploaded, e.g. Groups, Orgs, Users.
 It is uploaded to the root folder of the admin user named in `oauth2.txt`.
