@@ -16,6 +16,11 @@ You can modify the default todrive behavior with options in `gam.cfg` or on the 
 
 ## Definitions
 ```
+<DriveFileID> ::= <String>
+<DriveFolderID> ::= <String>
+<TimeZone> ::= <String>
+        See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+
 <Locale> ::=
         ''|    #Not defined
         ar_eg| #Arabic, Egypt
@@ -90,12 +95,9 @@ You can modify the default todrive behavior with options in `gam.cfg` or on the 
         zh_cn| #Simplified Chinese, China
         zh_hk| #Traditional Chinese, Hong Kong SAR China
         zh_tw  #Traditional Chinese, Taiwan
-<SheetEntity> ::= <String>|id:<Number>
-<TimeZone> ::= <String>
-        See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 ```
 ## Config file options
-You can specify most `todrive` options in `gam.cfg`.
+You can specify many `todrive` options in `gam.cfg`.
 ```
 todrive_clientaccess
         Enable/disable use of client access rather than service account access when uploading files with todrive
@@ -138,13 +140,16 @@ direct the uploaded file to a particular user and location and add a timestamp t
 
 ```
 <ToDriveAttribute> ::=
+        (tdbackupsheet (id:<Number>)|String>)|
+        (tdcopysheet (id:<Number>)|String>)|
         (tddescription <String>)|
+        (tdfileid <DriveFileID>)|
         (tdlocalcopy [<Boolean>])|
         (tdlocale <Locale>)|
         (tdnobrowser [<Boolean>])|
         (tdnoemail [<Boolean>])|
-        (tdparent (id:<DriveFolderID>)|<DriveFolderName>)|(tdfileid <DriveFileID>)
-        (tdsheet <SheetEntity>)|
+        (tdparent (id:<DriveFolderID>)|<DriveFolderName>)|
+        (tdsheet (id:<Number>)|String>)|
         (tdtimestamp [<Boolean>] [tddaysoffset <Number>] [tdhoursoffset <Number])|
         (tdtimezone <TimeZone>)|
         (tdtitle <String>)|
@@ -152,6 +157,12 @@ direct the uploaded file to a particular user and location and add a timestamp t
         (tdupdatesheet [<Boolean>])|
         (tduser <EmailAddress>)
 ```
+* `tdbackupsheet (id:<Number>)|<String>` - A sheet ID/Name in an existing spreadsheet file.
+    * Only used with `tdfileid` and `tdupdatesheet`.
+    * An existing sheet will be updated with the contents of `tdsheet (id:<Number>)|String>)` before that sheet is updated.
+* `tdcopysheet (id:<Number>|<String>` - A sheet ID/Name in an existing spreadsheet file.
+    * Only used with `tdfileid` and `tdupdatesheet`.
+    * An existing sheet will be updated with the contents of `tdsheet (id:<Number>)|String>)` after that sheet is updated.
 * `tddaysoffset` and `tdhoursoffset` - Values that subtract time from the timestamp, they default to 0. A possible use for these values is as documentation to reflect the end of the time period that the uploaded report covers.
 * `tddescription` - The description for the uploaded file, if not specified, the command line that created the file is used.
 * `tdfileid` - An existing/writable file for the uploaded file; it takes precedence over `tdparent`.
@@ -163,9 +174,9 @@ direct the uploaded file to a particular user and location and add a timestamp t
 * `tdsheet <String>` - The sheet name in the uploaded file if it is uploaded as a Google Sheet, if not specified, the tdtitle is used.
     * When used with `tdfileid` but not `tdupdatesheet`, an existing sheet of the same name will be replaced and assigned a new sheet ID. All other sheets will be deleted.
     * When used with `tdfileid` and `tdupdatesheet`, an existing sheet of the same name will be updated and retain its sheet ID. All other sheets are unaffected.
-* `tdsheet id:<Number>` - The sheet ID in an existing spreadsheet file.
-    * Only used with `tdfileid` and `tdupdatesheet`.
-    * An existing sheet will be updated and retain its sheet ID. All other sheets are unaffected.
+* `tdsheet id:<Number>` - A sheet ID in an existing spreadsheet file.
+    * When used with `tdfileid` but not `tdupdatesheet`, a new sheet ID will be assigned. All other sheets will be deleted.
+    * When used with `tdfileid` and `tdupdatesheet`, an existing sheet with ID <Number> will be updated . All other sheets are unaffected.
 * `tdtimestamp` - Should a timestamp (of the time the file is uploaded to Google) be added to the title of the uploaded file; if not specified, the `todrive_timestamp` value from gam.cfg is used, that value defaults to False.
 * `tdtimezone <TimeZone>` - The Spreadsheet settings Timezone value. See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 * `tdtitle` - The title for the uploaded file, if not specified, the Gam default title is used.
@@ -208,6 +219,12 @@ gam csv Users.csv gam redirect csv - todrive tdtitle "AnyoneShares-~~primaryEmai
 gam csv Users.csv gam user ~primaryEmail print filelist fields id,name,permissions pm type anyone em todrive tdtitle "AnyoneShares-~~primaryEmail~~" 
 ```
 
+Suppose you have a spreadsheet with sheets `Monday` ... `Friday`, `Backup Monday` ... `Backup Friday` and `Latest`.
+Each day you run a report to update the current day sheet (`Tuesday`), you want to backup the data first (`Backup Tuesday`) and
+you want the updated data copied to `Latest` so you don't have to remember what the day of the week is.
+```
+gam redirect csv - todrive tdfileid <DriveFileID> tdupdatesheet tdsheet Tuesday tdbackupsheet "Backup Tuesday" tdcopysheet "Latest" ...
+```
 ## Limited Service Account Access
 If you want to limit a user's service account access but still allow `todrive',
 issue the following command and authorize the additional service account APIs:
