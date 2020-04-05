@@ -140,8 +140,8 @@ direct the uploaded file to a particular user and location and add a timestamp t
 
 ```
 <ToDriveAttribute> ::=
-        (tdbackupsheet (id:<Number>)|String>)|
-        (tdcopysheet (id:<Number>)|String>)|
+        (tdbackupsheet (id:<Number>)|<String>)|
+        (tdcopysheet (id:<Number>)|<String>)|
         (tddescription <String>)|
         (tdfileid <DriveFileID>)|
         (tdlocalcopy [<Boolean>])|
@@ -149,7 +149,7 @@ direct the uploaded file to a particular user and location and add a timestamp t
         (tdnobrowser [<Boolean>])|
         (tdnoemail [<Boolean>])|
         (tdparent (id:<DriveFolderID>)|<DriveFolderName>)|
-        (tdsheet (id:<Number>)|String>)|
+        (tdsheet (id:<Number>)|<String>)|
         (tdtimestamp [<Boolean>] [tddaysoffset <Number>] [tdhoursoffset <Number])|
         (tdtimezone <TimeZone>)|
         (tdtitle <String>)|
@@ -159,10 +159,10 @@ direct the uploaded file to a particular user and location and add a timestamp t
 ```
 * `tdbackupsheet (id:<Number>)|<String>` - A sheet ID/Name in an existing spreadsheet file.
     * Only used with `tdfileid` and `tdupdatesheet`.
-    * An existing sheet will be updated with the contents of `tdsheet (id:<Number>)|String>)` before that sheet is updated.
+    * An existing sheet will be updated with the contents of `tdsheet (id:<Number>)|<String>)` before that sheet is updated.
 * `tdcopysheet (id:<Number>|<String>` - A sheet ID/Name in an existing spreadsheet file.
     * Only used with `tdfileid` and `tdupdatesheet`.
-    * An existing sheet will be updated with the contents of `tdsheet (id:<Number>)|String>)` after that sheet is updated.
+    * An existing sheet will be updated with the contents of `tdsheet (id:<Number>)|<String>)` after that sheet is updated.
 * `tddaysoffset` and `tdhoursoffset` - Values that subtract time from the timestamp, they default to 0. A possible use for these values is as documentation to reflect the end of the time period that the uploaded report covers.
 * `tddescription` - The description for the uploaded file, if not specified, the command line that created the file is used.
 * `tdfileid` - An existing/writable file for the uploaded file; it takes precedence over `tdparent`.
