@@ -3,7 +3,7 @@
 - [Definitions](#definitions)
 - [Config file options](#config-file-options)
 - [Command line options](#command-line-options)
-- [Option details](#option-details]
+- [Option details](#option-details)
   - [Upload user](#upload-user)
   - [File location](#file-location)
   - [File name, file description and sheet name](#file-name-file-description-and-sheet-name)
