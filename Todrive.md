@@ -6,7 +6,7 @@
 - [Default action](#default-action)
   - [Upload user](#upload-user)
   - [File location](#file-location)
-  - [File name, file description and sheet name](#file-name--file-description-and-sheet-name)
+  - [File name, file description and sheet name](#file-name-file-description-and-sheet-name)
   - [Spreadsheet settings](#spreadsheet-settings)
   - [Open browser and send email](#open-browser-and-send-email)
   - [Local copy](#local-copy)
