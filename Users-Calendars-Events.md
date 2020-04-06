@@ -6,6 +6,7 @@
 - [Calendar selection](#calendar-selection)
 - [Event selection](#event-selection)
 - [Add, import and update calendar events](#add-import-and-update-calendar-events)
+- [Specify calendar attendees](#specify-calendar-attendees)
 - [Specify calendar attendees with collections of users](#specify-calendar-attendees-with-collections-of-users)
 - [Specify calendar attendees with JSON data](#specify-calendar-attendees-with-JSON-data)
 - [Delete selected calendar events](#delete-selected-calendar-events)
@@ -336,16 +337,6 @@ gam <UserTypeEntity> update events <UserCalendarEntity> [<EventEntity>] <EventUp
 You can specify multiple attachments; `<String>` is the title of the attachment and `<URL>` is a sharable link from Google Drive.
 You must specify all attachments in each command, you can not incrementally add attachments.
 
-You can specify attendees in the following ways:
-* `attendee <EmailAddress>` - The attendee attendance is required with status `needsaction'
-* `optionalattendee <EmailAddress>` - The attendee attendance is optional with status `needsaction'
-* `attendeestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>` - One attendee
-*    If `<AttendeeAttendance>` is not specified, the attendee is required to attend
-*    If `<AttendeeStatus>` is not specified, `needsaction` is chosen
-* `selectattendees [<AttendeeAttendance>] [<AttendeeStatus>] <UserTypeEntity>` - Multiple attendees
-*    If `<AttendeeAttendance>` is not specified, all attendees are required to attend
-*    If `<AttendeeStatus>` is not specified, `needsaction` is chosen
-
 Importing events is similar to adding events; the principal difference
 is that you must specify an `iCalUID`. All instances of recurring events will have the same
 `iCalUID` but different `EventIDs`. The import command supports two new attributes to set the
@@ -357,6 +348,17 @@ When updating events, you can clear existing attributes:
 * `clearhangoutsmeet` - Clear Hangouts/Meet link
 * `clearprivateproperty <PropertyKey>` - Clear private properties
 * `clearsharedproperty <PropertyKey>` - Clear shared properties
+
+## Specify calendar attendees
+You can specify attendees in the following ways:
+* `attendee <EmailAddress>` - The attendee attendance is required with status `needsaction'
+* `optionalattendee <EmailAddress>` - The attendee attendance is optional with status `needsaction'
+* `attendeestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>` - One attendee
+*    If `<AttendeeAttendance>` is not specified, the attendee is required to attend
+*    If `<AttendeeStatus>` is not specified, `needsaction` is chosen
+* `selectattendees [<AttendeeAttendance>] [<AttendeeStatus>] <UserTypeEntity>` - Multiple attendees
+*    If `<AttendeeAttendance>` is not specified, all attendees are required to attend
+*    If `<AttendeeStatus>` is not specified, `needsaction` is chosen
 
 ## Specify calendar attendees with collections of users
 Calendar events can have multiple attendees, the API requires that all attendees be specified when defining the attendee list.
