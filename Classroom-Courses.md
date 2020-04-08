@@ -496,7 +496,7 @@ For the filter to apply, `timefilter` and at least one of `start|starttime` and 
 By default, all course submission fields are displayed; use the following options to modify the output.
 * `fields <CourseSubmissionFieldNameList>` - Select specific fields to display.
 
-By default, only the numeric userId is displayed; user the `showuserprofile` option to get the user email address and name.
+By default, only the numeric userId is displayed; use the `showuserprofile` option to get the user email address and name.
 
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
