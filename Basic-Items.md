@@ -43,6 +43,7 @@
         slategrey|snow|springgreen|steelblue| tan|teal|thistle|tomato|turquoise|violet|
         wheat|white|whitesmoke|yellow|yellowgreen
 <ColorName> ::= <ColorNameGoogle>|<ColorNameWeb>
+<DayOfWeek> ::= mon|tue|wed|thu|fri|sat|sun
 <FileFormat> ::=
         csv|doc|dot|docx|dotx|epub|html|jpeg|jpg|mht|odp|ods|odt|
         pdf|png|ppt|pot|potx|pptx|rtf|svg|tsv|txt|xls|xlt|xlsx|xltx|zip|

@@ -1,12 +1,13 @@
 # Calendars - Events
 - [API documentation](#api-documentation)
-- [Python Regular Expressions](#python-regular-expressions)
+- [Python Regular Expressions](Python-Regular-Expressions)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Event selection](#event-selection)
-- [Add, import and update calendar events](#add-import-and-update-calendar-events)
-- [Specify calendar attendees](#specify-calendar-attendees)
-- [Specify calendar attendees with collections of users](#specify-calendar-attendees-with-collections-of-users)
+- [Add and import calendar events](#add-and-import-calendar-events)
+  - [Add calendar attendees](#add-calendar-attendees)
+- [Update calendar events](#update-calendar-events)
+  - [Update calendar attendees](#update-calendar-attendees)
 - [Specify calendar attendees with JSON data](#specify-calendar-attendees-with-JSON-data)
 - [Delete selected calendar events](#delete-selected-calendar-events)
 - [Delete all calendar events](#delete-all-calendar-events)
@@ -163,7 +164,7 @@
         available|
         (colorindex|colorid <EventColorIndex>))|
         (description <String>)|
-        (end (allday <Date>)|<Time>)|
+        (end|endtime (allday <Date>)|<Time>)|
         (guestscaninviteothers <Boolean>)|
         guestscantinviteothers|
         (guestscanmodify <Boolean>)|
@@ -172,11 +173,12 @@
         hangoutsmeet|
         (json [charset <Charset>] <JSONData>)|
         (json file <FileName> [charset <Charset>])|
-        (jsonattendees [charset <Charset>] <JSONData>)|(jsonattendees file <FileName> [charset <Charset>])|
+        (jsonattendees [charset <Charset>] <JSONData>)|
+        (jsonattendees file <FileName> [charset <Charset>])|
         (location <String>)|
         (noreminders|(reminder email|popup|sms <Number>))|
         (optionalattendee <EmailAddress>)|
-        (originalstart (allday <Date>)|<Time>)|
+        (originalstart|originalstarttime (allday <Date>)|<Time>)|
         (privateproperty <PropertyKey> <PropertyValue>)|
         (recurrence <RRULE, EXRULE, RDATE and EXDATE line>)|
         (reminder <Number> email|popup|sms))|
@@ -184,7 +186,7 @@
         (sequence <Integer>)|
         (sharedproperty <PropertyKey> <PropertyValue>)|
         (source <String> <URL>)|
-        (start (allday <Date>)|<Time>)|
+        (start|starttime (allday <Date>)|<Time>)|
         (status confirmed|tentative|cancelled)|
         (summary <String>)|
         tentative|
@@ -198,14 +200,6 @@ The following attributes are equivalent:
         guestscantseeothers - guestscanseeotherguests False
         tentative - status tentative
 
-<EventNotificationAttribute> ::=
-        notifyattendees|(sendnotifications <Boolean>)|(sendupdates all|enternalonly|none)
-
-The following attributes are equivalent:
-        notifyattendees - sendupdates all
-        sendnotifications false - sendupdates none
-        sendnotifications true - sendupdates all
-
 <EventImportAttribute> ::=
         <EventAttribute>|
         (organizername <String>)|
@@ -214,9 +208,21 @@ The following attributes are equivalent:
 <EventUpdateAttribute> ::=
         <EventAttribute>|
         clearattachments|
+        clearattendees|
         clearhangoutsmeet|
         (clearprivateproperty <PropertyKey>)|
-        (clearsharedproperty <PropertyKey>)
+        (clearsharedproperty <PropertyKey>)|
+        (removeattendee <EmailAddress>)|
+        (replacedescription <RegularExpression> <String>)|
+        (selectremoveattendees <UserTypeEntity>)
+
+<EventNotificationAttribute> ::=
+        notifyattendees|(sendnotifications <Boolean>)|(sendupdates all|enternalonly|none)
+
+The following attributes are equivalent:
+        notifyattendees - sendupdates all
+        sendnotifications false - sendupdates none
+        sendnotifications true - sendupdates all
 
 <EventDisplayProperty> ::=
         (alwaysincludeemail)|
@@ -270,11 +276,10 @@ and must have the specified values.
     * `private` - The API does not seem to return this value if it is the default; use `"(^$)|private"` to match no value or `private`.
     * `confidential`
 
-## Add, import and update calendar events
+## Add and import calendar events
 ```
-gam calendar <CalendarEntity> add event [id <String>] <EventCreateAttribute>+ [<EventNotificationAttribute>]
+gam calendar <CalendarEntity> add event [id <String>] <EventAttribute>+ [<EventNotificationAttribute>]
 gam calendar <CalendarEntity> import event icaluid <iCalUID> <EventImportAttribute>+
-gam calendar <CalendarEntity> update event [<EventEntity>] <EventUpdateAttribute>+ [<EventNotificationAttribute>]
 ```
 You can specify multiple attachments; `<String>` is the title of the attachment and `<URL>` is a sharable link from Google Drive.
 You must specify all attachments in each command, you can not incrementally add attachments.
@@ -285,96 +290,74 @@ is that you must specify an `iCalUID`. All instances of recurring events will ha
 event organizer, but the API doesn't seem to honor the values; the organizer is set to
 the calendar owner.
 
-When updating events, you can clear existing attributes:
-* `clearattachments` - Delete all attachments
-* `clearhangoutsmeet` - Clear Hangouts/Meet link
-* `clearprivateproperty <PropertyKey>` - Clear private properties
-* `clearsharedproperty <PropertyKey>` - Clear shared properties
-
-## Specify calendar attendees
+## Add calendar attendees
 You can specify attendees in the following ways:
 * `attendee <EmailAddress>` - The attendee attendance is required with status `needsaction'
 * `optionalattendee <EmailAddress>` - The attendee attendance is optional with status `needsaction'
 * `attendeestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>` - One attendee
 *    If `<AttendeeAttendance>` is not specified, the attendee is required to attend
 *    If `<AttendeeStatus>` is not specified, `needsaction` is chosen
+* `jsonattendees [charset <Charset>] <JSONData>`
+* `jsonattendees file <FileName> [charset <Charset>]`
 * `selectattendees [<AttendeeAttendance>] [<AttendeeStatus>] <UserTypeEntity>` - Multiple attendees
 *    If `<AttendeeAttendance>` is not specified, all attendees are required to attend
 *    If `<AttendeeStatus>` is not specified, `needsaction` is chosen
 
-## Specify calendar attendees with collections of users
-Calendar events can have multiple attendees, the API requires that all attendees be specified when updating the attendee list.
-Calendar events can have multiple attendees, the API requires that all attendees be specified when defining the attendee list.
-When creating an event, this is easy with the `selectattendees [<AttendeeAttendance>] [<AttendeeStatus>] <UserTypeEntity>` option.
-* See: [Collections of Users](Collections-of-Users)
+For `<UserTypeEntity>` See: [Collections of Users](Collections-of-Users)
+
+## Update calendar events
+```
+gam calendar <CalendarEntity> update event [<EventEntity>] <EventUpdateAttribute>+ [<EventNotificationAttribute>]
+```
+You can clear/modify existing attributes:
+* `clearattachments` - Delete all attachments
+* `clearhangoutsmeet` - Clear Hangouts/Meet link
+* `clearprivateproperty <PropertyKey>` - Clear private properties
+* `clearsharedproperty <PropertyKey>` - Clear shared properties
+* `replacedescription <RegularExpression> <String>` - Modify the description
+
+## Update calendar attendees
+The default behavior of `gam calendar <CalendarEntity> update events` has been changed regarding attendees.
+In versions of GAM before `5.02.00`, updating attendees in calendar events was complicated because you had to
+supply the complete attendee list even if you just wanted incremental changes.
+The default behavior now is to allow incremental changes to the attendees list;
+the current attendee list is downloaded and the specified changes are applied.
+
+The `replacemode` option invokes the previous behavior from versions before `5.02.00`; the current attendee list is replaced.
+
+You can add attendees in the following ways:
+* `attendee <EmailAddress>` - The attendee attendance is required with status `needsaction'
+* `optionalattendee <EmailAddress>` - The attendee attendance is optional with status `needsaction'
+* `attendeestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>` - One attendee
+*    If `<AttendeeAttendance>` is not specified, the attendee is required to attend
+*    If `<AttendeeStatus>` is not specified, `needsaction` is chosen
+* `jsonattendees [charset <Charset>] <JSONData>`
+* `jsonattendees file <FileName> [charset <Charset>]`
+* `selectattendees [<AttendeeAttendance>] [<AttendeeStatus>] <UserTypeEntity>` - Multiple attendees
+*    If `<AttendeeAttendance>` is not specified, all attendees are required to attend
+*    If `<AttendeeStatus>` is not specified, `needsaction` is chosen
+
+You can remove attendees in the following ways:
+* `clearattendees` - Clear all current attendees from the attendee list
+* `removeattendee <EmailAddress>` - Remove a single attendee from the attendee list
+* `selectremoveattendees <UserTypeEntity>` - Remove a selected collection of attendees from the attendee list
+
+For `<UserTypeEntity>` See: [Collections of Users](Collections-of-Users)
 
 ## Specify calendar attendees with JSON data
-Calendar events can have multiple attendees, the API requires that all attendees be specified when updating the attendee list.
-This becomes very hard when there are many attendees and you want to add another one. Here is a method that can simplify the process.
-```
-$ gam calendar testuser1@domain.com info event id 0000h8kk7c9o2tonk73hu2zzzz fields attendees
-Calendar: testuser1@domain.com, Show Info 1 Event
-  Event: 0000h8kk7c9o2tonk73hu2zzzz
-    attendees:
-      email: testuser3@domain.com
-        responseStatus: accepted
-      email: testuser4@domain.com
-        responseStatus: accepted
-$ gam redirect stdout ./attendees.json calendar testuser1@domain.com info event id 0000h8kk7c9o2tonk73hu2zzzz fields attendees formatjson 
-$ more attendees.json 
-{"calendarId": "testuser1@domain.com", "event": {"attendees": [{"email": "testuser3@domain.com", "responseStatus": "accepted"}, {"email": "testuser4@domain.com", "responseStatus": "accepted"}], "id": "0000h8kk7c9o2tonk73hu2zzzz"}}
-# Edit attendees.json to add testuser2@domain.com as an optional attendee
-$ more attendees.json 
-{"calendarId": "testuser1@domain.com", "event": {"attendees": [{"email": "testuser2@domain.com", "responseStatus": "needsAction", "optional": "True"}, {"email": "testuser3@domain.com", "responseStatus": "accepted"}, {"email": "testuser4@domain.com", "responseStatus": "accepted"}], "id": "0000h8kk7c9o2tonk73hu2zzzz"}}
-$ gam calendar testuser1@domain.com update event id 0000h8kk7c9o2tonk73hu2zzzz jsonattendees file attendees.json sendnotifications true
-Calendar: testuser1@domain.com, Update 1 Event
-  Calendar: testuser1@domain.com, Event: 0000h8kk7c9o2tonk73hu2zzzz, Updated
-$ gam calendar testuser1@domain.com info event id 0000h8kk7c9o2tonk73hu2zzzz fields attendees
-Calendar: testuser1@domain.com, Show Info 1 Event
-  Event: 0000h8kk7c9o2tonk73hu2zzzz
-    attendees:
-      email: testuser2@domain.com
-        optional: True
-        responseStatus: needsAction
-      email: testuser3@domain.com
-        responseStatus: accepted
-      email: testuser4@domain.com
-        responseStatus: accepted
-```
-You can predefine lists of attendees and use them when creating events. If you set `responseStatus` to `accepted`, no notifications are sent.
+You can predefine lists of attendees and use them when creating/updating events. If you set `responseStatus` to `accepted`, no notifications are sent.
 ```
 $ more attendees.json
 {"attendees": [{"email": "testuser2@domain.com", "responseStatus": "needsAction", "optional": "True"}, {"email": "testuser3@domain.com", "responseStatus": "accepted"}, {"email": "testuser4@domain.com", "responseStatus": "accepted"}]}
-$ gam calendar testuser1@domain.com create event start 2019-04-19T19:00:00-07:00 end 2019-04-19T19:00:00-07:00 summary "234 Meeting" jsonattendees file attendees.json sendnotifications true
-Calendar: testuser1@domain.com, Event: 0000vrcsjaermba97hi6dpzzzz, Created
-$ gam calendar testuser1 info event id 0000vrcsjaermba97hi6dpzzzz 
-Calendar: testuser1@domain.com, Show Info 1 Event
-  Event: 0000vrcsjaermba97hi6dpzzzz
-    summary: 234 Meeting
-    start:
-      dateTime: 2019-04-19T19:00:00-07:00
-    end:
-      dateTime: 2019-04-19T19:00:00-07:00
-    creator:
-      email: admin@domain.com
-    organizer:
-      displayName: Test User1
-      email: testuser1@domain.com
-      self: True
-    status: confirmed
-    created: 2019-04-19T18:26:35-07:00
-    updated: 2019-04-19T18:26:36-07:00
-    iCalUID: 0000vrcsjaermba97hi6dpzzzz@google.com
-    attendees:
-      email: testuser2@domain.com
-        optional: True
-        responseStatus: needsAction
-      email: testuser3@domain.com
-        responseStatus: accepted
-      email: testuser4@domain.com
-        responseStatus: accepted
-...
 ```
+You can use output the attendee information for an event in a calendar and use that data when defining other events.
+```
+$ gam redirect stdout ./attendees.json calendar testuser1@domain.com info event id 0000h8kk7c9o2tonk73hu2zzzz fields attendees formatjson 
+$ more attendees.json 
+{"calendarId": "testuser1@domain.com", "event": {"attendees": [{"email": "testuser3@domain.com", "responseStatus": "accepted"}, {"email": "testuser4@domain.com", "responseStatus": "accepted"}], "id": "0000h8kk7c9o2tonk73hu2zzzz"}}
+```
+Use `jsonattendees file ./attendees.json` in `create/update event`.
+
 ## Delete selected calendar events
 ```
 gam calendar <CalendarEntity> delete events [<EventEntity>] [doit] [<EventNotificationAttribute>]
@@ -412,7 +395,8 @@ gam calendar|calendars <CalendarEntity> empty calendartrash
 
 ## Display calendar events
 ```
-gam calendar <CalendarEntity> info events [<EventEntity>] [maxinstances <Number>] [fields <EventFieldNameList>]
+gam calendar <CalendarEntity> info events [<EventEntity>] [maxinstances <Number>]
+        [fields <EventFieldNameList>]
         [formatjson]
 ```
 * `maxinstances -1` - Default, display base event

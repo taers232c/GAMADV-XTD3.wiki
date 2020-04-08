@@ -1,8 +1,12 @@
 # Reports
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
+- [Definitions](#definitions)
 - [Activity reports](#activity-reports)
+- [Customer and user reports parameters](#customer-and-user- reports-parameters)
+- [Customer usage reports](#customer-usage-reports)
 - [Customer reports](#customer-reports)
+- [User usage reports](#user-usage-reports)
 - [User reports](#user-reports)
 
 ## API documentation
@@ -10,6 +14,10 @@
 * https://developers.google.com/admin-sdk/reports/v1/reference/customerUsageReports
 * https://developers.google.com/admin-sdk/reports/v1/reference/userUsageReport
 
+## Definitions
+```
+<DayOfWeek> ::= mon|tue|wed|thu|fri|sat|sun
+```
 ## Activity reports
 ```
 <ActivityApplicationName> ::=
@@ -69,6 +77,37 @@ Limit the total number of activites.
 
 Limit the number of activities downloaded per API call; infrequently used.
 * `maxresults <Number>`
+
+## Customer and user reports parameters
+Display the valid parameters for customer and user reports.
+```
+gam report usageparameters customer|user [todrive <ToDriveAttribute>*]
+```
+## Customer usage reports
+Display customer usage data over a date range.
+```
+gam report usage customer [todrive <ToDriveAttribute>*]
+        [startdate <Date>] [enddate <Date>] [range <Date> <Date>]
+	[skipdates <Date>(,<Date>)*] [skipdaysofweek <DayOfWeek>(,<DayOfWeek>)*]
+	[fields|parameters <String>]
+```
+The default `startdate` is 31 days prior to today; the default `enddate` is today.
+
+### Example
+Jay provided this example.
+```
+gam report usage customer parameters meet:total_call_minutes,meet:total_meeting_minutes start_date 2020-03-01 skipdaysofweek sat,sun todrive 
+```
+A bit about this command
+* call minutes = 1 device joined to a meeting
+  * 5 users on a 10 minute meeting = 50 call minutes
+  * 2 users on 5 minute call = 10 call minutes
+* meeting minutes = length of actual meeting
+  * 2 users on 10 minute meeting = 10 meeting minutes
+  * 10 users on 10 minute meeting = 10 meeting minutes.
+I excluded weekend days when the organization was closed to avoid dramatic "camel humps" in the data.
+
+Open the Sheet and click Insert > Chart
 
 ## Customer reports
 Customer reports are generaly available up to two days before the current date.
@@ -141,6 +180,17 @@ date,gmail:num_emails_received,gmail:num_emails_sent
 2019-02-28,4691,766
 2019-03-01,4009,618
 ```
+## User usage reports
+Display customer usage data over a date range.
+```
+gam report usage user [todrive]
+	[<UserTypeItem>)|(orgunit|org|ou <OrgUnitPath>)]
+        [startdate <Date>] [enddate <Date>] [range <Date> <Date>]
+	[skipdates <Date>(,<Date>)*] [skipdaysofweek <DayOfWeek>(,<DayOfWeek>)*]
+	[fields|parameters <String>]
+```
+The default `startdate` is 31 days prior to today; the default `enddate` is today.
+
 ## User reports
 User reports are generaly available up to 14 days before the current date.
 ```
