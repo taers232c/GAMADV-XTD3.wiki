@@ -29,7 +29,7 @@ to the event description rather than re-entering it. The option can be repeated 
 
 Updated option `query <QueryDriveFile>` in `gam print filelist|filecounts|filetree` to avoid a potential problem.
 In these commands, the default query is `'me' in owners`; when you specify `query "query-clause"`, they are combined with
-`and' resulting in `'me' in owners and query-clause`. OK so far. If, however, you specify `query "query-clause or query-clause"`,
+`and` resulting in `'me' in owners and query-clause`. OK so far. If, however, you specify `query "query-clause or query-clause"`,
 the end result is `'me' in owners and query-clause or query-clause` which almost certainly is not what you want. Now, parentheses
 are used and the result is `'me' in owners and (query-clause or query-clause)`. For full control over the query,
 use the `fullquery <QueryDriveFile>` option.
