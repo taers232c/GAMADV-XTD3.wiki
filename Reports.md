@@ -3,7 +3,7 @@
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Activity reports](#activity-reports)
-- [Customer and user reports parameters](#customer-and-user- reports-parameters)
+- [Customer and user reports parameters](#customer-and-user-reports-parameters)
 - [Customer usage reports](#customer-usage-reports)
 - [Customer reports](#customer-reports)
 - [User usage reports](#user-usage-reports)
