@@ -68,12 +68,13 @@ Configure it at Admin Console/Apps/G Suite/Gmail/Advanced settings/Routing/SMTP 
 
 ## Send an email
 ```
-gam sendemail <RecipientEntity> [from <UserItem>] [replyto <EmailAddress>]
+gam sendemail <RecipientEntity> [from <EmailAddress>] [mailbox <EmailAddress>] [replyto <EmailAddress>]
         [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage]
         [subject <String>] (message <String>)|(file <FileName> [charset <CharSet>])
         (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
 ```
-By default, emails will be sent from the admin user named in oauth2.txt, override this with the `from <UserItem>` option.
+By default, emails will be sent from the admin user named in oauth2.txt, override this with the `from <EmailAddress>` option.
+Optionally, you can use `mailbox <EmailAddress>` to specify the sender email address used in the Gmail API as different from `from <EmailAddress>`.
 
 When using the Gmail API/SMTP, GAM gets no/little indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
 could not be sent to the specified recipients.
