@@ -144,6 +144,10 @@ csv_output_header_filter
         A list of <RegularExpressions> used to select specific column headers
         for inclusion in the CSV file written by a gam print command
         Default: ''
+csv_output_header_drop_filter
+        A list of <RegularExpressions> used to select specific column headers
+        for exclusion from the CSV file written by a gam print command
+        Default: ''
 csv_output_line_terminator
         Allowed values: cr, lf, crlf
         Designates character(s) used to terminate the lines of a CSV file.
@@ -386,6 +390,7 @@ Section: DEFAULT
   csv_output_column_delimiter = ,
   csv_output_field_delimiter = ' '
   csv_output_header_filter = ''
+  csv_output_header_drop_filter = ''
   csv_output_line_terminator = lf
   csv_output_quote_char = '"'
   csv_output_row_filter = ''
@@ -542,6 +547,7 @@ csv_output_convert_cr_nl = false
 csv_output_column_delimiter = ,
 csv_output_field_delimiter = ' '
 csv_output_header_filter = ''
+csv_output_header_drop_filter = ''
 csv_output_line_terminator = lf
 csv_output_quote_char = '"'
 csv_output_row_filter = ''

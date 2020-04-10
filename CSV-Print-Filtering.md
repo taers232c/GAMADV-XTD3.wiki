@@ -6,8 +6,9 @@
 - [Column row filtering](#column-row-filtering)
 - [Saving filters in gam.cfg](#saving-filters-in-gamcfg)
 
-There are two values in `gam.cfg` that can be used to filter the output from `gam print` commands.
-* `csv_output_header_filter` - A list of <RegularExpressions> used to select specific column headers
+There are three values in `gam.cfg` that can be used to filter the output from `gam print` commands.
+* `csv_output_header_filter` - A list of <RegularExpressions> used to select specific column headers to include
+* `csv_output_header_drop_filter` - A list of <RegularExpressions> used to select specific column headers to exclude
 * `csv_output_row_filter` - A list or JSON dictionary used to select specific rows based on column values
 
 The original implementation required that row filters be expressed in JSON notation; these are almost
@@ -83,14 +84,18 @@ csv_output_row_filter "{\"accounts:used_quota_in_mb\": \"count>=150\"}"
 
 ## Column header filtering
 Gam gives you the ability to select fields(column headers) in its print commands, but there may be cases
-where you get more columns than is desirable. `csv_output_header_filter` is used to select just the desired
-column headers.
+where you get more columns than is desirable.
+* `csv_output_header_filter` - Used to select the column headers to include in the output
+* `csv_output_header_drop_filter` - Used to select the column headers to exclude from the output
 
+Typically, you would use the option that involes typing the fewest column names but both options can be used.
+When both options are used, `csv_output_header_drop_filter` is processed first, then `csv_output_header_filter`.
+
+Field names are specified by regular expressions; at its simplest, you specify a complete field name.
 ```
 gam config csv_output_header_filter <ColumnFieldNameFilterList> ...
+gam config csv_output_drop_header_filter <ColumnFieldNameFilterList> ...
 ```
-Field names are specified by regular expressions; at its simplest, you specify a complete field name.
-
 ### Example
 you want a list of user email addresses and full names; you do not need the given or family names.
 
@@ -102,9 +107,17 @@ testuser1@domain.com,Test,User1,Test User1
 testuser2@domain.com,Test,User2,Test User2
 ...
 ```
-With filtering.
+With inclusion filtering.
 ```
 gam config csv_output_header_filter "primaryEmail,name.fullName" print users name
+primaryEmail,name.fullName
+testuser1@domain.com,Test User1
+testuser2@domain.com,Test User2
+...
+```
+With exclusion filtering.
+```
+gam config csv_output_header_drop_filter "name.givenName,name.familyName" print users name
 primaryEmail,name.fullName
 testuser1@domain.com,Test User1
 testuser2@domain.com,Test User2
@@ -198,7 +211,7 @@ testuser1@domain.com,Test User1,/Test,Sales
 testuser2@domain.com,Test User2,/Test,Development
 ```
 ## Saving filters in gam.cfg
-If you define a value for `csv_output_header_filter` or `csv_output_row_filter` in the `[DEFAULT]` section of `gam.cfg`,
+If you define a value for `csv_output_header_filter`, `csv_output_header_drop_filter` or `csv_output_row_filter` in the `[DEFAULT]` section of `gam.cfg`,
 it will apply to every `gam print` command which is probably not desirable. You can store them in `gam.cfg` in named sections.
 ```
 [Filter510]
