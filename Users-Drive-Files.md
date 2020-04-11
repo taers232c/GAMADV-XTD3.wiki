@@ -324,8 +324,16 @@ These are the naming rules:
 
 By default, the user, file name and id values are displayed on stdout.
 * `csv [todrive <ToDriveAttribute>*]` - Write user, file name and id values to a CSV file.
-* `returnidonly` - Display just the file ID of the created file as output; this file ID will only be valid when the return code
-of the command is 0; program accordingly.
+* `returnidonly` - Display just the file ID of the created file as output
+
+To retrieve the file ID with `returnidonly`:
+```
+Linux/MacOS
+fileId=`gam user user@domain.com create drivefile ...`
+Windows PowerShell
+$fileId = & gam user user@domain.com create drivefile ...`
+```
+The file ID will only be valid when the return code of the command is 0; program accordingly.
 
 ## Create folders
 
