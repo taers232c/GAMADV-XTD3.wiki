@@ -101,7 +101,7 @@ If any of these options are specified, a single email will be sent to all of the
 You want to send and email from a group for which you are an authorized sender.
 Use the `mailbox <EmailAddress>` to specify the sender email address used in the Gmail API as different from `from <EmailAddress>`.
 ```
-gam sendemail destination@email.com from "IT Group <group@domain.com>" mailbox user@domain.com subject "test subject" message "text body" ...
+gam sendemail destination@email.com from "IT Group<group@domain.com>" mailbox user@domain.com subject "test subject" message "text body" ...
 ```
 
 ## Send an email to notify a person of their new GSuite account
