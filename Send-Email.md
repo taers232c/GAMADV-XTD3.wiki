@@ -6,6 +6,7 @@
 - [Use SMTP to send messages](#use-smtp-to-send-messages)
 - [G Suite SMTP relay service](#g-suite-smtp-relay-service)
 - [Send an email](#send-an-email)
+- [Send an email from a group](#send-an-email-from-a-group)
 - [Send an email to notify a person of their new GSuite account](#send-an-email-to-notify-a-person-of-their-new-gsuite-account)
 - [Send an email from users](#send-an-email-from-users)
 - [Send an email to users](#send-an-email-to-users)
@@ -81,7 +82,6 @@ gam sendemail <RecipientEntity> [from <EmailAddress>] [mailbox <EmailAddress>] [
         (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
 ```
 By default, emails will be sent from the admin user named in oauth2.txt, override this with the `from <EmailAddress>` option.
-Optionally, you can use `mailbox <EmailAddress>` to specify the sender email address used in the Gmail API as different from `from <EmailAddress>`.
 
 When using the Gmail API/SMTP, GAM gets no/little indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
 could not be sent to the specified recipients.
@@ -93,6 +93,13 @@ If any of these options are specified, a single email will be sent to all of the
 * `cc <RecipientEntity>`
 * `bcc <RecipientEntity>`
 * `singlemessage`
+
+## Send an email from a group
+You want to send and email from a group for which you are an authorized sender.
+Use the `mailbox <EmailAddress>` to specify the sender email address used in the Gmail API as different from `from <EmailAddress>`.
+```
+gam sendemail destination@email.com from "IT Group <group@domain.com>" mailbox user@domain.com subject "test subject" message "text body" ...
+```
 
 ## Send an email to notify a person of their new GSuite account
 You can send a message with account details to an email address when creating a user; this might be the user's secondary email address.
@@ -130,12 +137,6 @@ If `message` is not specified, the following value will be used:
     Start using your new account by signing in at\nhttps://www.google.com/accounts/AccountChooser?Email=#user#&continue=https://apps.google.com/user/hub\n`
 
 If you want a language/organization specific message, use a template file: `message file <FileName> [charset <CharSet>]`
-
-### Send an email from an authorized group
-You want to send and email from a group for which you are an authorized sender.
-```
-gam sendemail destination@email.com from "IT Group <group@domain.com>" mailbox user@domain.com subject "test subject" message "text body" ...
-```
 
 ## Send an email from users
 ```
