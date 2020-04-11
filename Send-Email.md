@@ -24,7 +24,10 @@ Added the option `mailbox <EmailAddress>` to `gam sendemail` to allow specifying
 
 ## Definitions
 ```
-<EmailAddress> ::= <String>@<DomainName>
+<DomainName> ::= <String>(.<String>)+
+<EmailAddress> ::=
+        <String>@<DomainName> |
+        <String> <<String>@<DomainName>> # The outer <> around <String>@<DomainName> are literal, e.g., IT Group<group@domain.com> 
 <EmailAddressList> ::= "<Recipient>(,<Recipient>)*"
 <EmailAddressEntity> ::= <EmailAddressList> | <FileSelector> | <CSVkmdSelector>
 <RecipientEntity> ::= <EmailAddressEntity> | (select <UserTypeEntity>)
@@ -104,7 +107,7 @@ gam sendemail destination@email.com from "IT Group <group@domain.com>" mailbox u
 ## Send an email to notify a person of their new GSuite account
 You can send a message with account details to an email address when creating a user; this might be the user's secondary email address.
 ```
-gam sendemail <EmailAddress> [from <UserItem>] [replyto <EmailAddress>]
+gam sendemail <EmailAddress> [from <EmailAddress>] [mailbox <EmailAddress>] [replyto <EmailAddress>]
         [subject <String>]
         (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
@@ -112,7 +115,7 @@ gam sendemail <EmailAddress> [from <UserItem>] [replyto <EmailAddress>]
         [newuser <UserItem> firstname|givenname <String> lastname|familyname <string> password <Password>]
 ```
 
-By default, emails will be sent from the admin user named in oauth2.txt, override this with the `from <UserItem>` option.
+By default, emails will be sent from the admin user named in oauth2.txt, override this with the `from <EmailAddress>` option.
 When using the Gmail API/SMTP, GAM gets no/little indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
 could not be sent to the specified recipients.
 
