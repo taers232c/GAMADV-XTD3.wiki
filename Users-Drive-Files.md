@@ -305,8 +305,8 @@ specify `basicpermissions` and additional permission fields, e.g., `permissions.
 ```
 ## Create files
 ```
-gam <UserTypeEntity> create|add drivefile [drivefilename <DriveFileName>]
-        <DriveFileCreateAttribute>* [csv [todrive <ToDriveAttribute>*]]
+gam <UserTypeEntity> create|add drivefile [drivefilename <DriveFileName>] <DriveFileCreateAttribute>*
+        [csv [todrive <ToDriveAttribute>*]] [returnidonly]
 ```
 You can specify where the new file is to be located:
 * `parentid <DriveFolderID>` - Folder ID.
@@ -324,6 +324,8 @@ These are the naming rules:
 
 By default, the user, file name and id values are displayed on stdout.
 * `csv [todrive <ToDriveAttribute>*]` - Write user, file name and id values to a CSV file.
+* `returnidonly` - Display just the file ID of the created file as output; this file ID will only be valid when the return code
+of the command is 0; program accordingly.
 
 ## Create folders
 
