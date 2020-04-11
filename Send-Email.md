@@ -1,4 +1,5 @@
 # Send Email
+- [Note](#note)
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
 - [Use Gmail API to send messages](#use-gmail-api-to-send-messages)
@@ -9,6 +10,12 @@
 - [Send an email from users](#send-an-email-from-users)
 - [Send an email to users](#send-an-email-to-users)
 - [Simple `replace <Tag> <String>` processing](Tag-Replace)
+
+## Note
+Thanks to @bousquf for the following enhancement. You want to send a message from an authorized group
+but a group email address can't be used in the Gmail API as the sender.
+
+Added the option `mailbox <EmailAddress>` to `gam sendemail` to allow specifying the sender email address used in the Gmail API as different from `from <EmailAddress>`. 
 
 ## API documentation
 * https://developers.google.com/gmail/api/v1/reference/users/messages
@@ -123,6 +130,12 @@ If `message` is not specified, the following value will be used:
     Start using your new account by signing in at\nhttps://www.google.com/accounts/AccountChooser?Email=#user#&continue=https://apps.google.com/user/hub\n`
 
 If you want a language/organization specific message, use a template file: `message file <FileName> [charset <CharSet>]`
+
+### Send an email from an authorized group
+You want to send and email from a group for which you are an authorized sender.
+```
+gam sendemail destination@email.com from "IT Group <group@domain.com>" mailbox user@domain.com subject "test subject" message "text body" ...
+```
 
 ## Send an email from users
 ```
