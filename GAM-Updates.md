@@ -17,7 +17,7 @@ of the command is 0; program accordingly.
 Linux/MacOS
 fileId=`gam user user@domain.com create drivefile ...`
 Windows PowerShell
-$fileId = & gam user user@domain.com create drivefile ...`
+$fileId = & gam user user@domain.com create drivefile ...
 ```
 
 ### 5.02.01

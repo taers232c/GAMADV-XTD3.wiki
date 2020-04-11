@@ -331,7 +331,7 @@ To retrieve the file ID with `returnidonly`:
 Linux/MacOS
 fileId=`gam user user@domain.com create drivefile ...`
 Windows PowerShell
-$fileId = & gam user user@domain.com create drivefile ...`
+$fileId = & gam user user@domain.com create drivefile ...
 ```
 The file ID will only be valid when the return code of the command is 0; program accordingly.
 
