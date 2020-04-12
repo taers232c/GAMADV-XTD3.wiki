@@ -37,6 +37,14 @@
         '{"requests": [{<Request>}(,{<Request>})], "includeSpreadsheetInResponse": true|false,
           "responseRanges": ["<SpreadsheetRange>"(,"<SpreadsheetRange>")],
           "responseIncludeGridData": true|false}
+<SpreadsheetField> ::=
+        developermetadata|
+        namedranges|
+        properties|
+        sheets|
+        spreadcheetid|
+        spreadcheeturl
+<SpreadsheetFieldList> ::= [<SpreadsheetField>(,<SpreadsheetField>)*]
 <SpreadsheetRange> ::= <String>
 <SpreadsheetValue> ::= "<String>"|<Number>|true|false
 <SpreadsheetValueList> ::= [<SpreadsheetValue>(,<SpreadsheetValue>)*]
@@ -129,8 +137,22 @@ The output is formatted for human readability. Use the following option to produ
 
 ## Display information about spreadsheets
 ```
-gam <UserTypeEntity> info sheet <DriveFileEntity> (range <SpreadsheetRange>)* [includegriddata [<Boolean>]] [formatjson]
+gam <UserTypeEntity> info|show sheet <DriveFileEntity>
+        [fields <SpreadsheetFieldList>] (range <SpreadsheetRange>)* [includegriddata [<Boolean>]]
+        [formatjson]
+gam <UserTypeEntity> print sheet <DriveFileEntity> [todrive <ToDriveAttribute>*]
+        [fields <SpreadsheetFieldList>] (range <SpreadsheetRange>)* [includegriddata [<Boolean>]]
+        [formatjson] [quotechar <Character>]
 ```
+With `show`, the values output is formatted for human readability. With `print`, the values output is expanded into multiple columns.
+* `formatjson` - Display values output in JSON format.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
 ## Append/update values in a spreadsheet
 ```
 gam <UserTypeEntity> append sheetrange <DriveFileEntity>

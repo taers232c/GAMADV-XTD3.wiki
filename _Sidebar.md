@@ -33,6 +33,7 @@ Collections
 * [Collections of ChromeOS Devices](Collections-of-ChromeOS-Devices)
 * [Collections of Items](Collections-of-Items)
 * [Collections of Users](Collections-of-Users)
+* [Drive File Selection](Drive-File-Selection)
 
 Client Access
 * [Administrators](Administrators)

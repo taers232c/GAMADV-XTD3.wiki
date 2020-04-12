@@ -112,18 +112,26 @@ gam user testuser show fileinfo anydrivefilename "Test File"
 gam user testuser show fileinfo anydrivefilename:"Test File"
 ```
 ## Select file by query
-You can use a query to find a file ID.
+You can use a query to find file IDs.
 
 See: [Drive Query](https://developers.google.com/drive/api/v3/search-files)
 ```
 <DriveFileQueryEntity> ::= 
-        (query <QueryDriveFile>) | (query:<QueryDriveFile>)
+        (query <QueryDriveFile>) | (query:<QueryDriveFile>) |
+        (fullquery <QueryDriveFile>)
 <DriveFileQueryShortcut> ::=
         all_files | all_folders | all_google_files | all_non_google_files | all_items |
         my_files | my_folders | my_google_files | my_non_google_files | my_items |
         others_files | others_folders | others_google_files | others_non_google_files | others_items |
         writable_files
 ```
+
+The default query for selecting files is `'me' in owners`; all files and folders the user owns.
+You can specify multiple `query <QueryDriveFile>` and `query:<QueryDriveFile>` options.
+Each one is appended to the default/existing query with `and (<QueryDriveFile>)`.b
+
+The `fullquery <QueryDriveFile>` specifies the complete query, it is not appended to an existing query.
+
 Keyword to query mappings for `<DriveFileQueryShortcut>`:
 * all_files - "mimeType != application/vnd.google-apps.folder"
 * all_folders - "mimeType = application/vnd.google-apps.folder"
@@ -141,6 +149,7 @@ Keyword to query mappings for `<DriveFileQueryShortcut>`:
 * others_non_google_files - "not 'me' in owners and not mimeType contains 'vnd.google'"
 * others_items - "not 'me' in owners"
 * writable_files - "'me' in writers and mimeType != application/vnd.google-apps.folder"
+
 
 ### Examples
 ```

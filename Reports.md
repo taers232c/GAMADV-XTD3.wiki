@@ -91,7 +91,7 @@ gam report usage customer [todrive <ToDriveAttribute>*]
 	[skipdates <Date>(,<Date>)*] [skipdaysofweek <DayOfWeek>(,<DayOfWeek>)*]
 	[fields|parameters <String>]
 ```
-The default `startdate` is 31 days prior to today; the default `enddate` is today.
+The default `enddate` is today; the default `startdate` is 30 days prior to the `enddate`.
 
 ### Example
 Jay provided this example.
