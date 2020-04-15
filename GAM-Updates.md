@@ -9,7 +9,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 5.03.00
 
-Fixed bug in `gam report usage user` taht caused a trap.
+Fixed bug in `gam report usage user` that caused a trap.
 
 Added option `showparentsidsaslist` to `gam show fileinfo` and `gam print filelist` that causes GAM to
 display the parents of a drive file/folder as a list of IDs rather that discrete entities.
