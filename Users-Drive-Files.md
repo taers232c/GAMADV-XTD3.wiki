@@ -837,7 +837,8 @@ The `showparentsidsaslist` option changes the output to be only two columns:
 ```
 The `parents` column indicates the number of parents a file has and the `parentsIds` column is a list of the parent IDs
 separated by `delimiter <Character>`; the default value is `csv_output_field_delimiter` from `gam.cfg`.
-There is no `isRoot` information displayed.
+There is no `isRoot` information displayed. This option allows you to reference all of a files parents with
+`addparents <DriveFolderIDList>` or `removeparents <DriveFolderIDList>` from `<DriveFileUpdateAttribute>`.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
