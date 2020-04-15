@@ -7,6 +7,7 @@
 - [Definitions](#definitions)
 - [Create files](#create-files)
 - [Create folders](#create-folders)
+- [Create shortcuts](#create-shortcuts)
 - [Update files](#update-files)
 - [Download files](#download-files)
 - [Delete files](#delete-files)
@@ -55,12 +56,16 @@
 <MimeTypeShortcut> ::=
         gdoc|gdocument|
         gdrawing|
+        gfile|
         gfolder|gdirectory|
         gform|
         gfusion|
         gmap|
         gpresentation|
         gscript|
+        gsheet|gspreadsheet|
+        gshortcut|
+        g3pshortcut|
         gsite|
         gsheet|gspreadsheet
 
@@ -79,6 +84,9 @@
         (localfile <FileName>)|
         (mimetype <MimeType>)|
         (ocrlanguage <Language>)|
+        (privateproperty <PropertyKey> <PropertyValue>)|
+        (publicproperty <PropertyKey> <PropertyValue>)|
+        (property <PropertyKey> <PropertyValue> [private|public])|
         (restricted|restrict [<Boolean>])|
         (starred|star [<Boolean>])|
         (trashed|trash [<Boolean>])|
@@ -86,29 +94,29 @@
         (viewerscancopycontent [<Boolean>])|
         (writerscanshare|writerscantshare [<Boolean>])
 
+<DriveFileParentAttribute> ::=
+        (parentid <DriveFolderID>)|
+        (parentname <DriveFolderName>)|
+        (anyownerparentname <DriveFolderName>)|
+        (teamdriveparentid <DriveFolderID>)|
+        (teamdriveparent <TeamDriveName>)|
+        (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
+        (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>))|
+        (teamdriveparentid <DriveFolderID>)|(teamdriveparent <TeamDriveName>)|
+        (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
+        (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>)
+
 <DriveFileCreateAttribute> ::=
         <DriveFileAttribute>|
+        <DriveFileParentAttribute>|
         ignoredefaultvisibility|
-        usecontentasindexabletext|
-        ((parentid <DriveFolderID>)|
-         (parentname <DriveFolderName>)|
-         (anyownerparentname <DriveFolderName>)|
-         (teamdriveparentid <DriveFolderID>)|
-         (teamdriveparent <TeamDriveName>)|
-         (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
-         (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>))
+        usecontentasindexabletext
 
 <DriveFileUpdateAttribute> ::=
         <DriveFileAttribute>|
+        <DriveFileParentAttribute>|
         (modifieddate|modifiedtime <Time>)|
         usecontentasindexabletext|
-        ((parentid <DriveFolderID>)|
-         (parentname <DriveFolderName>)|
-         (anyownerparentname <DriveFolderName>)|
-         (teamdriveparentid <DriveFolderID>)|
-         (teamdriveparent <TeamDriveName>)|
-         (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
-         (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>))|
         ((addparents <DriveFolderIDList>)|
          (addparentname <DriveFolderName>)|
          (addanyownerparentname <DriveFolderName>))|
@@ -117,6 +125,39 @@
          (removeanyownerparentname <DriveFolderName>))
 ```
 ```
+<DriveCapabilitiesSubfieldName> ::=
+        canaddchildren|
+        canaddmydriveparent|
+        canchangecopyrequireswriterpermission|
+        canchangeviewerscancopycontent|
+        cancomment|
+        cancopy|
+        candelete|
+        candownload|
+        canedit|
+        canlistchildren|
+        canmodifycontent|
+        canmovechildrenoutofdrive|
+        canmovechildrenoutofteamdrive|
+        canmovechildrenwithindrive|
+        canmovechildrenwithinteamdrive|
+        canmoveitemintoteamdrive|
+        canmoveitemoutofdrive|
+        canmoveitemoutofteamdrive|
+        canmoveitemwithindrive|
+        canmoveitemwithinteamdrive|
+        canmoveteamdriveitem|
+        canreaddrive|
+        canreadrevisions|
+        canreadteamdrive|
+        canremovechildren|
+        canremovemydriveparent|
+        canrename|
+        canshare|
+        cantrash|
+        cantrashchildren|
+        canuntrash
+
 <DriveLabelsSubfieldName> ::=
         labels.modified|        # modifiedByMe
         labels.restricted|      # copyRequiresWriterPermission
@@ -183,6 +224,10 @@
         trashinguser.permissionid|
         trashinguser.photolink|
         trashinguser.picture
+
+<DriveShortcutDetailsSubfieldName> ::=
+        shortcutdetails.targetid|
+        shortcutdetails.targetmimetype
 ```
 ```
 <DriveFieldName> ::=
@@ -193,6 +238,7 @@
         cancomment|
         canreadrevisions|
         capabilities|
+        <DriveCapabilitiesSubfieldName>|
         contenthints|
         copyable|
         copyrequireswriterpermission|
@@ -242,6 +288,8 @@
         sharedwithmedate|sharedwithmetime|
         sharinguser|
         <DriveSharingUserSubfieldName>|
+        shortcutdetails|
+        <DriveShortcutDetailsSubfieldName>|
         size|
         spaces|
         starred|
@@ -305,7 +353,8 @@ specify `basicpermissions` and additional permission fields, e.g., `permissions.
 ```
 ## Create files
 ```
-gam <UserTypeEntity> create|add drivefile [drivefilename <DriveFileName>] <DriveFileCreateAttribute>*
+gam <UserTypeEntity> create|add drivefile [drivefilename <DriveFileName>]
+        <DriveFileCreateAttribute>*
         [csv [todrive <ToDriveAttribute>*]] [returnidonly]
 ```
 You can specify where the new file is to be located:
@@ -354,6 +403,39 @@ This only works if the folder name for the parent is unique. An alternative is t
 ```
 user Fred@yourdomain.com create drivefile drivefilename FooFolder mimetype gfolder parentid <FolderID>
 ```
+
+## Create shortcuts
+```
+gam <UserTypeEntity> create|add drivefileshortcut <DriveFileEntity> [shortcutname <String>]
+        [<DriveFileParentAttribute>]
+        [csv [todrive <ToDriveAttribute>*]] [returnidonly]
+```
+Shortcuts will be created for all files in `<DriveFileEntity>`; if `shortcutname <String>`
+is not specified, the shortcuts will be named `Shortcut to <DriveFileName>` where `<DriveFileName>`
+is the name of each file referenced in `<DriveFileEntity>`.
+
+You can specify where the new shortcut is to be located:
+* `parentid <DriveFolderID>` - Folder ID.
+* `parentname <DriveFolderName>` - Folder name; the folder must be owned by `<UserTypeEntity>`.
+* `anyownerparentname <DriveFolderName>` - Folder name; the folder can be owned by any user, `<UserTypeEntity>` must be able to write to the folder.
+* `teamdriveparentid <DriveFolderID>` - Team Drive folder ID; when used alone, this indicates a specfic Team Drive folder.
+* `teamdriveparent <TeamDriveName>` - Team Drive name; when used alone, this indicates the root level of the Team Drive.
+* `teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>` - A Team Drive ID and a folder name  on that Team Drive.
+* `teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>` - A Team Drive name and a folder name on that Team Drive.
+* If none of the parent options are specified, the parent folder is the root folder.
+
+By default, the user, shortcut name(ID) and file name(ID) are displayed on stdout.
+* `csv [todrive <ToDriveAttribute>*]` - Write user, shortcut name, shortcut ID, file name and file ID values to a CSV file.
+* `returnidonly` - Display just the shortcut ID of the created shortcut as output
+
+To retrieve the shortcut ID with `returnidonly`:
+```
+Linux/MacOS
+fileId=`gam user user@domain.com create drivefileshortcut ...`
+Windows PowerShell
+$fileId = & gam user user@domain.com create drivefileshortcut ...
+```
+The shortcut ID will only be valid when the return code of the command is 0; program accordingly.
 
 ## Update files
 ```
@@ -482,13 +564,28 @@ Display file details.
 ```
 gam <UserTypeEntity> show fileinfo <DriveFileEntity>
         [filepath] [allfields|<DriveFieldName>*] [showdrivename]
-        (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])* [showparentsidsaslist]
 ```
 When `allfields` is specified (or no fields are specified), use `showdrivename` to display Shared(Team) Drive names.
 An additional API call is required to get each Shared(Team) Drive name; the names are cached so there is only one additional
 API call per Shared(Team) Drive.
 
-Display file paths.
+By default, when file parents are displayed, they are displayed in this form:
+```
+  parents:
+    id: <DriveFileID>
+      isRoot: <Boolean>
+    id: <DriveFileID>
+      isRoot: <Boolean>
+    ...
+``
+The `showparentsidsaslist` option changes the output to this form:
+```
+  parentsIds: <DriveFileID> <DriveFileID> ...
+```
+There is no `isRoot` information displayed.
+
+## Display file paths.
 ```
 gam <UserTypeEntity> show filepath <DriveFileEntity>
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
@@ -653,15 +750,15 @@ Display a list of file/folder details in CSV format.
 ```
 gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         [corpora <CorporaAttribute>] [anyowner|(showownedby any|me|others)]
-        [((query <QueryDriveFile>)|(fullquery <QueryDriveFile>)|<DriveFileQueryShortcut>)|
+        [((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>) |
           (select <DriveFileEntityListTree> [selectsubquery <QueryDriveFile>]
            [norecursion|(depth <Number>)] [showparent])]
-        (querytime.* <Time>)* [maxfiles <Integer>] [nodataheaders <String>]
+        (querytime.* <Time>)* [maxfiles <Integer>] [countsonly] [nodataheaders <String>]
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
         [filenamematchpattern <RegularExpression>]
         <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
-        [filepath|fullpath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)] [showdrivename]
-        (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>]
+        [filepath|fullpath] [buildtree] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)] [showdrivename]
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>] [showparentsidsaslist]
         [formatjson] [quotechar <Character>]
 ```
 * `corpora alldrives|allteamdrives` - Lists files on Team Drives and files owned by or shared to the user.
@@ -723,11 +820,24 @@ By default, only the fields `id` and `webViewLink` are displayed.
 * `<DriveFieldName>*` - Select individual fields for display
 * `fields <DriveFieldNameList>` - Select a list of fields for display
 * `orderby <DriveFileOrderByFieldName> [ascending|descending])*` - Select the order in which the files are displayed
-* `delimiter <Character>` - Specifiy the character to separate items in the fields: `permissionIds, spaces`
+* `delimiter <Character>` - Specifiy the `<Character>` to separate items in the fields: `parentsIds, permissionIds, spaces`; the default value is `csv_output_field_delimiter` from `gam.cfg`.
 
 When `allfields` is specified, use `showdrivename` to display Shared(Team) Drive names.
 An additional API call is required to get each Shared(Team) Drive name; the names are cached so there is only one additional
 API call per Shared(Team) Drive.
+
+By default, when file parents are displayed, the columns displayed are:
+```
+...,parents,parents.0.id`,parents.0.isRoot,parents.1.id,parents.1.isRoot,...
+The `parents` column indicates the number of parents a file has and there are discrete entries for each parent.
+
+The `showparentsidsaslist` option changes the output to be only two columns:
+```
+''',parents,parentsIds,...
+```
+The `parents` column indicates the number of parents a file has and the `parentsIds` column is a list of the parent IDs
+separated by `delimiter <Character>`; the default value is `csv_output_field_delimiter` from `gam.cfg`.
+There is no `isRoot` information displayed.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.

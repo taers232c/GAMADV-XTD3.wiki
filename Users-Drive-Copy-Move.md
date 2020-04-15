@@ -21,26 +21,23 @@
 <UniqueID> ::= uid:<String>
 <UserItem> ::= <EmailAddress>|<UniqueID>|<String>
 
+<DriveFileParentAttribute> ::=
+        (parentid <DriveFolderID>)|
+        (parentname <DriveFolderName>)|
+        (anyownerparentname <DriveFolderName>)|
+        (teamdriveparentid <DriveFolderID>)|
+        (teamdriveparent <TeamDriveName>)|
+        (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
+        (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>))|
+        (teamdriveparentid <DriveFolderID>)|(teamdriveparent <TeamDriveName>)|
+        (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
+        (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>)
+
 <DriveFileCopyAttribute> ::=
+        <DriveFileParentAttribute>|
         ignoredefaultvisibility|
         (modifieddate|modifiedtime <Time>)|
-        (mimetype <MimeType>)|
-        ((parentid <DriveFolderID>)|
-         (parentname <DriveFolderName>)|
-         (anyownerparentname <DriveFolderName>)|
-         (teamdriveparentid <DriveFolderID>)|
-         (teamdriveparent <TeamDriveName>)|
-         (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
-         (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>))
-
-<DriveFileMoveAttribute> ::=
-        ((parentid <DriveFolderID>)|
-         (parentname <DriveFolderName>)|
-         (anyownerparentname <DriveFolderName>)|
-         (teamdriveparentid <DriveFolderID>)|
-         (teamdriveparent <TeamDriveName>)|
-         (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
-         (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>))
+        (mimetype <MimeType>)
 ```
 ## Copy files and folders
 ```
@@ -143,7 +140,7 @@ Use the `summary` option to get a two-line summary of the actions performed.
 ```
 gam <UserTypeEntity> move drivefile <DriveFileEntity> [newfilename <DriveFileName>]
         [summary [<Boolean>]]
-        <DriveFileMoveAttribute>* [mergewithparent|mergewithparentretain [<Boolean>]]
+        <DriveFileParentAttribute>* [mergewithparent|mergewithparentretain [<Boolean>]]
         [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
         [duplicatefolders merge|duplicatename|uniquename|skip]
         [copytopfileparents none|all] [copytopfolderparents none|all]
