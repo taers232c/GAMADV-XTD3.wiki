@@ -88,7 +88,7 @@ Display customer usage data over a date range.
 ```
 gam report usage customer [todrive <ToDriveAttribute>*]
         [startdate <Date>] [enddate <Date>] [range <Date> <Date>]
-	[skipdates <Date>(,<Date>)*] [skipdaysofweek <DayOfWeek>(,<DayOfWeek>)*]
+	[skipdates <Date>[:<Date>](,<Date>[:<Date>])*] [skipdaysofweek <DayOfWeek>(,<DayOfWeek>)*]
 	[fields|parameters <String>]
 ```
 The default `enddate` is today; the default `startdate` is 30 days prior to the `enddate`.
@@ -186,10 +186,10 @@ Display customer usage data over a date range.
 gam report usage user [todrive]
 	[<UserTypeItem>)|(orgunit|org|ou <OrgUnitPath>)]
         [startdate <Date>] [enddate <Date>] [range <Date> <Date>]
-	[skipdates <Date>(,<Date>)*] [skipdaysofweek <DayOfWeek>(,<DayOfWeek>)*]
+	[skipdates <Date>[:<Date>](,<Date>[:<Date>])*] [skipdaysofweek <DayOfWeek>(,<DayOfWeek>)*]
 	[fields|parameters <String>]
 ```
-The default `startdate` is 31 days prior to today; the default `enddate` is today.
+The default `startdate` is 30 days prior to today; the default `enddate` is today.
 
 ## User reports
 User reports are generaly available up to 14 days before the current date.
