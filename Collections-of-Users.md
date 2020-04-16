@@ -43,7 +43,7 @@
 <UserGoogleSheet> ::=
         <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<TeamDriveEntity> <TeamDriveFileNameEntity>) <SheetEntity>
 
-gdoc <UserGoogleDoc>` and `gsheet <UserGoogleSheet>
+gdoc <UserGoogleDoc> and gsheet <UserGoogleSheet>
 
 <UserTypeEntity> ::=
         (all users|users_ns|users_susp|users_ns_susp)|
