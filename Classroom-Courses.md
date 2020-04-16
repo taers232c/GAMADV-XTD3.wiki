@@ -497,6 +497,8 @@ By default, all course submission fields are displayed; use the following option
 * `fields <CourseSubmissionFieldNameList>` - Select specific fields to display.
 
 By default, only the numeric userId is displayed; use the `showuserprofile` option to get the user email address and name.
+You can only get profile information if the scope `https://www.googleapis.com/auth/classroom.profile.emails` is enabled
+for service account access; verify with `gam <UserTypeEntity> update serviceaccount`.
 
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
