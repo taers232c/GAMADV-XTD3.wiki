@@ -578,7 +578,7 @@ By default, when file parents are displayed, they are displayed in this form:
     id: <DriveFileID>
       isRoot: <Boolean>
     ...
-``
+```
 The `showparentsidsaslist` option changes the output to this form:
 ```
   parentsIds: <DriveFileID> <DriveFileID> ...
