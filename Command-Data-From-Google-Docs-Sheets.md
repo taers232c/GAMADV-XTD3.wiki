@@ -1,9 +1,12 @@
 # Command data from Google Docs/Sheets
 - [Introduction](#introduction)
 - [Definitions](#definitions)
-- [User selection](#user-selection)
-- [File selection](#file-selection)
-- [Sheet selection](#sheet-selection)
+- [Required information](#required informantio)
+  - [User selection](#user-selection)
+  - [File selection](#file-selection)
+  - [Sheet selection](#sheet-selection)
+- [Get data from a Google Doc](#get-data-from-a-google-doc)
+- [Get data from a Google Sheet](#get-data-from-a-google-sheet)
 
 ## Introduction
 Gam can read command data from a Google Doc or a Google Sheet in addition to local text and CSV files.
@@ -46,6 +49,7 @@ Gam can read command data from a Google Doc or a Google Sheet in addition to loc
         <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<TeamDriveEntity> <TeamDriveFileNameEntity>) <SheetEntity>
 ```
 
+## Required information
 ## User selection
 To read data from a Google Doc or Google Sheet you need the email address of a user with at least read access to the document.
 
@@ -61,3 +65,18 @@ If a Shared Drive name is specified, it must resolve to a single Shared Drive ID
 
 ## Sheet selection
 You select a sheet with its ID or name; it is verified to exist within the Google Sheet.
+
+## Get data from a Google Doc
+To read data from a Google Doc, you need a user and a file.
+The Google Doc is assumed to have a single column of data with no header row.
+```
+gdoc <UserGoogleDoc>
+```
+
+## Get data from a Google Sheet
+To read data from a Google Sheet, you need a user, a file and a sheet. The Google Sheet will
+typically have a header row, but if not you can specify the names of the columns.
+```
+gsheet <UserGoogleSheet>
+gsheet(:<FieldName>)+ <UserGoogleSheet>
+```
