@@ -10,6 +10,12 @@
 
 ## Introduction
 Gam can read command data from a Google Doc or a Google Sheet in addition to local text and CSV files.
+The data is used to specify collections of data.
+* [Collections of ChromeOS Devices](Collections-of-ChromeOS-Devices)
+* [Collections of Items](Collections-of-Items)
+* [Collections of Users](Collections-of-Users)
+* [Drive File Selection](Drive-File-Selection)
+
 
 ## Definitions
 ```
