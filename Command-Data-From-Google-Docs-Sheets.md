@@ -1,7 +1,7 @@
 # Command data from Google Docs/Sheets
 - [Introduction](#introduction)
 - [Definitions](#definitions)
-- [Required information](#required information)
+- [Required information](#required-information)
   - [User selection](#user-selection)
   - [File selection](#file-selection)
   - [Sheet selection](#sheet-selection)
