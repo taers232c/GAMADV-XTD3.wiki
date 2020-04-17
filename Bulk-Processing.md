@@ -58,11 +58,15 @@ gam redirect stdout ./NewStudents.out redirect stderr ./NewStudents.err tbatch N
 ```
 ## CSV files
 ```
-gam csv <FileName>|-|(gsheet <UserGoogleSheet>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
-        (matchfield|skipfield <FieldName> <RegularExpression>)* [showcmds [<Boolean>]] gam <GAMArgumentList>
+gam csv <FileName>|-|(gsheet <UserGoogleSheet>) [charset <Charset>]
+        [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
+        (matchfield|skipfield <FieldName> <RegularExpression>)* [showcmds [<Boolean>]]
+        gam <GAMArgumentList>
 
-gam loop <FileName>|-|(gsheet <UserGoogleSheet>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
-        (matchfield|skipfield <FieldName> <RegularExpression>)* gam <GAMArgumentList>
+gam loop <FileName>|-|(gsheet <UserGoogleSheet>) [charset <Charset>]
+        [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
+        (matchfield|skipfield <FieldName> <RegularExpression>)*
+        gam <GAMArgumentList>
 ```
 * `gam csv` - Use parallel processing
 * `gam loop` - Use serial processing

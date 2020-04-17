@@ -21,8 +21,8 @@ Notes and Information
 * [GAM Return Codes](GAM-Return-Codes)
 
 Command Processing
-* [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
 * [Bulk Processing](Bulk-Processing)
+* [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
 * [CSV Print Filtering](CSV-Print-Filtering)
 * [Meta Commands and File Redirection](Meta-Commands-and-File-Redirection)
 * [Permission matches](Permission-Matches)
