@@ -109,12 +109,26 @@ gam <UserTypeEntity> create teamdrive <Name>
          ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
         (<TeamDriveRestrictionsSubfieldName> <Boolean>)*
         [hide <Boolean>]
+        [csv [todrive <ToDriveAttribute>*]] [returnidonly]
 ```
 * `themeid` - a Team Drive themeId obtained from `show teamdrivethemes`
 * `customtheme` - set the backgroundImageFile property described here:  https://developers.google.com/drive/v3/reference/teamdrives
 * `color` - set the Team Drive color
 * `<TeamDriveRestrictionsSubfieldName> <Boolean>` - Set Team Drive Restrictions
 * `hide <Boolean>` - Set Team Drive visibility
+
+By default, the user and Team Drive id values are displayed on stdout.
+* `csv [todrive <ToDriveAttribute>*]` - Write user, Team Drive name and ID values to a CSV file.
+* `returnidonly` - Display just the ID of the created Team Drive as output
+When either of these options is chosen, no infomation about Team Drive restrictions or hiding will be displayed.
+
+To retrieve the Team Drive ID with `returnidonly`:
+```
+Linux/MacOS
+teamDriveId=`gam user user@domain.com create teamdrive ... returnidonly`
+Windows PowerShell
+$teamDriveId = & gam user user@domain.com create teamdrive ... returnidonly`
+```
 
 ## Update Team Drive settings
 
