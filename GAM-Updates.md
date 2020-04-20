@@ -7,6 +7,18 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.03.08
+
+Enhanced error handling in `gam update|delete smime` when invalid data is entered.
+
+Enhanced `gam print|show smimes` to allow more selection options as to which S/MIME configurations to display.
+```
+gam <UserTypeEntity> show smimes
+        [primary|default|(sendas|sendasemail <EmailAddress>)]
+gam <UserTypeEntity> print smimes [todrive <ToDriveAttribute>*]
+        [primary|default|(sendas|sendasemail <EmailAddress>)]
+```
+
 ### 5.03.07
 
 Updated `gam update verify` to avoid getting: `ERROR: A failure in the SSL library occurred (_ssl.c:1108)`

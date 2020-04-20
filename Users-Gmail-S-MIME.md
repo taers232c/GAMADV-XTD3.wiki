@@ -2,8 +2,10 @@
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
-- [Manage Gmail S/MIME](#manage-gmail-smime)
-- [Display Gmail S/MIME](#display-gmail-smime)
+- [Create Gmail S/MIME configuration](#create-gmail-smime configuration)
+- [Update Gmail S/MIME configuration](#update-gmail-smime configuration)
+- [Delete Gmail S/MIME configuration](#delete-gmail-smime configuration)
+- [Display Gmail S/MIME configurations](#display-gmail-smime-configurations)
 
 ## API documentation
 * https://developers.google.com/gmail/api/v1/reference/users/settings/sendAs/smimeInfo
@@ -16,17 +18,51 @@
 <Password> ::= <String>
 <S/MIMEID> ::= <String>
 ```
-## Manage Gmail S/MIME
+## Create Gmail S/MIME configuration
+Create an S/MIME configuration for a sendas address of a user.
 ```
-gam <UserTypeEntity> add smime file <FileName> [password <Password>]
+gam <UserTypeEntity> create|add smime file <FileName> [password <Password>]
         [sendas|sendasemail <EmailAddress>] [default]
-gam <UserTypeEntity> update smime [id <S/MIMEID>]
-        [sendas|sendasemail <EmailAddress>] [default]
-gam <UserTypeEntity> delete smime [id <S/MIMEID>]
-        [sendas|sendasemail <EmailAddress>]
 ```
-## Display Gmail S/MIME
+If `sendas|sendasemail <EmailAddress>` is not specified, the user's primary email address is used as the sendas address.
+
+Use `default` to indicate that this configuration is the default for the sendas address.
+
+## Update Gmail S/MIME configuration
+Update an S/MIME configuration to be the default for a sendas address of a user.
 ```
-gam <UserTypeEntity> show smimes [primaryonly]
-gam <UserTypeEntity> print smimes [todrive <ToDriveAttribute>*] [primaryonly]
+gam <UserTypeEntity> update smime default
+        [id <S/MIMEID>] [sendas|sendasemail <EmailAddress>]
 ```
+If `sendas|sendasemail <EmailAddress>` is not specified, the user's primary email address is used as the sendas address.
+
+If `id <S/MIMEID>` is specified, that configuration is updated. Otherwise, the configurations for the sendas address are obtained
+and if there is only one, it is made the default. If there are none or more than one configurations, a warning is issued.
+
+## Delete Gmail S/MIME configuration
+Delete an S/MIME configuration from a sendas address of a user.
+```
+gam <UserTypeEntity> delete smime
+        [id <S/MIMEID>] [sendas|sendasemail <EmailAddress>]
+```
+If `sendas|sendasemail <EmailAddress>` is not specified, the user's primary email address is used as the sendas address.
+
+If `id <S/MIMEID>` is specified, that configuration is deleted. Otherwise, the configurations for the sendas address are obtained
+and if there is only one, it is deleted. If there are none or more than one configurations, a warning is issued.
+
+## Display Gmail S/MIME configurations
+```
+gam <UserTypeEntity> show smimes
+        [primary|default|(sendas|sendasemail <EmailAddress>)]
+```
+Gam displays the information as an indented list of keys and values.
+```
+gam <UserTypeEntity> print smimes [todrive <ToDriveAttribute>*]
+        [primary|default|(sendas|sendasemail <EmailAddress>)]
+```
+Gam displays the information in CSV form.
+
+By default, the S/MIME configurations for all of the user's sendas addresses  are displayed.
+* `primary` - Display the  configuration for the user's primary email address
+* `default` - Display the configuration for the user's default email address
+* `sendas|sendasemail <EmailAddress>` - Display the configuration for the specific sendas address
