@@ -2,9 +2,9 @@
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
-- [Create Gmail S/MIME configuration](#create-gmail-smime configuration)
-- [Update Gmail S/MIME configuration](#update-gmail-smime configuration)
-- [Delete Gmail S/MIME configuration](#delete-gmail-smime configuration)
+- [Create Gmail S/MIME configuration](#create-gmail-smime-configuration)
+- [Update Gmail S/MIME configuration](#update-gmail-smime-configuration)
+- [Delete Gmail S/MIME configuration](#delete-gmail-smime-configuration)
 - [Display Gmail S/MIME configurations](#display-gmail-smime-configurations)
 
 ## API documentation
