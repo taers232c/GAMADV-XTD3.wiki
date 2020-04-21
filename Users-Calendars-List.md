@@ -2,7 +2,7 @@
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
-- [Calendar color](#calendar-color)
+- [Calendar colors](#calendar-colors)
 - [Calendar selection](#calendar-selection)
 - [Manage calendar lists](#manage-calendar-lists)
 - [Display calendar lists](#display-calendar-lists)
