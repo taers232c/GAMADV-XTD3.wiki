@@ -2,6 +2,7 @@
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
+- [Calendar color](#calendar-color)
 - [Calendar selection](#calendar-selection)
 - [Manage calendar lists](#manage-calendar-lists)
 - [Display calendar lists](#display-calendar-lists)
@@ -77,6 +78,15 @@
         (selected <Boolean>)|
         (summary <String>)
 ```
+## Calendar colors
+The color grid presented in calendar.google.com and `<CalendarColorIndex>` are releated like this:
+```
+21  4 11  8 16 23
+22  5 10  7 17  1
+ 3  6  9 14 18 19
+ 2 12 13 15 24 20
+```
+
 ## Calendar selection
 
 * `allcalendars` - All calendars in a user's calendar list
