@@ -79,7 +79,7 @@
         (summary <String>)
 ```
 ## Calendar colors
-The color grid presented in calendar.google.com and `<CalendarColorIndex>` are releated like this:
+The color grid presented in calendar.google.com and `<CalendarColorIndex>` are related like this:
 ```
 21  4 11  8 16 23
 22  5 10  7 17  1
