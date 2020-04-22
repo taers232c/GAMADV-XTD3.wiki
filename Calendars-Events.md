@@ -3,6 +3,7 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
+- [Event colors](#event-colors)
 - [Event selection](#event-selection)
 - [Add and import calendar events](#add-and-import-calendar-events)
   - [Add calendar attendees](#add-calendar-attendees)
@@ -151,6 +152,9 @@
         (<EventSelectProperty>+ <EventMatchProperty>*)
 
 <EventColorIndex> ::= <Number in range 1-11>
+<EventColorName> ::=
+        banana|basil|blueberry|flamingo|graphite|grape|
+        lavender|peacock|sage|tangerine|tomato
 <PropertyKey> ::= <String>
 <PropertyValue> ::= <String>
 <TimeZone> ::= <String>
@@ -162,7 +166,8 @@
         (attendee <EmailAddress>)|
         (attendeestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>)|
         available|
-        (colorindex|colorid <EventColorIndex>))|
+	(color <EventColorName>)|
+        (colorindex|colorid <EventColorIndex>)|
         (description <String>)|
         (end|endtime (allday <Date>)|<Time>)|
         (guestscaninviteothers <Boolean>)|
@@ -231,6 +236,17 @@ The following attributes are equivalent:
         (orderby starttime|updated)|
         (timezone <TimeZone>)
 ```
+## Event colors
+The event color grid presented in calendar.google.com and `<EventColorIndex>` are related like this:
+```
+11:tomato 4:flamingo
+6:tangerine 5:banana
+2:sage 10:basil
+7:peacock 9:blueberry
+1:lavender 3:grape
+8:graphite
+```
+
 ## Event selection
 These are the possible values for `<EventEntity>`; you either specify event IDs or properties used to select events.
 If none of the following options are selected, all events are selected.

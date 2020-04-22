@@ -66,6 +66,11 @@
         <CalendarSelectProperty>*
 
 <CalendarColorIndex> ::= <Number in range 1-24>
+<CalendarColorName> ::=
+        amethyst|avocado|banana|basil|birch|bluberry|
+        cherryblossom|citron|cobalt|cocoa|eucalyptus|flamingo|
+        grape|graphite|lavender|mango|peacock|pistachio|
+        pumpkin|radicchio|sage|tangerine|tomato|wisteria|
 
 <CalendarAttribute> ::=
         (backgroundcolor <ColorValue>)|
@@ -79,12 +84,12 @@
         (summary <String>)
 ```
 ## Calendar colors
-The color grid presented in calendar.google.com and `<CalendarColorIndex>` are related like this:
+The calendar color grid presented in calendar.google.com and `<CalendarColorIndex>` are related like this:
 ```
-21  4 11  8 16 23
-22  5 10  7 17  1
- 3  6  9 14 18 19
- 2 12 13 15 24 20
+21:radicchio 4:tangerine 11:citron 8:basil 16:blueberry 23:grape
+22:cherryblossom 5:pumpkin 10:avacado 7:eucalyptus 17:lavender 1:cocoa
+3:tomato 6:mango 9:pistachio 14:peacock 18:wisteria 19:graphite
+2:flamingo 12:banana 13:sage 15:cobalt 24:amethyst 20:birch
 ```
 
 ## Calendar selection

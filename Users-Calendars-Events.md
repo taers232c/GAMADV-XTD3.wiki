@@ -3,6 +3,7 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
+- [Event colors](#event-colors)
 - [Calendar selection](#calendar-selection)
 - [Event selection](#event-selection)
 - [Add and import calendar events](#add-and-import-calendar-events)
@@ -192,6 +193,9 @@
         (<EventSelectProperty>* <EventMatchProperty>*)
 
 <EventColorIndex> ::= <Number in range 1-11>
+<EventColorName> ::=
+        banana|basil|blueberry|flamingo|graphite|grape|
+        lavender|peacock|sage|tangerine|tomato
 <PropertyKey> ::= <String>
 <PropertyValue> ::= <String>
 <TimeZone> ::= <String>
@@ -202,7 +206,8 @@
         (attendee <EmailAddress>)|
         (attendeestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>)|
         available|
-        (colorindex|colorid <EventColorIndex>))|
+	(color <EventColorName>)|
+        (colorindex|colorid <EventColorIndex>)|
         (description <String>)|
         (end|endtime (allday <Date>)|<Time>)|
         (guestscaninviteothers <Boolean>)|
@@ -271,6 +276,17 @@ The following attributes are equivalent:
         (orderby starttime|updated)|
         (timezone <TimeZone>)
 ```
+## Event colors
+The event color grid presented in calendar.google.com and `<EventColorIndex>` are related like this:
+```
+11:tomato 4:flamingo
+6:tangerine 5:banana
+2:sage 10:basil
+7:peacock 9:blueberry
+1:lavender 3:grape
+8:graphite
+```
+
 ## Calendar selection
 These are the possible values for `<UserCalendarEntity>`.
 * `allcalendars` - All calendars in a user's calendar list
