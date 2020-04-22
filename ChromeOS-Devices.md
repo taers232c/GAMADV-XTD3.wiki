@@ -163,10 +163,10 @@ when `<CrOSAction>` is `deprovision_same_model_replace`, `deprovision_different_
 ## Display ChromeOS devices
 
 ```shell
-gam info cros <CrOSEntity> [guessaue] [nolists] [listlimit <Number>] [start <Date>] [end <Date>]
+gam info cros <CrOSEntity> [nolists] [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
         [downloadfile latest|<Time>] [targetfolder <FilePath>] [formatjson]
-gam <CrOSTypeEntity> info [guessaue] [nolists] [listlimit <Number>] [start <Date>] [end <Date>]
+gam <CrOSTypeEntity> info [nolists] [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
         [downloadfile latest|<Time>] [targetfolder <FilePath>] [formatjson]
 ```
@@ -241,7 +241,7 @@ gam <CrOSTypeEntity> print cros
 ```shell
 gam print cros [todrive <ToDriveAttribute>*]
         [(query <QueryCrOS>)|(queries <QueryCrOSList>)] [limittoou <OrgUnitItem>]
-        (querytime.* <Time>)* [guessaue]
+        (querytime.* <Time>)*
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [nolists|(<CrOSListFieldName>* [onerow]) [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
@@ -261,14 +261,12 @@ The characters following `querytime` can be any combination of lowercase letters
 
 ```shell
 gam print cros [todrive <ToDriveAttribute>*] select <CrOSTypeEntity>
-        [guessaue]
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [nolists|(<CrOSListFieldName>* [onerow]) [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
         [sortheaders] [formatjson] [quotechar <Character>]
 
 gam <CrOSTypeEntity> print cros [todrive <ToDriveAttribute>*]
-        [guessaue]
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [nolists|(<CrOSListFieldName>* [onerow])] [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
@@ -286,11 +284,6 @@ that repeat with multiple subvalues each, yielding a large number of columns tha
 - `onerow` - Output all of the `<CrOSListFieldName>` on a single row
 - `listlimit <Number>` - Limits the number of repetitions to `<Number>`; if not specified or `<Number>` equals zero, there is no limit.
 - `start <Date>` and `end <Date>` - Constrain activeTimeRanges, cpuStatusReports, deviceFiles and systemRamFreeReports to fall within the specified `<Dates>`. If a `<Date>` isn't specified, there is no filtering in that range.
-
-- `guessaue` - Output columns `guessedAUEDate` and `guessedAUEModel` that indicate the Auto Update Expiration information for the device. You should compare `model` and `guessedAUEModel` to verify that the proper date has been
-determined.
-  - See: [https://support.google.com/chrome/a/answer/6220366](https://support.google.com/chrome/a/answer/6220366)
-  - Google recently (2019-08) added a field, `autoUpdateExpiration`, that shows the Auto Update Expiration date.
 
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format:
 
