@@ -379,19 +379,19 @@ To search within a specific field only (for example, to search for a specific us
 
 To run an operator query, follow these guidelines for each field:
 
-Serial Number:
+### Serial Number
 Enter `id:` as the operator. For example, if you are searching for the serial number 12345abcdefg, enter the following:
 
 `gam print cros query "id:12345abcdefg"`
 
 Partial serial number searches are supported, as long as you enter at least three characters in the serial number.
 
-Status:
+### Status
 To view all provisioned or deprovisioned devices, select the status from the left drop-down, and all of the devices that fit this criterion will appear in the view. Alternatively, you can do the following searches from the All devices view:
 
 `gam print cros query "status:[provisioned|disable|deprovisioned]"`
 
-User:
+### User
 Enter user: as the operator. For example, to match the name Joe, but not Joey, enter the following:
 
 `gam print cros query "user:joe"`
@@ -400,7 +400,7 @@ To match the name Tom Sawyer or A. Tom Sawyer, but not Tom A. Sawyer, enter with
 
 `gam print cros query "user:'tom sawyer'"`
 
-Location
+### Location
 Enter location: as the operator. For example, to match Seattle, enter the following:
 
 `gam print cros query "location:seattle"`
@@ -410,7 +410,7 @@ Enter note: as the operator. For example, to match loaned from John, enter the f
 
 `gam print cros query "note:'loaned from john'"`
 
-Register
+### Register
 This field is not displayed on the Chrome OS settings page. However, you can search for devices that were registered on a given date, or within a given time range.
 
 Enter register: as the operator, and enter a date and time (or time range) as the argument. For example, to search for all devices registered on March 23, 2013, enter the following:
@@ -419,27 +419,30 @@ Enter register: as the operator, and enter a date and time (or time range) as th
 
 For additional examples using dates, times, and ranges, see "Format for date and time searches" below.
 
-Last Sync
-Enter sync: as the operator and a date or time range as the argument. For example, to search for all devices that were last synced with policy settings on October 12, 2013, enter the following:
+### Last Sync
+Enter sync: as the operator and a date or time range as the argument. For example, to search for all devices that were last synced with policy settings on April 15, 2020, enter the following:
 
 `gam print cros query "sync:2013-10-12"`
 
 For additional examples using dates, times, and ranges, see "Format for date and time searches" below.
 
-Asset ID
-
+### Asset ID
 Enter asset_id: as the operator. For example, to match the partial Asset ID 1234, enter the following:
 
 `gam print cros query "asset_id:1234"`
 
-WiFi MAC Address
+### Format for date and time searches
+* `YYYY-MM-DD` - A single date
+* `YYYY-MM-DD..YYYY-MM-DD` - A date range
+* `..YYYY-MM-DD` - All dates on or before a date
+* `YYYY-MM-DD..` - All dates on or after a date
 
+### WiFi MAC Address
 Enter wifi_mac: as the operator. Address should be entered without spaces or colons. Partial address matching is not supported. Be aware that multiple devices may report the same address to the Admin console, and more than one result may be returned. For example, to search for the device(s) with WiFi MAC 6C:29:95:72:4C:50, enter the following:
 
 `gam print cros query "wifi_mac:6c2995724c50"`
 
-Ethernet MAC Address
-
+### Ethernet MAC Address
 Enter ethernet_mac: as the operator. Address should be entered without spaces or colons. Partial address matching is not supported. Be aware that multiple devices may report the same address to the Admin console, and more than one result may be returned. For example, to search for the device(s) with ethernet MAC E8:EA:6A:15:79:81, enter the following:
 
 `gam print cros query "ethernet_mac:e8ea6a157981"`
