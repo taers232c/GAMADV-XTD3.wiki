@@ -413,29 +413,29 @@ Enter note: as the operator. For example, to match loaned from John, enter the f
 ### Register
 This field is not displayed on the Chrome OS settings page. However, you can search for devices that were registered on a given date, or within a given time range.
 
-Enter register: as the operator, and enter a date and time (or time range) as the argument. For example, to search for all devices registered on March 23, 2013, enter the following:
+Enter register: as the operator, and enter a date and time (or time range) as the argument. For example, to search for all devices registered on April 15, 2020, enter the following:
 
-`gam print cros query "register:2013-03-23"`
+`gam print cros query "register:2020-04-15"`
 
-For additional examples using dates, times, and ranges, see "Format for date and time searches" below.
+For additional examples using dates, times, and ranges, see "Format for date searches" below.
 
 ### Last Sync
 Enter sync: as the operator and a date or time range as the argument. For example, to search for all devices that were last synced with policy settings on April 15, 2020, enter the following:
 
-`gam print cros query "sync:2013-10-12"`
+`gam print cros query "sync:2020-04-15"`
 
-For additional examples using dates, times, and ranges, see "Format for date and time searches" below.
+For additional examples using dates, times, and ranges, see "Format for date searches" below.
+
+### Format for date searches
+* `YYYY-MM-DD` - A single date
+* `YYYY-MM-DD..YYYY-MM-DD` - A date range
+* `..YYYY-MM-DD` - All dates on or before a date
+* `YYYY-MM-DD..` - All dates on or after a date
 
 ### Asset ID
 Enter asset_id: as the operator. For example, to match the partial Asset ID 1234, enter the following:
 
 `gam print cros query "asset_id:1234"`
-
-### Format for date and time searches
-* `YYYY-MM-DD` - A single date
-* `YYYY-MM-DD..YYYY-MM-DD` - A date range
-* `..YYYY-MM-DD` - All dates on or before a date
-* `YYYY-MM-DD..` - All dates on or after a date
 
 ### WiFi MAC Address
 Enter wifi_mac: as the operator. Address should be entered without spaces or colons. Partial address matching is not supported. Be aware that multiple devices may report the same address to the Admin console, and more than one result may be returned. For example, to search for the device(s) with WiFi MAC 6C:29:95:72:4C:50, enter the following:
