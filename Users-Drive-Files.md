@@ -811,7 +811,7 @@ Use [Permission matches](#permission-matches) to limit the display to files with
 If no query or select is performed, use these options to get file path information:
 * `filepath|fullpath` - For files and folders, display the full path(s) to them starting at the root (My Drive)
 
-when used with `filepath` or `fullpath`, `showdepth` will display a `depth` column.
+When used with `filepath` or `fullpath`, `showdepth` will display a `depth` column.
 Files/folders directly in `My Drive` are at depth 0, the depth increases by 1
 for each containing folder. For files with multiple parents, the maximum depth is displayed.
 
