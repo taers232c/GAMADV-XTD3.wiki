@@ -18,7 +18,7 @@
 <Charset> ::= ascii|latin1|mbcs|utf-8|utf-8-sig|utf-16|<String>
 <CalendarColorIndex> ::= <Number in range 1-24>
 <CalendarColorName> ::=
-        amethyst|avocado|banana|basil|birch|bluberry|
+        amethyst|avocado|banana|basil|birch|blueberry|
         cherryblossom|citron|cobalt|cocoa|eucalyptus|flamingo|
         grape|graphite|lavender|mango|peacock|pistachio|
         pumpkin|radicchio|sage|tangerine|tomato|wisteria|

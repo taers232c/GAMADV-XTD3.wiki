@@ -20,7 +20,7 @@ Upgraded to OpenSSL 1.1.1g.
 Added attributes to allow specifying calandar and event colors by name.
 ```
 <CalendarColorName> ::=
-        amethyst|avocado|banana|basil|birch|bluberry|
+        amethyst|avocado|banana|basil|birch|blueberry|
         cherryblossom|citron|cobalt|cocoa|eucalyptus|flamingo|
         grape|graphite|lavender|mango|peacock|pistachio|
         pumpkin|radicchio|sage|tangerine|tomato|wisteria|
