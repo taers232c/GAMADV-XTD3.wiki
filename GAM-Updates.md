@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.03.12
+
+Added additional error handling when accessing courses.
+
 ### 5.03.11
 
 Upgraded to googleapiclient 1.8.2.
