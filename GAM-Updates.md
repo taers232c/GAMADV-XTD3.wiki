@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.03.11
+
+Upgraded to googleapiclient 1.8.2.
+
 ### 5.03.10
 
 Added option `showdepth` to `gam print filelist`. When used with `filepath` or `fullpath`, GAM
@@ -16,6 +20,7 @@ for each containing folder. For files with multiple parents, the maximum depth i
 ### 5.03.09
 
 Upgraded to OpenSSL 1.1.1g.
+Upgraded to google-auth 1.14.1.
 
 Added attributes to allow specifying calandar and event colors by name.
 ```
