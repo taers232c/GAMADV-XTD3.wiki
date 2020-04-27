@@ -57,13 +57,16 @@ gam <UserTypeEntity> show sendas [compact|format|html]
 Gam displays the information as an indented list of keys and values.
 
 These are the output formatting options:
-* `compact` - Escape carriage returns as \r and newlines as \n in original HTML; this format produces output that can be used as input to Gam
+* `compact` - Escape carriage returns as \r and newlines as \n in original HTML; this format produces output that can be used as input to GAM
 * `format` - Strip HTML keywords leaving basic printable information
-* `html` - Show original HTML; this is the default option; the output is human readable but cannot be used an input to Gam
+* `html` - Show original HTML; this is the default option; the output is human readable but cannot be used an input to GAM
 ```
-gam <UserTypeEntity> print sendas [todrive <ToDriveAttribute>*]
+gam <UserTypeEntity> print sendas [compact] [todrive <ToDriveAttribute>*]
 ```
 Gam displays the information in CSV form.
+
+* `compact` - Strip carriage returns and newlines in original HTML; this makes these values easier to process in the CSV file
+and can be used as input to GAM.
 
 ## Manage signature
 ```
@@ -79,13 +82,16 @@ gam <UserTypeEntity> show signature|sig [compact|format|html] [primary]
 Gam displays the information as an indented list of keys and values.
 
 These are the output formatting options:
-* `compact` - Escape carriage returns as \r and newlines as \n in original HTML; this format produces output that can be used as input to Gam
+* `compact` - Escape carriage returns as \r and newlines as \n in original HTML; this format produces output that can be used as input to GAM
 * `format` - Strip HTML keywords leaving basic printable information
-* `html` - Show original HTML; this is the default option; the output is human readable but cannot be used an input to Gam
+* `html` - Show original HTML; this is the default option; the output is human readable but cannot be used an input to GAM
 ```
-gam <UserTypeEntity> print signature [todrive <ToDriveAttribute>*]
+gam <UserTypeEntity> print signature [compact] [todrive <ToDriveAttribute>*]
 ```
 Gam displays the information in CSV form.
+
+* `compact` - Strip carriage returns and newlines in original HTML; this makes these values easier to process in the CSV file
+and can be used as input to GAM.
 
 ## Manage vacation
 ```
@@ -101,14 +107,16 @@ gam <UserTypeEntity> show vacation [compact|format|html] [enabledonly]
 Gam displays the information as an indented list of keys and values.
 
 These are the output formatting options:
-* `compact` - Escape carriage returns as \r and newlines as \n in original HTML; this format produces output that can be used as input to Gam
+* `compact` - Escape carriage returns as \r and newlines as \n in original HTML; this format produces output that can be used as input to GAM
 * `format` - Strip HTML keywords leaving basic printable information
-* `html` - Show original HTML; this is the default option; the output is human readable but cannot be used an input to Gam
+* `html` - Show original HTML; this is the default option; the output is human readable but cannot be used an input to GAM
 
 * `enabledonly` - Do not display users with vacation autoreply disabled.
 ```
-gam <UserTypeEntity> print vacation [enabledonly] [todrive <ToDriveAttribute>*]
+gam <UserTypeEntity> print vacation [compact] [enabledonly] [todrive <ToDriveAttribute>*]
 ```
 Gam displays the information in CSV form.
 
+* `compact` - Strip carriage returns and newlines in original HTML; this makes these values easier to process in the CSV file
+and can be used as input to GAM.
 * `enabledonly` - Do not display users with vacation autoreply disabled.
