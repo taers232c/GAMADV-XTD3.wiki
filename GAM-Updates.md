@@ -7,6 +7,12 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.03.15
+
+Added `compact` option to `gam print sendas|signature|vacation` that causes GAM to strip
+embedded carriage returns and newlines from the uploaded signature/vacation message.
+This makes these values easier to process in the CSV file.
+
 ### 5.03.14
 
 Handle `ERROR: Authentication Token Error - invalid_grant: The account has been deleted.`
