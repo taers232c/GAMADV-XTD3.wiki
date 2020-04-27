@@ -11,6 +11,8 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 Improved error reporting when accessing group settings.
 
+Fixed bug in `gam print spredsheets` that caused a trap when multiple sheets were specified.
+
 ### 5.03.12
 
 Added additional error handling when accessing courses.
