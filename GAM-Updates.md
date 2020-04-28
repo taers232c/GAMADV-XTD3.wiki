@@ -11,6 +11,8 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 Handle `ERROR: Authentication Token Error - invalid_grant: The account has been deleted`
 
+This message relates to users recently deleted; they are still defined.
+
 This occurs when a user is specified as `uid:<String>` and `<String>` does not represent a valid user.
 This can occur when doing `gam print course-work|course-submissions` where the owner of a course
 has been deleted as GAM only gets the course owner in the form `uid:<String>` from the Classroom API.
@@ -24,6 +26,8 @@ This makes these values easier to process in the CSV file.
 ### 5.03.14
 
 Handle `ERROR: Authentication Token Error - invalid_request: Invalid impersonation &quot;sub&quot; field`
+
+This message relates to users that are no longer defined.
 
 This occurs when a user is specified as `uid:<String>` and `<String>` does not represent a valid user.
 This can occur when doing `gam print course-work|course-submissions` where the owner of a course
