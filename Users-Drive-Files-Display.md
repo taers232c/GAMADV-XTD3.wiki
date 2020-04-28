@@ -298,7 +298,7 @@ specify `basicpermissions` and additional permission fields, e.g., `permissions.
         viewedbymedate|viewedbymetime
 ```
 ## Display file information
-Display file details in indentedt keyword: value format.
+Display file details in indented keyword: value format.
 ```
 gam <UserTypeEntity> show fileinfo <DriveFileEntity>
         [filepath] [allfields|<DriveFieldName>*] [showdrivename]
