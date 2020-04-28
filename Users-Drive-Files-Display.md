@@ -1,19 +1,14 @@
-# Users - Drive Files
+# Users - Drive Files Display
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Collections of Users](Collections-of-Users)
 - [Permission Matches](Permission-Matches)
 - [Definitions](#definitions)
-- [Create files](#create-files)
-- [Create folders](#create-folders)
-- [Create shortcuts](#create-shortcuts)
-- [Update files](#update-files)
-- [Download files](#download-files)
-- [Delete files](#delete-files)
 - [Display file information](#display-file-information)
-- [Display file tree](#display-file-tree)
 - [Display file counts](#display-file-counts)
+- [Display file paths](#display-file-paths)
+- [Display file tree](#display-file-tree)
 - [Display file lists](#display-file-lists)
 - [Handle empty file lists](#handle-empty-file-lists)
 
@@ -26,32 +21,34 @@
 ## Definitions
 [Drive File Selection](Drive-File-Selection)
 ```
-<CorporaAttribute> ::= alldrives|allteamdrives|domain|onlyteamdrives|user
+<DriveFileEntityListTreeShortcuts> ::=
+        root | mydrive |
+        orphans
+<DriveFileEntityListTree> ::=
+        <DriveFileIDEntity> |
+        <DriveFileNameEntity> |
+        <DriveFileQueryEntity> |
+        <DriveFileEntityListTreeShortcuts> |
+        <TeamDriveIDEntity> |
+        <TeamDriveNameEntity> |
+        <TeamDriveFileNameEntity> |
+        <TeamDriveFileQueryEntity> |
+        <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVSubkeySelector> | <CSVDataSelector>
+```
+```
+<CorporaAttribute> ::=
+        alldrives|allteamdrives |
+        domain |
+        onlyteamdrives |
+        user
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
-<DriveFileRevisionID> ::= <String>
-<SheetEntity> ::= <String>|id:<Number>
 <UniqueID> ::= uid:<String>
-<UserItem> ::= <EmailAddress>|<UniqueID>|<String>
 <Time> ::=
         <Year>-<Month>-<Day>(<Space>|T)<Hour>:<Minute>:<Second>[.<MilliSeconds>](Z|(+|-(<Hour>:<Minute>))) |
         (+|-)<Number>(m|h|d|w|y) |
         never|
         now|today
-
-<FileFormat> ::=
-        csv|doc|dot|docx|dotx|epub|html|jpeg|jpg|mht|odp|ods|odt|
-        pdf|png|ppt|pot|potx|pptx|rtf|svg|tsv|txt|xls|xlt|xlsx|xltx|zip|
-        ms|microsoft|openoffice|
-<FileFormatList> ::= "<FileFormat>(,<FileFormat)*"
-
-<DriveFileACLRole> ::=
-        commenter|
-        contentmanager|fileorganizer|
-        contributor|editor|writer|
-        manager|organizer|owner|
-        reader|viewer
-<DriveFileACLType> ::= anyone|domain|group|user
 
 <MimeTypeShortcut> ::=
         gdoc|gdocument|
@@ -72,57 +69,6 @@
 <MimeTypeName> ::= application|audio|font|image|message|model|multipart|text|video
 
 <MimeType> ::= <MimeTypeShortcut>|(<MimeTypeName>/<String>)
-```
-```
-<DriveFileAttribute> ::=
-        (copyrequireswriterpermission [<Boolean>])|
-        (description <String>)|
-        (folderColorRgb <ColorValue>)|
-        (indexabletext <String>)|
-        (keeprevisionforever|pinned)|
-        (lastviewedbyme <Time>)|
-        (localfile <FileName>)|
-        (mimetype <MimeType>)|
-        (ocrlanguage <Language>)|
-        (privateproperty <PropertyKey> <PropertyValue>)|
-        (publicproperty <PropertyKey> <PropertyValue>)|
-        (property <PropertyKey> <PropertyValue> [private|public])|
-        (restricted|restrict [<Boolean>])|
-        (starred|star [<Boolean>])|
-        (trashed|trash [<Boolean>])|
-        (viewed|view [<Boolean>])|
-        (viewerscancopycontent [<Boolean>])|
-        (writerscanshare|writerscantshare [<Boolean>])
-
-<DriveFileParentAttribute> ::=
-        (parentid <DriveFolderID>)|
-        (parentname <DriveFolderName>)|
-        (anyownerparentname <DriveFolderName>)|
-        (teamdriveparentid <DriveFolderID>)|
-        (teamdriveparent <TeamDriveName>)|
-        (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
-        (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>))|
-        (teamdriveparentid <DriveFolderID>)|(teamdriveparent <TeamDriveName>)|
-        (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
-        (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>)
-
-<DriveFileCreateAttribute> ::=
-        <DriveFileAttribute>|
-        <DriveFileParentAttribute>|
-        ignoredefaultvisibility|
-        usecontentasindexabletext
-
-<DriveFileUpdateAttribute> ::=
-        <DriveFileAttribute>|
-        <DriveFileParentAttribute>|
-        (modifieddate|modifiedtime <Time>)|
-        usecontentasindexabletext|
-        ((addparents <DriveFolderIDList>)|
-         (addparentname <DriveFolderName>)|
-         (addanyownerparentname <DriveFolderName>))|
-        ((removeparents <DriveFolderIDList>)|
-         (removeparentname <DriveFolderName>)|
-         (removeanyownerparentname <DriveFolderName>))
 ```
 ```
 <DriveCapabilitiesSubfieldName> ::=
@@ -351,216 +297,8 @@ specify `basicpermissions` and additional permission fields, e.g., `permissions.
         title_natural|
         viewedbymedate|viewedbymetime
 ```
-## Create files
-```
-gam <UserTypeEntity> create|add drivefile [drivefilename <DriveFileName>]
-        <DriveFileCreateAttribute>*
-        [csv [todrive <ToDriveAttribute>*]] [returnidonly]
-```
-You can specify where the new file is to be located:
-* `parentid <DriveFolderID>` - Folder ID.
-* `parentname <DriveFolderName>` - Folder name; the folder must be owned by `<UserTypeEntity>`.
-* `anyownerparentname <DriveFolderName>` - Folder name; the folder can be owned by any user, `<UserTypeEntity>` must be able to write to the folder.
-* `teamdriveparentid <DriveFolderID>` - Team Drive folder ID; when used alone, this indicates a specfic Team Drive folder.
-* `teamdriveparent <TeamDriveName>` - Team Drive name; when used alone, this indicates the root level of the Team Drive.
-* `teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>` - A Team Drive ID and a folder name  on that Team Drive.
-* `teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>` - A Team Drive name and a folder name on that Team Drive.
-* If none of the parent options are specified, the parent folder is the root folder.
-
-These are the naming rules:
-* `create drivefile localfile "LocalFile.csv"` - Google Drive file is named "LocalFile.csv"
-* `create drivefile drivefilename "GoogleFile.csv" localfile "LocalFile.csv"` - Google Drive file is named "GoogleFile.csv"
-
-By default, the user, file name and id values are displayed on stdout.
-* `csv [todrive <ToDriveAttribute>*]` - Write user, file name and id values to a CSV file.
-* `returnidonly` - Display just the file ID of the created file as output
-
-To retrieve the file ID with `returnidonly`:
-```
-Linux/MacOS
-fileId=`gam user user@domain.com create drivefile ...`
-Windows PowerShell
-$fileId = & gam user user@domain.com create drivefile ...
-```
-The file ID will only be valid when the return code of the command is 0; program accordingly.
-
-## Create folders
-
-Google Drive folders to GAM are just like files, with the MimeType for a folder. To create a folder `FooFolder` in the root of the Drive for user `Fred`:
-
-```
-user Fred@yourdomain.com create drivefile drivefilename FooFolder mimetype gfolder
-```
-
-The same, but created in the existing folder `BarFolder`:
-
-```
-user Fred@yourdomain.com create drivefile drivefilename FooFolder mimetype gfolder parentname BarFolder
-```
-
-This only works if the folder name for the parent is unique. An alternative is to use the folder ID:
-
-```
-user Fred@yourdomain.com create drivefile drivefilename FooFolder mimetype gfolder parentid <FolderID>
-```
-
-## Create shortcuts
-```
-gam <UserTypeEntity> create|add drivefileshortcut <DriveFileEntity> [shortcutname <String>]
-        [<DriveFileParentAttribute>]
-        [csv [todrive <ToDriveAttribute>*]] [returnidonly]
-```
-Shortcuts will be created for all files in `<DriveFileEntity>`; if `shortcutname <String>`
-is not specified, the shortcuts will be named `Shortcut to <DriveFileName>` where `<DriveFileName>`
-is the name of each file referenced in `<DriveFileEntity>`.
-
-You can specify where the new shortcut is to be located:
-* `parentid <DriveFolderID>` - Folder ID.
-* `parentname <DriveFolderName>` - Folder name; the folder must be owned by `<UserTypeEntity>`.
-* `anyownerparentname <DriveFolderName>` - Folder name; the folder can be owned by any user, `<UserTypeEntity>` must be able to write to the folder.
-* `teamdriveparentid <DriveFolderID>` - Team Drive folder ID; when used alone, this indicates a specfic Team Drive folder.
-* `teamdriveparent <TeamDriveName>` - Team Drive name; when used alone, this indicates the root level of the Team Drive.
-* `teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>` - A Team Drive ID and a folder name  on that Team Drive.
-* `teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>` - A Team Drive name and a folder name on that Team Drive.
-* If none of the parent options are specified, the parent folder is the root folder.
-
-By default, the user, shortcut name(ID) and file name(ID) are displayed on stdout.
-* `csv [todrive <ToDriveAttribute>*]` - Write user, shortcut name, shortcut ID, file name and file ID values to a CSV file.
-* `returnidonly` - Display just the shortcut ID of the created shortcut as output
-
-To retrieve the shortcut ID with `returnidonly`:
-```
-Linux/MacOS
-fileId=`gam user user@domain.com create drivefileshortcut ...`
-Windows PowerShell
-$fileId = & gam user user@domain.com create drivefileshortcut ...
-```
-The shortcut ID will only be valid when the return code of the command is 0; program accordingly.
-
-## Update files
-```
-gam <UserTypeEntity> update drivefile <DriveFileEntity>
-        [copy] [retainname|(newfilename <DriveFileName>)]
-        <DriveFileUpdateAttribute>*
-        [gsheet|csvsheet <SheetEntity>] [charset <CharSet>] [columndelimiter <Character>]
-```
-These are the naming rules:
-* `update drivefile drivefilename "GoogleFile.csv" localfile "NewLocalFile.csv"` - Google Drive file "GoogleFile.csv" is renamed "NewLocalFile.csv"
-* `update drivefile drivefilename "GoogleFile.csv" newfilename "NewGoogleFile.csv" localfile "NewLocalFile.csv"` - Google Drive file "GoogleFile.csv" is renamed "NewGoogleFile.csv"
-* `update drivefile drivefilename "GoogleFile.csv" retainname localfile "NewLocalFile.csv"` - Google Drive file "GoogleFile.csv" is not renamed
-
-You can change where the new file is to be located; this removes all other parent folders:
-* `parentid <DriveFolderID>` - Folder ID.
-* `parentname <DriveFolderName>` - Folder name; the folder must be owned by `<UserTypeEntity>`.
-* `anyownerparentname <DriveFolderName>` - Folder name; the folder can be owned by any user, `<UserTypeEntity>` must be able to write to the folder.
-* `teamdriveparentid <DriveFolderID>` - Team Drive folder ID; when used alone, this indicates a specfic Team Drive folder.
-* `teamdriveparent <TeamDriveName>` - Team Drive name; when used alone, this indicates the root level of the Team Drive.
-* `teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>` - A Team Drive ID and a folder name  on that Team Drive.
-* `teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>` - A Team Drive name and a folder name on that Team Drive.
-
-You can add/remove parent folders without affecting other parent folders.
-* `addparents|removeparents <DriveFolderIDList>` - Specify the parent folders by ID.
-* `addparentname|removeparentname <DriveFolderName>` - Perform the query: `"'me' in owners and name='<DriveFolderName>'"` to convert `<DriveFolderName>` to its `<DriveFolderID>`.
-* `addanyownerparentname|removeanyownerparentname <DriveFolderName>` - Perform the query: `"name='<DriveFolderName>'"` to convert `<DriveFolderName>` to its `<DriveFolderID>`.
-
-You can update a specific sheet within a Google spreadsheet.
-* `gsheet|csvsheet <String>` - Specify a sheet by name in a Google Sheets file to be updated
-* `gsheet|csvsheet id:<Number>` - Specify a sheet by ID in a Google Sheets file to be updated
-* `charset <CharSet>` - Specify the character set of the local file; if not specified, the value of `charset` from `gam.cfg` will be used
-* `columndelimiter <Character>` - Columns are separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
-If you want the Google spreadsheet to retain its name, specify: `retainname localfile LocalFile.csv`.
-
-## Download files
-
-```
-gam <UserTypeEntity> get drivefile <DriveFileEntity> [revision <DriveFileRevisionID>]
-        [(format <FileFormatList>)|(gsheet|csvsheet <SheetEntity>)] [exportsheetaspdf <String>]
-        [targetfolder <FilePath>] [targetname -|<FileName>] [overwrite [<Boolean>]] [showprogress [<Boolean>]]
-```
-By default, Google Docs/Sheets/Slides are converted to Open Office format when downloaded. If you want a
-different format for these files or are downloading a different type of file, you must specify the format.
-* `format <FileFormatList>` - Specify a list of formats, the downloaded file will be converted to the first applicable format
-* `gsheet|csvsheet <String>` - Specify a sheet by name in a Google Sheets file to be downloaded in CSV format
-* `gsheet|csvsheet id:<Number>` - Specify a sheet by ID in a Google Sheets file to be downloaded in CSV format
-
-You can download Google Sheets into PDF files; `exportsheetaspdf <String>` specifies formatting options.
-* All sheets will be downloaded, use `gsheet|csvsheet <String>|id:<Number>` to download a specific sheet
-* Page order: &pageorder=1|2
-    * 1 = Down, then over
-    * 2 = Over, then down
-* Paper size: &size=A3|A4|A5|B4|B5|letter|tabloid|legal|statement|executive|folio
-* Scale: &scale=1|2|3|4
-    * 1 = Normal 100%
-    * 2 = Fit to width
-    * 3 = Fit to height
-    * 4 = Fit to Page
-* Orientation: &portrait=true|false
-    * false = landscape
-* Fit to width: &fitw=true|false
-    * false = actual size
-* Horizontal alignment: &horizontal_alignment=LEFT|RIGHT|CENTER
-* Vertical alignment: &vertical_alignment=TOP|MIDDLE|BOTTOM
-* Top margin: &top_margin=0.00
-    * All four margins must be set
-* Bottom margin: &bottom_margin=0.00
-* Left margin: &left_margin=0.00
-* Right margin: &right_margin=0.00
-* Print sheet names: &sheetnames=true|false
-* Print notes: &printnotes=true|false
-* Print title: &printtitle=true|false
-* Print page numbers: &pagenum=CENTER|UNDEFINED
-    * CENTER = include page numbers, but they always seem to be in the bottom right
-    * UNDEFINED = do not include page numbera
-* Print gridlines: &gridlines=true|false
-* Frozen columns: &fzc=true|false
-* Frozen rows: &fzr=true|false
-* Range: &r1=0&c1=0&r2=1&c2=1
-    * Rows and columns are numbered from 0
-    * r1 - top row
-    * c1 - left column
-    * r2 - bottom row + 1
-    * c2 - right column +1
-If you make a mistake in `exportsheetaspdf <String>`, the download will fail with HTTP error 400 or 500.
-
-By default, when getting a drivefile, it is downloaded to the directory specified in `gam.cfg/drive_dir`.
-* `targetfolder <FilePath>` - Specify an alternate location for the downloaded file.
-
-By default, when getting a drivefile, the local name is the same as the Google Drive name.
-* `targetname <FileName>` - Specify an alternate name for the downloaded file.
-* `targetname -` - The drivefile will be written to stdout
-
-The strings `#email#`, `#user#` and `#username#` will be replaced by the the user's full emailaddress or just the name portion
-in `targetfolder <FilePath>` and `targetname <FileName>`.
-
-By default, when getting a drivefile, an existing local file will not be overwritten; a numeric prefix is added to the filename.
-* `overwrite` - Overwite an existing file
-* `overwrite true` - Overwite an existing file
-* `overwrite false` - Do not overwite an existing file; add a numeric prefix and create a new file
-
-When getting a drivefile, you can show download progress information with the `showprogress` option.
-* `showprogress` - Show download progress information
-* `showprogress true` - Show download progress information
-* `showprogress false` - Do not show download progress information
-
-### Example: Download a CSV file and execute a Gam command on its contents
-Suppose you have a Google Sheets file UserSheet with multiple sheets, one of which is named NewUsers; it has a column labelled primaryEmail.
-
-The following command will download the sheet and show the name for each user in the column.
-```
-gam user user@domain.com get drivefile drivefilename UserSheet csvsheet NewUsers targetname - | gam redirect stdout - multiprocess csv - gam info user ~primaryEmail name nogroups nolicenses
-```
-* The `redirect stdout - multiprocess` option produces clean output from the multiple processes
-
-## Delete files
-```
-gam <UserTypeEntity> delete|del drivefile <DriveFileEntity> [purge|untrash|trash]
-gam <UserTypeEntity> purge drivefile <DriveFileEntity>
-gam <UserTypeEntity> trash drivefile <DriveFileEntity>
-gam <UserTypeEntity> untrash drivefile <DriveFileEntity>
-```
-
 ## Display file information
-Display file details.
+Display file details in indentedt keyword: value format.
 ```
 gam <UserTypeEntity> show fileinfo <DriveFileEntity>
         [filepath] [allfields|<DriveFieldName>*] [showdrivename]
@@ -585,7 +323,7 @@ The `showparentsidsaslist` option changes the output to this form:
 ```
 There is no `isRoot` information displayed.
 
-## Display file paths.
+## Display file paths
 ```
 gam <UserTypeEntity> show filepath <DriveFileEntity>
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
@@ -594,100 +332,6 @@ gam <UserTypeEntity> print filepath <DriveFileEntity> [todrive <ToDriveAttribute
 ```
 By default, when printing file paths, all paths for a file are displayed on the same row; use `oneitemperrow` to
 have each file path displayed on a separate row.
-
-### Team Drive extensions
-To display information about Team Drives and Team Drive files, `<DriveFileEntity>` is extended:
-```
-    <TeamDriveIDEntity> ::= (teamdriveid <DriveFileItem>)|(teamdriveid:<DriveFileItem>)
-    <TeamDriveNameEntity> ::= (teamdrive <TeamDriveName>)|(teamdrive:<TeamDriveName>)
-    <TeamDriveFileNameEntity> ::= (teamdrivefilename <DriveFileName>)|(teamdrivefilename:<DriveFileName>)
-    <TeamDriveFileQueryEntity> ::= (teamdrivequery <QueryDriveFile>)|(teamdrivequery:<QueryDriveFile>)
-    <DriveFileEntity> ::=
-        <TeamDriveIDEntity> |
-        <TeamDriveNameEntity> |
-        <TeamDriveFileNameEntity>|
-        <TeamDriveFileQueryEntity>
-```
-
-## Display file tree
-Display a list of file/folder names indented to show structure.
-```
-<FileTreeFieldName> ::=
-        explicitlytrashed|
-        filesize|
-        id|
-        mimetype|
-        owners|
-        parents|
-        size|
-        trashed
-<FileTreeFieldNameList> ::= "<FileTreeFieldName>(,<FileTreeFieldName>)*"
-
-gam <UserTypeEntity> print filetree [todrive <ToDriveAttributes>*]
-        [anyowner|(showownedby any|me|others)]
-        [select <DriveFileEntityListTree>] [selectsubquery <QueryDriveFile>] [depth <Number>]
-        [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
-        [filenamematchpattern <RegularExpression>]
-        <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
-        (orderby <DriveFileOrderByFieldName> [ascending|descending])*
-        [fields <FileTreeFieldNameList>] [delimiter <Character>]
-        [excludetrashed] [noindent]
-gam <UserTypeEntity> show filetree
-        [anyowner|(showownedby any|me|others)]
-        [select <DriveFileEntityListTree>] [selectsubquery <QueryDriveFile>] [depth <Number>]
-        [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
-        [filenamematchpattern <RegularExpression>]
-        <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
-        (orderby <DriveOrderByFieldName> [ascending|descending])*
-        [fields <FileTreeFieldNameList>] [delimiter <Character>]
-        [excludetrashed]
-```
-By default, the file tree starting at the root and all orphans are shown.
-* `select <DriveFileEntityListTree>` - All files in the selected folder and below are shown.
-* `selectsubquery <QueryDriveFile>` - Only the files in the selected folder that match the query are shown.
-
-The `depth <Number>` argument controls which files or folders within a selected folder are listed.
-* `depth -1` - all files and folders in the selected folder and below are listed; this is the default.
-* `depth 0` - the files or folders within a selected folder are listed, no descendants are listed.
-* `depth N` - the files and folders within the selected folder and those files and folders N levels below the selected folder are listed.
-
-By default, all types of files and folders are displayed. You can specify a list of MIME types to display or a list of MIME types to suppress.
-* `showmimetype <MimeTypeList>` - Display files and folders with the specified MIME types.
-* `showmimetype not <MimeTypeList>` - Display files and folders with MIME types other than those specified.
-
-Use the `excludetrashed` option to suppress display of files in the trash.
-
-The `minimumfilesize <Integer>` option allows you to limit the display to files with binary content of size >= `<Integer>`.
-
-The `filenamematchpattern <RegularExpression>` option allows you to limit the display to files whose name matches `<RegularExpression>`.
-
-Use [Permission matches](#permission-matches) to limit the display to files with matching permissions.
-
-By default, only the file/folder name is displayed; use the following options to display additional fields.
-* `fields <FileTreeFieldNameList>` - Display the selected fields.
-* `delimiter <Character>` - If any field has multiple values, separate them with `<Character>`; the default value is `csv_output_field_delimiter` from `gam.cfg`.
-
-For fields `explicitlytrashed` and `trashed`, only True values are shown with `show filetree`; True and False values are shown with `print filetree`.
-
-For `print filetree`, use the `noindent` option to eliminate the indentation in front of the file name.
-
-### Team Drive extensions
-To display a file tree for a Team Drive, `select <DriveFileEntity>` is extended:
-```
-    <DriveFileEntity> ::=
-        <TeamDriveIDEntity> |
-        <TeamDriveNameEntity> |
-        <TeamDriveFileNameEntity>
-```
-### Examples
-Show full file tree including the file id and mimetype:
-```
-gam user testuser show filetree fields id,mimetype
-```
-Show file tree starting at the folder named "Middle Folder" and 2 levels deeper
-```
-gam user testuser show filetree select drivefilename "Middle Folder" depth 2
-```
 
 ## Display file counts
 Print or show file counts by MIME type and/or file name.
@@ -745,6 +389,78 @@ that can display of a summarization of file counts across all users specified in
 * `only` - Only the summary is displayed, no individual user file counts are displayed
 * `plus` - The summary is displayed in addition to the individual user file counts
 
+## Display file tree
+Display a list of file/folder names indented to show structure.
+```
+<FileTreeFieldName> ::=
+        explicitlytrashed|
+        filesize|
+        id|
+        mimetype|
+        owners|
+        parents|
+        size|
+        trashed
+<FileTreeFieldNameList> ::= "<FileTreeFieldName>(,<FileTreeFieldName>)*"
+
+gam <UserTypeEntity> print filetree [todrive <ToDriveAttribute>*]
+        [anyowner|(showownedby any|me|others)]
+        [select <DriveFileEntityListTree>] [selectsubquery <QueryDriveFile>] [depth <Number>]
+        [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
+        [filenamematchpattern <RegularExpression>]
+        <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+        [fields <FileTreeFieldNameList>] [delimiter <Character>]
+        [excludetrashed] [noindent]
+gam <UserTypeEntity> show filetree
+        [anyowner|(showownedby any|me|others)]
+        [select <DriveFileEntityListTree>] [selectsubquery <QueryDriveFile>] [depth <Number>]
+        [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
+        [filenamematchpattern <RegularExpression>]
+        <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+        [fields <FileTreeFieldNameList>] [delimiter <Character>]
+        [excludetrashed]
+```
+By default, the file tree starting at the root and all orphans are shown.
+* `select <DriveFileEntityListTree>` - All files in the selected folder and below are shown.
+* `selectsubquery <QueryDriveFile>` - Only the files in the selected folder that match the query are shown.
+
+The `depth <Number>` argument controls which files or folders within a selected folder are listed.
+* `depth -1` - all files and folders in the selected folder and below are listed; this is the default.
+* `depth 0` - the files or folders within a selected folder are listed, no descendants are listed.
+* `depth N` - the files and folders within the selected folder and those files and folders N levels below the selected folder are listed.
+
+By default, all types of files and folders are displayed. You can specify a list of MIME types to display or a list of MIME types to suppress.
+* `showmimetype <MimeTypeList>` - Display files and folders with the specified MIME types.
+* `showmimetype not <MimeTypeList>` - Display files and folders with MIME types other than those specified.
+
+Use the `excludetrashed` option to suppress display of files in the trash.
+
+The `minimumfilesize <Integer>` option allows you to limit the display to files with binary content of size >= `<Integer>`.
+
+The `filenamematchpattern <RegularExpression>` option allows you to limit the display to files whose name matches `<RegularExpression>`.
+
+Use [Permission matches](#permission-matches) to limit the display to files with matching permissions.
+
+By default, only the file/folder name is displayed; use the following options to display additional fields.
+* `fields <FileTreeFieldNameList>` - Display the selected fields.
+* `delimiter <Character>` - If any field has multiple values, separate them with `<Character>`; the default value is `csv_output_field_delimiter` from `gam.cfg`.
+
+For fields `explicitlytrashed` and `trashed`, only True values are shown with `show filetree`; True and False values are shown with `print filetree`.
+
+For `print filetree`, use the `noindent` option to eliminate the indentation in front of the file name.
+
+### Examples
+Show full file tree including the file id and mimetype:
+```
+gam user testuser show filetree fields id,mimetype
+```
+Show file tree starting at the folder named "Middle Folder" and 2 levels deeper
+```
+gam user testuser show filetree select drivefilename "Middle Folder" depth 2
+```
+
 ## Display file lists
 Display a list of file/folder details in CSV format.
 ```
@@ -753,7 +469,8 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         [((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>) |
           (select <DriveFileEntityListTree> [selectsubquery <QueryDriveFile>]
            [norecursion|(depth <Number>)] [showparent])]
-        (querytime.* <Time>)* [maxfiles <Integer>] [countsonly] [nodataheaders <String>]
+        (querytime.* <Time>)* [maxfiles <Integer>] [nodataheaders <String>]
+        [countsonly [summary none|only|plus]]
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
         [filenamematchpattern <RegularExpression>]
         <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
@@ -842,27 +559,23 @@ The `showparentsidsaslist` option changes the output to be only two columns:
 The `parents` column indicates the number of parents a file has and the `parentsIds` column is a list of the parent IDs
 separated by `delimiter <Character>`; the default value is `csv_output_field_delimiter` from `gam.cfg`.
 There is no `isRoot` information displayed. This option allows you to reference all of a files parents with
-`addparents <DriveFolderIDList>` or `removeparents <DriveFolderIDList>` from `<DriveFileUpdateAttribute>`.
+`addparents <DriveFolderIDList>` or `removeparents <DriveFolderIDList>` wn updating a file.
+
+The `countsonly` option doesn't display any indididual file data, it lists the total number of files that the use can access
+and the mumber of files bye MIME type.
+The 'countsonly` suboption `summary none|only|plus` specifies display of a summarization of file counts across all users specified in the command.
+* `none` - No summary is displayed; this is the default
+* `only` - Only the summary is displayed, no individual user file counts are displayed
+* `plus` - The summary is displayed in addition to the individual user file counts
+
+These are the same options as in `gam <UserTypeEntity" print filecounts` but `print filelist` offers
+mush more powerful file selection capabilities.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
-
-### Team Drive extensions
-To display a file list for a Team Drive, `select <DriveFileEntity>` is extended:
-```
-    <DriveFileEntity> ::=
-        <TeamDriveIDEntity> |
-        <TeamDriveNameEntity> |
-        <TeamDriveFileNameEntity> |
-        <TeamDriveFileQueryEntity>
-```
-* `corpora alldrives|allteamdrives` - Lists files on Team Drives and files owned by or shared to the user.
-* `corpora domain` - Lists files shared to the user's domain.
-* `corpora onlyteamdrives` - Lists files on Team Drives.
-* `corpora user` - Lists files owned by or shared to the user.
 
 ### Examples
 List all files/folders owned by the user:

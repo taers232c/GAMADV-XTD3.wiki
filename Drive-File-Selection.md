@@ -31,7 +31,6 @@
 <DriveFolderID> ::= <String>
 <DriveFolderIDList> ::= "<DriveFolderID>(,<DriveFolderID>)*"
 <DriveFolderName> ::= <String>
-<DriveRoot> ::= root | mydrive
 <QueryDriveFile> :: = <String> See: https://developers.google.com/drive/api/v3/search-files
 <TeamDriveID> ::= <String>
 <TeamDriveName> ::= <String>
@@ -53,23 +52,12 @@
         <DriveFileNameEntity> |
         <DriveFileQueryEntity> |
         <DriveFileQueryShortcut> |
-        <DriveRoot> |
+        root | mydrive |
         <TeamDriveIDEntity> [<TeamDriveFileQueryShortcut>] |
         <TeamDriveNameEntity> [<TeamDriveFileQueryShortcut>] |
         <TeamDriveFileNameEntity> |
         <TeamDriveFileQueryEntity> |
         <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVSubkeySelector>) | <CSVDataSelector>)
-<DriveFileEntityListTree> ::=
-        <DriveFileIDEntity> |
-        <DriveFileNameEntity> |
-        <DriveFileQueryEntity> |
-        orphans |
-        <DriveRoot> |
-        <TeamDriveIDEntity> |
-        <TeamDriveNameEntity> |
-        <TeamDriveFileNameEntity> |
-        <TeamDriveFileQueryEntity> |
-        <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVSubkeySelector> | <CSVDataSelector>
 ```
 ## Introduction
 Many Gam commands operate on Google Drive files, there are multiple ways to specify the file on which to operate.
