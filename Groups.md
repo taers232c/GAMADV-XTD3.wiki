@@ -303,7 +303,7 @@ These options further limit the list of groups selected above:
 * You can specify multiple `matchsetting` options for the same `<GroupAttribute>`, it is a match if the group has any of the `<GroupAttribute>` values.
 * You can specify multiple `matchsetting not` options for the same `<GroupAttribute>`, it is a match if the group has none of the `<GroupAttribute>` values.
 
-When retrieving lists of Google Gropus from API, how many should be retrieved in each API call.
+When retrieving lists of Google Groups from API, how many should be retrieved in each API call.
 * `maxresults <Number>` - How many groups to retrieve in each API call; default is 200.
 
 By default, only the group email address is displayed, these options specify what group fields to display:
@@ -354,12 +354,18 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
+### Examples
+Display groups with no members.
+```
+gam config csv_output_row_filter "directMembersCount:count=0" print groups directmemberscount
+```
+
 ## Display a group and its parents
 Display a group and its parents in CSV format.
 ```
 gam print grouptree <GroupEntity> [todrive <ToDriveAttribute>*]
 ```
-Display a group and its parents in an indented list.
+Display a group and its parents as an indented list.
 ```
 gam show grouptree <GroupEntity>
 ```
