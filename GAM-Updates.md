@@ -7,6 +7,43 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.04.00
+
+Expanded options for selecting collections of files with `gam <UserTypeEntity> print filelist|filetree`.
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Drive-Files-Display
+```
+<DriveFileEntityShortcut> ::=
+        all |
+        allteamdrives|allshareddrives |
+        mydrive_any |
+        mydrive_me |
+        mydrive_others |
+        orphans |
+        ownedby_any |
+        ownedby_me |
+        ownedby_others |
+        root|mydrive |
+        root_with_orphans|mydrive_with_orphans |
+        sharedwithme_all |
+        sharedwithme_mydrive |
+        sharedwithme_notmydrive
+```
+
+Added suboption `summary none|only|plus` to option `countsonly` in `gam <UserTypeEntity> print filelist`
+that specifies display of a summarization of file counts across all users specified in the command.
+* `none` - No summary is displayed; this is the default
+* `only` - Only the summary is displayed, no individual user file counts are displayed
+* `plus` - The summary is displayed in addition to the individual user file counts
+These are the same options as in `gam <UserTypeEntity" print filecounts` but `print filelist` offers
+mush more powerful file selection capabilities.
+
+Following Jay's lead, enhanced `gam oauth create` to allow specification of the desired
+scopes on the command line. Entering `<APIScopeURLList>` by hand would be tedious at best
+but could be used in a script.
+```
+gam oauth|oauth2 create|request [admin <EmailAddress>] [scopes <APIScopeURLList>]
+```
+
 ### 5.03.18
 
 Fixed bug in `gam print ownership` where data was not being returned in CSV file.

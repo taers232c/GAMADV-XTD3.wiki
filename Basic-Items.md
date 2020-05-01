@@ -87,6 +87,8 @@
         gmap|
         gpresentation|
         gscript|
+        gshortcut|
+        g3pshortcut|
         gsheet|gspreadsheet|
         gsite
 <MimeTypeName> ::= application|audio|font|image|message|model|multipart|text|video

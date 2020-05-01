@@ -1,4 +1,4 @@
-# Users - Drive Files Display
+]# Users - Drive Files Display
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions)
@@ -6,11 +6,12 @@
 - [Permission Matches](Permission-Matches)
 - [Definitions](#definitions)
 - [Display file information](#display-file-information)
-- [Display file counts](#display-file-counts)
 - [Display file paths](#display-file-paths)
+- [Select files for Display file counts, list, tree](#select-files-for-Display-file-counts-list-tree)
+- [Display file counts](#display-file-counts)
+- [Display file list](#display-file-list)
+  - [Handle empty file lists](#handle-empty-file-lists)
 - [Display file tree](#display-file-tree)
-- [Display file lists](#display-file-lists)
-- [Handle empty file lists](#handle-empty-file-lists)
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
@@ -20,21 +21,6 @@
 
 ## Definitions
 [Drive File Selection](Drive-File-Selection)
-```
-<DriveFileEntityListTreeShortcuts> ::=
-        root | mydrive |
-        orphans
-<DriveFileEntityListTree> ::=
-        <DriveFileIDEntity> |
-        <DriveFileNameEntity> |
-        <DriveFileQueryEntity> |
-        <DriveFileEntityListTreeShortcuts> |
-        <TeamDriveIDEntity> |
-        <TeamDriveNameEntity> |
-        <TeamDriveFileNameEntity> |
-        <TeamDriveFileQueryEntity> |
-        <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVSubkeySelector> | <CSVDataSelector>
-```
 ```
 <CorporaAttribute> ::=
         alldrives|allteamdrives |
@@ -65,9 +51,7 @@
         g3pshortcut|
         gsite|
         gsheet|gspreadsheet
-
 <MimeTypeName> ::= application|audio|font|image|message|model|multipart|text|video
-
 <MimeType> ::= <MimeTypeShortcut>|(<MimeTypeName>/<String>)
 ```
 ```
@@ -312,7 +296,7 @@ By default, when file parents are displayed, they are displayed in this form:
 ```
   parents:
     id: <DriveFileID>
-      isRoot: <Boolean>
+<      isRoot: <Boolean>
     id: <DriveFileID>
       isRoot: <Boolean>
     ...
@@ -336,42 +320,45 @@ have each file path displayed on a separate row.
 ## Display file counts
 Print or show file counts by MIME type and/or file name.
 ```
-gam <UserTypeEntity> show filecounts
-        [corpora <CorporaAttribute>] [anyowner|(showownedby any|me|others)]
-        [query <QueryDriveFile>] [fullquery <QueryDriveFile>] [<DriveFileQueryShortcut>]
-        [select <TeamDriveEntity>]
-        (querytime.* <Time>)*
-        [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
-        [filenamematchpattern <RegularExpression>]
-        <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
-        [summary none|only|plus]
 gam <UserTypeEntity> print filecounts [todrive <ToDriveAttribute>*]
+        [((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>
+              (querytime.* <Time>)*) |
+          (select <TeamDriveEntity>))]
         [corpora <CorporaAttribute>] [anyowner|(showownedby any|me|others)]
-        [query <QueryDriveFile>] [fullquery <QueryDriveFile>] [<DriveFileQueryShortcut>]
-        [select <TeamDriveEntity>]
-        (querytime.* <Time>)*
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
         [filenamematchpattern <RegularExpression>]
         <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
+        [excludetrashed]
+        [summary none|only|plus]
+gam <UserTypeEntity> show filecounts
+        [((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>
+              (querytime.* <Time>)*) |
+          (select <TeamDriveEntity>))]
+        [corpora <CorporaAttribute>] [anyowner|(showownedby any|me|others)]
+        [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
+        [filenamematchpattern <RegularExpression>]
+        <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
+        [excludetrashed]
         [summary none|only|plus]
 ```
-* `corpora alldrives|allteamdrives` - Lists files on Team Drives and files owned by or shared to the user.
-* `corpora domain` - Lists files shared to the user's domain.
-* `corpora onlyteamdrives` - Lists files on Team Drives.
-* `corpora user` - Lists files owned by or shared to the user.
-
-* `showownedby me` - all files owned by the user are listed; this is the default.
-* `showownedby any` or `anyowner` - all files accessible by the user are listed.
-* `showownedby others` - only files not owned by the user are listed.
-
 By default, print/show filecounts starts with a query of "'me' in owners".
 * `query "xxx"` - " and xxx" is appended to the current query; you can repeat the query argument to build up a longer query.
 * `fullquery "xxx"` - the query is set to "xxx" eliminating the initial "'me' in owners".
+* `<DriveFileQueryShortcut>` - predefined queries
 
 Use the `querytime.* <Time>` option to allow times, usually relative, to be substituted into the `query <QueryDriveFile>` option.
 The `querytime.* <Time>` value replaces the string `#querytime.*#` in any queries.
 The characters following `querytime` can be any combination of lowercase letters and numbers. This is most useful in scripts
 where you can specify a relative date without having to change the script.
+
+* `corpora alldrives|allteamdrives` - Lists files on Shared Drives and files owned by or shared to the user.
+* `corpora domain` - Lists files shared to the user's domain.
+* `corpora onlyteamdrives` - Lists files on Shared Drives.
+* `corpora user` - Lists files owned by or shared to the user.
+
+* `showownedby me` - all files owned by the user are listed; this is the default.
+* `showownedby any` or `anyowner` - all files accessible by the user are listed.
+* `showownedby others` - only files not owned by the user are listed.
 
 By default, all types of files and folders are displayed. You can specify a list of MIME types to display or a list of MIME types to suppress.
 * `showmimetype <MimeTypeList>` - Display files and folders with the specified MIME types.
@@ -384,109 +371,89 @@ The `filenamematchpattern <RegularExpression>` option allows you to limit the di
 Use [Permission matches](#permission-matches) to limit the display to files with matching permissions.
 
 By default, file counts for individual users are displayed; the `summary` option offers alternatives
-that can display of a summarization of file counts across all users specified in the command.
+that can display a summarization of file counts across all users specified in the command.
 * `none` - No summary is displayed; this is the default
 * `only` - Only the summary is displayed, no individual user file counts are displayed
 * `plus` - The summary is displayed in addition to the individual user file counts
 
-## Display file tree
-Display a list of file/folder names indented to show structure.
+## Select files for Display file list, tree
+Most GAM commands that deal with files require a `<DriveFileEntity>` to be specified; the command
+then processes those files. The `filelist` and `filetree` commands don't process files, they just list them.
+They offer more powerful methods to select the files to be displayed.
+
+The `select` option is used to specify either of the following options.
 ```
-<FileTreeFieldName> ::=
-        explicitlytrashed|
-        filesize|
-        id|
-        mimetype|
-        owners|
-        parents|
-        size|
-        trashed
-<FileTreeFieldNameList> ::= "<FileTreeFieldName>(,<FileTreeFieldName>)*"
-
-gam <UserTypeEntity> print filetree [todrive <ToDriveAttribute>*]
-        [anyowner|(showownedby any|me|others)]
-        [select <DriveFileEntityListTree>] [selectsubquery <QueryDriveFile>] [depth <Number>]
-        [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
-        [filenamematchpattern <RegularExpression>]
-        <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
-        (orderby <DriveFileOrderByFieldName> [ascending|descending])*
-        [fields <FileTreeFieldNameList>] [delimiter <Character>]
-        [excludetrashed] [noindent]
-gam <UserTypeEntity> show filetree
-        [anyowner|(showownedby any|me|others)]
-        [select <DriveFileEntityListTree>] [selectsubquery <QueryDriveFile>] [depth <Number>]
-        [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
-        [filenamematchpattern <RegularExpression>]
-        <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
-        (orderby <DriveFileOrderByFieldName> [ascending|descending])*
-        [fields <FileTreeFieldNameList>] [delimiter <Character>]
-        [excludetrashed]
+select <DriveFileEntity>|<DriveFileEntityShortcut>
 ```
-By default, the file tree starting at the root and all orphans are shown.
-* `select <DriveFileEntityListTree>` - All files in the selected folder and below are shown.
-* `selectsubquery <QueryDriveFile>` - Only the files in the selected folder that match the query are shown.
-
-The `depth <Number>` argument controls which files or folders within a selected folder are listed.
-* `depth -1` - all files and folders in the selected folder and below are listed; this is the default.
-* `depth 0` - the files or folders within a selected folder are listed, no descendants are listed.
-* `depth N` - the files and folders within the selected folder and those files and folders N levels below the selected folder are listed.
-
-By default, all types of files and folders are displayed. You can specify a list of MIME types to display or a list of MIME types to suppress.
-* `showmimetype <MimeTypeList>` - Display files and folders with the specified MIME types.
-* `showmimetype not <MimeTypeList>` - Display files and folders with MIME types other than those specified.
-
-Use the `excludetrashed` option to suppress display of files in the trash.
-
-The `minimumfilesize <Integer>` option allows you to limit the display to files with binary content of size >= `<Integer>`.
-
-The `filenamematchpattern <RegularExpression>` option allows you to limit the display to files whose name matches `<RegularExpression>`.
-
-Use [Permission matches](#permission-matches) to limit the display to files with matching permissions.
-
-By default, only the file/folder name is displayed; use the following options to display additional fields.
-* `fields <FileTreeFieldNameList>` - Display the selected fields.
-* `delimiter <Character>` - If any field has multiple values, separate them with `<Character>`; the default value is `csv_output_field_delimiter` from `gam.cfg`.
-
-For fields `explicitlytrashed` and `trashed`, only True values are shown with `show filetree`; True and False values are shown with `print filetree`.
-
-For `print filetree`, use the `noindent` option to eliminate the indentation in front of the file name.
-
-### Examples
-Show full file tree including the file id and mimetype:
+See: [Drive File Selection](Drive-File-Selection) for details of `<DriveFileEntity>`.
 ```
-gam user testuser show filetree fields id,mimetype
-```
-Show file tree starting at the folder named "Middle Folder" and 2 levels deeper
-```
-gam user testuser show filetree select drivefilename "Middle Folder" depth 2
+<DriveFileEntity> ::=
+        <DriveFileIDEntity> |
+        <DriveFileNameEntity> |
+        <DriveFileQueryEntity> |
+        <DriveFileQueryShortcut> |
+        root|mydrive |
+        <TeamDriveIDEntity> [<TeamDriveFileQueryShortcut>] |
+        <TeamDriveNameEntity> [<TeamDriveFileQueryShortcut>] |
+        <TeamDriveFileNameEntity> |
+        <TeamDriveFileQueryEntity> |
+        <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVSubkeySelector>) | <CSVDataSelector>)
 ```
 
-## Display file lists
+The `<DriveFileEntityShortcut>` option was added in version 5.04.00.
+```
+<DriveFileEntityShortcut> ::=
+        all |
+        allteamdrives|allshareddrives |
+        mydrive_any |
+        mydrive_me |
+        mydrive_others |
+        orphans |
+        ownedby_any |
+        ownedby_me |
+        ownedby_others |
+        root|mydrive |
+        root_with_orphans|mydrive_with_orphans |
+        sharedwithme_all |
+        sharedwithme_mydrive |
+        sharedwithme_notmydrive
+```
+Definition of `<DriveFileEntityShortcut>`:
+* 'all` - All files accessible by the user; `My Drive`, 'Shared with me`, `Shared drives`
+* `allteamdrives|allshareddrives` - All files in `Shared drives` accessible by the user
+* `mydrive_any` - All files in `My Drive` owned by anyone
+* `mydrive_me` - All files in `My Drive` owned by the user; `'me' in owners`
+* `mydrive_others` - All files in `My Drive` owned by others; `not 'me' in owners`
+* `orphans` - All files in `My Drive` whose parentage doesn't lead to `My Drive`; `'me' in owners`
+* `ownedby_any` - All files in `My Drive` and `Shared with me` owned by anyone
+* `ownedby_me` - All files in `My Drive` owned by the user; `'me' in owners`
+* `ownedby_others` - All files in `My Drive` and `Shared with me` owned by others; `not 'me' in owners`
+* `root|mydrive` - All files in `My Drive` excluding orphans; ownership controlled by `showownedby`
+* `root_with_orphans|mydrive_with_orphans` - All files in `My Drive` including orphans; ownership controlled by `showownedby`
+* `sharedwithme_all` - All files in `My Drive` and `Shared with me` owned by others; `not 'me' in owners`
+* `sharedwithme_mydrive` - All files in `My Drive` owned by others; `not 'me' in owners`
+* `sharedwithme_notmydrive` - All files in `Shared with me` but not in `My Drive`; `not 'me' in owners`
+
+## Display file list
 Display a list of file/folder details in CSV format.
 ```
 gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
+        [((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>
+              (querytime.* <Time>)*) |
+          (select <DriveFileEntity>|<DriveFileEntityShortcut> [selectsubquery <QueryDriveFile>]
+              [norecursion|(depth <Number>)] [showparent])]
         [corpora <CorporaAttribute>] [anyowner|(showownedby any|me|others)]
-        [((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>) |
-          (select <DriveFileEntityListTree> [selectsubquery <QueryDriveFile>]
-           [norecursion|(depth <Number>)] [showparent])]
-        (querytime.* <Time>)* [maxfiles <Integer>] [nodataheaders <String>]
-        [countsonly [summary none|only|plus]]
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
         [filenamematchpattern <RegularExpression>]
         <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
-        [filepath|fullpath [showdepth]] [buildtree] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)] [showdrivename]
-        (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>] [showparentsidsaslist]
+        [excludetrashed]
+        [maxfiles <Integer>] [nodataheaders <String>]
+        [countsonly [summary none|only|plus]]
+        [filepath|fullpath [showdepth]] [buildtree]
+        [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)] [showdrivename] [showparentsidsaslist]
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>]
         [formatjson] [quotechar <Character>]
 ```
-* `corpora alldrives|allteamdrives` - Lists files on Team Drives and files owned by or shared to the user.
-* `corpora domain` - Lists files shared to the user's domain.
-* `corpora onlyteamdrives` - Lists files on Team Drives.
-* `corpora user` - Lists files owned by or shared to the user.
-
-* `showownedby me` - all files owned by the user are listed; this is the default.
-* `showownedby any` or `anyowner` - all files accessible by the user are listed.
-* `showownedby others` - only files not owned by the user are listed.
-
 By default, print filelist displays all files owned by the specified `<UserTypeEntity>`.
 
 You can specify a query to select a subset of files/folders. By default, print filelist starts with a query of "'me' in owners".
@@ -499,21 +466,14 @@ The `querytime.* <Time>` value replaces the string `#querytime.*#` in any querie
 The characters following `querytime` can be any combination of lowercase letters and numbers. This is most useful in scripts
 where you can specify a relative date without having to change the script.
 
-You can limit the number of files listed with the `maxfiles <Integer>` option. This would typically be used with `orderby` to
-get the oldest/newest files.
+* `corpora alldrives|allteamdrives` - Lists files on Shared Drives and files owned by or shared to the user.
+* `corpora domain` - Lists files shared to the user's domain.
+* `corpora onlyteamdrives` - Lists files on Shared Drives.
+* `corpora user` - Lists files owned by or shared to the user.
 
-These options can be used instead of the query options to select a specific folder to display.
-* `select <DriveFileEntityListTree>` - All files in the selected folder and below are shown.
-* `selectsubquery <QueryDriveFile>` - Only the files in the selected folder that match the query are shown.
-
-By default, when a folder is selected, only its contents are displayed.
-* `showparent` - The selected folder is also displayed.
-
-The `norecursion` and `depth <Number>` arguments control which files or folders within a selected folder are listed.
-* `norecursion` - no files and folders in the selected folder and below are listed
-* `depth -1` - all files and folders in the selected folder and below are listed; this is the default.
-* `depth 0` - the files or folders within the selected folder are listed, no descendants are listed.
-* `depth N` - the files and folders within the selected folder and those files and folders N levels below the selected folder are listed.
+* `showownedby me` - all files owned by the user are listed; this is the default.
+* `showownedby any` or `anyowner` - all files accessible by the user are listed.
+* `showownedby others` - only files not owned by the user are listed.
 
 By default, all types of files and folders are displayed. You can specify a list of MIME types to display or a list of MIME types to suppress.
 * `showmimetype <MimeTypeList>` - Display files and folders with the specified MIME types.
@@ -524,6 +484,25 @@ The `minimumfilesize <Integer>` option allows you to limit the display to files 
 The `filenamematchpattern <RegularExpression>` option allows you to limit the display to files whose name matches `<RegularExpression>`.
 
 Use [Permission matches](#permission-matches) to limit the display to files with matching permissions.
+
+Use the `excludetrashed` option to suppress display of files in the trash.
+
+You can limit the number of files listed with the `maxfiles <Integer>` option. This would typically be used with `orderby` to
+get the oldest/newest files.
+
+These options can be used instead of the query options to select a specific folder to display.
+* `select <DriveFileEntity>` - All files in the selected folder and below are shown.
+* `select <DriveFileEntityShortcut>` - All files in the selected folder and below are shown.
+* `selectsubquery <QueryDriveFile>` - Only the files in the selected folder that match the query are shown.
+
+By default, when a folder is selected, only its contents are displayed.
+* `showparent` - The selected folder is also displayed.
+
+The `norecursion` and `depth <Number>` arguments control which files or folders within a selected folder are listed.
+* `norecursion` - no files and folders in the selected folder and below are listed
+* `depth -1` - all files and folders in the selected folder and below are listed; this is the default.
+* `depth 0` - the files or folders within the selected folder are listed, no descendants are listed.
+* `depth N` - the files and folders within the selected folder and those files and folders N levels below the selected folder are listed.
 
 If no query or select is performed, use these options to get file path information:
 * `filepath|fullpath` - For files and folders, display the full path(s) to them starting at the root (My Drive)
@@ -817,4 +796,82 @@ Getting all Drive Files/Folders that match query ('me' in owners and name contai
 Got 0 Drive Files/Folders that matched query ('me' in owners and name contains 'abcd') for user@domain.com...
 $ more Files.csv
 BadNews-NoData
+```
+## Display file tree
+Display a list of file/folder names indented to show structure.
+```
+<FileTreeFieldName> ::=
+        explicitlytrashed|
+        filesize|
+        id|
+        mimetype|
+        owners|
+        parents|
+        size|
+        trashed
+<FileTreeFieldNameList> ::= "<FileTreeFieldName>(,<FileTreeFieldName>)*"
+
+gam <UserTypeEntity> print filetree [todrive <ToDriveAttribute>*]
+        [((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>
+              (querytime.* <Time>)*) |
+          (select <DriveFileEntity>|<DriveFileEntityShortcut> [selectsubquery <QueryDriveFile>]
+              [depth <Number>])]
+        [anyowner|(showownedby any|me|others)]
+        [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
+        [filenamematchpattern <RegularExpression>]
+        <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
+        [excludetrashed]
+        [fields <FileTreeFieldNameList>]
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>]
+        [noindent]
+gam <UserTypeEntity> show filetree
+        [((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>
+              (querytime.* <Time>)*) |
+          (select <DriveFileEntity>|<DriveFileEntityShortcut> [selectsubquery <QueryDriveFile>]
+              [depth <Number>])]
+        [anyowner|(showownedby any|me|others)]
+        [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
+        [filenamematchpattern <RegularExpression>]
+        [excludetrashed]
+        <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
+        [fields <FileTreeFieldNameList>]
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>]
+```
+By default, the file tree starting at the root and all orphans are shown.
+* `select <DriveFileEntityListTree>` - All files in the selected folder and below are shown.
+* `selectsubquery <QueryDriveFile>` - Only the files in the selected folder that match the query are shown.
+
+The `depth <Number>` argument controls which files or folders within a selected folder are listed.
+* `depth -1` - all files and folders in the selected folder and below are listed; this is the default.
+* `depth 0` - the files or folders within a selected folder are listed, no descendants are listed.
+* `depth N` - the files and folders within the selected folder and those files and folders N levels below the selected folder are listed.
+
+By default, all types of files and folders are displayed. You can specify a list of MIME types to display or a list of MIME types to suppress.
+* `showmimetype <MimeTypeList>` - Display files and folders with the specified MIME types.
+* `showmimetype not <MimeTypeList>` - Display files and folders with MIME types other than those specified.
+
+The `minimumfilesize <Integer>` option allows you to limit the display to files with binary content of size >= `<Integer>`.
+
+The `filenamematchpattern <RegularExpression>` option allows you to limit the display to files whose name matches `<RegularExpression>`.
+
+Use [Permission matches](#permission-matches) to limit the display to files with matching permissions.
+
+Use the `excludetrashed` option to suppress display of files in the trash.
+
+By default, only the file/folder name is displayed; use the following options to display additional fields.
+* `fields <FileTreeFieldNameList>` - Display the selected fields.
+* `delimiter <Character>` - If any field has multiple values, separate them with `<Character>`; the default value is `csv_output_field_delimiter` from `gam.cfg`.
+
+For fields `explicitlytrashed` and `trashed`, only True values are shown with `show filetree`; True and False values are shown with `print filetree`.
+
+For `print filetree`, use the `noindent` option to eliminate the indentation in front of the file name.
+
+### Examples
+Show full file tree including the file id and mimetype:
+```
+gam user testuser show filetree fields id,mimetype
+```
+Show file tree starting at the folder named "Middle Folder" and 2 levels deeper
+```
+gam user testuser show filetree select drivefilename "Middle Folder" depth 2
 ```

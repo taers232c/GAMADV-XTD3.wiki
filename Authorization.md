@@ -266,17 +266,20 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Create Client credentials
 ```
 gam oauth|oauth2 create|request [<EmailAddress>]
+gam oauth|oauth2 create|request [admin <EmailAddress>] [scopes <APIScopeURLList>]
 ```
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
+* `scopes <APIScopeURLList>` - A set of specific scopes rather than the; if omitted, you will be prompted to select your desired scopes.
 
-Select a list of APIs; GAM uses a browser to get final authorization from Google for these APIs and
+GAM uses a browser to get final authorization from Google for these APIs and
 writes the credentials into the file `oauth2.txt`.
 Make sure that the logged in user in the browser matches the specified `<EmailAddress>`.
 
 If the computer on which you are running GAM does not have access to a browser or if you are on a PC and
-your default browser is Internet Explorer or Edge, issue this command:
+your default browser is Internet Explorer or Edge, add `config no_browser` to the command.
 ```
-gam config no_browser true oauth request [<EmailAddress>]
+gam config no_browser true oauth create [<EmailAddress>]
+gam config no_browser true oauth create [admin <EmailAddress>] [scopes <APIScopeURLList>]
 ```
 You will be given instructions on how to get the authorization on another computer and apply it locally.
 Or, if you're on a PC and have Firefox or Chrome, you can perform the steps locally.
