@@ -7,6 +7,15 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.03.20
+
+Fixed bug that improperly set return code to 60 in `gam <UserTypeEntity> create|add drivefile`.
+
+Fixed pyinstaller issue that caused this message to appear at the end of each command:
+```
+Failed to execute script gam
+```
+
 ### 5.03.19
 
 Added suboption `summary none|only|plus` to option `countsonly` in `gam <UserTypeEntity> print filelist`
