@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.03.21
+
+Added code to wait for Service Account creation to complete in `gam create project` to avoid this error:
+```
+ERROR: 404: Requested entity was not found. - 404
+```
+
 ### 5.03.20
 
 Fixed bug that improperly set return code to 60 in `gam <UserTypeEntity> create|add drivefile`.
