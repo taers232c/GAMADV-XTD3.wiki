@@ -7,6 +7,17 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.03.23
+
+Added options `createdtime <Time>` and `modifiedtime <Time>` to `gam <UserTypeEntity> create drivefile`
+to allow setting these values.
+
+Added option `preservefiletimes` to `gam <UserTypeEntity> create|update drivefile` that, when used with
+`localfile <FileName>`, will set the createdtime and modifiedtime values from the local file.
+
+On some Linux systems getting the createdtime is problematic.
+* See: https://stackoverflow.com/questions/237079/how-to-get-file-creation-modification-date-times-in-python/39501288#39501288
+
 ### 5.03.22
 
 Added option `includederivedmembership` to `gam print groups` that is effective when
