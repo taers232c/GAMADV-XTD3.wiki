@@ -10,12 +10,12 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 ### 5.03.22
 
 Added option `includederivedmembership` to `gam print groups` that is effective when
-any of the options `roles`, 'members', 'managers' or `owners` is used.
+any of the options `roles`, `members`, `managers` or `owners` is used.
 This option causes the API to list indirect members of groups.
 
 Added option `totalcount` to `gam print groups` that is effective when
-any of the options `countsonly`, 'memberscount', 'managerscount' or `ownerscount` is used.
-A column 'TotalCount' that is the total number of members in a group will be included.
+any of the options `countsonly`, `memberscount`, `managerscount` or `ownerscount` is used.
+A column `TotalCount` that is the total number of members in a group will be included.
 
 The following command combines these two options to give you a listing of all of your groups
 with their membership counts. The counts will be higher than expected as the API returns
