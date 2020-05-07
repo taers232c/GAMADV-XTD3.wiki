@@ -274,7 +274,9 @@ gam print groups [todrive <ToDriveAttribute>*]
         [maxresults <Number>]
         [allfields|([basic] [settings] <GroupFieldName>* [fields <GroupFieldNameList>])]
         [nodeprecated]
-        [roles <GroupRoleList>] [members|memberscount] [managers|managerscount] [owners|ownerscount] [countsonly]
+        [roles <GroupRoleList>]
+        [members|memberscount] [managers|managerscount] [owners|ownerscount] [totalcount] [countsonly]
+        [includederivedmembership]
         [notsuspended|suspended]
         [types <GroupTypeList>]
         [memberemaildisplaypattern|memberemailskippattern <RegularExpression>]
@@ -329,6 +331,10 @@ By default, no members, managers or owners in the group are displayed; these opt
 * `owners` - Display list of owners
 * `ownerscount` - Display count of owners but not individual owners
 * `countsonly` - Change any `members`, `managers` or `owners` options to `memberscount`, `managerscount` or `ownerscount`
+* `totalcount` - Display sum of counts of members, managers, owners.
+
+The `includederivedmembership` option causes the API to expand type GROUP and type CUSTOMER
+members to display their constituent members while still displaying the original member.
 
 By default, when displaying members from a group, all members, whether suspended or not, are included.
 * `notsuspended` - Display only non-suspended members
