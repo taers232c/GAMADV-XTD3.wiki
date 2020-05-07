@@ -68,6 +68,7 @@
         (localfile <FileName>)|
         (mimetype <MimeType>)|
         (ocrlanguage <Language>)|
+        (preservefiletimes [<Boolean>])|
         (privateproperty <PropertyKey> <PropertyValue>)|
         (publicproperty <PropertyKey> <PropertyValue>)|
         (property <PropertyKey> <PropertyValue> [private|public])|
@@ -93,6 +94,8 @@
 <DriveFileCreateAttribute> ::=
         <DriveFileAttribute>|
         <DriveFileParentAttribute>|
+        (createddate|createdtime <Time>)|
+        (modifieddate|modifiedtime <Time>)|
         ignoredefaultvisibility|
         usecontentasindexabletext
 
@@ -123,6 +126,14 @@ You can specify where the new file is to be located:
 * `teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>` - A Team Drive ID and a folder name  on that Team Drive.
 * `teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>` - A Team Drive name and a folder name on that Team Drive.
 * If none of the parent options are specified, the parent folder is the root folder.
+
+By default, Google assigns the current time to the attributes `createdTime` and `modifiedTime`; you can assign your own values
+with `createdtime <Time>` and `modified <Time>`.
+
+The option `preservefiletimes, when used with `localfile <FileName>`, will set the `createdTime` and `modifiedTime` attributes from the local file.
+
+On some Linux systems getting the createdtime is problematic.
+* See: https://stackoverflow.com/questions/237079/how-to-get-file-creation-modification-date-times-in-python/39501288#39501288
 
 These are the naming rules:
 * `create drivefile localfile "LocalFile.csv"` - Google Drive file is named "LocalFile.csv"
@@ -201,6 +212,14 @@ gam <UserTypeEntity> update drivefile <DriveFileEntity>
         <DriveFileUpdateAttribute>*
         [gsheet|csvsheet <SheetEntity>] [charset <CharSet>] [columndelimiter <Character>]
 ```
+By default, Google assigns the current time to the attribute `modifiedTime`; you can assign your own valueu
+with `modified <Time>`.
+
+The option `preservefiletimes, when used with `localfile <FileName>`, will set the `modifiedTime` attribute from the local file.
+
+On some Linux systems getting the createdtime is problematic.
+* See: https://stackoverflow.com/questions/237079/how-to-get-file-creation-modification-date-times-in-python/39501288#39501288
+
 These are the naming rules:
 * `update drivefile drivefilename "GoogleFile.csv" localfile "NewLocalFile.csv"` - Google Drive file "GoogleFile.csv" is renamed "NewLocalFile.csv"
 * `update drivefile drivefilename "GoogleFile.csv" newfilename "NewGoogleFile.csv" localfile "NewLocalFile.csv"` - Google Drive file "GoogleFile.csv" is renamed "NewGoogleFile.csv"
