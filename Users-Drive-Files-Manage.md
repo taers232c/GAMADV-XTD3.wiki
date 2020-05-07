@@ -212,7 +212,7 @@ gam <UserTypeEntity> update drivefile <DriveFileEntity>
         <DriveFileUpdateAttribute>*
         [gsheet|csvsheet <SheetEntity>] [charset <CharSet>] [columndelimiter <Character>]
 ```
-By default, Google assigns the current time to the attribute `modifiedTime`; you can assign your own valueu
+By default, Google assigns the current time to the attribute `modifiedTime`; you can assign your own value
 with `modifiedtime <Time>`.
 
 The option `preservefiletimes`, when used with `localfile <FileName>`, will set the `modifiedTime` attribute from the local file.
