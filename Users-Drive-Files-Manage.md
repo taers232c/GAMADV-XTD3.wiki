@@ -128,9 +128,9 @@ You can specify where the new file is to be located:
 * If none of the parent options are specified, the parent folder is the root folder.
 
 By default, Google assigns the current time to the attributes `createdTime` and `modifiedTime`; you can assign your own values
-with `createdtime <Time>` and `modified <Time>`.
+with `createdtime <Time>` and `modifiedtime <Time>`.
 
-The option `preservefiletimes, when used with `localfile <FileName>`, will set the `createdTime` and `modifiedTime` attributes from the local file.
+The option `preservefiletimes`, when used with `localfile <FileName>`, will set the `createdTime` and `modifiedTime` attributes from the local file.
 
 On some Linux systems getting the createdtime is problematic.
 * See: https://stackoverflow.com/questions/237079/how-to-get-file-creation-modification-date-times-in-python/39501288#39501288
@@ -213,9 +213,9 @@ gam <UserTypeEntity> update drivefile <DriveFileEntity>
         [gsheet|csvsheet <SheetEntity>] [charset <CharSet>] [columndelimiter <Character>]
 ```
 By default, Google assigns the current time to the attribute `modifiedTime`; you can assign your own valueu
-with `modified <Time>`.
+with `modifiedtime <Time>`.
 
-The option `preservefiletimes, when used with `localfile <FileName>`, will set the `modifiedTime` attribute from the local file.
+The option `preservefiletimes`, when used with `localfile <FileName>`, will set the `modifiedTime` attribute from the local file.
 
 On some Linux systems getting the createdtime is problematic.
 * See: https://stackoverflow.com/questions/237079/how-to-get-file-creation-modification-date-times-in-python/39501288#39501288
