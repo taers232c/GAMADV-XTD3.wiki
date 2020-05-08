@@ -4,7 +4,7 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
-- [Special quoting for contact groups](#special-quoting-for-contact groups)
+- [Special quoting for contact groups](#special-quoting-for-contact-groups)
 - [Create user contacts](#create-user-contacts)
 - [Select user contacts](#select-user-contacts)
 - [Update user contacts](#update-user-contacts)
