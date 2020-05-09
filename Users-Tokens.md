@@ -32,6 +32,7 @@ By default, all client tokens for a user are displayed, use `clientid <ClientID>
 
 ### Example
 You want a list of all Google Apps being used by your users.
+
 Serial processing
 ```
 gam config csv_output_header_filter "^user$,displayText" redirect csv UserApps.csv [todrive <ToDriveAttributes>*] all users print tokens
