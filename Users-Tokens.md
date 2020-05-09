@@ -29,3 +29,24 @@ gam print tokens|token [todrive <ToDriveAttributes>*] [clientid <ClientID>]
 By default, all client tokens for a user are displayed, use `clientid <ClientID>` to display a specific client token.
 
 * `delimiter <Character>` - Separate `scopes` entries with `<Character>`; the default value is `csv_output_field_delimiter` from `gam.cfg`.
+
+### Example
+You want a list of all Google Apps being used by your users.
+Serial processing
+```
+gam config csv_output_header_filter "^user$,displayText" redirect csv UserApps.csv [todrive <ToDriveAttributes>*] all users print tokens
+```
+* `config csv_output_header_filter "^user$,displayText"` - Select relevant columns
+* `redirect csv UserApps.csv` - Specify CSV file
+* `[todrive <ToDriveAttributes>*]` - Optional, upload CSV to Google Drive
+* `all users print tokens` - Get the apps
+
+Parallel processing
+```
+gam config auto_batch_min 1 num_threads 10 csv_output_header_filter "^user$,displayText" redirect csv UserApps.csv multiprocess [todrive <ToDriveAttributes>*] all users print tokens
+```
+* `config auto_batch_min 1 num_threads 10` - Turn on parallel processing
+* `csv_output_header_filter "^user$,displayText"` - Select relevant columns
+* `redirect csv UserApps.csv multiprocess` - Specify CSV file with parallel processing
+* `[todrive <ToDriveAttributes>*]` - Optional, upload CSV to Google Drive
+* `all users print tokens` - Get the apps
