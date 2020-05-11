@@ -179,10 +179,6 @@ Additional columns are generated to display the number and status of ChromeOS de
 * `minusercount <Number>` - Display the OU if it has at leaset `<Number>` users
 * `maxusercount <Number>` - Display the OU if it has no more than `<Number>` users
 
-The column headings depend on the value of `gam.cfg/print_native_names`;
-* `False` - InheritanceBlocked,Description,Name,ID,Path,ParentID,Parent
-* `True` - blockInheritance,description,name,orgUnitId,orgUnitPath,parentOrgUnitId,parentOrgUnitPath
-
 ### Examples:
 Show all OUs with at least one user.
 ```
