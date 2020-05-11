@@ -326,7 +326,7 @@ For `<UserTypeEntity>` See: [Collections of Users](Collections-of-Users)
 gam calendar <CalendarEntity> update event [<EventEntity>] <EventUpdateAttribute>+ [<EventNotificationAttribute>]
 ```
 If `<EventEntity>` is not specified, all events in `<CalendarEntity>` are selected. This is not typically used
-unless you're trying to change a basic `<EventAttribute>`, e.g., `color` on all events.
+unless you're trying to change a basic `<EventAttribute>`, e.g., `color`, on all events.
 
 You can clear/modify existing attributes:
 * `clearattachments` - Delete all attachments
