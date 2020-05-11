@@ -100,6 +100,11 @@ gam <UserTypeEntity> vacation <Boolean> subject <String>
         [html [<Boolean>]] [contactsonly] [domainonly]
         [start|startdate <Date>] [end|enddate <Date>]
 ```
+It's highly recommended to set (overwrite) start and end date. Otherwise it may not work for users who used vacation messages previously and where the end date is already expired.
+
+Example: 
+```gam user@domain.com vacation ON subject "[Out of Office]" file autoreply.eml start 2000-01-01 end 2999-01-01```
+
 ## Display vacation
 ```
 gam <UserTypeEntity> show vacation [compact|format|html] [enabledonly]
