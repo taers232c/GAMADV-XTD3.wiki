@@ -382,6 +382,9 @@ For `<UserTypeEntity>` See: [Collections of Users](Collections-of-Users)
 ```
 gam <UserTypeEntity> update events <UserCalendarEntity> [<EventEntity>] <EventUpdateAttribute>+ [<EventNotificationAttribute>]
 ```
+If `<EventEntity>` is not specified, all events in `<UserCalendarEntity>` are selected. This is not typically used
+unless you're trying to change a basic `<EventAttribute>`, e.g., `color` on all events.
+
 You can clear/modify existing attributes:
 * `clearattachments` - Delete all attachments
 * `clearhangoutsmeet` - Clear Hangouts/Meet link
@@ -436,6 +439,8 @@ Use `jsonattendees file ./attendees.json` in `create/update event`.
 gam <UserTypeEntity> delete events <UserCalendarEntity> [<EventEntity>] [doit] [<EventNotificationAttribute>]
 gam <UserTypeEntity> purge events <UserCalendarEntity> [<EventEntity>] [doit] [<EventNotificationAttribute>]
 ```
+If `<EventEntity>` is not specified, all events in `<UserCalendarEntity>` are selected. This is not typically used.
+
 No events are deleted unless you specify the `doit` option; omit `doit` to verify that you properly selected the events to delete.
 
 When events are deleted from a calendar, they are moved to the calendar's trash and are only permanently deleted (purged) after 30 days.
