@@ -480,8 +480,8 @@ gam print users [todrive <ToDriveAttribute>*]
         [issuspended <Boolean>]
 ```
 
-Use these options to select users; if none are chosen, all users in the account are selected:
-* `domain <DomainName>` - Limit users to those in `<DomainName>`, others users an all domains in the account are selected
+By default, users in all domains in the account are selected; these options allow selection of subsets of users:
+* `domain <DomainName>` - Limit users to those in `<DomainName>`
 * `(query <QueryUser>)|(queries <QueryUserList>)` - Limit users to those that match a query
 * `limittoou <OrgUnitPath>` - Limit users to those in the specified `<OrgUnitPath>`
 * `deleted_only|only_deleted` - Only display deleted users
@@ -558,8 +558,8 @@ gam print users [todrive <ToDriveAttribute>*]
         [formatjson] [quotechar <Character>] [countonly]
         [issuspended <Boolean>]
 ```
-Use these options to select users; if none are chosen, all users in the account are selected:
-* `domain <DomainName>` - Limit users to those in `<DomainName>`, others users an all domains in the account are selected
+By default, users in all domains in the account are selected; these options allow selection of subsets of users:
+* `domain <DomainName>` - Limit users to those in `<DomainName>`
 * `(query <QueryUser>)|(queries <QueryUserList>)` - Limit users to those that match a query
 * `limittoou <OrgUnitPath>` - Limit users to those in the specified `<OrgUnitPath>`
 * `deleted_only|only_deleted` - Only display deleted users
