@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.03.26
+
+Updated code to properly handle specifying an expiration time when creating a drive file ACL.
+GAM must first create the ACL and then update it with the expiration time.
+
 ### 5.03.25
 
 Fixed bug that caused a trap in `gam <UserTypeEntity> show calendars showdeleted`.
