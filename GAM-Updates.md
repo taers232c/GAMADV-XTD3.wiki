@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.03.28
+
+Updated code in `gam info domain` to perform retries when getting license information to
+avoid this warning: `WARNING: No User counts data available.`
+
 ### 5.03.27
 
 Added option `formatjson` to `gam <UserTypeEntity> show fileinfo`.
