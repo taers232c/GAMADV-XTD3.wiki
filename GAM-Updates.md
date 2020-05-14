@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.03.30
+
+Updated code in `gam report usageparameters` to avoid a trap due to a Google API change.
+
 ### 5.03.29
 
 Following Jay's lead, cleaned up code for `gam report`; in particular, backing up to earlier dates to find data.
