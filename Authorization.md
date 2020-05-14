@@ -202,7 +202,7 @@ gam use project [admin <EmailAddress>] [project <ProjectID>]
 ## Update an existing project for GAM authorization
 This command is used when GAM has added new capabilities that require additional APIs to be added to your project.
 ```
-gam update project [<EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
+gam update project [[admin] <EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
 ```
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
 
@@ -214,7 +214,7 @@ Use these options to select projects.
 
 ## Delete an existing project for GAM authorization
 ```
-gam delete project [<EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
+gam delete project [[admin] <EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
 ```
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
 
@@ -227,7 +227,7 @@ Use these options to select projects.
 ## Display projects
 Display Google API projects as an indented list of keys and values.
 ```
-gam show projects [<EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
+gam show projects [[admin] <EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
 ```
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
 
@@ -240,7 +240,7 @@ Use these options to select projects.
 
 Display Google API projects as columns of fields.
 ```
-gam print projects [<EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
+gam print projects [[admin] <EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
         [todrive <ToDriveAttributes>*] [formatjson] [quotechar <Character>]
 ```
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
@@ -286,7 +286,7 @@ Or, if you're on a PC and have Firefox or Chrome, you can perform the steps loca
 
 ## Update Client credentials
 ```
-gam oauth update [<EmailAddress>]
+gam oauth update [[admin] <EmailAddress>]
 ```
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
 
@@ -366,7 +366,7 @@ file or define a new section in `gam.cfg` that refrences a different `oauth2serv
 * `<ServiceAccountDisplayName>` - `<ServiceAccountName>`
 * `<ServiceAccountDescription>` - `<ServiceAccountDisplayName>`
 ```
-gam add svcacct [<EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
+gam add svcacct [[admin] <EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
         [saname <ServiceAccountName>] [sadisplayname <ServiceAccountDisplayName>]
         [sadescription <ServiceAccountDescription>]
 ```
@@ -388,7 +388,7 @@ After adding an additional service account, you can select specific access APIs 
 
 ## Delete Service Accounts from projects
 ```
-gam delete svcacct [<EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
+gam delete svcacct [[admin] <EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
         (saemail <ServiceAccountEmail>)|(saname <ServiceAccountName>)|(sauniqueid <ServiceAccountUniqueID>)
 ```
 * `<EmailAddress>` - G Suite administrator; if omitted, you will be prompted for the address
@@ -402,11 +402,13 @@ Use these options to select projects.
 ## Display Service Accounts for projects
 Display Service Accounts as an indented list of keys and values.
 ```
-gam show svcaccts [<EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
+gam show svcaccts [[admin] <EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
+        [showsakeys all|system|user]
 ```
 Display Service Accounts as columns of fields.
 ```
-gam print svcaccts [<EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
+gam print svcaccts [[admin] <EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
+        [showsakeys all|system|user]
         [todrive <ToDriveAttributes>*] [formatjson] [quotechar <Character>]
 ```
 * `<EmailAddress>` - G Suite administrator; if omitted, you will be prompted for the address
@@ -417,6 +419,11 @@ Use these options to select projects.
 * `gam` - Projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`
 * `<ProjectID>` - A Google API project ID
 * `filter <String>` - A filter to select projects accessible by the administrator; see the API documentation
+
+By default, no Service Account key information is displayed, use the following options to display keys.
+* `showsakeys all` - Display system and user keys; this is the default when keys are displayed
+* `showsakeys system` - Display system keys
+* `showsakeys user` - Display user keys
 
 ## Manage Service Account keys
 The `oauth2service.json` file contains a private key that is used to authenticate Service Account access.

@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.03.31
+
+Added option `showsakeys all|system|user` to `gam print|show svcaccts` that adds service account
+key information to the display. This requires an additional API call per service account.
+
 ### 5.03.30
 
 Updated code in `gam report usageparameters` to avoid a trap due to a Google API change.
