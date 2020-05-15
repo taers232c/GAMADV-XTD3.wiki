@@ -71,6 +71,7 @@ gam oauth update
 ## API documentation
 * https://cloud.google.com/resource-manager/reference/rest/v1/projects/create
 * https://cloud.google.com/resource-manager/reference/rest/v1/projects/list
+* https://cloud.google.com/resource-manager/reference/rest/v1/projects/getIamPolicy
 * https://developers.google.com/identity/protocols/googlescopes
 * https://cloud.google.com/iam/docs/understanding-service-accounts
 
@@ -228,6 +229,7 @@ Use these options to select projects.
 Display Google API projects as an indented list of keys and values.
 ```
 gam show projects [[admin] <EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
+        [states all|active|deleterequested] [showiampolicies 0|1|3]
 ```
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
 
@@ -237,11 +239,15 @@ Use these options to select projects.
 * `gam` - Projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`
 * `<ProjectID>` - A Google API project ID
 * `filter <String>` - A filter to select projects accessible by the administrator; see the API documentation
+* `states all|active|deleterequested` - Limit display to projects based on state; the default is `active`
+
+Use the `showiampolicies 0|1|3` option to display IAM policy information for the project.
 
 Display Google API projects as columns of fields.
 ```
-gam print projects [[admin] <EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
-        [todrive <ToDriveAttributes>*] [formatjson] [quotechar <Character>]
+gam print projects [[admin] <EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)] [todrive <ToDriveAttribute>*]
+        [states all|active|deleterequested] [showiampolicies 0|1|3 [onememberperrow]]
+        [delimiter <Character>]] [[formatjson] [quotechar <Character>]
 ```
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
 
@@ -251,6 +257,14 @@ Use these options to select projects.
 * `gam` - Projects accessible by the administrator that were created by Gam, i.e, their project ID begins with `gam-project-`
 * `<ProjectID>` - A Google API project ID
 * `filter <String>` - A filter to select projects accessible by the administrator; see the API documentation
+* `states all|active|deleterequested` - Limit display to projects based on state; the default is `active`
+
+Use the `showiampolicies 0|1|3` option to display IAM policy information for the project. Each role in the policy will be displayed on
+a separate row; by default, all members will be shown on that row. By default, the members are separated by
+the `csv_output_field_delimiter' from `gam.cfg`.
+* `delimiter <Character>` - Separate list items with `<Character>`
+
+Use the `onememberperrow` option to show separate rows for each tole/member combination.
 
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
