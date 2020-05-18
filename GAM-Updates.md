@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.03.35
+
+Fixed bug in `gam print|show projects` that caused a trap.
+
 ### 5.03.34
 
 Updated code to properly handle `gam.cfg` section selection in conjunction with `csv` processung.
