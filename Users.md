@@ -473,7 +473,7 @@ gam print users [todrive <ToDriveAttribute>*]
         ([domain <DomainName>] [(query <QueryUser>)|(queries <QueryUserList>)]
          [limittoou <OrgUnitPath>] [deleted_only|only_deleted])
         [orderby <UserOrderByFieldName> [ascending|descending]]
-        [groups] [license|licenses|licence|licences]
+        [groups|groupsincolumns] [license|licenses|licence|licences]
         [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
         [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>] [quoteplusphonenumbers]
@@ -491,22 +491,30 @@ By default, users in all domains in the account are selected; these options allo
 ```
 gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
         [orderby <UserOrderByFieldName> [ascending|descending]]
-        [groups] [license|licenses|licence|licences]
+        [groups|groupsincolumns] [license|licenses|licence|licences]
         [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
         [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>] [quoteplusphonenumbers]
         [issuspended <Boolean>]
 gam <UserTypeEntity> print users [todrive <ToDriveAttribute>*]
         [orderby <UserOrderByFieldName> [ascending|descending]]
-        [groups] [license|licenses|licence|licences]
+        [groups|groupsincolumns] [license|licenses|licence|licences]
         [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
         [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>] [quoteplusphonenumbers]
         [issuspended <Boolean>]
 ```
 
-By default, Gam gets no group membership information for each user.
-* `groups` - Get group membership information; an additional API call per user is required
+By default, Gam gets no group membership information for each user. The `groups` and `groupsincolumns`
+will group membership information; an additional API call per user is required
+
+With `groups', there will be two columns displayed: `GroupsCount` and `Groups`.
+* `GroupsCount` - The number of groups to which the user belongs
+* `Groups` - A list of group email addresses
+
+With `groupsincolumns', there will be multiple columns displayed: `Groups` and `Groups.<Number>`.
+* `Groups` - The number of groups to which the user belongs
+* `Groups.<Number>` - A single group enail address
 
 By default, Gam gets no license information for each  user.
 * `license|licenses|licence|licences` - Get license information; an additional API call per user is required
