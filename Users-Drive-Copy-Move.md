@@ -5,6 +5,8 @@
 - [Definitions](#definitions)
 - [Copy files and folders](#copy-files-and-folders)
 - [Move files and folders](#move-files-and-folders)
+  - [Simple moves by changing parents](#simple-moves-by-changing-parents)
+  - [Complex moves](#complex-moves)
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
@@ -137,6 +139,13 @@ When copied, a target folder inherits the permissions of its parent folder; thes
 Use the `summary` option to get a two-line summary of the actions performed.
 
 ## Move files and folders
+## Simple moves by changing parents
+If you are simply trying to move a file or folder from one location to another on the same drive,
+use the following.
+```
+gam <UserTypeEntity> update drivefile <DriveFileEntity> <DriveFileParentAttribute>
+```
+## Complex moves
 ```
 gam <UserTypeEntity> move drivefile <DriveFileEntity> [newfilename <DriveFileName>]
         [summary [<Boolean>]]
