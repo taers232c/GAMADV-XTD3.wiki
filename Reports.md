@@ -125,7 +125,6 @@ Customer reports are generaly available up to two days before the current date.
         gmail|
         gplus|
         meet|
-        mobile|
         sites
 <CustomerServiceNameList> ::= "<CustomerServiceName>(,<CustomerServiceName>)*"
 
@@ -199,7 +198,8 @@ User reports are generaly available up to 14 days before the current date.
         classroom|
         docs|
         drive|
-        gmail
+        gmail|
+        gplus
 <UserServiceNameList> ::= "<UserServiceName>(,<UserServiceName>)*"
 
 gam report users|user [todrive <ToDriveAttributes>*]
