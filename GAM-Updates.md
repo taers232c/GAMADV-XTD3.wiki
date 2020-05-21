@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.03.38
+
+Improved performance of `group_users|group_users_ns|group_users_susp <GroupList>` when `recursive` is specified.
+
 ### 5.03.37
 
 Updated `gam <UserTypeEntity> get drivefile` to properly set the end-of-line character on Windows
