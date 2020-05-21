@@ -435,8 +435,9 @@ Group
 ...
 ```
 For each row, the value from the Group column is used as the group name.
-
-`gam csvkmd groups Group.csv keyfield Group print users`
+```
+gam csvkmd groups Group.csv keyfield Group print users
+```
 
 ### Example 2
 The CSV File GradYear.csv has graduation years; you have to convert GradYear to group name `GradYear-parents@domain.com`, `keyvalue` is required.
@@ -447,8 +448,9 @@ GradYear
 ...
 ```
 For each row, the value from the GradYear column replaces the keyField name in the `keyvalue` argument and that value is used as the group name.
-
-`gam csvkmd group GradYear.csv keyfield GradYear keyvalue GradYear-parents@domain.com print users`
+```
+gam csvkmd group GradYear.csv keyfield GradYear keyvalue GradYear-parents@domain.com print users
+```
 
 ### Example 3
 The CSV File GradYear.csv has graduation years; you have to convert GradYear to group name `LastTwoDigitsOfGradYear-parents@domain.com`, `keypattern` and `keyvalue` are required.
@@ -459,8 +461,9 @@ GradYear
 ...
 ```
 For each row, the value from the GradYear column is matched against the `keypattern` and the matched segments are substituted into the `keyvalue` argument and that value is used as the group name.
-
-`gam csvkmd group GradYear.csv keyfield GradYear keypattern '20(..)' keyvalue '\1-parents@domain.com' print users`
+```
+gam csvkmd group GradYear.csv keyfield GradYear keypattern '20(..)' keyvalue '\1-parents@domain.com' print users
+```
 
 ## Examples using multiple queries
 
