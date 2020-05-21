@@ -96,8 +96,8 @@ See https://support.google.com/chrome/a/answer/1698333
 
 `<QueryCrOSList>` may require special quoting based on whether the queries contain spaces, commas or single quotes.
 
-* Surround `<QueryCrOSList>` with " "
-* Surround each query with \" \", separate the queries with commas.
+* Surround `<QueryCrOSList>` with `" "`
+* Surround each query with `\" \"`, separate the queries with commas.
 
 ```
 queries "\"orgUnitPath='/Path/To/OU 1'\",\"orgUnitPath='/Path/To/OU 2'\",\"orgUnitPath='/Path/To/OU 3'\""
