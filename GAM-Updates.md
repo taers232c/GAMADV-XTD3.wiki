@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.03.37
+
+Updated `gam <UserTypeEntity> get drivefile` to properly set the end-of-line character on Windows
+when the `gsheet|csvsheet <SheetEntity>` option was used to download a Google Sheet.
+
 ### 5.03.36
 
 Added option `groupsincolumns` to `gam print users` as an alternative to the `groups` option.
