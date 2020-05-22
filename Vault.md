@@ -197,7 +197,7 @@ For `corpus mail`, you can specify search terms to limit the scope of data:
 
 For `corpus mail`, you can specify whether to exclude draft messages:
 * `excludedrafts False` - Do not exclude drafts, this is the default
-* `excludedrafts Truw` - Exclude drafts
+* `excludedrafts True` - Exclude drafts
 
 For `corpus mail`, you can specify whether to export confidential mode content:
 * `showconfidentialmodecontent false` - Do not export confidential mode content
