@@ -224,9 +224,15 @@ gam download vaultexport|export <MatterItem> <ExportItem> [targetfolder <FilePat
 By default, the export file will be downloaded to the directory specified by `drive_dir` in gam.cfg.
 * `targetfolder <FilePath>` - The export file will be downloaded to `<FilePath>`
 
-By default, the export file has a long name made up of the matter name, export name and date.
-This name is used for the top level Zip file, Zip files extracted from the top level Zip file will still have their long names.
-* `targetname <FileName>` - Specify a name for the downloaded Zip file.
+By default, the export files have long names made up of the matter name, export name and date.
+* `targetname <FileName>` - Specify a name for the top level files: `.zip`, `.xml`, `.csv`.
+
+The extensions of the top level files will be appended to `<FileName>`.
+
+Alternatively, `<FileName>` can contain the strings `#objectname#`, `#filename#`
+and `#extension#` which will be replaced by the values from the original object names to construct a complete top level name.
+
+Zip files extracted from the top level Zip file will still have their long names.
 
 * `noverify` - Do not verify MD5 hash on downloaded file
 * `noextract` - Do not extract files from downloaded Zip file
