@@ -160,7 +160,7 @@ Specify the corpus of data, this option is required::
 * `drive`
 * `mail`
 * `groups`
-* `hangoutschat`
+* `hangouts_chat`
 
 Specify the search method, this option is required:
 * `accounts <EmailAddressEntity>` - Search all accounts specified in `<EmailAddressEntity>`
@@ -279,7 +279,7 @@ Specify the corpus of data, this option is required::
 * `drive`
 * `mail`
 * `groups`
-* `hangoutschat`
+* `hangouts_chat`
 
 Specify the search method, this option is required:
 * `accounts|groups|users <EmailAddressEntity>` - Search all accounts specified in `<EmailAddressEntity>`
