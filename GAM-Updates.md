@@ -13,7 +13,7 @@ Fixed `gam download vaultexport|export` to properly handle the `targetname <File
 Previously, all of the top level files downloaded were given the same `<FileName>` and overwrote each other.
 Now, the extensions of the top level files will be appended to `<FileName>` so that
 distinct files are downloaded and written. Alternatively, `<FileName>` can contain the strings `#objectname#`, `#filename#`
-and `#extension#` which will be replaced by the values from the orignal object names.
+and `#extension#` which will be replaced by the values from the orignal object names to construct a complete top level name.
 
 ### 5.03.39
 
