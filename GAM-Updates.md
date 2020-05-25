@@ -9,8 +9,8 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 5.03.41
 
-Added option `convertparents` to `gam <UserTypeEntity> create|add drivefileshortcut <DriveFileEntity>`; this options causes
-GAM to convert all but the last parent references in `<DriveFileEntity>` to shortcuts.
+Added option `convertparents` to `gam <UserTypeEntity> create|add drivefileshortcut <DriveFileEntity>`; this option causes
+GAM to convert all but the last parent reference in `<DriveFileEntity>` to shortcuts.
 Previously, if you didn't specify the `shortcutname <String>` option, the shortcut was named `Shortcut to <DriveFileName>`
 where `<DriveFileName>` is the name of each file referenced in `<DriveFileEntity>`. Now, to be consistent with Google Drive,
 the shortcut will be named `<DriveFileName>`. `<String>` can contain the string `#filename#` which will be replaced with
