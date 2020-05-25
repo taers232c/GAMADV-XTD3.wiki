@@ -175,22 +175,26 @@ user Fred@yourdomain.com create drivefile drivefilename FooFolder mimetype gfold
 ## Create shortcuts
 ```
 gam <UserTypeEntity> create|add drivefileshortcut <DriveFileEntity> [shortcutname <String>]
-        [<DriveFileParentAttribute>]
+        [<DriveFileParentAttribute>|convertparents]
         [csv [todrive <ToDriveAttribute>*]] [returnidonly]
 ```
 Shortcuts will be created for all files in `<DriveFileEntity>`; if `shortcutname <String>`
-is not specified, the shortcuts will be named `Shortcut to <DriveFileName>` where `<DriveFileName>`
-is the name of each file referenced in `<DriveFileEntity>`.
+is not specified, the shortcuts will be named `<DriveFileName>` where `<DriveFileName>`
+is the name of each file referenced in `<DriveFileEntity>`. `<String>` can contain the string `#filename#` which will be replaced with
+`<DriveFileName>`; e.g., `shortcutname "Shortcut to #filename#"`.
 
-You can specify where the new shortcut is to be located:
-* `parentid <DriveFolderID>` - Folder ID.
-* `parentname <DriveFolderName>` - Folder name; the folder must be owned by `<UserTypeEntity>`.
-* `anyownerparentname <DriveFolderName>` - Folder name; the folder can be owned by any user, `<UserTypeEntity>` must be able to write to the folder.
-* `teamdriveparentid <DriveFolderID>` - Team Drive folder ID; when used alone, this indicates a specfic Team Drive folder.
-* `teamdriveparent <TeamDriveName>` - Team Drive name; when used alone, this indicates the root level of the Team Drive.
-* `teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>` - A Team Drive ID and a folder name  on that Team Drive.
-* `teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>` - A Team Drive name and a folder name on that Team Drive.
-* If none of the parent options are specified, the parent folder is the root folder.
+There are two modes of operaton:
+* `<DriveFileParentAttribute>` - Create shortcuts in specific locaions
+  * `parentid <DriveFolderID>` - Folder ID.
+  * `parentname <DriveFolderName>` - Folder name; the folder must be owned by `<UserTypeEntity>`.
+  * `anyownerparentname <DriveFolderName>` - Folder name; the folder can be owned by any user, `<UserTypeEntity>` must be able to write to the folder.
+  * `teamdriveparentid <DriveFolderID>` - Team Drive folder ID; when used alone, this indicates a specfic Team Drive folder.
+  * `teamdriveparent <TeamDriveName>` - Team Drive name; when used alone, this indicates the root level of the Team Drive.
+  * `teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>` - A Team Drive ID and a folder name  on that Team Drive.
+  * `teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>` - A Team Drive name and a folder name on that Team Drive.
+* `convertparents` - Convert all but the last parent references in `<DriveFileEntity>` to shortcuts. My testing shows that as parents are added to a file, they are added to the front of the parents list; thus, the last parent is the original parent.
+
+If neither `<DriveFileParentAttribute>` nor `convertparents` are specified, the shortcut is placed in the root folder (My Drive).
 
 By default, the user, shortcut name(ID) and file name(ID) are displayed on stdout.
 * `csv [todrive <ToDriveAttribute>*]` - Write user, shortcut name, shortcut ID, file name and file ID values to a CSV file.
