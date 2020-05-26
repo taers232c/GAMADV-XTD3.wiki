@@ -697,7 +697,7 @@ The `parents` column indicates the number of parents a file has and there are di
 
 The `showparentsidsaslist` option changes the output to be only two columns:
 ```
-''',parents,parentsIds,...
+...,parents,parentsIds,...
 ```
 The `parents` column indicates the number of parents a file has and the `parentsIds` column is a list of the parent IDs
 separated by `delimiter <Character>`; the default value is `csv_output_field_delimiter` from `gam.cfg`.
