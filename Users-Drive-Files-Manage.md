@@ -14,9 +14,12 @@
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
+* https://developers.google.com/drive/api/v3/ref-single-parent
+* https://developers.google.com/drive/api/v3/shared-drives-diffs
 
 ## Query documentation
 * https://developers.google.com/drive/api/v3/search-files
+* https://developers.google.com/drive/api/v3/ref-search-terms
 
 ## Definitions
 [Drive File Selection](Drive-File-Selection)
@@ -114,7 +117,7 @@
 ## Create files
 ```
 gam <UserTypeEntity> create|add drivefile [drivefilename <DriveFileName>]
-        <DriveFileCreateAttribute>*
+        <DriveFileCreateAttribute>* [enforcesingleparent <Boolean>]
         [csv [todrive <ToDriveAttribute>*]] [returnidonly]
 ```
 You can specify where the new file is to be located:
@@ -126,6 +129,12 @@ You can specify where the new file is to be located:
 * `teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>` - A Team Drive ID and a folder name  on that Team Drive.
 * `teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>` - A Team Drive name and a folder name on that Team Drive.
 * If none of the parent options are specified, the parent folder is the root folder.
+
+From the Google Drive API documentation.
+* `enforcesingleparent` - This parameter only takes effect if the item is not in a shared drive.
+  * `false` - Do not opt in to API behavior that aims for all items to have exactly one parent. Default.
+  * `true` - Opt in to API behavior that aims for all items to have exactly one parent.
+    * Requests that specify more than one parent fail.
 
 By default, Google assigns the current time to the attributes `createdTime` and `modifiedTime`; you can assign your own values
 with `createdtime <Time>` and `modifiedtime <Time>`.
@@ -213,19 +222,9 @@ The shortcut ID will only be valid when the return code of the command is 0; pro
 ```
 gam <UserTypeEntity> update drivefile <DriveFileEntity>
         [copy] [retainname|(newfilename <DriveFileName>)]
-        <DriveFileUpdateAttribute>*
+        <DriveFileUpdateAttribute>* [enforcesingleparent <Boolean>]
         [gsheet|csvsheet <SheetEntity>] [charset <CharSet>] [columndelimiter <Character>]
 ```
-By default, Google assigns the current time to the attribute `modifiedTime`; you can assign your own value
-with `modifiedtime <Time>`.
-
-The option `preservefiletimes`, when used with `localfile <FileName>`, will set the `modifiedTime` attribute from the local file.
-
-These are the naming rules:
-* `update drivefile drivefilename "GoogleFile.csv" localfile "NewLocalFile.csv"` - Google Drive file "GoogleFile.csv" is renamed "NewLocalFile.csv"
-* `update drivefile drivefilename "GoogleFile.csv" newfilename "NewGoogleFile.csv" localfile "NewLocalFile.csv"` - Google Drive file "GoogleFile.csv" is renamed "NewGoogleFile.csv"
-* `update drivefile drivefilename "GoogleFile.csv" retainname localfile "NewLocalFile.csv"` - Google Drive file "GoogleFile.csv" is not renamed
-
 You can change where the new file is to be located; this removes all other parent folders:
 * `parentid <DriveFolderID>` - Folder ID.
 * `parentname <DriveFolderName>` - Folder name; the folder must be owned by `<UserTypeEntity>`.
@@ -239,6 +238,23 @@ You can add/remove parent folders without affecting other parent folders.
 * `addparents|removeparents <DriveFolderIDList>` - Specify the parent folders by ID.
 * `addparentname|removeparentname <DriveFolderName>` - Perform the query: `"'me' in owners and name='<DriveFolderName>'"` to convert `<DriveFolderName>` to its `<DriveFolderID>`.
 * `addanyownerparentname|removeanyownerparentname <DriveFolderName>` - Perform the query: `"name='<DriveFolderName>'"` to convert `<DriveFolderName>` to its `<DriveFolderID>`.
+
+From the Google Drive API documentation.
+* `enforcesingleparent` - This parameter only takes effect if the item is not in a shared drive.
+  * `false` - Do not opt in to API behavior that aims for all items to have exactly one parent. Default.
+  * `true` - Opt in to API behavior that aims for all items to have exactly one parent.
+    * If the item's owner makes a request to add a single parent, the item is removed from all current folders and placed in the requested folder.
+    * Other requests that increase the number of parents fail, except when the canAddMyDriveParent file capability is true and a single parent is being added. 
+
+By default, Google assigns the current time to the attribute `modifiedTime`; you can assign your own value
+with `modifiedtime <Time>`.
+
+The option `preservefiletimes`, when used with `localfile <FileName>`, will set the `modifiedTime` attribute from the local file.
+
+These are the naming rules:
+* `update drivefile drivefilename "GoogleFile.csv" localfile "NewLocalFile.csv"` - Google Drive file "GoogleFile.csv" is renamed "NewLocalFile.csv"
+* `update drivefile drivefilename "GoogleFile.csv" newfilename "NewGoogleFile.csv" localfile "NewLocalFile.csv"` - Google Drive file "GoogleFile.csv" is renamed "NewGoogleFile.csv"
+* `update drivefile drivefilename "GoogleFile.csv" retainname localfile "NewLocalFile.csv"` - Google Drive file "GoogleFile.csv" is not renamed
 
 You can update a specific sheet within a Google spreadsheet.
 * `gsheet|csvsheet <String>` - Specify a sheet by name in a Google Sheets file to be updated

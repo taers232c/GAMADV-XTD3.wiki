@@ -7,6 +7,25 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.04.00
+
+Expanded options for selecting collections of files with `gam <UserTypeEntity> print filelist`.
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Drive-Files-Display
+
+Updated `gam <UserTypeEntity> print filelist filepath|fullpath` to include additional path information.
+Each path will start with:
+* `My Drive` - Files on My Drive that are not orphans
+* `Orphans` - Files on My Drive that are orphans
+* `SharedWithMe` - Files shared with the user that have no parent on My Drive
+* `SharedDrive` - Files on Shared Drives
+
+Added options `enforcesingleparent <Boolean>` and `movetonewownersroot <Boolean>`
+to the relevant `create|update drivefile` and `create drivefileacl` commands to allow testing of an upcoming Google Drive change.
+* See: https://developers.google.com/drive/api/v3/ref-single-parent
+Do NOT set `enforcesingleparent true` until you throughly understand its ramifications.
+This is a work in progress, I'm testing using `enforcesingleparent` with other commands like `copy|move drivefile'
+and 'transfer drive`.
+
 ### 5.03.41
 
 Added option `convertparents` to `gam <UserTypeEntity> create|add drivefileshortcut <DriveFileEntity>`; this option causes

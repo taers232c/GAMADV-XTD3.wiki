@@ -1,5 +1,6 @@
 # Users - Spreadsheets
 - [API documentation](#api-documentation)
+- [Query documentation](#query-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [JSON data quoting](#json-data-quoting)
@@ -24,9 +25,25 @@
 * https://developers.google.com/sheets/api/reference/rest/v4/ValueRenderOption
 * https://developers.google.com/sheets/api/reference/rest/v4/DateTimeRenderOption
 
+## Query documentation
+* https://developers.google.com/drive/api/v3/search-files
+* https://developers.google.com/drive/api/v3/ref-search-terms
+
 ## Definitions
 
 [Drive File Selection](Drive-File-Selection)
+
+<DriveFileParentAttribute> ::=
+        (parentid <DriveFolderID>)|
+        (parentname <DriveFolderName>)|
+        (anyownerparentname <DriveFolderName>)|
+        (teamdriveparentid <DriveFolderID>)|
+        (teamdriveparent <TeamDriveName>)|
+        (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
+        (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>))|
+        (teamdriveparentid <DriveFolderID>)|(teamdriveparent <TeamDriveName>)|
+        (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
+        (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>)
 
 * The following right-hand side characters are literal: `{}[],'":`
 * The following right-hand side characters are part of the meta-syntax: `<>()*|`
@@ -96,22 +113,10 @@ gam csv Sheet.csv quotechar "'" gam user ~User update sheetranges ~spreadsheetId
 gam <UserTypeEntity> create|add sheet
         ((json [charset <Charset>] <SpreadsheetJSONCreateRequest>) |
          (json file <FileName> [charset <Charset>]))
-        [formatjson]
-        ((parentid <DriveFolderID>)|
-         (parentname <DriveFolderName>)|
-         (anyownerparentname <DriveFolderName>)|
-         (teamdriveparentid <DriveFolderID>)|
-         (teamdriveparent <TeamDriveName>)|
-         (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
-         (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>))|
-         (teamdriveparentid <DriveFolderID>)|(teamdriveparent <TeamDriveName>)|
-         (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
-         (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>))
+        [<DriveFileParentAttribute>] [enforcesingleparent <Boolean>]
+        [formatjson] [returnidonly]
 ```
 The JSON data can be read from a command line argument or a file.
-
-The output is formatted for human readability. Use the following option to produce JSON output for program parsing.
-* `formatjson` - Display output in JSON format.
 
 The Google Sheets API creates the spreadheet in the user's root folder; use the following options to have Gam
 assign the spreadsheet to a different location. If the assignment fails, the spreadsheet is left in the root folder.
@@ -123,6 +128,16 @@ assign the spreadsheet to a different location. If the assignment fails, the spr
 * `teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>` - A Team Drive ID and a folder name  on that Team Drive.
 * `teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>` - A Team Drive name and a folder name on that Team Drive.
 * If none of the parent options are specified, the parent folder is the root folder.
+
+From the Google Drive API documentation.
+* `enforcesingleparent` - This parameter only takes effect if the item is not in a shared drive.
+  * `false` - Do not opt in to API behavior that aims for all items to have exactly one parent. Default.
+  * `true` - Opt in to API behavior that aims for all items to have exactly one parent.
+    * Requests that specify more than one parent fail.
+
+The output is formatted for human readability; use the following options to produce JSON output
+* `formatjson` - Display output in JSON format for program parsing.
+* `returnidonly` - Display just the file ID of the created spreadsheet file as output
 
 ## Update spreadsheets
 ```

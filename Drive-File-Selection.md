@@ -98,6 +98,7 @@ The `print|show filetree|filelist` have variety of options for choosing the file
 ## Select with Drive File API query
 The Google Drive API has a query option that you can use to select files.
 * https://developers.google.com/drive/api/v3/search-files
+* https://developers.google.com/drive/api/v3/ref-search-terms
 
 ```
 <DriveFileQueryEntity> ::= 

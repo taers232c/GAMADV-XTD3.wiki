@@ -9,9 +9,11 @@
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/permissions
+* https://developers.google.com/drive/api/v3/ref-single-parent
 
 ## Query documentation
 * https://developers.google.com/drive/api/v3/search-files
+* https://developers.google.com/drive/api/v3/ref-search-terms
 
 ## Definitions
 [Drive File Selection](Drive-File-Selection)
@@ -116,6 +118,7 @@ specify `basicpermissions` and additional permission fields, e.g., `permissions.
 gam <UserTypeEntity> add drivefileacl <DriveFileEntity>
         anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>)
         (role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])]
+        [enforcesingleparent <Boolean>] [movetonewownersroot <Boolean>]
         [expiration <Time>] [sendemail] [emailmessage <String>] [showtitles] [nodetails]
 gam <UserTypeEntity> update drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
         (role <DriveFileACLRole>) [expiration <Time>] [removeexpiration [<Boolean>]]
@@ -126,6 +129,18 @@ gam <UserTypeEntity> delete|del drivefileacl <DriveFileEntity> <DriveFilePermiss
 By default, when an ACL is added/updated, GAM outputs details of the ACL. The `nodetails` option
 suppresses this output.
 
+From the Google Drive API documentation.
+* `enforcesingleparent` - This parameter only takes effect if the item is not in a shared drive.
+  * `false` - Do not opt in to API behavior that aims for all items to have exactly one parent. Default.
+  * `true` - Opt in to API behavior that aims for all items to have exactly one parent.
+* `movetonewownersroot` - This parameter only takes effect if the item is not in a shared drive and the request is attempting to transfer the ownership of the item.
+  * `false` - Default.
+    * `enforceSingleParent=false` - Existing parents are not changed; however, the file will be added to the new owner's My Drive root folder, unless it is already in the new owner's My Drive.
+    * `enforceSingleParent=true` -  Parents are not changed.
+  * `true` - 
+    * `enforceSingleParent=false` - The item is moved to the new owner's My Drive root folder and all prior parents removed.
+    * `enforceSingleParent=true` - The item is moved to the new owner's My Drive root folder and all prior parents removed.
+
 By default, the file ID is displayed in the output; to see the file name, use the 'showtitles`
 option; this requires an additional API call per file.
 
@@ -133,10 +148,21 @@ option; this requires an additional API call per file.
 ```
 gam <UserTypeEntity> add permissions <DriveFileEntity> <DriveFilePermissionEntity>
         [expiration <Time>] [sendemail] [emailmessage <String>]
+        [enforcesingleparent <Boolean>] [movetonewownersroot <Boolean>]
         <PermissionMatch>* [<PermissionMatchAction>]
 gam <UserTypeEntity> delete permissions <DriveFileEntity> <DriveFilePermissionIDEntity>
         <PermissionMatch>* [<PermissionMatchAction>]
 ```
+From the Google Drive API documentation.
+* `enforcesingleparent` - This parameter only takes effect if the item is not in a shared drive.
+  * `false` - Do not opt in to API behavior that aims for all items to have exactly one parent. Default.
+  * `true` - Opt in to API behavior that aims for all items to have exactly one parent.
+* `movetonewownersroot` - This parameter only takes effect if the item is not in a shared drive and the request is attempting to transfer the ownership of the item.
+  * `false` - Default.
+    * `enforceSingleParent=true` -  Parents are not changed.
+    * `enforceSingleParent=false` - Existing parents are not changed; however, the file will be added to the new owner's My Drive root folder, unless it is already in the new owner's My Drive.
+  * `true` - The item is moved to the new owner's My Drive root folder and all prior parents removed.
+
 Permission matching only applies when the `(json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])`
 variant of `<DriveFilePermissionEntity>` and `<DriveFilePermissionIDEntity>` is used.
 

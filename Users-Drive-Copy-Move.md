@@ -149,7 +149,7 @@ gam <UserTypeEntity> update drivefile <DriveFileEntity> <DriveFileParentAttribut
 ```
 gam <UserTypeEntity> move drivefile <DriveFileEntity> [newfilename <DriveFileName>]
         [summary [<Boolean>]]
-        <DriveFileParentAttribute>* [mergewithparent|mergewithparentretain [<Boolean>]]
+        [<DriveFileParentAttribute>] [mergewithparent|mergewithparentretain [<Boolean>]]
         [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
         [duplicatefolders merge|duplicatename|uniquename|skip]
         [copytopfileparents none|all] [copytopfolderparents none|all]
