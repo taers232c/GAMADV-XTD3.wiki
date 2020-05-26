@@ -10,7 +10,7 @@
 - [Select files for Display file counts, list, tree](#select-files-for-Display-file-counts-list-tree)
   - [File selection definitions](#file-selection-definitions)
   - [File selection defaults](#file-selection-defaults)
-  - [File selection by query](#file-selection-by query)
+  - [File selection by query](#file-selection-by-query)
   - [File selection by ownership](#file-selection-by-ownership)
   - [File selection by MIME type](#file-selection-by-mime-type)
   - [File selection by file size](#file-selection-by-file-size)
@@ -22,8 +22,8 @@
 - [Display file tree](#display-file-tree)
   - [File selection starting point for Display file tree](#file-selection-starting-point-for-display-file-tree)
 - [Display file list](#display-file-list)
-  - [File selection by name and entity shortcuts for Display file list](#file-selection-by-name-and-entity-shortcuts-for-display-tree)
-  - [File selection startibg point for Display file list](#file-selection-starting-point-for-display-file-list)
+  - [File selection by name and entity shortcuts for Display file list](#file-selection-by-name-and-entity-shortcuts-for-display-list)
+  - [File selection starting point for Display file list](#file-selection-starting-point-for-display-file-list)
   - [Handle empty file lists](#handle-empty-file-lists)
 
 ## API documentation
@@ -310,7 +310,7 @@ By default, when file parents are displayed, they are displayed in this form:
 ```
   parents:
     id: <DriveFileID>
-<      isRoot: <Boolean>
+      isRoot: <Boolean>
     id: <DriveFileID>
       isRoot: <Boolean>
     ...
@@ -495,7 +495,7 @@ By default, print filecounts displays counts of all files owned by the specified
 
 See [Select files for Display file counts, list, tree](#select-files-for-Display-file-counts-list-tree)
 
-## File selection of Shared Drive  for Display file counts
+## File selection of Shared Drive for Display file counts
 You can limit the selection for files on a specific Shared drive.
 Any query will be applied to the Shared drive.
 ```
@@ -548,7 +548,7 @@ By default, the file tree starting at the root and all orphans are shown.
 
 See [Select files for Display file counts, list, tree](#select-files-for-Display-file-counts-list-tree)
 
-## File selection starting point for Display filetree
+## File selection starting point for Display file tree
 You can specify a specific folder from which to select files.
 ```
         [select <DriveFileEntity> [selectsubquery <QueryDriveFile>]
