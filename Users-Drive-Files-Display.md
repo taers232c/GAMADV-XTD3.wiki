@@ -644,6 +644,7 @@ Definition of `<DriveFileEntityShortcut>`:
 * `sharedwithme_mydrive` - All files in `My Drive` owned by others; `not 'me' in owners`
 * `sharedwithme_notmydrive` - All files in `Shared with me` but not in `My Drive`; `not 'me' in owners`
 
+```
 choose <DriveFileNameEntity>|<DriveFileEntityShortcut>
 ```
 
