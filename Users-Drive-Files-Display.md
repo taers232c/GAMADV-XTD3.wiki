@@ -693,6 +693,7 @@ API call per Shared(Team) Drive.
 By default, when file parents are displayed, the columns displayed are:
 ```
 ...,parents,parents.0.id`,parents.0.isRoot,parents.1.id,parents.1.isRoot,...
+```
 The `parents` column indicates the number of parents a file has and there are discrete entries for each parent.
 
 The `showparentsidsaslist` option changes the output to be only two columns:
