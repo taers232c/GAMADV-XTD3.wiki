@@ -50,8 +50,9 @@ gdoc <UserGoogleDoc> and gsheet <UserGoogleSheet>
         (user <UserItem>)|
         (users <UserList>)|
         (domains|domains_ns|domains_susp <DomainNameListList>)|
-        (group|group_ns|group_susp <GroupItem>)|
-        (groups|groups_ns|groups_susp <GroupList>)|
+        (group|group_ns|group_susp|group_inde <GroupItem>)|
+        (groups|groups_ns|groups_susp|groups_inde <GroupList>)|
+        (group_inde <GroupItem>)|(groups_inde <GroupList>)|
         (group_users|group_users_ns|group_users_susp <GroupList>
                 [members] [managers] [owners]
                 [primarydomain] [domains <DomainNameList>] [recursive|includederivedmembership] end)|
@@ -74,11 +75,11 @@ gdoc <UserGoogleDoc> and gsheet <UserGoogleSheet>
                 [fields <FieldNameList>]
                 (matchfield|skipfield <FieldName> <RegularExpression>)*
                 [delimiter <Character>])|
-        (datafile users|groups|groups_ns|groups_susp|ous|ous_ns|ous_susp|
+        (datafile users|groups|groups_ns|groups_susp|groups_inde|ous|ous_ns|ous_susp|
                 ous_and_children|ous_and_children_ns|ous_and_children_susp|
                 courseparticipants|students|teachers
                 (<FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>]))|
-        (csvdatafile users|groups|groups_ns|groups_susp|ous|ous_ns|ous_susp|
+        (csvdatafile users|groups|groups_ns|groups_susp|groups_inde|ous|ous_ns|ous_susp|
                 ous_and_children|ous_and_children_ns|ous_and_children_susp|
                 courseparticipants|students|teachers
                 ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)
@@ -86,7 +87,7 @@ gdoc <UserGoogleDoc> and gsheet <UserGoogleSheet>
                 [fields <FieldNameList>]
                 (matchfield|skipfield <FieldName> <RegularExpression>)*
                 [delimiter <Character>])|
-        (csvkmd users|groups|groups_ns_|groups_susp|ous|ous_ns|ous_susp|
+        (csvkmd users|groups|groups_ns|groups_susp|groups_inde|ous|ous_ns|ous_susp|
                 ous_and_children|ous_and_children_ns|ous_and_children_susp|
                 courseparticipants|students|teachers
                 (<FileName>|(gsheet <UserGoogleSheet>)
@@ -137,6 +138,12 @@ Use these options to select users for GAM commands.
     * `groups` - All user members
     * `groups_ns` - Non-suspended user members
     * `groups_susp` - Suspended user members
+
+### Users directly and indirectly in the group `<GroupItem>`
+    * `group_inde` - All user members including those from all subgroups
+
+### Users directly and indirectly in the groups `<GroupList>`
+    * `groups_inde` - All user members including those from all subgroups
 
 ### Selected Users from Groups
 * `group_users|group_users_ns|group_users_susp <GroupList> [members] [managers] [owners] [primarydomain] [domains <DomainNameList>] [recursive] end`
@@ -234,22 +241,22 @@ For quoting rules, see: [List Items](List-Items)
     * `delimiter <Character>` - There are multiple Users per column separated by `<Character>`; if not specified, there is single user per column
 
 ### Users from groups/OUs/courses in a flat file/Google Doc
-* `datafile users|groups|groups_ns|groups_susp|ous|ous_ns|ous_susp|
+* `datafile users|groups|groups_ns|groups_susp|groups_inde|ous|ous_ns|ous_susp|
         ous_and_children|ous_and_children_ns|ous_and_children_susp|
         courseparticipants|students|teachers
         <FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>]`
-    * `users|groups|groups_ns|groups_susp|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers` - The type of item in the file
+    * `users|groups|groups_ns|groups_susp|groups_inde|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers` - The type of item in the file
     * `<FileName>` - A flat file containing rows of the type of item specified
     * `gdoc <UserGoogleDoc>` - A Google Doc containing rows of the type of item specified
     * `delimiter <Character>` - There are multiple items per row separated by `<Character>`; if not specified, there is single item per row
 
 ### Users from groups/OUs/courses in a CSV file/Google Sheet
-* `csvdatafile users|groups|groups_ns|groups_susp|ous|ous_ns|ous_susp|
+* `csvdatafile users|groups|groups_ns|groups_susp|groups_inde|ous|ous_ns|ous_susp|
         ous_and_children|ous_and_children_ns|ous_and_children_susp|
         courseparticipants|students|teachers
         ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>]
         (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
-    * `users|groups|groups_ns|groups_susp|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers` - The type of item in the file
+    * `users|groups|groups_ns|groups_susp|groups_inde|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers` - The type of item in the file
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain Users
     * `gsheet(:<FieldName>)+ <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain Users
     * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
@@ -259,13 +266,13 @@ For quoting rules, see: [List Items](List-Items)
     * `delimiter <Character>` - There are multiple Users per column separated by `<Character>`; if not specified, there is single user per column
 
 ### Users directly in or from groups/OUs/courses in a CSV file/Google Sheet
-* `csvkmd users|groups|groups_ns_|groups_susp|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers
+* `csvkmd users|groups|groups_ns_|groups_susp|groups_inde|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers
         (<FileName>|(gsheet <UserGoogleSheet>) [charset <Charset>]
         [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>]
         (keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>])+
         (matchfield|skipfield <FieldName> <RegularExpression>)*
         (datafield <FieldName>(:<FieldName)* [delimiter <Character>])*`
-    * `users|groups|groups_ns_|groups_susp|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers` - The type of item in the file
+    * `users|groups|groups_ns_|groups_susp|groups_inde|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers` - The type of item in the file
     * `<FileName>` - A CSV file containing rows with columns of the type of item specified
     * `gsheet <UserGoogleSheet>` - A Google Sheet containing rows with columns of the type of item specified
     * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
