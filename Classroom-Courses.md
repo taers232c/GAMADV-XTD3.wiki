@@ -185,6 +185,7 @@ gam create|add course [id|alias <CourseAlias>] <CourseAttribute>*
             [workstates <CourseWorkStateList>]
                 [markpublishedasdraft [<Boolean>]] [removeduedate [<Boolean>]]
                 [mapsharemodestudentcopy edit|none|view]
+            [copymaterialsfiles [<Boolean>]]
             [copytopics [<Boolean>]]
             [members none|all|students|teachers]]
             [logdrivefileids [<Boolean>>]]
@@ -195,6 +196,7 @@ gam update course <CourseID> <CourseAttribute>+
             [workstates <CourseWorkStateList>]
                 [markpublishedasdraft [<Boolean>]] [removeduedate [<Boolean>]]
                 [mapsharemodestudentcopy edit|none|view]
+            [copymaterialsfiles [<Boolean>]]
             [copytopics [<Boolean>]]
             [members none|all|students|teachers]]
             [logdrivefileids [<Boolean>>]]
@@ -204,6 +206,7 @@ gam update courses <CourseEntity> <CourseAttribute>+
             [workstates <CourseWorkStateList>]
                 [markpublishedasdraft [<Boolean>]] [removeduedate [<Boolean>]]
                 [mapsharemodestudentcopy edit|none|view]
+            [copymaterialsfiles [<Boolean>]]
             [copytopics [<Boolean>]]
             [members none|all|students|teachers]]
             [logdrivefileids [<Boolean>>]]
@@ -217,7 +220,11 @@ gam update courses <CourseEntity> <CourseAttribute>+
         * `markpublishedasdraft|markpublishedasdraft true` - Relabel published work as draft
         * `removeduedate false` - Do not remove due dates; this is the default
         * `removeduedate|removeduedate true` - Remove due dates
-
+* Announcements and Work Materials files
+    * `copymaterialsfiles false` - Copy links to files referenced by materials in the `copyfrom` course; this is the default
+    * `copymaterialsfiles|copymaterialsfiles true` - Copy files referenced by materials in the `copyfrom` course
+        * You must verify that the teacher of the course being created/updated has access to the files in the `copyfrom` course
+        * Files can only be copied to a course that is ACTIVE; GAM will adjust the course state as necessary
 * Topics - By default, no course topics are copied; if topics are not copied, references to them will be deleted from class work that is copied
     * `copytopics false` - No course topics are copies
     * `copytopics|copytopics true` - Copy topics
