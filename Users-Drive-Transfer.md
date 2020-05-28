@@ -116,6 +116,9 @@ Transfer several users files to subfolders named "#username#'s Files" under the 
 gam users olduser1,olduser2,olduser3 transfer drive newuser@domain.com targetfoldername "Transferred Files" targetuserfoldername "#username#'s Files" targetuserorphansfoldername" "#username#'s Orphaned Files"
 ```
 ## Google background transfers
+
+See https://support.google.com/a/answer/1247799 for google's documentation about behaviours.
+
 ```
 gam create datatransfer|transfer <OldOwnerID> drive <NewOwnerID>
         [private|shared|all] [privacy_level private|shared|private,shared]
