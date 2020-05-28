@@ -15,6 +15,10 @@
 ## Query documentation
 * https://developers.google.com/drive/api/v3/search-files
 
+## Google Drive Transfer Documentation
+* https://support.google.com/a/answer/1247799
+    * Explains how background transfers work, including orphaned files, trashed file behaviour (not transfered), etc.
+
 ## Definitions
 [Drive File Selection](Drive-File-Selection)
 ```
