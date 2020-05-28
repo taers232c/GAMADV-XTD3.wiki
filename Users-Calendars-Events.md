@@ -221,12 +221,12 @@
         (jsonattendees [charset <Charset>] <JSONData>)|
         (jsonattendees file <FileName> [charset <Charset>])|
         (location <String>)|
-        (noreminders|(reminder email|popup|sms <Number>))|
+        (noreminders|(reminder email|popup <Number>))|
         (optionalattendee <EmailAddress>)|
         (originalstart|originalstarttime (allday <Date>)|<Time>)|
         (privateproperty <PropertyKey> <PropertyValue>)|
         (recurrence <RRULE, EXRULE, RDATE and EXDATE line>)|
-        (reminder <Number> email|popup|sms))|
+        (reminder <Number> email|popup))|
         (selectattendees [<AttendeeAttendance>] [<AttendeeStatus>] <UserTypeEntity>)|
         (sequence <Integer>)|
         (sharedproperty <PropertyKey> <PropertyValue>)|

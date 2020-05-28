@@ -77,9 +77,9 @@
         (colorindex|colorid <CalendarColorIndex>)|
         (foregroundcolor <ColorValue>)|
         (hidden <Boolean>)|
-        (notification clear|(email|sms eventcreation|eventchange|eventcancellation|
+        (notification clear|(email eventcreation|eventchange|eventcancellation|
                                        eventresponse|agenda))|
-        (reminder clear|(email|sms|popup <Number>)|(<Number> email|sms|popup))|
+        (reminder clear|(email|popup <Number>)|(<Number> email|popup))|
         (selected <Boolean>)|
         (summary <String>)
 ```
