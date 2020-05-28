@@ -79,7 +79,7 @@
         (hidden <Boolean>)|
         (notification clear|(email|sms eventcreation|eventchange|eventcancellation|
                                        eventresponse|agenda))|
-        (reminder clear|(email|sms|pop <Number>)|(<Number> email|sms|pop))|
+        (reminder clear|(email|sms|popup <Number>)|(<Number> email|sms|popup))|
         (selected <Boolean>)|
         (summary <String>)
 ```
