@@ -629,7 +629,7 @@ The `<DriveFileEntityShortcut>` option was added in version 5.04.00.
         sharedwithme_notmydrive
 ```
 Definition of `<DriveFileEntityShortcut>`:
-* 'alldrives` - All files accessible by the user; `My Drive`, 'Shared with me`, `Shared drives`
+* `alldrives` - All files accessible by the user; `My Drive`, 'Shared with me`, `Shared drives`
 * `mydrive_any` - All files in `My Drive` owned by anyone
 * `mydrive_me` - All files in `My Drive` owned by the user; `'me' in owners`
 * `mydrive_others` - All files in `My Drive` owned by others; `not 'me' in owners`
