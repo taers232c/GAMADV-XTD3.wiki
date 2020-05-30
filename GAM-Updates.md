@@ -7,6 +7,14 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.04.04
+
+Added command to check the validity of drive file shortcuts.
+```
+gam <UserTypeEntity> check drivefileshortcut <DriveFileEntity>
+        [csv [todrive <ToDriveAttribute>*]]
+```
+
 ### 5.04.03
 
 Added additional error handling when managing licenses.

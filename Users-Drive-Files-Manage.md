@@ -7,10 +7,11 @@
 - [Definitions](#definitions)
 - [Create files](#create-files)
 - [Create folders](#create-folders)
-- [Create shortcuts](#create-shortcuts)
 - [Update files](#update-files)
 - [Download files](#download-files)
 - [Delete files](#delete-files)
+- [Create shortcuts](#create-shortcuts)
+- [Check shortcut validity](#check-shortcut-validity)
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
@@ -155,9 +156,9 @@ By default, the user, file name and id values are displayed on stdout.
 To retrieve the file ID with `returnidonly`:
 ```
 Linux/MacOS
-fileId=`gam user user@domain.com create drivefile ...`
+fileId=gam user user@domain.com create drivefile ... returnidonly
 Windows PowerShell
-$fileId = & gam user user@domain.com create drivefile ...
+$fileId = & gam user user@domain.com create drivefile ... returnidonly
 ```
 The file ID will only be valid when the return code of the command is 0; program accordingly.
 
@@ -180,43 +181,6 @@ This only works if the folder name for the parent is unique. An alternative is t
 ```
 user Fred@yourdomain.com create drivefile drivefilename FooFolder mimetype gfolder parentid <FolderID>
 ```
-
-## Create shortcuts
-```
-gam <UserTypeEntity> create|add drivefileshortcut <DriveFileEntity> [shortcutname <String>]
-        [<DriveFileParentAttribute>|convertparents]
-        [csv [todrive <ToDriveAttribute>*]] [returnidonly]
-```
-Shortcuts will be created for all files in `<DriveFileEntity>`; if `shortcutname <String>`
-is not specified, the shortcuts will be named `<DriveFileName>` where `<DriveFileName>`
-is the name of each file referenced in `<DriveFileEntity>`. `<String>` can contain the string `#filename#` which will be replaced with
-`<DriveFileName>`; e.g., `shortcutname "Shortcut to #filename#"`.
-
-There are two modes of operaton:
-* `<DriveFileParentAttribute>` - Create shortcuts in specific locaions
-  * `parentid <DriveFolderID>` - Folder ID.
-  * `parentname <DriveFolderName>` - Folder name; the folder must be owned by `<UserTypeEntity>`.
-  * `anyownerparentname <DriveFolderName>` - Folder name; the folder can be owned by any user, `<UserTypeEntity>` must be able to write to the folder.
-  * `teamdriveparentid <DriveFolderID>` - Team Drive folder ID; when used alone, this indicates a specfic Team Drive folder.
-  * `teamdriveparent <TeamDriveName>` - Team Drive name; when used alone, this indicates the root level of the Team Drive.
-  * `teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>` - A Team Drive ID and a folder name  on that Team Drive.
-  * `teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>` - A Team Drive name and a folder name on that Team Drive.
-* `convertparents` - Convert all but the last parent reference in `<DriveFileEntity>` to shortcuts. My testing shows that as parents are added to a file, they are added to the front of the parents list; thus, the last parent is the original parent.
-
-If neither `<DriveFileParentAttribute>` nor `convertparents` are specified, the shortcut is placed in the root folder (My Drive).
-
-By default, the user, shortcut name(ID) and file name(ID) are displayed on stdout.
-* `csv [todrive <ToDriveAttribute>*]` - Write user, shortcut name, shortcut ID, file name and file ID values to a CSV file.
-* `returnidonly` - Display just the shortcut ID of the created shortcut as output
-
-To retrieve the shortcut ID with `returnidonly`:
-```
-Linux/MacOS
-fileId=`gam user user@domain.com create drivefileshortcut ...`
-Windows PowerShell
-$fileId = & gam user user@domain.com create drivefileshortcut ...
-```
-The shortcut ID will only be valid when the return code of the command is 0; program accordingly.
 
 ## Update files
 ```
@@ -352,3 +316,85 @@ gam <UserTypeEntity> trash drivefile <DriveFileEntity>
 gam <UserTypeEntity> untrash drivefile <DriveFileEntity>
 ```
 
+## Create shortcuts
+```
+gam <UserTypeEntity> create|add drivefileshortcut <DriveFileEntity> [shortcutname <String>]
+        [<DriveFileParentAttribute>|convertparents]
+        [csv [todrive <ToDriveAttribute>*]] [returnidonly]
+```
+Shortcuts will be created for all files in `<DriveFileEntity>`; if `shortcutname <String>`
+is not specified, the shortcuts will be named `<DriveFileName>` where `<DriveFileName>`
+is the name of each file referenced in `<DriveFileEntity>`. `<String>` can contain the string `#filename#` which will be replaced with
+`<DriveFileName>`; e.g., `shortcutname "Shortcut to #filename#"`.
+
+There are two modes of operaton:
+* `<DriveFileParentAttribute>` - Create shortcuts in specific locaions
+  * `parentid <DriveFolderID>` - Folder ID.
+  * `parentname <DriveFolderName>` - Folder name; the folder must be owned by `<UserTypeEntity>`.
+  * `anyownerparentname <DriveFolderName>` - Folder name; the folder can be owned by any user, `<UserTypeEntity>` must be able to write to the folder.
+  * `teamdriveparentid <DriveFolderID>` - Team Drive folder ID; when used alone, this indicates a specfic Team Drive folder.
+  * `teamdriveparent <TeamDriveName>` - Team Drive name; when used alone, this indicates the root level of the Team Drive.
+  * `teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>` - A Team Drive ID and a folder name  on that Team Drive.
+  * `teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>` - A Team Drive name and a folder name on that Team Drive.
+* `convertparents` - Convert all but the last parent reference in `<DriveFileEntity>` to shortcuts. My testing shows that as parents are added to a file, they are added to the front of the parents list; thus, the last parent is the original parent.
+
+If neither `<DriveFileParentAttribute>` nor `convertparents` are specified, the shortcut is placed in the root folder (My Drive).
+
+By default, the user, shortcut name(ID) and file name(ID) are displayed on stdout.
+* `csv [todrive <ToDriveAttribute>*]` - Write user, shortcut name, shortcut ID, file name and file ID values to a CSV file.
+* `returnidonly` - Display just the shortcut ID of the created shortcut as output
+
+To retrieve the shortcut ID with `returnidonly`:
+```
+Linux/MacOS
+fileId=gam user user@domain.com create drivefileshortcut ... returnidonly
+Windows PowerShell
+$fileId = & gam user user@domain.com create drivefileshortcut ... returnidonly
+```
+The shortcut ID will only be valid when the return code of the command is 0; program accordingly.
+
+### Examples
+Create a shortcut where the shortcut name is the same as the target filename.
+```
+$ gam user testsimple create drivefileshortcut name "My Doc" parentname "Top Folder"
+User: user@domain.com, Drive File: My Doc, Create 1 Drive File Shortcut
+  User: user@domain.com, Drive File: My Doc, Drive File Shortcut: My Doc(xxxD5Txq7Ptt_V-eQJMkW-O1ZS3EORzzz), Created
+```
+Create a shortcut where the shortcut name is different from the target filename.
+```
+$ gam user testsimple create drivefileshortcut name "My Doc" parentname "Top Folder" shortcutname "Shortcut to #filename#"
+User: user@domain.com, Drive File: My Doc, Create 1 Drive File Shortcut
+  User: user@domain.com, Drive File: My Doc, Drive File Shortcut: Shortcut to My Doc(xxxVCDtuBaJ7bc64rbK5FTVyy6ZxQyzzz), Created
+
+$ gam user testsimple create drivefileshortcut name "My Doc 1" parentname "Top Folder" returnidonly
+xxxDmNzbA86RAacOgeGqK6n9jwV2ypzzz
+```
+## Check shortcut validity
+The files/folders that shortcuts reference can be deleted or have their MIME type changed so that it doesn't
+match the MIME type specified in the shortcut. You can check the validity of shortcuts.
+```
+gam <UserTypeEntity> check drivefileshortcut <DriveFileEntity>
+        [csv [todrive <ToDriveAttribute>*]]
+```
+By default, the user, shortcut name(ID) and file name(ID) and validity  are displayed on stdout.
+* `csv [todrive <ToDriveAttribute>*]` - Write user and shortcut/target file details to a CSV file.
+  * `User` - User email address
+  * `name` - Name of the shortcut file
+  * `id` - ID of the shortcut file
+  * `shortcutDetails.targetId` - ID of the target file in shortcut
+  * `shortcutDetails.targetMimeType` - MIME type of the target file in shortcut
+  * `targetName` - Name of the target file
+  * `targetId` - ID of the target file
+  * `targetMimeType` - MIME type of the target file
+  * `valid`
+    * True - If `shortcutDetails.targetId` exists and `shortcutDetails.targetMimeType` matches `targetMimeType`
+    * False - Otherwise
+  * `message`
+    * `valid True` - Blank
+    * `valid False` - An error message
+
+### Example
+Check the validity of a user's shortcuts.
+```
+gam user user@domain.com check drivefileshortcut my_shortcuts
+```
