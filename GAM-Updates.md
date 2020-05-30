@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.04.03
+
+Added additional error handling when managing licenses.
+
 ### 5.04.02
 
 Added option `copymaterialsfiles [<Boolean>]` to `gam create|update course copyfrom`.
