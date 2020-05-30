@@ -12,11 +12,14 @@
 - [Delete files](#delete-files)
 - [Create shortcuts](#create-shortcuts)
 - [Check shortcut validity](#check-shortcut-validity)
+- [Delete broken shortcuts](#delete-broken-shortcuts)
+- [Delete stale shortcuts](#delete-stale-shortcuts)
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
 * https://developers.google.com/drive/api/v3/ref-single-parent
 * https://developers.google.com/drive/api/v3/shared-drives-diffs
+* https://developers.google.com/drive/api/v3/shortcuts
 
 ## Query documentation
 * https://developers.google.com/drive/api/v3/search-files
@@ -379,22 +382,33 @@ gam <UserTypeEntity> check drivefileshortcut <DriveFileEntity>
 By default, the user, shortcut name(ID) and file name(ID) and validity  are displayed on stdout.
 * `csv [todrive <ToDriveAttribute>*]` - Write user and shortcut/target file details to a CSV file.
   * `User` - User email address
-  * `name` - Name of the shortcut file
-  * `id` - ID of the shortcut file
-  * `shortcutDetails.targetId` - ID of the target file in shortcut
-  * `shortcutDetails.targetMimeType` - MIME type of the target file in shortcut
-  * `targetName` - Name of the target file
-  * `targetId` - ID of the target file
-  * `targetMimeType` - MIME type of the target file
-  * `valid`
-    * True - If `shortcutDetails.targetId` exists and `shortcutDetails.targetMimeType` matches `targetMimeType`
-    * False - Otherwise
-  * `message`
-    * `valid True` - Blank
-    * `valid False` - An error message
+  * `name` - Shortcut file name
+  * `id` - Shortcut file ID
+  * `owner` - Shortcut file owner
+  * `parentId` - Shortcut file parent
+  * `shortcutDetails.targetId` - Target file ID in shortcut
+  * `shortcutDetails.targetMimeType` - Target file MIME type in shortcut
+  * `targetName` - Target file name
+  * `targetId` - Target file ID
+  * `targetMimeType` - Target file MIME type
+  * `code` - 
+    * 0 - Valid shortcut: `shortcutDetails.targetId` exists and `shortcutDetails.targetMimeType` matches `targetMimeType`
+    * 1 - File `id` not found
+    * 2 - File `id` is not a shortcut
+    * 3 - File `shortcutDetails.targetId` not found
+    * 4 - `shortcutDetails.targetMimeType` does not match `targetMimeType`
 
-### Example
-Check the validity of a user's shortcuts.
+## Delete broken shortcuts
+You can delete shortcuts that point to files that have been deleted.
 ```
-gam user user@domain.com check drivefileshortcut my_shortcuts
+gam redirect csv ./Shortcuts.csv user user@domain.com check drivefileshortcut my_shortcuts csv
+gam csv Shortcuts.csv matchfield code 3 gam user "~owner" delete drivefile "~id"
+```
+
+## Delete stale shortcuts
+You can delete/create shortcuts that point to files whose MIME type has changed; short cuts can't be updated.
+```
+gam redirect csv ./Shortcuts.csv user user@domain.com check drivefileshortcut my_shortcuts csv
+gam csv Shortcuts.csv matchfield code 4 gam user "~owner" delete drivefile "~id"
+gam csv Shortcuts.csv matchfield code 4 gam user "~owner" create drivefileshortcut "~targetId" parentid "~parentId" shortcutname "~name"
 ```
