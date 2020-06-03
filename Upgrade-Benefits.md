@@ -14,7 +14,7 @@ See: [gam.cfg](gam.cfg)
 
 ## Syntax Checking
 
-GAMADV-XTD3 produces better error messages when systax errors are found on the command line.
+GAMADV-XTD3 produces better error messages when syntax errors are found on the command line.
 
 ## API error checking
 
