@@ -4,7 +4,7 @@ This is a work in progress.
 
 ## gam.cfg
 
-GAMADV-XTD uses a configuration file, gam.cfg, to store the values of the various environment variables
+GAMADV-XTD3 uses a configuration file, gam.cfg, to store the values of the various environment variables
 and signal files used by earlier versions of GAM. Configuration files client_secrets.json, oauth2.txt, oauth2service.json and extra_args.txt
 are moved to a version independent location. This should simplify upgrading GAM versions in the future.
 Additionally, if you support multiple clients/domains or have multiple users running GAM,
@@ -14,7 +14,7 @@ See: [gam.cfg](gam.cfg)
 
 ## Syntax Checking
 
-GAMADV-XTD produces better error messages when systax errors are found on the command line.
+GAMADV-XTD3 produces better error messages when systax errors are found on the command line.
 
 ## API error checking
 
@@ -23,14 +23,14 @@ was an operation on multiple items, the items after the failing item are not pro
 you produce a CSV file containing the items you want to process; as each item is an independent excution, API failures for some items
 do not affect other items. Capturing meaningful output from the CSV execution is hard and you have to create the CSV file as a separate step.
 
-In GAMADV-XTD, every API call is made with error handling; if an API call fails, a message is output and execution continues with additional items if possible.
+In GAMADV-XTD3, every API call is made with error handling; if an API call fails, a message is output and execution continues with additional items if possible.
 
 ## Batch files
 
 GAM uses multiprocessing for processing batch files and CSV files; this offers better performance than using threads. Unfortunately, one
 multiprocess subprocess can not create another subprocess; this prevents using gam csv commands inside GAM batch files.
 
-GAMADV-XTD supports two commands for processing batch files, batch and tbatch. gam batch uses multiprocessing and gam tbatch uses threads.
+GAMADV-XTD3 supports two commands for processing batch files, batch and tbatch. gam batch uses multiprocessing and gam tbatch uses threads.
 If you have a batch file that contains gam csv commands, gam tbatch can successfuly process the batch file.
 
 See: [Bulk Processing](Bulk-Processing)
@@ -44,13 +44,13 @@ gam csv File.csv gam <Command> > File.out 2>&1
 ```
 Multiple processes are writing to File.out(.err) simultaneously resulting in interleaved output that can be hard to read.
 
-With GAMADV-XTD, you can capture the output from the multiple processes such that all of the output from each process is contiguous.
+With GAMADV-XTD3, you can capture the output from the multiple processes such that all of the output from each process is contiguous.
 ```
 gam redirect stdout ./File.out multiprocess redirect stderr ./File.err multiprocess csv File.csv gam <Command>
 gam redirect stdout ./File.out multiprocess redirect stderr stderr csv File.csv gam <Command>
 ```
 
-You can choose to have GAMADV-XTD bracket the ouput from each process with lines that show the command being executed.
+You can choose to have GAMADV-XTD3 bracket the ouput from each process with lines that show the command being executed.
 ```
 gam config show_multiprocess_info true redirect stdout ./File.out multiprocess redirect stderr ./File.err multiprocess csv File.csv gam <Command>
 gam config show_multiprocess_info true redirect stdout ./File.out multiprocess redirect stderr stderr csv File.csv gam <Command>
@@ -60,7 +60,7 @@ See: [Meta Commands and File Redirection](Meta-Commands-and-File-Redirection)
 
 ## Data selection
 
-GAMADV-XTD has many more ways to specify collections of ChromeOS devices, Users and other items.
+GAMADV-XTD3 has many more ways to specify collections of ChromeOS devices, Users and other items.
 
 See: [Collections of ChromeOS Devices](Collections-of-ChromeOS-Devices)
 
@@ -72,7 +72,7 @@ See: [Collections of Items](Collections-of-Items)
 
 GAM specifies drive files in different ways based on the command.
 
-GAMADV-XTD has a consistent way of specifying Google Drive files for all commands.
+GAMADV-XTD3 has a consistent way of specifying Google Drive files for all commands.
 
 See: [Drive File Selection](Drive-File-Selection)
 
@@ -81,17 +81,17 @@ See: [Drive File Selection](Drive-File-Selection)
 GAM allows no options when you use the todrive option with a gam print command; the file is always uploaded with a fixed name to the root folder of
 Google Drive for the Google Admin user named in oauth2.txt.
 
-GAMADV-XTD allows you to specify the name, location and user for files uploaded with todrive; you can also save a local copy of the file.
+GAMADV-XTD3 allows you to specify the name, location and user for files uploaded with todrive; you can also save a local copy of the file.
 
 See: [Todrive](Todrive)
 
 ## Calendars
 
-GAM can manage the list of calendars a user can view; GAMADV-XTD can also create, modify and remove calendars.
+GAM can manage the list of calendars a user can view; GAMADV-XTD3 can also create, modify and remove calendars.
 
-GAM can add and delete events; GAMADV-XTD can also update, move, show and print events.
+GAM can add and delete events; GAMADV-XTD3 can also update, move, show and print events.
 
-GAM can add, update, delete and show calendar ACLs; GAMADV-XTD can also get ACLs for a single calendar and print a CSV file of calendar ACLs.
+GAM can add, update, delete and show calendar ACLs; GAMADV-XTD3 can also get ACLs for a single calendar and print a CSV file of calendar ACLs.
 
 See: [Calendars - Access](Calendars-Access), [Calendars - Events](Calendars-Events)
 
@@ -105,7 +105,7 @@ See: [Users - Calendars - Transfer](Users-Calendars-Transfer)
 
 ## Contacts
 
-GAMADV-XTD supports domain shared contacts and user contacts.
+GAMADV-XTD3 supports domain shared contacts and user contacts.
 
 See: [Domain Shared Contacts](Contacts)
 
@@ -113,51 +113,51 @@ See: [Users - Contacts](Users-Contacts)
 
 ## Courses
 
-When updating a course, GAM can only add/delete a single alias; GAMADV-XTD can add/delete multiple aliases.
+When updating a course, GAM can only add/delete a single alias; GAMADV-XTD3 can add/delete multiple aliases.
 
-When updating a course's membership, GAM can only add/delete a single student/teacher; GAMADV-XTD can
+When updating a course's membership, GAM can only add/delete a single student/teacher; GAMADV-XTD3 can
 add/delete multiple students/teachers.
 
 See: [Courses](Courses)
 
 ## Drive File Orphans
 
-GAMADV-XTD allows collecting a user's orphaned files.
+GAMADV-XTD3 allows collecting a user's orphaned files.
 
 See: [Users - Drive - Orphans](Users-Drive-Orphans)
 
 ## Drive File Ownership
 
-GAMADV-XTD allows transferring ownership of selected folders of a source user to a target user.
+GAMADV-XTD3 allows transferring ownership of selected folders of a source user to a target user.
 
-GAMADV-XTD allows claiming ownership of of selected folders to which the user has access.
+GAMADV-XTD3 allows claiming ownership of of selected folders to which the user has access.
 
 See: [Users - Drive - Ownership](Users-Drive-Ownership)
 
 ## Drive File Transfer
 
-GAMADV-XTD has more capabilites for transferring the Google Drive of a source user to a target user.
+GAMADV-XTD3 has more capabilites for transferring the Google Drive of a source user to a target user.
 
 See: [Users - Drive - Transfer](Users-Drive-Transfer)
 
 ## Groups
 
-GAMADV-XTD allows selecting fields with `info group`.
+GAMADV-XTD3 allows selecting fields with `info group`.
 
 See: [Groups](Groups)
 
-GAMADV-XTD has a more powerful `print group-members` command.
+GAMADV-XTD3 has a more powerful `print group-members` command.
 
 See: [Group Membership](Group-Membership)
 
 ## Organizational Units
 
-GAMADV-XTD supports updating multiple org units in a single command.
+GAMADV-XTD3 supports updating multiple org units in a single command.
 
 See: [Organizational Units](Organizational-Units)
 
 ## Resource Calendars
 
-GAMADV-XTD supports managing resource calendar ACLs.
+GAMADV-XTD3 supports managing resource calendar ACLs.
 
 See: [Resource Calendars](Resource-Calendars)
