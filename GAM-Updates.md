@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.04.06
+
+Fixed `gam config no_browser true oauth create` to write correct data to file `gamoauthurl.txt` so that the
+authorization URL can be copied from the file rather than from the screen.
+
 ### 5.04.05
 
 Fixed `gam config no_browser true oauth create` to write file `gamoauthurl.txt` so that the
