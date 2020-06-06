@@ -237,8 +237,9 @@ Note that the only user field values that are available are those specified in t
 
 If you want a language/organization specific message, use a template file: `message file <FileName> [charset <CharSet>]`
 
-When you specify a hash method, the `<Password>` string passed to Google is not relevant to the user.
-* `notifiypassword <String>` - `<String>` which should be the plain text version of `<Password>` is sent in the notification
+When no hash method is specified or hash method `nohash` is specified, the `<Password>` string is interpretable by the user.
+When you specify a hash method, the `<Password>` string is not interpretable by the user.
+* `notifiypassword <String>` - `<String>`, which should be the plain text version of `<Password>`, is sent in the notification
 * Default - `Contact administrator for password` is sent in the notification
 
 The email is sent from the admin user identified in oauth2.txt, `gam oauth info` will show the value.
