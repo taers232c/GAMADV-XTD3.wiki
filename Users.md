@@ -5,7 +5,7 @@
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Passwords](#passwords)
-- [Password Notification](#password-notofication)
+- [Password Notification](#password-notification)
 - [Create a user](#create-a-user)
 - [Update a user](#update-a-user)
   - [Special case processing for update user](#special-case-processing-for-update-user)
