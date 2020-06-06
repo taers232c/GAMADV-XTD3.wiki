@@ -4,6 +4,8 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
+- [Passwords](#passwords)
+- [Password Notification](#password-notofication)
 - [Create a user](#create-a-user)
 - [Update a user](#update-a-user)
   - [Special case processing for update user](#special-case-processing-for-update-user)
@@ -96,7 +98,7 @@
         (agreed2terms|agreedtoterms <Boolean>)|
         (archived <Boolean>)|
         (changepassword|changepasswordatnextlogin <Boolean>)|
-        (crypt|sha|sha1|sha-1|md5|nohash)|
+        (base64-md5|base64-sha1|crypt|sha|sha1|sha-1|md5|nohash)|
         (customerid <String>)|
         (email|primaryemail|username <EmailAddress>)|
         (firstname|givenname <String>)|
@@ -176,18 +178,47 @@
         <UserMultiAttribute>|
         <UserClearAttribute>
 ```
-## Create a user
-```
-gam create user <EmailAddress> <UserAttribute>*
-        (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
-        [notify <EmailAddress>] [subject <String>]
-            [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
-            (replace <Tag> <UserReplacement>)*
-```
-The user will be added to the groups specified by `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>`.
+## Passwords
+To set a user's password, you specify a `<Password>` string and a hash method that specifies how to interpret the string
+* `password random` - A 25 character plain text string of ASCII uppercase/lowecase letters, digits and punctuation
+  * Do not specify a hash method, the string will be hashed with Crypt before being passed to Google
+* `password <Password>` - A string of characters; if no hash method is specified, `<Password>` is assumed to be plain text and is hashed with Crypt before being passed to Google
+  * `base64-md5` - `<Password>` is a string hashed with MD5 and Base64 encoded
+  * `base64-sha1` - `<Password>` is a string hashed with SHA1 and Base64 encoded
+  * `crypt` - `<Password>` is a string hashed with Crypt
+  * `md5` - `<Password>` is a string hashed with MD5
+  * `sha|sha1|sha-1` - `<Password>` is a string hashed with SHA1
+  * `nohash` - `<Password>` is plain text and will be passed to Google as such; not recommended
 
-You can send a message with account details to an email address when creating a user; this might be the user's secondary email address.
-* `notify <EmailAddress>]` - Specify recipient
+All of the following specifiy the password `helloworld`.
+```
+password "helloworld"
+password "/F4DjTilcDIIVEHn/nAQsA==" base64-md5
+password "at+xg6SiyUovktq1redipHiJpaE=" base64-sha1
+password "quNTaKHn/QNxM" crypt
+password "fc5e038d38a57032085441e7fe7010b0" md5
+password "6adfb183a4a2c94a2f92dab5ade762a47889a5a1" sha1
+password "helloworld" nohash
+
+## Password Notification
+When creating a user or updating a user's password, you can send a message with details to an email address; this might be the user's secondary email address.
+```
+notify <EmailAddress>
+[subject <String>]
+[message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
+(replace <Tag> <UserReplacement>)*
+[notifypassword <String>]
+```
+* `notify <EmailAddress>` - Specify recipient
+
+If subject is not specified, the following value will be used:
+* create - `Welcome to #domain#`
+* update - `Account #user# password has been changed`
+
+If message is not specified, the following value will be used:
+* create - `Hello #givenname# #familyname#,\n\nYou have a new account at #domain#\nAccount details:\n\nUsername\n#user#\n\nPassword\n#password#\n\n
+    Start using your new account by signing in at\nhttps://www.google.com/accounts/AccountChooser?Email=#user#&continue=https://apps.google.com/user/hub\n`
+* update - `The account password for #givenname# #familyname#, #user# has been changed to: #password#\n`
 
 In the subject and message, these strings will be replaced with the specified values:
 * `#givenname#` - first/given name
@@ -204,19 +235,26 @@ You can use `replace <Tag> <UserReplacement>` to provide additional information 
 Note that the only user field values that are available are those specified in the command; in particular,
 `name/fullname` is not available.
 
-If subject is not specified, the following value will be used:
-*    `Welcome to #domain#`
-
-If message is not specified, the following value will be used:
-*    `Hello #givenname# #familyname#,\n\nYou have a new account at #domain#\nAccount details:\n\nUsername\n#user#\n\nPassword\n#password#\n\n
-    Start using your new account by signing in at\nhttps://www.google.com/accounts/AccountChooser?Email=#user#&continue=https://apps.google.com/user/hub\n`
-
 If you want a language/organization specific message, use a template file: `message file <FileName> [charset <CharSet>]`
+
+When you specify a hash method, the `<Password>` string passed to Google is not relevant to the user.
+* `notifiypassword <String>` - `<String>` which should be the plain text version of `<Password>` is sent in the notification
+* Default - `Contact administrator for password` is sent in the notification
 
 The email is sent from the admin user identified in oauth2.txt, `gam oauth info` will show the value.
 Gam gets no indication as to the status of the message delivery; the admin user user will get a non-delivery receipt if the message could not be sent to the `notify <EmailAddress>`.
 
 By default, messages are sent as plain text, use `html` or `html true` to indicate that the message is HTML.
+
+## Create a user
+```
+gam create user <EmailAddress> <UserAttribute>*
+        (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
+        [notify <EmailAddress>] [subject <String>] [notifypassword <String>]
+            [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
+            (replace <Tag> <UserReplacement>)*
+```
+The user will be added to the groups specified by `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>`.
 
 ## Update a user
 ```
@@ -226,8 +264,9 @@ gam update user <UserItem> <UserAttribute>*
             [columndelimiter <Character>] [quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
-        [createifnotfound] [notfoundpassword random|<Password>] (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
-            [notify <EmailAddress>] [subject <String>]
+        [createifnotfound] [notfoundpassword random|<Password>]
+        (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
+        [notify <EmailAddress>] [subject <String>] [notifypassword <String>]
             [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
             (replace <Tag> <UserReplacement>)*
 gam update users <UserTypeEntity> <UserAttribute>*
@@ -237,7 +276,7 @@ gam update users <UserTypeEntity> <UserAttribute>*
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
         [createifnotfound] [notfoundpassword random|<Password>] (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
-            [notify <EmailAddress>] [subject <String>]
+        [notify <EmailAddress>] [subject <String>] [notifypassword <String>]
             [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
             (replace <Tag> <UserReplacement>)*
 gam <UserTypeEntity> update users <UserAttribute>*
@@ -247,7 +286,7 @@ gam <UserTypeEntity> update users <UserAttribute>*
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
         [createifnotfound] [notfoundpassword random|<Password>] (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
-            [notify <EmailAddress>] [subject <String>]
+        [notify <EmailAddress>] [subject <String>] [notifypassword <String>]
             [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
             (replace <Tag> <UserReplacement>)*
 ```
@@ -267,7 +306,7 @@ gam csv Users.csv gam update user ~email firstname ~firstname lastname ~lastname
 ```
 The existing users (including their passwords) will be updated and the new users will be created; if `notify` is specified, a notification email message is sent as in (#create-a-user).
 
-If you don't want to update the passwords of the existing users but must must supply a password for newly created users, use the `notfoundpassword` option.
+If you don't want to update the passwords of the existing users but must supply a password for newly created users, use the `notfoundpassword` option.
 ```
 gam csv Users.csv gam update user ~email firstname ~firstname lastname ~lastname notfoundpassword ~password ou ~ou createifnotfound notify ~altemail
 ```
@@ -279,13 +318,7 @@ When updating a user's name, always update both the `firstname/givenname` and th
 ## Update a user's password
 When updating a user's password, you can send a message with the new password to an email address; this might be the user's secondary email address.
 
-All options are as described under [Create a user](#create-a-user)
-
-If subject is not specified, the following value will be used:
-*    `Account #user# password has been changed`
-
-If message is not specified, the following value will be used:
-*    `The account password for #givenname# #familyname#, #user# has been changed to: #password#\n`
+See [Password Notification](#password-notofication)
 ```
 gam update user user@domain.com password "newpassword' notify user@home.com
 ```
