@@ -259,6 +259,13 @@ gam create user <EmailAddress> <UserAttribute>*
 ```
 The user will be added to the groups specified by `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>`.
 
+When creating a user, you can send a message with the account details to an email address; this might be the user's secondary email address.
+
+See [Password Notification](#password-notofication)
+```
+gam create user user@domain.com firtsname "First" lastname "Last" password "newpassword' notify user@home.com
+```
+
 ## Update a user
 ```
 gam update user <UserItem> <UserAttribute>*
