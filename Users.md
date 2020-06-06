@@ -237,10 +237,12 @@ Note that the only user field values that are available are those specified in t
 
 If you want a language/organization specific message, use a template file: `message file <FileName> [charset <CharSet>]`
 
-When no hash method is specified or hash method `nohash` is specified, the `<Password>` string is interpretable by the user.
+When no hash method is specified or hash method `nohash` is specified, the `<Password>` string can be sent in the notification.
+
 When you specify a hash method, the `<Password>` string is not interpretable by the user; you should use the following option:
 * `notifiypassword <String>` - `<String>`, which should be the plain text version of `<Password>`, is sent in the notification
-If `<Password>` is hashed and you don't set `notifiypassword <String>`, `Contact administrator for password` is sent in the notification
+
+If `<Password>` is hashed and you don't set `notifiypassword <String>`, `Contact administrator for password` is sent in the notification.
 
 The email is sent from the admin user identified in oauth2.txt, `gam oauth info` will show the value.
 Gam gets no indication as to the status of the message delivery; the admin user user will get a non-delivery receipt if the message could not be sent to the `notify <EmailAddress>`.
