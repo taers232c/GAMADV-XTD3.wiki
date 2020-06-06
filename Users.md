@@ -199,7 +199,7 @@ password "quNTaKHn/QNxM" crypt
 password "fc5e038d38a57032085441e7fe7010b0" md5
 password "6adfb183a4a2c94a2f92dab5ade762a47889a5a1" sha1
 password "helloworld" nohash
-
+```
 ## Password Notification
 When creating a user or updating a user's password, you can send a message with details to an email address; this might be the user's secondary email address.
 ```
