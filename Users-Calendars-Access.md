@@ -68,7 +68,7 @@
 ## Calendar selection
 
 * `allcalendars` - All calendars in a user's calendar list
-* `primary` - The user's primary calenda2
+* `primary` - The user's primary calendar
 * `<EmailAddress>` - The address of a calendar in a user's calendar list
 * `<UniqueID>` - The uniqueid of a calendar in a user's calendar list
 * `courses <CourseIDList>`- The calendars associated with a list of courses
