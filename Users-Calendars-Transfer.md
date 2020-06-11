@@ -25,6 +25,8 @@ There an option to indicate whether to release resources for future events; if t
 
 A `<TransferID>` is returned which can be used to monitor the progress of the transfer.
 
+NOTE: The behavour is not sufficiently defined in the API documentation. As of 2020-06-10, background transfers only transfer future non-private events with at least one guest/resource.
+
 ## Display data transfers
 ```
 gam info datatransfer|transfer <TransferID>
