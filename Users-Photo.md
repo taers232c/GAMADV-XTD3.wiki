@@ -26,8 +26,8 @@ By default, the user's photo will be uploaded from the current working directory
 * `drivedir` - The photo will be uploaded from the directory specified by `drive_dir` in gam.cfg
 * `sourcefolder <FilePath>` - The photo will be uploaded from `<FilePath>`
 
-By default, the user's photo will be named <UserEmailAddress>.jpg
-* `filename <FileNamePattern>` - The uploaded file name is <FileNamePattern>
+By default, the user's photo will be named `<UserEmailAddress>.jpg`
+* `filename <FileNamePattern>` - The uploaded file name is `<FileNamePattern>`
     * `#email#` and `#user#` will be replaced by the user's full email address
     * `#username#` will be replaced by the local part of the user's email address
 
@@ -40,8 +40,8 @@ By default, the user's photo will be downloaded into the current working directo
 * `drivedir` - The photo will be downloaded to the directory specified by `drive_dir` in gam.cfg
 * `targetfolder <FilePath>` - The photo will be downloaded to `<FilePath>`
 
-By default, the user's photo will be named <UserEmailAddress>.jpg
-* `filename <FileNamePattern>` - The downloaded file name will be <FileNamePattern>
+By default, the user's photo will be named `<UserEmailAddress>.jpg`
+* `filename <FileNamePattern>` - The downloaded file name will be `<FileNamePattern>`
     * `#email#` and `#user#` will be replaced by the user's full email address
     * `#username#` will be replaced by the local part of the user's email address
 
