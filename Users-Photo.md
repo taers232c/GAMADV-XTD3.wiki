@@ -36,7 +36,8 @@ By default, the user's photo will be named `<UserEmailAddress>.jpg`
 ## Download a user's Gmail photo
 ```
 gam <UserTypeEntity> get photo
-        [drivedir|(targetfolder <FilePath>)] [filename <FileNamePattern>] [noshow]
+        [drivedir|(targetfolder <FilePath>)] [filename <FileNamePattern>]
+        [noshow]
 ```
 By default, the user's photo will be downloaded into the current working directory.
 * `drivedir` - The photo will be downloaded to the directory specified by `drive_dir` in gam.cfg
@@ -57,7 +58,8 @@ gam <UserTypeEntity> delete|del photo
 ## Download a user's Profile photo
 ```
 gam <UserTypeEntity> get profilephoto
-        [drivedir|(targetfolder <FilePath>)] [filename <FileNamePattern>] [noshow]
+        [drivedir|(targetfolder <FilePath>)] [filename <FileNamePattern>]
+        [noshow] [returnurlonly]
 ```
 By default, the user's photo will be downloaded into the current working directory.
 * `drivedir` - The photo will be downloaded to the directory specified by `drive_dir` in gam.cfg
@@ -70,3 +72,5 @@ By default, the user's photo will be named `<UserEmailAddress>.jpg`
 
 By default, the Base64 encoded data is dumped to stdout.
 * `noshow` suppresses dumping the photo data to stdout.
+
+Use the `returnurlonly` option to get the URL of the profile photo but not the photo itself.

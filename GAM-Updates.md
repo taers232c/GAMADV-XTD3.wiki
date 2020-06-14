@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.04.11
+
+Added option `returnurlonly` to gam <UserTypeEntity> get profilephoto` that causes GAM to return just the URL
+of the profile photo.
+
 ### 5.04.10
 
 Added command to get a user's profile photo.
