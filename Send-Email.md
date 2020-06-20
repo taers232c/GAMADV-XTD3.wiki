@@ -23,7 +23,11 @@ Added the option `mailbox <EmailAddress>` to `gam sendemail` to allow specifying
 * https://support.google.com/a/answer/176600?hl=en
 
 ## Definitions
+* [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
 ```
+<UserGoogleDoc> ::=
+        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<TeamDriveEntity> <TeamDriveFileNameEntity>)
+
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::=
         <String>@<DomainName> |
@@ -79,10 +83,13 @@ Configure it at Admin Console/Apps/G Suite/Gmail/Advanced settings/Routing/SMTP 
 
 ## Send an email
 ```
-gam sendemail <RecipientEntity> [from <EmailAddress>] [mailbox <EmailAddress>] [replyto <EmailAddress>]
+gam sendemail [recipient|to] <RecipientEntity> [from <EnailAddress>] [mailbox <EmailAddress>] [replyto <EmailAddress>]
         [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage]
-        [subject <String>] (message <String>)|(file <FileName> [charset <CharSet>])
+        [subject <String>]
+        (message|textmessage <String>)|(file|textfile <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
+        (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
         (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
+        [newuser <EmailAddress> firstname|givenname <String> lastname|familyname <string> password <Password>]
 ```
 By default, emails will be sent from the admin user named in oauth2.txt, override this with the `from <EmailAddress>` option.
 
@@ -107,12 +114,13 @@ gam sendemail destination@email.com from "IT Group<group@domain.com>" mailbox us
 ## Send an email to notify a person of their new GSuite account
 You can send a message with account details to an email address when creating a user; this might be the user's secondary email address.
 ```
-gam sendemail <EmailAddress> [from <EmailAddress>] [mailbox <EmailAddress>] [replyto <EmailAddress>]
+gam <UserTypeEntity> sendemail [recipient|to <RecipientEntity>] [replyto <EmailAddress>]
+        [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage]
         [subject <String>]
-        (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
-        (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
-        (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])
-        [newuser <UserItem> firstname|givenname <String> lastname|familyname <string> password <Password>]
+        (message|textmessage <String>)|(file|textfile <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
+        (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
+        (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
+        [newuser <EmailAddress> firstname|givenname <String> lastname|familyname <string> password <Password>]
 ```
 
 By default, emails will be sent from the admin user named in oauth2.txt, override this with the `from <EmailAddress>` option.

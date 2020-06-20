@@ -31,7 +31,11 @@
 * https://support.google.com/mail/answer/7190
 
 ## Definitions
+* [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
 ```
+<UserGoogleDoc> ::=
+        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<TeamDriveEntity> <TeamDriveFileNameEntity>)
+
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
 <UniqueID> ::= uid:<String>
@@ -162,30 +166,28 @@ You can also replace ` `, `/`, `)` and `}` with `-` but it doesn't seem to be re
 ## Draft Import Insert messages
 Add a draft message to a user's mailbox.
 ```
-gam <UserTypeEntity> draft message (<SMTPDateHeader> <Time>)*
-        (<SMTPHeader> <String>)* (header <String> <String>)*
-        (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
-        (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
+gam <UserTypeEntity> draft message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)*
+        (header <String> <String>)*
+        (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
+        (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
         (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <CharSet>])*
 ```
 Import a message into a user's mailbox, with standard email delivery scanning and classification similar to receiving via SMTP.
 ```
-gam <UserTypeEntity> import message (<SMTPDateHeader> <Time>)*
-        (<SMTPHeader> <String>)* (header <String> <String>)*
-        (addlabel <LabelName>)* [labels <LabelNameList>]
-        (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
-        (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
-        (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <Charset>])*
-        [deleted [<Boolean>]] [nevermarkspam [<Boolean>]] [processforcalendar [<Boolean>]]
+gam <UserTypeEntity> import message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)*
+        (header <String> <String>)* (addlabel <LabelName>)* [labels <LabelNameList>]
+        (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
+        (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
+        (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <CharSet>])*
+        [deleted [<Boolean>]] [checkspam [<Boolean>]] [processforcalendar [<Boolean>]]
 ```
 Insert a message into a user's mailbox similar to IMAP APPEND, bypassing most scanning and classification.
 ```
-gam <UserTypeEntity> insert message (<SMTPDateHeader> <Time>)*
-        (<SMTPHeader> <String>)* (header <String> <String>)*
-        (addlabel <LabelName>)* [labels <LabelNameList>]
-        (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
-        (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
-        (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <Charset>])*
+gam <UserTypeEntity> insert message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)*
+        (header <String> <String>)* (addlabel <LabelName>)* [labels <LabelNameList>]
+        (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
+        (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
+        (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <CharSet>])*
         [deleted [<Boolean>]]
 ```
 The `<SMTPDateHeader> <Time>` argument  requires `<Time>` values which will be converted to RFC2822 dates. If you have these headers with values that

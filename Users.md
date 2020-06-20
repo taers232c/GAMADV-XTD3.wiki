@@ -34,7 +34,11 @@
 * https://developers.google.com/admin-sdk/directory/v1/guides/search-users
 
 ## Definitions
+* [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
 ```
+<UserGoogleDoc> ::=
+        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<TeamDriveEntity> <TeamDriveFileNameEntity>)
+
 <DeliverySetting> ::=
         allmail|
         abridged|daily|
@@ -107,7 +111,9 @@
         (ipwhitelisted <Boolean>)|
         (language clear|<LanguageList>)|
         (lastname|familyname <String>)|
-        (note clear|([text_html|text_plain] <String>|(file <FileName> [charset <Charset>])))|
+        (note clear|([text_html|text_plain] <String>|
+                                            (file|htmlfile <FileName> [charset <Charset>])|
+                                            (gdoc|ghtml <UserGoogleDoc>)))|
         (org|ou|orgunitpath <OrgUnitPath>)
         (password random|<Password>)|
         (recoveryemail <EmailAddress>)|
@@ -205,7 +211,7 @@ When creating a user or updating a user's password, you can send a message with 
 ```
 notify <EmailAddress>
 [subject <String>]
-[message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
+[message|htmlmessage <String>|(file|htmlfile <FileName> [charset <CharSet>])|(gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
 (replace <Tag> <UserReplacement>)*
 [notifypassword <String>]
 ```
@@ -254,8 +260,9 @@ By default, messages are sent as plain text, use `html` or `html true` to indica
 gam create user <EmailAddress> <UserAttribute>*
         (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
         [notify <EmailAddress>] [subject <String>] [notifypassword <String>]
-            [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
-            (replace <Tag> <UserReplacement>)*
+            [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
+             (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
+        (replace <Tag> <UserReplacement>)*
 ```
 The user will be added to the groups specified by `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>`.
 
@@ -277,8 +284,9 @@ gam update user <UserItem> <UserAttribute>*
         [createifnotfound] [notfoundpassword random|<Password>]
         (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
         [notify <EmailAddress>] [subject <String>] [notifypassword <String>]
-            [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
-            (replace <Tag> <UserReplacement>)*
+            [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
+             (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
+        (replace <Tag> <UserReplacement>)*
 gam update users <UserTypeEntity> <UserAttribute>*
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
         [updateoufromgroup <FileName> [charset <CharSet>]
@@ -287,8 +295,9 @@ gam update users <UserTypeEntity> <UserAttribute>*
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
         [createifnotfound] [notfoundpassword random|<Password>] (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
         [notify <EmailAddress>] [subject <String>] [notifypassword <String>]
-            [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
-            (replace <Tag> <UserReplacement>)*
+            [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
+             (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
+        (replace <Tag> <UserReplacement>)*
 gam <UserTypeEntity> update users <UserAttribute>*
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
         [updateoufromgroup <FileName> [charset <CharSet>]
@@ -297,8 +306,9 @@ gam <UserTypeEntity> update users <UserAttribute>*
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
         [createifnotfound] [notfoundpassword random|<Password>] (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
         [notify <EmailAddress>] [subject <String>] [notifypassword <String>]
-            [message <String>|(file <FileName> [charset <CharSet>])] [html [<Boolean>]]
-            (replace <Tag> <UserReplacement>)*
+            [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
+             (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
+        (replace <Tag> <UserReplacement>)*
 ```
 
 The `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>` option only applies if `createifnotfound` is specified and the user has to be created; see below.

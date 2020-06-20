@@ -23,7 +23,11 @@
 * https://developers.google.com/google-apps/contacts/v3/reference#contacts-query-parameters-reference
 
 ## Definitions
+* [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
 ```
+<UserGoogleDoc> ::=
+        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<TeamDriveEntity> <TeamDriveFileNameEntity>)
+
 <Date> ::=
         <Year>-<Month>-<Day> |
         (+|-)<Number>(d|w|y) |
@@ -66,7 +70,7 @@
         (mileage <String>)|
         (name <String>)|
         (nickname <String>)|
-        (note <String>|(file <FileName> [charset <Charset>]))|
+        (note <String>|(file <FileName> [charset <Charset>])|(gdoc <UserGoogleDoc>))|
         (occupation <String>)|
         (prefix <String>)|
         (priority low|normal|high)

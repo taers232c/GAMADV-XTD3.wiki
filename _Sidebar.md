@@ -21,6 +21,11 @@ Notes and Information
 * [GAM Return Codes](GAM-Return-Codes)
 * [Rclone](Rclone)
 
+Definitions
+* [Basic Items](Basic-Items)
+* [List Items](List-Items)
+* [Drive Items](Drive-Items)
+
 Command Processing
 * [Bulk Processing](Bulk-Processing)
 * [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)

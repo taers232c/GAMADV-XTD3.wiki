@@ -1,10 +1,10 @@
 # Command data from Google Docs/Sheets
 - [Introduction](#introduction)
 - [Definitions](#definitions)
-- [Required information](#required-information)
-  - [User selection](#user-selection)
-  - [File selection](#file-selection)
-  - [Sheet selection](#sheet-selection)
+- [Read data from a Google Doc or Drive File](#read-data-from-a-google-doc-or-drive-file)
+  - [Plain Test][(#plain-text)
+  - [HTML](#html)
+- [Read data from a Google Sheet](#read-data-from-a-google-sheet)
 
 ## Introduction
 Google Sheets can be used in `gam csv ...` commands.
@@ -15,50 +15,51 @@ Google Docs and Sheets can be used to specify collections of data.
 * [Collections of Items](Collections-of-Items)
 * [Collections of Users](Collections-of-Users)
 
-## Definitions
-```
-<DriveFileID> ::= <String>
-<DriveFileURL> ::=
-        https://docs.google.com/a/<DomainName>/document/d/<DriveFileID>/<String>
-        https://drive.google.com/open?id=<DriveFileID>
-        https://www.googleapis.com/drive/v2/files/<DriveFileID>
-        https://www.googleapis.com/drive/v2/folders/<DriveFileID>
-<DriveFileItem> ::= <DriveFileID>|<DriveFileURL>
-<DriveFileName> ::= <String>
-<DriveFileIDEntity> ::=
-        <DriveFileItem> |
-        (id <DriveFileItem>) | (id:<DriveFileItem>) |
-        (ids <DriveFileList>) | (ids:<DriveFileList>)
-<DriveFileNameEntity> ::=
-        (name <DriveFileName>) | (name:<DriveFileName>) |
-        (drivefilename <DriveFileName>) | (drivefilename:<DriveFileName>) |
-        (anyname <DriveFileName>) | (anyname:<DriveFileName>) |
-        (anydrivefilename <DriveFileName>) | (anydrivefilename:<DriveFileName>)
-<TeamDriveIDEntity> ::=
-        <DriveFileItem> |
-        (teamdriveid <DriveFileItem>) | (teamdriveid:<DriveFileItem>)
-<TeamDriveName> ::= <String>
-<TeamDriveNameEntity> ::=
-        (teamdrive <TeamDriveName>) | (teamdrive:<TeamDriveName>)
-<TeamDriveEntity> ::=
-        <TeamDriveIDEntity> |
-        <TeamDriveNameEntity>
-<TeamDriveFileNameEntity> ::=
-        (teamdrivefilename <DriveFileName>) | (teamdrivefilename:<DriveFileName>)
-<SheetEntity> ::= <String>|id:<Number>
+Google Docs and Drive Files can be used to specify notes, messages and signatures.
+* [Domain Shared Contacts - Global Address List](Contacts-GAL)
+* [Send Email](Send-Email)
+* [Users](Users)
+* [Users - Contacts](Users-Contacts)
+* [Users - Gmail - Messages/Threads](Users-Gmail-Messages-Threads)
+* [Users - Gmail - SendAs/Signature/Vacation](Users-Gmail-Send-As-Signature-Vacation)
 
+## Definitions
+* [Drive Items](Drive-Items)
+
+## Read data from a Google Doc or Drive File
+```
 <UserGoogleDoc> ::=
         <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<TeamDriveEntity> <TeamDriveFileNameEntity>)
+```
+* `<EmailAddress>` - The email address of a user with at least read access to the document
+
+Use one of the following to specify the file:
+* `<DriveFileIDEntity>` - The ID of the file on a Drive or Shared Drive
+* `<DriveFileNameEntity>` - The name of the file
+* `<TeamDriveEntity> <TeamDriveFileNameEntity>` - A Shared Drive and the name of the file on that drive
+
+## Plain text
+Interpret a Google Doc as plain text or read a Drive file with MIME type text/plain.
+```
+gdoc <UserGoogleDoc>
+```
+
+## HTML
+Read a Drive file with MIME type text/html.
+```
+ghtml <UserGoogleDoc>
+```
+
+## Read data from a Google Sheet
+```
+<SheetEntity> ::= <String>|id:<Number>
+
 <UserGoogleSheet> ::=
         <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<TeamDriveEntity> <TeamDriveFileNameEntity>) <SheetEntity>
 ```
+* `<EmailAddress>` - The email address of a user with at least read access to the document
 
-## Required information
-## User selection
-To read data from a Google Doc or Google Sheet you need the email address of a user with at least read access to the document.
-
-## File selection
-You select the file containing the data with the following methods:
+Use one of the following to specify the file:
 * `<DriveFileIDEntity>` - The ID of the file on a Drive or Shared Drive
 * `<DriveFileNameEntity>` - The name of the file
 * `<TeamDriveEntity> <TeamDriveFileNameEntity>` - A Shared Drive and the name of the file on that drive
@@ -67,5 +68,4 @@ If a file name is specified, it must resolve to a single file ID; otherwise an e
 
 If a Shared Drive name is specified, it must resolve to a single Shared Drive ID; otherwise an error is generated.
 
-## Sheet selection
-You select a sheet with its ID or name; it is verified to exist within the Google Sheet.
+Select a sheet/tab from the Google Sheet with its ID or name; it is verified to exist within the Google Sheet.

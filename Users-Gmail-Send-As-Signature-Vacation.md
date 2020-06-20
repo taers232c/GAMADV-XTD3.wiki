@@ -15,7 +15,11 @@
 * https://developers.google.com/gmail/api/v1/reference/users/settings
 
 ## Definitions
+* [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
 ```
+<UserGoogleDoc> ::=
+        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<TeamDriveEntity> <TeamDriveFileNameEntity>)
+
 <FalseValues>= false|off|no|disabled|0
 <TrueValues> ::= true|on|yes|enabled|1
 <DomainName> ::= <String>(.<String>)+
@@ -33,16 +37,16 @@
 ```
 ## Manage sendas
 ```
-gam <UserTypeEntity> [add] sendas <EmailAddress> <Name>
-        [signature|sig <String>|(file <FileName> [charset <CharSet>])
-         (replace <Tag> <UserReplacement>)*]
+gam <UserTypeEntity> [create|add] sendas <EmailAddress> <String>
+        [signature|sig|htmlsig <String>|(file|htmlfile <FileName> [charset <CharSet>])|(gdoc|ghtml <UserGoogleDoc>)
+            (replace <Tag> <UserReplacement>)*]
         [html [<Boolean>]] [replyto <EmailAddress>] [default] [treatasalias <Boolean>]
         [smtpmsa.host <SMTPHostName> smtpmsa.port 25|465|587
          smtpmsa.username <UserName> smtpmsa.password <Password>
          [smtpmsa.securitymode none|ssl|starttls]]
-gam <UserTypeEntity> update sendas <EmailAddress> [name <Name>]
-        [signature|sig <String>|(file <FileName> [charset <CharSet>])
-         (replace <Tag> <UserReplacement>)*]
+gam <UserTypeEntity> update sendas <EmailAddress> [name <String>]
+        [signature|sig|htmlsig <String>|(file|htmlfile <FileName> [charset <CharSet>])|(gdoc|ghtml <UserGoogleDoc>)
+            (replace <Tag> <UserReplacement>)*]
         [html [<Boolean>]] [replyto <EmailAddress>] [default] [treatasalias <Boolean>]
 gam <UserTypeEntity> delete sendas <EmailAddressEntity>
 ```
@@ -71,7 +75,8 @@ and can be used as input to GAM.
 ## Manage signature
 ```
 gam <UserTypeEntity> signature|sig
-        <String>|(file <FileName> [charset <Charset>]) (replace <Tag> <UserReplacement>)*
+        <String>|(htmlsig <String>)|(file|htmlfile <FileName> [charset <Charset>])|(gdoc|ghtml <UserGoogleDoc>)
+        (replace <Tag> <UserReplacement>)*
         [html [<Boolean>]] [name <String>] [replyto <EmailAddress>]
         [default] [primary] [treatasalias <Boolean>]
 ```
@@ -96,9 +101,10 @@ and can be used as input to GAM.
 ## Manage vacation
 ```
 gam <UserTypeEntity> vacation <Boolean> subject <String>
-        [message <String>|(file <FileName> [charset <CharSet>])] (replace <Tag> <UserReplacement>)*
-        [html [<Boolean>]] [contactsonly] [domainonly]
-        [start|startdate <Date>] [end|enddate <Date>]
+        [message|htmlmessage <String>|(file|htmlfile <FileName> [charset <CharSet>])|(gdoc|ghtml <UserGoogleDoc>)]
+        (replace <Tag> <UserReplacement>)*
+        [html [<Boolean>]] [contactsonly [<Boolean>]] [domainonly [<Boolean>]]
+        [start|startdate <Date>|Started] [end|enddate <Date>|NotSpecified]
 ```
 It's highly recommended to set (overwrite) start and end date. Otherwise it may not work for users who used vacation messages previously and where the end date is already expired.
 
