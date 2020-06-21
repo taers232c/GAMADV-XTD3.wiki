@@ -1,6 +1,6 @@
 ## Drive Items
-[Basic Items](Basic-Items)
-[List Items](List-Items)
+- [Basic Items](Basic-Items)
+- [List Items](List-Items)
 ```
 <DriveFileID> ::= <String>
 <DriveFileURL> ::=
