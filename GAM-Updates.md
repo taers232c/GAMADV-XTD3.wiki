@@ -9,7 +9,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 5.05.02
 
-Fixed bug in `gam <UserTypeEntity> print filelist` when `filepath` was specified but `name` was not included in `fields`.
+Fixed bug in `gam <UserTypeEntity> print filelist` that caused a trap when `filepath` was specified but `name` was not included in `fields`.
 
 ### 5.05.01
 
