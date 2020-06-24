@@ -755,6 +755,10 @@ If you only want files whose name ends in ".exe" that are directly in the folder
 ```
 gam user testuser print filelist select drivefilename "Folder Name" depth 0 filenamematchpattern ".*\.exe"
 ```
+List all Meet recordings older than 30 days.
+```
+gam user testuser print filelist select drivefilename "Meet Recordings" querytime30d -30d selectsubquery "modifiedTime<'#querytime30d#'"
+```
 ### Examples showing file paths
 All files, no file path
 ```

@@ -7,6 +7,15 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.05.01
+
+Allow `querytime.* <Time>` option in conjunction with `selectsubquery <QueryDriveFile>`
+in `gam <UserTypeEntity> print filelist`. For example, you can identify all Meet recordings
+within a particular time period, in this case, all recordings older than 30 days.
+```
+gam user user@domain.com print filelist select name "Meet Recordings" querytime30d -30d selectsubquery "modifiedTime<'#querytime30d#'" fields id,name
+```
+
 ### 5.05.00
 
 Google Docs and Drive Files can be used to specify notes, messages and signatures.
