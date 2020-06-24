@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.05.02
+
+Fixed bug in `gam <UserTypeEntity> print filelist` when `filepath` was specified but `name` was not included in `fields`.
+
 ### 5.05.01
 
 Allow `querytime.* <Time>` option in conjunction with `selectsubquery <QueryDriveFile>`
