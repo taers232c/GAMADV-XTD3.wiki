@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.05.04
+
+Fixed bug in `gam <UserTypeEntity> print filelist` where using `query:"XXX"` would improperly
+downshift `XXX'; using `query "XXX"` worked properly.
+
 ### 5.05.03
 
 Added command to list all of the groups to which a user directly belongs. There are three columns:
