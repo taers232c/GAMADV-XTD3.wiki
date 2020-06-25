@@ -309,13 +309,30 @@ Display data as an indented list.
 ```
 gam <UserTypeEntity> show groups [roles <GroupRoleList>] [domain <DomainName>]
 ```
-Display data in CSV format.
+Display data in CSV format; there is one row per user/group combination including role, status and delivery information.
 ```
 gam <UserTypeEntity> print groups [roles <GroupRoleList>] [domain <DomainName>] [todrive <ToDriveAttributes>*]
 ```
 By default, all groups to which a member belongs are displayed, these options allow selection of subsets of groups:
 * `roles <GroupRoleList>` - Limit display to those groups for which the user has a specific role
 * `domain <DomainName>` - Limit display to groups in the domain `<DomainName>`
+
+Display data in CSV format; there is one row per user showing the number and list of groups to which a user directly belongs.
+```
+gam <UserTypeEntity> print groupslist [domain <DomainName>] [todrive <ToDriveAttribute>*]
+        [delimiter <Character>] [quotechar <Character>]
+
+```
+By default, all groups to which a member belongs are displayed, these options allow selection of subsets of groups:
+* `domain <DomainName>` - Limit display to groups in the domain `<DomainName>`
+
+By default, the entries in lists of groups are separated by the `csv_output_field_delimiter' from `gam.cfg`.
+* `delimiter <Character>` - Separate list items with `<Character>`
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
 ### Examples
 ```
@@ -355,4 +372,17 @@ $ gam users testuser1,testuser2 print groups domain domain.net
 User,Group,Role
 testuser1@domain.com,testgroup@domain.net,MEMBER
 testuser1@domain.com,testnet@domain.net,MEMBER
+
+$ gam users testuser1,testuser2 print groupslist
+Getting all Groups for testuser1@domain.com (1/2)
+Getting all Groups for testuser2@domain.com (2/2)
+User,Groups,GroupsList
+testuser1@domain.com,6,classroom_teachers@domain.com testfromgroup@domain.com testgroup1@domain.com testgroup2@domain.com testgroup4@domain.com testgroup@domain.com
+testuser2@domain.com,0,
+
+$ gam config csv_output_row_filter "Groups:count=0" users testuser1,testuser2 print groupslist
+Getting all Groups for testuser1@domain.com (1/2)
+Getting all Groups for testuser2@domain.com (2/2)
+User,Groups,GroupsList
+testuser2@domain.com,0,
 ```

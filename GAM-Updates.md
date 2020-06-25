@@ -7,6 +7,17 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.05.03
+
+Added command to list all of the groups to which a user directly belongs. There are three columns:
+* `User` - The user email address
+* `Groups` - The number of groups
+* `GroupsList` - The `delimiter <Character>` separated list of group email addresses
+```
+gam <UserTypeEntity> print groupslist [domain <DomainName>] [todrive <ToDriveAttribute>*]
+        [delimiter <Character>] [quotechar <Character>]
+```
+
 ### 5.05.02
 
 Fixed bug in `gam <UserTypeEntity> print filelist` that caused a trap when `filepath` was specified but `name` was not included in `fields`.
