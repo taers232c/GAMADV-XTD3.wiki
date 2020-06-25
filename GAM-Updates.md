@@ -10,7 +10,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 ### 5.05.04
 
 Fixed bug in `gam <UserTypeEntity> print filelist` where using `query:"XXX"` would improperly
-downshift `XXX'; using `query "XXX"` worked properly.
+downshift `XXX`; using `query "XXX"` worked properly.
 
 ### 5.05.03
 
