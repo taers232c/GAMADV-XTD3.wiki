@@ -7,6 +7,14 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.05.05
+
+Fixed bug in `gam <UserTypeEntity> print filelist|filecounts` where files without permissions, shortcuts for example,
+were displayed/counted when a permission match was defined.
+
+Updated code to avoid a trap in `gam <UserTypeEntity> update drivefile <DriveFileEntity> ... csvsheet <SheetEntity>`;
+the Google Sheets API was not returning the sheetId in a call where GAM expected it.
+
 ### 5.05.04
 
 Fixed bug in `gam <UserTypeEntity> print filelist` where using `query:"XXX"` would improperly
