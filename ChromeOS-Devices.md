@@ -102,6 +102,7 @@
         deprovision_same_model_replace|
         deprovision_different_model_replace|
         deprovision_retiring_device|
+        deprovision_upgrade_transfer|
         disable|
         reenable
 ```
@@ -157,8 +158,8 @@ gam <CrOSTypeEntity> update action <CrOSAction> [acknowledge_device_touch_requir
 ```
 
 As deprovisioning ChromeOS devices in not reversible, you must enter `acknowledge_device_touch_requirement`
-when `<CrOSAction>` is `deprovision_same_model_replace`, `deprovision_different_model_replace` or
-`deprovision_retiring_device`.
+when `<CrOSAction>` is `deprovision_same_model_replace`, `deprovision_different_model_replace`,
+`deprovision_retiring_device` or `deprovision_upgrade_transfer`.
 
 ## Display ChromeOS devices
 
