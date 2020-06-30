@@ -15,7 +15,7 @@
   - [ChromeOS serial numbers in a flat file/Google Doc](#chromeos-serial-numbers-in-a-flat-filegoogle-doc)
   - [Selected ChromeOS deviceIds in a CSV file/Google Sheet](#selected-chromeos-deviceids-in-a-csv-filegoogle-sheet)
   - [Selected ChromeOS serial numbers in a CSV file/Google Sheet](#selected-chromeos-serial-numbers-in-a-csv-filegoogle-sheet)
-  - [ChromeOS devices from OUs in a flat file/Google Doc](chromeos-devices-from-ous-in-a-flat-filegoogle-doc)
+  - [ChromeOS devices from OUs in a flat file/Google Doc](#chromeos-devices-from-ous-in-a-flat-filegoogle-doc)
   - [ChromeOS deviceIds from OUs in a CSV file/Google Sheet](#chromeos-deviceids-from-ous-in-a-csv-filegoogle-sheet)
   - [ChromeOS devices directly in or from OUs in a CSV file/Google Sheet](#chromeos-devices-directly-in-or-from-ous-in-a-csv-filegoogle-sheet)
   - [ChromeOS deviceIds from data fields identified in a `csvkmd` argument](#chromeos-deviceids-from-data-fields-identified-in-a-csvkmd-argument)
