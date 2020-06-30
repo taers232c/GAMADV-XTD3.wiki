@@ -2,6 +2,12 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
 - [User Type Entity](#user-type-entity)
+  - [All non-suspended Users](#all-non-suspended-users)
+  - [All suspended Users](#all-suspended-Users)
+  - [All non-suspended and suspended Users](#all-non-suspended-and-suspended-users)
+  - [A single User](#a-single-user)
+  - [A list of Users](#a-list-of-users)
+  - [Users in the domains `<DomainNameList>`](#users-in-the-domains---domainnamelist--)
 - [Examples using CSV files and Google Sheets to update the membership of a group](#examples-using-csv-files-and-google-sheets-to-update-the-membership-of-a-group)
 - [Examples using CSV files to print users from groups](#examples-using-CSV-files-to-print-users-from-groups)
 - [Examples using multiple queries](#examples-using-multiple-queries)
@@ -105,23 +111,23 @@ gdoc <UserGoogleDoc> and gsheet <UserGoogleSheet>
 
 Use these options to select users for GAM commands.
 
-###  All non-suspended Users
+## All non-suspended Users
 * `all users`
 * `all users_ns`
 
-###  All suspended Users
+## All suspended Users
 * `all users_susp`
 
-###  All non-suspended and suspended Users
+## All non-suspended and suspended Users
 * `all users_ns_susp`
 
-###  A single User
+## A single User
 * `user <UserItem>`
 
-### A list of Users
+## A list of Users
 * `users <UserList>`
 
-### Users in the domains `<DomainNameList>`
+## Users in the domains `<DomainNameList>`
 * `domains|domains_ns|domains_susp <DomainNameList>`
     * `domains` - All users
     * `domains_ns` - Non-suspended users
