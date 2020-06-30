@@ -23,9 +23,12 @@
   - [All Users with any of the licenses specified in `<SKUIDList>`](#all-users-with-any-of-the-licenses-specified-in-skuidlist)
   - [Users that match a query](#users-that-match-a-query)
   - [Users that match any query in a list of queries](#users-that-match-any-query-in-a-list-of-queries)
-  - [Users in a flat file/Google Doc](#users-in-a-flat-file-google-doc)
-  - [Selected users in a CSV file/Google Sheet](#selected-users-in-a-csv-file-google-sheet)
-  - [Users from groups/OUs/courses in a flat file/Google Doc](#users-from-groups/-us-courses-in-a-flat-file-google-doc)
+  - [Users in a flat file/Google Doc](#users-in-a-flat-filegoogle-doc)
+  - [Selected users in a CSV file/Google Sheet](#selected-users-in-a-csv-filegoogle-sheet)
+  - [Users from groups/OUs/courses in a flat file/Google Doc](#users-from-groupsouscourses-in-a-flat-filegoogle-doc)
+  - [Users from groups/OUs/courses in a CSV file/Google Sheet](#users-from-groupsouscourses-in-a-csv-filegoogle-sheet)
+  - [Users directly in or from groups/OUs/courses in a CSV file/Google Sheet](#users-directly-in-or-from-groupsouscourses-in-a-csv-filegoogle-sheet)
+  - [Users from data fields identified in a `csvkmd` argument](#users-from-data-fields-identified-in-a-csvkmd-argument)
 - [Examples using CSV files and Google Sheets to update the membership of a group](#examples-using-csv-files-and-google-sheets-to-update-the-membership-of-a-group)
 - [Examples using CSV files to print users from groups](#examples-using-CSV-files-to-print-users-from-groups)
 - [Examples using multiple queries](#examples-using-multiple-queries)
@@ -274,7 +277,7 @@ For quoting rules, see: [List Items](List-Items)
     * `gdoc <UserGoogleDoc>` - A Google Doc containing rows of the type of item specified
     * `delimiter <Character>` - There are multiple items per row separated by `<Character>`; if not specified, there is single item per row
 
-### Users from groups/OUs/courses in a CSV file/Google Sheet
+## Users from groups/OUs/courses in a CSV file/Google Sheet
 * `csvdatafile users|groups|groups_ns|groups_susp|groups_inde|ous|ous_ns|ous_susp|
         ous_and_children|ous_and_children_ns|ous_and_children_susp|
         courseparticipants|students|teachers
@@ -289,7 +292,7 @@ For quoting rules, see: [List Items](List-Items)
     * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
     * `delimiter <Character>` - There are multiple Users per column separated by `<Character>`; if not specified, there is single user per column
 
-### Users directly in or from groups/OUs/courses in a CSV file/Google Sheet
+## Users directly in or from groups/OUs/courses in a CSV file/Google Sheet
 * `csvkmd users|groups|groups_ns_|groups_susp|groups_inde|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers
         (<FileName>|(gsheet <UserGoogleSheet>) [charset <Charset>]
         [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>]
@@ -315,7 +318,7 @@ For quoting rules, see: [List Items](List-Items)
         * `datafield <FieldName>(:<FieldName)*` - The column(s) containing data values
         * `delimiter <Character>` - There are multiple values per datafield column separated by `<Character>`; if not specified, there is single value per datafield column
 
-### Users from data fields identified in a `csvkmd` argument
+## Users from data fields identified in a `csvkmd` argument
 * `csvdata <FieldName>(:<FieldName>*)`
 
 ## Examples using CSV files and Google Sheets to update the membership of a group
