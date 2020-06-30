@@ -8,6 +8,24 @@
   - [A single User](#a-single-user)
   - [A list of Users](#a-list-of-users)
   - [Users in the domains `<DomainNameList>`](#users-in-the-domains-domainnamelist)
+  - [Users directly in the group `<GroupItem>`](#users-directly-in-the-group-groupitem)
+  - [Users directly in the groups `<GroupList>`](#users-directly-in-the-groups-grouplist)
+  - [Users directly and indirectly in the group `<GroupItem>`](#users-directly-and-indirectly-in-the-group-groupitem)
+  - [Users directly and indirectly in the groups `<GroupList>`](#users-directly-and-indirectly-in-the-groups-grouplist)
+  - [Selected Users from Groups](#selected-users-from-groups)
+  - [Users directly in the Organization Unit `<OrgUnitItem>`](#users-directly-in-the-organization-unit-orgunititem)
+  - [Users in the Organization Unit `<OrgUnitItem>` and all of its sub Organization Units](#users-in-the-organization-unit-orgunititem-and-all-of-its-sub-organization-units)
+  - [Users directly in the Organization Units `<OrgUnitList>`](#users-directly-in-the-organization-units-orgunitlist)
+  - [Users in the Organization Units `<OrgUnitList>` and all of their sub Organization Units](#users-in-the-organization-units-orgunitlist-and-all-of-their-sub-organization-units)
+  - [All of the non-suspended students and teachers in the courses specified in `<CourseIDList>`](#all-of-the-non-suspended-students-and-teachers-in-the-courses-specified-in-courseidlist)
+  - [All of the non-suspended students in the courses specified in `<CourseIDList>`](#all-of-the-non-suspended-students-in-the-courses-specified-in-courseidlist)
+  - [All of the non-suspended teachers in the courses specified in `<CourseIDList>`](#all-of-the-non-suspended-teachers-in-the-courses-specified-in-courseidlist)
+  - [All Users with any of the licenses specified in `<SKUIDList>`](#all-users-with-any-of-the-licenses-specified-in-skuidlist)
+  - [Users that match a query](#users-that-match-a-query)
+  - [Users that match any query in a list of queries](#users-that-match-any-query-in-a-list-of-queries)
+  - [Users in a flat file/Google Doc](#users-in-a-flat-file-google-doc)
+  - [Selected users in a CSV file/Google Sheet](#selected-users-in-a-csv-file-google-sheet)
+  - [Users from groups/OUs/courses in a flat file/Google Doc](#users-from-groups/-us-courses-in-a-flat-file-google-doc)
 - [Examples using CSV files and Google Sheets to update the membership of a group](#examples-using-csv-files-and-google-sheets-to-update-the-membership-of-a-group)
 - [Examples using CSV files to print users from groups](#examples-using-CSV-files-to-print-users-from-groups)
 - [Examples using multiple queries](#examples-using-multiple-queries)
@@ -133,25 +151,25 @@ Use these options to select users for GAM commands.
     * `domains_ns` - Non-suspended users
     * `domains_susp` - Suspended users
 
-### Users directly in the group `<GroupItem>`
+## Users directly in the group `<GroupItem>`
 * `group|group_ns|group_susp <GroupItem>`
     * `group` - All user members
     * `group_ns` - Non-suspended user members
     * `group_susp` - Suspended user members
 
-### Users directly in the groups `<GroupList>`
+## Users directly in the groups `<GroupList>`
 * `groups|groups_ns|groups_susp <GroupList>`
     * `groups` - All user members
     * `groups_ns` - Non-suspended user members
     * `groups_susp` - Suspended user members
 
-### Users directly and indirectly in the group `<GroupItem>`
+## Users directly and indirectly in the group `<GroupItem>`
     * `group_inde` - All user members including those from all subgroups
 
-### Users directly and indirectly in the groups `<GroupList>`
+## Users directly and indirectly in the groups `<GroupList>`
     * `groups_inde` - All user members including those from all subgroups
 
-### Selected Users from Groups
+## Selected Users from Groups
 * `group_users|group_users_ns|group_users_susp <GroupList> [members] [managers] [owners] [primarydomain] [domains <DomainNameList>] [recursive|includederivedmembership] end`
     * `group_users` - All user members
     * `group_users_ns` - Non-suspended user members
@@ -163,19 +181,19 @@ Use these options to select users for GAM commands.
     * `includederivedmembership` - Select Users from all subgroups; do select Users from a member of type CUSTOMER (all users in a domain); the API performs the recursion
     * `end` - Terminate the selection
 
-### Users directly in the Organization Unit `<OrgUnitItem>`
+## Users directly in the Organization Unit `<OrgUnitItem>`
 * `ou|ou_ns|ou_susp <OrgUnitItem>`
     * `ou` - All users
     * `ou_ns` - Non-Suspended users
     * `ou_susp` - Suspended users
 
-### Users in the Organization Unit `<OrgUnitItem>` and all of its sub Organization Units
+## Users in the Organization Unit `<OrgUnitItem>` and all of its sub Organization Units
 * `ou_and_children|ou_and_children_ns|ou_and_children_susp <OrgUnitItem>`
     * `ou_and_children` - All  users
     * `ou_and_children_ns` - Non-suspended users
     * `ou_and_children_susp` - Suspended users
 
-### Users directly in the Organization Units `<OrgUnitList>`
+## Users directly in the Organization Units `<OrgUnitList>`
 * `ous|ous_ns|ous_susp <OrgUnitList>` - Users directly in the Organization Units `<OrgUnitList>`
     * `ous` - All users
     * `ous_ns` - Non-suspended users
@@ -185,7 +203,7 @@ Use these options to select users for GAM commands.
 
 For quoting rules, see: [List Items](List-Items)
 
-### Users in the Organization Units `<OrgUnitList>` and all of their sub Organization Units
+## Users in the Organization Units `<OrgUnitList>` and all of their sub Organization Units
 * `ous_and_children|ous_and_children_ns|ous_and_children_susp <OrgUnitList>` - Users in the Organization Units `<OrgUnitList>` and all of their sub Organization Units
     * `ous_and_children` - All users
     * `ous_and_children_ns` - Non-suspended users
@@ -195,24 +213,24 @@ For quoting rules, see: [List Items](List-Items)
 
 For quoting rules, see: [List Items](List-Items)
 
-### All of the non-suspended students and teachers in the courses specified in `<CourseIDList>`
+## All of the non-suspended students and teachers in the courses specified in `<CourseIDList>`
 * `courseparticipants <CourseIDList>`
 
-### All of the  non-suspended students in the courses specified in `<CourseIDList>`
+## All of the non-suspended students in the courses specified in `<CourseIDList>`
 * `students <CourseIDList>`
 
-### All of the  non-suspended teachers in the courses specified in `<CourseIDList>`
+## All of the non-suspended teachers in the courses specified in `<CourseIDList>`
 * `teachers <CourseIDList>`
 
-### All Users with any of the licenses specified in `<SKUIDList>`
+## All Users with any of the licenses specified in `<SKUIDList>`
 * `license|licenses|licence|licences <SKUIDList>`
 
-### Users that match a query
+## Users that match a query
 * `query <QueryUser>`
 
 See https://developers.google.com/admin-sdk/directory/v1/guides/search-users
 
-### Users that match any query in a list of queries
+## Users that match any query in a list of queries
 * `queries <QueryUserList>`
 
 See https://developers.google.com/admin-sdk/directory/v1/guides/search-users
@@ -229,13 +247,13 @@ Note that the results are all users who match one or more of the queries. In oth
 
 For quoting rules, see: [List Items](List-Items)
 
-### Users in a flat file/Google Doc
+## Users in a flat file/Google Doc
 * `file <FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>]`
     * `<FileName>` - A flat file containing a single Userper row
     * `gdoc <UserGoogleDoc>` - A Google Doc containing a single Userper row
     * `delimiter <Character>` - There are multiple Users per row separated by `<Character>`; if not specified, there is single user per row
 
-### Selected users in a CSV file/Google Sheet
+## Selected users in a CSV file/Google Sheet
 * `csvfile ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>]
         (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain Users
@@ -246,7 +264,7 @@ For quoting rules, see: [List Items](List-Items)
     * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
     * `delimiter <Character>` - There are multiple Users per column separated by `<Character>`; if not specified, there is single user per column
 
-### Users from groups/OUs/courses in a flat file/Google Doc
+## Users from groups/OUs/courses in a flat file/Google Doc
 * `datafile users|groups|groups_ns|groups_susp|groups_inde|ous|ous_ns|ous_susp|
         ous_and_children|ous_and_children_ns|ous_and_children_susp|
         courseparticipants|students|teachers
