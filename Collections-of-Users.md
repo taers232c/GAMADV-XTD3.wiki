@@ -7,7 +7,7 @@
   - [All non-suspended and suspended Users](#all-non-suspended-and-suspended-users)
   - [A single User](#a-single-user)
   - [A list of Users](#a-list-of-users)
-  - [Users in the domains `<DomainNameList>`](#users-in-the-domains---domainnamelist--)
+  - [Users in the domains `<DomainNameList>`](#users-in-the-domains-domainnamelist)
 - [Examples using CSV files and Google Sheets to update the membership of a group](#examples-using-csv-files-and-google-sheets-to-update-the-membership-of-a-group)
 - [Examples using CSV files to print users from groups](#examples-using-CSV-files-to-print-users-from-groups)
 - [Examples using multiple queries](#examples-using-multiple-queries)
