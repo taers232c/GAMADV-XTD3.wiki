@@ -2,6 +2,23 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
 - [CrOS Type Entity](#cros-type-entity)
+  - [All ChromeOS devices](#all-chromeos-devices)
+  - [A list of ChromeOS deviceIds](#a-list-of-chromeos-deviceids)
+  - [A list of ChromeOS device serial numbers](#a-list-of-chromeos-device-serial-numbers)
+  - [ChromeOS devices directly in the Organization Unit `<OrgUnitItem>`](#chromeos-devices-directly-in-the-organization-unit-orgunititem)
+  - [ChromeOS devices in the Organization Unit `<OrgUnitItem>` and all of its sub Organization Units](#chromeos-devices-in-the-organization-unit-orgunititem-and-all-of-its-sub-organization-units)
+  - [ChromeOS devices directly in the Organization Units `<OrgUnitList>`](#chromeos-devices-directly-in-the-organization-units-orgunitlist)
+  - [ChromeOS devices in the Organization Units `<OrgUnitList>` and all of their sub Organization Units](#chromeos-devices-in-the-organization-units-orgunitlist-and-all-of-their-sub-organization-units)
+  - [ChromeOS devices that match a query](#chromeos-devices-that-match-a-query)
+  - [ChromeOS devices that match any query in a list of queries](#chromeos-devices-that-match-any-query-in-a-list-of-queries)
+  - [ChromeOS deviceIds in a flat file/Google Doc](#chrome-os-deviceids-in-a-flat-filegoogle-doc)
+  - [ChromeOS serial numbers in a flat file/Google Doc](#chromeos-serial-numbers-in-a-flat-filegoogle-doc)
+  - [Selected ChromeOS deviceIds in a CSV file/Google Sheet](#selected-chrome-os-deviceids-in-a-csv-filegoogle-sheet)
+  - [Selected ChromeOS serial numbers in a CSV file/Google Sheet](#selected-chromeos-serial-numbers-in-a-csv-filegoogle-sheet)
+  - [ChromeOS devices from OUs in a flat file/Google Doc](chromeos-devices-from-ous-in-a-flat-filegoogle-doc)
+  - [ChromeOS deviceIds from OUs in a CSV file/Google Sheet](#chromeos-deviceids-from-ous-in-a-csv-filegoogle-sheet)
+  - [ChromeOS devices directly in or from OUs in a CSV file/Google Sheet](#chromeos-devices-directly-in-or-from-ous-in-a-csv-filegoogle-sheet)
+  - [ChromeOS deviceIds from data fields identified in a `csvkmd` argument](#chromeos-deviceids-from-data-fields-identified-in-a-csvkmd-argument)
 - [Examples using CSV files](#examples-using-csv-files)
 - [Examples using multiple queries or Org Units](#examples-using-multiple-queries-or-org-units)
 
@@ -55,41 +72,41 @@
 
 Use these options to select Chrome OS devices for GAM commands.
 
-### All ChromeOS devices
+## All ChromeOS devices
 * `all cros`
 
-### A list of ChromeOS deviceIds
+## A list of ChromeOS deviceIds
 * `cros <CrOSList>`
 
-###  A list of ChromeOS device serial numbers
+## A list of ChromeOS device serial numbers
 * `cros_sn <SerialNumberList>`
 
-### ChromeOS devices directly in the Organization Unit `<OrgUnitItem>`
+## ChromeOS devices directly in the Organization Unit `<OrgUnitItem>`
 * `cros_ou|cros_org <OrgUnitItem>`
 
-### ChromeOS devices in the Organization Unit `<OrgUnitItem>` and all of its sub Organization Units
+## ChromeOS devices in the Organization Unit `<OrgUnitItem>` and all of its sub Organization Units
 * `cros_ou_and_children|cros_org_and_children <OrgUnitItem>`
 
-### ChromeOS devices directly in the Organization Units `<OrgUnitList>`
+## ChromeOS devices directly in the Organization Units `<OrgUnitList>`
 * `cros_ous|cros_orgs <OrgUnitList>`
 
 `<OrgUnitList>` may require special quoting based on whether the OUs contain spaces, commas or single quotes.
 
 For quoting rules, see: [List Items](List-Items)
 
-### ChromeOS devices in the Organization Units `<OrgUnitList>` and all of their sub Organization Units
+## ChromeOS devices in the Organization Units `<OrgUnitList>` and all of their sub Organization Units
 * `cros_ous_and_children|cros_orgs_and_children <OrgUnitList>`
 
 `<OrgUnitList>` may require special quoting based on whether the OUs contain spaces, commas or single quotes.
 
 For quoting rules, see: [List Items](List-Items)
 
-### ChromeOS devices that match a query
+## ChromeOS devices that match a query
 * `crosquery <QueryCrOS>`
 
 See https://support.google.com/chrome/a/answer/1698333
 
-### ChromeOS devices that match any query in a list of queries
+## ChromeOS devices that match any query in a list of queries
 * `crosqueries <QueryCrOSList>`
 
 See https://support.google.com/chrome/a/answer/1698333
@@ -103,19 +120,19 @@ See https://support.google.com/chrome/a/answer/1698333
 queries "\"orgUnitPath='/Path/To/OU 1'\",\"orgUnitPath='/Path/To/OU 2'\",\"orgUnitPath='/Path/To/OU 3'\""
 ```
 
-### Chrome OS deviceIds in a flat file/Google Doc
+## ChromeOS deviceIds in a flat file/Google Doc
 * `crosfile (<FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>])`
     * `<FileName>` - A flat file containing a single ChromeOS deviceId per row
     * `gdoc <UserGoogleDoc>` - A Google Doc containing a single ChromeOS deviceId per row
     * `delimiter <Character>` - There are multiple deviceIds per row separated by `<Character>`; if not specified, there is single deviceId per row
 
-### Chrome OS serial nmbers in a flat file/Google Doc
+## ChromeOS serial numbers in a flat file/Google Doc
 * `crosfile_sn (<FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>])`
     * `<FileName>` - A flat file containing a single ChromeOS serial number per row
     * `gdoc <UserGoogleDoc>` - A Google Doc containing a single ChromeOS serial number per row
     * `delimiter <Character>` - There are multiple serial numbers per row separated by `<Character>`; if not specified, there is single serial number per row
 
-### Selected Chrome OS deviceIds in a CSV file/Google Sheet
+## Selected ChromeOS deviceIds in a CSV file/Google Sheet
 * `croscsvfile (<FileName>(:<FieldName>)+ [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>] (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain ChromeOS deviceIds
     * `gsheet(:<FieldName>)+ <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain ChromeOS deviceIds
@@ -125,7 +142,7 @@ queries "\"orgUnitPath='/Path/To/OU 1'\",\"orgUnitPath='/Path/To/OU 2'\",\"orgUn
     * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
     * `delimiter <Character>` - There are multiple deviceIds per column separated by `<Character>`; if not specified, there is single deviceId per column
 
-### Selected Chrome OS serial numbers in a CSV file/Google Sheet
+## Selected ChromeOS serial numbers in a CSV file/Google Sheet
 * `croscsvfile_sn (<FileName>(:<FieldName>)+ [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>] (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain ChromeOS deviceIds
     * `gsheet(:<FieldName>)+ <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain ChromeOS deviceIds
@@ -135,14 +152,14 @@ queries "\"orgUnitPath='/Path/To/OU 1'\",\"orgUnitPath='/Path/To/OU 2'\",\"orgUn
     * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
     * `delimiter <Character>` - There are multiple deviceIds per column separated by `<Character>`; if not specified, there is single deviceId per column
 
-### Chrome OS devices from OUs in a flat file/Google Doc
+## ChromeOS devices from OUs in a flat file/Google Doc
 * `datafile cros|cros_ous|cros_ous_and_children (<FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>])`
     * `cros|cros_ous|cros_ous_and_children` - The type of item in the file
     * `<FileName>` - A flat file containing a single item per row
     * `gdoc <UserGoogleDoc>` - A Google Doc containing a single item per row
     * `delimiter <Character>` - There are multiple items per row separated by `<Character>`; if not specified, there is single item per row
 
-### Chrome OS deviceIds from OUs in a CSV file/Google Sheet
+## ChromeOS deviceIds from OUs in a CSV file/Google Sheet
 * `csvdatafile cros|cros_ous|cros_ous_and_children (<FileName>(:<FieldName>)+ [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>] (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
     * `cros|cros_ous|cros_ous_and_children` - The type of item in the file
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain ChromeOS deviceIds
@@ -153,7 +170,7 @@ queries "\"orgUnitPath='/Path/To/OU 1'\",\"orgUnitPath='/Path/To/OU 2'\",\"orgUn
     * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
     * `delimiter <Character>` - There are multiple deviceIds per column separated by `<Character>`; if not specified, there is single deviceId per column
 
-### Chrome OS devices directly in or from OUs in a CSV file/Google Sheet
+## ChromeOS devices directly in or from OUs in a CSV file/Google Sheet
 * `csvkmd cros|cros_ous|cros_ous_and_children
         (<FileName>|(gsheet <UserGoogleSheet>) [charset <Charset>]
         [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>]
@@ -179,7 +196,7 @@ queries "\"orgUnitPath='/Path/To/OU 1'\",\"orgUnitPath='/Path/To/OU 2'\",\"orgUn
         * `datafield <FieldName>(:<FieldName)*` - The column(s) containing data values
         * `delimiter <Character>` - There are multiple values per datafield column separated by `<Character>`; if not specified, there is single value per datafield column
 
-### Chrome OS deviceIds from data fields identified in a `csvkmd` argument
+## ChromeOS deviceIds from data fields identified in a `csvkmd` argument
 * `croscsvdata <FieldName>(:<FieldName>*)` - Data fields identified in a `csvkmd` argument
 
 ## Examples using CSV files
