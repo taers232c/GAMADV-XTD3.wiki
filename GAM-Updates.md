@@ -11,6 +11,8 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 Fixed bug in `gam <UserTypeEntity> print|show messages` that caused a trap.
 
+Fixed bug in `gam <UserTypeEntity> check|update serviceaccount`.
+
 ### 5.05.09
 
 Added option `returnidonly` to `gam <UserTypeEntity> copy drivefile <DriveFileEntity>` and
