@@ -7,7 +7,7 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
-###5.05.10
+### 5.05.10
 
 Fixed bug in `gam <UserTypeEntity> print|show messages` that caused a trap.
 
