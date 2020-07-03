@@ -187,8 +187,8 @@ user Fred@yourdomain.com create drivefile drivefilename FooFolder mimetype gfold
 
 ## Update files
 ```
-gam <UserTypeEntity> update drivefile <DriveFileEntity>
-        [copy] [retainname|(newfilename <DriveFileName>)]
+gam <UserTypeEntity> update drivefile <DriveFileEntity> [copy] [returnidonly]
+        [retainname|(newfilename <DriveFileName>)]
         <DriveFileUpdateAttribute>* [enforcesingleparent <Boolean>]
         [gsheet|csvsheet <SheetEntity>] [charset <CharSet>] [columndelimiter <Character>]
 ```
@@ -229,6 +229,19 @@ You can update a specific sheet within a Google spreadsheet.
 * `charset <CharSet>` - Specify the character set of the local file; if not specified, the value of `charset` from `gam.cfg` will be used
 * `columndelimiter <Character>` - Columns are separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
 If you want the Google spreadsheet to retain its name, specify: `retainname localfile LocalFile.csv`.
+
+By default, a file or folder is updated. Use the `copy` option to copy a file or folder.
+By default, the user, file name, copied file name and id values are displayed on stdout.
+* `returnidonly` - Display just the file ID of the copied file as output
+
+To retrieve the file ID with `returnidonly`:
+```
+Linux/MacOS
+fileId=gam user user@domain.com update drivefile <DriveFileEntity> copy ... returnidonly
+Windows PowerShell
+$fileId = & gam user user@domain.com update drivefile <DriveFileEntity> copy ... returnidonly
+```
+The file ID will only be valid when the return code of the command is 0; program accordingly.
 
 ## Download files
 

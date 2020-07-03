@@ -44,7 +44,7 @@
 ## Copy files and folders
 ```
 gam <UserTypeEntity> copy drivefile <DriveFileEntity> [newfilename <DriveFileName>]
-        [summary [<Boolean>]] [excludetrashed]
+        [summary [<Boolean>]] [excludetrashed] [returnidonly]
         <DriveFileCopyAttribute>* [mergewithparent [<Boolean>]] [recursive [depth <Number>]]
         [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
         [duplicatefolders merge|duplicatename|uniquename|skip]
@@ -137,6 +137,20 @@ When copied, a target folder inherits the permissions of its parent folder; thes
 * `copysubfolderpermissions false` -  The permissions of the source sub folders are not not copied to the target file.
 
 Use the `summary` option to get a two-line summary of the actions performed.
+
+By default, the user, file name, copied file name and id values are displayed on stdout.
+* `returnidonly` - Display just the file ID of the copied file as output
+
+When copying folders, the option is only useful when copying a folder without recursion. 
+
+To retrieve the file ID with `returnidonly`:
+```
+Linux/MacOS
+fileId=gam user user@domain.com copy drivefile <DriveFileEntity> ... returnidonly
+Windows PowerShell
+$fileId = & gam user user@domain.com copy drivefile <DriveFileEntity> ... returnidonly
+```
+The file ID will only be valid when the return code of the command is 0; program accordingly.
 
 ## Move files and folders
 ## Simple moves by changing parents
