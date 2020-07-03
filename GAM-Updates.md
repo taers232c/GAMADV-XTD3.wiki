@@ -7,6 +7,12 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.05.08
+
+Added option `writeurltofile` to `gam <UserTypeEntity> check|update serviceaccount` to have
+GAM write the authorization URL into the file `gamsvcaccturl.txt` in the folder with the GAM executable.
+This is useful for older versions of Command Prompt and PowerShell that can't properly copy/paste multi line strings.
+
 ### 5.05.07
 
 Fixed bug in `gam info user` where extraneous license information was displayed.

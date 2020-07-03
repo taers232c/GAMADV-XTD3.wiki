@@ -557,21 +557,23 @@ Verify/enable service account access for the default list of APIs.
 The two forms of the command are equivalent.
 ```
 gam check svcacct <UserTypeEntity> (scope|scopes <APIScopeURLList>)*
-gam user <EmailAddress> check serviceaccount (scope|scopes <APIScopeURLList>)*
+gam user <EmailAddress> check serviceaccount (scope|scopes <APIScopeURLList>)* [writeurltofile]
 ```
 * `<EmailAddress>` - A non-G Suite administrator.
 * `scopes <APIScopeURLList>` - Verify/enable service account access for a set of specific scopes rather than the
 default list.
+* `writeurltofile` - Write the authorization URL into the file `gamsvcaccturl.txt` in the folder with the GAM executable. This is useful for older versions of Command Prompt and PowerShell that can't properly copy/paste multi line strings.
 
 ## Selective Service Account access
 
 Verify/enable service account access for a selected list of APIs rather than the default list.
 The two forms of the command are equivalent.
 ```
-gam update svcacct <UserTypeEntity> 
+gam update svcacct <UserTypeEntity> [writeurltofile]
 gam user <EmailAddress> update serviceaccount
 ```
 * `<EmailAddress>` - A non-G Suite administrator.
+* `writeurltofile` - Write the authorization URL into the file `gamsvcaccturl.txt` in the folder with the GAM executable. This is useful for older versions of Command Prompt and PowerShell that can't properly copy/paste multi line strings.
 
 ## Configure Limited access
 You can configure GAM to allow users limited access to your domain via GAM.
