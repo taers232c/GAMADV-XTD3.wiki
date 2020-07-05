@@ -134,7 +134,7 @@ todrive_parent
 todrive_timestamp
         Enable/disable adding a timestamp to the title of CSV files when todrive is specified
         Default: False
-tdtimezone
+todrive_timezone
         The Spreadsheet settings Timezone value.
         See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
         Default: ''
