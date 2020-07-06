@@ -139,7 +139,7 @@ todrive_timeformat
         See: https://docs.python.org/3/library/datetime.html#strftime-strptime-behavior
         Default: '' which selects an ISO format timestamp
         Example: %Y-%m-%dT%H:%M:%S will display as 2020-07-06T17:48:54
-tdtimezone
+todrive_timezone
         The Spreadsheet settings Timezone value.
         See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
         Default: ''
