@@ -142,6 +142,7 @@ Section: DEFAULT
   todrive_nobrowser = false
   todrive_noemail = true
   todrive_parent = root
+  todrive_timeformat = ''
   todrive_timestamp = false
   todrive_timezone = ''
   todrive_user = ''
@@ -238,7 +239,7 @@ You will be given instructions on how to get the authorization on another comput
 admin@server:/Users/admin/bin/gamadv-xtd3$ rm -f /Users/admin/GAMConfig/oauth2.txt
 admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam version
 WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/GAMConfig/oauth2.txt, Not Found
-GAM 5.03.17 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAM 5.05.11 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.8.2 64-bit final
 google-api-python-client 1.8.2
@@ -468,6 +469,7 @@ Section: DEFAULT
   todrive_nobrowser = false
   todrive_noemail = true
   todrive_parent = root
+  todrive_timeformat = ''
   todrive_timestamp = false
   todrive_timezone = ''
   todrive_user = ''
@@ -613,6 +615,7 @@ Section: DEFAULT
   todrive_nobrowser = false
   todrive_noemail = true
   todrive_parent = root
+  todrive_timeformat = ''
   todrive_timestamp = false
   todrive_timezone = ''
   todrive_user = ''
@@ -745,7 +748,7 @@ back to your Command Prompt/PowerShell window.
 C:\GAMADV-XTD3>del C:\GAMConfig\oauth2.txt
 C:\GAMADV-XTD3>gam version
 WARNING: Config File: C:\GAMConfig\gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: C:\GAMConfig\oauth2.txt, Not Found
-GAM 5.03.17 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAM 5.05.11 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.8.2 64-bit final
 google-api-python-client 1.8.2
@@ -973,6 +976,7 @@ Section: DEFAULT
   todrive_nobrowser = false
   todrive_noemail = true
   todrive_parent = root
+  todrive_timeformat = ''
   todrive_timestamp = false
   todrive_timezone = ''
   todrive_user = ''

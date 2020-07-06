@@ -134,7 +134,11 @@ todrive_parent
 todrive_timestamp
         Enable/disable adding a timestamp to the title of CSV files when todrive is specified
         Default: False
-todrive_timezone
+todrive_timeformat
+        Format of the timestamp added to the title of CSV files
+        See: https://docs.python.org/3/library/datetime.html#strftime-strptime-behavior
+        Default: '' which selects an ISO format timestamp
+tdtimezone
         The Spreadsheet settings Timezone value.
         See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
         Default: ''
@@ -159,7 +163,8 @@ direct the uploaded file to a particular user and location and add a timestamp t
         (tdnoemail [<Boolean>])|
         (tdparent (id:<DriveFolderID>)|<DriveFolderName>)|
         (tdsheet (id:<Number>)|<String>)|
-        (tdtimestamp [<Boolean>] [tddaysoffset <Number>] [tdhoursoffset <Number])|
+        (tdtimestamp [<Boolean>] [tdtimeformat <String>]
+            [tddaysoffset <Number>] [tdhoursoffset <Number])|
         (tdtimezone <TimeZone>)|
         (tdtitle <String>)|
         (tdcellwrap clip|overflow|wrap)|
@@ -184,6 +189,8 @@ If `tdfileid <DriveFileID>` is not specified, a new file is created.
 * `tddescription` - The description for the uploaded file, if not specified, the command line that created the file is used.
 * `tdsheet <String>` - The sheet name in the uploaded file if it is uploaded as a Google Sheet, if not specified, the `tdtitle` is used.
 * `tdtimestamp` - Should a timestamp (of the time the file is uploaded to Google) be added to the title of the uploaded file; if not specified, the `todrive_timestamp` value from gam.cfg is used, that value defaults to False.
+* `tdtimeformat` - Format of the timestamp added to the title of the uploaded file; if not specified, the `todrive_timeformat` value from gam.cfg is used, that value defaults to '' which selects an ISO format timestamp.
+  * See: https://docs.python.org/3/library/datetime.html#strftime-strptime-behavior
 * `tddaysoffset` and `tdhoursoffset` - Values that subtract time from the timestamp, they default to 0. A possible use for these values is as documentation to reflect the end of the time period that the uploaded report covers.
 
 ## Spreadsheet settings

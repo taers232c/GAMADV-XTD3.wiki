@@ -127,8 +127,9 @@ Section: DEFAULT
   todrive_nobrowser = false
   todrive_noemail = true
   todrive_parent = root
+  todrive_timeformat = ''
   todrive_timestamp = false
-  todrive_user = ''
+  todrive_timezone = ''
   todrive_user = ''
   user_max_results = 500
 
@@ -444,8 +445,9 @@ Section: DEFAULT
   todrive_nobrowser = false
   todrive_noemail = true
   todrive_parent = root
+  todrive_timeformat = ''
   todrive_timestamp = false
-  todrive_user = ''
+  todrive_timezone = ''
   todrive_user = ''
   user_max_results = 500
 
@@ -562,6 +564,7 @@ Section: DEFAULT
   todrive_nobrowser = false
   todrive_noemail = true
   todrive_parent = root
+  todrive_timeformat = ''
   todrive_timestamp = false
   todrive_timezone = ''
   todrive_user = ''
@@ -891,6 +894,7 @@ Section: DEFAULT
   todrive_nobrowser = false
   todrive_noemail = true
   todrive_parent = root
+  todrive_timeformat = ''
   todrive_timestamp = false
   todrive_timezone = ''
   todrive_user = ''
