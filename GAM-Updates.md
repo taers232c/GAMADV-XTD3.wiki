@@ -7,6 +7,12 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.05.12
+
+Updated `gam info domain` to get the first available user/license count data. The Reports API seems
+to be giving misleading messages that only partial data is available when, in fact, all of the data is available.
+Thus, GAM is backing up to an earlier date uncecessarily.
+
 ### 5.05.11
 
 Added `todrive_timeformat` to `gam.cfg` and `tdtimeformat <String>` to `<ToDriveAttribute>` to allow
