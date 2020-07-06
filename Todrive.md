@@ -117,7 +117,7 @@ todrive_conversion
 todrive_localcopy
         Enable/disable saving a local copy of CSV files when todrive is specified
         Default: False
-tdlocale
+todrive_locale
         The Spreadsheet settings Locale value.
         See <Locale>
         Default: ''
