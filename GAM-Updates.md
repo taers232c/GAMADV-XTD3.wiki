@@ -15,7 +15,7 @@ Update google_auth, google_auth_httlib2, google_auth_oauthlib, googleapiclient, 
 
 Updated `gam info domain` to get the first available user/license count data. The Reports API seems
 to be giving misleading messages that only partial data is available when, in fact, all of the data is available.
-Thus, GAM is backing up to an earlier date uncecessarily.
+Thus, GAM is backing up to an earlier date unnecessarily.
 
 ### 5.05.11
 
