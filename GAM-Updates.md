@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.06.02
+
+Fixed bug where `csv_output_header_drop_filter` and `csv_output_header_filter` were not properly
+processed when `formatjson` was specified in a print command.
+
 ### 5.06.01
 
 Fixed bug in `gam info user <UserItem> nolicenses` that caused a trap.
