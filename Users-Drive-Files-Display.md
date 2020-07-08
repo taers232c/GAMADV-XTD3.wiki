@@ -597,7 +597,7 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         [excludetrashed]
         [maxfiles <Integer>] [nodataheaders <String>]
         [countsonly [summary none|only|plus]]
-        [filepath|fullpath [showdepth]] [buildtree]
+        [filepath|fullpath [addpathstojson] [showdepth]] [buildtree]
         [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)] [showdrivename] [showparentsidsaslist]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>]
         [formatjson] [quotechar <Character>]
@@ -670,6 +670,8 @@ By default, when a folder is selected, only its contents are displayed.
 ## Choose what fields to display
 If no query or select is performed, use these options to get file path information:
 * `filepath|fullpath` - For files and folders, display the full path(s) to them starting at the root (My Drive)
+* `addpathstojson` - When this option and `formatjson` are specified, the path information will be included in the
+JSON data rather than as additional columns
 
 When used with `filepath` or `fullpath`, `showdepth` will display a `depth` column.
 Files/folders directly in `My Drive` are at depth 0, the depth increases by 1
@@ -678,6 +680,8 @@ for each containing folder. For files with multiple parents, the maximum depth i
 If a query or select is performed, use these options to get file path information:
 * `filepath` - For files, no path information is shown; for folders, the paths of all of its children are shown starting at the selected folder
 * `fullpath` - For files and folders, display the full path(s) to them starting at the root (My Drive or Team Drive)
+* `addpathstojson` - When this option and `formatjson` are specified, the path information will be included in the
+JSON data rather than as additional columns
 
 By default, only the fields `id` and `webViewLink` are displayed.
 * `allfields` - Display all file fields
