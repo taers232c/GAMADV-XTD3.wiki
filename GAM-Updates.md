@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.06.01
+
+Fixed bug in `gam info user <UserItem> nolicenses` that caused a trap.
+
 ### 5.06.00
 
 Update google_auth, google_auth_httlib2, google_auth_oauthlib, googleapiclient, httplib2 libraries.
