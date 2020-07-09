@@ -9,6 +9,7 @@
 
 ## API documentation
 * https://developers.google.com/gmail/api/v1/reference/users/settings/delegates
+* https://support.google.com/a/answer/7223765?hl=en
 
 ## Definitions
 ```

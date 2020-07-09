@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.06.03
+
+Added option `lograndompassword <FileName>` to `gam create|update user`. When this option
+and `password random` or `notfoundpassword random` are specified, the user email address and random
+password are appended to `<FileName>`. When bulk creating/updating users, this lets you log the
+random passwords without have to send a notification email.
+
 ### 5.06.02
 
 Fixed bug where `csv_output_header_drop_filter` and `csv_output_header_filter` were not properly

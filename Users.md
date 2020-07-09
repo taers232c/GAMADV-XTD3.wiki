@@ -206,6 +206,7 @@ password "fc5e038d38a57032085441e7fe7010b0" md5
 password "6adfb183a4a2c94a2f92dab5ade762a47889a5a1" sha1
 password "helloworld" nohash
 ```
+
 ## Password Notification
 When creating a user or updating a user's password, you can send a message with details to an email address; this might be the user's secondary email address.
 ```
@@ -263,10 +264,14 @@ gam create user <EmailAddress> <UserAttribute>*
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
+        [lograndompassword <FileName>]
 ```
 The user will be added to the groups specified by `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>`.
 
 When creating a user, you can send a message with the account details to an email address; this might be the user's secondary email address.
+
+If you create a user with `random password`, the `lograndompassword <FileName>` option causes GAM
+to append the user email address and random password to `<FileName>`.
 
 See [Password Notification](#password-notofication)
 ```
@@ -287,6 +292,7 @@ gam update user <UserItem> <UserAttribute>*
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
+        [lograndompassword <FileName>]
 gam update users <UserTypeEntity> <UserAttribute>*
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
         [updateoufromgroup <FileName> [charset <CharSet>]
@@ -298,6 +304,7 @@ gam update users <UserTypeEntity> <UserAttribute>*
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
+        [lograndompassword <FileName>]
 gam <UserTypeEntity> update users <UserAttribute>*
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
         [updateoufromgroup <FileName> [charset <CharSet>]
@@ -309,6 +316,7 @@ gam <UserTypeEntity> update users <UserAttribute>*
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
+        [lograndompassword <FileName>]
 ```
 
 The `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>` option only applies if `createifnotfound` is specified and the user has to be created; see below.
@@ -337,6 +345,9 @@ When updating a user's name, always update both the `firstname/givenname` and th
 
 ## Update a user's password
 When updating a user's password, you can send a message with the new password to an email address; this might be the user's secondary email address.
+
+If you update a user with `random password`, the `lograndompassword <FileName>` option causes GAM
+to append the user email address and random password to `<FileName>`.
 
 See [Password Notification](#password-notofication)
 ```
