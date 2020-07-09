@@ -271,7 +271,7 @@ The user will be added to the groups specified by `groups [<GroupRole>] [[delive
 When creating a user, you can send a message with the account details to an email address; this might be the user's secondary email address.
 
 If you create a user with `random password`, the `lograndompassword <FileName>` option causes GAM
-to append the user email address and random password to `<FileName>`.
+to append the user email address and random password to `<FileName>`. If `<FileName` is `-`, the data is written to stdout.
 
 See [Password Notification](#password-notofication)
 ```
@@ -347,7 +347,7 @@ When updating a user's name, always update both the `firstname/givenname` and th
 When updating a user's password, you can send a message with the new password to an email address; this might be the user's secondary email address.
 
 If you update a user with `random password`, the `lograndompassword <FileName>` option causes GAM
-to append the user email address and random password to `<FileName>`.
+to append the user email address and random password to `<FileName>`. If `<FileName` is `-`, the data is written to stdout.
 
 See [Password Notification](#password-notofication)
 ```
