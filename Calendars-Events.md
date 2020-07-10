@@ -76,16 +76,16 @@
 <EventFieldName> ::=
         anyonecanaddself|
         attachments|
-	<EventAttachmentsSubfieldName>|
+        <EventAttachmentsSubfieldName>|
         attendees|
-	<EventAttendeesSubfieldName>|
+        <EventAttendeesSubfieldName>|
         attendeesomitted|
         colorid|
         conferencedata|
-	<EventConferenceDataSubfieldName>|
+        <EventConferenceDataSubfieldName>|
         created|
         creator|
-	<EventCreatorSubfieldName>|
+        <EventCreatorSubfieldName>|
         description|
         end|
         endtimeunspecified|
@@ -101,7 +101,7 @@
         location|
         locked|
         organizer|
-	<EventOrganizerSubfieldName>|
+        <EventOrganizerSubfieldName>|
         originalstarttime|
         privatecopy|
         recurrence|
@@ -147,9 +147,16 @@
         (matchfield transparency <RegularExpression>)|
         (matchfield visibility <RegularExpression>)
 
-<EventEntity> ::=
-        (id|eventid <EventId>)|(event|events <EventIdList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVSubkeySelector> | <CSVDataSelector>)|
+<EventIDEntity> ::=
+        (id|eventid <EventId>) |
+        (event|events <EventIdList> |
+        <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVSubkeySelector> | <CSVDataSelector>)
+
+<EventSelectEntity> ::=
         (<EventSelectProperty>+ <EventMatchProperty>*)
+
+<EventEntity> ::=
+        <EventIDEntity> | <EventSelectEntity>
 
 <EventColorIndex> ::= <Number in range 1-11>
 <EventColorName> ::=
@@ -166,7 +173,7 @@
         (attendee <EmailAddress>)|
         (attendeestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>)|
         available|
-	(color <EventColorName>)|
+        (color <EventColorName>)|
         (colorindex|colorid <EventColorIndex>)|
         (description <String>)|
         (end|endtime (allday <Date>)|<Time>)|
@@ -427,7 +434,7 @@ gam calendar <CalendarEntity> info events [<EventEntity>] [maxinstances <Number>
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam calendar <CalendarEntity> show events [<EventEntity>] <EventDisplayProperty>*
+gam calendar <CalendarEntity> show events [<EventSelectEntity>] <EventDisplayProperty>*
         [fields <EventFieldNameList>]
         [countsonly] [formatjson]
 ```
@@ -441,7 +448,7 @@ By default, Gam displays the information as an indented list of keys and values.
 By default, Gam displays event details, use `countsonly` to display only the number of events. `formatjson` does not apply in this case.
 
 ```
-gam calendar <CalendarEntity> print events [<EventEntity>] <EventDisplayProperty>*
+gam calendar <CalendarEntity> print events [<EventSelectEntity>] <EventDisplayProperty>*
          [fields <EventFieldNameList>]
          [countsonly] [formatjson] [quotechar <Character>] [todrive <ToDriveAttribute>*]
 ```

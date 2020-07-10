@@ -68,7 +68,7 @@
         (resource <ResourceID>)|
         (resources <ResourceIDList>)|
         ((calendars <CalendarList>)|<FileSelector>|<CSVFileSelector>|
-	 <CSVkmdSelector>|<CSVDataSelector>)|
+        <CSVkmdSelector>|<CSVDataSelector>)|
         <CalendarSelectProperty>+
 ```
 ```
@@ -114,16 +114,16 @@
 <EventFieldName> ::=
         anyonecanaddself|
         attachments|
-	<EventAttachmentsSubfieldName>|
+        <EventAttachmentsSubfieldName>|
         attendees|
-	<EventAttendeesSubfieldName>|
+        <EventAttendeesSubfieldName>|
         attendeesomitted|
         colorid|
         conferencedata|
-	<EventConferenceDataSubfieldName>|
+        <EventConferenceDataSubfieldName>|
         created|
         creator|
-	<EventCreatorSubfieldName>|
+        <EventCreatorSubfieldName>|
         description|
         end|
         endtimeunspecified|
@@ -139,7 +139,7 @@
         location|
         locked|
         organizer|
-	<EventOrganizerSubfieldName>|
+        <EventOrganizerSubfieldName>|
         originalstarttime|
         privatecopy|
         recurrence|
@@ -186,11 +186,16 @@
         (matchfield transparency <RegularExpression>)|
         (matchfield visibility <RegularExpression>)
 
+<EventIDEntity> ::=
+        (id|eventid <EventId>) |
+        (event|events <EventIdList> |
+        <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVSubkeySelector> | <CSVDataSelector>)
+
+<EventSelectEntity> ::=
+        (<EventSelectProperty>+ <EventMatchProperty>*)
+
 <EventEntity> ::=
-        (id|eventid <EventId>)|
-	(event|events <EventIdList>|<FileSelector>|<CSVFileSelector>|
-                      <CSVkmdSelector>|<CSVSubkeySelector>|<CSVDataSelector>)|
-        (<EventSelectProperty>* <EventMatchProperty>*)
+        <EventIDEntity> | <EventSelectEntity>
 
 <EventColorIndex> ::= <Number in range 1-11>
 <EventColorName> ::=
@@ -206,7 +211,7 @@
         (attendee <EmailAddress>)|
         (attendeestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>)|
         available|
-	(color <EventColorName>)|
+        (color <EventColorName>)|
         (colorindex|colorid <EventColorIndex>)|
         (description <String>)|
         (end|endtime (allday <Date>)|<Time>)|
@@ -484,7 +489,7 @@ gam <UserTypeEntity> info events <UserCalendarEntity> [<EventEntity>] [maxinstan
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam <UserTypeEntity> show events <UserCalendarEntity> [<EventEntity>] <EventDisplayProperty>*
+gam <UserTypeEntity> show events <UserCalendarEntity> [<EventSelectEntity>] <EventDisplayProperty>*
         [fields <EventFieldNameList>]
         [countsonly] [formatjson]
 ```
@@ -498,7 +503,7 @@ By default, Gam displays the information as an indented list of keys and values.
 By default, Gam displays event details, use `countsonly` to display only the number of events. `formatjson` does not apply in this case.
 
 ```
-gam <UserTypeEntity> print events <UserCalendarEntity> [<EventEntity>] <EventDisplayProperty>*
+gam <UserTypeEntity> print events <UserCalendarEntity> [<EventSelectEntity>] <EventDisplayProperty>*
          [fields <EventFieldNameList>]
          [countsonly] [formatjson] [quotechar <Character>] [todrive <ToDriveAttribute>*]
 ```
