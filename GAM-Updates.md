@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.06.04
+
+Handle `ERROR: 400: invalidArgument - Request contains an invalid argument.` in `gam print|show alerts`.
+
 ### 5.06.03
 
 Added option `lograndompassword <FileName>` to `gam create|update user`. When this option
