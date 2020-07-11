@@ -109,7 +109,7 @@
 
 ## Manage ChromeOS devices
 
-```shell
+```
 gam update cros <CrOSEntity> <CrOSAttribute>+ [quickcrosmove [<Boolean>]]
 gam <CrOSTypeEntity> update <CrOSAttribute>+ [quickcrosmove [<Boolean>]]
 ```
@@ -134,7 +134,7 @@ given if invalid CrOS deviceIds are specified.
 
 ### Example: Move CrOS devices from one OU to another
 
-```shell
+```
 gam cros_ou /Students/2017 update ou /Students/2018 quickcrosmove
 ```
 
@@ -146,13 +146,13 @@ This requires an additional API to get the existing value.
 If you have a CSV file, UpdateCrOS.csv with two columns: deviceId,notes
 this command will add a new line of notes to the front of the existing notes:
 
-```shell
+```
 gam csv UpdateCrOS.csv gam update cros ~deviceId updatenotes "~~notes~~\n#notes#"
 ```
 
 ## Action ChromeOS devices
 
-```shell
+```
 gam update cros <CrOSEntity> action <CrOSAction> [acknowledge_device_touch_requirement]
 gam <CrOSTypeEntity> update action <CrOSAction> [acknowledge_device_touch_requirement]
 ```
@@ -163,22 +163,27 @@ when `<CrOSAction>` is `deprovision_same_model_replace`, `deprovision_different_
 
 ## Display ChromeOS devices
 
-```shell
+```
 gam info cros <CrOSEntity> [nolists] [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
+        [timerangeorder ascending|descending]
         [downloadfile latest|<Time>] [targetfolder <FilePath>] [formatjson]
+
 gam <CrOSTypeEntity> info [nolists] [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
+        [timerangeorder ascending|descending]
         [downloadfile latest|<Time>] [targetfolder <FilePath>] [formatjson]
 ```
 
 By default, Gam displays the information as an indented list of keys and values:
 
+- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest)
+
 - `formatjson` - Display the fields in JSON format.
 
 ## Download a ChromeOS device file
 
-```shell
+```
 gam info cros <CrOSEntity> [downloadfile latest|<Time>] [targetfolder <FilePath>]
 gam <CrOSTypeEntity> info [downloadfile latest|<Time>] [targetfolder <FilePath>]
 ```
@@ -198,19 +203,19 @@ Suppuse that you have an OU "/Kiosk Chromebooks" that contains ChromeOS devices 
 
 Get the list of device files.
 
-```shell
+```
 gam redirect csv ./CrOSDeviceFiles.csv cros_ou "/Kiosk ChromeBooks" print cros fields deviceId,devicefiles
 ```
 
 Download the device files serially.
 
-```shell
+```
 gam redirect stdout ./CrOSDeviceFiles.out redirect stderr stdout csvkmd cros ./CrOSDeviceFiles.csv keyfield deviceId matchfield deviceFiles.type LOG_FILE datafield deviceFiles.createTime get devicefile select csvdata deviceFiles.createTime
 ```
 
 Download the device files in parallel.
 
-```shell
+```
 gam redirect stdout ./CrOSDeviceFiles.out multiprocess redirect stderr stdout csv ./CrOSDeviceFiles.csv matchfield deviceFiles.type LOG_FILE gam cros ~deviceId get devicefile select ~deviceFiles.createTime
 ```
 
@@ -218,13 +223,13 @@ Suppose you want only the last device file for each Chromebook.
 
 Download the device files serially.
 
-```shell
+```
 gam redirect stdout ./CrOSDeviceFiles.out redirect stderr stdout cros_ou "/Kiosk ChromeBooks" get devicefile select last 1
 ```
 
 Download the device files in parallel
 
-```shell
+```
 gam config auto_batch_min 1 redirect stdout ./CrOSDeviceFiles.out multiprocess redirect stderr stdout cros_ou "/Kiosk ChromeBooks" get devicefile select last 1
 ```
 
@@ -232,20 +237,21 @@ gam config auto_batch_min 1 redirect stdout ./CrOSDeviceFiles.out multiprocess r
 
 ### Print no header row and deviceId for specified CrOS devices
 
-```shell
+```
 gam <CrOSTypeEntity> print
 gam <CrOSTypeEntity> print cros
 ```
 
 ### Print a header row and fields for selected CrOS devices
 
-```shell
+```
 gam print cros [todrive <ToDriveAttribute>*]
         [(query <QueryCrOS>)|(queries <QueryCrOSList>)] [limittoou <OrgUnitItem>]
         (querytime.* <Time>)*
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [nolists|(<CrOSListFieldName>* [onerow]) [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
+        [timerangeorder ascending|descending]
         [sortheaders] [formatjson] [quotechar <Character>]
 ```
 
@@ -258,19 +264,23 @@ Use the `querytime.* <Time>` option to allow times, usually relative, to be subs
 The `querytime.* <Time>` value replaces the string `#querytime.*#` in any queries.
 The characters following `querytime` can be any combination of lowercase letters and numbers.
 
+- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest)
+
 ### Print a header row and fields for specified CrOS devices
 
-```shell
+```
 gam print cros [todrive <ToDriveAttribute>*] select <CrOSTypeEntity>
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [nolists|(<CrOSListFieldName>* [onerow]) [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
+        [timerangeorder ascending|descending]
         [sortheaders] [formatjson] [quotechar <Character>]
 
 gam <CrOSTypeEntity> print cros [todrive <ToDriveAttribute>*]
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [nolists|(<CrOSListFieldName>* [onerow])] [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
+        [timerangeorder ascending|descending]
         [sortheaders] [formatjson] [quotechar <Character>]
 ```
 
@@ -285,6 +295,7 @@ that repeat with multiple subvalues each, yielding a large number of columns tha
 - `onerow` - Output all of the `<CrOSListFieldName>` on a single row
 - `listlimit <Number>` - Limits the number of repetitions to `<Number>`; if not specified or `<Number>` equals zero, there is no limit.
 - `start <Date>` and `end <Date>` - Constrain activeTimeRanges, cpuStatusReports, deviceFiles and systemRamFreeReports to fall within the specified `<Dates>`. If a `<Date>` isn't specified, there is no filtering in that range.
+- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest)
 
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format:
 
@@ -300,19 +311,19 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 
 Print information about CrOS devices synced more than 30 days ago:
 
-```shell
+```
 gam print cros query "sync:..#querytime1#" querytime1 -30d
 ```
 
 Print information about CrOS devices synced in the last 30 days:
 
-```shell
+```
 gam print cros query "sync:#querytime1#.." querytime1 -30d
 ```
 
 Print information about CrOS devices synced between 45 days ago and 30 days ago:
 
-```shell
+```
 gam print cros query "sync:#querytime1#..#querytime2#" querytime1 -45d querytime2 -30d
 ```
 
@@ -320,11 +331,13 @@ gam print cros query "sync:#querytime1#..#querytime2#" querytime1 -45d querytime
 
 ### Print a header row and activity for selected CrOS devices
 
-```shell
+```
 gam print crosactivity [todrive <ToDriveAttribute>*]
         [(query <QueryCrOS>)|(queries <QueryCrOSList>)] [limittoou <OrgUnitItem>]
         (querytime.* <Time>)*
-        [orderby <CrOSOrderByFieldName> [ascending|descending]] [recentusers] [timeranges] [both] [devicefiles] [all] [listlimit <Number>] [start <Date>] [end <Date>]
+        [orderby <CrOSOrderByFieldName> [ascending|descending]]
+        [recentusers] [timeranges] [both] [devicefiles] [all]
+        [listlimit <Number>] [start <Date>] [end <Date>] [timerangeorder ascending|descending]
         [delimiter <Character>] [formatjson] [quotechar <Character>]
 ```
 
@@ -337,17 +350,21 @@ Use the `querytime.* <Time>` option to allow times, usually relative, to be subs
 The `querytime.* <Time>` value replaces the string `#querytime.*#` in any queries.
 The characters following `filtertime` can be any combination of lowercase letters and numbers.
 
+- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest)
+
 ### Print a header row and activity for specified CrOS devices
 
-```shell
+```
 gam print crosactivity [todrive <ToDriveAttribute>*] select <CroSTypeEntity>
-        [orderby <CrOSOrderByFieldName> [ascending|descending]] [recentusers] [timeranges] [both] [devicefiles] [all]
-        [listlimit <Number>] [start <Date>] [end <Date>]
+        [orderby <CrOSOrderByFieldName> [ascending|descending]]
+        [recentusers] [timeranges] [both] [devicefiles] [all]
+        [listlimit <Number>] [start <Date>] [end <Date>] [timerangeorder ascending|descending]
         [delimiter <Character>] [formatjson] [quotechar <Character>]
 
-gam <CroSTypeEntity> print crosactivity [todrive <ToDriveAttribute>*]
-        [orderby <CrOSOrderByFieldName> [ascending|descending]] [recentusers] [timeranges] [both] [devicefiles] [all]
-        [listlimit <Number>] [start <Date>] [end <Date>]
+gam <CrOSTypeEntity> print crosactivity [todrive <ToDriveAttribute>*]
+        [orderby <CrOSOrderByFieldName> [ascending|descending]]
+        [recentusers] [timeranges] [both] [devicefiles] [all]
+        [listlimit <Number>] [start <Date>] [end <Date>] [timerangeorder ascending|descending]
         [delimiter <Character>] [formatjson] [quotechar <Character>]
 ```
 
@@ -363,6 +380,8 @@ gam <CroSTypeEntity> print crosactivity [todrive <ToDriveAttribute>*]
 
 - `listlimit <Number>` - Limits the number of repetitions to `<Number>`; if not specified or `<Number>` equals zero, there is no limit.
 - `start <Date>` and `end <Date>` - Filter the time ranges and device files to fall with in the specified `<Dates>`. If a `<Date>` isn't specified, there is no filtering in that range.
+
+- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest)
 
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format:
 

@@ -264,7 +264,7 @@ gam create user <EmailAddress> <UserAttribute>*
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
-        [lograndompassword <FileName>]
+        [lograndompassword <FileName>] [ignorenullpassword]
 ```
 The user will be added to the groups specified by `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>`.
 
@@ -272,6 +272,9 @@ When creating a user, you can send a message with the account details to an emai
 
 If you create a user with `random password`, the `lograndompassword <FileName>` option causes GAM
 to append the user email address and random password to `<FileName>`. If `<FileName` is `-`, the data is written to stdout.
+
+Option `ignorenullpassword` causes GAM to ignore options like `password ""` or `password ~password` where the
+CSV entry `password` is null. This would typically be used when processing CSV files where only selected user's passwords are being updated.
 
 See [Password Notification](#password-notofication)
 ```
@@ -292,7 +295,7 @@ gam update user <UserItem> <UserAttribute>*
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
-        [lograndompassword <FileName>]
+        [lograndompassword <FileName>] [ignorenullpassword]
 gam update users <UserTypeEntity> <UserAttribute>*
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
         [updateoufromgroup <FileName> [charset <CharSet>]
@@ -304,7 +307,7 @@ gam update users <UserTypeEntity> <UserAttribute>*
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
-        [lograndompassword <FileName>]
+        [lograndompassword <FileName>] [ignorenullpassword]
 gam <UserTypeEntity> update users <UserAttribute>*
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
         [updateoufromgroup <FileName> [charset <CharSet>]
@@ -316,7 +319,7 @@ gam <UserTypeEntity> update users <UserAttribute>*
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
-        [lograndompassword <FileName>]
+        [lograndompassword <FileName>] [ignorenullpassword]
 ```
 
 The `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>` option only applies if `createifnotfound` is specified and the user has to be created; see below.
@@ -348,6 +351,9 @@ When updating a user's password, you can send a message with the new password to
 
 If you update a user with `random password`, the `lograndompassword <FileName>` option causes GAM
 to append the user email address and random password to `<FileName>`. If `<FileName` is `-`, the data is written to stdout.
+
+Option `ignorenullpassword` causes GAM to ignore options like `password ""` or `password ~password` where the
+CSV entry `password` is null. This would typically be used when processing CSV files where only selected user's passwords are being updated.
 
 See [Password Notification](#password-notofication)
 ```
