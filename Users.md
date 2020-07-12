@@ -258,13 +258,13 @@ By default, messages are sent as plain text, use `html` or `html true` to indica
 
 ## Create a user
 ```
-gam create user <EmailAddress> <UserAttribute>*
+gam create user <EmailAddress> [ignorenullpassword] <UserAttribute>*
         (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
         [notify <EmailAddress>] [subject <String>] [notifypassword <String>]
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
-        [lograndompassword <FileName>] [ignorenullpassword]
+        [lograndompassword <FileName>]
 ```
 The user will be added to the groups specified by `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>`.
 
@@ -274,7 +274,8 @@ If you create a user with `random password`, the `lograndompassword <FileName>` 
 to append the user email address and random password to `<FileName>`. If `<FileName` is `-`, the data is written to stdout.
 
 Option `ignorenullpassword` causes GAM to ignore options like `password ""` or `password ~password` where the
-CSV entry `password` is null. This would typically be used when processing CSV files where only selected user's passwords are being updated.
+CSV entry `password` is null; it must appear in the command before any null passwords.
+If `ignorenullpassword` and a nullpassword are entered, the user will be assigned a random password.
 
 See [Password Notification](#password-notofication)
 ```
@@ -283,7 +284,7 @@ gam create user user@domain.com firtsname "First" lastname "Last" password "newp
 
 ## Update a user
 ```
-gam update user <UserItem> <UserAttribute>*
+gam update user <UserItem> [ignorenullpassword] <UserAttribute>*
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
         [updateoufromgroup <FileName> [charset <CharSet>]
             [columndelimiter <Character>] [quotechar <Character>]
@@ -295,8 +296,8 @@ gam update user <UserItem> <UserAttribute>*
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
-        [lograndompassword <FileName>] [ignorenullpassword]
-gam update users <UserTypeEntity> <UserAttribute>*
+        [lograndompassword <FileName>]
+gam update users <UserTypeEntity> [ignorenullpassword] <UserAttribute>*
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
         [updateoufromgroup <FileName> [charset <CharSet>]
             [columndelimiter <Character>] [quotechar <Character>]
@@ -307,8 +308,8 @@ gam update users <UserTypeEntity> <UserAttribute>*
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
-        [lograndompassword <FileName>] [ignorenullpassword]
-gam <UserTypeEntity> update users <UserAttribute>*
+        [lograndompassword <FileName>]
+gam <UserTypeEntity> update users [ignorenullpassword] <UserAttribute>*
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
         [updateoufromgroup <FileName> [charset <CharSet>]
             [columndelimiter <Character>] [quotechar <Character>]
@@ -319,7 +320,7 @@ gam <UserTypeEntity> update users <UserAttribute>*
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
-        [lograndompassword <FileName>] [ignorenullpassword]
+        [lograndompassword <FileName>]
 ```
 
 The `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>` option only applies if `createifnotfound` is specified and the user has to be created; see below.
@@ -353,7 +354,8 @@ If you update a user with `random password`, the `lograndompassword <FileName>` 
 to append the user email address and random password to `<FileName>`. If `<FileName` is `-`, the data is written to stdout.
 
 Option `ignorenullpassword` causes GAM to ignore options like `password ""` or `password ~password` where the
-CSV entry `password` is null. This would typically be used when processing CSV files where only selected user's passwords are being updated.
+CSV entry `password` is null; it must appear in the command before any null passwords.
+This option would typically be used when processing CSV files where only selected user's passwords are being updated.
 
 See [Password Notification](#password-notofication)
 ```

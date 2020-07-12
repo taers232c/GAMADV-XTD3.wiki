@@ -177,7 +177,7 @@ gam <CrOSTypeEntity> info [nolists] [listlimit <Number>] [start <Date>] [end <Da
 
 By default, Gam displays the information as an indented list of keys and values:
 
-- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest)
+- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
 
 - `formatjson` - Display the fields in JSON format.
 
@@ -264,7 +264,7 @@ Use the `querytime.* <Time>` option to allow times, usually relative, to be subs
 The `querytime.* <Time>` value replaces the string `#querytime.*#` in any queries.
 The characters following `querytime` can be any combination of lowercase letters and numbers.
 
-- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest)
+- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
 
 ### Print a header row and fields for specified CrOS devices
 
@@ -295,7 +295,7 @@ that repeat with multiple subvalues each, yielding a large number of columns tha
 - `onerow` - Output all of the `<CrOSListFieldName>` on a single row
 - `listlimit <Number>` - Limits the number of repetitions to `<Number>`; if not specified or `<Number>` equals zero, there is no limit.
 - `start <Date>` and `end <Date>` - Constrain activeTimeRanges, cpuStatusReports, deviceFiles and systemRamFreeReports to fall within the specified `<Dates>`. If a `<Date>` isn't specified, there is no filtering in that range.
-- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest)
+- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
 
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format:
 
@@ -350,7 +350,7 @@ Use the `querytime.* <Time>` option to allow times, usually relative, to be subs
 The `querytime.* <Time>` value replaces the string `#querytime.*#` in any queries.
 The characters following `filtertime` can be any combination of lowercase letters and numbers.
 
-- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest)
+- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
 
 ### Print a header row and activity for specified CrOS devices
 
@@ -381,7 +381,8 @@ gam <CrOSTypeEntity> print crosactivity [todrive <ToDriveAttribute>*]
 - `listlimit <Number>` - Limits the number of repetitions to `<Number>`; if not specified or `<Number>` equals zero, there is no limit.
 - `start <Date>` and `end <Date>` - Filter the time ranges and device files to fall with in the specified `<Dates>`. If a `<Date>` isn't specified, there is no filtering in that range.
 
-- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest)
+- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
+
 
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format:
 
