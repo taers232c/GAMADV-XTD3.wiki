@@ -38,7 +38,7 @@ Use one of the following to specify the file:
 * `<DriveFileNameEntity>` - The name of the file
 * `<TeamDriveEntity> <TeamDriveFileNameEntity>` - A Shared Drive and the name of the file on that drive
 
-## Plain text
+## Plain Text
 Interpret a Google Doc as plain text or read a Drive file with MIME type text/plain.
 ```
 gdoc <UserGoogleDoc>
