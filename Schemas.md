@@ -25,6 +25,12 @@ gam create schema <SchemaName> <SchemaFieldDefinition>+
 gam update schema|schemas <SchemaEntity> <SchemaFieldDefinition>* (deletefield <FieldName>)*
 gam delete schema|schemas <SchemaEntity>
 ```
+
+To create a field for your users pronouns you can use: 
+
+```gam create schema pronouns field pronouns type string```
+
+
 ## Display schemas
 ```
 gam info schema|schemas <SchemaEntity>
