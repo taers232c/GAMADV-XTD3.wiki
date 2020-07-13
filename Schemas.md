@@ -30,6 +30,9 @@ To create a field for your users pronouns you can use:
 
 ```gam create schema pronouns field pronouns type string```
 
+And to update a users custom field you can use:
+```gam update <UserTypeEntity> pronouns.pronouns "they/them"```
+
 
 ## Display schemas
 ```
