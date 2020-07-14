@@ -48,20 +48,30 @@ See: [Lists and Collections](Lists-and-Collections)
 
 These commands are for backward compatibility; only one course can be processed and `add` and `delete` can only process a single student/teacher.
 ```
-gam course <CourseID> add teachers|students <UserItem>
+gam course <CourseID> add [makefirstteacherowner] teachers <UserItem>
+gam course <CourseID> add students <UserItem>
 gam course <CourseID> delete|remove teachers|students <UserItem>
 gam course <CourseID> clear teachers|students
-gam course <CourseID> sync teachers|students [addonly|removeonly] <UserTypeEntity>
+gam course <CourseID> sync teachers [addonly|removeonly] [makefirstteacherowner] <UserTypeEntity>
+gam course <CourseID> sync students [addonly|removeonly] <UserTypeEntity>
 ```
+When `makefirstteacherowner` is specified, the only/first user in `<UserItem>` or `<UserTypeEntity>` will be updated to be the
+owner of the Course.
+
 ## Manage membership for multiple courses
 
 These commands can process multiple courses and `add` and `delete` can process multiple students/teachers.
 ```
-gam courses <CourseEntity> add teachers|students <UserTypeEntity>
+gam courses <CourseEntity> add teachers [makefirstteacherowner] <UserTypeEntity>
+gam courses <CourseEntity> add students <UserTypeEntity>
 gam courses <CourseEntity> delete|remove teachers|students <UserTypeEntity>
 gam courses <CourseEntity> clear teachers|students
-gam courses <CourseEntity> sync teachers|students [addonly|removeonly] <UserTypeEntity>
+gam courses <CourseEntity> sync teachers [addonly|removeonly] [makefirstteacherowner] <UserTypeEntity>
+gam courses <CourseEntity> sync students [addonly|removeonly] <UserTypeEntity>
 ```
+When `makefirstteacherowner` is specified, the first/only user in `<UserTypeEntity>` will be updated to be the
+owner of the Course(s).
+
 ### Clear
 A `clear` operation deletes all of the members of the specified type. The owner teacher will not deleted.
 

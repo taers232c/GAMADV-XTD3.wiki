@@ -7,6 +7,18 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.06.06
+
+Added option `makefirstteacherowner` to the following commands:
+```
+gam course <CourseID> create|add teachers [makefirstteacherowner] <UserItem>
+gam course <CourseID> sync teachers [addonly|removeonly] [makefirstteacherowner] <UserTypeEntity>
+gam courses <CourseEntity> create|add teachers [makefirstteacherowner] <UserTypeEntity>
+gam courses <CourseEntity> sync teachers [addonly|removeonly] [makefirstteacherowner] <UserTypeEntity>
+```
+In each command the only/first user in `<UserItem>` or `<UserTypeEntity>` will be updated to be the
+owner of the Course(s).
+
 ### 5.06.05
 
 Added option `timerangeorder ascending|descending` to `gam print cros|crosactivity`. By default, the
