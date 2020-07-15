@@ -11,6 +11,8 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 Fixed bug in `gam course <CourseID> sync students` that caused a trap.
 
+Handle `LookupError: unknown encoding` trap in `gam print messages`.
+
 ### 5.06.07
 
 Added option `showtopicnames` to `gam print course-work` which causes gam to include
