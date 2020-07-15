@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.06.08
+
+Fixed bug in `gam course <CourseID> sync students` that caused a trap.
+
 ### 5.06.07
 
 Added option `showtopicnames` to `gam print course-work` which causes gam to include
