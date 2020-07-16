@@ -124,6 +124,7 @@
 	creator|creatoruserid|
         description|
         duedate|
+        duetime|
         id|
         materials|
         maxpoints|
