@@ -332,7 +332,7 @@ The root folder of a Team Drive is a folder, you select it by giving its unique 
         <DriveFileItem> |
         (teamdriveid <DriveFileItem>) | (teamdriveid:<DriveFileItem>)
 ```
-### Exapmles
+### Examples
 ```
 gam user testuser show fileinfo 1234ABCD
 gam user testuser show fileinfo teamdriveid 1234ABCD
