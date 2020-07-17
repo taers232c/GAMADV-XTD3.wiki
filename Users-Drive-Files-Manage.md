@@ -9,7 +9,9 @@
 - [Create folders](#create-folders)
 - [Update files](#update-files)
 - [Download files](#download-files)
-- [Delete files](#delete-files)
+- [Trash files](#trash-files)
+- [Untrash files](#untrash-files)
+- [Purge files](#purge-files)
 - [Create shortcuts](#create-shortcuts)
 - [Check shortcut validity](#check-shortcut-validity)
 - [Delete broken shortcuts](#delete-broken-shortcuts)
@@ -324,12 +326,23 @@ gam user user@domain.com get drivefile drivefilename UserSheet csvsheet NewUsers
 ```
 * The `redirect stdout - multiprocess` option produces clean output from the multiple processes
 
-## Delete files
+## Trash files
 ```
-gam <UserTypeEntity> delete|del drivefile <DriveFileEntity> [purge|untrash|trash]
-gam <UserTypeEntity> purge drivefile <DriveFileEntity>
 gam <UserTypeEntity> trash drivefile <DriveFileEntity>
+gam <UserTypeEntity> delete|del drivefile <DriveFileEntity> trash
+```
+
+## Untrash files
+```
 gam <UserTypeEntity> untrash drivefile <DriveFileEntity>
+gam <UserTypeEntity> delete|del drivefile <DriveFileEntity> untrash
+```
+
+## Purge files
+Purging a file permanently deletes it; it can not be recovered.
+```
+gam <UserTypeEntity> purge drivefile <DriveFileEntity>
+gam <UserTypeEntity> delete|del drivefile <DriveFileEntity> purge
 ```
 
 ## Create shortcuts
