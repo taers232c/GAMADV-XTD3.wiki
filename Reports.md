@@ -45,7 +45,7 @@ gam report <ActivityApplicationName> [todrive <ToDriveAttributes>*]
         [filtertime.* <Time>] [filter|filters <String>]
         [event|events <EventNameList>] [ip <String>]
         [maxactivities <Number>] [maxresults <Number>]
-        [countsonly] [summary]
+        [countsonly [summary] [eventrowfilter]]
 ```
 Select the application with `<ActivityApplicationName>`.
 
@@ -60,11 +60,13 @@ Limit the time period.
 * `end <Time>`
 * `range <Time> <Time>` - Equivalent to `start <Time> end <Time>`
 
-Apply filters.
+Apply API filters.
 * `filter|filters <String>` - `<String>` is a comma separated list of filter expressions.
 
 Use the `filtertime.* <Time>` option to allow times, usually relative, to be substituted into the `filter <Sring>` option.
 The characters following `filtertime` can be any combination of lowercase letters and numbers.
+
+You can use `config csv_output_row_filter` to filter the events if the API filter can't produce the results you want.
 
 Limit to a list of specific events.
 * `event|events <EventNameList>`
@@ -78,11 +80,26 @@ Limit the total number of activites.
 Limit the number of activities downloaded per API call; infrequently used.
 * `maxresults <Number>`
 
-Rather than displaying individual event details, limit the display to the number of occurences of each event for each user.
-* `countsonly`
+By default, individual event details are displayed, these options modify what's displayed.
+* `countsonly` - Limit the display to the number of occurences of each event for each user
+* `countsonly summary` - Limit the display to the number of occurences of each event summarized across all users
+* `countsonly [summary] eventrowfilter` - Apply `config csv_output_row_filter` to the event details rather than the event counts
 
-When `countsonly` is specified, limit the display to the number of occurences of each event summarized across all users.
-* `summary`
+### Example
+You're interested in files with extension `xyz` created yesterday.
+
+Details for each file
+```
+gam config csv_output_row_filter "doc_title:regex:\.xyz" report drive event create yesterday
+```
+Number of files by each user
+```
+gam config csv_output_row_filter "doc_title:regex:\.xyz" report drive event create yesterday countsonly eventrowfilter
+```
+Number of files summarized across all users
+```
+gam config csv_output_row_filter "doc_title:regex:\.xyz" report drive event create yesterday countsonly summary eventrowfilter
+```
 
 ## Customer and user reports parameters
 Display the valid parameters for customer and user reports.
