@@ -78,6 +78,12 @@ Limit the total number of activites.
 Limit the number of activities downloaded per API call; infrequently used.
 * `maxresults <Number>`
 
+Rather than displaying individual event details, limit the display to the number of occurences of each event for each user.
+* `countsonly`
+
+When `countsonly` is specified, limit the display to the number of occurences of each event summarized across all users.
+* `summary`
+
 ## Customer and user reports parameters
 Display the valid parameters for customer and user reports.
 ```
