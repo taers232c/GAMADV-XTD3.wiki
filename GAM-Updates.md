@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.06.12
+
+Fixed bug in `gam sendemail` where PDF attachements weren't properly encoded.
+
 ### 5.06.11
 
 Added option `eventrowfilter` to `gam report <ActivityApplictionName> ... countsonly` that causes
