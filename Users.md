@@ -115,7 +115,7 @@
                                             (file|htmlfile <FileName> [charset <Charset>])|
                                             (gdoc|ghtml <UserGoogleDoc>)))|
         (org|ou|orgunitpath <OrgUnitPath>)
-        (password random|<Password>)|
+        (password random|uniquerandom|<Password>)|
         (recoveryemail <EmailAddress>)|
         (recoveryphone <string>)|
         (suspended <Boolean>)|
@@ -186,7 +186,7 @@
 ```
 ## Passwords
 To set a user's password, you specify a `<Password>` string and a hash method that specifies how to interpret the string
-* `password random` - A 25 character plain text string of ASCII uppercase/lowecase letters, digits and punctuation
+* `password random|uniquerandom` - A 25 character plain text string of ASCII uppercase/lowecase letters, digits and punctuation
   * Do not specify a hash method, the string will be hashed with Crypt before being passed to Google
 * `password <Password>` - A string of characters; if no hash method is specified, `<Password>` is assumed to be plain text and is hashed with Crypt before being passed to Google
   * `base64-md5` - `<Password>` is a string hashed with MD5 and Base64 encoded
@@ -275,7 +275,7 @@ to append the user email address and random password to `<FileName>`. If `<FileN
 
 Option `ignorenullpassword` causes GAM to ignore options like `password ""` or `password ~password` where the
 CSV entry `password` is null; it must appear in the command before any null passwords.
-If `ignorenullpassword` and a nullpassword are entered, the user will be assigned a random password.
+If `ignorenullpassword` and a null password are entered, the user will be assigned a random password.
 
 See [Password Notification](#password-notofication)
 ```
@@ -284,7 +284,7 @@ gam create user user@domain.com firtsname "First" lastname "Last" password "newp
 
 ## Update a user
 ```
-gam update user <UserItem> [ignorenullpassword] <UserAttribute>*
+gam update user <UserItem> [ignorenullpassword] <UserAttribute>* [noactionifalias]
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
         [updateoufromgroup <FileName> [charset <CharSet>]
             [columndelimiter <Character>] [quotechar <Character>]
@@ -297,7 +297,7 @@ gam update user <UserItem> [ignorenullpassword] <UserAttribute>*
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
         [lograndompassword <FileName>]
-gam update users <UserTypeEntity> [ignorenullpassword] <UserAttribute>*
+gam update users <UserTypeEntity> [ignorenullpassword] <UserAttribute>* [noactionifalias]
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
         [updateoufromgroup <FileName> [charset <CharSet>]
             [columndelimiter <Character>] [quotechar <Character>]
@@ -309,7 +309,7 @@ gam update users <UserTypeEntity> [ignorenullpassword] <UserAttribute>*
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
         [lograndompassword <FileName>]
-gam <UserTypeEntity> update users [ignorenullpassword] <UserAttribute>*
+gam <UserTypeEntity> update users [ignorenullpassword] <UserAttribute>* [noactionifalias]
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
         [updateoufromgroup <FileName> [charset <CharSet>]
             [columndelimiter <Character>] [quotechar <Character>]
@@ -322,6 +322,8 @@ gam <UserTypeEntity> update users [ignorenullpassword] <UserAttribute>*
         (replace <Tag> <UserReplacement>)*
         [lograndompassword <FileName>]
 ```
+
+No action is performed if `<UserItem>` or `<UserTypeEntity>` specifies an alias rather than a primary email address.
 
 The `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>` option only applies if `createifnotfound` is specified and the user has to be created; see below.
 
@@ -350,7 +352,12 @@ When updating a user's name, always update both the `firstname/givenname` and th
 ## Update a user's password
 When updating a user's password, you can send a message with the new password to an email address; this might be the user's secondary email address.
 
-If you update a user with `random password`, the `lograndompassword <FileName>` option causes GAM
+In versions of GAMADV-XTD3 prior to 5.07.00, if you do `gam update users <UserTypeEntity>` or `gam <UserTypeEntity> update users` and
+specify `password random`, all of the users in `<UserTypeEntity>` are assigned the same random password;
+this is the same behavior as in Standard GAM. If you would like each of the users in `<UserTypeEntity>` to be
+assigned a unique random password, specify `password uniquerandom`.
+
+If you update a user with `password random|uniquerandom`, the `lograndompassword <FileName>` option causes GAM
 to append the user email address and random password to `<FileName>`. If `<FileName` is `-`, the data is written to stdout.
 
 Option `ignorenullpassword` causes GAM to ignore options like `password ""` or `password ~password` or `notfoundpassword ~password` where the
@@ -462,23 +469,26 @@ gam update user user@domain.com updateoufromgroup GroupOrgUnitMap.csv
 ## Delete or suspend users
 These commands operate on a single user.
 ```
-gam delete user <UserItem>
+gam delete user <UserItem> [noactionifalias]
 gam undelete user <UserItem> [org|ou <OrgUnitPath>]
-gam suspend user <UserItem>
-gam unsuspend user <UserItem>
+gam suspend user <UserItem> [noactionifalias]
+gam unsuspend user <UserItem> [noactionifalias]
 ```
 These commands operate on multiple users.
 ```
-gam delete users <UserTypeEntity>
+gam delete users <UserTypeEntity> [noactionifalias]
 gam undelete users <UserEntity> [org|ou <OrgUnitPath>]
-gam suspend users <UserTypeEntity>
-gam unsuspend users <UserTypeEntity>
+gam suspend users <UserTypeEntity> [noactionifalias]
+gam unsuspend users <UserTypeEntity> [noactionifalias]
 
-gam <UserTypeEntity> delete users
+gam <UserTypeEntity> delete users [noactionifalias]
 gam <UserEntity> undelete users [org|ou <OrgUnitPath>]
-gam <UserTypeEntity> suspend users
-gam <UserTypeEntity> unsuspend users
+gam <UserTypeEntity> suspend users [noactionifalias]
+gam <UserTypeEntity> unsuspend users [noactionifalias]
 ```
+
+No action is performed if `<UserItem>`, `<UserEntity>` or `<UserTypeEntity>` specifies an alias rather than a primary email address.
+
 ## Display information about users
 This command displays information about a single user.
 ```
