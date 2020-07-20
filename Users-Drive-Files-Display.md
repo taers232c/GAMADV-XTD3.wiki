@@ -598,7 +598,8 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         [maxfiles <Integer>] [nodataheaders <String>]
         [countsonly [summary none|only|plus]]
         [filepath|fullpath [addpathstojson] [showdepth]] [buildtree]
-        [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)] [showdrivename] [showparentsidsaslist]
+        [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
+        [showdrivename] [showparentsidsaslist] [showpermissionslast]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>]
         [formatjson] [quotechar <Character>]
 ```
@@ -708,6 +709,10 @@ The `parents` column indicates the number of parents a file has and the `parents
 separated by `delimiter <Character>`; the default value is `csv_output_field_delimiter` from `gam.cfg`.
 There is no `isRoot` information displayed. This option allows you to reference all of a files parents with
 `addparents <DriveFolderIDList>` or `removeparents <DriveFolderIDList>` wn updating a file.
+
+By default, all `permissions` fields are displayed sorted with the other fields, the `showpermissionslast` option
+causes GAM to display all `permissions` fields as the right-most columns in the CSV file. This option does not apply
+when `formatjson` is specified.
 
 The `countsonly` option doesn't display any indididual file data, it lists the total number of files that the use can access
 and the mumber of files bye MIME type.
