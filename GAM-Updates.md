@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.08.00
+
+Recoded `gam csv` processing to avoid hangs, particularly on Windows.
+
+Fixed code in `gam info drivefileacl ... showtitles` and `gam print|show drivefileacls ... showtitles`
+to successfully get the Team Drive name.
+
 ### 5.07.01
 
 Added option `showpermissionslast` to `gam <UserTypeEntity> print filelist` which causes GAM
