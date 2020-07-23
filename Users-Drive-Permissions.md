@@ -151,7 +151,7 @@ option; this requires an additional API call per file.
 
 ### Process multiple ACLs.
 ```
-gam <UserTypeEntity> add permissions <DriveFileEntity> <DriveFilePermissionEntity>
+gam <UserTypeEntity> create|add permissions <DriveFileEntity> <DriveFilePermissionEntity>
         [expiration <Time>] [sendemail] [emailmessage <String>]
         [enforcesingleparent <Boolean>] [movetonewownersroot <Boolean>]
         <PermissionMatch>* [<PermissionMatchAction>]
