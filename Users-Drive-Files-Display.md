@@ -596,7 +596,7 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
         [excludetrashed]
         [maxfiles <Integer>] [nodataheaders <String>]
-        [countsonly [summary none|only|plus]]
+        [countsonly [summary none|only|plus]] [countsrowfilter]
         [filepath|fullpath [addpathstojson] [showdepth]] [buildtree]
         [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
         [showdrivename] [showparentsidsaslist] [showpermissionslast]
@@ -715,11 +715,14 @@ causes GAM to display all `permissions` fields as the right-most columns in the 
 when `formatjson` is specified.
 
 The `countsonly` option doesn't display any indididual file data, it lists the total number of files that the use can access
-and the mumber of files bye MIME type.
+and the mumber of files by MIME type.
 The 'countsonly` suboption `summary none|only|plus` specifies display of a summarization of file counts across all users specified in the command.
 * `none` - No summary is displayed; this is the default
 * `only` - Only the summary is displayed, no individual user file counts are displayed
 * `plus` - The summary is displayed in addition to the individual user file counts
+
+By default, when `countsonly` is specified, GAM applies `config csv_output_row_filter` to the file details to select which files are counted.
+Use the `countsrowfilter` option to have GAM to apply `config csv_output_row_filter` to the file counts rather than the file details.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
@@ -768,6 +771,18 @@ List all Meet recordings older than 30 days.
 ```
 gam user testuser print filelist select drivefilename "Meet Recordings" querytime30d -30d selectsubquery "modifiedTime<'#querytime30d#'"
 ```
+### Examples using csv_output_row_filter
+Display file counts for users with files of size greater that 100MB, `csv_output_row_filter`
+is applied to the file details.
+```
+gam config csv_output_row_filter "size:count>100000000" all users print filelist countsonly fields size
+```
+Display file counts for users with more than 100 `video/mp4` files, `csv_output_row_filter`
+is applied to the file counts.
+```
+gam config csv_output_row_filter "video/mp4:count>100" csv_output_header_filter "Owner,video/mp4" all users print filelist countsonly countsrowfilter
+```
+
 ### Examples showing file paths
 All files, no file path
 ```
