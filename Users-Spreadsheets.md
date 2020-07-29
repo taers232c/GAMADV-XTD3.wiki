@@ -213,6 +213,17 @@ Specify how date and time values should be rendered in the output; the default i
 With `append` and `update`, the output is formatted for human readability. Use the following option to produce JSON output for program parsing.
 * `formatjson` - Display output in JSON format.
 
+Example json file. The json parser is ok with the values being on separate lines in the file, as long as the syntax is correct.
+Do note that the json file contains information on where the data is to be updated, referenced with both sheet name and range.
+```
+[{"range": "Sheet1!C2:E3", "majorDimension": "ROWS", "values":
+[["0102", "0304", "AB"],
+["0506", "0708", "CD"]]},
+{"range": "Sheet2!B9:C10", "majorDimension": "ROWS", "values":
+[["0910", "1112"],
+["1314", "1516"]]}]
+```
+
 ## Clear values in a spreadsheet
 ```
 gam <UserTypeEntity> clear sheetrange <DriveFileEntity> (range <SpreadsheetRange>)+
