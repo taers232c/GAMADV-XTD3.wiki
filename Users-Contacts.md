@@ -323,7 +323,7 @@ By default, Gam displays the information as an indented list of keys and values.
 gam <UserTypeEntity> print contacts [todrive <ToDriveAttribute>*] <UserContactSelection>
         [basic|full|countsonly] [showgroups] [showdeleted]
         [orderby <ContactOrderByFieldName> [ascending|descending]]
-        [fields <ContactFieldNameList>] [formatjson] [quotechar <Character>]
+        [fields <ContactFieldNameList>] [formatjson [quotechar <Character>]]
 ```
 If `countsonly` is specified, no contact fields are displayed, just the number of contacts.
 
@@ -356,7 +356,7 @@ By default, Gam displays the information as an indented list of keys and values.
 gam <UserTypeEntity> print contactgroups [todrive <ToDriveAttribute>*] [updated_min <Date>]
         [basic|full] [showdeleted]
         [orderby <ContactOrderByFieldName> [ascending|descending]]
-        [formatjson] [quotechar <Character>]
+        [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
 * `formatjson` - Display the fields in JSON format.

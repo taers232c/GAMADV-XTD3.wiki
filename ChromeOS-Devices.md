@@ -252,7 +252,7 @@ gam print cros [todrive <ToDriveAttribute>*]
         [nolists|(<CrOSListFieldName>* [onerow]) [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
         [timerangeorder ascending|descending]
-        [sortheaders] [formatjson] [quotechar <Character>]
+        [sortheaders] [formatjson [quotechar <Character>]]
 ```
 
 Use these options to select CrOS devices; if none are chosen, all CrOS devices in the account are selected:
@@ -274,14 +274,14 @@ gam print cros [todrive <ToDriveAttribute>*] select <CrOSTypeEntity>
         [nolists|(<CrOSListFieldName>* [onerow]) [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
         [timerangeorder ascending|descending]
-        [sortheaders] [formatjson] [quotechar <Character>]
+        [sortheaders] [formatjson [quotechar <Character>]]
 
 gam <CrOSTypeEntity> print cros [todrive <ToDriveAttribute>*]
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [nolists|(<CrOSListFieldName>* [onerow])] [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
         [timerangeorder ascending|descending]
-        [sortheaders] [formatjson] [quotechar <Character>]
+        [sortheaders] [formatjson [quotechar <Character>]]
 ```
 
 The first column will always be deviceId; the remaining field names will be sorted if `allfields`, `basic`, `full` or `sortheders` is specified;
@@ -338,7 +338,7 @@ gam print crosactivity [todrive <ToDriveAttribute>*]
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [recentusers] [timeranges] [both] [devicefiles] [all]
         [listlimit <Number>] [start <Date>] [end <Date>] [timerangeorder ascending|descending]
-        [delimiter <Character>] [formatjson] [quotechar <Character>]
+        [delimiter <Character>] [formatjson [quotechar <Character>]]
 ```
 
 Use these options to select CrOS devices; if none are chosen, all CrOS devices in the account are selected:
@@ -359,13 +359,13 @@ gam print crosactivity [todrive <ToDriveAttribute>*] select <CroSTypeEntity>
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [recentusers] [timeranges] [both] [devicefiles] [all]
         [listlimit <Number>] [start <Date>] [end <Date>] [timerangeorder ascending|descending]
-        [delimiter <Character>] [formatjson] [quotechar <Character>]
+        [delimiter <Character>] [formatjson [quotechar <Character>]]
 
 gam <CrOSTypeEntity> print crosactivity [todrive <ToDriveAttribute>*]
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [recentusers] [timeranges] [both] [devicefiles] [all]
         [listlimit <Number>] [start <Date>] [end <Date>] [timerangeorder ascending|descending]
-        [delimiter <Character>] [formatjson] [quotechar <Character>]
+        [delimiter <Character>] [formatjson [quotechar <Character>]]
 ```
 
 - The basic column headers are: deviceId,annotatedAssetId,annotatedLocation,serialNumber,orgUnitPath.

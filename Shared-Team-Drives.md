@@ -244,7 +244,7 @@ By default, Gam displays the information as an indented list of keys and values.
 gam print teamdrives [todrive <ToDriveAttribute>*]
         [teamdriveadminquery|query <QueryTeamDrive>]
         [matchname <RegularExpression>]
-        [fields <TeamDriveFieldNameList>] [formatjson] [quotechar <Character>]
+        [fields <TeamDriveFieldNameList>] [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
@@ -273,7 +273,7 @@ By default, Gam displays the information as an indented list of keys and values.
 gam <UserTypeEntity> print teamdrives [todrive <ToDriveAttribute>*]
         [adminaccess|asadmin [teamdriveadminquery|query <QueryTeamDrive>]]
         [matchname <RegularExpression>] (role|roles <TeamDriveACLRoleList>)*
-        [fields <TeamDriveFieldNameList>] [formatjson] [quotechar <Character>]
+        [fields <TeamDriveFieldNameList>] [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
@@ -396,7 +396,7 @@ gam print drivefileacls <DriveFileEntity> [todrive <ToDriveAttributes>*]
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         <PermissionMatch>* [<PermissionMatchAction>]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
-        [formatjson] [quotechar <Character>]
+        [formatjson [quotechar <Character>]]
 ```
 With `print drivefileacls` or `show drivefileacls formatjson`, the ACLs selected for display are all output on one row/line as a repeating item with the matching file id.
 When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching file id. This simplifies processing the CSV file with subsequent Gam commands.
@@ -419,7 +419,7 @@ gam <UserTypeEntity> show drivefileacls <TeamDriveEntityAdmin>
 gam <UserTypeEntity> print drivefileacls <TeamDriveEntityAdmin> [todrive <ToDriveAttributes>*]
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
-        [formatjson] [quotechar <Character>] adminaccess
+        [formatjson [quotechar <Character>]] adminaccess
 ```
 With `print drivefileacls` or `show drivefileacls formatjson`, the ACLs selected for display are all output on one row/line as a repeating item with the matching file id.
 When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching file id. This simplifies processing the CSV file with subsequent Gam commands.
@@ -438,12 +438,12 @@ gam show teamdriveacls
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
         [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
-        [formatjson] [quotechar <Character>]
+        [formatjson [quotechar <Character>]]
 gam print teamdriveacls [todrive <ToDriveAttribute>*]
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
         [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
-        [formatjson] [quotechar <Character>]
+        [formatjson [quotechar <Character>]]
 ```
 By default, all Team Drives are displayed; use the following options to select a subset of Team Drives:
 * `matchname <RegularExpression>` - Retrieve Team Drives with names that match a pattern.
@@ -459,12 +459,12 @@ gam <UserTypeEntity> show teamdriveacls
         teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
         [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
         [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
-        [formatjson] [quotechar <Character>] adminaccess
+        [formatjson [quotechar <Character>]] adminaccess
 gam <UserTypeEntity> print teamdriveacls [todrive <ToDriveAttribute>*]
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
         [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
-        [formatjson] [quotechar <Character>] adminaccess
+        [formatjson [quotechar <Character>]] adminaccess
 ```
 By default, all Team Drives are displayed; use the following options to select a subset of Team Drives:
 * `matchname <RegularExpression>` - Retrieve Team Drives with names that match a pattern.

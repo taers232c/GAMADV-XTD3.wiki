@@ -259,7 +259,7 @@ By default, Gam displays the information as an indented list of keys and values.
 gam print contacts [todrive <ToDriveAttribute>*] [<ContactSelection>]
         [basic|full|countsonly] [showgroups] [showdeleted]
         [orderby <ContactOrderByFieldName> [ascending|descending]]
-        [fields <ContactFieldNameList>] [formatjson] [quotechar <Character>]
+        [fields <ContactFieldNameList>] [formatjson [quotechar <Character>]]
 ```
 If `<ContactSelection>` is not specified, all contacts are displayed.
 
@@ -288,7 +288,7 @@ By default, Gam displays the information as an indented list of keys and values.
 ```
 gam print gal [todrive <ToDriveAttribute>*] <ContactSelection>
         [basic|full] [orderby <ContactOrderByFieldName> [ascending|descending]]
-        [fields <ContactFieldNameList>] [formatjson] [quotechar <Character>]
+        [fields <ContactFieldNameList>] [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays the information as columns of fields.
 * `formatjson` - Display the fields in JSON format.

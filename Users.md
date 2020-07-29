@@ -558,7 +558,7 @@ gam print users [todrive <ToDriveAttribute>*]
         [groups|groupsincolumns] [license|licenses|licence|licences]
         [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
-        [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>] [quoteplusphonenumbers]
+        [delimiter <Character>] [sortheaders] [formatjson [quotechar <Character>]] [quoteplusphonenumbers]
         [issuspended <Boolean>]
 ```
 
@@ -576,14 +576,14 @@ gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
         [groups|groupsincolumns] [license|licenses|licence|licences]
         [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
-        [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>] [quoteplusphonenumbers]
+        [delimiter <Character>] [sortheaders] [formatjson [quotechar <Character>]] [quoteplusphonenumbers]
         [issuspended <Boolean>]
 gam <UserTypeEntity> print users [todrive <ToDriveAttribute>*]
         [orderby <UserOrderByFieldName> [ascending|descending]]
         [groups|groupsincolumns] [license|licenses|licence|licences]
         [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
-        [delimiter <Character>] [sortheaders] [formatjson] [quotechar <Character>] [quoteplusphonenumbers]
+        [delimiter <Character>] [sortheaders] [formatjson [quotechar <Character>]] [quoteplusphonenumbers]
         [issuspended <Boolean>]
 ```
 
@@ -645,7 +645,7 @@ Print a CSV file with headers `domain,count` that gives the number of users in e
 gam print users [todrive <ToDriveAttribute>*]
         ([domain <DomainName>] [(query <QueryUser>)|(queries <QueryUserList>)]
          [limittoou <OrgUnitPath>] [deleted_only|only_deleted])
-        [formatjson] [quotechar <Character>] [countonly]
+        [formatjson [quotechar <Character>]] [countonly]
         [issuspended <Boolean>]
 ```
 By default, users in all domains in the account are selected; these options allow selection of subsets of users:
@@ -658,9 +658,9 @@ By default, users in all domains in the account are selected; these options allo
 ### Print domain counts for users specified by `<UserTypeEntity>`
 ```
 gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
-        [formatjson] [quotechar <Character>] [countonly]
+        [formatjson [quotechar <Character>]] [countonly]
 gam <UserTypeEntity> print users [todrive <ToDriveAttribute>*]
-        [formatjson] [quotechar <Character>] [countonly]
+        [formatjson [quotechar <Character>]] [countonly]
 ```
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
 * `formatjson` - Display the fields in JSON format.

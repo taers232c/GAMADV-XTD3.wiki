@@ -45,7 +45,7 @@ The Classroom API does not support inviting users from outside your domain.
 Invite users to classes.
 ```
 gam <UserTypeEntity> create classroominvitation courses <CourseEntity> [role owner|student|teacher]
-        [adminaccess|asadmin] [csvformat] [todrive <ToDriveAttributes>*] [formatjson] [quotechar <Character>]
+        [adminaccess|asadmin] [csvformat] [todrive <ToDriveAttributes>*] [formatjson [quotechar <Character>]]
 ```
 If `role` is not specified, `student` will be used.
 
@@ -98,7 +98,7 @@ Display classroom invitations for users.
 gam <UserTypeEntity> show classroominvitations [role all|owner|student|teacher]
         [formatjson]
 gam <UserTypeEntity> print classroominvitations [todrive <ToDriveAttributes>*] [role all|owner|student|teacher]
-        [formatjson] [quotechar <Character>]
+        [formatjson [quotechar <Character>]]
 ```
 By default, invitations for all roles will be displayed; you can limit the display to invitations of a specific role.
 
@@ -107,7 +107,7 @@ By default, invitations for all roles will be displayed; you can limit the displ
 gam show classroominvitations (course|class <CourseEntity>)*|([teacher <UserItem>] [student <UserItem>] [states <CourseStateList>])
         [role all|owner|student|teacher] [formatjson]
 gam print classroominvitations [todrive <ToDriveAttributes>*] (course|class <CourseEntity>)*|([teacher <UserItem>] [student <UserItem>] [states <CourseStateList>])
-        [role all|owner|student|teacher] [formatjson] [quotechar <Character>]
+        [role all|owner|student|teacher] [formatjson [quotechar <Character>]]
 ```
 By default, classroom invitations for all courses are displayed.
 

@@ -281,7 +281,7 @@ gam print groups [todrive <ToDriveAttribute>*]
         [types <GroupTypeList>]
         [memberemaildisplaypattern|memberemailskippattern <RegularExpression>]
         [convertcrnl] [delimiter <Character>] [sortheaders]
-        [formatjson] [quotechar <Character>]
+        [formatjson [quotechar <Character>]]
 ```
 By default, all groups in the account are displayed, these options allow selection of subsets of groups:
 * `domain <DomainName>` - Limit display to groups in the domain `<DomainName>`

@@ -84,7 +84,7 @@ gam <UserTypeEntity> print|show driveactivity [v2] [todrive <ToDriveAttributes>*
         [allevents|combinedevents|singleevents] [groupingstrategy driveui|none]
         [consolidationstrategy legacy|none]
         [idmapfile <FileName>|(gsheet <UserGoogleSheet>) [charset <String>] [columndelimiter <Character>] [quotechar <Character>]]
-        [formatjson] [quotechar <Character>]
+        [formatjson [quotechar <Character>]]
 ```
 By default, Drive Activity API v1 is used; the `v2` option selects Drive Activity API v2.
 

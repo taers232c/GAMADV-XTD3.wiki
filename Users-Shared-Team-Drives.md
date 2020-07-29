@@ -175,7 +175,7 @@ By default, Gam displays the information as an indented list of keys and values.
 ```
 gam <UserTypeEntity> print teamdrives [todrive <ToDriveAttribute>*]
         [matchname <RegularExpression>] (role|roles <TeamDriveACLRoleList>)*
-        [fields <TeamDriveFieldNameList>] [formatjson] [quotechar <Character>]
+        [fields <TeamDriveFieldNameList>] [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays all Teams Drives accessible by the user.
 * `matchname <RegularExpression>` - Display Team Drives with names that match a pattern.
@@ -247,18 +247,18 @@ gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttr
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         <PermissionMatch>* [<PermissionMatchAction>]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
-        [formatjson] [quotechar <Character>] [adminaccess|asadmin]
+        [formatjson [quotechar <Character>]] [adminaccess|asadmin]
         
 gam <UserTypeEntity> show teamdriveacls
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
         [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
-        [formatjson] [quotechar <Character>]
+        [formatjson [quotechar <Character>]]
 gam <UserTypeEntity> print teamdriveacls [todrive <ToDriveAttribute>*]
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
         [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
-        [formatjson] [quotechar <Character>]
+        [formatjson [quotechar <Character>]]
 ```
 By default, all Team Drives are displayed; use the following options to select a subset of Team Drives:
 * `matchname <RegularExpression>` - Retrieve Team Drives with names that match a pattern.

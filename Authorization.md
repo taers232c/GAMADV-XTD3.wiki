@@ -247,7 +247,7 @@ Display Google API projects as columns of fields.
 ```
 gam print projects [[admin] <EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)] [todrive <ToDriveAttribute>*]
         [states all|active|deleterequested] [showiampolicies 0|1|3 [onememberperrow]]
-        [delimiter <Character>]] [[formatjson] [quotechar <Character>]
+        [delimiter <Character>]] [[formatjson [quotechar <Character>]]
 ```
 * `<EmailAddress>` - A G Suite administrator; if omitted, you will be prompted for the address
 
@@ -423,7 +423,7 @@ Display Service Accounts as columns of fields.
 ```
 gam print svcaccts [[admin] <EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
         [showsakeys all|system|user]
-        [todrive <ToDriveAttributes>*] [formatjson] [quotechar <Character>]
+        [todrive <ToDriveAttributes>*] [formatjson [quotechar <Character>]]
 ```
 * `<EmailAddress>` - G Suite administrator; if omitted, you will be prompted for the address
 

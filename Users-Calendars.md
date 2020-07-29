@@ -82,7 +82,7 @@ gam <UserTypeEntity> show calsettings [formatjson]
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam <UserTypeEntity> print calsettings [todrive <ToDriveAttribute>*] [formatjson] [quotechar <Character>]
+gam <UserTypeEntity> print calsettings [todrive <ToDriveAttribute>*] [formatjson [quotechar <Character>]]
 ```
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.

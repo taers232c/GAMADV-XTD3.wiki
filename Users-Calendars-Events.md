@@ -505,7 +505,7 @@ By default, Gam displays event details, use `countsonly` to display only the num
 ```
 gam <UserTypeEntity> print events <UserCalendarEntity> [<EventSelectEntity>] <EventDisplayProperty>*
          [fields <EventFieldNameList>]
-         [countsonly] [formatjson] [quotechar <Character>] [todrive <ToDriveAttribute>*]
+         [countsonly] [formatjson [quotechar <Character>]] [todrive <ToDriveAttribute>*]
 ```
 In `<EventEntity>`, any `<EventSelectProperty>` options must precede all other options.
 

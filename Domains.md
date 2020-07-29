@@ -38,7 +38,7 @@ For `info`, if `<DomainName>` is omitted, information about the primary domain w
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam print domains [todrive <ToDriveAttribute>*] [formatjson] [quotechar <Character>]
+gam print domains [todrive <ToDriveAttribute>*] [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays the information as columns of fields.
 * `formatjson` - Display the fields in JSON format.
@@ -57,12 +57,12 @@ gam delete domainalias|aliasdomain <DomainAlias>
 ## Display domain aliases
 ```
 gam info domainalias|aliasdomain <DomainAlias> [formatjson]
-gam show domainaliases|aliasdomains [formatjson] [formatjson] [quotechar <Character>]
+gam show domainaliases|aliasdomains [formatjson] [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam print domainaliases|aliasdomains [todrive <ToDriveAttribute>*] [formatjson] [quotechar <Character>]
+gam print domainaliases|aliasdomains [todrive <ToDriveAttribute>*] [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays the information as columns of fields.
 * `formatjson` - Display the fields in JSON format.

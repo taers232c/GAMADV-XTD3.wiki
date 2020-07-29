@@ -55,7 +55,7 @@ gam delete guardian|guardians <GuardianItem> <StudentItem> invitations
 gam show guardian|guardians invitations [states <GuardianInvitationStateList>] [invitedguardian <EmailAddress>]
         [showstudentemails] [formatjson]
 gam print guardian|guardians [todrive <ToDriveAttribute>*] invitations [states <GuardianInvitationStateList>] [invitedguardian <EmailAddress>]
-        [showstudentemails] [formatjson] [quotechar <Character>]
+        [showstudentemails] [formatjson [quotechar <Character>]]
 ```
 The Classroom API does not return the student email address, use the `showstudentemails` option to get the student email address. This requires an additional API call per student.
 
@@ -64,7 +64,7 @@ The Classroom API does not return the student email address, use the `showstuden
 gam <UserTypeEntity> show guardian|guardians invitations [states <GuardianInvitationStateList>] [invitedguardian <EmailAddress>]
         [formatjson]
 gam <UserTypeEntity> print guardian|guardians [todrive <ToDriveAttribute>*] invitations [states <GuardianInvitationStateList>] [invitedguardian <EmailAddress>]
-        [formatjson] [quotechar <Character>]
+        [formatjson [quotechar <Character>]]
 ```
 ### Selected students, old style
 ```
@@ -73,7 +73,7 @@ gam show guardian|guardians invitations [showstudentemails] [states <GuardianSta
 	[formatjson]
 gam print guardian|guardians [todrive <ToDriveAttribute>*] invitations [showstudentemails] [states <GuardianStateList>] [invitedguardian <EmailAddress>]
         [student <StudentItem>] [<UserTypeEntity>]
-        [formatjson] [quotechar <Character>]	
+        [formatjson [quotechar <Character>]]	
 ```
 By default, Gam displays informations for all guardian invitations; you can limit the display with the following options.
 * `states <GuardianStateList>` - Display guardian invitations with the specified state
@@ -148,20 +148,20 @@ By default, Gam displays the information as an indented list of keys and values.
 ```
 gam print guardian|guardians [todrive <ToDriveAttribute>*] [accepted|invitations|all]
         [states <GuardianInvitationStateList>] [invitedguardian <EmailAddress>]
-        [showstudentemails] [formatjson] [quotechar <Character>]
+        [showstudentemails] [formatjson [quotechar <Character>]]
 ```
 ### Selected students, new style
 ```
 gam <UserTypeEntity> print guardian|guardians [todrive <ToDriveAttribute>*] [accepted|invitations|all]
         [states <GuardianInvitationStateList>] [invitedguardian <EmailAddress>]
-        [formatjson] [quotechar <Character>]
+        [formatjson [quotechar <Character>]]
 ```
 ### Selected students, old style
 ```
 gam print guardian|guardians [todrive <ToDriveAttribute>*] [accepted|invitations|all]
         [states <GuardianInvitationStateList>] [invitedguardian <EmailAddress>]
         [student <StudentItem>] [<UserTypeEntity>]
-        [showstudentemails] [formatjson] [quotechar <Character>]
+        [showstudentemails] [formatjson [quotechar <Character>]]
 ```
 Use these options to control what information is displayed:
 * `accepted` - Display accepted guardians; this is the default

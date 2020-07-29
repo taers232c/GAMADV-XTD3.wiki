@@ -94,7 +94,7 @@ When the `removeonly` option is specified:
 ```
 gam print course-participants [todrive <ToDriveAttribute>*]
         (course|class <CourseID>)*|([teacher <UserItem>] [student <UserItem>]) [states <CourseStateList>]
-        [show all|students|teachers] [formatjson] [quotechar <Character>]
+        [show all|students|teachers] [formatjson [quotechar <Character>]]
 ```
 By default, the `print course-participants` command displays participant information about all courses.
 

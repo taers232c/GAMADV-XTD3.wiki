@@ -26,7 +26,7 @@ By default, Gam displays the information as a list of keys and values.
 
 ```
 gam print ownership <DriveFileID>|(drivefilename <DriveFileName>) [todrive <ToDriveAttribute>*]
-        [formatjson] [quotechar <Character>]
+        [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format.
 * `formatjson` - Display the fields in JSON format.

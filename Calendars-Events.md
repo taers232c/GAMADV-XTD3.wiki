@@ -450,7 +450,7 @@ By default, Gam displays event details, use `countsonly` to display only the num
 ```
 gam calendar <CalendarEntity> print events [<EventSelectEntity>] <EventDisplayProperty>*
          [fields <EventFieldNameList>]
-         [countsonly] [formatjson] [quotechar <Character>] [todrive <ToDriveAttribute>*]
+         [countsonly] [formatjson [quotechar <Character>]] [todrive <ToDriveAttribute>*]
 ```
 In `<EventEntity>`, any `<EventSelectProperty>` options must precede all other options.
 
@@ -476,5 +476,5 @@ gam calendar <CalendarEntity> moveevent (id|eventid <EventID>)+ destination <Cal
 gam calendar <CalendarEntity> updateevent <EventID> <EventAttribute>+ [<EventNotificationAttribute>]
 gam calendar <CalendarEntity> wipe
 gam calendar <CalendarEntity> printevents <EventSelectProperty>* <EventDisplayProperty>* [fields <EventFieldNameList>]
-         [formatjson] [quotechar <Character>] [todrive <ToDriveAttribute>*]
+         [formatjson [quotechar <Character>]] [todrive <ToDriveAttribute>*]
 ```

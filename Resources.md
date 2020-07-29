@@ -178,7 +178,7 @@ By default, Gam displays the information as an indented list of keys and values.
 gam print resources [todrive <ToDriveAttribute>*]
         [allfields|<ResourceFieldName>*|(fields <ResourceFieldNameList>)]
         [query <String>]
-        [acls] [calendar] [convertcrnl] [formatjson] [quotechar <Character>]
+        [acls] [calendar] [convertcrnl] [formatjson [quotechar <Character>]]
 ```
 Some text fields may contain carriage returns or line feeds, displaying fields containing these characters will make processing the CSV file with a script hard; this option converts those characters to a text form.
 The default value is `csv_output_convert_cr_nl` from `gam.cfg`
@@ -219,7 +219,7 @@ By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam resources <ResourceEntity> print acls|calendaracls [todrive <ToDriveAttribute>*]
-        [formatjson] [quotechar <Character>]
+        [formatjson [quotechar <Character>]]
 ```
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.

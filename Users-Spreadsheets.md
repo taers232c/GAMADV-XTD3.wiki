@@ -163,7 +163,7 @@ The output is formatted for human readability. Use the following option to produ
 ```
 gam <UserTypeEntity> print sheet <DriveFileEntity> [todrive <ToDriveAttribute>*]
         [fields <SpreadsheetFieldList>] (range <SpreadsheetRange>)* [includegriddata [<Boolean>]]
-        [formatjson] [quotechar <Character>]
+        [formatjson [quotechar <Character>]]
 ```
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
@@ -243,11 +243,13 @@ gam user testuser@domain.com clear sheetranges drivefilename TestSheet range A4:
 gam <UserTypeEntity> print sheetrange <DriveFileEntity> [todrive <ToDriveAttribute>*]
         (range <SpreadsheetRange>)+ 
         [rows|columns] [formula|formattedvalue|unformattedvalue]
-        [serialnumber|formattedstring] [formatjson] [quotechar <Character>]
+        [serialnumber|formattedstring]
+        [formatjson [quotechar <Character>] [valuerangesonly [<Boolean>]]]
 gam <UserTypeEntity> show sheetrange <DriveFileEntity>
         (range <SpreadsheetRange>)+
         [rows|columns] [formula|formattedvalue|unformattedvalue]
-        [serialnumber|formattedstring] [formatjson]
+        [serialnumber|formattedstring]
+        [formatjson [valuerangesonly [<Boolean>]]]
 ```
 Multiple ranges can be specified.
 
@@ -271,8 +273,30 @@ When `formatjson` is used with `print`, `"` is used to enclose data items in the
 Use the following option to choose another quote character.
 * `quotechar <Character>` - Use `<Character>` to surround the data in the values column. The default is the value of `gam.cfg/csv_output_quote_char`.
 
+The `valuerangesonly` option used in conjunction with `formatjson` limits the display to just the `valueRanges` data.
+This will make it simpler to capture the sheetrange data, modify it, and update the sheet with the modified data.
+
 ### Example
 ```
-gam user testuser@domain.com show sheetranges drivefilename TestSheet range Sheet1 range A1:C1 range A3:C3
-gam user testuser@domain.com print sheetranges drivefilename TestSheet range A1:C1 range A3:C3 formatjson quotechar "'"
+$ gam user testuser@domain.com show sheetrange name TestSheet range 'Sheet1!A1:B2' formatjson 
+Getting all Drive Files/Folders that match query ('me' in owners and name = 'TestSheet') for testuser@domain.com
+Got 1 Drive File/Folder that matched query ('me' in owners and name = 'TestSheet') for testuser@domain.com...
+{"User": "testuser@domain.com", "spreadsheetId": "111-Ca4obeBiojvhWFfMH12lHz71GTwBmJGbL-KnYzzz", "JSON": {"valueRanges": [{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1z", "b1z"], ["a2z", "b2z"]]}]}}
+
+$ gam user testuser@domain.com show sheetrange name TestSheet range 'Sheet1!A1:B2' formatjson valuerangesonly
+Getting all Drive Files/Folders that match query ('me' in owners and name = 'TestSheet') for testuser@domain.com
+Got 1 Drive File/Folder that matched query ('me' in owners and name = 'TestSheet') for testuser@domain.com...
+[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1z", "b1z"], ["a2z", "b2z"]]}]
+
+$ gam user testuser@domain.com print sheetrange name "TestSheet" range 'Sheet1!A1:B2' formatjson quotechar "'"
+Getting all Drive Files/Folders that match query ('me' in owners and name = 'TestSheet') for testuser@domain.com
+Got 1 Drive File/Folder that matched query ('me' in owners and name = 'TestSheet') for testuser@domain.com...
+User,spreadsheetId,JSON
+testuser@domain.com,1uK-Ca4obeBiojvhWFfMH12lHz71GTwBmJGbL-KnY2tM,'{"valueRanges": [{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1z", "b1z"], ["a2z", "b2z"]]}]}'
+
+$ gam user testuser@domain.com print sheetrange name "TestSheet" range 'Sheet1!A1:B2' formatjson quotechar "'" valuerangesonly
+Getting all Drive Files/Folders that match query ('me' in owners and name = 'TestSheet') for testuser@domain.com
+Got 1 Drive File/Folder that matched query ('me' in owners and name = 'TestSheet') for testuser@domain.com...
+JSON
+'[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1z", "b1z"], ["a2z", "b2z"]]}]'
 ```
