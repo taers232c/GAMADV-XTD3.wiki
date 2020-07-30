@@ -315,14 +315,14 @@ Update a spreadsheet with JSON data from a file created with _print sheetrange .
 ```
 $ more data.json
 JSON
-"[{""range"": ""'Sheet Name'!A9:B10"", ""majorDimension"": ""ROWS"", ""values"": [[""0102"", ""0304""], [""0506"", ""0708""]]}]"
+"[{""range"": ""'Sheet Name'!A9:B10"", ""majorDimension"": ""ROWS"", ""values"": [[""a1"", ""b1""], [""a2"", ""b2""]]}]"
 
 $ gam csv data.json gam user user@domain.com update sheetrange name TestSheet json ~~JSON~~
 ```
 Update a spreadsheet with JSON data from a file created with _show sheetrange ... formatjson valuerangesonly > data.json_.
 ```
 $ more data.json
-[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["0102", "0304"], ["0506", "0708"]]}]
+[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1", "b1"], ["a2", "b2"]]}]
 
 $ gam user user@domain.com update sheetrange name TestSheet json file data.json
 ```
