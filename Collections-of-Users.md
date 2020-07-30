@@ -7,7 +7,7 @@
   - [All non-suspended and suspended Users](#all-non-suspended-and-suspended-users)
   - [A single User](#a-single-user)
   - [A list of Users](#a-list-of-users)
-  - [The admin user referenced in oauth2.txt](#the-admin-user-referenced-in-oauth2.txt)
+  - [The admin user referenced in oauth2.txt](#the-admin-user-referenced-in-oauth2txt)
   - [Users in the domains `<DomainNameList>`](#users-in-the-domains-domainnamelist)
   - [Users directly in the group `<GroupItem>`](#users-directly-in-the-group-groupitem)
   - [Users directly in the groups `<GroupList>`](#users-directly-in-the-groups-grouplist)
