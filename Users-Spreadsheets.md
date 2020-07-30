@@ -293,7 +293,7 @@ With `append` and `update`, the output is formatted for human readability. Use t
 ### Example
 Update a spreadhseet with JSON data from the command line. All of the data must be on one line.
 ```
-$ gam user user@domain.com update  sheetrange name TestSheet json '[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1", "b1"], ["a2", "b2"]]}]'
+$ gam user user@domain.com update sheetrange name TestSheet json '[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1", "b1"], ["a2", "b2"]]}]'
 ```
 Update a spreadsheet with JSON data from a file.
 
@@ -310,4 +310,19 @@ $ more data.json
 
 $ gam user user@domain.com update sheetrange name TestSheet json file data.json
 
+```
+Update a spreadsheet with JSON data from a file created with _print sheetrange ... formatjson valuerangesonly > data.json_.
+```
+$ more data.json
+JSON
+"[{""range"": ""'Sheet Name'!A9:B10"", ""majorDimension"": ""ROWS"", ""values"": [[""0102"", ""0304""], [""0506"", ""0708""]]}]"
+
+$ gam csv data.json gam user user@domain.com update sheetrange name TestSheet json ~~JSON~~
+```
+Update a spreadsheet with JSON data from a file created with _show sheetrange ... formatjson valuerangesonly > data.json_.
+```
+$ more data.json
+[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["0102", "0304"], ["0506", "0708"]]}]
+
+$ gam user user@domain.com update sheetrange name TestSheet json file data.json
 ```
