@@ -7,9 +7,9 @@
 - [Create spreadsheets](#create-spreadsheets)
 - [Update spreadsheets](#update-spreadsheets)
 - [Display information about spreadsheets](#display-information-about-spreadsheets)
-- [Append/update values in a spreadsheet](#appendupdate-values-in-a-spreadsheet)
 - [Clear values in a spreadsheet](#clear-values-in-a-spreadsheet)
 - [Display values in a spreadsheet](#display-values-in-a-spreadsheet)
+- [Append/update values in a spreadsheet](#appendupdate-values-in-a-spreadsheet)
 
 ## API documentation
 * https://developers.google.com/sheets/api/reference/rest/
@@ -171,59 +171,6 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
-## Append/update values in a spreadsheet
-```
-gam <UserTypeEntity> append sheetrange <DriveFileEntity>
-        ((json [charset <Charset>] <SpreadsheetJSONRangeValues>|<SpreadsheetJSONRangeValuesList>) |
-         (json file <FileName> [charset <Charset>]))
-        [overwrite|insertrows]
-        [raw|userentered] [formula|formattedvalue|unformattedvalue] [serialnumber|formattedstring]
-        [includevaluesinresponse [<Boolean>]] [formatjson]
-gam <UserTypeEntity> update sheetrange <DriveFileEntity>
-        ((json [charset <Charset>] <SpreadsheetJSONRangeValues>|<SpreadsheetJSONRangeValuesList>)+
-         (json file <FileName> [charset <Charset>])+)
-        [raw|userentered] [formula|formattedvalue|unformattedvalue] [serialnumber|formattedstring]
-        [includevaluesinresponse [<Boolean>]] [formatjson]
-```
-* `append` - Only one range can be specified.
-* `update` - Multiple ranges can be specified.
-
-The JSON data can be read from a command line argument or a file.
-
-Specify how data is to be appended to the spreadsheet; the default is `insertrows`.
-* `overwrite` - The new data overwrites existing data in the areas it is written.
-* `insertrows` - Rows are inserted for the new data.
-
-Specify how the values in `<SpreadsheetValueList>` are to be parsed; the default is `userentered`.
-* `raw` - The values the user has entered will not be parsed and will be stored as-is.
-* `userentered` - The values will be parsed as if the user typed them into the UI. Numbers will stay as numbers, but strings may be converted to numbers, dates, etc. following the same rules that are applied when entering text into a cell via the Google Sheets UI.
-
-Specify whether the response should include the values of the cells that were appended/updated; the default is false.
-* `includevaluesinresponse [<Boolean>]`
-
-Specify how values should be rendered in the output; the default is `formattedvalue`.
-* `formula` - Values will not be calculated; the reply will include the formulas.
-* `formattedvalue` - Values will be calculated and formatted in the reply according to the cell's formatting.
-* `unformattedvalue` - Values will be calculated, but not formatted in the reply.
-
-Specify how date and time values should be rendered in the output; the default is `formattedstring`.
-* `serialnumber` - Instructs date, time, datetime, and duration fields to be output as doubles in "serial number" format, as popularized by Lotus 1-2-3.
-* `formattedstring` - Instructs date, time, datetime, and duration fields to be output as strings in their given number format (which is dependent on the spreadsheet locale).
-
-With `append` and `update`, the output is formatted for human readability. Use the following option to produce JSON output for program parsing.
-* `formatjson` - Display output in JSON format.
-
-Example json file. The json parser is ok with the values being on separate lines in the file, as long as the syntax is correct.
-Do note that the json file contains information on where the data is to be updated, referenced with both sheet name and range.
-```
-[{"range": "Sheet1!C2:E3", "majorDimension": "ROWS", "values":
-[["0102", "0304", "AB"],
-["0506", "0708", "CD"]]},
-{"range": "Sheet2!B9:C10", "majorDimension": "ROWS", "values":
-[["0910", "1112"],
-["1314", "1516"]]}]
-```
-
 ## Clear values in a spreadsheet
 ```
 gam <UserTypeEntity> clear sheetrange <DriveFileEntity> (range <SpreadsheetRange>)+
@@ -281,22 +228,86 @@ This will make it simpler to capture the sheetrange data, modify it, and update 
 $ gam user testuser@domain.com show sheetrange name TestSheet range 'Sheet1!A1:B2' formatjson 
 Getting all Drive Files/Folders that match query ('me' in owners and name = 'TestSheet') for testuser@domain.com
 Got 1 Drive File/Folder that matched query ('me' in owners and name = 'TestSheet') for testuser@domain.com...
-{"User": "testuser@domain.com", "spreadsheetId": "111-Ca4obeBiojvhWFfMH12lHz71GTwBmJGbL-KnYzzz", "JSON": {"valueRanges": [{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1z", "b1z"], ["a2z", "b2z"]]}]}}
+{"User": "testuser@domain.com", "spreadsheetId": "111-Ca4obeBiojvhWFfMH12lHz71GTwBmJGbL-KnYzzz", "JSON": {"valueRanges": [{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1", "b1"], ["a2", "b2"]]}]}}
 
 $ gam user testuser@domain.com show sheetrange name TestSheet range 'Sheet1!A1:B2' formatjson valuerangesonly
 Getting all Drive Files/Folders that match query ('me' in owners and name = 'TestSheet') for testuser@domain.com
 Got 1 Drive File/Folder that matched query ('me' in owners and name = 'TestSheet') for testuser@domain.com...
-[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1z", "b1z"], ["a2z", "b2z"]]}]
+[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1", "b1"], ["a2", "b2"]]}]
 
 $ gam user testuser@domain.com print sheetrange name "TestSheet" range 'Sheet1!A1:B2' formatjson quotechar "'"
 Getting all Drive Files/Folders that match query ('me' in owners and name = 'TestSheet') for testuser@domain.com
 Got 1 Drive File/Folder that matched query ('me' in owners and name = 'TestSheet') for testuser@domain.com...
 User,spreadsheetId,JSON
-testuser@domain.com,1uK-Ca4obeBiojvhWFfMH12lHz71GTwBmJGbL-KnY2tM,'{"valueRanges": [{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1z", "b1z"], ["a2z", "b2z"]]}]}'
+testuser@domain.com,1uK-Ca4obeBiojvhWFfMH12lHz71GTwBmJGbL-KnY2tM,'{"valueRanges": [{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1", "b1"], ["a2", "b2"]]}]}'
 
 $ gam user testuser@domain.com print sheetrange name "TestSheet" range 'Sheet1!A1:B2' formatjson quotechar "'" valuerangesonly
 Getting all Drive Files/Folders that match query ('me' in owners and name = 'TestSheet') for testuser@domain.com
 Got 1 Drive File/Folder that matched query ('me' in owners and name = 'TestSheet') for testuser@domain.com...
 JSON
-'[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1z", "b1z"], ["a2z", "b2z"]]}]'
+'[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1", "b1"], ["a2", "b2"]]}]'
+```
+
+## Append/update values in a spreadsheet
+```
+gam <UserTypeEntity> append sheetrange <DriveFileEntity>
+        ((json [charset <Charset>] <SpreadsheetJSONRangeValues>|<SpreadsheetJSONRangeValuesList>) |
+         (json file <FileName> [charset <Charset>]))
+        [overwrite|insertrows]
+        [raw|userentered] [formula|formattedvalue|unformattedvalue] [serialnumber|formattedstring]
+        [includevaluesinresponse [<Boolean>]] [formatjson]
+gam <UserTypeEntity> update sheetrange <DriveFileEntity>
+        ((json [charset <Charset>] <SpreadsheetJSONRangeValues>|<SpreadsheetJSONRangeValuesList>)+
+         (json file <FileName> [charset <Charset>])+)
+        [raw|userentered] [formula|formattedvalue|unformattedvalue] [serialnumber|formattedstring]
+        [includevaluesinresponse [<Boolean>]] [formatjson]
+```
+* `append` - Only one range can be specified.
+* `update` - Multiple ranges can be specified.
+
+The JSON data can be read from a command line argument or a file.
+
+Specify how data is to be appended to the spreadsheet; the default is `insertrows`.
+* `overwrite` - The new data overwrites existing data in the areas it is written.
+* `insertrows` - Rows are inserted for the new data.
+
+Specify how the values in `<SpreadsheetValueList>` are to be parsed; the default is `userentered`.
+* `raw` - The values the user has entered will not be parsed and will be stored as-is.
+* `userentered` - The values will be parsed as if the user typed them into the UI. Numbers will stay as numbers, but strings may be converted to numbers, dates, etc. following the same rules that are applied when entering text into a cell via the Google Sheets UI.
+
+Specify whether the response should include the values of the cells that were appended/updated; the default is false.
+* `includevaluesinresponse [<Boolean>]`
+
+Specify how values should be rendered in the output; the default is `formattedvalue`.
+* `formula` - Values will not be calculated; the reply will include the formulas.
+* `formattedvalue` - Values will be calculated and formatted in the reply according to the cell's formatting.
+* `unformattedvalue` - Values will be calculated, but not formatted in the reply.
+
+Specify how date and time values should be rendered in the output; the default is `formattedstring`.
+* `serialnumber` - Instructs date, time, datetime, and duration fields to be output as doubles in "serial number" format, as popularized by Lotus 1-2-3.
+* `formattedstring` - Instructs date, time, datetime, and duration fields to be output as strings in their given number format (which is dependent on the spreadsheet locale).
+
+With `append` and `update`, the output is formatted for human readability. Use the following option to produce JSON output for program parsing.
+* `formatjson` - Display output in JSON format.
+
+### Example
+Update a spreadhseet with JSON data from the command line. All of the data must be on one line.
+```
+$ gam user user@domain.com update  sheetrange name TestSheet json '[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1", "b1"], ["a2", "b2"]]}]'
+```
+Update a spreadsheet with JSON data from a file.
+
+The JSON parser is OK with the values being on separate lines in the file, as long as the syntax is correct.
+Do note that the JSON file contains information on where the data is to be updated, referenced with both sheet name and range.
+```
+$ more data.json
+[{"range": "Sheet1!C2:E3", "majorDimension": "ROWS", "values":
+[["0102", "0304", "AB"],
+["0506", "0708", "CD"]]},
+{"range": "Sheet2!B9:C10", "majorDimension": "ROWS", "values":
+[["0910", "1112"],
+["1314", "1516"]]}]
+
+$ gam user user@domain.com update sheetrange name TestSheet json file data.json
+
 ```
