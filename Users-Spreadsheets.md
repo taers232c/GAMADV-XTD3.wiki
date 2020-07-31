@@ -347,13 +347,13 @@ gam user testuser@domain.com update sheetrange name TestSheet json file SheetDat
 Increment values in a sheet with local data; repeat these steps as required.
 - Get the current sheet data
 ```
-gam redirect csv SheetData.json user testuser@domain.com print sheetrange name TestSheet range "Sheet1!A1:B2" formatjson quotechar "'" valuerangesonly
-more SheetData.json
+gam redirect csv SheetData.csv user testuser@domain.com print sheetrange name TestSheet range "Sheet1!A1:B2" formatjson quotechar "'" valuerangesonly
+more SheetData.csv
 JSON
 [{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["11", "12"], ["21", "22"]]}]
 ```
-- Edit SheetData.json
+- Edit SheetData.csv
 - Update the sheet data
 ```
-gam user testuser@domain.com update sheetrange name TestSheet json file SheetData.json
+gam csv SheetData.csv gam user testuser@domain.com update sheetrange name TestSheet json "~JSON"
 ```
