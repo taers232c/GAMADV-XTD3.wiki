@@ -10,6 +10,8 @@
 - [Clear values in a spreadsheet](#clear-values-in-a-spreadsheet)
 - [Display values in a spreadsheet](#display-values-in-a-spreadsheet)
 - [Append/update values in a spreadsheet](#appendupdate-values-in-a-spreadsheet)
+- [Extended Examples with show sheetrange](#extended-examples-with-show-sheetrange)
+- [Extended Examples with print sheetrange](#extended-examples-with-print-sheetrange)
 
 ## API documentation
 * https://developers.google.com/sheets/api/reference/rest/
@@ -223,29 +225,33 @@ Use the following option to choose another quote character.
 The `valuerangesonly` option used in conjunction with `formatjson` limits the display to just the `valueRanges` data.
 This will make it simpler to capture the sheetrange data, modify it, and update the sheet with the modified data.
 
-### Example
+### Examples
 ```
-$ gam user testuser@domain.com show sheetrange name TestSheet range 'Sheet1!A1:B2' formatjson 
+gam user testuser@domain.com show sheetrange name TestSheet range "Sheet1!A1:B2" formatjson 
 Getting all Drive Files/Folders that match query ('me' in owners and name = 'TestSheet') for testuser@domain.com
 Got 1 Drive File/Folder that matched query ('me' in owners and name = 'TestSheet') for testuser@domain.com...
-{"User": "testuser@domain.com", "spreadsheetId": "111-Ca4obeBiojvhWFfMH12lHz71GTwBmJGbL-KnYzzz", "JSON": {"valueRanges": [{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1", "b1"], ["a2", "b2"]]}]}}
+{"User": "testuser@domain.com", "spreadsheetId": "111-Ca4obeBiojvhWFfMH12lHz71GTwBmJGbL-KnYzzz", "JSON": {"valueRanges": [{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["11", "12"], ["21", "22"]]}]}}
+gam redirect stdout SheetData.json user testuser@domain.com show sheetrange name TestSheet range "Sheet1!A1:B2" formatjson 
 
-$ gam user testuser@domain.com show sheetrange name TestSheet range 'Sheet1!A1:B2' formatjson valuerangesonly
+gam user testuser@domain.com show sheetrange name TestSheet range "Sheet1!A1:B2" formatjson valuerangesonly
 Getting all Drive Files/Folders that match query ('me' in owners and name = 'TestSheet') for testuser@domain.com
 Got 1 Drive File/Folder that matched query ('me' in owners and name = 'TestSheet') for testuser@domain.com...
-[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1", "b1"], ["a2", "b2"]]}]
+[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["11", "12"], ["21", "22"]]}]
+gam redirect stdout SheetData.json user testuser@domain.com show sheetrange name TestSheet range "Sheet1!A1:B2" formatjson valuerangesonly
 
-$ gam user testuser@domain.com print sheetrange name "TestSheet" range 'Sheet1!A1:B2' formatjson quotechar "'"
+gam user testuser@domain.com print sheetrange name "TestSheet" range "Sheet1!A1:B2" formatjson quotechar "'"
 Getting all Drive Files/Folders that match query ('me' in owners and name = 'TestSheet') for testuser@domain.com
 Got 1 Drive File/Folder that matched query ('me' in owners and name = 'TestSheet') for testuser@domain.com...
 User,spreadsheetId,JSON
-testuser@domain.com,1uK-Ca4obeBiojvhWFfMH12lHz71GTwBmJGbL-KnY2tM,'{"valueRanges": [{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1", "b1"], ["a2", "b2"]]}]}'
+testuser@domain.com,1uK-Ca4obeBiojvhWFfMH12lHz71GTwBmJGbL-KnY2tM,'{"valueRanges": [{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["11", "12"], ["21", "22"]]}]}'
+gam redirect csv SheetData.csv user testuser@domain.com print sheetrange name "TestSheet" range "Sheet1!A1:B2" formatjson quotechar "'"
 
-$ gam user testuser@domain.com print sheetrange name "TestSheet" range 'Sheet1!A1:B2' formatjson quotechar "'" valuerangesonly
+gam user testuser@domain.com print sheetrange name "TestSheet" range "Sheet1!A1:B2" formatjson quotechar "'" valuerangesonly
 Getting all Drive Files/Folders that match query ('me' in owners and name = 'TestSheet') for testuser@domain.com
 Got 1 Drive File/Folder that matched query ('me' in owners and name = 'TestSheet') for testuser@domain.com...
 JSON
-'[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1", "b1"], ["a2", "b2"]]}]'
+'[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["11", "12"], ["21", "22"]]}]'
+gam redirect csv SheetData.csv user testuser@domain.com print sheetrange name "TestSheet" range "Sheet1!A1:B2" formatjson quotechar "'" valuerangesonly
 ```
 
 ## Append/update values in a spreadsheet
@@ -290,17 +296,17 @@ Specify how date and time values should be rendered in the output; the default i
 With `append` and `update`, the output is formatted for human readability. Use the following option to produce JSON output for program parsing.
 * `formatjson` - Display output in JSON format.
 
-### Example
+### Examples
 Update a spreadhseet with JSON data from the command line. All of the data must be on one line.
 ```
-$ gam user user@domain.com update sheetrange name TestSheet json '[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1", "b1"], ["a2", "b2"]]}]'
+gam user user@domain.com update sheetrange name TestSheet json '[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["11", "12"], ["21", "22"]]}]'
 ```
 Update a spreadsheet with JSON data from a file.
 
 The JSON parser is OK with the values being on separate lines in the file, as long as the syntax is correct.
 Do note that the JSON file contains information on where the data is to be updated, referenced with both sheet name and range.
 ```
-$ more data.json
+more SheetData.json
 [{"range": "Sheet1!C2:E3", "majorDimension": "ROWS", "values":
 [["0102", "0304", "AB"],
 ["0506", "0708", "CD"]]},
@@ -308,21 +314,46 @@ $ more data.json
 [["0910", "1112"],
 ["1314", "1516"]]}]
 
-$ gam user user@domain.com update sheetrange name TestSheet json file data.json
+gam user user@domain.com update sheetrange name TestSheet json file SheetData.json
+```
 
+## Extended Examples with show sheetrange
+Increment values in a sheet with local data; repeat these steps as required.
+- Get the current sheet data with `show sheetrange`
 ```
-Update a spreadsheet with JSON data from a file created with _print sheetrange ... formatjson valuerangesonly > data.json_.
+gam redirect stdout SheetData.json user testuser@domain.com show sheetrange name TestSheet range "Sheet1!A1:B2" formatjson valuerangesonly
+more SheetData.json
+[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["11", "12"], ["21", "22"]]}]
 ```
-$ more data.json
+- Edit SheetData.json
+- Update the sheet data
+```
+gam user testuser@domain.com update sheetrange name TestSheet json file SheetData.json
+```
+
+Replace values in a sheet with local data.
+- Get the current sheet data; perform this step once.
+```
+gam redirect stdout SheetData.json user testuser@domain.com show sheetrange name TestSheet range "Sheet1!A1:B2" formatjson valuerangesonly
+```
+Replace values in a sheet with local data; repeat these steps as required.
+- Edit SheetData.json
+- Update the sheet data
+```
+gam user testuser@domain.com update sheetrange name TestSheet json file SheetData.json
+```
+
+## Extended Examples with print sheetrange
+Increment values in a sheet with local data; repeat these steps as required.
+- Get the current sheet data
+```
+gam redirect csv SheetData.json user testuser@domain.com print sheetrange name TestSheet range "Sheet1!A1:B2" formatjson quotechar "'" valuerangesonly
+more SheetData.json
 JSON
-"[{""range"": ""'Sheet Name'!A9:B10"", ""majorDimension"": ""ROWS"", ""values"": [[""a1"", ""b1""], [""a2"", ""b2""]]}]"
-
-$ gam csv data.json gam user user@domain.com update sheetrange name TestSheet json ~~JSON~~
+[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["11", "12"], ["21", "22"]]}]
 ```
-Update a spreadsheet with JSON data from a file created with _show sheetrange ... formatjson valuerangesonly > data.json_.
+- Edit SheetData.json
+- Update the sheet data
 ```
-$ more data.json
-[{"range": "Sheet1!A1:B2", "majorDimension": "ROWS", "values": [["a1", "b1"], ["a2", "b2"]]}]
-
-$ gam user user@domain.com update sheetrange name TestSheet json file data.json
+gam user testuser@domain.com update sheetrange name TestSheet json file SheetData.json
 ```
