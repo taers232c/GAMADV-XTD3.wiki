@@ -121,14 +121,14 @@
 <AttendeeStatus> ::= accepted|declined|needsaction|tentative
 
 <EventSelectProperty> ::=
-        (endtime|timemax <Time>)|
+        (after|starttime|timemin <Time>)|
+        (before|endtime|timemax <Time>)|
         (query <QueryCalendar>)|
         (privateextendedproperty <String>)|
         (sharedextendedproperty <String>)|
         showdeletedevents|
         showhiddeninvitations|
         singleevents|
-        (starttime|timemin <Time>)|
         (updatedmin <Time>)
 
 <EventMatchProperty> ::=
@@ -262,14 +262,14 @@ If none of the following options are selected, all events are selected.
 * `<EventSelectProperty>* <EventMatchProperty>*` - Properties used to select events
 
 The Google Calendar API processes `<EventSelectProperty>*`; you may specify none or multiple properties.
-* `endtime|timemax <Time>` - Upper bound (exclusive) for an event's start time to filter by. If timeMin is set, timeMax must be greater than timeMin.
+* `after|starttime|timemin <Time>` - Lower bound (inclusive) for an event's end time to filter by. If timeMax is set, timeMin must be smaller than timeMax.
+* `before|endtime|timemax <Time>` - Upper bound (exclusive) for an event's start time to filter by. If timeMin is set, timeMax must be greater than timeMin.
 * `query <QueryCalendar>` - Free text search terms to find events that match these terms in any field, except for extended properties
 * `privateextendedproperty <String>` - A required private property; `<String>` must be of the form `propertyName=value`
 * `sharedextendedproperty <String>` - A required shared property; `<String>` must be of the form `propertyName=value`
 * `showdeletedevents` - Whether to include deleted events (with status equals "cancelled") in the result
 * `showhiddeninvitations` - Whether to include hidden invitations in the result
 * `singleevents` - Whether to expand recurring events into instances and only return single one-off events and instances of recurring events, but not the underlying recurring events themselves
-* `starttime|timemin <Time>` - Lower bound (inclusive) for an event's end time to filter by. If timeMax is set, timeMin must be smaller than timeMax.
 * `updatedmin <Time>` - Lower bound for an event's last modification time (as a RFC3339 timestamp) to filter by. When specified, entries deleted since this time will always be included regardless of showdeletedevents
 
 GAM processes `<EventMatchProperty>*`; you may specify none or multiple properties.
