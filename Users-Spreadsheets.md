@@ -65,10 +65,11 @@
         sheets|
         spreadcheetid|
         spreadcheeturl
-<SpreadsheetFieldList> ::= [<SpreadsheetField>(,<SpreadsheetField>)*]
+<SpreadsheetFieldList> ::= "<SpreadsheetField>(,<SpreadsheetField>)*"
 <SpreadsheetRange> ::= <String>
+<SpreadsheetRangeList> ::= "'<SpreadsheetRange>'(,'<SpreadsheetRange>')*"
 <SpreadsheetValue> ::= "<String>"|<Number>|true|false
-<SpreadsheetValueList> ::= [<SpreadsheetValue>(,<SpreadsheetValue>)*]
+<SpreadsheetValueList> ::= "<SpreadsheetValue>(,<SpreadsheetValue>)*"
 <SpreadsheetJSONRangeValues> ::=
         '{"range": <SpreadsheetRange>, "values": [<SpreadsheetValueList>(,<SpreadsheetValueList>)*],
           "majorDimension": "ROWS|COLUMNS"}'
@@ -157,14 +158,18 @@ The output is formatted for human readability. Use the following option to produ
 ## Display information about spreadsheets
 ```
 gam <UserTypeEntity> info|show sheet <DriveFileEntity>
-        [fields <SpreadsheetFieldList>] (range <SpreadsheetRange>)* [includegriddata [<Boolean>]]
+        [fields <SpreadsheetFieldList>]
+        (range <SpreadsheetRange>)* (rangelist <SpreadsheetRangeList>)*
+        [includegriddata [<Boolean>]]
         [formatjson]
 ```
 The output is formatted for human readability. Use the following option to produce JSON output for program parsing.
 * `formatjson` - Display output in JSON format.
 ```
 gam <UserTypeEntity> print sheet <DriveFileEntity> [todrive <ToDriveAttribute>*]
-        [fields <SpreadsheetFieldList>] (range <SpreadsheetRange>)* [includegriddata [<Boolean>]]
+        [fields <SpreadsheetFieldList>]
+        (range <SpreadsheetRange>)* (rangelist <SpreadsheetRangeList>)*
+        [includegriddata [<Boolean>]]
         [formatjson [quotechar <Character>]]
 ```
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
@@ -175,7 +180,8 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 
 ## Clear values in a spreadsheet
 ```
-gam <UserTypeEntity> clear sheetrange <DriveFileEntity> (range <SpreadsheetRange>)+
+gam <UserTypeEntity> clear sheetrange <DriveFileEntity>
+        (range <SpreadsheetRange>)+ (rangelist <SpreadsheetRangeList>)*
         [formatjson]
 ```
 Multiple ranges can be specified.
@@ -190,12 +196,12 @@ gam user testuser@domain.com clear sheetranges drivefilename TestSheet range A4:
 ## Display values in a spreadsheet
 ```
 gam <UserTypeEntity> print sheetrange <DriveFileEntity> [todrive <ToDriveAttribute>*]
-        (range <SpreadsheetRange>)+ 
+        (range <SpreadsheetRange>)* (rangelist <SpreadsheetRangeList>)*
         [rows|columns] [formula|formattedvalue|unformattedvalue]
         [serialnumber|formattedstring]
         [formatjson [quotechar <Character>] [valuerangesonly [<Boolean>]]]
 gam <UserTypeEntity> show sheetrange <DriveFileEntity>
-        (range <SpreadsheetRange>)+
+        (range <SpreadsheetRange>)* (rangelist <SpreadsheetRangeList>)*
         [rows|columns] [formula|formattedvalue|unformattedvalue]
         [serialnumber|formattedstring]
         [formatjson [valuerangesonly [<Boolean>]]]

@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.08.09
+
+Added option `rangelist <SpreadsheetRangeList>` to gam <UserTypeEntity> clear|info|print|show sheetrange`.
+This allows specifying multiple ranges with a single argument.
+
 ### 5.08.08
 
 Added option `valuerangesonly` to `gam <UserTypeEntity> print|show sheetrange` which, in
