@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.08.10
+
+Fixed bug in `gam calendars <CalendarEntity> <Command> event` commands where service account access was not used
+when `<CalendarEntity>` specified a user's primary calendar.
+*  `<Command>=add` - The event creator would be the administrator rather than the user
+*  `<Command>=update` - Some fields in the event were not updated, e.g., reminder
+
 ### 5.08.09
 
 Added option `rangelist <SpreadsheetRangeList>` to gam <UserTypeEntity> clear|info|print|show sheetrange`.
