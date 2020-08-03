@@ -6,9 +6,6 @@
 - [Calendar selection](#calendar-selection)
 - [Display calendar UI settings](#display-calendar-ui-settings)
 - [Manage calendars](#manage-calendars)
-  - [Create and remove calendars](#create-and-remove-calendars)
-  - [Display calendar settings](#display-calendar-settings)
-  - [Modify calendar settings](#modify-calendar-settings)
 - [Manage calendar lists](#manage-calendar-lists)
 - [Display calendar lists](#display-calendar-lists)
 
@@ -136,20 +133,20 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
 ## Manage calendars
-## Create and remove calendars
+### Create and remove calendars
 ```
 gam <UserTypeEntity> create calendar <CalendarSettings>
 gam <UserTypeEntity> remove calendars <UserCalendarEntity>
 ```
 
-## Display calendar settings
+### Display calendar settings
 ```
 gam <UserTypeEntity> info calendars <UserCalendarEntity> [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 
-## Modify calendar settings
+### Modify calendar settings
 ```
 gam <UserTypeEntity> modify calendars <UserCalendarEntity> <CalendarSettings>
 ```
