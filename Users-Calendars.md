@@ -6,6 +6,9 @@
 - [Calendar selection](#calendar-selection)
 - [Display calendar UI settings](#display-calendar-ui-settings)
 - [Manage calendars](#manage-calendars)
+  - [Create and remove calendars](#create-and-remove-calendars)
+  - [Display calendar settings](#display-calendar-settings)
+  - [Modify calendar settings](#modify-calendar-settings)
 - [Manage calendar lists](#manage-calendar-lists)
 - [Display calendar lists](#display-calendar-lists)
 

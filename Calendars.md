@@ -24,7 +24,7 @@
         (timezone <TimeZone>)
 ```
 ## Manage calendar settings
-## Display calendar settings
+### Display calendar settings
 ```
 gam calendar <CalendarEntity> show settings [formatjson]
 ```
@@ -39,7 +39,7 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
-## Modify calendar settings
+### Modify calendar settings
 ```
 gam calendar <CalendarEntity> modify <CalendarSettings>+
 ```
