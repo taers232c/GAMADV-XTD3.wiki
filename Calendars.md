@@ -1,8 +1,9 @@
 # Calendars
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
-- [Display basic calendar settings](#display-basic-calendar-settings)
-- [Modify basic calendar settings](#modify-basic-calendar-settings)
+- [Manage calendar settings](#manage-calendar-settings)
+  - [Display calendar settings](#display-calendar-settings)
+  - [Modify calendar settings](#modify-calendar-settings)
 
 ## API documentation
 * https://developers.google.com/google-apps/calendar/v3/reference/calendars
@@ -22,7 +23,8 @@
         (summary <String>)|
         (timezone <TimeZone>)
 ```
-## Display basic calendar settings
+## Manage calendar settings
+## Display calendar settings
 ```
 gam calendar <CalendarEntity> show settings [formatjson]
 ```
@@ -37,7 +39,7 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
-## Modify basic calendar settings
+## Modify calendar settings
 ```
 gam calendar <CalendarEntity> modify <CalendarSettings>+
 ```

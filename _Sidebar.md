@@ -81,7 +81,6 @@ Service Account Access
 * [Users - Application Specific Passwords](Users-Application-Specific-Passwords)
 * [Users - Backup Verification Codes](Users-Backup-Verification-Codes)
 * [Users - Calendars](Users-Calendars)
-* [Users - Calendars - List](Users-Calendars-List)
 * [Users - Calendars - Access](Users-Calendars-Access)
 * [Users - Calendars - Events](Users-Calendars-Events)
 * [Users - Calendars - Transfer](Users-Calendars-Transfer)

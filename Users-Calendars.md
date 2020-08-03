@@ -2,9 +2,14 @@
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
+- [Calendar colors](#calendar-colors)
 - [Calendar selection](#calendar-selection)
-- [Display basic calendar settings](#display-basic-calendar-settings)
+- [Display calendar UI settings](#display-calendar-ui-settings)
 - [Manage calendars](#manage-calendars)
+  - [Create and remove calendars](#create-and-remove-calendars)
+  - [Display calendar settings](#display-calendar-settings)
+  - [Modify calendar settings](#modify-calendar-settings)
+- [Manage calendar lists](#manage-calendar-lists)
 - [Display calendar lists](#display-calendar-lists)
 
 ## API documentation
@@ -36,6 +41,19 @@
         showdeleted|
         showhidden
 
+<UserCalendarAddEntity> ::=
+        <EmailAddress>|
+        <UniqueUD>|
+        (courses <CourseIDList>)|
+        ((courses_with_teacher <UserItem>)|my_courses_as_teacher
+          [coursestates <CourseStateList>])|
+        ((courses_with_student <UserItem>)|my_courses_as_student
+          [coursestates <CourseStateList>])|
+        (resource <ResourceID>)|
+        (resources <ResourceIDList>)|
+        ((calendars <CalendarList>) | <FileSelector> | <CSVFileSelector> |
+                                      <CSVkmdSelector> | <CSVDataSelector>)
+
 <UserCalendarEntity> ::=
         allcalendars|
         primary|
@@ -52,16 +70,43 @@
                                       <CSVkmdSelector> | <CSVDataSelector>)|
         <CalendarSelectProperty>*
 
+<CalendarColorIndex> ::= <Number in range 1-24>
+<CalendarColorName> ::=
+        amethyst|avocado|banana|basil|birch|blueberry|
+        cherryblossom|citron|cobalt|cocoa|eucalyptus|flamingo|
+        grape|graphite|lavender|mango|peacock|pistachio|
+        pumpkin|radicchio|sage|tangerine|tomato|wisteria|
+
+<CalendarAttribute> ::=
+        (backgroundcolor <ColorValue>)|
+        (colorindex|colorid <CalendarColorIndex>)|
+        (foregroundcolor <ColorValue>)|
+        (hidden <Boolean>)|
+        (notification clear|(email eventcreation|eventchange|eventcancellation|
+                                       eventresponse|agenda))|
+        (reminder clear|(email|popup <Number>)|(<Number> email|popup))|
+        (selected <Boolean>)|
+        (summary <String>)
+
 <CalendarSettings> ::=
         (description <String>)|
         (location <String>)|
         (summary <String>)|
         (timezone <TimeZone>)
 ```
+## Calendar colors
+The calendar color grid presented in calendar.google.com and `<CalendarColorIndex>` are related like this:
+```
+21:radicchio 4:tangerine 11:citron 8:basil 16:blueberry 23:grape
+22:cherryblossom 5:pumpkin 10:avacado 7:eucalyptus 17:lavender 1:cocoa
+3:tomato 6:mango 9:pistachio 14:peacock 18:wisteria 19:graphite
+2:flamingo 12:banana 13:sage 15:cobalt 24:amethyst 20:birch
+```
+
 ## Calendar selection
 
 * `allcalendars` - All calendars in a user's calendar list
-* `primary` - The user's primary calenda2
+* `primary` - The user's primary calendar
 * `<EmailAddress>` - The address of a calendar in a user's calendar list
 * `<UniqueID>` - The uniqueid of a calendar in a user's calendar list
 * `courses <CourseIDList>`- The calendars associated with a list of courses
@@ -75,7 +120,7 @@
 * `calendars (<CalendarList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>)` - A collection of calendars: [Collections of Items](Collections-of-Items)
 * `<CalendarSelectProperty>+` - The calendars in a user's calendar list with the specified properites
 
-## Display basic calendar settings
+## Display calendar UI settings
 ```
 gam <UserTypeEntity> show calsettings [formatjson]
 ```
@@ -91,14 +136,41 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
 ## Manage calendars
+## Create and remove calendars
 ```
 gam <UserTypeEntity> create calendar <CalendarSettings>
-gam <UserTypeEntity> modify calendars <UserCalendarEntity> <CalendarSettings>
 gam <UserTypeEntity> remove calendars <UserCalendarEntity>
+```
+
+## Display calendar settings
+```
 gam <UserTypeEntity> info calendars <UserCalendarEntity> [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
+
+## Modify calendar settings
+```
+gam <UserTypeEntity> modify calendars <UserCalendarEntity> <CalendarSettings>
+```
+
+## Manage calendar lists
+These commands manage a user's list of calendars.
+```
+gam <UserTypeEntity> add calendars <UserCalendarAddEntity> <CalendarAttribute>*
+gam <UserTypeEntity> update calendars <UserCalendarEntity> <CalendarAttribute>+
+gam <UserTypeEntity> delete calendars <UserCalendarEntity>
+```
+
+### Examples
+A student accidentally removed his course calendars and needs them back.
+```
+gam user student@domain.com add calendars my_courses_as_student
+```
+An advisor wants to monitor the course calendars for a student.
+```
+gam user advisor@domain.com add calendars courses_with_student student@domain.com
+```
 
 ## Display calendar lists
 ### Display as an indented list of keys and values.
