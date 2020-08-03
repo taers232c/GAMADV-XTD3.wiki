@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.08.11
+
+Handle `ERROR: 403: requiredAccessLevel - You need to have owner access to this calendar.` in
+`gam <UserTypeEntity> modify|remove calendars`.
+
 ### 5.08.10
 
 Fixed bug in `gam calendars <CalendarEntity> <Command> event` commands where service account access was not used
