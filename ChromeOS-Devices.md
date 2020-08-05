@@ -353,7 +353,12 @@ Use these options to select CrOS devices; if none are chosen, all CrOS devices i
 
 Use the `querytime<String> <Time>` option to allow times, usually relative, to be substituted into the `query <QueryCrOS>` and `queries <QueryCrOSList>` options.
 The `querytime<String> <Time>` value replaces the string `#querytime<String>#` in any queries.
-The characters following `filtertime` can be any combination of lowercase letters and numbers.
+The characters following `querytime` can be any combination of lowercase letters and numbers.
+
+For example, query for CrOS devices last synced more than a year ago:
+```
+querytime1year -1y query "sync:..#querytime1year#"
+```
 
 - `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
 
