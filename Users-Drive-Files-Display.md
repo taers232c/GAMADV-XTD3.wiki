@@ -396,16 +396,21 @@ Select a subset of files by query.
 
 This option is not available for `print|show filetree`.
 ```
-((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>) (querytime.* <Time>)*
+((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>) (querytime<String> <Time>)*
 ```
 * `query "xxx"` - " and xxx" is appended to the current query; you can repeat the query argument to build up a longer query.
 * `fullquery "xxx"` - The query is set to "xxx" eliminating the initial "'me' in owners".
 * `<DriveFileQueryShortcut>` - Predefined queries
 
-Use the `querytime.* <Time>` option to allow times, usually relative, to be substituted into the `query <QueryDriveFile>` option.
-The `querytime.* <Time>` value replaces the string `#querytime.*#` in any queries.
+Use the `querytime<String> <Time>` option to allow times, usually relative, to be substituted into the `query <QueryDriveFile>` option.
+The `querytime<String> <Time>` value replaces the string `#querytime<String>#` in any queries.
 The characters following `querytime` can be any combination of lowercase letters and numbers. This is most useful in scripts
 where you can specify a relative date without having to change the script.
+
+For example, query for files last modified mre than 5 years ago:
+```
+querytime5years -5y query "modifiedTime<'#querytime5years#'"
+```
 
 ## File selection by corpora
 Select files by corpora.
@@ -469,7 +474,7 @@ Print or show file counts by MIME type and/or file name.
 ```
 gam <UserTypeEntity> print filecounts [todrive <ToDriveAttribute>*]
         [((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>)
-            (querytime.* <Time>)*]
+            (querytime<String> <Time>)*]
         [corpora <CorporaAttribute>]
         [select <TeamDriveEntity>]
         [anyowner|(showownedby any|me|others)]
@@ -480,7 +485,7 @@ gam <UserTypeEntity> print filecounts [todrive <ToDriveAttribute>*]
         [summary none|only|plus]
 gam <UserTypeEntity> show filecounts
         [((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>)
-            (querytime.* <Time>)*]
+            (querytime<String> <Time>)*]
         [corpora <CorporaAttribute>]
         [select <TeamDriveEntity>]
         [anyowner|(showownedby any|me|others)]
@@ -585,7 +590,7 @@ Display a list of file/folder details in CSV format.
 ```
 gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         [((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>)
-            (querytime.* <Time>)*]
+            (querytime<String> <Time>)*]
         [choose <DriveFileNameEntity>|<DriveFileEntityShortcut>]
         [corpora <CorporaAttribute>]
         [select <DriveFileEntity> [selectsubquery <QueryDriveFile>]

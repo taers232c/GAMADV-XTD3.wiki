@@ -247,7 +247,7 @@ gam <CrOSTypeEntity> print cros
 ```
 gam print cros [todrive <ToDriveAttribute>*]
         [(query <QueryCrOS>)|(queries <QueryCrOSList>)] [limittoou <OrgUnitItem>]
-        (querytime.* <Time>)*
+        (querytime<String> <Time>)*
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [nolists|(<CrOSListFieldName>* [onerow]) [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
@@ -260,9 +260,14 @@ Use these options to select CrOS devices; if none are chosen, all CrOS devices i
 - `(query <QueryCrOS>)|(queries <QueryCrOSList>)` - Limit CrOS devices to those that match a query
 - `limittoou <OrgUnitItem>` - Limit CrOS devices to those directly in the OU `<OrgUnitItem>`
 
-Use the `querytime.* <Time>` option to allow times, usually relative, to be substituted into the `query <QueryCrOS>` and `queries <QueryCrOSList>` options.
-The `querytime.* <Time>` value replaces the string `#querytime.*#` in any queries.
+Use the `querytime<String> <Time>` option to allow times, usually relative, to be substituted into the `query <QueryCrOS>` and `queries <QueryCrOSList>` options.
+The `querytime<String> <Time>` value replaces the string `#querytime<String>#` in any queries.
 The characters following `querytime` can be any combination of lowercase letters and numbers.
+
+For example, query for CrOS devices last synced more than a year ago:
+```
+querytime1year -1y query "sync:..#querytime1year#"
+```
 
 - `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
 
@@ -334,7 +339,7 @@ gam print cros query "sync:#querytime1#..#querytime2#" querytime1 -45d querytime
 ```
 gam print crosactivity [todrive <ToDriveAttribute>*]
         [(query <QueryCrOS>)|(queries <QueryCrOSList>)] [limittoou <OrgUnitItem>]
-        (querytime.* <Time>)*
+        (querytime<String> <Time>)*
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [recentusers] [timeranges] [both] [devicefiles] [all]
         [listlimit <Number>] [start <Date>] [end <Date>] [timerangeorder ascending|descending]
@@ -346,8 +351,8 @@ Use these options to select CrOS devices; if none are chosen, all CrOS devices i
 - `(query <QueryCrOS>)|(queries <QueryCrOSList>)` - Limit CrOS devices to those that match a query
 - `limittoou <OrgUnitItem>` - Limit CrOS devices to those directly in the OU `<OrgUnitItem>`
 
-Use the `querytime.* <Time>` option to allow times, usually relative, to be substituted into the `query <QueryCrOS>` and `queries <QueryCrOSList>` options.
-The `querytime.* <Time>` value replaces the string `#querytime.*#` in any queries.
+Use the `querytime<String> <Time>` option to allow times, usually relative, to be substituted into the `query <QueryCrOS>` and `queries <QueryCrOSList>` options.
+The `querytime<String> <Time>` value replaces the string `#querytime<String>#` in any queries.
 The characters following `filtertime` can be any combination of lowercase letters and numbers.
 
 - `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
