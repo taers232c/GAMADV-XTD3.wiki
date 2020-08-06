@@ -6,6 +6,7 @@
 - [Display calendar access](#display-calendar-access)
 - [Old format commands](#old-format-commands)
 
+## Notes
 These commands use Client access for all commands except those that reference user's primary calendars
 where Service Account access is used. When using Client access on user's secondary calendars, some operations are restricted.
 In general, you should use the following commands to manage user's calendars access.
