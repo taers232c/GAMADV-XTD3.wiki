@@ -1,9 +1,17 @@
 # Calendars - Access
+- [Notes](#Notes)
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
 - [Manage calendar access](#manage-calendar-access)
 - [Display calendar access](#display-calendar-access)
 - [Old format commands](#old-format-commands)
+
+These commands use Client access for all commands except those that reference user's primary calendars
+where Service Account access is used. When using Client access on user's secondary calendars, some operations are restricted.
+In general, you should use the following commands to manage user's calendars access.
+* [Users - Calendars - Access](Users-Calendars-Access)
+
+Client access works when accessing Resource calendars.
 
 ## API documentation
 * https://developers.google.com/calendar/v3/reference/acl

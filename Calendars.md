@@ -1,9 +1,18 @@
 # Calendars
+- [Notes](#Notes)
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
 - [Manage calendar settings](#manage-calendar-settings)
   - [Display calendar settings](#display-calendar-settings)
   - [Modify calendar settings](#modify-calendar-settings)
+
+## Notes
+These commands use Client access for all commands except those that reference user's primary calendars
+where Service Account access is used. When using Client access on user's secondary calendars, some operations are restricted.
+In general, you should use the following commands to manage user's calendars.
+* [Users - Calendars](Users-Calendars)
+
+Client access works when accessing Resource calendars.
 
 ## API documentation
 * https://developers.google.com/google-apps/calendar/v3/reference/calendars
