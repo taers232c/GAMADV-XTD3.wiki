@@ -192,6 +192,7 @@
         drivename|
         editable|
         explicitlytrashed|
+        exportlinks|
         fileextension|
         filesize|
         foldercolorrgb|
