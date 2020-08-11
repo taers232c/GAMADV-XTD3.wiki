@@ -3,7 +3,7 @@
 - [Introduction](#introduction)
 - [Select file by ID](#select-file-by-id)
 - [Select files by their characteristics](#select-files-by-their-characteristics)
-  - [Select with Drive File API query[(#select-with-drive-file-api-query)
+  - [Select with Drive File API query](#select-with-drive-file-api-query)
   - [Select file by name](#select-file-by-name)
   - [Select file ownership](#select-file-ownership)
   - [Select MIME type](#select-MIME-type)
