@@ -335,6 +335,7 @@ By default, no members, managers or owners in the group are displayed; these opt
 
 The `includederivedmembership` option causes the API to expand type GROUP and type CUSTOMER
 members to display their constituent members while still displaying the original member.
+The API produces inconsistent results, use with caution.
 
 By default, when displaying members from a group, all members, whether suspended or not, are included.
 * `notsuspended` - Display only non-suspended members

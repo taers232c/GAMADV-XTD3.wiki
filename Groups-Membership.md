@@ -414,6 +414,7 @@ Displaying membership of multiple groups or recursive expansion may result in mu
 
 The `includederivedmembership` option is an alternative to `recursive`; it causes the API to expand type GROUP and type CUSTOMER
 members to display their constituent members while still displaying the original member.
+The API produces inconsistent results, use with caution.
 
 The options `recursive noduplicates` and `includederivedmembership types user noduplicates` return the same list of users.
 The `includederivedmembership` option makes less API calls but doesn't show level and subgroup information.
