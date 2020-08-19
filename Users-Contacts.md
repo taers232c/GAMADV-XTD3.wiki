@@ -42,17 +42,17 @@
 <ContactIDList> ::= "<ContactID>(,<ContactID>)*"
 <ContactEntity> ::=
         <ContactIDList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
-<UserContactSelection> ::=
-        [query <QueryContact>]
-        [(selectcontactgroup <ContactGroupItem>)|selectothercontacts]
-        [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
-        [updated_min <Date>]
 <ContactGroupID> ::= id:<String>
 <ContactGroupName> ::= <String>
 <ContactGroupItem> ::= <ContactGroupID>|<ContactGroupName>
 <ContactGroupList> ::= "<ContactGroupItem>(,<ContactGroupItem>)*"
 <ContactGroupEntity> ::=
         <ContactGroupList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
+<UserContactSelection> ::=
+        [query <QueryContact>]
+        [(selectcontactgroup <ContactGroupItem>)|selectothercontacts]
+        [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
+        [updated_min <Date>]
 ```
 ```
 <ContactBasicAttribute> ::=
