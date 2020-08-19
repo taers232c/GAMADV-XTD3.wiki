@@ -209,6 +209,12 @@ You specify contacts by ID or by selection qualifiers.
 <ContactIDList> ::= "<ContactID>(,<ContactID>)*"
 <ContactEntity> ::=
         <ContactIDList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
+<ContactGroupID> ::= id:<String>
+<ContactGroupName> ::= <String>
+<ContactGroupItem> ::= <ContactGroupID>|<ContactGroupName>
+<ContactGroupList> ::= "<ContactGroupItem>(,<ContactGroupItem>)*"
+<ContactGroupEntity> ::=
+        <ContactGroupList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <UserContactSelection> ::=
         [query <QueryContact>]
         [(selectcontactgroup <ContactGroupItem>)|selectothercontacts]
