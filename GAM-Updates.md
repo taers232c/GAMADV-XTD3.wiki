@@ -7,6 +7,15 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.08.18
+
+Updated `gam [<UserTypeEntity>] print drivefileacls <DriveFileEntity>` to display output
+even if `<DriveFileEntity>` doesn't have any ACLs.
+```
+Owner,id,permissions
+user@domain.com,abcyKMQf_RK8iUk9xyz,0
+```
+
 ### 5.08.17
 
 Improved error handling in `gam create vaultexport matter <MatterItem>` of `quotaExceeded - Exceeded running export limit of 20 concurrent exports.`.
