@@ -7,6 +7,14 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.08.19
+
+Fixed bug in `gam update user <UserItem> createifnotfound` that gave the following error even though
+all of the required fields were specified.
+```
+Update Failed: Unable to create not found user, some required field (givenName, familyName, password/notfoundpassword) not present
+```
+
 ### 5.08.18
 
 Updated `gam [<UserTypeEntity>] print drivefileacls <DriveFileEntity>` to display output
