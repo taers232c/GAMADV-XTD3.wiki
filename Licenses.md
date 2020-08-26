@@ -31,7 +31,10 @@
         gsefe|e4e|gsuiteenterpriseeducation|1010310002|
         gsefes|e4es|gsuiteenterpriseeducationstudent|1010310003|
         gsbau|businessarchived|gsuitebusinessarchived|1010340002|
-	gseau|enterprisearchived|gsuiteenterprisearchived|1010340001|
+        gseau|enterprisearchived|gsuiteenterprisearchived|1010340001|
+        gvstarter|voicestarter|googlevoicestarter|1010330003|
+        gvstandard|voicestandard|googlevoicestandard|1010330004|
+        gvpremier|voicepremier|googlevoicepremier|1010330002|
         chrome|cdm|googlechromedevicemanagement|Google-Chrome-Device-Management|
         coordinate|googlecoordinate|Google-Coordinate|
         gsuiteessentials|essentials|d4e|driveenterprise|drive4enterprise|1010060001|

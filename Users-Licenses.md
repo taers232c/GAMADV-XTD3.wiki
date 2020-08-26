@@ -48,7 +48,7 @@
         drive8tb|8tb|googledrivestorage8tb|Google-Drive-storage-8TB|
         drive16tb|16tb|googledrivestorage16tb|Google-Drive-storage-16TB|
         vault|googlevault|Google-Vault|
-        vfe|googlevaultformeremployee|Google-Vault-Former-Employee|
+        vfe|googlevaultformeremployee|Google-Vault-Former-Employee
 <SKUIDList> ="<SKUID>(,<SKUID>)*"
 ```
 ## Manage user licenses
