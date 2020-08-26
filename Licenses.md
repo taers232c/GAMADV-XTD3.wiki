@@ -30,11 +30,11 @@
         gae|gse|enterprise|gsuiteenterprise|1010020020|
         gsefe|e4e|gsuiteenterpriseeducation|1010310002|
         gsefes|e4es|gsuiteenterpriseeducationstudent|1010310003|
-        gsbau|businessarchived|gsuitebusinessarchived|
-	gseau|enterprisearchived|gsuiteenterprisearchived|
+        gsbau|businessarchived|gsuitebusinessarchived|1010340002|
+	gseau|enterprisearchived|gsuiteenterprisearchived|1010340001|
         chrome|cdm|googlechromedevicemanagement|Google-Chrome-Device-Management|
         coordinate|googlecoordinate|Google-Coordinate|
-        gsuiteessentials|essentials|d4e|driveenterprise|drive4enterprise|
+        gsuiteessentials|essentials|d4e|driveenterprise|drive4enterprise|1010060001|
         drive20gb|20gb|googledrivestorage20gb|Google-Drive-storage-20GB|
         drive50gb|50gb|googledrivestorage50gb|Google-Drive-storage-50GB|
         drive200gb|200gb|googledrivestorage200gb|Google-Drive-storage-200GB|
