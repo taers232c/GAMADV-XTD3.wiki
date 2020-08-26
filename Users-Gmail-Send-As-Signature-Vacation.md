@@ -53,6 +53,10 @@ gam <UserTypeEntity> delete sendas <EmailAddressEntity>
 You can allow users to send mail through an external SMTP server when configuring a sendas address hosted outside your email domains. You must enable
 this capability in Admin Console/Apps/G Suite/Gmail/Advanced settings/End User Access/Allow per-user outbound gateways.
 
+Example:
+Paul shall send emails from the marketing email address with the name Paul from Example" and replies shall go back to them.  
+``` gam user paul add sendas marketing@example.com  "Paul from Example" replyto paul```
+
 ## Display sendas
 ```
 gam <UserTypeEntity> info sendas <EmailAddressEntity> [compact|format|html]
