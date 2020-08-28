@@ -277,7 +277,7 @@ Option `ignorenullpassword` causes GAM to ignore options like `password ""` or `
 CSV entry `password` is null; it must appear in the command before any null passwords.
 If `ignorenullpassword` and a null password are entered, the user will be assigned a random password.
 
-See [Password Notification](#password-notofication)
+See [Password Notification](#password-notification)
 ```
 gam create user user@domain.com firtsname "First" lastname "Last" password "newpassword" notify user@home.com
 ```
@@ -364,7 +364,7 @@ Option `ignorenullpassword` causes GAM to ignore options like `password ""` or `
 CSV entry `password` is null; it must appear in the command before any null passwords.
 This option would typically be used when processing CSV files where only selected user's passwords are being updated.
 
-See [Password Notification](#password-notofication)
+See [Password Notification](#password-notification)
 ```
 gam update user user@domain.com password "newpassword" notify user@home.com
 ```
