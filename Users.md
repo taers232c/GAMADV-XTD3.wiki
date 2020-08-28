@@ -279,7 +279,7 @@ If `ignorenullpassword` and a null password are entered, the user will be assign
 
 See [Password Notification](#password-notofication)
 ```
-gam create user user@domain.com firtsname "First" lastname "Last" password "newpassword' notify user@home.com
+gam create user user@domain.com firtsname "First" lastname "Last" password "newpassword" notify user@home.com
 ```
 
 ## Update a user
@@ -366,7 +366,7 @@ This option would typically be used when processing CSV files where only selecte
 
 See [Password Notification](#password-notofication)
 ```
-gam update user user@domain.com password "newpassword' notify user@home.com
+gam update user user@domain.com password "newpassword" notify user@home.com
 ```
 ## Update a user's primary email address
 You can simply update a user's primary email address with the `primaryemail` option.
@@ -590,11 +590,11 @@ gam <UserTypeEntity> print users [todrive <ToDriveAttribute>*]
 By default, Gam gets no group membership information for each user. The `groups` and `groupsincolumns`
 will group membership information; an additional API call per user is required
 
-With `groups', there will be two columns displayed: `GroupsCount` and `Groups`.
+With `groups`, there will be two columns displayed: `GroupsCount` and `Groups`.
 * `GroupsCount` - The number of groups to which the user belongs
 * `Groups` - A list of group email addresses
 
-With `groupsincolumns', there will be multiple columns displayed: `Groups` and `Groups.<Number>`.
+With `groupsincolumns` there will be multiple columns displayed: `Groups` and `Groups.<Number>`.
 * `Groups` - The number of groups to which the user belongs
 * `Groups.<Number>` - A single group enail address
 
@@ -614,7 +614,7 @@ By default, Gam displays only the primary email address for each user.
 * `schemas|custom all` - Get custom schema information for all schemas.
 * `schemas|custom <SchemaNameList>` - Get custom schema information for a selected list of schemas.
 
-By default, the entries in lists of groups and licenses are separated by the `csv_output_field_delimiter' from `gam.cfg`.
+By default, the entries in lists of groups and licenses are separated by the `csv_output_field_delimiter` from `gam.cfg`.
 * `delimiter <Character>` - Separate list items with `<Character>`
 
 In the output, primaryEmail is the always the first column; these options control the sorting of the remaining columns.
