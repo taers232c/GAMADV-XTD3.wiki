@@ -7,6 +7,12 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.09.02
+
+Added option `showdayofweek` to `gam calendar <CalendarEntity> info|show|print events` and
+`gam <UserTypeEntity> info|show|print events <UserCalendarEntity>` to display the day of week
+when event start and end times are displayed.
+
 ### 5.09.01
 
 Fixed bug `gam <UserTypeEntity> draft|import|insert message` where `htmlmessage`, `htmlfile` and `ghtml`

@@ -433,23 +433,27 @@ gam calendar|calendars <CalendarEntity> empty calendartrash
 ## Display calendar events
 ```
 gam calendar <CalendarEntity> info events [<EventEntity>] [maxinstances <Number>]
-        [fields <EventFieldNameList>]
+        [fields <EventFieldNameList>] [showdayofweek]
         [formatjson]
 ```
 * `maxinstances -1` - Default, display base event
 * `maxinstances 0` - Display all instances of a recurring event
 * `maxinstances N` - Display first N instances of a recurring event
 
+`showdayofweek` displays `dayOfWeek` when event start and end times are displayed.
+
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam calendar <CalendarEntity> show events [<EventSelectEntity>] <EventDisplayProperty>*
-        [fields <EventFieldNameList>]
+        [fields <EventFieldNameList>] [showdayofweek]
         [countsonly] [formatjson]
 ```
 In `<EventEntity>`, any `<EventSelectProperty>` options must precede all other options.
 
 `<EventDisplayProperty> orderby starttime` is only valid with `<EventSelectProperty> singleevents`.
+
+`showdayofweek` displays `dayOfWeek` when event start and end times are displayed.
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -458,12 +462,14 @@ By default, Gam displays event details, use `countsonly` to display only the num
 
 ```
 gam calendar <CalendarEntity> print events [<EventSelectEntity>] <EventDisplayProperty>*
-         [fields <EventFieldNameList>]
+         [fields <EventFieldNameList>] [showdayofweek]
          [countsonly] [formatjson [quotechar <Character>]] [todrive <ToDriveAttribute>*]
 ```
 In `<EventEntity>`, any `<EventSelectProperty>` options must precede all other options.
 
 `<EventDisplayProperty> orderby starttime` is only valid with `<EventSelectProperty> singleevents`.
+
+`showdayofweek` displays columns `start.dayOfWeek` and `end.dayOfWeek` when event start and end times are displayed.
 
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
