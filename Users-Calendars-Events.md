@@ -3,7 +3,7 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
-- {Recurrence rules](#recurrence-rules)
+- [Recurrence rules](#recurrence-rules)
 - [Event colors](#event-colors)
 - [Calendar selection](#calendar-selection)
 - [Event selection](#event-selection)

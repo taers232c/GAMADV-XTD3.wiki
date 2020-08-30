@@ -4,7 +4,7 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
-- {Recurrence rules](#recurrence-rules)
+- [Recurrence rules](#recurrence-rules)
 - [Event colors](#event-colors)
 - [Event selection](#event-selection)
 - [Add and import calendar events](#add-and-import-calendar-events)
