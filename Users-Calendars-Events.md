@@ -3,6 +3,7 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
+- {Recurrence rules](#recurrence-rules)
 - [Event colors](#event-colors)
 - [Calendar selection](#calendar-selection)
 - [Event selection](#event-selection)
@@ -281,6 +282,13 @@ The following attributes are equivalent:
         (orderby starttime|updated)|
         (timezone <TimeZone>)
 ```
+## Recurrence rules
+Recurring events require a rule: `recurrence <RRULE, EXRULE, RDATE and EXDATE line>`
+* https://tools.ietf.org/html/rfc5545#section-3.8.5
+
+This is dense reading; a simpler approach is to define a test event in Google Calendar with
+the recurrence rule that you want, then use `gam info event` to get the recurrence rule and use it in subsequent commands.
+
 ## Event colors
 The event color grid presented in calendar.google.com and `<EventColorIndex>` are related like this:
 ```
