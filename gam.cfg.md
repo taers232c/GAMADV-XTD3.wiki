@@ -243,6 +243,12 @@ mobile_max_results
         how many should be retrieved in each API call
         Default: 100
         Range: 1 - 100
+multiprocess_pool_limit
+       Number of parallel multiprocess pool.apply_async calls
+       Default: 0
+       -1 - Pass all commands to the multiprocessing pool immediately
+        0 - Pass commands to the multiprocessing pool in batches of size num_threads
+       >0 - Pass commands to the multiprocessing pool in batches of the indicated size
 never_time
         The value to be substituted whenever a Google datetime variable
         has the value "1970-01-01T00:00:00.000Z"

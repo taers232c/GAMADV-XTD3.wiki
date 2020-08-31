@@ -7,6 +7,14 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.10.00
+
+Added `multiprocess_pool_limit` to gam.cfg; it controls how GAM passes commands
+to the multiprocessing pool. This is a special use case for testing.
+* -1 - Pass all commands to the multiprocessing pool immediately
+*  0 - Pass commands to the multiprocessing pool in batches of size `num_threads`; this the default
+* >0 - Pass commands to the multiprocessing pool in batches of the indicated size
+
 ### 5.09.02
 
 Added option `showdayofweek` to `gam calendar <CalendarEntity> info|show|print events` and
