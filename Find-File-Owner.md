@@ -17,6 +17,11 @@
 These commands use the Reports API audit activity and may not find the owner if the file has not been accessed in 180 days.
 If you specify a `<DriveFileID>`, there will be at most one line of output. If you specify a `<DriveFileName>`, there will be
 one line of output for each distinct file with that name.
+
+The Reports API calls are:
+* `ownership <DriveFileID>` - `gam report drive filter "doc_id==<DriveFileID>"`
+* `ownership drivefilename <DriveFileName>` - `gam report drive filter "doc_title==<DriveFileName>"`
+
 ```
 gam show ownership <DriveFileID>|(drivefilename <DriveFileName>)
         [formatjson]
