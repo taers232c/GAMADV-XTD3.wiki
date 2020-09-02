@@ -9,7 +9,7 @@
 - [Delete members from a group by role](#delete-members-from-a-group-by-role)
 - [Update member roles and delivery options](#update-member-roles-and-delivery-options)
 - [Bulk membership changes](#bulk-membership-changes)
-- [Display member delivery options](#display-member-delivery-options)
+- [Display user group member options](#display-user-group-member-options)
 - [Display group membership in CSV format](#display-group-membership-in-csv-format)
 - [Display group membership in hierarchical format](#display-group-membership-in-hierarchical-format)
 
@@ -320,10 +320,9 @@ gam redirect stdout ./ManagerUpdates.txt redirect stderr stdout update group csv
 gam redirect stdout ./OwnerUpdates.txt redirect stderr stdout update group csvkmd ./GroupMembers.csv keyfield group matchfield role OWNER datafield email sync owner csvdata email
 ```
 
-## Display member delivery options
+## Display user group member options
 
-At the moment, the Google API does not provide delivery information when you list the members of a group, you must
-make a API call per member to get delivery information. The following commands will display delivery information.
+Display user's group membership information. Delivery information is displayed; an additional API call per user is required.
 ```
 gam <UserTypeEntity> info member|group-members <GroupEntity>
 gam info member|group-members <UserTypeEntity> <GroupEntity>
@@ -331,7 +330,6 @@ gam info member|group-members <UserTypeEntity> <GroupEntity>
 
 ## Display group membership in CSV format
 ```
-
 gam print group-members [todrive <ToDriveAttribute>*]
         [([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|
          (group|group_ns|group_susp <GroupItem>)|
@@ -391,6 +389,7 @@ these options specify which fields to display:
 * `membernames` - Display members full name; an additional API call per member is required
 * `<MembersFieldName>*` - Individual field names
 * `fields <MembersFieldNameList>` - A comma separated list of field names
+    * `delivery|deliverysettings` - Specify this field to get delivery information; an additional API call per member is required
 * `userfields <UserFieldNameList>` - For members that are users, display these user fields; an additional API call per member is required
 
 If member names are requested, names are not available for users not in the domain; you can request that GAM use the People API to retrieve
