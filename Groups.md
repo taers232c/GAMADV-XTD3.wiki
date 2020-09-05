@@ -289,6 +289,8 @@ These options specify what group fields to display:
 * `basic` - These fields `id,name,description,directMembersCount,aliases,nonEditableAliases,adminCreated` are displayed
 * `<GroupFieldName>*` - Individual fields to display
 * `fields <GroupFieldNameList>` - A comma separated list of fields to display
+* `ciallfields` - All Cloud Identity Group fields
+* `cifields <CIGroupFieldNameList>` - A comma separated list of Cloud Identity Groups fields to display
 * `nodeprecated` - Do not display deprecated fields
 
 By default, Gam displays the information as an indented list of keys and values.
@@ -348,6 +350,8 @@ By default, only the group email address is displayed, these options specify wha
 * `settings` - All group settings fields are displayed
 * `<GroupFieldName>*` - Individual fields to display
 * `fields <GroupFieldNameList>` - A comma separated list of fields to display
+* `ciallfields` - All Cloud Identity Group fields
+* `cifields <CIGroupFieldNameList>` - A comma separated list of Cloud Identity Groups fields to display
 * `nodeprecated` - Do not display deprecated fields
 
 Some text fields may contain carriage returns or line feeds, displayin fields containing these characters will make processing the CSV file with a script hard; this option converts those characters to a text form.
