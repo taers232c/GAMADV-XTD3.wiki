@@ -2,6 +2,8 @@
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions)
+- [Cloud Identity Groups](#cloud-identity-groups)
+- [Security Groups](#security-groups)
 - [Transition to new Group Settings](#transition-to-new-Group-settings)
 - [Collaborative Inbox](#collaborative-inbox)
 - [Definitions](#definitions)
@@ -14,9 +16,18 @@
 ## API documentation
 * https://developers.google.com/admin-sdk/directory/v1/reference/groups
 * https://developers.google.com/admin-sdk/groups-settings/v1/reference/groups
+* https://cloud.google.com/identity/docs/groups
+* https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups
 
 ## Query documentation
 * https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
+* https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups#dynamicgroupquery
+
+## Cloud Identity Groups
+* https://gsuiteupdates.googleblog.com/2020/08/new-api-cloud-identity-groups-google.html
+
+## Security Groups
+* https://gsuiteupdates.googleblog.com/2020/09/security-groups-beta.html
 
 ## Transition to new Group Settings
 * https://support.google.com/a/answer/9191148
@@ -37,7 +48,10 @@
 <GroupRoleList> ::= "<GroupRole>(,<GroupRole>)*"
 <GroupType> ::= customer|group|user
 <GroupTypeList> ::= "<GroupType>(,<GroupType>)*"
-<QueryGroup> ::= <String> See: https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
+<QueryGroup> ::= <String>
+        See: https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
+<QueryDynamicGroup> ::= <String>
+        See: https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups#dynamicgroupquery
 
 <GroupSettingsAttribute> ::=
         (allowexternalmembers <Boolean>)|
@@ -177,20 +191,38 @@
         whocanviewmembership
 <GroupFieldNameList> ::= "<GroupFieldName>(,<GroupFieldName>)*"
 ```
+```
+<CIGroupFieldName> ::=
+        additionalgroupkeys|
+        createtime|
+        description|
+        displayname|
+        dynamicgroupmetadata|
+        groupkey|
+        labels|
+        name|
+        parent|
+        updatetime
+<CIGroupFieldNameList> ::= "<CIGroupFieldName>(,<CIGroupFieldName>)*"
+```
 ## Manage groups
 
 These commands allow you to create, update and delete groups.
 ```
 gam create group <EmailAddress>
         [copyfrom <GroupItem>] <GroupAttribute>*
-gam update group|groups <GroupEntity>
-        [email <EmailAddress>]
+gam update group|groups <GroupEntity> [email <EmailAddress>]
         [copyfrom <GroupItem>] <GroupAttribute>*
+        [makesecuritygroup] [dynamicgroupquery <QueryDynamicGroup>]
+        [admincreated <Boolean>]
 gam delete group|groups <GroupEntity>
 ```
 The `copyfrom <GroupItem>` allows copying of group attributes from one group to another.
 The following attributes are not copied: name, description, email, admincreated, aliases, noneditablealiases.
 Any `<GroupAttribute>` specified will override the copied attributes.
+
+You can update a group to a security group with the `makesecuritygroup` option. This action is not reversible.
+
 
 ## Update a group's settings with JSON data
 You can save group settings in JSON format which can simplify updating multiple settings. Suppose you have
@@ -223,6 +255,7 @@ This command displays information as an indented list of keys and values.
 gam info group|groups <GroupEntity>
         [nousers] [quick] [noaliases] [groups]
         [basic] <GroupFieldName>* [fields <GroupFieldNameList>] [nodeprecated]
+        [ciallfields|(cifields <CIGroupFieldNameList>)]
         [roles <GroupRoleList>] [members] [managers] [owners]
         [notsuspended|suspended
         [types <GroupTypeList>]
@@ -273,6 +306,7 @@ gam print groups [todrive <ToDriveAttribute>*]
         [admincreatedmatch <Boolean>]
         [maxresults <Number>]
         [allfields|([basic] [settings] <GroupFieldName>* [fields <GroupFieldNameList>])]
+        [ciallfields|(cifields <CIGroupFieldNameList>)]
         [nodeprecated]
         [roles <GroupRoleList>]
         [members|memberscount] [managers|managerscount] [owners|ownerscount] [totalcount] [countsonly]
