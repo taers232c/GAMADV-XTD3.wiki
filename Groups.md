@@ -221,8 +221,8 @@ The `copyfrom <GroupItem>` allows copying of group attributes from one group to 
 The following attributes are not copied: name, description, email, admincreated, aliases, noneditablealiases.
 Any `<GroupAttribute>` specified will override the copied attributes.
 
-You can update a group to a security group with the `makesecuritygroup` option. This action is not reversible.
-
+You can update a group to a security group with the `makesecuritygroup` option.
+* Warning: A Security Group cannot be changed back to a Google Group.
 
 ## Update a group's settings with JSON data
 You can save group settings in JSON format which can simplify updating multiple settings. Suppose you have
