@@ -372,3 +372,14 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
+### Example
+Display a user's contacts from all of her contact groups.
+```
+gam user user@domain.com print contactgroups | gam redirect stderr - multiprocess redirect csv ./UserContacts.csv multiprocess csv - gam user "~User" print contacts selectcontactgroup "~ContactGroupID"
+```
+Details:
+* `gam user user@domain.com print contactgroups` - Display contact groups as CSV on stdout
+* `gam redirect stderr - multiprocess` - When processing CSV input, organize Getting/Got messages
+* `redirect csv ./UserContacts.csv multiprocess` - Intelligently combine CSV output from all contact groups
+* `csv - gam user "~User" print contacts selectcontactgroup "~ContactGroupID"` - Read contact groups CSV from stdin and process
