@@ -558,7 +558,8 @@ gam print users [todrive <ToDriveAttribute>*]
         [groups|groupsincolumns] [license|licenses|licence|licences]
         [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
-        [delimiter <Character>] [sortheaders] [formatjson [quotechar <Character>]] [quoteplusphonenumbers]
+        [delimiter <Character>] [sortheaders [<Boolean>]] [scalarsfirst [<Boolean>]]
+        [formatjson [quotechar <Character>]] [quoteplusphonenumbers]
         [issuspended <Boolean>]
 ```
 
@@ -576,14 +577,16 @@ gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
         [groups|groupsincolumns] [license|licenses|licence|licences]
         [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
-        [delimiter <Character>] [sortheaders] [formatjson [quotechar <Character>]] [quoteplusphonenumbers]
+        [delimiter <Character>] [sortheaders [<Boolean>]] [scalarsfirst [<Boolean>]]
+        [formatjson [quotechar <Character>]] [quoteplusphonenumbers]
         [issuspended <Boolean>]
 gam <UserTypeEntity> print users [todrive <ToDriveAttribute>*]
         [orderby <UserOrderByFieldName> [ascending|descending]]
         [groups|groupsincolumns] [license|licenses|licence|licences]
         [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
-        [delimiter <Character>] [sortheaders] [formatjson [quotechar <Character>]] [quoteplusphonenumbers]
+        [delimiter <Character>] [sortheaders [<Boolean>]] [scalarsfirst [<Boolean>]]
+        [formatjson [quotechar <Character>]] [quoteplusphonenumbers]
         [issuspended <Boolean>]
 ```
 
@@ -619,8 +622,9 @@ By default, the entries in lists of groups and licenses are separated by the `cs
 
 In the output, primaryEmail is the always the first column; these options control the sorting of the remaining columns.
 * `allfields|basic|full` - All other columns are sorted by name.
+* `sortheaders [true]` - All other columns are sorted by name.
 * `<UserFieldName>*|fields <UserFieldNameList>` - The columns appear in the order that the fields are specified.
-* `sortheaders` - All other columns are sorted by name.
+* `scalarsfirst [true]` - When columns are sorted by name, scalar fields appear before repeating fields.
 
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
