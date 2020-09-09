@@ -155,7 +155,7 @@ admin@server:/Users/admin/bin/gamadv-xtd3$ gam create project
 WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Item: client_secrets_json, Value: /Users/admin/GAMConfig/client_secrets.json, Not Found
 WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Item: oauth2service_json, Value: /Users/admin/GAMConfig/oauth2service.json, Not Found
 
-What is your G Suite admin email address? admin@domain.com
+Enter your G Suite admin or GCP project manager email address authorized to manage project(s) admin@domain.com
 
 Your browser has been opened to visit:
 
@@ -276,7 +276,7 @@ Append an 'r' to grant read-only access or an 'a' to grant action-only access.
      c)  Continue to authorization
 Please enter 0-35[a|r] or s|u|e|c: 
 
-What is your G Suite admin email address? admin@domain.com
+Enter your G Suite admin email address? admin@domain.com
 
 Your browser has been opened to visit:
 
@@ -601,7 +601,7 @@ C:\GAMADV-XTD3>gam create project
 WARNING: Config File: C:\GAMConfig\gam.cfg, Item: client_secrets_json, Value: C:\GAMConfig\client_secrets.json, Not Found
 WARNING: Config File: C:\GAMConfig\gam.cfg, Item: oauth2service_json, Value: C:\GAMConfig\oauth2service.json, Not Found
 
-What is your G Suite admin email address? admin@domain.com
+Enter your G Suite admin or GCP project manager email address authorized to manage project(s) admin@domain.com
 
 Your browser has been opened to visit:
 
@@ -725,7 +725,7 @@ Append an 'r' to grant read-only access or an 'a' to grant action-only access.
      c)  Continue to authorization
 Please enter 0-35[a|r] or s|u|e|c: 
 
-What is your G Suite admin email address? admin@domain.com
+Enter your G Suite admin email address? admin@domain.com
 
 Your browser has been opened to visit:
 

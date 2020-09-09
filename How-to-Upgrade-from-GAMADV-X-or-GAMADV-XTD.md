@@ -44,7 +44,7 @@ admin@server:/Users/admin/bin/gamadv-xtd3$ gam config no_browser true save
 ```
 admin@server:/Users/admin/bin/gamadv-xtd3$ gam update project
 
-What is your G Suite admin email address? admin@domain.com
+Enter your G Suite admin or GCP project manager email address authorized to manage project(s) admin@domain.com
 
 Your browser has been opened to visit:
 
@@ -135,7 +135,7 @@ Append an 'r' to grant read-only access or an 'a' to grant action-only access.
      c)  Continue to authorization
 Please enter 0-35[a|r] or s|u|e|c: 
 
-What is your G Suite admin email address?admin@domain.com
+Enter your G Suite admin email address?admin@domain.com
 
 Your browser has been opened to visit:
 
@@ -266,7 +266,7 @@ C:\GAMADV-X>gam config no_browser true save
 ```
 C:\GAMADV-XTD3>gam update project
 
-What is your G Suite admin email address? admin@domain.com
+Enter your G Suite admin or GCP project manager email address authorized to manage project(s) admin@domain.com
 
 Your browser has been opened to visit:
 
@@ -360,7 +360,7 @@ Append an 'r' to grant read-only access or an 'a' to grant action-only access.
      c)  Continue to authorization
 Please enter 0-35[a|r] or s|u|e|c: 
 
-What is your G Suite admin email address?admin@domain.com
+Enter your G Suite admin email address? admin@domain.com
 
 Your browser has been opened to visit:
 
