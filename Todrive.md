@@ -108,6 +108,9 @@ You can modify the default todrive behavior with options in `gam.cfg` or on the 
 ## Config file options
 You can specify many `todrive` options in `gam.cfg`.
 ```
+todrive_clearfilter
+        Enable/disable clearing the spreadsheet basic filter when uploading data to an existing sheet in an existing file.
+        Default: False
 todrive_clientaccess
         Enable/disable use of client access rather than service account access when uploading files with todrive
         Default: False
@@ -155,6 +158,7 @@ direct the uploaded file to a particular user and location and add a timestamp t
 ```
 <ToDriveAttribute> ::=
         (tdbackupsheet (id:<Number>)|<String>)|
+        (tdclearfilter [<Boolean>])|
         (tdcopysheet (id:<Number>)|<String>)|
         (tddescription <String>)|
         (tdfileid <DriveFileID>)|
@@ -216,6 +220,9 @@ If `tdfileid <DriveFileID>` is not specified, a new file is created.
 * `tdsheet (id:<Number>)|<String>` - An existing sheet ID/name will be updated. All other sheets are unaffected.
 * `tdbackupsheet (id:<Number>)|<String>` - An existing sheet will be updated with the contents of `tdsheet (id:<Number>)|<String>)` before that sheet is updated.
 * `tdcopysheet (id:<Number>|<String>` -  An existing sheet will be updated with the contents of `tdsheet (id:<Number>)|<String>)` after that sheet is updated.
+* `tdclearfilter [<Boolean>]` - Should the spreadsheet basic filter be cleared; if not specified, the `todrive_clearfilter` value from gam.cfg is used, that value defaults to False. When False, the current/default behavior, the data suppressed by an existing filter is not replaced by the uploaded data. This might be desirable if you wanted to compare the previous and current data, but in general you probably want a value of True so that the uploaded data completely replaces the existing data.
+
+
 
 ## Redirect CSV
 You can specify `todrive` options in conjunction with `redirect csv`.

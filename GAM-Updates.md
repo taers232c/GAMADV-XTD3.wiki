@@ -7,6 +7,14 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.11.04
+
+Added `todrive_clearfilter` to `gam.cfg` and `tdclearfilter` to `<ToDriveAttribute>` that cause GAM to
+clear the spreadsheet basic filter when uploading data to an existing sheet in an existing file.
+When False, the current/default behavior, the data suppressed by an existing filter is not replaced
+by the uploaded data. This might be desirable if you wanted to compare the previous and current data,
+but in general you probably want a value of True so that the uploaded data completely replaces the existing data.
+
 ### 5.11.03
 
 Added additional retries to `gam course add|sync teachers|students` when Google reports that the teacher|student
