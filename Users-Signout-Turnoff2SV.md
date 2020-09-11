@@ -8,7 +8,6 @@
 * https://developers.google.com/admin-sdk/directory/v1/reference/users/signOut
 * https://developers.google.com/admin-sdk/directory/v1/reference/twoStepVerification/turnOff
 
-```
 ## Signout Users
 Sign a user out of all web and device sessions and reset their sign-in cookies.
 The user will have to sign in by authenticating again.
