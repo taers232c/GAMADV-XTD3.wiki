@@ -36,7 +36,7 @@
 gam print privileges [todrive <ToDriveAttribute>*]
 gam show privileges
 ```
-## Manage administrator roles
+## Manage administrative roles
 ```
 gam create adminrole <String> privileges all|all_ou|<PrivilegeList> [description <String>]
 gam update adminrole <RoleItem> [name <String>] [privileges all|all_ou|<PrivilegeList>] [description <String>]
