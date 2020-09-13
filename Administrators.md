@@ -3,6 +3,7 @@
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
 - [Display administrative privileges](#display-administrative-privileges)
+- [Manage administrative roles](#manage-administrative-roles)
 - [Display administrative roles](#display-administrative-roles)
 - [Create an administrator](#create-an-administrator)
 - [Delete an administrator](#delete-an-administrator)
@@ -23,6 +24,8 @@
 <OrgUnitID> ::= id:<String>
 <OrgUnitPath> ::= /|(/<String)+
 <OrgUnitItem> ::= <OrgUnitID>|<OrgUnitPath>
+<Privilege> ::= <String>
+<PrivilegeList> ::= "<Privilege>(,<Privilege)*"
 <RoleAssignmentID> ::= <String>
 <RoleItem> ::= id:<String>|uid:<String>|<String>
 <UniqueID> ::= uid:<String>
@@ -32,6 +35,12 @@
 ```
 gam print privileges [todrive <ToDriveAttribute>*]
 gam show privileges
+```
+## Manage administrator roles
+```
+gam create adminrole <String> privileges <PrivilegeList> [description <String>]
+gam update adminrole <RoleItem> [name <String>] [privileges <PrivilegeList>] [description <String>]
+gam delete adminrole <RoleItem>
 ```
 ## Display administrative roles
 ```
