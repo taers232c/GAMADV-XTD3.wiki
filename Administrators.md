@@ -38,10 +38,14 @@ gam show privileges
 ```
 ## Manage administrator roles
 ```
-gam create adminrole <String> privileges <PrivilegeList> [description <String>]
-gam update adminrole <RoleItem> [name <String>] [privileges <PrivilegeList>] [description <String>]
+gam create adminrole <String> privileges all|all_ou|<PrivilegeList> [description <String>]
+gam update adminrole <RoleItem> [name <String>] [privileges all|all_ou|<PrivilegeList>] [description <String>]
 gam delete adminrole <RoleItem>
 ```
+* `privileges all` - All defined privileges
+* `privileges all_ou` - All defined privileges than can be scoped to an OU
+* `privileges <PrivilegeList>` - A specific list of privileges
+
 ## Display administrative roles
 ```
 gam print adminroles|roles [todrive <ToDriveAttribute>*] [privileges]
