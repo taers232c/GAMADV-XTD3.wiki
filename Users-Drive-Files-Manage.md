@@ -12,6 +12,7 @@
 - [Trash files](#trash-files)
 - [Untrash files](#untrash-files)
 - [Purge files](#purge-files)
+- [Copy/Move Files](Users-Drive-Copy-Move)
 - [Create shortcuts](#create-shortcuts)
 - [Check shortcut validity](#check-shortcut-validity)
 - [Delete broken shortcuts](#delete-broken-shortcuts)
@@ -74,7 +75,6 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         (indexabletext <String>)|
         (keeprevisionforever|pinned)|
         (lastviewedbyme <Time>)|
-        (localfile <FileName>)|
         (mimetype <MimeType>)|
         (ocrlanguage <Language>)|
         (preservefiletimes [<Boolean>])|
@@ -123,9 +123,12 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 ## Create files
 ```
 gam <UserTypeEntity> create|add drivefile [drivefilename <DriveFileName>]
+        [localfile <FileName>]
         <DriveFileCreateAttribute>* [enforcesingleparent <Boolean>]
         [csv [todrive <ToDriveAttribute>*]] [returnidonly]
 ```
+By default, an empty file is created; use `localfile <FileName>` to upload content to the file.
+
 You can specify where the new file is to be located:
 * `parentid <DriveFolderID>` - Folder ID.
 * `parentname <DriveFolderName>` - Folder name; the folder must be owned by `<UserTypeEntity>`.
@@ -190,10 +193,12 @@ user Fred@yourdomain.com create drivefile drivefilename FooFolder mimetype gfold
 ## Update files
 ```
 gam <UserTypeEntity> update drivefile <DriveFileEntity> [copy] [returnidonly]
-        [retainname|(newfilename <DriveFileName>)]
+        [localfile <FileName>] [retainname|(newfilename <DriveFileName>)]
         <DriveFileUpdateAttribute>* [enforcesingleparent <Boolean>]
         [gsheet|csvsheet <SheetEntity>] [charset <CharSet>] [columndelimiter <Character>]
 ```
+By default, an existing file's attributes are updated; use `localfile <FileName>` to upload content to the file.
+
 You can change where the new file is to be located; this removes all other parent folders:
 * `parentid <DriveFolderID>` - Folder ID.
 * `parentname <DriveFolderName>` - Folder name; the folder must be owned by `<UserTypeEntity>`.
