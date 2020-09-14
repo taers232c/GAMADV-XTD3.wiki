@@ -14,7 +14,7 @@ In prior versions, the `<RegularExpression>` was processed in a case sensitive m
 probably not desirable; e.g., matching file names which are case insensitive.
 
 Now, `<RegularExpression>` is processed in a case insensitive manner. **This is a change in behavior.**
-To get the prior case sensitive processing, use `regexcs:<RegularExpression>` and `notregexcs:<RegularExpression>`,
+To get the prior case sensitive processing, use `regexcs:<RegularExpression>` and `notregexcs:<RegularExpression>`.
 
 ### 5.11.06
 

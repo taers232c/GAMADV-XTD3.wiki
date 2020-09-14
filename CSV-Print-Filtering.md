@@ -192,6 +192,13 @@ These are the row value filter types:
 * `notregex:<RegularExpression>` - Used on fields with text; field value must not match `<RegularExpression>`; case insensitive
 * `notregexcs:<RegularExpression>` - Used on fields with text; field value must not match `<RegularExpression>`; case sensitive
 
+### **Change in behavior.**
+In versions prior to `5.12.00`, `regex:<RegularExpression>` and `notregex:<RegularExpression>` were processed in a case sensitive manner;
+in many cases this is probably not desirable; e.g., matching file names which are case insensitive.
+
+Now, `regex:<RegularExpression>` and `notregex:<RegularExpression>` are processed in a case insensitive manner.
+To get the prior case sensitive processing, use `regexcs:<RegularExpression>` and `notregexcs:<RegularExpression>`.
+
 ### Examples
 You want a list of groups with 100 or more direct members.
 ```
