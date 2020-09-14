@@ -46,7 +46,9 @@ on all platforms.
         timerange!=<Time>/<Time>|
         boolean:<Boolean>|
         regex:<RegularExpression>|
-        notregex:<RegularExpression>
+        regexcs:<RegularExpression>|
+        notregex:<RegularExpression>|
+        notregexcs:<RegularExpression>
 <RowValueFilterList> ::=
         "'<FieldNameFilter>:<RowValueFilter>'(,'<FieldNameFilter>:<RowValueFilter>')*"
 <RowValueFilterJSONList> ::=
@@ -93,6 +95,7 @@ Typically, you would use the option that involes typing the fewest column names 
 When both options are used, `csv_output_header_drop_filter` is processed first, then `csv_output_header_filter`.
 
 Field names are specified by regular expressions; at its simplest, you specify a complete field name.
+Field names are matched in a case insenitive manner.
 ```
 gam config csv_output_header_filter <ColumnFieldNameFilterList> ...
 gam config csv_output_drop_header_filter <ColumnFieldNameFilterList> ...
@@ -153,8 +156,9 @@ gam config csv_output_row_drop_filter <RowValueFilterJSONList> ...
 ```
 
 Field names are specified by regular expressions; at its simplest, you specify a complete field name.
+Field names are matched in a case insenitive manner.
 The filter matches if that field has the desired value. If you specify a regular expression that matches
-several field names, the filter matches if any of the fields has a match. In the case of `notregex`,
+several field names, the filter matches if any of the fields has a match. In the case of `notregex|notregexcs`,
 the filter matches if none of the fields has a match.
 
 When a row has a field with repeating items, the first field is a count followed by the subfields for each item; e.g.:
@@ -183,8 +187,10 @@ These are the row value filter types:
 * `timerange!=<Time>/<Time>` - Used on fields with times; a blank field will not match
   * The field value must be `<` the left `<Time>` or `>` the right `<Time>`
 * `boolean:<Boolean>` - Used on fields with Boolean values; a blank field is considered False
-* `regex:<RegularExpression>` - Used on fields with text; field value must match `<RegularExpression>`
-* `notregex:<RegularExpression>` - Used on fields with text; field value must not match `<RegularExpression>`
+* `regex:<RegularExpression>` - Used on fields with text; field value must match `<RegularExpression>`; case insensitive
+* `regexcs:<RegularExpression>` - Used on fields with text; field value must match `<RegularExpression>`; case sensitive
+* `notregex:<RegularExpression>` - Used on fields with text; field value must not match `<RegularExpression>`; case insensitive
+* `notregexcs:<RegularExpression>` - Used on fields with text; field value must not match `<RegularExpression>`; case sensitive
 
 ### Examples
 You want a list of groups with 100 or more direct members.
