@@ -74,6 +74,7 @@ gam oauth update
 * https://cloud.google.com/resource-manager/reference/rest/v1/projects/getIamPolicy
 * https://developers.google.com/identity/protocols/googlescopes
 * https://cloud.google.com/iam/docs/understanding-service-accounts
+* https://developers.google.com/admin-sdk/directory/v1/guides/delegation
 
 ## Definitions
 ```

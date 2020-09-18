@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.12.01
+
+Added code to handle the following error when an attempt is made to copy a site:
+```
+ERROR: 400: badRequest - The requested conversion is not supported.
+``
+
 ### 5.12.00
 
 Changed `regex:<RegularExpression>` and `notregex:<RegularExpression>` processing in `csv_output_row_filter`.
