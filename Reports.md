@@ -206,11 +206,13 @@ date,gmail:num_emails_received,gmail:num_emails_sent
 Display customer usage data over a date range.
 ```
 gam report usage user [todrive]
-	[<UserTypeItem>)|(orgunit|org|ou <OrgUnitPath>)]
+	[<UserTypeItem>|(orgunit|org|ou <OrgUnitPath>)]
         [startdate <Date>] [enddate <Date>] [range <Date> <Date>]
 	[skipdates <Date>[:<Date>](,<Date>[:<Date>])*] [skipdaysofweek <DayOfWeek>(,<DayOfWeek>)*]
 	[fields|parameters <String>]
 ```
+If neither `<UserTypeItem>` nor `orgunit|org|ou <OrgUnitPath>` is specified, the report is run for all users.
+
 The default `startdate` is 30 days prior to today; the default `enddate` is today.
 
 ## User reports
