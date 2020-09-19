@@ -8,6 +8,7 @@ Installation
 * [How to Upgrade from Standard GAM](How-to-Upgrade-from-Standard-GAM)
 * [How to Upgrade from GAMADV-X or GAMADV-XTD](How-to-Upgrade-from-GAMADV-X-or-GAMADV-XTD)
 * [GAMADV-XTD3 on Chrome OS Devices](GAMADV-XTD3-on-Chrome-OS-Devices)
+* [GAMADV-XTD3 on Android Devices](GAMADV-XTD3-on-Android-Devices)
 
 Configuration
 * [Authorization](Authorization)
