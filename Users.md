@@ -280,7 +280,7 @@ Schema fields can have one of seven types:
 ```
 <SchemaName>.<FieldName> [scalarnonempty] <String>
 ```
-If you don't specify `scalarnonempty`, an empty value will set for `phone` amd `string`, `False` will be set for `bool`
+If you don't specify `scalarnonempty`, an empty value will be set for `phone` amd `string`, `False` will be set for `bool`
 and an error will be generated for `date`, `double`, `email` and `int64`.
 
 If you specify `scalarnonempty`, empty values will be suppressed. This is most useful when read files values from a CSV file.
@@ -294,7 +294,7 @@ GeoData.Region scalarnonempty ~region GeoData.State scalarnonempty ~state GeoDat
 <SchemaName>.<FieldName> [multivalued|multivalue|value|multinonempty [type home|other|work|(custom <String>)]]]
                          <String>
 ```
-If you specify `multivalued|multivalue|value`, an empty value will set for `phone` amd `string`, `False` will be set for `bool`
+If you specify `multivalued|multivalue|value`, an empty value will be set for `phone` amd `string`, `False` will be set for `bool`
 and an error will be generated for `date`, `double`, `email` and `int64`.
 
 If you specify `multinonempty`, empty values will be suppressed.
