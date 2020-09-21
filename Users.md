@@ -271,7 +271,7 @@ Schema fields can have one of seven types:
   * `YYYY-MM` - Interpreted as `YYYY-MM-01`
   * `YYYY-MM-DD` - Intrepreted as `YYYY-MM-DD`
 * `double` - A floating point number; can not be empty
-* `email` - An email address, must be in the format <String>@<DomainName>; can not be empty
+* `email` - An email address, must be in the format `<String>@<DomainName>`; can not be empty
 * `int64` - A 64-bit integer value; can not be empty
 * `phone` - A phone number; can be empty
 * `string` - A string; can be empty
@@ -285,10 +285,10 @@ and an error will be generated for `date`, `double`, `email` and `int64`.
 
 If you specify `scalarnonempty`, empty values will be suppressed. This is most useful when read files values from a CSV file.
 
-For example, to suppress errors when empty values would cause an error or are simple undesirable:
+For example, to suppress errors when empty values would cause an error or are simply undesirable:
 ```
 GeoData.Region scalarnonempty ~region GeoData.State scalarnonempty ~state GeoData.City scalarnonempty ~city
-
+```
 ### Multivalued fields
 ```
 <SchemaName>.<FieldName> [multivalued|multivalue|value|multinonempty [type home|other|work|(custom <String>)]]]
