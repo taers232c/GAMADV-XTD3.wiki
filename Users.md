@@ -6,6 +6,8 @@
 - [Definitions](#definitions)
 - [Passwords](#passwords)
 - [Password Notification](#password-notification)
+- [Define schema fields](#define-schema-fields)
+- [Clear schema fields](#clear-schema-fields)
 - [Create a user](#create-a-user)
 - [Update a user](#update-a-user)
   - [Special case processing for update user](#special-case-processing-for-update-user)
@@ -29,6 +31,7 @@
 
 ## API documentation
 * https://developers.google.com/admin-sdk/directory/v1/reference/users
+* https://developers.google.com/admin-sdk/directory/v1/reference/schemas
 
 ## Query documentation
 * https://developers.google.com/admin-sdk/directory/v1/guides/search-users
@@ -256,6 +259,65 @@ The email is sent from the admin user identified in oauth2.txt, `gam oauth info`
 Gam gets no indication as to the status of the message delivery; the admin user user will get a non-delivery receipt if the message could not be sent to the `notify <EmailAddress>`.
 
 By default, messages are sent as plain text, use `html` or `html true` to indicate that the message is HTML.
+
+## Define schema fields
+You can set custom schema field values for users; schema fields can be scalar, a single value, or can be multivalued.
+* https://developers.google.com/admin-sdk/directory/v1/reference/schemas
+
+Schema fields can have one of seven types:
+* `bool` - `true` and `yes` are interpreted as `True`, all other values, including an empty value, are interpreted as `False`
+* `date` - Three valid formats; can not be empty
+  * `YYYY` - Interpreted as `YYYY-01-01`
+  * `YYYY-MM` - Interpreted as `YYYY-MM-01`
+  * `YYYY-MM-DD` - Intrepreted as `YYYY-MM-DD`
+* `double` - A floating point number; can not be empty
+* `email` - An email address, must be in the format <String>@<DomainName>; can not be empty
+* `int64` - A 64-bit integer value; can not be empty
+* `phone` - A phone number; can be empty
+* `string` - A string; can be empty
+
+### Scalar fields
+```
+<SchemaName>.<FieldName> [scalarnonempty] <String>
+```
+If you don't specify `scalarnonempty`, an empty value will set for `phone` amd `string`, `False` will be set for `bool`
+and an error will be generated for `date`, `double`, `email` and `int64`.
+
+If you specify `scalarnonempty`, empty values will be suppressed. This is most useful when read files values from a CSV file.
+
+For example, to suppress errors when empty values would cause an error or are simple undesirable:
+```
+GeoData.Region scalarnonempty ~region GeoData.State scalarnonempty ~state GeoData.City scalarnonempty ~city
+
+### Multivalued fields
+```
+<SchemaName>.<FieldName> [multivalued|multivalue|value|multinonempty [type home|other|work|(custom <String>)]]]
+                         <String>
+```
+If you specify `multivalued|multivalue|value`, an empty value will set for `phone` amd `string`, `False` will be set for `bool`
+and an error will be generated for `date`, `double`, `email` and `int64`.
+
+If you specify `multinonempty`, empty values will be suppressed.
+
+Multivalued fields can specify a type; there are predefined types `home`, `work` and `other` or you can specify `custom <String>`.
+If you don't specify a type, `work` is assumed.
+
+For example:
+```
+ContactNumber.Work multivalued type work "800-123-4567" ContactNumber.Home multivalued type home "510-987-6543" ContactNumber.Cell type custom cell "501-345-6789"
+```
+
+## Clear schema fields
+You can clear custom schema field values when updating a user.
+
+Clear all fields in a schema:
+```
+clearschema <SchemaName>
+```
+Clear a specific field in a schema:
+```
+clearschema <SchemaName>.<FieldName>
+```
 
 ## Create a user
 ```
