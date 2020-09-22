@@ -7,6 +7,12 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.12.03
+
+Fixed bug in `gam print users ... groups|groupsincolumns` that caused no rows to be output
+when `config csv_output_row_filter "GroupCounts:count>n` or `config csv_output_row_filter "^Groups$:count>n`
+was specified.
+
 ### 5.12.02
 
 Updated processing of scalar schema fields in `gam create|update user` to allow suppression
