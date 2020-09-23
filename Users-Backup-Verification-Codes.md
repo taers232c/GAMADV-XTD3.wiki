@@ -9,8 +9,8 @@
 
 ## Manage backup verification codes
 ```
-gam <UserTypeEntity> update backupcodes|backupcode|verificationcodes
-gam <UserTypeEntity> delete|del backupcodes|backupcode|verificationcodes
+gam <UserTypeEntity> update backupcodes|verificationcodes
+gam <UserTypeEntity> delete|del backupcodes|verificationcodes
 ```
 ## Display backup verification codes
 ```
@@ -23,7 +23,7 @@ Exit Status of 0 indicates no errors, and backup codes are sent to stdout.
 
 Exit status of 60 indicates no errors, and that no backup codes are available for this user.
 ```
-gam <UserTypeEntity> print backupcodes|backupcode|verificationcodes [todrive <ToDriveAttributes>*] [delimiter <Character>]
+gam <UserTypeEntity> print backupcodes|verificationcodes [todrive <ToDriveAttributes>*] [delimiter <Character>]
 ```
 Gam displays the information in CSV form.
 

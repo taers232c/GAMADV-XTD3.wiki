@@ -15,9 +15,19 @@
 ```
 ## Manage Application Specific Passwords
 ```
-gam <UserTypeEntity> delete asp|asps|applicationspecificpasswords all|<ASPIDList>
+gam <UserTypeEntity> delete asps|applicationspecificpasswords all|<ASPIDList>
 ```
 ## Display application specific passwords
 ```
-gam <UserTypeEntity> show asps|asp|applicationspecificpasswords
+gam <UserTypeEntity> show asps|applicationspecificpasswords
 ```
+Gam displays the information as an indented list of keys and values.
+
+Exit Status of 0 indicates no errors, and ASPs are sent to stdout.
+
+Exit status of 60 indicates no errors, and that no ASPs are available for this user.
+```
+gam <UserTypeEntity> print asps|applicationspecificpasswords [todrive <ToDriveAttribute>*]
+```
+Gam displays the information in CSV form.
+
