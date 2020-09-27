@@ -4,7 +4,7 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
-- [Admin Console User Info][(#admin-console-user-info)
+- [Admin Console User Info](#admin-console-user-info)
 - [Passwords](#passwords)
 - [Password Notification](#password-notification)
 - [Define schema fields](#define-schema-fields)
@@ -195,7 +195,7 @@ When defining a user in the admin console, there is a section labelled `Employee
 * `Job title`
 * `Type of employee`
 * `Manager's email`
-* `Department'
+* `Department`
 * `Cost center`
 * `Building id`
 * `Floor name`
