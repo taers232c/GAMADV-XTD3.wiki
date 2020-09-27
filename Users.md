@@ -4,6 +4,7 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
+- [Admin Console User Info][(#admin-console-user-info)
 - [Passwords](#passwords)
 - [Password Notification](#password-notification)
 - [Define schema fields](#define-schema-fields)
@@ -187,6 +188,49 @@
         <UserBasicAttribute>|
         <UserMultiAttribute>|
         <UserClearAttribute>
+```
+## Admin Console User Info
+When defining a user in the admin console, there is a section labelled `Employee information` with the following items:
+* `Employee ID`
+* `Job title`
+* `Type of employee`
+* `Manager's email`
+* `Department'
+* `Cost center`
+* `Building id`
+* `Floor name`
+* `Floor section`
+
+Here is how that data is represented in GAM:
+```
+Locations:
+  type: desk
+    area: desk
+    buildingId: 0e466df8-0000-1111-2222-ca7a664db29a
+    buildingName: Building name
+    floorName: Floor name
+    floorSection: Floor section
+Organizations:
+  customType:
+    description: Type of Employee
+    costCenter: Cost center
+    department: Department
+    title: Job Title
+    primary: True
+Relations:
+  type: manager
+    value: manageremail@domain.com
+External IDs:
+  type: organization
+    value: Employee ID
+```
+These options will set those values:
+```
+location type desk area desk buildingid 0e466df8-0000-1111-2222-ca7a664db29a floorname "Floor name" floorsection "Floor section" endlocation
+organization customtype "" description "Type of employee" costcenter "Cost center" department "Department" title "Job Title" primary
+relation manager manageremail@domain.com
+externalid organization "Employee ID"
+
 ```
 ## Passwords
 To set a user's password, you specify a `<Password>` string and a hash method that specifies how to interpret the string
