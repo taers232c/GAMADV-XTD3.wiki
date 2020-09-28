@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.12.06
+
+Fixed bug in `gam print groups` that caused the following error:
+```
+ERROR: 400: invalid - Request contains an invalid argument.
+```
+
 ### 5.12.05
 
 Added option `oneitemperrow` to `gam <UserTypeEntity> print asps` to have each of a
