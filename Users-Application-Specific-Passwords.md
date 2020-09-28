@@ -28,6 +28,8 @@ Exit Status of 0 indicates no errors, and ASPs are sent to stdout.
 Exit status of 60 indicates no errors, and that no ASPs are available for this user.
 ```
 gam <UserTypeEntity> print asps|applicationspecificpasswords [todrive <ToDriveAttribute>*]
+        [oneitemperrow]
 ```
 Gam displays the information in CSV form.
 
+All ASPs for a user are shown on the same row unless `oneitemperrow` is specified.
