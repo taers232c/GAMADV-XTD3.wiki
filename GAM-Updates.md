@@ -11,6 +11,10 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 Added option `oneitemperrow` to `gam <UserTypeEntity> print asps` to have each of a
 user's Application Specific Passwords displayed on a separate row.
+```
+gam <UserTypeEntity> print asps|applicationspecificpasswords [todrive <ToDriveAttribute>*]
+        [oneitemperrow]
+```
 
 ### 5.12.04
 
