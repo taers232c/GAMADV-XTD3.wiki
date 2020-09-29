@@ -290,6 +290,11 @@ GAM uses a browser to get final authorization from Google for these APIs and
 writes the credentials into the file `oauth2.txt`.
 Make sure that the logged in user in the browser matches the specified `<EmailAddress>`.
 
+If you get the following error message, re-run the command as shown below with `config no_browser true`:
+```
+ERROR: The authentication flow failed (invalid verification code entered?): [Errno 48] Address already in use
+```
+
 If the computer on which you are running GAM does not have access to a browser or if you are on a PC and
 your default browser is Internet Explorer or Edge, add `config no_browser` to the command.
 ```
@@ -318,7 +323,8 @@ gam select bbb oauth update
 If the computer on which you are running GAM does not have access to a browser or if you are on a PC and
 your default browser is Internet Explorer or Edge, issue this command:
 ```
-gam config no_browser true oauth update [<EmailAddress>]
+gam select aaa config no_browser true oauth update [<EmailAddress>]
+gam select bbb config no_browser true oauth update [<EmailAddress>]
 ```
 You will be given instructions on how to get the authorization on another computer and apply it locally.
 Or, if you're on a PC and have Firefox or Chrome, you can perform the steps locally.
@@ -530,25 +536,27 @@ Verify that the Service Account credentials have been authorized. If they have n
 as to how to perform the authorization.
 By default, the following scopes are verified:
 ```
-https://mail.google.com/,
-https://sites.google.com/feeds,
-https://www.google.com/m8/feeds,
-https://www.googleapis.com/auth/apps.alerts,
-https://www.googleapis.com/auth/calendar,
-https://www.googleapis.com/auth/classroom.announcements,
-https://www.googleapis.com/auth/classroom.coursework.students,
-https://www.googleapis.com/auth/classroom.rosters,
-https://www.googleapis.com/auth/classroom.topics,
-https://www.googleapis.com/auth/cloudprint,
-https://www.googleapis.com/auth/contacts,
-https://www.googleapis.com/auth/drive,
-https://www.googleapis.com/auth/drive.activity,
-https://www.googleapis.com/auth/gmail.modify,
-https://www.googleapis.com/auth/gmail.readonly,
-https://www.googleapis.com/auth/gmail.settings.basic,
-https://www.googleapis.com/auth/gmail.settings.sharing,
-https://www.googleapis.com/auth/spreadsheets,
-https://www.googleapis.com/auth/userinfo.email
+https://mail.google.com/
+https://sites.google.com/feeds
+https://www.google.com/m8/feeds
+https://www.googleapis.com/auth/activity
+https://www.googleapis.com/auth/apps.alerts
+https://www.googleapis.com/auth/calendar
+https://www.googleapis.com/auth/classroom.announcements
+https://www.googleapis.com/auth/classroom.coursework.students
+https://www.googleapis.com/auth/classroom.profile.emails
+https://www.googleapis.com/auth/classroom.rosters
+https://www.googleapis.com/auth/classroom.topics
+https://www.googleapis.com/auth/cloud-identity
+https://www.googleapis.com/auth/cloud-platform
+https://www.googleapis.com/auth/cloudprint
+https://www.googleapis.com/auth/contacts
+https://www.googleapis.com/auth/drive
+https://www.googleapis.com/auth/drive.activity
+https://www.googleapis.com/auth/gmail.modify
+https://www.googleapis.com/auth/gmail.settings.basic
+https://www.googleapis.com/auth/gmail.settings.sharing
+https://www.googleapis.com/auth/spreadsheets
 ```
 This scope is verified when `user_service_account_access_only = true` in `gam.cfg`.
 ```
