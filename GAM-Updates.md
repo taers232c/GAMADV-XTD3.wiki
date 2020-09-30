@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.12.07
+
+Handle the following error when executing `gam courses <CourseEntity> create|delete|clear|sync students|teachers`.
+```
+ERROR: 503: serviceNotAvailable - The service is currently unavailable.
+```
+
 ### 5.12.06
 
 Fixed bug in `gam print groups` that caused the following error:
