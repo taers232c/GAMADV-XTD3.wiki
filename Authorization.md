@@ -147,34 +147,6 @@ gam create project [admin <EmailAddress>] [project <ProjectID>]
 ## Use an existing project for GAM authorization
 Use an existing project to create and download two files: `client_secrets.json` for the Client and `oauth2service.json` for the Service Account.
 
-On-screen instructions lead you through the process; these instructions assume that basic setup has been done on the project.
-These are the on-screen instructuins:
-```
-Please go to:
-
-https://console.cloud.google.com/apis/credentials/oauthclient?project=project-name
-
-1. Choose "Desktop App" for "Application type".
-2. Enter "GAM" or another desired value for "Name".
-3. Click the blue "Create" button.
-4. Copy your "client ID" value that shows on the next page.
-```
-The initial screen should be titled `Create OAuth client ID`; if it has a pull-down list labelled `Application type`,
-you can follow the on-screen instructions. If it has a blue box labelled `CONFIGURE CONSENT SCREEN`, then you must follow
-these instructions first.
-```
-1. Click the blue "CONFIGURE CONSENT SCREEN" button.
-2. Setect "Internal".
-3. Click the blue "Create" button.
-4. Enter "GAM" or another desired value for "Application name".
-5. Click the blue "Save" button at the bottom of the screen.
-6. Click the "Credentials" lnik in the left-hand column.
-7. Click the blue "+ CREATE CREDENTIALS" button at the top of the screen.
-8. Click OAuth client ID.
-```
-The screen should be titled `Create OAuth client ID` with a pull-down list labelled `Application type`; you can
-now follow the on-screen instructions.
-
 ### Default values
 * `<ServiceAccountName>` - `<ProjectID>`
 * `<ServiceAccountDisplayName>` - `<ProjectName>`
