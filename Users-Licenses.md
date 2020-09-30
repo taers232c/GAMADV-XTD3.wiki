@@ -2,7 +2,10 @@
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
-- [Manage user licenses](#manage-user-licenses)
+- [Add licenses](#add-licenses)
+- [Update licenses](#update-licenses)
+- [Delete licenses](#delete-licenses)
+- [Synchronize licenses](#synchronize-licenses)
 
 ## API documentation
 * https://developers.google.com/admin-sdk/licensing/v1/reference/licenseAssignments
@@ -51,9 +54,22 @@
         vfe|googlevaultformeremployee|Google-Vault-Former-Employee
 <SKUIDList> ="<SKUID>(,<SKUID>)*"
 ```
-## Manage user licenses
+## Add licenses
 ```
 gam <UserTypeEntity> add license <SKUID> [product|productid <ProductID>]
+```
+## Update licenses
+```
 gam <UserTypeEntity> update license <SKUID> [product|productid <ProductID>] [from] <SKUID>
+```
+## Delete licenses
+```
 gam <UserTypeEntity> delete|del license <SKUID> [product|productid <ProductID>]
 ```
+## Synchronize licenses
+```
+gam <UserTypeEntity> sync license <SKUID> [product|productid <ProductID>]
+```
+* GAM determines which users currently hold a license for `<SKUID>`.
+* The license will be deleted for all current license holders that are not in `<UserTypeEntity>`.
+* The license will be added for all users in `<UserTypeEntity>` that are not current license holders.
