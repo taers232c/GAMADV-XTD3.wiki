@@ -7,9 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.12.09
+
+Remove batch processing from licensing commands as Jay reports that it generates many errors.
+
 ### 5.12.08
 
-Following Jay's lead, added the following command to syncrhonize users and licenses.
+Following Jay's lead, added the following command to synchronize users and licenses.
 ```
 gam <UserTypeEntity> sync license <SKUID> [product|productid <ProductID>]
 ```
