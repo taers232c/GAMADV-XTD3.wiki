@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.12.10
+
+Fixed bug introduced in 5.12.09 when removing batch processing for licenses.
+
 ### 5.12.09
 
 Remove batch processing from licensing commands as Jay reports that it generates many errors.
