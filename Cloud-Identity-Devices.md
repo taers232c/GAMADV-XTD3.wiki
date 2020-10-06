@@ -17,7 +17,7 @@
 - [Print device users](#print-device-users)
 
 ## API documentation
-*https://cloud.google.com/identity/docs/reference/rest#rest-resource:-v1.devices
+* https://cloud.google.com/identity/docs/reference/rest#rest-resource:-v1.devices
 
 ## Query documentation
 * https://support.google.com/a/answer/7549103
