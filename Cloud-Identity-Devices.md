@@ -5,12 +5,12 @@
 - [Create a company device](#create-a-company-device)
 - [Delete devices](#delete-devices)
 - [Wipe devices](#wipe-devices)
-- [Perform device actions](#performd-device-actions)
-- [Synchronize devices](#synhronize-devices)
+- [Perform device actions](#perform-device-actions)
+- [Synchronize devices](#synchronize-devices)
 - [Display devices](#display-devices)
 - [Print devices](#print-devices)
-- [Approve/block device users](#approve-block-device-users)
-- [Delete device userss](#delete-device-userss)
+- [Approve or block device users](#approve-or-block-device-users)
+- [Delete device users](#delete-device-users)
 - [Wipe device users](#wipe-device-users)
 - [Perform device user actions](#perform-device-user-actions)
 - [Display device users](#display-device-users)
@@ -202,7 +202,7 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
-## Approve/block device users
+## Approve or block device users
 Approve or block user profiles on a device.
 ```
 gam approve deviceuser <DeviceUserEntity> [doit]
