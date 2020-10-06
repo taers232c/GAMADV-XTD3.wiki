@@ -261,12 +261,12 @@ and `selectfilter` to choose a filter.
 ```
 [foo]
 domain = foo.com
-customer_id = 1111111111
+customer_id = C111111111
 config_dir = foo
 
 [goo]
 domain = goo.com
-customer_id = 2222222222
+customer_id = C222222222
 config_dir = goo
 
 [Filter510]

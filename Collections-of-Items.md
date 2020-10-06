@@ -116,8 +116,7 @@ Data fields identified in a `csvkmd` argument.
         <CourseWorkIDList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVSubkeySelector>|<CSVDataSelector>
 <CrOSEntity> ::=
         <CrOSIDList>|(cros_sn <SerialNumberList>)|
-        (query:<QueryCrOS>)|(query:orgunitpath:<OrgUnitPath>)|(query <QueryCrOS>)|
-        <FileSelector>|<CSVFileSelector>|<CSVkmdSelector>
+        (query:<QueryCrOS>)|(query:orgunitpath:<OrgUnitPath>)|(query <QueryCrOS>)
 <DeviceFileEntity> ::=
         <TimeList>|
         (first|last|allexceptfirst|allexceptlast <Number>)|
@@ -175,7 +174,8 @@ Data fields identified in a `csvkmd` argument.
 <MessageIDEntity> ::=
         <MessageIDList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <MobileEntity> ::=
-        <MobileItem>|<MobileList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>
+        <MobileIDList>|
+        (query:<QueryMobile>)|(query <QueryMobile>)
 <OrgUnitEntity> ::=
         <OrgUnitList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>
 <PrinterACLScopeEntity>::=

@@ -41,8 +41,7 @@
 
 <CrOSEntity> ::=
         <CrOSIDList> | (cros_sn <SerialNumberList>) |
-        (query:<QueryCrOS>)|(query:orgunitpath:<OrgUnitPath>)|(query <QueryCrOS>) |
-        <FileSelector> | <CSVFileSelector> | <CSVkmdSelector>
+        (query:<QueryCrOS>)|(query:orgunitpath:<OrgUnitPath>)|(query <QueryCrOS>)
 
 <CrOSAttribute> ::=
         (asset|assetid|tag <String>)|

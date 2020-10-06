@@ -14,12 +14,14 @@
 
 ## Definitions
 ```
-<QueryMobile> ::= <String> See: https://support.google.com/a/answer/7549103
+<QueryMobile> ::= <String>
+        See: https://support.google.com/a/answer/7549103
 <QueryMobileList> ::= "<QueryMobile>(,<QueryMobile>)*"
 <MobileID> ::= <String>
-<MobileItem> ::= <MobileID>|(query:<QueryMobile>)|(query <QueryMobile>)
-<MobileList> ::= "<MobileID>(,<MobileID>)*"
-<MobileEntity> ::= <MobileItem> | <MobileList> | <FileSelector> | <CSVkmdSelector>
+<MobileIDList> ::= "<MobileID>(,<MobileID>)*"
+<MobileEntity> ::=
+        <MobileIDList> |
+        (query:<QueryMobile>)|(query <QueryMobile>)
 
 <MobileAction> ::=
         admin_remote_wipe|wipe|
@@ -97,7 +99,7 @@ By default, Gam displays the information as an indented list of keys and values.
 ## Print mobile devices
 ```
 gam print mobile [todrive <ToDriveAttribute>*]
-        [(query <QueryMobile>)|(queries <QueryMobileList>)]
+        [(query <QueryMobile>)|(queries <QueryMobileList>) (querytime.* <Time>)*]
         [orderby <MobileOrderByFieldName> [ascending|descending]]
         [basic|full|allfields] <MobileFieldName>* [fields <MobileFieldNameList>]
         [delimiter <Character>] [appslimit <Number>] [oneappperrow] [listlimit <Number>]

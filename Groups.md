@@ -354,7 +354,7 @@ By default, only the group email address is displayed, these options specify wha
 * `cifields <CIGroupFieldNameList>` - A comma separated list of Cloud Identity Groups fields to display
 * `nodeprecated` - Do not display deprecated fields
 
-Some text fields may contain carriage returns or line feeds, displayin fields containing these characters will make processing the CSV file with a script hard; this option converts those characters to a text form.
+Some text fields may contain carriage returns or line feeds, displaying fields containing these characters will make processing the CSV file with a script hard; this option converts those characters to a text form.
 The default value is `csv_output_convert_cr_nl` from `gam.cfg`
 * `convertcrnl` - Convert carriage return to \r and line feed to \n
 

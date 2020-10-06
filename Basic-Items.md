@@ -77,6 +77,80 @@
         sd|sh|si|sk|sl|sn|so|sq|sr|sr-me|st|su|sv|sw|
         ta|te|tg|th|ti|tk|tl|tn|to|tr|tt|tum|tw|
         ug|uk|ur|uz|vi|wo|xh|yi|yo|zh-cn|zh-hk|zh-tw|zu
+<Locale> ::=
+        ''|    #Not defined
+        ar_eg| #Arabic, Egypt
+        az_az| #Azerbaijani, Azerbaijan
+        be_by| #Belarusian, Belarus
+        bg_bg| #Bulgarian, Bulgaria
+        bn_in| #Bengali, India
+        ca_es| #Catalan, Spain
+        cs_cz| #Czech, Czech Republic
+        cy_gb| #Welsh, United Kingdom
+        da_dk| #Danish, Denmark
+        de_ch| #German, Switzerland
+        de_de| #German, Germany
+        el_gr| #Greek, Greece
+        en_au| #English, Australia
+        en_ca| #English, Canada
+        en_gb| #English, United Kingdom
+        en_ie| #English, Ireland
+        en_us| #English, U.S.A.
+        es_ar| #Spanish, Argentina
+        es_bo| #Spanish, Bolivia
+        es_cl| #Spanish, Chile
+        es_co| #Spanish, Colombia
+        es_ec| #Spanish, Ecuador
+        es_es| #Spanish, Spain
+        es_mx| #Spanish, Mexico
+        es_py| #Spanish, Paraguay
+        es_uy| #Spanish, Uruguay
+        es_ve| #Spanish, Venezuela
+        fi_fi| #Finnish, Finland
+        fil_ph| #Filipino, Philippines
+        fr_ca| #French, Canada
+        fr_fr| #French, France
+        gu_in| #Gujarati, India
+        hi_in| #Hindi, India
+        hr_hr| #Croatian, Croatia
+        hu_hu| #Hungarian, Hungary
+        hy_am| #Armenian, Armenia
+        in_id| #Indonesian, Indonesia
+        it_it| #Italian, Italy
+        iw_il| #Hebrew, Israel
+        ja_jp| #Japanese, Japan
+        ka_ge| #Georgian, Georgia
+        kk_kz| #Kazakh, Kazakhstan
+        kn_in| #Kannada, India
+        ko_kr| #Korean, Korea
+        lt_lt| #Lithuanian, Lithuania
+        lv_lv| #Latvian, Latvia
+        ml_in| #Malayalam, India
+        mn_mn| #Mongolian, Mongolia
+        mr_in| #Marathi, India
+        my_mn| #Burmese, Myanmar
+        nl_nl| #Dutch, Netherlands
+        nn_no| #Nynorsk, Norway
+        no_no| #Bokmal, Norway
+        pa_in| #Punjabi, India
+        pl_pl| #Polish, Poland
+        pt_br| #Portuguese, Brazil
+        pt_pt| #Portuguese, Portugal
+        ro_ro| #Romanian, Romania
+        ru_ru| #Russian, Russia
+        sk_sk| #Slovak, Slovakia
+        sl_si| #Slovenian, Slovenia
+        sr_rs| #Serbian, Serbia
+        sv_se| #Swedish, Sweden
+        ta_in| #Tamil, India
+        te_in| #Telugu, India
+        th_th| #Thai, Thailand
+        tr_tr| #Turkish, Turkey
+        uk_ua| #Ukrainian, Ukraine
+        vi_vn| #Vietnamese, Vietnam
+        zh_cn| #Simplified Chinese, China
+        zh_hk| #Traditional Chinese, Hong Kong SAR China
+        zh_tw  #Traditional Chinese, Taiwan
 <MimeTypeShortcut> ::=
         gdoc|gdocument|
         gdrawing|
@@ -87,9 +161,9 @@
         gmap|
         gpresentation|
         gscript|
+        gsheet|gspreadsheet|
         gshortcut|
         g3pshortcut|
-        gsheet|gspreadsheet|
         gsite
 <MimeTypeName> ::= application|audio|font|image|message|model|multipart|text|video
 <MimeType> ::= <MimeTypeShortcut>|(<MimeTypeName>/<String>)
@@ -173,6 +247,7 @@
 ```
 <AccessToken> ::= <String>
 <AlertID> ::= <String>
+<APIScopeURL> ::= <String>
 <ASPID> ::= <String>
 <BuildingID> ::= <String>|id:<String>
 <CalendarACLScope> ::=
@@ -208,6 +283,9 @@
         digest|
         disabled|
         none|nomail
+<DeviceID> ::= devices/<String>
+<DeviceType> ::= android|chrome_os|google_sync|ios|linux|mac_os|windows
+<DeviceUserID> ::= devices/<String>/deviceUsers/<String>
 <DomainAlias> ::= <String>
 <DomainName> ::= <String>(.<String>)+
 <DriveFileACLRole> ::=
@@ -228,8 +306,12 @@
 <DriveFolderID> ::= <String>
 <DriveFolderName> ::= <String>
 <DriveFilePermission> ::=
-        anyone|anyonewithlink|user:<EmailAddress>|group:<EmailAddress>|
-        domain:<DomainName>|domainwithlink:<DomainName>;<DriveFileACLRole>
+        anyone;<DriveFileACLRole>|
+        anyonewithlink;<DriveFileACLRole>|
+        domain:<DomainName>;<DriveFileACLRole>|
+        domainwithlink:<DomainName>;<DriveFileACLRole>|
+        group:<EmailAddress>;<DriveFileACLRole>|
+        user:<EmailAddress>;<DriveFileACLRole>
 <DriveFilePermissionID> ::= anyone|anyonewithlink|id:<String>
 <DriveFilePermissionIDorEmail> ::= <DriveFilePermissionID>|<EmailAddress>
 <DriveFileRevisionID> ::= <String>
@@ -265,7 +347,6 @@
 <MaximumNumberOfSeats> ::= <Number>
 <MessageID> ::= <String>
 <MobileID> ::= <String>
-<MobileItem> ::= <MobileID>|(query:<QueryMobile>)|(query <QueryMobile>)
 <NumberOfSeats> ::= <Number>
 <OrgUnitID> ::= id:<String>
 <OrgUnitPath> ::= /|(/<String>)+
@@ -280,6 +361,10 @@
 <PrintJobAge> ::= <Number>(m|h|d|w)
 <PrintJobID> ::= <String>
 <PrintJobStatus> ::= done|error|held|in_progress|queued|submitted
+<ProjectID> ::= <String>
+        Must match this Python Regular Expression: [a-z][a-z0-9-]{4,28}[a-z0-9]
+<ProjectName> ::= <String>
+        Must match this Python Regular Expression: [a-zA-Z0-9 '"!-]{4,30}
 <PropertyKey> ::= <String>
 <PropertyValue> ::= <String>
 <QueryAlert> ::= <String>
@@ -289,6 +374,8 @@
         See: https://developers.google.com/google-apps/contacts/v3/reference#contacts-query-parameters-reference
 <QueryCrOS> ::= <String>
         See: https://support.google.com/chrome/a/answer/1698333
+<QueryDevice> ::= <String>
+        See: https://support.google.com/a/answer/7549103
 <QueryDriveFile> ::= <String>
         See: https://developers.google.com/drive/api/v3/search-files
 <QueryDynamicGroup> ::= <String>
@@ -314,6 +401,14 @@
 <SchemaName> ::= <String>
 <Section> ::= <String>
 <SerialNumber> ::= <String>
+<ServiceAccountName> ::= <String>
+        Must match this Python Regular Expression: [a-z][a-z0-9-]{4,28}[a-z0-9]
+<ServiceAccountDisplayName> ::= <String>
+        Maximum of 100 characters
+<ServiceAccountDescrition> ::= <String>
+       Maximumof 256 chcracters
+<ServiceAccountEmail> ::= <ServiceAccountName>@<ProjectID>.iam.gserviceaccount.com
+<ServiceAccountUniqueID> ::= <Number>
 <ServiceAccountKey> ::= <String>
 <SheetEntity> ::= <String>|id:<Number>
 <SiteACLScope> ::=
@@ -332,17 +427,27 @@
         See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 <Title> ::= <String>
 <ToDriveAttribute> ::=
-        (tduser <EmailAddress>)|
-        (tdtitle <String>)|
+        (tdbackupsheet (id:<Number>)|<String>)|
+        (tdclearfilter [<Boolean>])|
+        (tdcopysheet (id:<Number>)|<String>)|
         (tddescription <String>)|
-        (tdsheet <String>)|
-        (tdparent (id:<DriveFolderID>)|<DriveFolderName>)|(tdfileid <DriveFileID>)
-        (tdtimestamp [<Boolean>] [tddaysoffset <Number>] [tdhoursoffset <Number])|
+        (tdfileid <DriveFileID>)|
         (tdlocalcopy [<Boolean>])|
+        (tdlocale <Locale>)|
         (tdnobrowser [<Boolean>])|
-        (tdnoemail [<Boolean>])
+        (tdnoemail [<Boolean>])|
+        (tdparent (id:<DriveFolderID>)|<DriveFolderName>)|
+        (tdsheet (id:<Number>)|<String>)|
+        (tdtimestamp [<Boolean>] [tdtimeformat <String>]
+            [tddaysoffset <Number>] [tdhoursoffset <Number])|
+        (tdtimezone <TimeZone>)|
+        (tdtitle <String>)|
+        (tdcellwrap clip|overflow|wrap)|
+        (tdupdatesheet [<Boolean>])|
+        (tduser <EmailAddress>)
 <TransferID> ::= <String>
 <URI> ::= <String>
 <URL> ::= <String>
 <UserItem> ::= <EmailAddress>|<UniqueID>|<String>
+<UserName> ::= <<String>
 ```

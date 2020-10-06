@@ -49,6 +49,10 @@ activity_max_results
         how many should be retrieved in each API call
         Default: 100
         Range: 1 - 500
+admin_email
+        Google Admin email address
+        Default: Blank, address from OAUTH2.TXT will be used
+        Environment variable: GA_ADMIN_EMAIL
 api_calls_rate_check = false
         Should rate of Google API calls per 100 seconds be checked
         Default: False
@@ -85,7 +89,7 @@ cache_discovery_only
         The last combination caches GAM discovery API calls that usually return
         the same value without consuming large amounts of disc space as when
         all GAM API calls are cached.
-        Signal file: GamConfigDir/allcache.txt
+        Signal file: OldGamPath/allcache.txt
 charset
         Character set of gam batch, gam csv, gam loop files.
         Default: utf-8
@@ -182,7 +186,7 @@ customer_id
 debug_level
         If debug_level > 0, turn on API debugging output.
         Default: 0
-        Signal file: GamConfigDir/debug.gam
+        Signal file: OldGamPath/debug.gam
 device_max_results
         When retrieving lists of ChromeOS devices from API,
         how many should be retrieved in each API call
@@ -210,6 +214,13 @@ email_batch_size
         how many should be processed in each batch
         Default: 100
         Range: 1 - 100
+enable_dasa
+        Enable/disable Delegated Admin Service Account API Access
+	Will be used in the future to make all GAMADV-XTD3 API access via a service account
+        This is for non-production testing only!
+	admin_email, customer_id and domain must be set when enable_dasa is True,
+        customer_id may not be set to my_customer
+        Signal file: OldGamPath/enabledasa.txt
 event_max_results
         When retrieving lists of Calendar events from API,
         how many should be retrieved in each API call
@@ -257,13 +268,13 @@ no_browser
         If no_browser is True, GAM won't open a browser if todrive is set
         when creating CSV files and GAM prints a link and waits for
         the verification code when oauth2.txt is being created
-        Signal file: GamConfigDir/nobrowser.txt
+        Signal file: OldGamPath/nobrowser.txt
 no_cache
         Disable GAM API caching
-        Signal file: GamConfigDir/nocache.txt
+        Signal file: OldGamPath/nocache.txt
 no_update_check
         Disable GAM update check
-        Signal file: GamConfigDir/noupdatecheck.txt
+        Signal file: OldGamPath/noupdatecheck.txt
 no_verify_ssl
         Disable SSL certificate validation
 num_tbatch_threads
@@ -361,7 +372,7 @@ todrive_timezone
 	Default: ''
 todrive_user
         Email address of user to receive CSV files when todrive is specified
-        Default: '' which becomes admin user in oauth2.txt
+        Default: '' which becomes admin user in admin_email or address from oauth2.txt
 user_max_results
         When retrieving lists of Users from API,
         how many should be retrieved in each API call
@@ -378,6 +389,7 @@ $gam select default verify.
 Config File: /Users/admin/.gam/gam.cfg, Initialized
 Section: DEFAULT
   activity_max_results = 100
+  admin_email = ''
   api_calls_rate_check = false
   api_calls_rate_limit = 1000
   auto_batch_min = 0
@@ -392,16 +404,17 @@ Section: DEFAULT
   contact_max_results = 100
   csv_input_column_delimiter = ,
   csv_input_quote_char = '"'
-  csv_output_convert_cr_nl = false
   csv_output_column_delimiter = ,
+  csv_output_convert_cr_nl = false
   csv_output_field_delimiter = ' '
-  csv_output_header_filter = ''
   csv_output_header_drop_filter = ''
+  csv_output_header_filter = ''
   csv_output_line_terminator = lf
   csv_output_quote_char = '"'
+  csv_output_row_drop_filter = ''
   csv_output_row_filter = ''
   csv_output_users_audit = false
-  customer_id =
+  customer_id = my_customer
   debug_level = 0
   device_max_results = 200
   domain =
@@ -409,6 +422,7 @@ Section: DEFAULT
   drive_max_results = 1000
   drive_v3_native_names = true
   email_batch_size = 100
+  enable_dasa = false
   event_max_results = 250
   extra_args =
   inter_batch_wait = 0
@@ -416,6 +430,7 @@ Section: DEFAULT
   message_batch_size = 50
   message_max_results = 1000
   mobile_max_results = 100
+  multiprocess_pool_limit = 0
   never_time = Never
   no_browser = false
   no_cache = false
@@ -426,6 +441,7 @@ Section: DEFAULT
   oauth2_txt = oauth2.txt ; /Users/admin/.gam/oauth2.txt
   oauth2service_json = oauth2service.json ; /Users/admin/.gam/oauth2service.json
   section =
+  show_api_calls_retry_data = false
   show_convert_cr_nl = false
   show_counts_min = 1
   show_gettings = true
@@ -438,6 +454,7 @@ Section: DEFAULT
   timezone = utc
   tls_max_version = ''
   tls_min_version = 'TLSv1_2'
+  todrive_clearfilter = false
   todrive_clientaccess = false
   todrive_conversion = true
   todrive_localcopy = false
@@ -445,6 +462,7 @@ Section: DEFAULT
   todrive_nobrowser = false
   todrive_noemail = true
   todrive_parent = root
+  todrive_timeformat = ''
   todrive_timestamp = false
   todrive_timezone = ''
   todrive_user = ''
@@ -535,6 +553,7 @@ Edit gam.cfg to set up additional clients; it should look like this when complet
 ```
 [DEFAULT]
 activity_max_results = 100
+admin_email = ''
 api_calls_rate_check = false
 api_calls_rate_limit = 1000
 auto_batch_min = 0
@@ -549,16 +568,17 @@ config_dir = /Users/admin/.gam
 contact_max_results = 100
 csv_input_column_delimiter = ,
 csv_input_quote_char = '"'
-csv_output_convert_cr_nl = false
 csv_output_column_delimiter = ,
+csv_output_convert_cr_nl = false
 csv_output_field_delimiter = ' '
-csv_output_header_filter = ''
 csv_output_header_drop_filter = ''
+csv_output_header_filter = ''
 csv_output_line_terminator = lf
 csv_output_quote_char = '"'
+csv_output_row_drop_filter = 
 csv_output_row_filter = ''
 csv_output_users_audit = false
-customer_id = 0000000000
+customer_id = C000000000
 debug_level = 0
 device_max_results = 200
 domain = main.com
@@ -566,6 +586,7 @@ drive_dir = /Users/admin/Downloads
 drive_max_results = 1000
 drive_v3_native_names = true
 email_batch_size = 100
+enable_dasa = false
 event_max_results = 250
 extra_args =
 inter_batch_wait = 0
@@ -573,6 +594,7 @@ member_max_results = 200
 message_batch_size = 50
 message_max_results = 1000
 mobile_max_results = 100
+multiprocess_pool_limit = 0
 never_time = Never
 no_browser = false
 no_cache = false
@@ -583,6 +605,7 @@ num_threads = 5
 oauth2_txt = oauth2.txt
 oauth2service_json = oauth2service.json
 section =
+show_api_calls_retry_data = false
 show_convert_cr_nl = false
 show_counts_min = 1
 show_gettings = true
@@ -595,6 +618,7 @@ smtp_username = ''
 timezone = utc
 tls_max_version = ''
 tls_min_version = 'TLSv1_2'
+todrive_clearfilter = false
 todrive_clientaccess = false
 todrive_conversion = true
 todrive_localcopy = false
@@ -610,30 +634,30 @@ user_service_account_access_only = false
 
 [foo]
 domain = foo.com
-customer_id = 1111111111
+customer_id = C111111111
 config_dir = foo
 
 [goo]
 domain = goo.com
-customer_id = 2222222222
+customer_id = C222222222
 config_dir = goo
 ```
 To get information about your main client, don't select a section.
 ```
 $gam info domain
 Google Apps Domain: main.com
-Customer ID: 0000000000
+Customer ID: C000000000
 ...
 ```
 To get information about another client, select a section.
 ```
 $gam select foo info domain
 Google Apps Domain: foo.com
-Customer ID: 1111111111
+Customer ID: C111111111
 ...
 $gam select goo info domain
 Google Apps Domain: goo.org
-Customer ID: 4444444444
+Customer ID: C222222222
 ...
 ```
 Suppose you want to work with foo for a while, then switch to goo but don't want to keep typing gam select.

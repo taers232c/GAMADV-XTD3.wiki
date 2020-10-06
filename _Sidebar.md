@@ -55,6 +55,7 @@ Client Access
 * [Classroom - Guardians](Classroom-Guardians)
 * [Classroom - Invitations](Classroom-Invitations)
 * [Classroom - Membership](Classroom-Membership)
+* [Cloud Identity Devices](Cloud-Identity-Devices)
 * [Customer](Customer)
 * [Domains](Domains)
 * [Domains - Verification](Domains-Verification)
