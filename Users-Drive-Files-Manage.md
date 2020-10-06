@@ -362,7 +362,7 @@ is the name of each file referenced in `<DriveFileEntity>`. `<String>` can conta
 `<DriveFileName>`; e.g., `shortcutname "Shortcut to #filename#"`.
 
 There are two modes of operaton:
-* `<DriveFileParentAttribute>` - Create shortcuts in specific locaions
+* `<DriveFileParentAttribute>` - Create shortcuts in specific locations
   * `parentid <DriveFolderID>` - Folder ID.
   * `parentname <DriveFolderName>` - Folder name; the folder must be owned by `<UserTypeEntity>`.
   * `anyownerparentname <DriveFolderName>` - Folder name; the folder can be owned by any user, `<UserTypeEntity>` must be able to write to the folder.
