@@ -396,6 +396,12 @@ See [Password Notification](#password-notification)
 gam create user user@domain.com firtsname "First" lastname "Last" password "newpassword" notify user@home.com
 ```
 
+### Create users in bulk with password notifications to user and help desk
+```
+gam redirect stdout CreateUsers.log multiprocess redirect stderr stdout csv CreateUsers.csv
+     gam create user "~useremail" firstname "~firstname" lastname "~lastname" ou "~ou" password "~password" notify "~~notifyemail~~,helpdesk@domain.com"
+```
+
 ## Update a user
 ```
 gam update user <UserItem> [ignorenullpassword] <UserAttribute>* [noactionifalias]
