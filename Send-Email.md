@@ -112,7 +112,8 @@ gam sendemail destination@email.com from "IT Group<group@domain.com>" mailbox us
 ```
 
 ## Send an email to notify a person of their new GSuite account
-You can send a message with account details to an email address when creating a user; this might be the user's secondary email address.
+You can send a message with account details to an email address when creating|updating a user; this might be the user's secondary email address.
+You can specify additional recipients, e.g., help desk personnel.
 ```
 gam <UserTypeEntity> sendemail [recipient|to <RecipientEntity>] [replyto <EmailAddress>]
         [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage]
@@ -124,12 +125,12 @@ gam <UserTypeEntity> sendemail [recipient|to <RecipientEntity>] [replyto <EmailA
 ```
 
 By default, emails will be sent from the admin user named in oauth2.txt, override this with the `from <EmailAddress>` option.
-When using the Gmail API/SMTP, GAM gets no/little indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
+When using the Gmail API, GAM gets no/little indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
 could not be sent to the specified recipients.
 
 By default, messages are sent as plain text, use `html` or `html true` to indicate that the message is HTML.
 
-The `firstname|givenname`, `lastname|familyname` and `password` options are required when `newuser <UserItem>` is specified.
+The `recipient|to`, `firstname|givenname`, `lastname|familyname` and `password` options are required when `newuser <EmailAddress>` is specified.
 
 In the subject and message, these strings will be replaced with the specified values:
 * `#givenname#` - first/given name
