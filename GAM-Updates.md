@@ -9,6 +9,9 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 5.22.02
 
+Changed option `notify <EmailAddress>` in `gam create|update user` to `notify <EmailAddressList>`
+so that notifications about account creation|update can be sent to multiple recipients.
+
 Fixed bug where `gam config csv_output_column_delimiter "x"` was not being properly processed.
 
 ### 5.22.01

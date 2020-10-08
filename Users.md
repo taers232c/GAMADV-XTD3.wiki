@@ -49,6 +49,13 @@
         digest|
         disabled|
         none|nomail
+
+<DomainName> ::= <String>(.<String>)+
+<EmailAddress> ::=
+        <String>@<DomainName> |
+        <String> <<String>@<DomainName>> # The outer <> around <String>@<DomainName> are literal, e.g., IT Group<group@domain.com> 
+<EmailAddressList> ::= "<EmailAddress>(,<EmailAddress>)*"
+
 <GroupItem> ::= <EmailAddress>|<UniqueID>|<String>
 <GroupList> ::= "<GroupItem>(,<GroupItem>)*"
 <GroupRole> ::= owner|manager|member
@@ -258,13 +265,13 @@ password "helloworld" nohash
 ## Password Notification
 When creating a user or updating a user's password, you can send a message with details to an email address; this might be the user's secondary email address.
 ```
-notify <EmailAddress>
+notify <EmailAddressList>
 [subject <String>]
 [message|htmlmessage <String>|(file|htmlfile <FileName> [charset <CharSet>])|(gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
 (replace <Tag> <UserReplacement>)*
 [notifypassword <String>]
 ```
-* `notify <EmailAddress>` - Specify recipient
+* `notify <EmailAddressList>` - Specify recipients
 
 If subject is not specified, the following value will be used:
 * create - `Welcome to #domain#`
@@ -300,7 +307,7 @@ When you specify a hash method, the `<Password>` string is not interpretable by 
 If `<Password>` is hashed and you don't set `notifiypassword <String>`, `Contact administrator for password` is sent in the notification.
 
 The email is sent from the admin user identified in oauth2.txt, `gam oauth info` will show the value.
-Gam gets no indication as to the status of the message delivery; the admin user user will get a non-delivery receipt if the message could not be sent to the `notify <EmailAddress>`.
+Gam gets no indication as to the status of the message delivery; the admin user user will get a non-delivery receipt if the message could not be sent to the `notify <EmailAddressList>`.
 
 By default, messages are sent as plain text, use `html` or `html true` to indicate that the message is HTML.
 
@@ -367,7 +374,7 @@ clearschema <SchemaName>.<FieldName>
 ```
 gam create user <EmailAddress> [ignorenullpassword] <UserAttribute>*
         (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
-        [notify <EmailAddress>] [subject <String>] [notifypassword <String>]
+        [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
@@ -399,7 +406,7 @@ gam update user <UserItem> [ignorenullpassword] <UserAttribute>* [noactionifalia
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
         [createifnotfound] [notfoundpassword random|<Password>]
         (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
-        [notify <EmailAddress>] [subject <String>] [notifypassword <String>]
+        [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
@@ -411,7 +418,7 @@ gam update users <UserTypeEntity> [ignorenullpassword] <UserAttribute>* [noactio
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
         [createifnotfound] [notfoundpassword random|<Password>] (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
-        [notify <EmailAddress>] [subject <String>] [notifypassword <String>]
+        [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
@@ -423,7 +430,7 @@ gam <UserTypeEntity> update users [ignorenullpassword] <UserAttribute>* [noactio
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
         [createifnotfound] [notfoundpassword random|<Password>] (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
-        [notify <EmailAddress>] [subject <String>] [notifypassword <String>]
+        [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
