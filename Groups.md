@@ -213,7 +213,7 @@ gam create group <EmailAddress>
         [copyfrom <GroupItem>] <GroupAttribute>*
 gam update group|groups <GroupEntity> [email <EmailAddress>]
         [copyfrom <GroupItem>] <GroupAttribute>*
-        [makesecuritygroup] [dynamicgroupquery <QueryDynamicGroup>]
+        [makesecuritygroup|security] [alias|aliases <AliasList>] [dynamic <QueryDynamicGroup>]
         [admincreated <Boolean>]
 gam delete group|groups <GroupEntity>
 ```

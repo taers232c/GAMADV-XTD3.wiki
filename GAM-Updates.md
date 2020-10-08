@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.22.03
+
+Added options `alias|aliases <AliasList>` and `dynamic <QueryDynamicGroup>` to
+`gam update group` to allow setting options on Cloud Identity groups.
+
 ### 5.22.02
 
 Changed option `notify <EmailAddress>` in `gam create|update user` to `notify <EmailAddressList>`
