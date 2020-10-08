@@ -397,9 +397,11 @@ gam create user user@domain.com firtsname "First" lastname "Last" password "newp
 ```
 
 ### Create users in bulk with password notifications to user and help desk
+This command should be on a single line, it is wrapped here for clarity.
 ```
 gam redirect stdout CreateUsers.log multiprocess redirect stderr stdout csv CreateUsers.csv
-     gam create user "~useremail" firstname "~firstname" lastname "~lastname" ou "~ou" password "~password" notify "~~notifyemail~~,helpdesk@domain.com"
+     gam create user "~useremail" firstname "~firstname" lastname "~lastname" ou "~ou" password "~password"
+     notify "~~notifyemail~~,helpdesk@domain.com"
 ```
 
 ## Update a user
