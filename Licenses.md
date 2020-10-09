@@ -15,7 +15,7 @@
         Google-Coordinate|
         Google-Drive-storage|
         Google-Vault|
-        101001|101005|101006|101031|101033|101034
+        101001|101005|101031|101033|101034
 <ProductIDList> ::= "(<ProductID>|SKUID>)(,<ProductID>|SKUID>)*"
 
 <SKUID> ::=
@@ -27,7 +27,11 @@
         gams|postini|gsuitegams|gsuitepostini|gsuitemessagesecurity|Google-Apps-For-Postini|
         gal|gsl|lite|gsuitelite|Google-Apps-Lite|
         gau|gsb|unlimited|gsuitebusiness|Google-Apps-Unlimited|
-        gae|gse|enterprise|gsuiteenterprise|1010020020|
+        wsentplus|workspaceenterpriseplus|gae|gse|enterprise|gsuiteenterprise|1010020020|
+        wsbizplus|workspacebusinessplus|1010020025|
+        wsentstan|workspaceenterprisestandard|'1010020026|
+        wsbizstart|workspacebusinessstarter|1010020027|
+        wsbizstan|workspacebusinessstandard|1010020028|
         gsefe|e4e|gsuiteenterpriseeducation|1010310002|
         gsefes|e4es|gsuiteenterpriseeducationstudent|1010310003|
         gsbau|businessarchived|gsuitebusinessarchived|1010340002|
@@ -36,8 +40,8 @@
         gvstandard|voicestandard|googlevoicestandard|1010330004|
         gvpremier|voicepremier|googlevoicepremier|1010330002|
         chrome|cdm|googlechromedevicemanagement|Google-Chrome-Device-Management|
-        coordinate|googlecoordinate|Google-Coordinate|
-        gsuiteessentials|essentials|d4e|driveenterprise|drive4enterprise|1010060001|
+        wsess|workspaceesentials|gsuiteessentials|essentials|d4e|driveenterprise|drive4enterprise|1010060001|
+        wsentess|workspaceenterpriseessentials|1010060003|
         drive20gb|20gb|googledrivestorage20gb|Google-Drive-storage-20GB|
         drive50gb|50gb|googledrivestorage50gb|Google-Drive-storage-50GB|
         drive200gb|200gb|googledrivestorage200gb|Google-Drive-storage-200GB|

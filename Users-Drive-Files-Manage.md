@@ -69,6 +69,8 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 ```
 ```
 <DriveFileAttribute> ::=
+        (contentrestrictions readonly false)|
+        (contentrestrictions readonly true [reason <String>])|
         (copyrequireswriterpermission [<Boolean>])|
         (description <String>)|
         (folderColorRgb <ColorValue>)|
@@ -85,6 +87,7 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         (starred|star [<Boolean>])|
         (trashed|trash [<Boolean>])|
         (viewed|view [<Boolean>])|
+        (shortcut <DriveFileID>)|
         (viewerscancopycontent [<Boolean>])|
         (writerscanshare|writerscantshare [<Boolean>])
 
