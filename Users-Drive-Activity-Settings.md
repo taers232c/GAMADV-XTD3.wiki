@@ -8,7 +8,6 @@
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
-* https://developers.google.com/drive/activity/v1/reference/activities/list
 * https://developers.google.com/drive/activity/v2/migrating
 
 ## Query documentation
@@ -70,10 +69,8 @@
 
 ## Display drive activity
 Google has introduced Drive Activity API v2; it adds time and action filtering and has reorganized the format of the data.
-Drive Activity API v1 will be deprecated in December 2019.
+Drive Activity API v1 has been deprecated.
 * https://developers.google.com/drive/activity/v2/migrating
-
-GAMADV-XTD can do local filtering when Drive Activity API v1 is used.
 ```
 gam <UserTypeEntity> print|show driveactivity [v2] [todrive <ToDriveAttributes>*]
         [(fileid <DriveFileID>)|(folderid <DriveFolderID>)|
@@ -81,12 +78,11 @@ gam <UserTypeEntity> print|show driveactivity [v2] [todrive <ToDriveAttributes>*
          (query <QueryDriveFile>)]
         [start|starttime <Date>|<Time>] [end|endtime <Date>|<Time>]
         [action|actions [not] <DriveActivityActionList>]
-        [allevents|combinedevents|singleevents] [groupingstrategy driveui|none]
         [consolidationstrategy legacy|none]
         [idmapfile <FileName>|(gsheet <UserGoogleSheet>) [charset <String>] [columndelimiter <Character>] [quotechar <Character>]]
         [formatjson [quotechar <Character>]]
 ```
-By default, Drive Activity API v1 is used; the `v2` option selects Drive Activity API v2.
+By default, Drive Activity API v2 is used; the `v2` option is ignored.
 
 By default, drive activity for all files in the top level of My Drive will be displayed.
 * `fileid <DriveFileID>` - Display drive activity for file `<DriveFileID>`
@@ -95,28 +91,14 @@ By default, drive activity for all files in the top level of My Drive will be di
 * `drivefoldername <DriveFolderName>` - Display drive activity for all files in the folder  with name `<DriveFolderName>`
 * `query`  - Display drive activity for all files/folders selected by the query
 
-Activities can be filtered by time; with Drive Activity API v1, GAM does the filtering locally; with Drive Activity API v2
-Google does the filtering.
+Activities can be filtered by time.
 * `start|starttime <Date>|<Time>` - Display activities that occur on or after the specifed `<Date>|<Time>`
 * `end|endtime <Date>|<Time>` - Display activities that occur on or before the specifed `<Date>|<Time>`
 
-Activities can be filtered by action; ; with Drive Activity API v1, GAM does the filtering locally; with Drive Activity API v2
+Activities can be filtered by action.
 Google does the filtering.
-* `action|actions <DriveActivityVxActionList>` - Only display activities with the specified actions; by default, all actions are displayed
-* `action|actions not <DriveActivityVxActionList>` - Only display activities without the specified actions; by default, all actions are displayed
-
-### Drive Activity v1 API
-In the v1 API, the style of response changed when a consolidation ("grouping") strategy was set.
-Specifically, when consolidation was enabled, each activity contained the constituent singleEvents and a combinedEvent that summarized the common activity among those constituent events.
-When consolidation was disabled, the combinedEvent field contained the original unconsolidated event for each activity.
-Any of these events could, by itself, represent more than one action, such as a create along with a share.
-
-By default, Gam calls the API to display `combinedevents` with a grouping strategy of `none`; use these options to alter that behavior.
-* `allevents` - Display `combinedevents` and `singleevents`
-* `combinedevents` - Display `combinedevents`; this is the default
-* `singleevents` - Display `singleevents`
-* `groupingstrategy driveui` - This must be used with `singleevents` and `allevents`
-* `groupingstrategy none` - This is the default
+* `action|actions <DriveActivityActionList>` - Only display activities with the specified actions; by default, all actions are displayed
+* `action|actions not <DriveActivityActionList>` - Only display activities without the specified actions; by default, all actions are displayed
 
 The API only returns a permissionId and user name for each event but no user email address. To get an email address perform the
 following command to generate a file that contains the email address and permissionId for all users. You can substitute for `all users` if desired.
@@ -126,12 +108,11 @@ gam config auto_batch_min 1 redirect csv DriveSettings.csv multiprocess all user
 Then, use the `idmapfile DriveSettings.csv` option to have Gam generate a `user.emailAddress` column. The columns `email' and `permissionId`
 must be present in the file.
 
-### Drive Activity v2 API
 In the v2 API, the style of response does not change based on the consolidation strategy, as the returned DriveActivity always contains the full set of actors, targets, and actions.
 
 By default, Gam calls the API with a consolidation strategy of `none`; use these options to alter that behavior
-* `consolidationstrategy legacy` - 
-* `consolidationstrategy none` - This is the default
+* `consolidationstrategy legacy` - The individual activities are consolidated using the legacy strategy
+* `consolidationstrategy none` - The individual activities are not consolidated; this is the default
 
 The API only returns a userId for each event but no user name or  email address. To get a name and email address perform the
 following command to generate a file that contains the email address and permissionId for all users. You can substitute for `all users` if desired.
