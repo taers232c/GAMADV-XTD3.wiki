@@ -105,7 +105,7 @@ Arguments `serialnumber <String>` and `devicetype <DeviceType>` are required; yo
 
 ## Delete devices
 Delete a device from appearing in the Admin console, stop syncing for the device user.
-No user data should be revoved.
+No user data should be removed.
 ```
 gam delete device <DeviceEntity> [doit]
 ```
@@ -187,11 +187,11 @@ Select the view of devices to display:
 
 To AND query terms, put all of your terms in one query:
 ```
-gam print query "manufacturer:Meizu os:Android 7.0.0"
+gam print devices query "manufacturer:Meizu os:Android 7.0.0"
 ```
 To OR query terms, put the terms im multiple queries:
 ```
-gam print queries "'model:iPhone 6','model:samsung'"
+gam print devices queries "'model:iPhone 6','model:samsung'"
 ```
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
@@ -212,7 +212,7 @@ If `<DeviceUserEntity>` uses a query, the `doit` option must be used to enable e
 
 ## Delete device users
 Delete a device user from appearing in the Admin console, stop syncing for the device user.
-No user data should be revoved.
+No user data should be removed.
 ```
 gam delete deviceuser <DeviceUserEntity> [doit]
 ```
