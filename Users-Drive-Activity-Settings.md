@@ -9,6 +9,7 @@
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
 * https://developers.google.com/drive/activity/v2/migrating
+* https://developers.google.com/drive/activity/v2/reference/rest
 
 ## Query documentation
 * https://developers.google.com/drive/api/v3/search-files

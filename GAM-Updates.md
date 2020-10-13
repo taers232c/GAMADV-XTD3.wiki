@@ -7,6 +7,27 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.22.10
+
+Updated `gam user <UserItem> print driveactivity` to do additional checking to find
+values for user.name and user.emailAddress. Events return a `user` if a logged in user
+performed the action; events return an `impersonation` if an action was performed on behalf
+of a user via the Drive API; GAM now handles `impersonation` as well as `user`.
+
+### 5.22.09
+
+Fixed bug in `gam user <UserItem> print driveactivity` where the actor user names were
+incorrectly shown as the user `<UserItem>` rather than the actual user.
+
+### 5.22.08
+
+Fixed bug in `gam create device` that caused a trap.
+
+Fixed bug in `gam print org fromparent <OrgUnitPath> showparent` that caused `ERROR: API access Denied`
+when `<OrgUnitPath>` had no sub OUs.
+
+Handle error when `gam device` commands are issued but Service Account access is not enabled.
+
 ### 5.22.07
 
 Deleted options `alias|aliases <AliasList>` and `dynamic <QueryDynamicGroup>` from `gam update cigroup`
