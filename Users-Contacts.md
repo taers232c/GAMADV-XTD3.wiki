@@ -327,11 +327,17 @@ By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam <UserTypeEntity> print contacts [todrive <ToDriveAttribute>*] <UserContactSelection>
-        [basic|full|countsonly] [showgroups] [showdeleted]
+        [basic|full|countsonly] [showgroups|showgroupnameslist] [showdeleted]
         [orderby <ContactOrderByFieldName> [ascending|descending]]
         [fields <ContactFieldNameList>] [formatjson [quotechar <Character>]]
 ```
 If `countsonly` is specified, no contact fields are displayed, just the number of contacts.
+
+If `showgroups` is specified, contact group information, if any, will be displayed for each contact.
+
+If `showgroupnameslist` and `formatjson` are both specified, the key `ContactGroupsList` with a list of contact group names
+will be added to the JSON output.
+This key and its values can be used when creating contacts with the `json` option to set contact groups.
 
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
