@@ -636,18 +636,21 @@ The `<DriveFileEntityShortcut>` option was added in version 5.04.00.
         sharedwithme_notmydrive
 ```
 Definition of `<DriveFileEntityShortcut>`:
-* `alldrives` - All files accessible by the user; `My Drive`, `Shared with me`, `Shared drives`
-* `mydrive_any` - All files in `My Drive` owned by anyone
-* `mydrive_me` - All files in `My Drive` owned by the user; `'me' in owners`
-* `mydrive_others` - All files in `My Drive` owned by others; `not 'me' in owners`
-* `onlyteamdrives|onlyshareddrives` - All files in `Shared drives` accessible by the user
+* `alldrives` - All files accessible by the user; `My Drive` including orphans, `Shared with me`, `Shared drives`
+* `mydrive` - All files in `My Drive` excluding orphans; ownership controlled by `showownedby`
+* `mydrive_any` - All files in `My Drive` including orphans owned by anyone
+* `mydrive_me` - All files in `My Drive` including orphans owned by the user; `'me' in owners`
+* `mydrive_others` - All files in `My Drive` excluding orphans owned by others; `not 'me' in owners`
+* `mydrive_with_orphans` - All files in `My Drive` including orphans; ownership controlled by `showownedby`
+* `onlyshareddrives` - All files in `Shared drives` accessible by the user
+* `onlyteamdrives` - All files in `Shared drives` accessible by the user
 * `orphans` - All files in `My Drive` whose parentage doesn't lead to `My Drive`; `'me' in owners`
-* `ownedby_any` - All files in `My Drive` and `Shared with me` owned by anyone
-* `ownedby_me` - All files in `My Drive` owned by the user; `'me' in owners`
-* `ownedby_others` - All files in `My Drive` and `Shared with me` owned by others; `not 'me' in owners`
-* `root|mydrive` - All files in `My Drive` excluding orphans; ownership controlled by `showownedby`
-* `root_with_orphans|mydrive_with_orphans` - All files in `My Drive` including orphans; ownership controlled by `showownedby`
-* `sharedwithme_all` - All files in `My Drive` and `Shared with me` owned by others; `not 'me' in owners`
+* `ownedby_any` - All files in `My Drive` including orphans and `Shared with me` owned by anyone
+* `ownedby_me` - All files in `My Drive` including orphans owned by the user; `'me' in owners`
+* `ownedby_others` - All files in `My Drive` excluding orphans and `Shared with me` owned by others; `not 'me' in owners`
+* `root` - All files in `My Drive` excluding orphans; ownership controlled by `showownedby`
+* `root_with_orphans` - All files in `My Drive` including orphans; ownership controlled by `showownedby`
+* `sharedwithme` - All files in `My Drive` and `Shared with me` owned by others; `not 'me' in owners`
 * `sharedwithme_mydrive` - All files in `My Drive` owned by others; `not 'me' in owners`
 * `sharedwithme_notmydrive` - All files in `Shared with me` but not in `My Drive`; `not 'me' in owners`
 
