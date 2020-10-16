@@ -34,7 +34,13 @@ Batch files can contain the following types of lines:
 * Blank lines - Ignored
 * \# Comment line - Ignored
 * gam \<GAMArgumentList\> - Execute a GAM command 
-* commit-batch - GAM waits for all current running gam commands to complete before proceeding
+* commit-batch
+  * GAM waits for all running GAM commands to complete
+  * GAM continues
+* commit-batch \<String]>
+  * GAM waits for all running GAM commands to complete
+  * GAM prints \<String>\ and waits for the user to press any key
+  * GAM continues
 * print \<String\> - Print \<String\> on stderr
 
 Tbatch files can also contain the following line:
