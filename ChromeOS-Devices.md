@@ -9,6 +9,7 @@
     - [Example: Move CrOS devices from one OU to another](#example-move-cros-devices-from-one-ou-to-another)
     - [Example: Add a new note to existing notes](#example-add-a-new-note-to-existing-notes)
   - [Action ChromeOS devices](#action-chromeos-devices)
+  - [Send remote commands to ChromeOS devices](#send-remote-commands-to-chromeos-devices)
   - [Display ChromeOS devices](#display-chromeos-devices)
   - [Download a ChromeOS device file](#download-a-chromeos-device-file)
     - [Example](#example)
@@ -34,6 +35,7 @@
 ```BNF
 <OrgUnitPath> ::= /|(/<String)+
 <QueryCrOS> ::= <String> See: https://support.google.com/chrome/a/answer/1698333
+<CommandID> ::= <String>
 <CrOSID> ::= <String>
 <CrOSIDList> ::= "<CrOSID>(,<CrOSID>)*"
 <SerialNumber> ::= <String>
@@ -98,12 +100,19 @@
         lastsync|location|notes|serialnumber|status|supportenddate|user
 
 <CrOSAction> ::=
-        deprovision_same_model_replace|
         deprovision_different_model_replace|
         deprovision_retiring_device|
+        deprovision_same_model_replace|
         deprovision_upgrade_transfer|
         disable|
         reenable
+
+<CrOSCommand>
+        reboot|
+        remote_powerwash|
+        set_volume <0-100>|
+        wipe_users|
+        take_a_screenshot
 ```
 
 ## Manage ChromeOS devices
@@ -152,6 +161,14 @@ gam csv UpdateCrOS.csv gam update cros ~deviceId updatenotes "~~notes~~\n#notes#
 ## Action ChromeOS devices
 
 ```
+<CrOSAction> ::=
+        deprovision_different_model_replace|
+        deprovision_retiring_device|
+        deprovision_same_model_replace|
+        deprovision_upgrade_transfer|
+        disable|
+        reenable
+
 gam update cros <CrOSEntity> action <CrOSAction> [acknowledge_device_touch_requirement]
 gam <CrOSTypeEntity> update action <CrOSAction> [acknowledge_device_touch_requirement]
 ```
@@ -160,6 +177,57 @@ As deprovisioning ChromeOS devices in not reversible, you must enter `acknowledg
 when `<CrOSAction>` is `deprovision_same_model_replace`, `deprovision_different_model_replace`,
 `deprovision_retiring_device` or `deprovision_upgrade_transfer`.
 
+As deprovisioning ChromeOS devices in not reversible, you must enter `acknowledge_device_touch_requirement`
+when `<CrOSAction>` is `deprovision_same_model_replace`, `deprovision_different_model_replace`,
+`deprovision_retiring_device` or `deprovision_upgrade_transfer`.
+
+## Send remote commands to ChromeOS devices
+Thanks to Jay for most of the following.
+
+Send a remote command to the managed Chrome OS device. It's important to note that the device must be in a proper state to accept the command or an error may be returned.
+For example, the `reboot`, `set_volume` and `take_a_screenshot` commands only work if the device is configured in auto-start kiosk app mode.
+
+The `wipe_users` and `remote_powerwash` commands will erase all user data on the device and the `remote_powerwash` command will require that the device is physically reconnected to the
+WiFi network and re-enrolled before it can be managed again. These commands require the `doit` argument so that the admin confirms the potential loss of user data and management.
+
+Commands may take some time to execute on the remote device depending on the device state and connectivity to the Internet.
+It's strongly recommended that devices be forced to auto-reenroll before performing `remote_powerwash` to prevent the device from falling out of a managed state permanently.
+
+By default, GAM will wait 2 seconds and then check the status of the command before exiting. How many times GAM performs this status check can be configured with the `times_to_check_status` argument and
+is configurable from 0 to some large number. If the status reaches `EXPIRED`, `CANCELLED` or `EXECUTED_BY_CLIENT` then the command has finished and no more checks will be performed.
+```
+<CrOSCommand>
+        reboot|
+        remote_powerwash|
+        set_volume <0-100>|
+        wipe_users|
+        take_a_screenshot
+
+gam issuecommand cros <CrOSEntity> command <CrOSCommand> [times_to_check_status <Integer>] [doit]
+gam cros <CrOSTypeEntity> issuecommand command <CrOSCommand> [times_to_check_status <Integer>] [doit]
+```
+If the final status is not reached before GAM exits, you can issue the following commands to continue checking the status.
+```
+gam getcommand cros <CrOSEntity> commandid <CommandID> [times_to_check_status <Integer>]
+gam cros <CrOSTypeEntity> getcommand commandid <CommandID> [times_to_check_status <Integer>]
+```
+
+### Examples
+Remove user profile data from the device; the device will remain enrolled and connected.
+User data not synced to the Cloud including Downloads, Android app data and Crostini Linux VMs will be permanently lost.
+```
+gam issuecommand cros dd1d659a-0ea4-4e94-905e-4726c7a5f1e9 command wipe_users doit
+```
+Powerwash the device with serial number 143040348.
+```
+gam issuecommand cros query:id:143040348 command remote_powerwash times_to_check_status 10 doit
+```
+
+Powerwash all devices in the /StudentCarts OrgUnit. Devices will need to be manually reconnected to WiFi which may mean entering a PSK.
+Use `wipe_users` if that's going to create to much work for you.
+```
+gam issuecommand cros "query:orgunitpath:/StudentCarts" command remote_powerwash times_to_check_status 0 doit
+```
 ## Display ChromeOS devices
 
 ```

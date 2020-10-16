@@ -7,6 +7,24 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.22.13
+
+Following Jay's lead, added commands to send commands to ChromeOS devices.
+```
+<CrOSCommand>
+	reboot|
+	remote_powerwash|
+	set_volume <0-100>|
+	wipe_users|
+	take_a_screenshot
+
+gam issuecommand cros <CrOSEntity> command <CrOSCommand> [times_to_check_status <0-1000+>] [doit]
+gam cros <CrOSEntity> issuecommand command <CrOSCommand> [times_to_check_status <0-1000+>] [doit]
+gam getcommand cros <CrOSEntity> commandid <CommandID> [times_to_check_status <0-1000+>]
+gam cros <CrOSEntity> getcommand commandid <CommandID> [times_to_check_status <0-1000+>]
+```
+* https://github.com/taers232c/GAMADV-XTD3/wiki/ChromeOS-Devices
+
 ### 5.22.12
 
 Added check for more than one parent in `gam create|update|copy|move drivefile` and `gam create sheet`;

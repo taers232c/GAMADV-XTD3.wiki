@@ -263,6 +263,7 @@
 <ClassroomInvitationID> ::= <String>
 <ClientID> ::= <String>
 <ColorValue> ::= <ColorName>|<ColorHex>
+<CommandID> ::= <String>
 <ContactID> ::= <String>
 <ContactGroupID> ::= id:<String>
 <ContactGroupName> ::= <String>
