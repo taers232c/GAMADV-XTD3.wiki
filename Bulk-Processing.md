@@ -37,9 +37,9 @@ Batch files can contain the following types of lines:
 * commit-batch
   * GAM waits for all running GAM commands to complete
   * GAM continues
-* commit-batch \<String]>
+* commit-batch \<String\>
   * GAM waits for all running GAM commands to complete
-  * GAM prints \<String>\ and waits for the user to press any key
+  * GAM prints \<String\> and waits for the user to press any key
   * GAM continues
 * print \<String\> - Print \<String\> on stderr
 
