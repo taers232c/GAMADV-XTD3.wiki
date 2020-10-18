@@ -4,6 +4,7 @@
 - [Special quoting for course aliases](#special-quoting-for-course-aliases)
 - [Manage membership for a single course](#manage-membership-for-a-single-course)
 - [Manage membership for multiple courses](#manage-membership-for-multiple-courses)
+- [Bulk membership changes](#bulk-membership-changes)
 - [Display course membership](#display-course-membership)
 
 ## API documentation
@@ -89,6 +90,17 @@ When the `addonly` option is specified:
 When the `removeonly` option is specified:
 * members in the proposed roster that are not in the current roster will not be added
 * members in the current roster that are not in the proposed roster will be deleted
+
+## Bulk membership changes
+Suppose you have a CSV file (CourseStudents.csv) with headers: courseId,email
+
+Each row contains a course ID and a student email address.
+
+The following command will synchronize the membership for all courses.
+```
+gam redirect stdout ./CourseUpdates.txt redirect stderr stdout courses csvkmd CourseStudents.csv keyfield courseId datafield email sync students csvdata email
+```
+You can also do `add` and `delete` in this manner.
 
 ## Display course membership
 ```
