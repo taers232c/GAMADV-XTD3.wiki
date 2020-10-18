@@ -11,7 +11,7 @@
 - [User attribute `replace <Tag> <UserReplacement>` processing](Tag-Replace)
 
 ## API documentation
-* https://developers.google.com/gmail/api/v1/reference/users/settings/sendAs
+* https://developers.google.com/gmail/api/reference/rest/v1/users.settings.sendAs
 * https://developers.google.com/gmail/api/v1/reference/users/settings
 
 ## Definitions
