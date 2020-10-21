@@ -648,7 +648,7 @@ gam <UserTypeEntity> info users
 Unlike all other GAM commands, a `<UserTypeEntity>` value of `all users` is actually `all users_ns_susp` not `all users_ns`.
 This is backwards compatibilty issue.
 
-Starting in version `5.23.01`, the variable `quick_info_user` was added to `gam.cfg` to controls how much information that requires additional API calls is displayed.
+Starting in version `5.23.01`, the variable `quick_info_user` was added to `gam.cfg` to control how much information requiring additional API calls is displayed.
 (Prior to version `5.23.01`, assume `quick_info_user = False`.)
 
 `quick_info_user = False`: Gam makes additional API calls to get more information; you can selectively eliminate these calls to improve performance.
@@ -666,7 +666,7 @@ Starting in version `5.23.01`, the variable `quick_info_user` was added to `gam.
 * `licenses` - Display licenses for all SKUs
 * `allschemas` - Display all custom schemas
 
-These existing options enable the display of additional information..
+These existing options enable the display of additional information.
 * `schemas|custom <SchemaNambeList>` - Display the specified custom schemas
 * `(products|product <ProductIDList>)|(skus|sku <SKUIDList>)` - Display license information for a selected list of products/SKUs.
 
