@@ -614,37 +614,61 @@ No action is performed if `<UserItem>`, `<UserEntity>` or `<UserTypeEntity>` spe
 ## Display information about users
 This command displays information about a single user.
 ```
-gam info user [<UserItem>] [quick] [noaliases] [nogroups] [nolicenses|nolicences]
-        [noschemas|(schemas|custom <SchemaNameList>)|(customschemas <SchemaNameList>)]
+gam info user [<UserItem>]
+        [quick]
+        [noaliases|aliases]
+        [nobuildingnames|buildingnames]
+        [nogroups|groups]
+        [nolicenses|nolicences|licenses|licences]
+        [noschemas|allschemas|(schemas|custom <SchemaNameList>)|(customschemas <SchemaNameList>)]
         [userview] <UserFieldName>* [fields <UserFieldNameList>]
         [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
 ```
 These commands display information about multiple users.
 ```
-gam info users <UserTypeEntity> [quick] [noaliases] [nogroups] [nolicenses|nolicences]
-        [noschemas|(schemas|custom <SchemaNameList>)|(customschemas <SchemaNameList>)]
+gam info users <UserTypeEntity>
+        [quick]
+        [noaliases|aliases]
+        [nobuildingnames|buildingnames]
+        [nogroups|groups]
+        [nolicenses|nolicences|licenses|licences]
+        [noschemas|allschemas|(schemas|custom <SchemaNameList>)|(customschemas <SchemaNameList>)]
         [userview] <UserFieldName>* [fields <UserFieldNameList>]
         [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
-gam <UserTypeEntity> info users [quick] [noaliases] [nogroups] [nolicenses|nolicences]
-        [noschemas|(schemas|custom <SchemaNameList>)|(customschemas <SchemaNameList>)]
+gam <UserTypeEntity> info users
+        [quick]
+        [noaliases|aliases]
+        [nobuildingnames|buildingnames]
+        [nogroups|groups]
+        [nolicenses|nolicences|licenses|licences]
+        [noschemas|allschemas|(schemas|custom <SchemaNameList>)|(customschemas <SchemaNameList>)]
         [userview] <UserFieldName>* [fields <UserFieldNameList>]
         [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
 ```
 Unlike all other GAM commands, a `<UserTypeEntity>` value of `all users` is actually `all users_ns_susp` not `all users_ns`.
 This is backwards compatibilty issue.
 
-By default, Gam makes additional API calls for each user to get more information; you can selectively eliminate these calls to improve performance.
+Starting in version `5.23.01`, the variable `quick_info_user` was added to `gam.cfg` to controls how much information that requires additional API calls is displayed.
+(Prior to version `5.23.01`, assume `quick_info_user = False`.)
+
+`quick_info_user = False`: Gam makes additional API calls to get more information; you can selectively eliminate these calls to improve performance.
 * `noaliases` - Do not get alias information
+* `nobuildingnames` - Do not get building names for locations
 * `nogroups` - Do not get group membership information
 * `nolicenses|nolicences` - Do not get license information
 * `noschemas` - Do not get custom schema information, no additional API call is made but less data is downloaded
-* `quick` - Equivalent to `noaliases nogroups nolicenses noschemas`
+* `quick` - Equivalent to `noaliases nobuildingnames nogroups nolicenses noschemas`
 
-If `noschema` is not specified, Gam gets all custom schema information for a user.
-* `schemas|custom <SchemaNameList>` - Get custom schema information for a selected list of schemas
+`quick_info_user = true`: none of the additional API calls are made; these new options enable display of the additional information.
+* `aliases` - Display aliases
+* `buildingnames` - Display building names in locations
+* `groups` - Display groups
+* `licenses` - Display licenses for all SKUs
+* `allschemas` - Display all custom schemas
 
-If `nolicenses` is not specified, Gam makes additional API calls to get license information for approximately 20 SKUs.
-* `(products|product <ProductIDList>)|(skus|sku <SKUIDList>)` - Get license information for a selected list of products/SKUs.
+These existing options enable the display of additional information..
+* `schemas|custom <SchemaNambeList>` - Display the specified custom schemas
+* `(products|product <ProductIDList>)|(skus|sku <SKUIDList>)` - Display license information for a selected list of products/SKUs.
 
 By default, Gam displays fields that only an adminstrator can view.
 * `userview` - Only display fields that other users in the domain can view.

@@ -118,6 +118,7 @@ Section: DEFAULT
   num_threads = 5
   oauth2_txt = oauth2.txt ; /Users/admin/GAMConfig/oauth2.txt
   oauth2service_json = oauth2service.json ; /Users/admin/GAMConfig/oauth2service.json
+  quick_info_user = False
   section = ''
   show_api_calls_retry_data = false
   show_convert_cr_nl = false
@@ -455,6 +456,7 @@ Section: DEFAULT
   num_threads = 5
   oauth2_txt = oauth2.txt ; /Users/admin/GAMConfig/oauth2.txt
   oauth2service_json = oauth2service.json ; /Users/admin/GAMConfig/oauth2service.json
+  quick_info_user = False
   section = ''
   show_api_calls_retry_data = false
   show_convert_cr_nl = false
@@ -588,6 +590,7 @@ Section: DEFAULT
   num_threads = 5
   oauth2_txt = oauth2.txt ; C:\GAMConfig\oauth2.txt
   oauth2service_json = oauth2service.json ; C:\GAMConfig\oauth2service.json
+  quick_info_user = False
   section = ''
   show_api_calls_retry_data = false
   show_convert_cr_nl = false
@@ -937,6 +940,7 @@ Section: DEFAULT
   num_threads = 5
   oauth2_txt = oauth2.txt ; C:\GAMConfig\oauth2.txt
   oauth2service_json = oauth2service.json ; C:\GAMConfig\oauth2service.json
+  quick_info_user = False
   section = ''
   show_api_calls_retry_data = false
   show_convert_cr_nl = false

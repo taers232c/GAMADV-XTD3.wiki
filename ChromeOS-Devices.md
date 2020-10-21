@@ -68,6 +68,7 @@
         ethernetmacaddress0|
         firmwareversion|
         lastenrollmenttime|
+        lastknownnetwork|
         lastsync|
         macaddress|
         manufacturedate|
@@ -93,6 +94,7 @@
         cpustatusreports|
         devicefiles|
         diskvolumereports|
+        lastknownnetwork|
         recentusers|
         systemramfreereports
 
@@ -360,8 +362,7 @@ The first column will always be deviceId; the remaining field names will be sort
 otherwise, the remaining field names will appear in the order specified.
 
 - `basic` - Output these column headers: deviceId,annotatedAssetId,annotatedLocation,annotatedUser,lastSync,notes,serialNumber,status
-- `allfields/full` - Output all column headers including six list headers: activeTimeRanges, cpuStatusReports, deviceFiles, diskVolumeReports, recentUsers and systemRamFreeReports
-that repeat with multiple subvalues each, yielding a large number of columns that make the output hard to process.
+- `allfields/full` - Output all column headers including seven list headers: activeTimeRanges, cpuStatusReports, deviceFiles, diskVolumeReports, lastKnownNetwork, recentUsers and systemRamFreeReports that repeat with multiple subvalues each, yielding a large number of columns that make the output hard to process.
 - `nolists` -  Suppresses these six headers; if you want these headers in a more manageable form use the following arguments.
 - `<CrOSListFieldName>` - By default, one set of values for all `<CrOSListFieldName>` fields specified will be output on a separate row with all of the other headers.
 - `onerow` - Output all of the `<CrOSListFieldName>` on a single row

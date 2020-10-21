@@ -294,6 +294,9 @@ oauth2service_json
         Path to oauth2service.json
         Default: GamConfigDir/oauth2service.json
         Environment variable: OAUTHSERVICEFILE
+quick_info_user
+	Enable/disable display of information requiring additional API calls with "gam info user"
+        Default: False
 section
         Default section of gam.cfg.
         Default: DEFAULT
@@ -440,6 +443,7 @@ Section: DEFAULT
   num_threads = 5
   oauth2_txt = oauth2.txt ; /Users/admin/.gam/oauth2.txt
   oauth2service_json = oauth2service.json ; /Users/admin/.gam/oauth2service.json
+  quick_info_user = False
   section =
   show_api_calls_retry_data = false
   show_convert_cr_nl = false
@@ -604,6 +608,7 @@ num_tbatch_threads = 2
 num_threads = 5
 oauth2_txt = oauth2.txt
 oauth2service_json = oauth2service.json
+quick_info_user = False
 section =
 show_api_calls_retry_data = false
 show_convert_cr_nl = false
