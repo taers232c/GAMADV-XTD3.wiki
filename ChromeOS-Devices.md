@@ -179,9 +179,11 @@ As deprovisioning ChromeOS devices in not reversible, you must enter `acknowledg
 when `<CrOSAction>` is `deprovision_same_model_replace`, `deprovision_different_model_replace`,
 `deprovision_retiring_device` or `deprovision_upgrade_transfer`.
 
-As deprovisioning ChromeOS devices in not reversible, you must enter `acknowledge_device_touch_requirement`
-when `<CrOSAction>` is `deprovision_same_model_replace`, `deprovision_different_model_replace`,
-`deprovision_retiring_device` or `deprovision_upgrade_transfer`.
+Deprovisioning a device means the device will have to be physically wiped and re-enrolled to be managed by
+your domain again. This requires physical access to the device and is very time consuming to perform for
+each device. Please also be aware that deprovisioning can have an effect on your device license count.
+
+See https://support.google.com/chrome/a/answer/3523633 for full details.
 
 ## Send remote commands to ChromeOS devices
 Thanks to Jay for most of the following.
@@ -217,7 +219,7 @@ gam cros <CrOSTypeEntity> getcommand commandid <CommandID> [times_to_check_statu
 ### Examples
 Remove user profile data from the device; the device will remain enrolled and connected.
 User data not synced to the Cloud including Downloads, Android app data and Crostini Linux VMs will be permanently lost.
-Commands with issuecommand directly after gam will work with standard GAM & GAMADV-XTD, whereas commands where the issuecommand is after the cros <CrOSTypeEntity> will work with GAMADV-XTD. 
+Commands with issuecommand directly after gam will work with standard GAM & GAMADV-XTD3, whereas commands where the issuecommand is after the cros <CrOSTypeEntity> will work only with GAMADV-XTD3. 
 ```
 gam issuecommand cros dd1d659a-0ea4-4e94-905e-4726c7a5f1e9 command wipe_users doit
 ```
