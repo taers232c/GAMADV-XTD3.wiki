@@ -231,14 +231,14 @@ gam cros_queries "asset_id:CB1234,asset_id:CB5678" issuecommand command wipe_use
 Powerwash the device with serial number 143040348.
 ```
 gam issuecommand cros query:id:143040348 command remote_powerwash times_to_check_status 10 doit
-gam cros_sn 143040348 issuecommand command remote_powerwash doit
+gam cros_sn 143040348 issuecommand command remote_powerwash times_to_check_status 10 doit
 ```
 
 Powerwash all devices in the /StudentCarts OrgUnit. Devices will need to be manually reconnected to WiFi which may mean entering a PSK.
 Use `wipe_users` if that's going to create to much work for you.
 ```
 gam issuecommand cros "query:orgunitpath:/StudentCarts" command remote_powerwash times_to_check_status 0 doit
-gam cros_ou /StudentCarts issuecommand command remote_powerwash doit
+gam cros_ou /StudentCarts issuecommand command remote_powerwash times_to_check_status 0 doit
 ```
 ## Display ChromeOS devices
 
