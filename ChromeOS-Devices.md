@@ -220,15 +220,25 @@ User data not synced to the Cloud including Downloads, Android app data and Cros
 ```
 gam issuecommand cros dd1d659a-0ea4-4e94-905e-4726c7a5f1e9 command wipe_users doit
 ```
+Remove profiles using the annotatedAssetID, which is a user editable field, in this example the device has an asset ID of CB1234.
+```
+gam cros_query "asset_id:CB1234" issuecommand command wipe_users doit
+```
+For multiple devices you can sepatete each asset ID with a comma 
+```
+gam cros_queries "asset_id:CB1234,asset_id:CB5678" issuecommand command wipe_users doit
+```
 Powerwash the device with serial number 143040348.
 ```
 gam issuecommand cros query:id:143040348 command remote_powerwash times_to_check_status 10 doit
+gam cros_sn 143040348 issuecommand command remote_powerwash doit
 ```
 
 Powerwash all devices in the /StudentCarts OrgUnit. Devices will need to be manually reconnected to WiFi which may mean entering a PSK.
 Use `wipe_users` if that's going to create to much work for you.
 ```
 gam issuecommand cros "query:orgunitpath:/StudentCarts" command remote_powerwash times_to_check_status 0 doit
+gam cros_ou /StudentCarts issuecommand command remote_powerwash doit
 ```
 ## Display ChromeOS devices
 
