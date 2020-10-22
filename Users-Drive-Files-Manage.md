@@ -23,6 +23,7 @@
 * https://developers.google.com/drive/api/v3/ref-single-parent
 * https://developers.google.com/drive/api/v3/shared-drives-diffs
 * https://developers.google.com/drive/api/v3/shortcuts
+* https://support.google.com/a/answer/7374057
 
 ## Query documentation
 * https://developers.google.com/drive/api/v3/search-files
