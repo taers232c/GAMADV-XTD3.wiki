@@ -203,7 +203,7 @@ Suppose you have a source Shared Drive called 0AC_123456ABC with multiple files 
 
 The following command will copy the content, files and folders inside the source drive recursively, and put them in the target drive.
 ```
-gam user user@domain.com copy drivefile teamdrivefileid 0AC_123456ABC teamdriveparentid 0AE_98765ZXC mergewithparent recursive
+gam user user@domain.com copy drivefile teamdrivefileid 0AC_123ABC teamdriveparentid 0AE_987ZXC mergewithparent recursive
 ```
 
 ### Duplicate files
