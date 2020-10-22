@@ -4,6 +4,7 @@
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Copy files and folders](#copy-files-and-folders)
+  - [Copy content of shared drive to other shared drive](#example-copy-the-content-of-one-shared-drive-into-another-shared-drive)
 - [Move files and folders](#move-files-and-folders)
   - [Simple moves by changing parents](#simple-moves-by-changing-parents)
   - [Complex moves](#complex-moves)
