@@ -198,6 +198,14 @@ This is the default mode.
 * `teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>` - A Team Drive name and a folder name on that Team Drive.
 * If none of the parent options are specified, the moved file/folder will be located in the source folder.
 
+### Example: Copy the content of one shared drive into another shared drive
+Suppose you have a source Shared Drive called 0AC_123456ABC with multiple files and folders, and want to copy all of its content to the target Shared Drive 0AE_98765ZXC.
+
+The following command will copy the content, files and folders inside the source drive recursively, and put them in the target drive.
+```
+gam user user@domain.com copy drivefile teamdrivefileid 0AC_123456ABC teamdriveparentid 0AE_98765ZXC mergewithparent recursive
+```
+
 ### Duplicate files
 When moving files, these options control the action Gam takes when a target file has the same name and MIME type as the source file:
 * `duplicatefiles overwriteolder` - If the target file has an older `modifiedDate` than the source file, it will be deleted and replaced by the source file; otherwise no move will be made; this is the default action.
