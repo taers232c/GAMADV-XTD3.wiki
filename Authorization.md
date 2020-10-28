@@ -359,7 +359,7 @@ file or define a new section in `gam.cfg` that refrences a different `oauth2serv
 * `<ServiceAccountDisplayName>` - `<ServiceAccountName>`
 * `<ServiceAccountDescription>` - `<ServiceAccountDisplayName>`
 ```
-gam add svcacct [[admin] <EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
+gam create|add svcacct [[admin] <EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
         [saname <ServiceAccountName>] [sadisplayname <ServiceAccountDisplayName>]
         [sadescription <ServiceAccountDescription>]
 ```
@@ -402,7 +402,7 @@ Display Service Accounts as columns of fields.
 ```
 gam print svcaccts [[admin] <EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
         [showsakeys all|system|user]
-        [todrive <ToDriveAttributes>*] [formatjson [quotechar <Character>]]
+        [todrive <ToDriveAttribute>*] [formatjson [quotechar <Character>]]
 ```
 * `<EmailAddress>` - G Suite admin/GCP project manager; if omitted, you will be prompted for the address
 
@@ -627,7 +627,7 @@ Perform these steps:
 Create a a new service account in your project that will be used for the limited user;
 this will create `outh2service.json`.
 ```
-gam add svcacct name "gam-limited" displayname "GAM Limited"
+gam add svcacct saname "gam-limited" sadisplayname "GAM Limited"
 ```
 
 Authorize the  desired APIs; this will update `oauth2service.json` with the list of authorized APIs.
