@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.23.03
+
+Updated `gam print teamdriveacls user <EmailAddress>` to handle the following error:
+```
+ERROR: 403: insufficientAdministratorPrivileges - The requesting user does not have the administrator privileges required to access shared drive
+```
+
 ### 5.23.02
 
 Fixed bug in `gam info group <GroupEntity> ciallfields` that caused the error:
