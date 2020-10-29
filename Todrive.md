@@ -218,7 +218,7 @@ If `tdfileid <DriveFileID>` is not specified, a new file is created.
 
 ## Add a new sheet to an existing file
 * `tdfileid` - An existing/writable file for the uploaded file.
-* `tdaddsheet` - In conjunction with `tdfileid`, a new sheet will be added to an existing/writeable file.
+* `tdaddsheet` - In conjunction with `tdfileid`, a new sheet will be added to an existing/writeable file. All other sheets are unaffected.
 
 ## Update an existing sheet within an existing file
 * `tdupdatesheet` - In conjunction with `tdfileid` and `tdsheet`, an existing sheet in an existing/writeable file is updated.
