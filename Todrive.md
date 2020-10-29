@@ -11,6 +11,7 @@
   - [Open browser and send email](#open-browser-and-send-email)
   - [Local copy](#local-copy)
   - [Update existing file with a new sheet](#update-existing-file-with-a-new-sheet)
+  - [Add a new sheet to an existing file](#add-a-new-sheet-to-an-existing-file)
   - [Update an existing sheet within an existing file](#update-an-existing-sheet-within-an-existing-file)
 - [Redirect CSV](#redirect-csv)
 - [Limited Service Account Access](#limited-service-account-access)
@@ -157,6 +158,7 @@ direct the uploaded file to a particular user and location and add a timestamp t
 
 ```
 <ToDriveAttribute> ::=
+        (tdaddsheet [<Boolean>])|
         (tdbackupsheet (id:<Number>)|<String>)|
         (tdclearfilter [<Boolean>])|
         (tdcopysheet (id:<Number>)|<String>)|
@@ -213,6 +215,10 @@ If `tdfileid <DriveFileID>` is not specified, a new file is created.
 ## Update existing file with a new sheet
 * `tdfileid` - An existing/writable file for the uploaded file.
 * `tdsheet <String>` - A new sheet with name `<String>` will be created and assigned a new sheet ID. All other sheets will be deleted.
+
+## Add a new sheet to an existing file
+* `tdfileid` - An existing/writable file for the uploaded file.
+* `tdaddsheet` - In conjunction with `tdfileid`, a new sheet will be added to an existing/writeable file.
 
 ## Update an existing sheet within an existing file
 * `tdupdatesheet` - In conjunction with `tdfileid` and `tdsheet`, an existing sheet in an existing/writeable file is updated.
