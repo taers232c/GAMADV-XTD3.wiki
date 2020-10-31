@@ -45,7 +45,7 @@
 ## Copy files and folders
 ```
 gam <UserTypeEntity> copy drivefile <DriveFileEntity> [newfilename <DriveFileName>]
-        [summary [<Boolean>]] [excludetrashed] [returnidonly]
+        [summary [<Boolean>]] [excludetrashed] [returnidonly|returnlinkonly]
         <DriveFileCopyAttribute>* [mergewithparent [<Boolean>]] [recursive [depth <Number>]]
         [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
         [duplicatefolders merge|duplicatename|uniquename|skip]
@@ -149,6 +149,7 @@ Use the `summary` option to get a two-line summary of the actions performed.
 
 By default, the user, file name, copied file name and id values are displayed on stdout.
 * `returnidonly` - Display just the file ID of the copied file as output
+* `returnlinkonly` - Display just the file webViewLink of the copied file as output
 
 When copying folders, the option is only useful when copying a folder without recursion. 
 

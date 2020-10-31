@@ -135,6 +135,14 @@ todrive_parent
         Parent folder for CSV files when todrive is specified;
         can be id:<DriveFolderID> or <DriveFolderName>
         Default: root
+todrive_sheet_timestamp
+        Enable/disable adding a timestamp to the sheet (tab) title of CSV files when todrive is specified
+        Default: False
+todrive_sheet_timeformat
+        Format of the timestamp added to the sheet (tab) title of CSV files
+        See: https://docs.python.org/3/library/datetime.html#strftime-strptime-behavior
+        Default: '' which selects an ISO format timestamp
+        Example: %Y-%m-%dT%H:%M:%S will display as 2020-07-06T17:48:54
 todrive_timestamp
         Enable/disable adding a timestamp to the title of CSV files when todrive is specified
         Default: False
@@ -159,7 +167,6 @@ direct the uploaded file to a particular user and location and add a timestamp t
 ```
 <ToDriveAttribute> ::=
         (tdaddsheet [<Boolean>])|
-        (tdaddsheettitle <String>)|
         (tdbackupsheet (id:<Number>)|<String>)|
         (tdclearfilter [<Boolean>])|
         (tdcopysheet (id:<Number>)|<String>)|
@@ -171,8 +178,9 @@ direct the uploaded file to a particular user and location and add a timestamp t
         (tdnoemail [<Boolean>])|
         (tdparent (id:<DriveFolderID>)|<DriveFolderName>)|
         (tdsheet (id:<Number>)|<String>)|
-        (tdtimestamp [<Boolean>] [tdtimeformat <String>]
-            [tddaysoffset <Number>] [tdhoursoffset <Number])|
+        (tdsheettimestamp [<Boolean>] [tdsheettimeformat <String>])
+        (tdtimestamp [<Boolean>] [tdtimeformat <String>])|
+        ([tddaysoffset <Number>] [tdhoursoffset <Number])|
         (tdtimezone <TimeZone>)|
         (tdtitle <String>)|
         (tdcellwrap clip|overflow|wrap)|
@@ -196,6 +204,8 @@ If `tdfileid <DriveFileID>` is not specified, a new file is created.
 * `tdtitle` - The title for the uploaded file, if not specified, the Gam default title is used.
 * `tddescription` - The description for the uploaded file, if not specified, the command line that created the file is used.
 * `tdsheet <String>` - The sheet name in the uploaded file if it is uploaded as a Google Sheet, if not specified, the `tdtitle` is used.
+* `tdsheettimestamp` - Should a timestamp (of the time the file is uploaded to Google) be added to the sheet (tab) title of the uploaded file; if not specified, the `todrive_sheet_timestamp` value from gam.cfg is used, that value defaults to False.
+* `tdsheettimeformat` - Format of the timestamp added to the sheet (tab) title of the uploaded file; if not specified, the `todrive_sheet_timeformat` value from gam.cfg is used, that value defaults to '' which selects an ISO format timestamp.
 * `tdtimestamp` - Should a timestamp (of the time the file is uploaded to Google) be added to the title of the uploaded file; if not specified, the `todrive_timestamp` value from gam.cfg is used, that value defaults to False.
 * `tdtimeformat` - Format of the timestamp added to the title of the uploaded file; if not specified, the `todrive_timeformat` value from gam.cfg is used, that value defaults to '' which selects an ISO format timestamp.
   * See: https://docs.python.org/3/library/datetime.html#strftime-strptime-behavior
@@ -220,7 +230,7 @@ If `tdfileid <DriveFileID>` is not specified, a new file is created.
 ## Add a new sheet to an existing file
 * `tdfileid` - An existing/writable file for the uploaded file.
 * `tdaddsheet` - In conjunction with `tdfileid`, a new sheet will be added to an existing/writeable file. All other sheets are unaffected.
-* `tdaddsheettitle` - The title of the new sheet; if not specified, this will be the same value as `tdtitle`.
+* `tdsheet <String>` - The title of the new sheet; if not specified, this will be the same value as `tdtitle`.
 
 ## Update an existing sheet within an existing file
 * `tdupdatesheet` - In conjunction with `tdfileid` and `tdsheet`, an existing sheet in an existing/writeable file is updated.
