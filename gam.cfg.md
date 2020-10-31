@@ -366,6 +366,14 @@ todrive_parent
         Parent folder for CSV files when todrive is specified;
         can be id:<DriveFolderID> or <DriveFolderName>
         Default: root
+todrive_sheet_timestamp
+        Enable/disable adding a timestamp to the sheet (tab) title of CSV files when todrive is specified
+        Default: False
+todrive_sheet_timeformat
+        Format of the timestamp added to the sheet (tab) title of CSV files
+        See: https://docs.python.org/3/library/datetime.html#strftime-strptime-behavior
+        Default: '' which selects an ISO format timestamp
+        Example: %Y-%m-%dT%H:%M:%S will display as 2020-07-06T17:48:54
 todrive_timestamp
         Enable/disable adding a timestamp to the title of CSV files when todrive is specified
         Default: False
@@ -466,6 +474,8 @@ Section: DEFAULT
   todrive_nobrowser = false
   todrive_noemail = true
   todrive_parent = root
+  todrive_sheet_timeformat = ''
+  todrive_sheet_timestamp = false
   todrive_timeformat = ''
   todrive_timestamp = false
   todrive_timezone = ''
@@ -631,6 +641,8 @@ todrive_locale = ''
 todrive_nobrowser = false
 todrive_noemail = true
 todrive_parent = root
+todrive_sheet_timeformat = ''
+todrive_sheet_timestamp = false
 todrive_timestamp = false
 todrive_timezone = ''
 todrive_user = ''

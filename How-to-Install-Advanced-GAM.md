@@ -141,6 +141,8 @@ Section: DEFAULT
   todrive_nobrowser = false
   todrive_noemail = true
   todrive_parent = root
+  todrive_sheet_timeformat = ''
+  todrive_sheet_timestamp = false
   todrive_timeformat = ''
   todrive_timestamp = false
   todrive_timezone = ''
@@ -479,6 +481,8 @@ Section: DEFAULT
   todrive_nobrowser = false
   todrive_noemail = true
   todrive_parent = root
+  todrive_sheet_timeformat = ''
+  todrive_sheet_timestamp = false
   todrive_timeformat = ''
   todrive_timestamp = false
   todrive_timezone = ''
@@ -613,6 +617,8 @@ Section: DEFAULT
   todrive_nobrowser = false
   todrive_noemail = true
   todrive_parent = root
+  todrive_sheet_timeformat = ''
+  todrive_sheet_timestamp = false
   todrive_timeformat = ''
   todrive_timestamp = false
   todrive_timezone = ''
@@ -963,6 +969,8 @@ Section: DEFAULT
   todrive_nobrowser = false
   todrive_noemail = true
   todrive_parent = root
+  todrive_sheet_timeformat = ''
+  todrive_sheet_timestamp = false
   todrive_timeformat = ''
   todrive_timestamp = false
   todrive_timezone = ''
