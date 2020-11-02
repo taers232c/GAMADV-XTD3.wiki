@@ -303,8 +303,8 @@ gam print groups [todrive <ToDriveAttribute>*]
         [([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|
          (select <GroupEntity>)]
         [showownedby <UserItem>]
-        [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>]
-        [descriptionmatchpattern <RegularExpression>] (matchsetting [not] <GroupAttribute>)*
+        [emailmatchpattern [not] <RegularExpression>] [namematchpattern [not] <RegularExpression>]
+        [descriptionmatchpattern [not] <RegularExpression>] (matchsetting [not] <GroupAttribute>)*
         [admincreatedmatch <Boolean>]
         [maxresults <Number>]
         [allfields|([basic] [settings] <GroupFieldName>* [fields <GroupFieldNameList>])]
@@ -330,8 +330,11 @@ When using `query <QueryGroup>` with the `name:{PREFIX}*` query, `PREFIX` must c
 
 These options further limit the list of groups selected above:
 * `emailmatchpattern <RegularExpression>` - Limit display to groups whose email address matches `<RegularExpression>`
+* `emailmatchpattern not <RegularExpression>` - Limit display to groups whose email address does not match `<RegularExpression>`
 * `namematchpattern <RegularExpression>` - Limit display to groups whose name matches `<RegularExpression>`
+* `namematchpattern not <RegularExpression>` - Limit display to groups whose name does not match `<RegularExpression>`
 * `descriptionmatchpattern <RegularExpression>` - Limit display to groups whose description matches `<RegularExpression>`
+* `descriptionmatchpattern not <RegularExpression>` - Limit display to groups whose description does not match `<RegularExpression>`
 * `admincreatedmatch True` - Limit display to groups created by administrators
 * `admincreatedmatch False` - Limit display to groups created by users
 * `matchsetting <GroupAttribute>` - Limit display to groups that have `<GroupAttribute>`

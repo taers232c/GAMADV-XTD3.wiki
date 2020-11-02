@@ -335,8 +335,8 @@ gam print group-members [todrive <ToDriveAttribute>*]
          (group|group_ns|group_susp <GroupItem>)|
          (select <GroupEntity>)]
         [showownedby <UserItem>]
-        [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>]
-        [descriptionmatchpattern <RegularExpression>]
+        [emailmatchpattern [not] <RegularExpression>] [namematchpattern [not] <RegularExpression>]
+        [descriptionmatchpattern [not] <RegularExpression>]
         [admincreatedmatch <Boolean>]
         [roles <GroupRoleList>] [members] [managers] [owners] [membernames] <MembersFieldName>*
         [notsuspended|suspended]
@@ -361,8 +361,11 @@ When using `query <QueryGroup>` with the `name:{PREFIX}*` query, `PREFIX` must c
 
 These options further limit the list of groups selected above:
 * `emailmatchpattern <RegularExpression>` - Limit display to groups whose email address matches `<RegularExpression>`
+* `emailmatchpattern not <RegularExpression>` - Limit display to groups whose email address does not match `<RegularExpression>`
 * `namematchpattern <RegularExpression>` - Limit display to groups whose name matches `<RegularExpression>`
+* `namematchpattern not <RegularExpression>` - Limit display to groups whose name does not match `<RegularExpression>`
 * `descriptionmatchpattern <RegularExpression>` - Limit display to groups whose description matches `<RegularExpression>`
+* `descriptionmatchpattern not <RegularExpression>` - Limit display to groups whose description does not match `<RegularExpression>`
 * `admincreatedmatch True` - Limit display to groups created by administrators
 * `admincreatedmatch False` - Limit display to groups created by users
 
@@ -426,8 +429,8 @@ gam show group-members
          (group|group_ns|group_susp <GroupItem>)|
          (select <GroupEntity>)]
         [showownedby <UserItem>]
-        [emailmatchpattern <RegularExpression>] [namematchpattern <RegularExpression>]
-        [descriptionmatchpattern <RegularExpression>]
+        [emailmatchpattern [not] <RegularExpression>] [namematchpattern [not] <RegularExpression>]
+        [descriptionmatchpattern [not] <RegularExpression>]
         [admincreatedmatch <Boolean>]
         [roles <GroupRoleList>] [members] [managers] [owners] [depth <Number>]
         [notsuspended|suspended]
@@ -449,8 +452,11 @@ When using `query <QueryGroup>` with the `name:{PREFIX}*` query, `PREFIX` must c
 
 These options further limit the list of groups selected above:
 * `emailmatchpattern <RegularExpression>` - Limit display to groups whose email address matches `<RegularExpression>`
+* `emailmatchpattern not <RegularExpression>` - Limit display to groups whose email address does not match `<RegularExpression>`
 * `namematchpattern <RegularExpression>` - Limit display to groups whose name matches `<RegularExpression>`
+* `namematchpattern not <RegularExpression>` - Limit display to groups whose name does not match `<RegularExpression>`
 * `descriptionmatchpattern <RegularExpression>` - Limit display to groups whose description matches `<RegularExpression>`
+* `descriptionmatchpattern not <RegularExpression>` - Limit display to groups whose description does not match `<RegularExpression>`
 * `admincreatedmatch True` - Limit display to groups created by administrators
 * `admincreatedmatch False` - Limit display to groups created by users
 
