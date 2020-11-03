@@ -3,6 +3,7 @@
 - [Variables](#variables)
 - [Multiple Computers](#multiple-computers)
 - [Multiple Customers and Domains](#multiple-customers-and-domains)
+- [Multiple Users-Projects on One Computer](#multiple-users-projects-on-one-computer)
 
 ## Introduction
 GAM uses a configuration file, gam.cfg, to store the values of the various environment variables
@@ -799,4 +800,31 @@ In the second case, you want the output for each domain administrator in a separ
 the csv command.
 ```
 $gam csv InfoDomains.csv select ~Section redirect csv Files-~~Domain~~-Admin.csv user "~AdminUser" show filelist id
+```
+
+## Multiple Users-Projects on One Computer
+You can have multiple users with distinct logins on the same computer share `gam.cfg` but each
+reference a unique `[Section]`; this might be done if you want each user to have their own GAM
+project for auditing purposes.
+
+The system environment variable GAMCFGDIR references GamCfgDir, the folder containing gam.cfg.
+Make a subdirectory in GamCfgDir for each user to contain their authorization files.
+In gam.cfg, make a section for each user and set config_dir to the name of the subdirectory.
+The subdirectory name and section name to not have to be the same.
+```
+[foo]
+config_dir = foo
+
+[goo]
+config_dir = goo
+```
+
+Login as each user and set the user environment variable GAMCFGSECTION to reference their section;
+e.g., `GAMCFGSECTION=foo`.
+
+Now, create their project and authorization.
+```
+gam create groject
+gam oauth create
+gam user user@domain.com check serviceaccount
 ```
