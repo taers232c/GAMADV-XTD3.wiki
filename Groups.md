@@ -398,13 +398,13 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
-### Examples
-Display groups with no members.
+## Examples
+### Display groups with no members.
 ```
 gam config csv_output_row_filter "directMembersCount:count=0" print groups directmemberscount
 ```
 
-## Display a group and its parents
+### Display a group and its parents
 Display a group and its parents in CSV format.
 ```
 gam print grouptree <GroupEntity> [todrive <ToDriveAttribute>*]
@@ -413,3 +413,7 @@ Display a group and its parents as an indented list.
 ```
 gam show grouptree <GroupEntity>
 ```
+### Display group owners in your domain, but excluding groups where the email starts with a 4 digit code
+```
+gam print group-members domain <Your Domain> emailmatchpattern not '^1234.*' roles owners
+````
