@@ -20,7 +20,7 @@ Updated `gam <UserTypeEntity> delete photo` to handle `Error 500 Internal error.
 
 ### 5.23.08
 
-Added optional qualifer `not` to match patterns in `gam print groups` and `gam print|show group-members`.
+Added optional qualifier `not` to match patterns in `gam print groups` and `gam print|show group-members`.
 The groups will be selected if the `matchpattern` does not match the `<RegularExpression>`.
 ```
 emailmatchpattern [not] <RegularExpression>
