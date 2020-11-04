@@ -7,6 +7,17 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.24.01
+
+Fixed bug introduced in 5.23.06 where `todrive tdfileid <FileID> tdaddsheet tdsheet "Sheet Title"`
+caused the error:
+```
+ERROR: Drive File ID: <FileID>, Sheet: "Sheet Title", Not Found
+```
+
+Added code to verify that `todrive tdfileid <FileID> tdaddsheet tdsheet "Sheet Title"` does not reference
+an existing sheet.
+
 ### 5.24.00
 
 Added a new environment variable `GAMCFGSECTION` that selects a `[Section]` within `gam.cfg`.
