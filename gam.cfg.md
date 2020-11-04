@@ -803,14 +803,14 @@ $gam csv InfoDomains.csv select ~Section redirect csv Files-~~Domain~~-Admin.csv
 ```
 
 ## Multiple Users-Projects on One Computer
-You can have multiple users with distinct logins on the same computer share `gam.cfg` but each
+You can have multiple users with distinct logins on the same computer share the `[DEFAULT]` section of `gam.cfg` but each
 reference a unique `[Section]`; this might be done if you want each user to have their own GAM
 project for auditing purposes.
 
 The system environment variable GAMCFGDIR references GamCfgDir, the folder containing gam.cfg.
 Make a subdirectory in GamCfgDir for each user to contain their authorization files.
 In gam.cfg, make a section for each user and set config_dir to the name of the subdirectory.
-The subdirectory name and section name to not have to be the same.
+The subdirectory name and section name do not have to be the same.
 ```
 [foo]
 config_dir = foo
@@ -822,9 +822,14 @@ config_dir = goo
 Login as each user and set the user environment variable GAMCFGSECTION to reference their section;
 e.g., `GAMCFGSECTION=foo`.
 
-Now, create their project and authorization.
+Now, create their project and authorization; all files will be written to their sub-directory.
 ```
 gam create groject
 gam oauth create
 gam user user@domain.com check serviceaccount
 ```
+
+The values, `customer_id` and `domain` for example, in the `[DEFAULT]` section will be shared by all users.
+If a user does `gam config <VariableName> <Value> save`, `<VariableName> = <Value>` will be written to their section only.
+
+When GAMCFGSECTION is set, an error will be generated if the user tries to change the section with `gam select <Section>`.
