@@ -90,6 +90,7 @@ gam <UserTypeEntity> sync license <SKUID> [product|productid <ProductID>]
         [addonly|removeonly] [preview] [actioncsv]
 ```
 * GAM determines which users currently hold a license for `<SKUID>`.
+
 Default:
 * The license will be deleted for all current license holders that are not in `<UserTypeEntity>`.
 * The license will be added for all users in `<UserTypeEntity>` that are not current license holders.
