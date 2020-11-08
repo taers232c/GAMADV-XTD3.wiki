@@ -83,7 +83,7 @@ Configure it at Admin Console/Apps/G Suite/Gmail/Advanced settings/Routing/SMTP 
 
 ## Send an email
 ```
-gam sendemail [recipient|to] <RecipientEntity> [from <EnailAddress>] [mailbox <EmailAddress>] [replyto <EmailAddress>]
+gam sendemail [recipient|to] <RecipientEntity> [from <EmailAddress>] [mailbox <EmailAddress>] [replyto <EmailAddress>]
         [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage]
         [subject <String>]
         (message|textmessage <String>)|(file|textfile <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
