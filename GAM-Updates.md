@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.24.07
+
+Added an additional line of output to `gam version` that displays some basic configuration data.
+```
+Config File: /Users/Admin/.gam/gam.cfg, Section: DEFAULT, customer_id: C01234567, domain: domain.com
+```
+
 ### 5.24.06
 
 Corrected 5.24.05 update to properly handle an unexpected `HttpError 500` that caused a trap.
