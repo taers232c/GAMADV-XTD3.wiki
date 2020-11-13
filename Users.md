@@ -745,7 +745,7 @@ With `groups`, there will be two columns displayed: `GroupsCount` and `Groups`.
 
 With `groupsincolumns` there will be multiple columns displayed: `Groups` and `Groups.<Number>`.
 * `Groups` - The number of groups to which the user belongs
-* `Groups.<Number>` - A single group enail address
+* `Groups.<Number>` - A single group email address
 
 By default, Gam gets no license information for each  user.
 * `license|licenses|licence|licences` - Get license information; an additional API call per user is required
