@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.24.10
+
+Fixed bug in `gam <UserTypeEntity> copy drivefile <DriveFileEntity>` that caused a trap.
+
 ### 5.24.09
 
 Fixed `gam print courses show all|students|teachers` to eliminate duplicated columns.
