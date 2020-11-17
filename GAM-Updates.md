@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.24.12
+
+Updated `gam <UserTypeEntity> show messages|threads saveattachments` to convert the characters `/` and `:`
+to `_` in attachment names so that they can be saved.
+
 ### 5.24.11
 
 Updated `gam <CrOSTypeEntity> getcommand commandid <CommandID>` to handle the following error:
