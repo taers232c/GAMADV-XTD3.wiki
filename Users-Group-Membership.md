@@ -305,19 +305,41 @@ testuser3@domain.com,testgroup2@domain.com,OWNER,ACTIVE,NONE
 ## Display users group membership
 It takes one API call to get the list of groups to which a user belongs and one API call per group to get the user's role and delivery settings.
 
-Display data as an indented list.
+### Display group details as an indented list
+There is one row per group to which a user belongs showing role, status and delivery information.
 ```
 gam <UserTypeEntity> show groups [roles <GroupRoleList>] [domain <DomainName>]
 ```
-Display data in CSV format; there is one row per user/group combination including role, status and delivery information.
+
+### Display group counts as an indented list
+There is one row per user displaying the number of groups, by role, to which a user belongs.
 ```
-gam <UserTypeEntity> print groups [roles <GroupRoleList>] [domain <DomainName>] [todrive <ToDriveAttributes>*]
+gam <UserTypeEntity> show groups [roles <GroupRoleList>] [domain <DomainName>]
+```
+If `countsonly` is specified, GAM displays the number of groups, by role, to which a user belongs rather than listing the group details.
+
+### Display group details in CSV format
+There is one row per user/group combination displaying role, status and delivery information.
+```
+gam <UserTypeEntity> print groups [roles <GroupRoleList>] [domain <DomainName>]
+        [todrive <ToDriveAttributes>*]
 ```
 By default, all groups to which a member belongs are displayed, these options allow selection of subsets of groups:
 * `roles <GroupRoleList>` - Limit display to those groups for which the user has a specific role
 * `domain <DomainName>` - Limit display to groups in the domain `<DomainName>`
 
-Display data in CSV format; there is one row per user showing the number and list of groups to which a user directly belongs.
+### Display group counts in CSV format
+There is one row per user displaying the number of groups, by role, to which a user belongs.
+```
+gam <UserTypeEntity> print groups [roles <GroupRoleList>] [domain <DomainName>]
+        countsonly [todrive <ToDriveAttributes>*]
+```
+By default, all groups to which a member belongs are displayed, these options allow selection of subsets of groups:
+* `roles <GroupRoleList>` - Limit display to those groups for which the user has a specific role
+* `domain <DomainName>` - Limit display to groups in the domain `<DomainName>`
+
+### Display group addresses in CSV format
+There is one row per user showing the number and list of groups to which a user directly belongs.
 ```
 gam <UserTypeEntity> print groupslist [domain <DomainName>] [todrive <ToDriveAttribute>*]
         [delimiter <Character>] [quotechar <Character>]
