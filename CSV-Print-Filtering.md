@@ -30,7 +30,7 @@ on all platforms.
         now|today
 <Operator> ::= <|<=|>=|>|=|!=
 <RegularExpression> ::= <String>
-        See: https://docs.python.org/2/library/re.html>
+        See: https://docs.python.org/3.9/library/re.html>
 
 <FieldNameFilter> :: = <RegularExpression>
 <ColumnFieldNameFilterList> ::= "<FieldNameFilter>(,<FieldNameFilter>)*"

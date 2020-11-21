@@ -1,7 +1,7 @@
 # Python Regular Expressions
 
 ## Python regular expression documentation
-* https://docs.python.org/3.8/library/re.html
+* https://docs.python.org/3.9/library/re.html
 * https://www.regular-expressions.info/python.html
 
 In the following options, GAM uses Python Regular Expressions to select or match.

@@ -88,7 +88,7 @@ gam loop <FileName>|-|(gsheet <UserGoogleSheet>) [charset <Charset>]
 You can make substitutions in `<GAMArgumentList>` with values from the CSV file.
 - An argument containing exactly `~xxx` is replaced by the value of field xxx
 - An argument containing instances of `~~xxx~~` has `~~xxx~~` replaced by the value of field xxx
-- An argument containing instances of `~~xxx~!~pattern~!~replacement~~` has `~~xxx~!~pattern~!~replacement~~` replaced by re.sub(pattern, replacement, value of field xxx) See: https://docs.python.org/2/library/re.html
+- An argument containing instances of `~~xxx~!~pattern~!~replacement~~` has `~~xxx~!~pattern~!~replacement~~` replaced by re.sub(pattern, replacement, value of field xxx) See: https://docs.python.org/3.9/library/re.html
 
 ### Example
 * You need to update the work addresses of a set of users

@@ -240,7 +240,7 @@
         never|
         now|today
 <RegularExpression> ::= <String>
-        See: https://docs.python.org/3.7/library/re.html
+        See: https://docs.python.org/3.9/library/re.html
 <ProjectID> ::= <String>
         Must match this Python Regular Expression: [a-z][a-z0-9-]{4,28}[a-z0-9]
 <ServiceAccountName> ::= <String>
