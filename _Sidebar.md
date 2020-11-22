@@ -1,6 +1,6 @@
 Overview/Update History
 * [GAMADV-XTD3](../wiki)
-* [GAM Updates](GAM-Updates)
+* [GAM Updates](GamUpdates)
 
 Installation
 * [Downloads](Downloads)
@@ -31,7 +31,8 @@ Definitions
 Command Processing
 * [Bulk Processing](Bulk-Processing)
 * [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
-* [CSV Print Filtering](CSV-Print-Filtering)
+* [CSV Input Filtering](CSV-Input-Filtering)
+* [CSV Output Filtering](CSV-Output-Filtering)
 * [Meta Commands and File Redirection](Meta-Commands-and-File-Redirection)
 * [Permission matches](Permission-Matches)
 * [Tag Replace](Tag-Replace)

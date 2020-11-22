@@ -125,6 +125,14 @@ csv_input_quote_char
         This is typically used when reading CSV files produced by gam print formatjson
         where csv_output_quote_char was set to a value other than double quote.
         Defaults: '"'
+csv_input_row_drop_filter
+        A list of expressions used to select specific rows based on column values
+        for exclusion from the CSV file read by a gam csv command
+        Default: ''
+csv_input_row_filter
+        A list of expressions used to select specific rows based on column values
+        for inclusion in the CSV file read by a gam csv command
+        Default: ''
 csv_output_convert_cr_nl
         Convert carriage returns (CR) to '\r' and newlines (NL) to '\n' embedded
         in data fields when writing CSV files; embedded CR and LF characters can
@@ -145,13 +153,13 @@ csv_output_field_delimiter
         Each of the gam print courses|groups|users  commands has a
         delimiter <String> argument that can override this value.
         Default: ' '
-csv_output_header_filter
-        A list of <RegularExpressions> used to select specific column headers
-        for inclusion in the CSV file written by a gam print command
-        Default: ''
 csv_output_header_drop_filter
         A list of <RegularExpressions> used to select specific column headers
         for exclusion from the CSV file written by a gam print command
+        Default: ''
+csv_output_header_filter
+        A list of <RegularExpressions> used to select specific column headers
+        for inclusion in the CSV file written by a gam print command
         Default: ''
 csv_output_line_terminator
         Allowed values: cr, lf, crlf
@@ -167,8 +175,12 @@ csv_output_quote_char
         JSON column contains many double quotes; by setting csv_output_quote_char
         to a single quote, the output is much cleaner.
         Default: '"'
+csv_output_row_drop_filter
+        A list of expressions used to select specific rows based on column values
+        for exclusion from the CSV file written by a gam print command
+        Default: ''
 csv_output_row_filter
-        A JSON dictionary used to select specific rows based on column values
+        A list of expressions used to select specific rows based on column values
         for inclusion in the CSV file written by a gam print command
         Default: ''
 csv_output_users_audit
@@ -416,6 +428,8 @@ Section: DEFAULT
   contact_max_results = 100
   csv_input_column_delimiter = ,
   csv_input_quote_char = '"'
+  csv_input_row_drop_filter = ''
+  csv_input_row_filter = ''
   csv_output_column_delimiter = ,
   csv_output_convert_cr_nl = false
   csv_output_field_delimiter = ' '
@@ -583,6 +597,8 @@ config_dir = /Users/admin/.gam
 contact_max_results = 100
 csv_input_column_delimiter = ,
 csv_input_quote_char = '"'
+csv_input_row_drop_filter = ''
+csv_input_row_filter = ''
 csv_output_column_delimiter = ,
 csv_output_convert_cr_nl = false
 csv_output_field_delimiter = ' '
