@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.25.02
+
+Updated `gam <UserTypeEntity> create drivefileacl` to handle the following error:
+```
+ERROR: 400: shareOutNotPermittedToUser - Bad Request.
+```
+
 ### 5.25.01
 
 Updated code in `gam report admin` to handle event parameters with no value; this is what caused the
