@@ -15,7 +15,7 @@ specific situation; e.g., /home/administrator.
 This example assumes that GAMADV-XTD3 has been installed in /Users/admin/bin/gamadv-xtd3.
 If you've installed GAMADV-XTD3 in another directory, substitute that value in the directions.
 
-### Set a confguration directory
+### Set a configuration directory
 
 The default GAM confguration directory is /Users/admin/.gam; for more flexibility you
 probably want to select a non-hidden location. This example assumes that the GAM
