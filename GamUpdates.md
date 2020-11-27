@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.25.04
+
+Updated `gam <UserTypeEntity> check|update serviceaccount` to avoid `ERROR: No Service Account Access allowed`
+when getting Service Account key age and `Identity and Access Management API` is not enabled.
+
 ### 5.25.03
 
 Updated `gam <UserTypeEntity> check|update serviceaccount` to add `&dn=<DomainName>` to the end
