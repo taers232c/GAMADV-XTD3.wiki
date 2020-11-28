@@ -41,7 +41,8 @@
 
 gam report <ActivityApplicationName> [todrive <ToDriveAttributes>*]
         [(user all|<UserItem>)|(orgunit|org|ou <OrgUnitPath>)|(select <UserTypeEntity>)]
-        [([start <Time>] [end <Time>])|(range <Time> <Time>)|yesterday]
+        [([start <Time>] [end <Time>])|(range <Time> <Time>)|
+         yesterday|thismonth|(previousmonths <Integer>)]
         [filtertime.* <Time>] [filter|filters <String>]
         [event|events <EventNameList>] [ip <String>]
         [maxactivities <Number>] [maxresults <Number>]
@@ -59,6 +60,9 @@ Limit the time period.
 * `start <Time>`
 * `end <Time>`
 * `range <Time> <Time>` - Equivalent to `start <Time> end <Time>`
+* `yesterday` - Yesterday
+* `thismonth` - The current calendar month up to the current time
+* `previousmonths <Integer>` - A number in the range 1 to 6 indicating calendar months previous to the current month
 
 Apply API filters.
 * `filter|filters <String>` - `<String>` is a comma separated list of filter expressions.
@@ -110,11 +114,17 @@ gam report usageparameters customer|user [todrive <ToDriveAttribute>*]
 Display customer usage data over a date range.
 ```
 gam report usage customer [todrive <ToDriveAttribute>*]
-        [startdate <Date>] [enddate <Date>] [range <Date> <Date>]
+        [([start|startdate <Date>] [end|enddate <Date>])|(range <Date> <Date>)|
+         thismonth|(previousmonths <Integer>)]
 	[skipdates <Date>[:<Date>](,<Date>[:<Date>])*] [skipdaysofweek <DayOfWeek>(,<DayOfWeek>)*]
 	[fields|parameters <String>]
 ```
-The default `enddate` is today; the default `startdate` is 30 days prior to the `enddate`.
+Limit the time period.
+* `start <Date>` - Default value is 30 days prior to `end <Date>`
+* `end <Date>` - Default value is today
+* `range <Date> <Date>` - Equivalent to `start <Date> end <Date>`
+* `thismonth` - The current calendar month up to the current time
+* `previousmonths <Integer>` - A number in the range 1 to 6 indicating calendar months previous to the current month
 
 ### Example
 Jay provided this example.
@@ -152,7 +162,8 @@ Customer reports are generaly available up to two days before the current date.
 <CustomerServiceNameList> ::= "<CustomerServiceName>(,<CustomerServiceName>)*"
 
 gam report customers|customer|domain [todrive <ToDriveAttributes>*]
-        [(date <Date>)|(range <Date> <Date>)]
+        [(date <Date>)|(range <Date> <Date>)|
+         yesterday|thismonth|(previousmonths <Integer>)]
         [nodatechange|(fulldatarequired all|<CustomerServiceNameList>)]
         [(fields|parameters <String>)|(services <CustomerServiceNameList>)]
         [noauthorizedapps]
@@ -160,6 +171,9 @@ gam report customers|customer|domain [todrive <ToDriveAttributes>*]
 Specify the report date.
 * `date <Date>` - A single date; there is one API call
 * `range <Date> <Date>` - A range of dates; there is an API call per date
+* `yesterday` - Yesterday; there is one API call
+* `thismonth` - The current calendar month up to the current time; there is an API call per date
+* `previousmonths <Integer>` - A number in the range 1 to 6 indicating calendar months previous to the current month; there is an API call per date
 
 If no report is available for the specified date, can an earlier date be used?
 * `nodatechange` - Do not report on an earlier date if no report is available for the specified date.
@@ -203,17 +217,23 @@ date,gmail:num_emails_received,gmail:num_emails_sent
 2019-03-01,4009,618
 ```
 ## User usage reports
-Display customer usage data over a date range.
+Display user usage data over a date range.
 ```
 gam report usage user [todrive]
 	[<UserTypeItem>|(orgunit|org|ou <OrgUnitPath>)]
-        [startdate <Date>] [enddate <Date>] [range <Date> <Date>]
+        [([start|startdate <Date>] [end|enddate <Date>])|(range <Date> <Date>)|
+         thismonth|(previousmonths <Integer>)]
 	[skipdates <Date>[:<Date>](,<Date>[:<Date>])*] [skipdaysofweek <DayOfWeek>(,<DayOfWeek>)*]
 	[fields|parameters <String>]
 ```
 If neither `<UserTypeItem>` nor `orgunit|org|ou <OrgUnitPath>` is specified, the report is run for all users.
 
-The default `startdate` is 30 days prior to today; the default `enddate` is today.
+Limit the time period.
+* `start <Date>` - Default value is 30 days prior to `end <Date>`
+* `end <Date>` - Default value is today
+* `range <Date> <Date>` - Equivalent to `start <Date> end <Date>`
+* `thismonth` - The current calendar month up to the current time
+* `previousmonths <Integer>` - A number in the range 1 to 6 indicating calendar months previous to the current month
 
 ## User reports
 User reports are generaly available up to 14 days before the current date.
@@ -229,7 +249,8 @@ User reports are generaly available up to 14 days before the current date.
 
 gam report users|user [todrive <ToDriveAttributes>*]
         [(user all|<UserItem>)|(orgunit|org|ou <OrgUnitPath>)|(select <UserTypeEntity>)]
-        [(date <Date>)|(range <Date> <Date>)]
+        [(date <Date>)|(range <Date> <Date>)|
+         yesterday|thismonth|(previousmonths <Integer>)]
         [nodatechange|(fulldatarequired all|<UserServiceNameList>)]
         [filtertime.* <Time>] [filter|filters <String>]
         [(fields|parameters <String>)|(services <UserServiceNameList>)]
@@ -245,6 +266,9 @@ Select the users for whom information is desired.
 Specify the report date.
 * `date <Date>` - A single date; there is one API call
 * `range <Date> <Date>` - A range of dates; there is an API call per date
+* `yesterday` - Yesterday; there is one API call
+* `thismonth` - The current calendar month up to the current time; there is an API call per date
+* `previousmonths <Integer>` - A number in the range 1 to 6 indicating calendar months previous to the current month; there is an API call per date
 
 If no report is available for the specified date, can an earlier date be used?
 * `nodatechange` - Do not report on an earlier date if no report is available for the specified date.
