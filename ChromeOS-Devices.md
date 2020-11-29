@@ -175,7 +175,7 @@ gam update cros <CrOSEntity> action <CrOSAction> [acknowledge_device_touch_requi
 gam <CrOSTypeEntity> update action <CrOSAction> [acknowledge_device_touch_requirement]
 ```
 
-As deprovisioning ChromeOS devices in not reversible, you must enter `acknowledge_device_touch_requirement`
+As deprovisioning ChromeOS devices is not reversible, you must enter `acknowledge_device_touch_requirement`
 when `<CrOSAction>` is `deprovision_same_model_replace`, `deprovision_different_model_replace`,
 `deprovision_retiring_device` or `deprovision_upgrade_transfer`.
 
