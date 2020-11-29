@@ -511,7 +511,6 @@ By default, the following scopes are verified:
 https://mail.google.com/
 https://sites.google.com/feeds
 https://www.google.com/m8/feeds
-https://www.googleapis.com/auth/activity
 https://www.googleapis.com/auth/apps.alerts
 https://www.googleapis.com/auth/calendar
 https://www.googleapis.com/auth/classroom.announcements
@@ -537,23 +536,25 @@ https://www.googleapis.com/auth/apps.groups.migration
 Verify/enable service account access for the default list of APIs.
 The two forms of the command are equivalent.
 ```
-gam check svcacct <UserTypeEntity> (scope|scopes <APIScopeURLList>)*
-gam user <EmailAddress> check serviceaccount (scope|scopes <APIScopeURLList>)* [writeurltofile]
+gam check svcacct <UserTypeEntity> (scope|scopes <APIScopeURLList>)* [writeurltofile]
+gam <UserTypeEntity> check serviceaccount (scope|scopes <APIScopeURLList>)* [writeurltofile]
 ```
-* `<EmailAddress>` - A non-G Suite administrator.
-* `scopes <APIScopeURLList>` - Verify/enable service account access for a set of specific scopes rather than the
-default list.
+* `<UserTypeEntity>` - Typically `user <EmailAddress>`, a non-G Suite administrator.
+* `scopes <APIScopeURLList>` - Verify/enable service account access for a set of specific scopes rather than the default list.
 * `writeurltofile` - Write the authorization URL into the file `gamsvcaccturl.txt` in the folder with the GAM executable. This is useful for older versions of Command Prompt and PowerShell that can't properly copy/paste multi line strings.
 
 ## Selective Service Account access
 
 Verify/enable service account access for a selected list of APIs rather than the default list.
 The two forms of the command are equivalent.
+
+If `scopes <APIScopeURLList>` is not specified, you will be prompted to select a list of scopes.
 ```
-gam update svcacct <UserTypeEntity> [writeurltofile]
-gam user <EmailAddress> update serviceaccount
+gam update svcacct <UserTypeEntity> (scope|scopes <APIScopeURLList>)* [writeurltofile]
+gam <UserTypeEntity> update serviceaccount (scope|scopes <APIScopeURLList>)* [writeurltofile]
 ```
-* `<EmailAddress>` - A non-G Suite administrator.
+* `<UserTypeEntity>` - Typically `user <EmailAddress>`, a non-G Suite administrator.
+* `scopes <APIScopeURLList>` - Verify/enable service account access for a set of specific scopes rather than selecting the scopes.
 * `writeurltofile` - Write the authorization URL into the file `gamsvcaccturl.txt` in the folder with the GAM executable. This is useful for older versions of Command Prompt and PowerShell that can't properly copy/paste multi line strings.
 
 ## Configure Limited access
