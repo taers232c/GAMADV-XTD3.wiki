@@ -79,7 +79,7 @@ Client Access
 * [Shared/Team Drives](Shared-Team-Drives)
 * [Sites](Sites)
 * [Users](Users)
-* [Users - Signout and Turn off 2-Step Verifification](Users-Signout-Turnoff2SV)
+* [Users - Signout and Turn off 2-Step Verification](Users-Signout-Turnoff2SV)
 * [Vault](Vault)
 * [Version and Help](Version-and-Help)
 
