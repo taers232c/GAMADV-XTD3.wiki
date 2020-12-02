@@ -9,7 +9,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 5.25.07
 
-When creating/copying folders, handle the following error:
+When creating/copying files/folders, handle the following error:
 ```
 ERROR: 403: teamDriveHierarchyTooDeep - The shared drive hierarchy depth will exceed the limit.
 ```
