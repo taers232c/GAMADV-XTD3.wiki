@@ -169,7 +169,7 @@ By default, the user, file name and id values are displayed on stdout.
 To retrieve the file ID with `returnidonly`:
 ```
 Linux/MacOS
-fileId=gam user user@domain.com create drivefile ... returnidonly
+fileId=`gam user user@domain.com create drivefile ... returnidonly`
 Windows PowerShell
 $fileId = & gam user user@domain.com create drivefile ... returnidonly
 ```
@@ -249,7 +249,7 @@ By default, the user, file name, updated file name and id values are displayed o
 To retrieve the file ID with `returnidonly`:
 ```
 Linux/MacOS
-fileId=gam user user@domain.com update drivefile <DriveFileEntity> copy ... returnidonly
+fileId=`gam user user@domain.com update drivefile <DriveFileEntity> copy ... returnidonly`
 Windows PowerShell
 $fileId = & gam user user@domain.com update drivefile <DriveFileEntity> copy ... returnidonly
 ```
@@ -390,7 +390,7 @@ By default, the user, shortcut name(ID) and file name(ID) are displayed on stdou
 To retrieve the shortcut ID with `returnidonly`:
 ```
 Linux/MacOS
-fileId=gam user user@domain.com create drivefileshortcut ... returnidonly
+fileId=`gam user user@domain.com create drivefileshortcut ... returnidonly`
 Windows PowerShell
 $fileId = & gam user user@domain.com create drivefileshortcut ... returnidonly
 ```
