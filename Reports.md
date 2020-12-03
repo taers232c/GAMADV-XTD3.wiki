@@ -347,3 +347,18 @@ date,gmail:num_emails_received,gmail:num_emails_sent
 2019-02-06,264,48
 2019-02-07,299,36
 ```
+## Monthly Report
+### An example, running this on 3rd December 2020;-
+If combined with a scheduled task or cron job, this will produce an ongoing report with a new tab/sheet for each month.
+`gam report usage customer parameters meet:total_call_minutes,meet:total_meeting_minutes skipdaysofweek sat,sun previousmonths 1 todrive tdfileid <File ID> tdtitle "Meet Usage" tdtimeformat %Y-%m-%d tdaddsheet tdsheet "" tdsheettimeformat "%B %Y" tdsheetdaysoffset 6`
+
+**Breakdown**
+`**gam report usage customer parameters meet:total_call_minutes,meet:total_meeting_minutes** - The GAM command`
+`**skipdaysofweek sat,sun** - exclude Sat & Sun, so only working days`
+`**previousmonths 1** - run against the previous months date range (regardless of how many days in the month, leap year etc)`
+`**todrive tdfileid <File ID> tdtitle "Meet Usage"  tdtimeformat %Y-%m-%d** - write the data to an existing Google Sheet and append with current date, so it will be called "Meet Usage - 2020-12-03"`
+`**tdaddsheet tdsheet ""** - Add a new tab/sheet with no name`
+`**tdsheettimeformat "%B %Y" tdsheetdaysoffset 6** - give the new tab/sheet a time stamp backdated by 6 days of 'Month Year', so for this example "November 2020", which will become the name of the new tab/sheet. The offset number must take you back in time into the previous month.`
+
+Notes;-
+You need to have already created the Google Sheet, to get the <File ID>. And tdtitle is not optional, although you should be able to specify "" (a blank name) if you just want the Google Sheet to show the updated date.
