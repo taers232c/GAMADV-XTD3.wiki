@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.25.09
+
+In `gam <UserTypeEntity> delete messages|threads`, handle the following error:
+```
+ERROR: 400: failedPrecondition - Precondition check failed.
+```
+
 ### 5.25.08
 
 When getting group settings, handle the following error:
