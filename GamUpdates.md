@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.25.10
+
+Extended 5.25.09 to handle additional errors in `gam <UserTypeEntity> process messages|threads`.
+
 ### 5.25.09
 
 In `gam <UserTypeEntity> delete messages|threads`, handle the following error:
