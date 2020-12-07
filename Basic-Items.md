@@ -254,6 +254,7 @@
 <AlertID> ::= <String>
 <APIScopeURL> ::= <String>
 <ASPID> ::= <String>
+<AssetTag> ::= <String>
 <BuildingID> ::= <String>|id:<String>
 <CalendarACLScope> ::=
         <EmailAddress>|user:<EmailAddress>|group:<EmailAddress>|

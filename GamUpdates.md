@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.25.12
+
+Added more error handling for `gam <UserTypeEntity> process messages|threads`.
+
 ### 5.25.11
 
 Google does not support `/` in group email addresses but doesn't give an error if you assign an address that contains a `/`.
