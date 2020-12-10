@@ -105,7 +105,7 @@ If any of these options are specified, a single email will be sent to all of the
 * `singlemessage`
 
 ## Send an email from a group
-You want to send and email from a group for which you are an authorized sender.
+You want to send an email from a group for which you are an authorized sender.
 Use the `mailbox <EmailAddress>` to specify the sender email address used in the Gmail API as different from `from <EmailAddress>`.
 ```
 gam sendemail destination@email.com from "IT Group<group@domain.com>" mailbox user@domain.com subject "test subject" message "text body" ...

@@ -383,6 +383,10 @@ There are two modes of operaton:
 
 If neither `<DriveFileParentAttribute>` nor `convertparents` are specified, the shortcut is placed in the root folder (My Drive).
 
+When creating shortcuts in specific locations, duplicate shortcuts will not be created.
+A duplicate shortcut is one that is in the same folder as another shortcut of the same name pointing to the
+same target file/folder.
+
 By default, the user, shortcut name(ID) and file name(ID) are displayed on stdout.
 * `csv [todrive <ToDriveAttribute>*]` - Write user, shortcut name, shortcut ID, file name and file ID values to a CSV file.
 * `returnidonly` - Display just the shortcut ID of the created shortcut as output

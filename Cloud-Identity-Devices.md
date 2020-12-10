@@ -15,9 +15,13 @@
 - [Perform device user actions](#perform-device-user-actions)
 - [Display device users](#display-device-users)
 - [Print device users](#print-device-users)
+- [Display device user client state](#display-device-user-client-state)
+- [Update device user client state](#update-device-user-client-state)
 
 ## API documentation
-* https://cloud.google.com/identity/docs/reference/rest#rest-resource:-v1.devices
+* https://cloud.google.com/identity/docs/reference/rest/v1/devices
+* https://cloud.google.com/identity/docs/reference/rest/v1/devices.deviceUsers
+* https://cloud.google.com/identity/docs/reference/rest/v1/devices.deviceUsers.clientStates
 
 ## Query documentation
 * https://support.google.com/a/answer/7549103
@@ -258,3 +262,20 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
+## Display device user client state
+```
+gam info deviceuserstate <DeviceUserEntity> [clientid <String>] 
+```
+
+## Update device user client state
+The API that supports this command is in beta mode. In particular, setting `assettags` and `customvalues`
+works if you set the values once; each additional time you set values they are added to the existing values
+and they is no way at the moment to clear values.
+```
+gam update deviceuserstate <DeviceUserEntity> [clientid <String>] 
+        [customid <String>] [assettags clear|<AssetTagList>]
+        [compliantstate|compliancestate compliant|noncompliant] [managedstate clear|managed|unmanaged]
+        [healthscore very_poor|poor|neutral|good|very_good] [scorereason clear|<String>]
+        (customvalue (bool|boolean <Boolean>)|(number <Integer>)|(string <String>))*
+```

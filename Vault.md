@@ -1,4 +1,4 @@
-# Vault
+'# Vault
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
 - [Definitions](#definitions)
@@ -6,6 +6,7 @@
   - [Create Vault Matters](#create-vault-matters)
   - [Manage Vault Matters](#manage-vault-matters)
   - [Display Vault Matters](#display-vault-matters)
+  - [Display Vault Counts](#display-vault-counts)
 - [Vault Exports](#vault-exports)
   - [Create Vault Exports](#create-vault-exports)
   - [Delete Vault Exports](#delete-vault-exports)
@@ -137,17 +138,48 @@ Select fields to display:
 * `full` - Display `matterpermissions` in addition to `basic` fields; this is the default.
 * `fields <VaultMatterFieldNameList>` - Display selected fields; `matterId` and `name` are always displayed
 
+## Display Vault Counts
+Display item counts retained in Vault for the given users or groups.
+* The required argument `matter` specifies the matter name or ID (prefix with id:) where the count should be performed.
+* The required argument `corpus` specifies whether Gmail mailbox data or Google Groups archives are queried.
+* You need to specify one argument of accounts, orgunit or everyone to determine which users/groups to query.
+* The `scope` argument specifies the data to be queried, `all_data` is  the default and is recommended.
+
+The command may take some time to complete; GAM makes repeated API calls until the operation is complete. By default,
+GAM waits 15 seconds between API calls; use the `wait <Integer>` option to specify a different wait period.
+
+This command can be useful for discovering legacy former employee accounts which no longer have any mail data retained by Vault.
+```
+gam print vaultcounts [todrive <ToDriveAttributes>*]
+        matter <MatterItem> corpus drive|mail|groups|hangouts_chat|voice
+        (accounts <EmailAddressEntity>) | (orgunit|org|ou <OrgUnitPath>) | everyone
+        (shareddrives|teamdrives <TeamDriveIDList>) | (rooms <RoomList>)
+        [scope <all_data|held_data|unprocessed_data>]
+        [terms <String>] [start|starttime <Date>|<Time>] [end|endtime <Date>|<Time>] [timezone <TimeZone>]
+        [excludedrafts <Boolean>]
+        [includerooms <Boolean>]
+        [includeshareddrives|includeteamdrives <Boolean>] [driveversiondate <Date>|<Time>]
+        [wait <Integer>]
+```
+Check the status of a previous count operation with the name from a previous command.
+```
+gam print vaultcounts [todrive <ToDriveAttributes>*]
+        matter <MatterItem> operation <String> [wait <Integer>]
+```
+
 ## Vault Exports
 ## Create Vault Exports
 Create a Google Vault export request.
 ```
-gam create vaultexport|export matter <MatterItem> [name <String>] corpus drive|mail|groups|hangouts_chat
-        (accounts <EmailAddressEntity>) | (orgunit|org|ou <OrgUnitPath>) | (shareddrives|teamdrives <TeamDriveIDList>) | (rooms <RoomList>) | everyone
+gam create vaultexport|export matter <MatterItem> [name <String>] corpus drive|mail|groups|hangouts_chat|voice
+        (accounts <EmailAddressEntity>) | (orgunit|org|ou <OrgUnitPath>) | everyone
+        (shareddrives|teamdrives <TeamDriveIDList>) | (rooms <RoomList>)
         [scope <all_data|held_data|unprocessed_data>]
         [terms <String>] [start|starttime <Date>|<Time>] [end|endtime <Date>|<Time>] [timezone <TimeZone>]
         [excludedrafts <Boolean>] [format mbox|pst] [showconfidentialmodecontent <Boolean>]
         [includerooms <Boolean>]
-        [includeteamdrives <Boolean>] [driveversiondate <Date>|<Time>] [includeaccessinfo <Boolean>]
+        [covereddata calllogs|textmessages|voicemails]
+        [includeshareddrives <Boolean>] [driveversiondate <Date>|<Time>] [includeaccessinfo <Boolean>]
         [region any|europe|us] [showdetails]
 ```
 <MatterItem> specifies the matter name or ID the export should be associated with.
@@ -161,13 +193,14 @@ Specify the corpus of data, this option is required::
 * `mail`
 * `groups`
 * `hangouts_chat`
+* `voice`
 
 Specify the search method, this option is required:
 * `accounts <EmailAddressEntity>` - Search all accounts specified in `<EmailAddressEntity>`
 * `orgunit|org|ou <OrgUnitPath>` - Search all accounts in the OU `<OrgUnitPath>`
-* `shareddrives|teamdrives <TeamDriveIDList>` - Search for all accounts in the Shared/Team Drives specified in `<TeamDriveList>`
-* `rooms <RoomList>` - Search in the Room specified in the chatr rooms specified in `<RoomList>`
 * `everyone` - Search for all accounts in the organization
+* `shareddrives|teamdrives <TeamDriveIDList>` - Search for all accounts in the Shared/Team Drives specified in `<TeamDriveList>`
+* `rooms <RoomList>` - Search in the Room specified in the chat rooms specified in `<RoomList>`
 
 Specify the scope of data to include in the export:
 * `all_data` - All available data; this is the default
@@ -181,8 +214,8 @@ Specify time limits on the scope of data:
 
 For `corpus drive`, you can specify advanced search options:
 * `driveversiondate <Date>|<Time>` - Search the versions of the Drive file as of the reference date. These timestamps are in GMT and rounded down to the given date.
-* `includeteamdrives False` - Do not include Team Drives in the search, this is the default.
-* `includeteamdrives True` - Innclude Team Drives in the search.
+* `includeshareddrives False` - Do not include Shared Drives in the search, this is the default.
+* `includeshareddrives True` - Innclude Shared Drives in the search.
 
 For `corpus drive`, you can specify whether to include access information for users with [indirect access](https://support.google.com/vault/answer/6099459#metadata) to the files:
 * `includeaccessinfo False` - Do not include access information for users with indirect access, this is the default
@@ -206,6 +239,11 @@ For `corpus mail`, you can specify whether to export confidential mode content:
 For `corpus mail`, `corpus groups` and `corpus hangouts_chat`, you can specfiy the format of the exported data:
 * `format mbox` - Export in MBOX format, this is the default
 * `format pst` - Export in PST format
+
+For `corpus voice` you can specify thet data covered by the export:
+* `covereddata calllogs` - Call logs
+* `covereddata textmessages` - Voice text messages
+* `covereddata voicemail` - Voicemail
 
 Use the `region any|europe|us` option to specify the export location; it requires G Suite Enterprise or G Suite Business licenses.
 
@@ -274,7 +312,8 @@ gam create vaulthold|hold matter <MatterItem> [name <String>] corpus drive|mail|
         [query <QueryVaultCorpus>]
         [terms <String>] [start|starttime <Date>|<Time>] [end|endtime <Date>|<Time>]
         [includerooms <Boolean>]
-        [includeteamdrives <Boolean>]
+        [covereddata calllogs|textmessages|voicemails]
+        [includeshareddrives|includeteamdrives <Boolean>]
         [showdetails]
 ```
 Specify the name of the hold:
@@ -294,8 +333,8 @@ Specify the search method, this option is required:
 The `query <QueryVaultCorpus>` option can still be used but it is much simpler to use the following options.
 
 For `corpus drive`, you can specify advanced search options:
-* `includeteamdrives False` - Do not include Team Drives in the search, this is the default.
-* `includeteamdrives True` - Include Team Drives in the search.
+* `includeshareddrives False` - Do not include Shared Drives in the search, this is the default.
+* `includeshareddrives True` - Include Shared Drives in the search.
 
 For `corpus mail`, you can specify search terms to limit the search.
 * `terms <String>` - [Vault search](https://support.google.com/vault/answer/2474474)
@@ -308,6 +347,11 @@ For `corpus hangouts_chat` you can specify advanced search options:
 * `includerooms False` - Do not include rooms, this is the default
 * `includerooms True` - Include rooms
 
+For `corpus voice` you can specify the data covered by the hold:
+* `covereddata calllogs` - Call logs
+* `covereddata textmessages` - Voice text messages
+* `covereddata voicemail` - Voicemail
+
 Use the `showdetails` option to have the full details of the hold displayed.
 
 ## Update Vault Holds
@@ -317,12 +361,13 @@ gam update vaulthold|hold <HoldItem> matter <MatterItem>
         [query <QueryVaultCorpus>]
         [terms <String>] [start|starttime <Date>|<Time>] [end|endtime <Date>|<Time>]
         [includerooms <Boolean>]
-        [includeteamdrives <Boolean>]
+        [covereddata calllogs|textmessages|voicemails]
+        [includeshareddrives|includeteamdrives <Boolean>]
         [showdetails]
 ```
 For a hold with `corpus drive`, you can specify advanced search options:
-* `includeteamdrives False` - Do not include Team Drives in the search, this is the default.
-* `includeteamdrives True` - Include Team Drives in the search.
+* `includeshareddrives False` - Do not include Shared Drives in the search, this is the default.
+* `includeshareddrives True` - Include Shared Drives in the search.
 
 For a hold with `corpus mail`, you can specify search terms to limit the search.
 * `terms <String>` - [Vault search](https://support.google.com/vault/answer/2474474)
@@ -334,6 +379,11 @@ For a hold with `corpus mail`, you can specify time limits on the search:
 For a hold with `corpus hangouts_chat` you can specify advanced search options:
 * `includerooms False` - Do not include rooms, this is the default
 * `includerooms True` - Include rooms
+
+For a hold with `corpus voice` you can specify the data covered by the hold:
+* `covereddata calllogs` - Call logs
+* `covereddata textmessages` - Voice text messages
+* `covereddata voicemail` - Voicemail
 
 Use the `showdetails` option to have the full details of the hold displayed.
 
