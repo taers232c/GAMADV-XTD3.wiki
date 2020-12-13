@@ -51,6 +51,7 @@ Client Access
 * [Calendars](Calendars)
 * [Calendars - Access](Calendars-Access)
 * [Calendars - Events](Calendars-Events)
+* [Chrome Browsers](Chrome-Browsers)
 * [ChromeOS Devices](ChromeOS-Devices)
 * [Classroom - Courses](Classroom-Courses)
 * [Classroom - Guardians](Classroom-Guardians)
