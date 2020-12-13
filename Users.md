@@ -592,19 +592,19 @@ gam update user user@domain.com updateoufromgroup GroupOrgUnitMap.csv
 These commands operate on a single user.
 ```
 gam delete user <UserItem> [noactionifalias]
-gam undelete user <UserItem> [org|ou <OrgUnitPath>]
+gam undelete user <UserItem> [ou|org|orgunit <OrgUnitPath>]
 gam suspend user <UserItem> [noactionifalias]
 gam unsuspend user <UserItem> [noactionifalias]
 ```
 These commands operate on multiple users.
 ```
 gam delete users <UserTypeEntity> [noactionifalias]
-gam undelete users <UserEntity> [org|ou <OrgUnitPath>]
+gam undelete users <UserEntity> [ou|org|orgunit <OrgUnitPath>]
 gam suspend users <UserTypeEntity> [noactionifalias]
 gam unsuspend users <UserTypeEntity> [noactionifalias]
 
 gam <UserTypeEntity> delete users [noactionifalias]
-gam <UserEntity> undelete users [org|ou <OrgUnitPath>]
+gam <UserEntity> undelete users [ou|org|orgunit <OrgUnitPath>]
 gam <UserTypeEntity> suspend users [noactionifalias]
 gam <UserTypeEntity> unsuspend users [noactionifalias]
 ```

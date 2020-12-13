@@ -2,10 +2,10 @@
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
-- [Create delegates](#create-delegates)
-- [Delete delegates](#delete-delegates)
-- [Update delegates](#update-delegates)
-- [Display delegates](#display-delegates)
+- [Create Gmail delegates](#create-gmail-delegates)
+- [Delete Gmail delegates](#delete-gmail-delegates)
+- [Update Gmail delegates](#update-gmail-delegates)
+- [Display Gmail delegates](#display-gmail-delegates)
 
 ## API documentation
 * https://developers.google.com/gmail/api/v1/reference/users/settings/delegates
@@ -20,24 +20,24 @@
 <UserList> ::= "<UserItem>(,<UserItem>)*"
 <UserEntity> ::= <UserList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 ```
-## Create delegates
+## Create Gmail delegates
 These two commands are equivalent.
 ```
 gam <UserTypeEntity> add delegate|delegates <UserEntity>
 gam <UserTypeEntity> delegate|delegates to <UserEntity>
 ```
-## Delete delegates
+## Delete Gmail delegates
 ```
 gam <UserTypeEntity> delete|del delegate|delegates <UserEntity>
 ```
-## Update delegates
+## Update Gmail delegates
 Update delegates to be able to access a user's contacts.
 ```
 gam <UserTypeEntity> update delegate|delegates [<UserEntity>]
 ```
 If `<UserEntity>` is omitted, all of a user's accepted delegates are updated.
 
-## Display delegates
+## Display Gmail delegates
 ```
 gam <UserTypeEntity> show delegates|delegate [shownames] [csv]
 gam <UserTypeEntity> print delegates|delegate [todrive <ToDriveAttribute>*] [shownames]
