@@ -226,25 +226,25 @@ gam print browsers query "sync:#querytime1#..#querytime2#" querytime1 -45d query
 
 These are the fields that can be used in a query:
 ```
-Field              Description
-machine_name      The machine name for the Chrome browser device.
-os_platform       The OS platform for the Chrome browser device. (e.g. Windows)
+Field             Description
 arch              The CPU architecture for the Chrome browser device. (e.g. x86_64)
-os_version        The OS version for the chrome browser device. (e.g. 10.0.16299.904)
-location          The annotated location for the Chrome browser device.
-user              The annotated user for the Chrome browser device.
 asset_id          The annotated asset ID for the Chrome browser device.
-note              The annotated note for the Chrome browser device.
-register          The registration time for the Chrome browser device.
-os                The combine OS platform and major OS version for the Chrome browser device (e.g. "Windows 10")
 browser_version   A reported Chrome browser installed on the Chrome browser device (e.g. 73)
 enrollment_token  The enrollment token used to register the Chrome browser device.
-report            The last report time for the Chrome browser device
-sync              The last policy sync time for the Chrome browser device.
+last_activity     The last time the Chrome browser device has shown activity (policy fetch or reporting).
+location          The annotated location for the Chrome browser device.
+machine_name      The machine name for the Chrome browser device.
+machine_user      The last reported user of the Chrome browser device.
+note              The annotated note for the Chrome browser device.
 num_extensions    The number of extensions reported by the Chrome browser device.
 num_policies      The number of policies reported by the Chrome browser device.
-machine_user      The last reported user of the Chrome browser device.
-last_activity     The last time the Chrome browser device has shown activity (policy fetch or reporting).
+os                The combine OS platform and major OS version for the Chrome browser device (e.g. "Windows 10")
+os_platform       The OS platform for the Chrome browser device. (e.g. Windows)
+os_version        The OS version for the chrome browser device. (e.g. 10.0.16299.904)
+register          The registration time for the Chrome browser device.
+report            The last report time for the Chrome browser device
+sync              The last policy sync time for the Chrome browser device.
+user              The annotated user for the Chrome browser device.
 ```
 
 For fields that accept time (register, report, sync, last_activity) the time format is YYYY-MM-DDThh:mm:ss (e.g. 2020-01-01T12:00:00). You may also specify open or closed ranges for the time:
