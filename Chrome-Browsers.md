@@ -5,13 +5,12 @@
   - [Query documentation](#query-documentation)
   - [Collections of ChromeOS Devices](Collections-of-ChromeOS-Devices)
   - [Definitions](#definitions)
-  - [Manage Chrome browsers](#manage-chromeos-browsers)
+  - [Manage Chrome browsers](#manage-chrome-browsers)
     - [Update Chrome browsers](#update-chrome-browsers)
-    - [Example: Add a new note to existing notes](#example-add-a-new-note-to-existing-notes)
+      - [Example: Add a new note to existing notes](#example-add-a-new-note-to-existing-notes)
     - [Move Chrome browsers from one OU to another](#move-chrome-browsers-from-one-ou-to-another)
     - [Delete Chrome browsers](#delete-chrome-browsers)
-  - [Display Chrome browsers](#display-chromeos-browsers)
-  - [Print Chrome browsers](#print-chromeos-browsers)
+  - [Display Chrome browsers](#display-chrome-browsers)
     - [Examples](#examples)
   - [Browser Query Searchable Fields](#browser-query-searchable-fields)
 
@@ -95,7 +94,7 @@
 ```
 
 ## Manage Chrome browsers
-### Update Chrome browsers
+## Update Chrome browsers
 There are four attributes that can be set for a browser.
 ```
 gam update browser <BrowserDeviceEntity> <BrowserAttibute>+
@@ -113,7 +112,7 @@ this command will add a new line of notes to the front of the existing notes:
 gam csv UpdateBrowsers.csv gam update browser ~deviceId updatenotes "~~notes~~\n#notes#"
 ```
 
-### Move Chrome browsers from one OU to another
+## Move Chrome browsers from one OU to another
 ```
 gam move browsers ou|org|orgunit <OrgUnitPath>
         ((ids <DeviceIDList>) |
@@ -134,7 +133,7 @@ Google performs  error checking of the browser  deviceIDs, if any deviceID in a 
 gam move browsers ou /Students/2021 bowserou /Students/2020
 ```
 
-### Delete Chrome browsers
+	## Delete Chrome browsers
 Deletes a browser; the browser will be removed from Google's admin console and no longer sync policy or reporting. However, existing policies will still be applied until the device registration and dm tokens are removed.
 ```
 gam delete browser <BrowserDeviceEntity>
@@ -225,6 +224,39 @@ gam print browsers query "sync:#querytime1#..#querytime2#" querytime1 -45d query
 
 ## Browser Query Searchable Fields
 
+These are the fields that can be used in a query:
+```
+Field              Description
+machine_name      The machine name for the Chrome browser device.
+os_platform       The OS platform for the Chrome browser device. (e.g. Windows)
+arch              The CPU architecture for the Chrome browser device. (e.g. x86_64)
+os_version        The OS version for the chrome browser device. (e.g. 10.0.16299.904)
+location          The annotated location for the Chrome browser device.
+user              The annotated user for the Chrome browser device.
+asset_id          The annotated asset ID for the Chrome browser device.
+note              The annotated note for the Chrome browser device.
+register          The registration time for the Chrome browser device.
+os                The combine OS platform and major OS version for the Chrome browser device (e.g. "Windows 10")
+browser_version   A reported Chrome browser installed on the Chrome browser device (e.g. 73)
+enrollment_token  The enrollment token used to register the Chrome browser device.
+report            The last report time for the Chrome browser device
+sync              The last policy sync time for the Chrome browser device.
+num_extensions    The number of extensions reported by the Chrome browser device.
+num_policies      The number of policies reported by the Chrome browser device.
+machine_user      The last reported user of the Chrome browser device.
+last_activity     The last time the Chrome browser device has shown activity (policy fetch or reporting).
+```
+
+For fields that accept time (register, report, sync, last_activity) the time format is YYYY-MM-DDThh:mm:ss (e.g. 2020-01-01T12:00:00). You may also specify open or closed ranges for the time:
+```
+datetime           exactly on the given date or time, e.g., 2011-03-23 2011-04-26T14:23:05
+
+datetime..datetime within (inclusive) the given interval of date or time, e.g., 2011-03-23..2011-04-26
+
+datetime..         on or after the given date or time; e.g., 2011-04-26T14:23:05..
+
+..datetime         on or before the given date or time; e.g., ..2011-04-26T14:23:05
+```
 To search within a specific field only (for example, to search for a specific user), you can enter an operator followed by an argument -- for example, `user:jsmith`. You can use single words or quoted lists of words as an argument when running an operator query.
 
 To run an operator query, follow these guidelines for each field:
