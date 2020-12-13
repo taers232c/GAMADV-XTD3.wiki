@@ -1,6 +1,6 @@
-# Chrome Browsers
+# Chrome Browser Cloud Management
 
-- [Chrome Browsers](#chrome-browsers)
+- [Chrome Browser Cloud Management](#chrome-browser-cloud-management)
   - [API documentation](#api-documentation)
   - [Query documentation](#query-documentation)
   - [Collections of ChromeOS Devices](Collections-of-ChromeOS-Devices)
