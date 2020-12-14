@@ -13,11 +13,17 @@ Following Jay's lead, added commands to support Contact Delegation,
 
 * See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Contacts-Delegates.
 
+You must perform `gam oauth create` and select this API to use these commands.
+* Contact Delegation API (supports readonly)
+
 This is Beta software from Google, experiment and use with caution.
 
 Following Jay's lead, addeds to support Chrome Browser Cloud Management
 
 * See: https://github.com/taers232c/GAMADV-XTD3/wiki/Chrome-Browser-Cloud-Management
+
+You must perform `gam oauth create` and select this API to use these commands.
+* Chrome Browser Cloud Management API (supports readonly)
 
 This is Beta software from Google, experiment and use with caution.
 
