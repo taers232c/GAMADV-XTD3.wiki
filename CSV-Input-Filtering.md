@@ -83,6 +83,19 @@ csv_input_row_filter "{\"accounts:used_quota_in_mb\": \"count>=150\"}"
 ## Column row filtering
 Row filtering includes/excludes rows based on column values.
 
+### Field names
+Field names are specified by regular expressions; at its simplest, you specify a complete field name.
+Field names are matched in a case insenitive manner.
+
+When a row has a field with repeating items, the first field is a count followed by the subfields for each item; e.g.:
+```
+primaryEmail,externalIds,externalIds.0.type,externalIds.0.value,externalIds.1.type,externalIds.1.value,...
+```
+To match the count field, surround it with `^$` so that it doesn't match the subfields.
+```
+config csv_input_row_filter "'^externalIds$:countrange=1/10'"
+```
+
 ### Inclusive filters
 You can include rows for gam csv commands based on column values. You specify a list
 of fields(headers) and the values they must have. `csv_input_row_filter` is used to specify the 
@@ -96,7 +109,7 @@ gam config csv_input_row_filter <RowValueFilterJSONList> ...
 ```
 
 ### Exclusive filters
-You can exclude rows form gam csv commands based on column values. You specify a list
+You can exclude rows for gam csv commands based on column values. You specify a list
 of fields(headers) and the values they must not have. `csv_input_row_drop_filter` is used to specify the 
 fields and values. Each field name/expression can appear only once in the list.
 
@@ -107,20 +120,10 @@ gam config csv_input_row_drop_filter <RowValueFilterList> ...
 gam config csv_input_row_drop_filter <RowValueFilterJSONList> ...
 ```
 
-Field names are specified by regular expressions; at its simplest, you specify a complete field name.
-Field names are matched in a case insenitive manner.
-The filter matches if that field has the desired value. If you specify a regular expression that matches
+### Matches
+A filter matches if the field has the desired value. If you specify a regular expression that matches
 several field names, the filter matches if any of the fields has a match. In the case of `notregex|notregexcs`,
 the filter matches if none of the fields has a match.
-
-When a row has a field with repeating items, the first field is a count followed by the subfields for each item; e.g.:
-```
-primaryEmail,externalIds,externalIds.0.type,externalIds.0.value,externalIds.1.type,externalIds.1.value,...
-```
-To match the count field, surround it with `^$` so that it doesn't match the subfields.
-```
-config csv_input_row_filter "'^externalIds$:countrange=1/10'"
-```
 
 These are the row value filter types:
 * `count<Operator><Number>` - Used on fields with numbers; a blank field will not match
