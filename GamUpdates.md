@@ -11,7 +11,20 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 Updated commands that create and update schemas to convert spaces to `_` in schema
 and field names as spaces are not valid. The schema and field display names will
-retain the spaces.
+retain the spaces. Added options to allow specification of the schema/field display name
+as independent of the schema/field name.
+```
+<SchemaFieldDefinition> ::=
+        field <FieldName> [displayname <String>]
+            (type bool|date|double|email|int64|phone|string)
+            [multivalued|multivalue] [indexed] [restricted]
+            [range <Number> <Number>]
+        endfield
+
+gam create|add schema|schemas <SchemaName> [displayname <String>] <SchemaFieldDefinition>+
+gam update schema <SchemaName> [displayname <String>] <SchemaFieldDefinition>* (deletefield <FieldName>)*
+gam update schemas <SchemaEntity> [displayname <String>] <SchemaFieldDefinition>* (deletefield <FieldName>)*
+```
 
 Updated `gam <UserTypeEntity> move drivefile <DriveFileEntity>` to move a folder
 from a Shared Drive to My Drive by updating the parent rather than creating a new folder.
@@ -105,7 +118,7 @@ but could be used in a script.
 
 ### 5.25.05
 
-Added options `thismonth` and `previousmonths <Integer` to `gam report`
+Added options `thismonth` and `previousmonths <Integer>` to `gam report`
 to provide calendar oriented date/time ranges.
 
 * See: https://github.com/taers232c/GAMADV-XTD3/wiki/Reports
@@ -363,10 +376,10 @@ Following Jay's lead, added commands to send commands to ChromeOS devices.
 	wipe_users|
 	take_a_screenshot
 
-gam issuecommand cros <CrOSEntity> command <CrOSCommand> [times_to_check_status <0-1000+>] [doit]
-gam cros <CrOSEntity> issuecommand command <CrOSCommand> [times_to_check_status <0-1000+>] [doit]
-gam getcommand cros <CrOSEntity> commandid <CommandID> [times_to_check_status <0-1000+>]
-gam cros <CrOSEntity> getcommand commandid <CommandID> [times_to_check_status <0-1000+>]
+gam issuecommand cros <CrOSEntity> command <CrOSCommand> [times_to_check_status <Integer>] [doit]
+gam <CrOSTypeEntity> issuecommand command <CrOSCommand> [times_to_check_status <Integer>] [doit]
+gam getcommand cros <CrOSEntity> commandid <CommandID> [times_to_check_status <Integer>]
+gam <CrOSTypeEntity> getcommand commandid <CommandID> [times_to_check_status <Integer>]
 ```
 * https://github.com/taers232c/GAMADV-XTD3/wiki/ChromeOS-Devices
 
@@ -682,7 +695,7 @@ that cause the row to be dropped if any of the filters match.
 
 ### 5.10.00
 
-Added `multiprocess_pool_limit` to gam.cfg; it controls how GAM passes commands
+Added `multiprocess_pool_limit` to `gam.cfg`; it controls how GAM passes commands
 to the multiprocessing pool. This is a special use case for testing.
 * `-1` - Pass all commands to the multiprocessing pool immediately
 * ` 0` - Pass commands to the multiprocessing pool in batches of size `num_threads`; this the default

@@ -15,14 +15,22 @@
 <SchemaEntity> ::= <SchemaNameList> | <FileSelector> | <CSVkmdSelector>
 
 <SchemaFieldDefinition> ::=
-        field <FieldName> (type bool|date|double|email|int64|phone|string)
+        field <FieldName> [displayname <String>]
+            (type bool|date|double|email|int64|phone|string)
             [multivalued|multivalue] [indexed] [restricted]
-            [range <Number> <Number>] endfield
+            [range <Number> <Number>]
+        endfield
 ```
 ## Manage schemas
+When creating and updating schemas, spaces are converted to `_` in schema
+and field names as spaces are not valid. The schema and field display names will
+retain the spaces. You can specify schema/field display names independently of the schema/field name.
 ```
-gam create schema <SchemaName> <SchemaFieldDefinition>+
-gam update schema|schemas <SchemaEntity> <SchemaFieldDefinition>* (deletefield <FieldName>)*
+gam create|add schema|schemas <SchemaName> [displayname <String>] <SchemaFieldDefinition>+
+gam update schema <SchemaName> [displayname <String>] <SchemaFieldDefinition>* (deletefield <FieldName>)*
+gam delete schema <SchemaName>
+
+gam update schema|schemas <SchemaEntity> [displayname <String>] <SchemaFieldDefinition>* (deletefield <FieldName>)*
 gam delete schema|schemas <SchemaEntity>
 ```
 
