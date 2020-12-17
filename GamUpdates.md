@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.25.16
+
+Fixed bug in `gam <UserTypeEntity> print messages showlabels countsonly` that caused a trap.
+
 ### 5.25.15
 
 Updated commands that create and update schemas to convert spaces to `_` in schema
