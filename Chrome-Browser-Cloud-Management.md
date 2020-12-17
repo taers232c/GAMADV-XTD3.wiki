@@ -145,7 +145,7 @@ gam info browser <BrowserEntity>
         [basic|full|annotatedonly] <BrowserFieldName>* [fields <BrowserFieldNameList>]
         [formatjson]
 gam show browsers
-        ([browserou <OrgUnitPath>] [(query <QueryBrowser)|(queries <QueryBrowserList>))|(select <BrowserEntity>))
+        ([browserou <OrgUnitPath>] [(query <QueryBrowser>)|(queries <QueryBrowserList>))|(select <BrowserEntity>))
         [querytime.* <Time>]
         [orderby <BrowserOrderByFieldName> [ascending|descending]]
         [basic|full|allfields|annotatedonly] <BrowserFieldName>* [fields <BrowserFieldNameList>]
@@ -163,7 +163,7 @@ By default, Gam displays the information as an indented list of keys and values:
 
 ```
 gam print browsers [todrive <ToDriveAttribute>*]
-        ([browserou <OrgUnitPath>] [(query <QueryBrowser)|(queries <QueryBrowserList>))|(select <BrowserEntity>))
+        ([browserou <OrgUnitPath>] [(query <QueryBrowser>)|(queries <QueryBrowserList>))|(select <BrowserEntity>))
         [querytime.* <Time>]
         [orderby <BrowserOrderByFieldName> [ascending|descending]]
         [basic|full|allfields|annotatedonly] <BrowserFieldName>* [fields <BrowserFieldNameList>]
