@@ -240,14 +240,37 @@ To speed up fetching, specify `quick` and only `max_to_process` of the matching 
 
 ## Delete messages by Message-Id
 Sometimes multiple users in your domain receive an inappropriate message that you'd like to delete.
-From any user that received the message, you have to obtain the Message-Id:
+From any user that received the message (or the one that sent it), you have to obtain the Message-Id. That looks like this:
 ```
 Message-Id: <B1A91373-49E1-4235-8290-3E991E998A76@domain.com>
 ```
+
+If you know Bob Smith sent the message or is someone you know received it and the subject is "New org chart next year", you can quickly find it like this:
+
+```
+gam user bob.smith@yourdomain.com print messages query "\"New org chart next year\"" headers subject,to,message-id
+```
+
+This will print a list of messages that match; by looking at the addressees, you can select which message ID(s) are relevant.
+
 To delete the message for all users:
 ```
 gam config auto_batch_min 1 all users delete message query "rfc822msgid:<B1A91373-49E1-4235-8290-3E991E998A76@domain.com>" doit
 ```
+
+If your domain has many users, this process might still take a while. You can target a subset of users, for instance by Org unit or group. Refer to [Collections of Users](https://github.com/taers232c/GAMADV-XTD3/wiki/Collections-of-Users) for all available options. For example, to target all users in the Org unit Sales:
+
+```
+gam config auto_batch_min 1 ou_and_children Sales delete message query "rfc822msgid:<B1A91373-49E1-4235-8290-3E991E998A76@domain.com>" doit
+```
+
+Or all users in the EastOffice group, including subgroups:
+
+```
+gam config auto_batch_min 1 groups_inde EastOffice delete message query "rfc822msgid:<B1A91373-49E1-4235-8290-3E991E998A76@domain.com>" doit
+```
+
+
 
 ## Display messages/threads
 ```
