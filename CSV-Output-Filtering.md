@@ -35,20 +35,20 @@ on all platforms.
 <FieldNameFilter> :: = <RegularExpression>
 <ColumnFieldNameFilterList> ::= "<FieldNameFilter>(,<FieldNameFilter>)*"
 <RowValueFilter> ::=
-        count<Operator><Number>|
-        countrange=<Number>/<Number>|
-        countrange!=<Number>/<Number>|
-        date<Operator><Date>|
-        daterange=<Date>/<Date>|
-        daterange!=<Date>/<Date>|
-        time<Operator><Time>|
-        timerange=<Time>/<Time>|
-        timerange!=<Time>/<Time>|
-        boolean:<Boolean>|
-        regex:<RegularExpression>|
-        regexcs:<RegularExpression>|
-        notregex:<RegularExpression>|
-        notregexcs:<RegularExpression>
+        [(any|all):]count<Operator><Number>|
+        [(any|all):]countrange=<Number>/<Number>|
+        [(any|all):]countrange!=<Number>/<Number>|
+        [(any|all):]date<Operator><Date>|
+        [(any|all):]daterange=<Date>/<Date>|
+        [(any|all):]daterange!=<Date>/<Date>|
+        [(any|all):]time<Operator><Time>|
+        [(any|all):]timerange=<Time>/<Time>|
+        [(any|all):]timerange!=<Time>/<Time>|
+        [(any|all):]boolean:<Boolean>|
+        [(any|all):]regex:<RegularExpression>|
+        [(any|all):]regexcs:<RegularExpression>|
+        [(any|all):]notregex:<RegularExpression>|
+        [(any|all):]notregexcs:<RegularExpression>
 <RowValueFilterList> ::=
         "'<FieldNameFilter>:<RowValueFilter>'(,'<FieldNameFilter>:<RowValueFilter>')*"
 <RowValueFilterJSONList> ::=
@@ -169,9 +169,13 @@ gam config csv_output_row_drop_filter <RowValueFilterJSONList> ...
 ```
 
 ### Matches
-A filter matches if the field has the desired value. If you specify a regular expression that matches
-several field names, the filter matches if any of the fields has a match. In the case of `notregex|notregexcs`,
-the filter matches if none of the fields has a match.
+A filter matches if the field has the desired value. lf you specify a regular expression for a field name that matches
+several columns, the filter matches if any of the columns has a match. In the case of `notregex|notregexcs`,
+the filter matches if none (not any) of the columns has a match.
+
+`<RowValueFilter>` allows specifying that the filter will match only if all of the columns have a match.
+In the case of `notregex|notregexcs`, the filter matches if some (not all) of the columns have a match.
+If neither `any` or 'all` is explicitly specified, `any` is the deafault.
 
 These are the row value filter types:
 * `count<Operator><Number>` - Used on fields with numbers; a blank field will not match
