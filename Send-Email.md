@@ -11,6 +11,7 @@
 - [Send an email from users](#send-an-email-from-users)
 - [Send an email to users](#send-an-email-to-users)
 - [Simple `replace <Tag> <String>` processing](Tag-Replace)
+- [Example](#example)
 
 ## Note
 Thanks to @bousquf for the following enhancement. You want to send a message from an authorized group
@@ -36,6 +37,106 @@ Added the option `mailbox <EmailAddress>` to `gam sendemail` to allow specifying
 <EmailAddressEntity> ::= <EmailAddressList> | <FileSelector> | <CSVkmdSelector>
 <RecipientEntity> ::= <EmailAddressEntity> | (select <UserTypeEntity>)
 <UserItem> ::= <EmailAddress>|<UniqueID>|<String>
+```
+```
+<Time> ::=
+        <Year>-<Month>-<Day>(<Space>|T)<Hour>:<Minute>:<Second>[.<MilliSeconds>](Z|(+|-(<Hour>:<Minute>))) |
+        (+|-)<Number>(m|h|d|w|y) |
+        never|
+        now|today
+
+<SMTPDateHeader> ::=
+        date|
+        delivery-date|
+        expires|
+        expiry-date|
+        latest-delivery-time|
+        reply-by|
+        resent-date
+<SMTPHeader> ::=
+        accept-language|
+        alternate-recipient|
+        autoforwarded|
+        autosubmitted|
+        bcc|
+        cc|
+        comments|
+        content-alternative|
+        content-base|
+        content-description|
+        content-disposition|
+        content-duration|
+        content-id|
+        content-identifier|
+        content-language|
+        content-location|
+        content-md5|
+        content-return|
+        content-transfer-encoding|
+        content-type|
+        content-features|
+        conversion|
+        conversion-with-loss|
+        dl-expansion-history|
+        deferred-delivery|
+        delivered-to|
+        discarded-x400-ipms-extensions|
+        discarded-x400-mts-extensions|
+        disclose-recipients|
+        disposition-notification-options|
+        disposition-notification-to|
+        encoding|
+        encrypted|
+        from|
+        generate-delivery-report|
+        importance|
+        in-reply-to|
+        incomplete-copy|
+        keywords|
+        language|
+        list-archive|
+        list-help|
+        list-id|
+        list-owner|
+        list-post|
+        list-subscribe|
+        list-unsubscribe|
+        mime-version|
+        message-context|
+        message-id|
+        message-type|
+        obsoletes|
+        original-encoded-information-types|
+        original-message-id|
+        originator-return-address|
+        pics-label|
+        prevent-nondelivery-report|
+        priority|
+        received|
+        references|
+        reply-to|
+        resent-bcc|
+        resent-cc|
+        resent-from|
+        resent-message-id|
+        resent-reply-to|
+        resent-sender|
+        resent-to|
+        return-path|
+        sender|
+        sensitivity|
+        subject|
+        supersedes|
+        to|
+        x400-content-identifier|
+        x400-content-return|
+        x400-content-type|
+        x400-mts-identifier|
+        x400-originator|
+        x400-received|
+        x400-recipients|
+        x400-trace
+<SMTPHeaderList> ::= "<SMTPDateHeader|SMTPHeader>(,<SMTPDateHeader|SMTPHeader>)*"
 ```
 ## Use Gmail API to send messages
 By default, GAM uses the Gmail API to send email messages. Typically, Service Account access is used
@@ -78,18 +179,21 @@ Configure it at Admin Console/Apps/G Suite/Gmail/Advanced settings/Routing/SMTP 
   * Check/uncheck `Require SMTP Authentication` as desired. If checked, `smtp-password` must be a Gmail Application Specific password
 * `3. Encryption`
   * Check `Require TLS encryption`
+
 * Click `ADD SETTING`
 * Click `SAVE` in the lower right
 
 ## Send an email
 ```
-gam sendemail [recipient|to] <RecipientEntity> [from <EmailAddress>] [mailbox <EmailAddress>] [replyto <EmailAddress>]
+gam sendemail [recipient|to] <RecipientEntity>
+        [from <EmailAddress>] [mailbox <EmailAddress>] [replyto <EmailAddress>]
         [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage]
         [subject <String>]
         (message|textmessage <String>)|(file|textfile <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
         (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
         [newuser <EmailAddress> firstname|givenname <String> lastname|familyname <string> password <Password>]
+        (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
 ```
 By default, emails will be sent from the admin user named in oauth2.txt, override this with the `from <EmailAddress>` option.
 
@@ -104,6 +208,11 @@ If any of these options are specified, a single email will be sent to all of the
 * `bcc <RecipientEntity>`
 * `singlemessage`
 
+The `<SMTPDateHeader> <Time>` argument  requires `<Time>` values which will be converted to RFC2822 dates. If you have these headers with values that
+are not in `<Time>` format, use the argument `header <SMTPDateHeader> <String>`.
+
+If you have an SMTP header that is not found in `<SMTPDateHeader>` or `<SMTPHeader>`, use `header <String> <String>`.
+
 ## Send an email from a group
 You want to send an email from a group for which you are an authorized sender.
 Use the `mailbox <EmailAddress>` to specify the sender email address used in the Gmail API as different from `from <EmailAddress>`.
@@ -115,13 +224,15 @@ gam sendemail destination@email.com from "IT Group<group@domain.com>" mailbox us
 You can send a message with account details to an email address when creating|updating a user; this might be the user's secondary email address.
 You can specify additional recipients, e.g., help desk personnel.
 ```
-gam <UserTypeEntity> sendemail [recipient|to <RecipientEntity>] [replyto <EmailAddress>]
+gam <UserTypeEntity> sendemail [recipient|to <RecipientEntity>]
+        [replyto <EmailAddress>]
         [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage]
         [subject <String>]
         (message|textmessage <String>)|(file|textfile <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
         (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
         [newuser <EmailAddress> firstname|givenname <String> lastname|familyname <string> password <Password>]
+        (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
 ```
 
 By default, emails will be sent from the admin user named in oauth2.txt, override this with the `from <EmailAddress>` option.
@@ -150,15 +261,22 @@ If `message` is not specified, the following value will be used:
 
 If you want a language/organization specific message, use a template file: `message file <FileName> [charset <CharSet>]`
 
+The `<SMTPDateHeader> <Time>` argument  requires `<Time>` values which will be converted to RFC2822 dates. If you have these headers with values that
+are not in `<Time>` format, use the argument `header <SMTPDateHeader> <String>`.
+
+If you have an SMTP header that is not found in `<SMTPDateHeader>` or `<SMTPHeader>`, use `header <String> <String>`.
+
 ## Send an email from users
 ```
-gam <UserTypeEntity> sendemail recipient|to <RecipientEntity> [replyto <EmailAddress>]
+gam <UserTypeEntity> sendemail recipient|to <RecipientEntity>
+        [replyto <EmailAddress>]
         [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage]
         [subject <String>]
         (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
         (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
         [newuser <EmailAddress> firstname|givenname <String> lastname|familyname <string> password <Password>]
+        (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
 ```
 Emails will be sent from the users in `<UserTypeEntity>`.
 
@@ -173,15 +291,22 @@ If any of these options are specified, a single email will be sent to all of the
 * `bcc <RecipientEntity>`
 * `singlemessage`
 
+The `<SMTPDateHeader> <Time>` argument  requires `<Time>` values which will be converted to RFC2822 dates. If you have these headers with values that
+are not in `<Time>` format, use the argument `header <SMTPDateHeader> <String>`.
+
+If you have an SMTP header that is not found in `<SMTPDateHeader>` or `<SMTPHeader>`, use `header <String> <String>`.
+
 ## Send an email to users
 ```
-gam <UserTypeEntity> sendemail [replyto <EmailAddress>]
+gam <UserTypeEntity> sendemail
+        [replyto <EmailAddress>]
         [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage]
         [subject <String>]
         (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
         (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
         [newuser <EmailAddress> firstname|givenname <String> lastname|familyname <string> password <Password>]
+        (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
 ```
 Emails will be sent to the users in `<UserTypeEntity>`.
 
@@ -196,3 +321,27 @@ If any of these options are specified, a single email will be sent to all of the
 * `bcc <RecipientEntity>`
 * `singlemessage`
 
+The `<SMTPDateHeader> <Time>` argument  requires `<Time>` values which will be converted to RFC2822 dates. If you have these headers with values that
+are not in `<Time>` format, use the argument `header <SMTPDateHeader> <String>`.
+
+If you have an SMTP header that is not found in `<SMTPDateHeader>` or `<SMTPHeader>`, use `header <String> <String>`.
+
+## Example
+Send a message to a user, save the Message-ID so that a later reminder message can be sent
+referring to the first message.
+```
+$ gam user user1@domain.com sendemail to user2domain.com subject Test textmessage "Message" 
+User: user1@domain.com, Send Email to 1 Recipient
+  Recipient: user2@domain.com, Message: Test, Email Sent: 17677ccdfdeae7ad
+
+$ gam redirect csv UserEmail.csv user user1@domain.com print messages ids 17677cbc668129c2 headers To,Subject,Message-ID
+$ more UserEmail.csv
+User,threadId,id,Subject,To,Message-ID
+user1@comain.com,17677d3e79d5f68a,17677d3e79d5f68a,Test,user2@domain.com,<CAPMj=+p3vdDz1Mjfpe1BpNPT7g-MN1SKifjjCFDme2ftppsMJA@mail.gmail.com>
+```
+Send reminder message.
+```
+$ gam csv UserEmail,csv gam user "~User" sendemail to "~To" subject "~Subject" textmessage "Reminder Message" references "~Message-ID" in-reply-to "~Message-ID"
+User: user1@domain.com, Send Email to 1 Recipient
+  Recipient: user2@domain.com, Message: Test, Email Sent: 17677cdfbe1146f4
+```

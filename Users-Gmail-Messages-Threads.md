@@ -166,16 +166,17 @@ You can also replace ` `, `/`, `)` and `}` with `-` but it doesn't seem to be re
 ## Draft Import Insert messages
 Add a draft message to a user's mailbox.
 ```
-gam <UserTypeEntity> draft message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)*
-        (header <String> <String>)*
+gam <UserTypeEntity> draft message
+        (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
         (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
         (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <CharSet>])*
 ```
 Import a message into a user's mailbox, with standard email delivery scanning and classification similar to receiving via SMTP.
 ```
-gam <UserTypeEntity> import message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)*
-        (header <String> <String>)* (addlabel <LabelName>)* [labels <LabelNameList>]
+gam <UserTypeEntity> import message
+        (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
+        (addlabel <LabelName>)* [labels <LabelNameList>]
         (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
         (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <CharSet>])*
@@ -183,8 +184,9 @@ gam <UserTypeEntity> import message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <St
 ```
 Insert a message into a user's mailbox similar to IMAP APPEND, bypassing most scanning and classification.
 ```
-gam <UserTypeEntity> insert message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)*
-        (header <String> <String>)* (addlabel <LabelName>)* [labels <LabelNameList>]
+gam <UserTypeEntity> insert message
+        (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
+        (addlabel <LabelName>)* [labels <LabelNameList>]
         (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
         (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <CharSet>])*
@@ -193,9 +195,9 @@ gam <UserTypeEntity> insert message (<SMTPDateHeader> <Time>)* (<SMTPHeader> <St
 The `<SMTPDateHeader> <Time>` argument  requires `<Time>` values which will be converted to RFC2822 dates. If you have these headers with values that
 are not in `<Time>` format, use the argument `header <SMTPDateHeader> <String>`.
 
-If no `addlabel <LabelName>` is specified, the message will be placed in the Inbox.
-
 If you have an SMTP header that is not found in `<SMTPDateHeader>` or `<SMTPHeader>`, use `header <String> <String>`.
+
+If no `addlabel <LabelName>` is specified, the message will be placed in the Inbox.
 
 For `import message` and `insert message`:
 * If `to` is not specified, it is set to the user email addresses in `<UserTypeEntity>`.
