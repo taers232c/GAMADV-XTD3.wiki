@@ -334,7 +334,7 @@ $ gam user user1@domain.com sendemail to user2domain.com subject Test textmessag
 User: user1@domain.com, Send Email to 1 Recipient
   Recipient: user2@domain.com, Message: Test, Email Sent: 17677ccdfdeae7ad
 
-$ gam redirect csv UserEmail.csv user user1@domain.com print messages ids 17677cbc668129c2 headers To,Subject,Message-ID
+$ gam redirect csv UserEmail.csv user user1@domain.com print messages ids 17677ccdfdeae7ad headers To,Subject,Message-ID
 $ more UserEmail.csv
 User,threadId,id,Subject,To,Message-ID
 user1@comain.com,17677d3e79d5f68a,17677d3e79d5f68a,Test,user2@domain.com,<CAPMj=+p3vdDz1Mjfpe1BpNPT7g-MN1SKifjjCFDme2ftppsMJA@mail.gmail.com>
