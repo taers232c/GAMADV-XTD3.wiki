@@ -175,7 +175,7 @@ the filter matches if none (not any) of the columns has a match.
 
 `<RowValueFilter>` allows specifying that the filter will match only if all of the columns have a match.
 In the case of `notregex|notregexcs`, the filter matches if some (not all) of the columns have a match.
-If neither `any` or 'all` is explicitly specified, `any` is the deafault.
+If neither `any` or `all` is explicitly specified, `any` is the default.
 
 These are the row value filter types:
 * `count<Operator><Number>` - Used on fields with numbers; a blank field will not match
@@ -248,6 +248,10 @@ gam config csv_output_header_filter "primaryEmail,name.fullName,orgUnitPath,orga
 primaryEmail,name.fullName,orgUnitPath,organizations.0.costCenter
 testuser1@domain.com,Test User1,/Test,Sales
 testuser2@domain.com,Test User2,/Test,Development
+```
+You want a list of recurring events with at least one external guest.
+```
+gam config csv_output_row_filter "'^attendees$:count>1','recurrence:count>=1','attendees.*email:all:notregex:(.+@domain.com)'" csv_output_row_drop_filter "'attendees.*email:regex:.+@resource.calendar.google.com'" redirect csv ./externalrecurringEvents.csv calendar <CalendarEntity> print events
 ```
 ## Saving filters in gam.cfg
 If you define a value for `csv_output_header_filter`, `csv_output_header_drop_filter`, `csv_output_row_filter` or  `csv_output_row_drop_filter` in the `[DEFAULT]` section of `gam.cfg`,
