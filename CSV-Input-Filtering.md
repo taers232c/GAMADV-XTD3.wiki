@@ -127,7 +127,7 @@ the filter matches if none (not any) of the columns has a match.
 
 `<RowValueFilter>` allows specifying that the filter will match only if all of the columns have a match.
 In the case of `notregex|notregexcs`, the filter matches if some (not all) of the columns have a match.
-If neither `any` or 'all` is explicitly specified, `any` is the deafault.
+If neither `any` or `all` is explicitly specified, `any` is the default.
 
 These are the row value filter types:
 * `count<Operator><Number>` - Used on fields with numbers; a blank field will not match
