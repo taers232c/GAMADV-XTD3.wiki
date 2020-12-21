@@ -142,6 +142,16 @@ The output is formatted for human readability; use the following options to prod
 * `formatjson` - Display output in JSON format for program parsing.
 * `returnidonly` - Display just the file ID of the created spreadsheet file as output
 
+### Example
+Create a basic sheet.
+
+```
+File Sheet.json contains:
+{"properties": {"title": "Gam Sheet"}, "sheets": [{"properties": {"sheetId": 0, "title": "Gam Tab", "sheetType": "GRID"}}]}
+
+gam user testuser@domain.com create sheet json file Sheet.json
+```
+
 ## Update spreadsheets
 ```
 gam <UserTypeEntity> update sheet <DriveFileEntity>
