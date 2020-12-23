@@ -17,6 +17,7 @@ Configuration
 
 Notes and Information
 * [Upgrade Benefits](Upgrade-Benefits)
+* [Questions? Visit the GAM Discussion Forum](https://groups.google.com/forum/#!forum/google-apps-manager)
 * [Other Resources](Other-Resources)
 * [Drive REST API v3](Drive-REST-API-v3)
 * [BNF Syntax](BNF-Syntax)
