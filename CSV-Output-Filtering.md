@@ -135,13 +135,14 @@ Row filtering includes/excludes rows based on column values.
 Field names are specified by regular expressions; at its simplest, you specify a complete field name.
 Field names are matched in a case insenitive manner.
 
-When a row has a field with repeating items, the first field is a count followed by the subfields for each item; e.g.:
+If the field name doesn't contain any of the following regular expression characters `^$*+|$[{(`,
+it will be surrounded with `^$` so that it doesn't match any subfields that begin with the field name as a prefix.
+
+The following filter will match the count field and not the subfields.
 ```
+config csv_output_row_filter "'externalIds:countrange=1/10'"
+
 primaryEmail,externalIds,externalIds.0.type,externalIds.0.value,externalIds.1.type,externalIds.1.value,...
-```
-To match the count field, surround it with `^$` so that it doesn't match the subfields.
-```
-config csv_output_row_filter "'^externalIds$:countrange=1/10'"
 ```
 
 ### Inclusive filters
