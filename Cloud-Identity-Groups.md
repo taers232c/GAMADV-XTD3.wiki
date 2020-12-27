@@ -37,6 +37,15 @@ In the Cloud Indentity Groups API a group has the following characteristics:
 
 The Admin Directory API group characteristic names will be used.
 
+Dynamic Groups require Cloud Identity Premium accounts.
+
+* https://cloud.google.com/identity/docs/how-to/create-dynamic-groups
+
+The `cimember <UserItem>` option of `gam print cigroups` requires a Google Workspace Enterprise Standard, Enterprise Plus, and Enterprise for Education;
+and Cloud Identity Premium accounts. Unfortunately, even if you have the required account, the API call that supports the query doesn't work.
+
+* https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups.memberships/searchTransitiveGroups
+
 ## Definitions
 ```
 <DomainName> ::= <String>(.<String>)+
