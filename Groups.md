@@ -416,4 +416,4 @@ gam show grouptree <GroupEntity>
 ### Display group owners in your domain, but excluding groups where the email starts with a 4 digit code
 ```
 gam print group-members domain <Your Domain> emailmatchpattern not '^1234.*' roles owners
-````
+```

@@ -7,6 +7,16 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.31.00
+
+Removed all Cloud Print related commands,
+
+Extended support for Cloud Identity Groups.
+This is Beta software from Google, experiment and use with caution.
+
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Cloud-Identity-Groups
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Cloud-Identity-Groups-Memberships
+
 ### 5.25.20
 
 Changed processing of `<FieldNameFilter>` when performing column row filtering to simplify specifying
