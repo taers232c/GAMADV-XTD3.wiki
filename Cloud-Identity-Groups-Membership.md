@@ -106,7 +106,7 @@ that shows the actions performed when updating the group.
 ### `actioncsv` Example
 Using `actioncsv` produces a CSV file showing the actions taken.
 ```
-$ gam redirect csv AddUpdates.csv update group testgroup add members actioncsv users testuser2,testuser3
+$ gam redirect csv AddUpdates.csv update cigroup testgroup add members actioncsv users testuser2,testuser3
 Group: testgroup@domain.com, Add 2 Members
   Group: testgroup@domain.com, Member: testuser2@domain.com, Added: Role: MEMBER (1/2)
   Group: testgroup@domain.com, Member: testuser3@domain.com, Add Failed: Member already exists. (2/2)
@@ -192,10 +192,10 @@ seniors@domain.org,/Students/ClassOf2018
 juniors@domain.org,/Students/ClassOf2019
 ...
 ```
-This allows you to do: `gam csv GradeOU.csv gam update group ~Grade sync members ou ~OU`
+This allows you to do: `gam csv GradeOU.csv gam update cigroup ~Grade sync members ou ~OU`
 But suppose that at each grade level there are additional group members that are groups of faculty/staff; e.g., senioradvisors@domain.org.
-In this scenario, you can't do the `update group sync` command as the members that are groups will be deleted; the `usersonly` option allows
-the `update group sync` command to work: `gam csv GradeOU.csv gam update group ~Grade sync members usersonly ou ~OU`
+In this scenario, you can't do the `update cigroup sync` command as the members that are groups will be deleted; the `usersonly` option allows
+the `update cigroup sync` command to work: `gam csv GradeOU.csv gam update cigroup ~Grade sync members usersonly ou ~OU`
 The users from the OU are matched against the user members of the group and adds/deletes are done as necessary to synchronize them;
 the group members of the group are unaffected.
 
@@ -226,10 +226,6 @@ If none of `member`, `manager`, or `owner` are specified, `member` is assumed.
 By default, when clearing members from a group, all members, whether users or groups, are included.
 * `usersonly` - Clear only the user members
 * `groupsonly` - Clear only the group members
-
-By default, when clearing members from a group, all members, whether suspended or not, are included.
-* `notsuspended` - Clear only non-suspended members, this is not common
-* `suspended` - Clear only suspended users, this is common
 
 Members that have met the above qualifications to be cleared can be further qualifed by their email address.
 * `emailclearpattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will be cleared; others will be retained
@@ -269,15 +265,15 @@ Each row contains a group email address, member role (OWNER, MEMBER, MANAGER) an
 
 The following command will synchronize the membership for all groups and roles.
 ```
-gam redirect stdout ./MemberUpdates.txt redirect stderr stdout update group csvkmd GroupMembers.csv keyfield group subkeyfield role datafield email sync csvdata email
+gam redirect stdout ./MemberUpdates.txt redirect stderr stdout update cigroup csvkmd GroupMembers.csv keyfield group subkeyfield role datafield email sync csvdata email
 ```
 You can also do `create|add`, `delete` and `update` in this manner.
 
 If you want to update a specific role, you can do one of the following.
 ```
-gam redirect stdout ./MemberUpdates.txt redirect stderr stdout update group csvkmd ./GroupMembers.csv keyfield group matchfield role MEMBER datafield email sync member csvdata email
-gam redirect stdout ./ManagerUpdates.txt redirect stderr stdout update group csvkmd ./GroupMembers.csv keyfield group matchfield role MANAGER datafield email sync manager csvdata email
-gam redirect stdout ./OwnerUpdates.txt redirect stderr stdout update group csvkmd ./GroupMembers.csv keyfield group matchfield role OWNER datafield email sync owner csvdata email
+gam redirect stdout ./MemberUpdates.txt redirect stderr stdout update cigroup csvkmd ./GroupMembers.csv keyfield group matchfield role MEMBER datafield email sync member csvdata email
+gam redirect stdout ./ManagerUpdates.txt redirect stderr stdout update cigroup csvkmd ./GroupMembers.csv keyfield group matchfield role MANAGER datafield email sync manager csvdata email
+gam redirect stdout ./OwnerUpdates.txt redirect stderr stdout update cigroup csvkmd ./GroupMembers.csv keyfield group matchfield role OWNER datafield email sync owner csvdata email
 ```
 
 ## Display user group member options
