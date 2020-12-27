@@ -130,6 +130,10 @@ When `<UserTypeEntity>` specifies a group or groups:
 
 If `preview` is specified, the changes will be previewed but not executed.
 
+By default, when deleting members from groups or organization units, all users, whether suspended or not, are included.
+* `notsuspended` - Do not include suspended users, this is common
+* `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+
 If `actioncsv` is specified, a CSV file with columns `group,email,role,action,message` is generated
 that shows the actions performed when updating the group.
 
@@ -252,6 +256,10 @@ a group or groups. In ths case, only the user members from the specified groups 
 
 The `groupsonly` option works in the same manner as the `usersonly` option; it only processes group members that are groups.
 It only makes sense to use it when `<UserTypeEntity>` specifies a group or groups.
+
+By default, when adding members from groups or organization units, all users, whether suspended or not, are included.
+* `notsuspended` - Do not include suspended users, this is common
+* `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
 
 If `preview` is specified, the changes will be previewed but not executed.
 
