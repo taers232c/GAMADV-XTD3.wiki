@@ -13,15 +13,16 @@ You can download the current GAMADV-XTD3 release from the [GitHub Releases](http
     - `bash <(curl -s -S -L https://git.io/fhZWP) -l -d <Path>`
 
 * Executable Archive, Manual, Linux/Google Cloud Shell
+  - `gamadv-xtd3-5.wx.yz-linux-x86_64-glibc2.31.tar.xz`
   - `gamadv-xtd3-5.wx.yz-linux-x86_64-glibc2.27.tar.xz`
   - `gamadv-xtd3-5.wx.yz-linux-x86_64-glibc2.23.tar.xz`
   - `gamadv-xtd3-5.wx.yz-linux-x86_64-glibc2.19.tar.xz`
   - `gamadv-xtd3-5.wx.yz-linux-x86_64-glibc2.15.tar.xz`
-  - `gamadv-xtd3-5.wx.yz-linux-x86_64-legacy.tar.xz`
   - Download the archive, extract the contents into some directory.
   - Start a terminal session and cd to the install directory.
 
 * Executable Archive, Manual, Raspberry Pi/ChromeOS ARM devices
+  - `gamadv-xtd3-5.wx.yz-linux-arm64-glibc2.31.tar.xz`
   - `gamadv-xtd3-5.wx.yz-linux-arm64-glibc2.27.tar.xz`
   - `gamadv-xtd3-5.wx.yz-linux-arm64-glibc2.23	.tar.xz`
   - Download the archive, extract the contents into some directory.
