@@ -103,7 +103,7 @@ If you are going to create a project from a Google Cloud Platform, verify the fo
 * Confirm you want to turn it on in the pop-up box.
 
 ## Manage Projects
-In all of the project commands, the G Suite admin/GCP project manager `<EmailAddress>` can be omitted; you will be prompted for a value.
+In all of the project commands, the Google Workspace admin/GCP project manager `<EmailAddress>` can be omitted; you will be prompted for a value.
 You must enter a full address, i.e., user@domain.com.
 
 ## Create a new project for GAM authorization
@@ -122,7 +122,7 @@ Create a project with default values for the project and service account.
 ```
 gam create project [<EmailAddress>] [<ProjectID>]
 ```
-* `<EmailAddress>` - G Suite admin/GCP project manager; if omitted, you will be prompted for the address
+* `<EmailAddress>` - Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
 * `<ProjectID>` - A new Google project ID; if omitted, a default value will be used
 
 ### Advanced
@@ -134,7 +134,7 @@ gam create project [admin <EmailAddress>] [project <ProjectID>]
         [saname <ServiceAccountName>] [sadisplayname <ServiceAccountDisplayName>]
         [sadescription <ServiceAccountDescription>]
 ```
-* `admin <EmailAddress>` - G Suite admin/GCP project manager; if omitted, you will be prompted for the address
+* `admin <EmailAddress>` - Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
 * `appname <String>` - Application name, defaults to `GAM`
 * `supportemail <EmailAddress>` - Adminisrator to contact about GAM authentication, defaults to `admin <EmailAddress>`
 * `project <ProjectID>` - A new Google project ID; if omitted, a default value will be used
@@ -157,7 +157,7 @@ Use an existing project with default values for the service account.
 ```
 gam use project [<EmailAddress>] [project <ProjectID>]
 ```
-* `<EmailAddress>` - G Suite admin/GCP project manager; if omitted, you will be prompted for the address
+* `<EmailAddress>` - Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
 * `<ProjectID>` - An existing Google project ID; if omitted, you will be prompted for the ID
 
 ### Advanced
@@ -167,7 +167,7 @@ gam use project [admin <EmailAddress>] [project <ProjectID>]
         [saname <ServiceAccountName>] [sadisplayname <ServiceAccountDisplayName>]
         [sadescription <ServiceAccountDescription>]
 ```
-* `admin <EmailAddress>` - G Suite admin/GCP project manager; if omitted, you will be prompted for the address
+* `admin <EmailAddress>` - Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
 * `project <ProjectID>` - An existing Google project ID; if omitted, you will be prompted for the ID
 * `saname <ServiceAccountName>` - Service account name; combined with `<ProjectID>` to form `<ServiceAccountEmail>`
 * `sadisplayname <ServiceAccountDisplayName>` - Service account display name
@@ -178,7 +178,7 @@ This command is used when GAM has added new capabilities that require additional
 ```
 gam update project [[admin] <EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
 ```
-* `<EmailAddress>` - A G Suite admin/GCP project manager; if omitted, you will be prompted for the address
+* `<EmailAddress>` - A Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
 
 Use these options to select projects.
 * `current` - The project referenced in `client_secret.json`; this is the default
@@ -190,7 +190,7 @@ Use these options to select projects.
 ```
 gam delete project [[admin] <EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
 ```
-* `<EmailAddress>` - A G Suite admin/GCP project manager; if omitted, you will be prompted for the address
+* `<EmailAddress>` - A Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
 
 Use these options to select projects.
 * `current` - The project referenced in `client_secret.json`; this is the default
@@ -204,7 +204,7 @@ Display Google API projects as an indented list of keys and values.
 gam show projects [[admin] <EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
         [states all|active|deleterequested] [showiampolicies 0|1|3]
 ```
-* `<EmailAddress>` - A G Suite admin/GCP project manager; if omitted, you will be prompted for the address
+* `<EmailAddress>` - A Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
 
 Use these options to select projects.
 * `all` - All projects accessible by the administrator; this is the default
@@ -222,7 +222,7 @@ gam print projects [[admin] <EmailAddress>] [all|current|gam|<ProjectID>|(filter
         [states all|active|deleterequested] [showiampolicies 0|1|3 [onememberperrow]]
         [delimiter <Character>]] [[formatjson [quotechar <Character>]]
 ```
-* `<EmailAddress>` - A G Suite admin/GCP project manager; if omitted, you will be prompted for the address
+* `<EmailAddress>` - A Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
 
 Use these options to select projects.
 * `all` - All projects accessible by the administrator; this is the default
@@ -255,7 +255,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 gam oauth|oauth2 create|request [<EmailAddress>]
 gam oauth|oauth2 create|request [admin <EmailAddress>] [scopes <APIScopeURLList>]
 ```
-* `<EmailAddress>` - A G Suite admin/GCP project manager; if omitted, you will be prompted for the address
+* `<EmailAddress>` - A Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
 * `scopes <APIScopeURLList>` - A set of specific scopes rather than the; if omitted, you will be prompted to select your desired scopes.
 
 GAM uses a browser to get final authorization from Google for these APIs and
@@ -280,7 +280,7 @@ Or, if you're on a PC and have Firefox or Chrome, you can perform the steps loca
 ```
 gam oauth update [[admin] <EmailAddress>]
 ```
-* `<EmailAddress>` - A G Suite admin/GCP project manager; if omitted, you will be prompted for the address
+* `<EmailAddress>` - A Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
 
 Read API scopes from any version of `oauth2.txt` and select a list of APIs; GAM uses a browser to get final authorization from Google for these APIs and
 writes the credentials into the file `oauth2.txt`.
@@ -346,7 +346,7 @@ For GAM versions before `5.00.00`:
 * If `<FileName>` is omitted, the JSON data is written to stdout.
 
 ## Manage Service Accounts
-In all of the service account commands, the G Suite admin/GCP project manager `<EmailAddress>` can be omitted; you will be prompted for a value.
+In all of the service account commands, the Google Workspace admin/GCP project manager `<EmailAddress>` can be omitted; you will be prompted for a value.
 You must enter a full address, i.e., user@domain.com.
 
 ## Add Service Accounts to projects
@@ -363,7 +363,7 @@ gam create|add svcacct [[admin] <EmailAddress>] [current|gam|<ProjectID>|(filter
         [saname <ServiceAccountName>] [sadisplayname <ServiceAccountDisplayName>]
         [sadescription <ServiceAccountDescription>]
 ```
-* `<EmailAddress>` - G Suite admin/GCP project manager; if omitted, you will be prompted for the address
+* `<EmailAddress>` - Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
 
 Use these options to select projects.
 * `current` - The project referenced in `client_secret.json`; this is the default
@@ -384,7 +384,7 @@ After adding an additional service account, you can select specific access APIs 
 gam delete svcacct [[admin] <EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
         (saemail <ServiceAccountEmail>)|(saname <ServiceAccountName>)|(sauniqueid <ServiceAccountUniqueID>)
 ```
-* `<EmailAddress>` - G Suite admin/GCP project manager; if omitted, you will be prompted for the address
+* `<EmailAddress>` - Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
 
 Use these options to select projects.
 * `current` - The project referenced in `client_secret.json`; this is the default
@@ -404,7 +404,7 @@ gam print svcaccts [[admin] <EmailAddress>] [all|current|gam|<ProjectID>|(filter
         [showsakeys all|system|user]
         [todrive <ToDriveAttribute>*] [formatjson [quotechar <Character>]]
 ```
-* `<EmailAddress>` - G Suite admin/GCP project manager; if omitted, you will be prompted for the address
+* `<EmailAddress>` - Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
 
 Use these options to select projects.
 * `all` - All projects accessible by the administrator; this is the default
@@ -539,7 +539,7 @@ The two forms of the command are equivalent.
 gam check svcacct <UserTypeEntity> (scope|scopes <APIScopeURLList>)* [writeurltofile]
 gam <UserTypeEntity> check serviceaccount (scope|scopes <APIScopeURLList>)* [writeurltofile]
 ```
-* `<UserTypeEntity>` - Typically `user <EmailAddress>`, a non-G Suite administrator.
+* `<UserTypeEntity>` - Typically `user <EmailAddress>`, a non-Google Workspace administrator.
 * `scopes <APIScopeURLList>` - Verify/enable service account access for a set of specific scopes rather than the default list.
 * `writeurltofile` - Write the authorization URL into the file `gamsvcaccturl.txt` in the folder with the GAM executable. This is useful for older versions of Command Prompt and PowerShell that can't properly copy/paste multi line strings.
 
@@ -553,7 +553,7 @@ If `scopes <APIScopeURLList>` is not specified, you will be prompted to select a
 gam update svcacct <UserTypeEntity> (scope|scopes <APIScopeURLList>)* [writeurltofile]
 gam <UserTypeEntity> update serviceaccount (scope|scopes <APIScopeURLList>)* [writeurltofile]
 ```
-* `<UserTypeEntity>` - Typically `user <EmailAddress>`, a non-G Suite administrator.
+* `<UserTypeEntity>` - Typically `user <EmailAddress>`, a non-Google Workspace administrator.
 * `scopes <APIScopeURLList>` - Verify/enable service account access for a set of specific scopes rather than selecting the scopes.
 * `writeurltofile` - Write the authorization URL into the file `gamsvcaccturl.txt` in the folder with the GAM executable. This is useful for older versions of Command Prompt and PowerShell that can't properly copy/paste multi line strings.
 

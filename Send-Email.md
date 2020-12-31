@@ -4,7 +4,7 @@
 - [Definitions](#definitions)
 - [Use Gmail API to send messages](#use-gmail-api-to-send-messages)
 - [Use SMTP to send messages](#use-smtp-to-send-messages)
-- [G Suite SMTP relay service](#g-suite-smtp-relay-service)
+- [Google Workspace SMTP relay service](#g-suite-smtp-relay-service)
 - [Send an email](#send-an-email)
 - [Send an email from a group](#send-an-email-from-a-group)
 - [Send an email to notify a person of their new GSuite account](#send-an-email-to-notify-a-person-of-their-new-gsuite-account)
@@ -164,9 +164,9 @@ To convert a plain text string to Base 64 encoded string perform the following c
 * Windows - `powershell "[convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(\"password\"))"`
 * Linux/MacOS - `echo -n "password" | base64`
 
-## G Suite SMTP relay service
-You can have GAM use SMTP in conjunction with the G Suite SMTP relay service.
-Configure it at Admin Console/Apps/G Suite/Gmail/Advanced settings/Routing/SMTP relay service/ADD ANOTHER
+## Google Workspace SMTP relay service
+You can have GAM use SMTP in conjunction with the Google Workspace SMTP relay service.
+Configure it at Admin Console/Apps/Google Workspace/Gmail/Advanced settings/Routing/SMTP relay service/ADD ANOTHER
 * Give the service a name, e.g., "GAM SMTP"
 * `1. Allowed senders` - `Only addresses in my domain`
 * `2. Authentication`

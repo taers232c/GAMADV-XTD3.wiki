@@ -163,7 +163,7 @@ By default, when synchronizing members from groups or organization units, all us
 
 The `remove_domain_nostatus_members` option is used to remove members from the group that are in your domain but have no status.
 These members were added to the group before the user or group that they represent was created.
-Your domain is defined as the value from `domain` in `gam.cfg` if it is defined, or, if not, the domain of your G Suite Admin in oauth2.txt.
+Your domain is defined as the value from `domain` in `gam.cfg` if it is defined, or, if not, the domain of your Google Workspace Admin in oauth2.txt.
 
 You can set the `delivery` option for the new members:
 * `allmail` - All messages, delivered as soon as they arrive
@@ -254,7 +254,7 @@ Members that have met the above qualifications to be cleared can be further qual
 
 The `remove_domain_nostatus_members` option is used to clear members from the group that are in your domain but have no status.
 These members were added to the group before the user or group that they represent was created.
-Your domain is defined as the value from `domain` in `gam.cfg` if it is defined, or, if not, the domain of your G Suite Admin in oauth2.txt.
+Your domain is defined as the value from `domain` in `gam.cfg` if it is defined, or, if not, the domain of your Google Workspace Admin in oauth2.txt.
 
 If `preview` is specified, the deletes will be previewed but not executed.
 

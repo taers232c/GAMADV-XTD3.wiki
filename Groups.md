@@ -232,7 +232,7 @@ want to backup the current settings so you can restore them later after your exp
 Backup the current settings.
 ```
 $ gam redirect csv ./groups.csv print groups query "name:test*" settings formatjson quotechar "'"
-Getting all Groups that match query (query="name:test*"), may take some time on a large G Suite Account...
+Getting all Groups that match query (query="name:test*"), may take some time on a large Google Workspace Account...
 Got 4 Groups: testgroup1@domain.com - testgroup4@domain.com
 Getting Group Settings for testgroup1@domain.com (1/4)
 Getting Group Settings for testgroup2@domain.com (2/4)

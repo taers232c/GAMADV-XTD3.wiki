@@ -44,7 +44,7 @@ admin@server:/Users/admin/bin/gamadv-xtd3$ gam config no_browser true save
 ```
 admin@server:/Users/admin/bin/gamadv-xtd3$ gam update project
 
-Enter your G Suite admin or GCP project manager email address authorized to manage project(s) admin@domain.com
+Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) admin@domain.com
 
 Your browser has been opened to visit:
 
@@ -135,7 +135,7 @@ Append an 'r' to grant read-only access or an 'a' to grant action-only access.
      c)  Continue to authorization
 Please enter 0-35[a|r] or s|u|e|c: 
 
-Enter your G Suite admin email address?admin@domain.com
+Enter your Google Workspace admin email address?admin@domain.com
 
 Your browser has been opened to visit:
 
@@ -181,7 +181,7 @@ Some scopes FAILED! Please go to:
 
 https://admin.google.com/domain.com/ManageOauthClients?clientScopeToAdd=https://mail.google.com/,https://sites.google.com/feeds,https://www.google.com/m8/feeds,https://www.googleapis.com/auth/activity,https://www.googleapis.com/auth/apps.alerts,https://www.googleapis.com/auth/calendar,https://www.googleapis.com/auth/classroom.announcements,https://www.googleapis.com/auth/classroom.coursework.students,https://www.googleapis.com/auth/classroom.rosters,https://www.googleapis.com/auth/classroom.topics,https://www.googleapis.com/auth/cloudprint,https://www.googleapis.com/auth/contacts,https://www.googleapis.com/auth/drive,https://www.googleapis.com/auth/drive.activity,https://www.googleapis.com/auth/gmail.modify,https://www.googleapis.com/auth/gmail.settings.basic,https://www.googleapis.com/auth/gmail.settings.sharing,https://www.googleapis.com/auth/iam,https://www.googleapis.com/auth/spreadsheets,https://www.googleapis.com/auth/userinfo.email&clientNameToAdd=SVCACCTID
 
-You will be directed to the G Suite admin console. The Client Name and API
+You will be directed to the Google Workspace admin console. The Client Name and API
 Scopes fields will be pre-populated. Please click Authorize to allow these
 scopes access. After authorizing it may take some time for this test to pass so
 wait a few moments and then try this command again.
@@ -266,7 +266,7 @@ C:\GAMADV-X>gam config no_browser true save
 ```
 C:\GAMADV-XTD3>gam update project
 
-Enter your G Suite admin or GCP project manager email address authorized to manage project(s) admin@domain.com
+Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) admin@domain.com
 
 Your browser has been opened to visit:
 
@@ -360,7 +360,7 @@ Append an 'r' to grant read-only access or an 'a' to grant action-only access.
      c)  Continue to authorization
 Please enter 0-35[a|r] or s|u|e|c: 
 
-Enter your G Suite admin email address? admin@domain.com
+Enter your Google Workspace admin email address? admin@domain.com
 
 Your browser has been opened to visit:
 
@@ -406,7 +406,7 @@ Some scopes FAILED! Please go to:
 
 https://admin.google.com/domain.com/ManageOauthClients?clientScopeToAdd=https://mail.google.com/,https://sites.google.com/feeds,https://www.google.com/m8/feeds,https://www.googleapis.com/auth/activity,https://www.googleapis.com/auth/apps.alerts,https://www.googleapis.com/auth/calendar,https://www.googleapis.com/auth/classroom.announcements,https://www.googleapis.com/auth/classroom.coursework.students,https://www.googleapis.com/auth/classroom.rosters,https://www.googleapis.com/auth/classroom.topics,https://www.googleapis.com/auth/cloudprint,https://www.googleapis.com/auth/contacts,https://www.googleapis.com/auth/drive,https://www.googleapis.com/auth/drive.activity,https://www.googleapis.com/auth/gmail.modify,https://www.googleapis.com/auth/gmail.settings.basic,https://www.googleapis.com/auth/gmail.settings.sharing,https://www.googleapis.com/auth/iam,https://www.googleapis.com/auth/spreadsheets,https://www.googleapis.com/auth/userinfo.email&clientNameToAdd=SVCACCTID
 
-You will be directed to the G Suite admin console. The Client Name and API
+You will be directed to the Google Workspace admin console. The Client Name and API
 Scopes fields will be pre-populated. Please click Authorize to allow these
 scopes access. After authorizing it may take some time for this test to pass so
 wait a few moments and then try this command again.

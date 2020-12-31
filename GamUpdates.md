@@ -714,13 +714,13 @@ as not found.
 ### 5.11.02
 
 Changed the prompt for a login email address for all `gam project` commands to reflect that
-what is required is a GCP project manager email address. For most cases, this will be a G Suite super admin but in
-some cases GCP and G Suite management is separated and a GCP project manager email address is required.
+what is required is a GCP project manager email address. For most cases, this will be a Google Workspace super admin but in
+some cases GCP and Google Workspace management is separated and a GCP project manager email address is required.
 ```
 $ gam show projects filter gam
-Enter your G Suite admin or GCP project manager email address authorized to manage project(s): filter gam?
+Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s): filter gam?
 $ gam update project
-Enter your G Suite admin or GCP project manager email address authorized to manage project(s): gam-project-abc-123-xyx?
+Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s): gam-project-abc-123-xyx?
 ```
 
 Added option `scalarsfirst` to `gam print users` that, when column headers are sorted, causes
@@ -885,7 +885,7 @@ For example, to get information about the admin.
 $ gam oauth info
 Client OAuth2 File: /GamConfig/oauth2.txt
 ...
-G Suite Admin: admin@domain.com
+Google Workspace Admin: admin@domain.com
 Expires: 2020-07-29T14:26:50-07:00
 
 $gam oauthuser info user
@@ -1198,7 +1198,7 @@ Added command to get a user's profile photo.
 
 Following Jay's lead, added options `base64-md5` and `base64-sha1` to `gam create|update user` as alternative
 methods of specifying the `password` format. This allows pulling md5 and sha-1 passwords stored in OpenLDAP format
-into G Suite. This command sets the user password to "helloworld".
+into Google Workspace. This command sets the user password to "helloworld".
 ```
 gam update user user@example.com password "{SHA}at+xg6SiyUovktq1redipHiJpaE=" base64-sha1
 ```
@@ -2661,7 +2661,7 @@ accounts:gsuite_unlimited_total_licenses
 accounts:gsuite_unlimited_used_licenses
 accounts:vault_total_licenses
 ```
-Note: These attributes and values only display on non-education G Suite accounts.
+Note: These attributes and values only display on non-education Google Workspace accounts.
 
 ### 4.95.08
 
@@ -3059,7 +3059,7 @@ Update code to match changes in Vault API concerning change from Team Drive to S
 ### 4.88.12
 
 Added options `region any|europe|us` and `showconfidentialmodecontent <Boolean>` to `gam create vaultexport|export matter`.
-The `region any|europe|us` option requires G Suite Enterprise or G Suite Business licenses.
+The `region any|europe|us` option requires Google Workspace Enterprise or Google Workspace Business licenses.
 
 ### 4.88.11
 
