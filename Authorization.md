@@ -104,7 +104,13 @@ If you are going to create a project from a Google Cloud Platform, verify the fo
 
 ## Manage Projects
 In all of the project commands, the Google Workspace admin/GCP project manager `<EmailAddress>` can be omitted; you will be prompted for a value.
-You must enter a full address, i.e., user@domain.com.
+You must enter a full address, i.e., user@domain.com; you will be required to enter the password.
+
+For `print|show projects`, you can eliminate the password requirement by enabling the following scope in `gam update serviceaccount`;
+GAM will then user Service Account access to display projects.
+```
+[*]  8)  Cloud Resource Manager API v1
+```
 
 ## Create a new project for GAM authorization
 Create a new project to create and download two files: `client_secrets.json` for the Client and `oauth2service.json` for the Service Account.
@@ -347,7 +353,13 @@ For GAM versions before `5.00.00`:
 
 ## Manage Service Accounts
 In all of the service account commands, the Google Workspace admin/GCP project manager `<EmailAddress>` can be omitted; you will be prompted for a value.
-You must enter a full address, i.e., user@domain.com.
+You must enter a full address, i.e., user@domain.com; you will be required to enter the password.
+
+For `print|show svcaccts`, you can eliminate the password requirement by enabling the following scope in `gam update serviceaccount`;
+GAM will then user Service Account access to display Service Accounts.
+```
+[*]  8)  Cloud Resource Manager API v1
+```
 
 ## Add Service Accounts to projects
 You can add additional service accounts to a project and assign it specific access APIs. This command
