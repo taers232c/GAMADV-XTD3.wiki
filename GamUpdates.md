@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.31.02
+
+Build MacOS 11.1 Big Sur version.
+
 ### 5.31.01
 
 When creating an `alias`, `group` or `user`, additional informations is given when the item is a duplicate.
