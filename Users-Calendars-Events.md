@@ -381,13 +381,13 @@ You can specify attendees in the following ways:
 * `attendee <EmailAddress>` - The attendee attendance is required with status `needsaction'
 * `optionalattendee <EmailAddress>` - The attendee attendance is optional with status `needsaction'
 * `attendeestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>` - One attendee
-*    If `<AttendeeAttendance>` is not specified, the attendee is required to attend
-*    If `<AttendeeStatus>` is not specified, `needsaction` is chosen
+  * If `<AttendeeAttendance>` is not specified, the attendee is required to attend
+  * If `<AttendeeStatus>` is not specified, `needsaction` is chosen
 * `jsonattendees [charset <Charset>] <JSONData>`
 * `jsonattendees file <FileName> [charset <Charset>]`
 * `selectattendees [<AttendeeAttendance>] [<AttendeeStatus>] <UserTypeEntity>` - Multiple attendees
-*    If `<AttendeeAttendance>` is not specified, all attendees are required to attend
-*    If `<AttendeeStatus>` is not specified, `needsaction` is chosen
+  * If `<AttendeeAttendance>` is not specified, all attendees are required to attend
+  * If `<AttendeeStatus>` is not specified, `needsaction` is chosen
 
 For `<UserTypeEntity>` See: [Collections of Users](Collections-of-Users)
 
@@ -418,13 +418,13 @@ You can add attendees in the following ways:
 * `attendee <EmailAddress>` - The attendee attendance is required with status `needsaction'
 * `optionalattendee <EmailAddress>` - The attendee attendance is optional with status `needsaction'
 * `attendeestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>` - One attendee
-*    If `<AttendeeAttendance>` is not specified, the attendee is required to attend
-*    If `<AttendeeStatus>` is not specified, `needsaction` is chosen
+  * If `<AttendeeAttendance>` is not specified, the attendee is required to attend
+  * If `<AttendeeStatus>` is not specified, `needsaction` is chosen
 * `jsonattendees [charset <Charset>] <JSONData>`
 * `jsonattendees file <FileName> [charset <Charset>]`
 * `selectattendees [<AttendeeAttendance>] [<AttendeeStatus>] <UserTypeEntity>` - Multiple attendees
-*    If `<AttendeeAttendance>` is not specified, all attendees are required to attend
-*    If `<AttendeeStatus>` is not specified, `needsaction` is chosen
+  * If `<AttendeeAttendance>` is not specified, all attendees are required to attend
+  * If `<AttendeeStatus>` is not specified, `needsaction` is chosen
 
 You can remove attendees in the following ways:
 * `clearattendees` - Clear all current attendees from the attendee list
