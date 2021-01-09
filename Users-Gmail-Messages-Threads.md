@@ -197,6 +197,8 @@ are not in `<Time>` format, use the argument `header <SMTPDateHeader> <String>`.
 
 If you have an SMTP header that is not found in `<SMTPDateHeader>` or `<SMTPHeader>`, use `header <String> <String>`.
 
+The `<SMTPHeader>` value `content-type` is not valid for these commands; it will be derived from other arguments.
+
 If no `addlabel <LabelName>` is specified, the message will be placed in the Inbox.
 
 For `import message` and `insert message`:
