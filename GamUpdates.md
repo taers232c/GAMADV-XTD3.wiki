@@ -15,7 +15,7 @@ Added initial support for Chrome Browser Enrollment Token API.
 This is Beta software from Google and a first release from me, experiment and use with caution.
 
 Updated `gam <UserTypeEntity> draft|import|insert message` to disallow `content-type` header that caused a trap.
-Ths value of this header is derived from other arguments and can not be explicitly set.
+The value of this header is derived from other arguments and can not be explicitly set.
 
 ### 5.31.01
 
