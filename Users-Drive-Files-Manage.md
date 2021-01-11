@@ -17,6 +17,7 @@
 - [Check shortcut validity](#check-shortcut-validity)
 - [Delete broken shortcuts](#delete-broken-shortcuts)
 - [Delete stale shortcuts](#delete-stale-shortcuts)
+- [Download Google Documents as JSON](#download-google-documents-as-json)
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
@@ -24,6 +25,7 @@
 * https://developers.google.com/drive/api/v3/shared-drives-diffs
 * https://developers.google.com/drive/api/v3/shortcuts
 * https://support.google.com/a/answer/7374057
+* https://developers.google.com/docs/api/reference/rest
 
 ## Query documentation
 * https://developers.google.com/drive/api/v3/search-files
@@ -456,3 +458,22 @@ gam redirect csv ./Shortcuts.csv user user@domain.com check drivefileshortcut my
 gam csv Shortcuts.csv matchfield code 4 gam user "~owner" delete drivefile "~id"
 gam csv Shortcuts.csv matchfield code 4 gam user "~owner" create drivefileshortcut "~targetId" parentid "~parentId" shortcutname "~name"
 ```
+## Download Google Documents as JSON
+```
+gam <UserTypeEntity> get document <DriveFileEntity>
+        [viewmode default|suggestions_inline|preview_suggestions_accepted|preview_without_suggestions]
+        [targetfolder <FilePath>] [targetname -|<FileName>] [overwrite [<Boolean>]]
+```
+By default, when getting a document, it is downloaded to the directory specified in `gam.cfg/drive_dir`.
+* `targetfolder <FilePath>` - Specify an alternate location for the downloaded document.
+
+By default, when getting a document, the local name is the same as the Google Document name.
+* `targetname <FileName>` - Specify an alternate name for the downloaded file.
+
+The strings `#email#`, `#user#` and `#username#` will be replaced by the the user's full emailaddress or just the name portion
+in `targetfolder <FilePath>` and `targetname <FileName>`.
+
+By default, when getting a document, an existing local file will not be overwritten; a numeric prefix is added to the filename.
+* `overwrite` - Overwite an existing file
+* `overwrite true` - Overwite an existing file
+* `overwrite false` - Do not overwite an existing file; add a numeric prefix and create a new file
