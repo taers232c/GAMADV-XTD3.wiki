@@ -7,6 +7,14 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.31.03
+
+Fixed bug in `gam <UserTypeEntity> move drivefile <DriveFileEntity>` that caused a trap when
+an `invalidSharingRequest` error was reported by the Drive API.
+
+Updated `gam <UserTypeEntity> transfer drive` to not try changing parents of `Shared with me` files/folders
+that do not have parents in My Drive.
+
 ### 5.31.02
 
 Added initial support for Chrome Browser Enrollment Token API.
