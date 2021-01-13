@@ -459,6 +459,8 @@ gam csv Shortcuts.csv matchfield code 4 gam user "~owner" delete drivefile "~id"
 gam csv Shortcuts.csv matchfield code 4 gam user "~owner" create drivefileshortcut "~targetId" parentid "~parentId" shortcutname "~name"
 ```
 ## Download Google Documents as JSON
+This command was added in version 5.31.04, you'll have to do `gam update project` and
+`gam <UserTypeEntity> check|update serviceaccount` to enable it.
 ```
 gam <UserTypeEntity> get document <DriveFileEntity>
         [viewmode default|suggestions_inline|preview_suggestions_accepted|preview_without_suggestions]
