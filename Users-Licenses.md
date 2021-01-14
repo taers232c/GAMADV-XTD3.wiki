@@ -1,6 +1,7 @@
 # Users - Licenses
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
+- [License Products and SKUs](#license-products-and-skus)
 - [Definitions](#definitions)
 - [Add licenses](#add-licenses)
 - [Update licenses](#update-licenses)
@@ -9,6 +10,58 @@
 
 ## API documentation
 * https://developers.google.com/admin-sdk/licensing/v1/reference/licenseAssignments
+
+## License Products and SKUs
+* https://developers.google.com/admin-sdk/licensing/v1/how-tos/products
+
+| Product Name | Product ID |
+|--------------|------------|
+| Cloud Identity Free | 101001 |
+| Cloud Identity Premium | 101005 |
+| G Suite Archived | 101034 |
+| G Suite Enterprise for Education | 101031 |
+| Google Chrome Device Management | Google-Chrome-Device-Management |
+| Google Drive Storage | Google-Drive-storage |
+| Google Vault |Google-Vault |
+| Google Voice | 101033 |
+| Google Workspace | Google-Apps |
+
+| License Name | License SKU | Abbreviation  |
+|--------------|-------------|---------------|
+| Cloud Identity Free | 1010010001 | cloudidentity |
+| Cloud Identity Premium | 1010050001 | cloudidentitypremium |
+| G Suite Basic | Google-Apps-For-Business | gsuitebasic |
+| G Suite Business Archived | 1010340002 | gsuitebusinessarchived |
+| G Suite Business | Google-Apps-Unlimited | gsuitebusiness |
+| G Suite Enterprise Plus Archived | 1010340001 | gsuiteenterprisearchived |
+| G Suite Enterprise for Education (Student) | 1010310003 | gsuiteenterpriseeducationstudent |
+| G Suite Enterprise for Education | 1010310002 | gsuiteenterpriseeducation |
+| G Suite Free/Standard | Google-Apps | standard |
+| G Suite Government | Google-Apps-For-Government | gsuitegov |
+| G Suite Lite | Google-Apps-Lite | gsuitelite |
+| G Suite Message Security | Google-Apps-For-Postini | postini |
+| Google Chrome Device Management | Google-Chrome-Device-Management | cdm |
+| Google Drive Storage 20gb | Google-Drive-storage-20GB | 20gb |
+| Google Drive Storage 50gb | Google-Drive-storage-50GB | 50gb |
+| Google Drive Storage 200gb | Google-Drive-storage-200GB | 200gb |
+| Google Drive Storage 400gb | Google-Drive-storage-400GB | 400gb |
+| Google Drive Storage 2TB | Google-Drive-storage-2TB | 2tb |
+| Google Drive Storage 4TB | Google-Drive-storage-4TB | 4tb |
+| Google Drive Storage 8TB | Google-Drive-storage-8TB | 8tb |
+| Google Drive Storage 16TB | Google-Drive-storage-16TB | 16tb |
+| Google Vault Former Employee | Google-Vault-Former-Employee | vfe |
+| Google Vault | Google-Vault | vault |
+| Google Voice Premier | 1010330002 | voicepremier |
+| Google Voice Standard | 1010330004 | voicestandard |
+| Google Voice Starter | 1010330003 | voicestarter |
+| Google Workspace Business Plus | 1010020025 | wsbizplus |
+| Google Workspace Business Standard | 1010020028 | wsbizstan |
+| Google Workspace Business Starter | 1010020027 | wsbizstart |
+| Google Workspace Enterprise Essentials | 1010060003 | wsentess |
+| Google Workspace Enterprise Plus | 1010020020 | wsentplus |
+| Google Workspace Enterprise Standard | 1010020026 | wsentstan |
+| Google Workspace Essentials | 1010060001 | wsess |
+| Google Drive Storage 1TB | Google-Drive-storage-1TB | 1tb |
 
 ## Definitions
 ```
