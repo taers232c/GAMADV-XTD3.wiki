@@ -1,13 +1,13 @@
 # Licenses
 - [API documentation](#api-documentation)
 - [License Products and SKUs](#license-products-and-skus)
+- [Definitions](#definitions)
+- [Display license counts](#display-license-counts)
+- [Display licenses](#display-licenses)
 - [Add licenses](#add-licenses)
 - [Update licenses](#update-licenses)
 - [Delete licenses](#delete-licenses)
 - [Synchronize licenses](#synchronize-licenses)
-- [Definitions](#definitions)
-- [Display license counts](#display-license-counts)
-- [Display licenses](#display-licenses)
 
 ## API documentation
 * https://developers.google.com/admin-sdk/licensing/v1/reference/licenseAssignments
