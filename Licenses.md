@@ -1,6 +1,10 @@
 # Licenses
 - [API documentation](#api-documentation)
 - [License Products and SKUs](#license-products-and-skus)
+- [Add licenses](#add-licenses)
+- [Update licenses](#update-licenses)
+- [Delete licenses](#delete-licenses)
+- [Synchronize licenses](#synchronize-licenses)
 - [Definitions](#definitions)
 - [Display license counts](#display-license-counts)
 - [Display licenses](#display-licenses)
@@ -131,3 +135,57 @@ By default, licenses are displayed for all Google products; use these options to
 * `gsuite` - Select GSuite products: Google-Apps and 101031
 
 By default, users and their licenses are displayed; use the `countsonly` option to only display total license counts.
+
+## Add licenses
+```
+gam <UserTypeEntity> add license <SKUID> [product|productid <ProductID>]
+        [preview] [actioncsv]
+```
+If `preview` is specified, the changes will be previewed but not executed.
+
+If `actioncsv` is specified, a CSV file with columns `user,productId,skuId,action,message` is generated
+that shows the actions performed when adding the licenses.
+
+## Update licenses
+```
+gam <UserTypeEntity> update license <SKUID> [product|productid <ProductID>] [from] <SKUID>
+        [preview] [actioncsv]
+```
+If `preview` is specified, the changes will be previewed but not executed.
+
+If `actioncsv` is specified, a CSV file with columns `user,productId,oldskuId,skuId,action,message` is generated
+that shows the actions performed when updating the licenses.
+
+## Delete licenses
+```
+gam <UserTypeEntity> delete|del license <SKUID> [product|productid <ProductID>]
+         [preview] [actioncsv]
+```
+If `preview` is specified, the changes will be previewed but not executed.
+
+If `actioncsv` is specified, a CSV file with columns `user,productId,skuId,action,message` is generated
+that shows the actions performed when deleting the licenses.
+
+## Synchronize licenses
+```
+gam <UserTypeEntity> sync license <SKUID> [product|productid <ProductID>]
+        [addonly|removeonly] [preview] [actioncsv]
+```
+* GAM determines which users currently hold a license for `<SKUID>`.
+
+Default:
+* The license will be deleted for all current license holders that are not in `<UserTypeEntity>`.
+* The license will be added for all users in `<UserTypeEntity>` that are not current license holders.
+
+When the `addonly` option is specified:
+* The license will not be deleted for all current license holders that are not in `<UserTypeEntity>`.
+* The license will be added for all users in `<UserTypeEntity>` that are not current license holders.
+
+When the `removeonly` option is specified:
+* The license will be deleted for all current license holders that are not in `<UserTypeEntity>`.
+* The license will not be added for all users in `<UserTypeEntity>` that are not current license holders.
+
+If `preview` is specified, the changes will be previewed but not executed.
+
+If `actioncsv` is specified, a CSV file with columns `user,productId,skuId,action,message` is generated
+that shows the actions performed when adding and deleting the licenses.
