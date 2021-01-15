@@ -2,6 +2,7 @@
 - [API documentation](#api-documentation)
 - [License Products and SKUs](#license-products-and-skus)
 - [Definitions](#definitions)
+- [Notes](#Notes)
 - [Display license counts](#display-license-counts)
 - [Display licenses](#display-licenses)
 - [Add licenses](#add-licenses)
@@ -35,17 +36,18 @@
 | G Suite Business Archived | 1010340002 | gsuitebusinessarchived |
 | G Suite Business | Google-Apps-Unlimited | gsuitebusiness |
 | G Suite Enterprise Plus Archived | 1010340001 | gsuiteenterprisearchived |
-| G Suite Enterprise for Education (Student) | 1010310003 | gsuiteenterpriseeducationstudent |
 | G Suite Enterprise for Education | 1010310002 | gsuiteenterpriseeducation |
+| G Suite Enterprise for Education (Student) | 1010310003 | gsuiteenterpriseeducationstudent |
 | G Suite Free/Standard | Google-Apps | standard |
 | G Suite Government | Google-Apps-For-Government | gsuitegov |
 | G Suite Lite | Google-Apps-Lite | gsuitelite |
 | G Suite Message Security | Google-Apps-For-Postini | postini |
 | Google Chrome Device Management | Google-Chrome-Device-Management | cdm |
-| Google Drive Storage 20gb | Google-Drive-storage-20GB | 20gb |
-| Google Drive Storage 50gb | Google-Drive-storage-50GB | 50gb |
-| Google Drive Storage 200gb | Google-Drive-storage-200GB | 200gb |
-| Google Drive Storage 400gb | Google-Drive-storage-400GB | 400gb |
+| Google Drive Storage 20GB | Google-Drive-storage-20GB | 20gb |
+| Google Drive Storage 50GB | Google-Drive-storage-50GB | 50gb |
+| Google Drive Storage 200GB | Google-Drive-storage-200GB | 200gb |
+| Google Drive Storage 400GB | Google-Drive-storage-400GB | 400gb |
+| Google Drive Storage 1TB | Google-Drive-storage-1TB | 1tb |
 | Google Drive Storage 2TB | Google-Drive-storage-2TB | 2tb |
 | Google Drive Storage 4TB | Google-Drive-storage-4TB | 4tb |
 | Google Drive Storage 8TB | Google-Drive-storage-8TB | 8tb |
@@ -62,56 +64,76 @@
 | Google Workspace Enterprise Plus | 1010020020 | wsentplus |
 | Google Workspace Enterprise Standard | 1010020026 | wsentstan |
 | Google Workspace Essentials | 1010060001 | wsess |
-| Google Drive Storage 1TB | Google-Drive-storage-1TB | 1tb |
 
 ## Definitions
 ```
 <ProductID> ::=
+        nv:<String> |
+        101001 |
+        101005 |
+        101031 |
+        101033 |
+        101034 |
         Google-Apps |
         Google-Chrome-Device-Management |
         Google-Coordinate |
         Google-Drive-storage |
-        Google-Vault |
-        101001 | 101005 | 101031 | 101033 | 101034
+        Google-Vault
 <ProductIDList> ::= "(<ProductID>|SKUID>)(,<ProductID>|SKUID>)*"
 
 <SKUID> ::=
+        nv:<String>:<String> |
+        20gb | drive20gb | googledrivestorage20gb | Google-Drive-storage-20GB |
+        50gb | drive50gb | googledrivestorage50gb | Google-Drive-storage-50GB |
+        200gb | drive200gb | googledrivestorage200gb | Google-Drive-storage-200GB |
+        400gb | drive400gb | googledrivestorage400gb | Google-Drive-storage-400GB |
+        1tb | drive1tb | googledrivestorage1tb | Google-Drive-storage-1TB |
+        2tb | drive2tb | googledrivestorage2tb | Google-Drive-storage-2TB |
+        4tb | drive4tb | googledrivestorage4tb | Google-Drive-storage-4TB |
+        8tb | drive8tb | googledrivestorage8tb | Google-Drive-storage-8TB |
+        16tb | drive16tb | googledrivestorage16tb | Google-Drive-storage-16TB |
         cdm | chrome | googlechromedevicemanagement | Google-Chrome-Device-Management |
         cloudidentity | identity | 1010010001 |
         cloudidentitypremium | identitypremium | 1010050001 |
-        drive20gb | 20gb | googledrivestorage20gb | Google-Drive-storage-20GB |
-        drive50gb | 50gb | googledrivestorage50gb | Google-Drive-storage-50GB |
-        drive200gb | 200gb | googledrivestorage200gb | Google-Drive-storage-200GB |
-        drive400gb | 400gb | googledrivestorage400gb | Google-Drive-storage-400GB |
-        drive1tb | 1tb | googledrivestorage1tb | Google-Drive-storage-1TB |
-        drive2tb | 2tb | googledrivestorage2tb | Google-Drive-storage-2TB |
-        drive4tb | 4tb | googledrivestorage4tb | Google-Drive-storage-4TB |
-        drive8tb | 8tb | googledrivestorage8tb | Google-Drive-storage-8TB |
-        drive16tb | 16tb | googledrivestorage16tb | Google-Drive-storage-16TB |
-        free | standard | Google-Apps |
-        gafb | gafw | basic | gsuitebasic | Google-Apps-For-Business |
-        gafg | gsuitegovernment | gsuitegov | Google-Apps-For-Government |
-        gal | gsl | lite | gsuitelite | Google-Apps-Lite |
-        gams | postini | gsuitegams | gsuitepostini | gsuitemessagesecurity | Google-Apps-For-Postini |
-        gau | gsb | unlimited | gsuitebusiness | Google-Apps-Unlimited |
-        gsbau | businessarchived | gsuitebusinessarchived | 1010340002 |
-        gseau | enterprisearchived | gsuiteenterprisearchived | 1010340001 |
-        gsefe | e4e | gsuiteenterpriseeducation | 1010310002 |
-        gsefes | e4es | gsuiteenterpriseeducationstudent | 1010310003 |
-        gvstarter | voicestarter | googlevoicestarter | 1010330003 |
-        gvstandard | voicestandard | googlevoicestandard | 1010330004 |
-        gvpremier | voicepremier | googlevoicepremier | 1010330002 |
+        gsuitebasic | gafb | gafw | basic | Google-Apps-For-Business |
+        gsuitebusiness | gau | gsb | unlimited | Google-Apps-Unlimited |
+        gsuitebusinessarchived | gsbau | businessarchived | 1010340002 |
+        gsuiteenterprisearchived | gseau | enterprisearchived | 1010340001 |
+        gsuiteenterpriseeducation | gsefe | e4e | 1010310002 |
+        gsuiteenterpriseeducationstudent | gsefes | e4es | 1010310003 |
+        gsuitegov | gafg | gsuitegovernment | Google-Apps-For-Government |
+        gsuitelite | gal | gsl | lite | Google-Apps-Lite |
+        postini | gams | gsuitegams | gsuitepostini | gsuitemessagesecurity | Google-Apps-For-Postini |
+        standard | free | Google-Apps |
         vault | googlevault | Google-Vault |
         vfe | googlevaultformeremployee | Google-Vault-Former-Employee |
-        wsbizstart | workspacebusinessstarter | 1010020027 |
-        wsbizstan | workspacebusinessstandard | 1010020028 |
+        voicepremier | gvpremier | googlevoicepremier | 1010330002 |
+        voicestandard | gvstandard | googlevoicestandard | 1010330004 |
+        voicestarter | gvstarter | googlevoicestarter | 1010330003 |
         wsbizplus | workspacebusinessplus | 1010020025 |
+        wsbizstan | workspacebusinessstandard | 1010020028 |
+        wsbizstart | workspacebusinessstarter | 1010020027 |
         wsentess | workspaceenterpriseessentials | 1010060003 |
-        wsentstan | workspaceenterprisestandard | 1010020026 |
         wsentplus | workspaceenterpriseplus | gae | gse | enterprise | gsuiteenterprise | 1010020020 |
+        wsentstan | workspaceenterprisestandard | 1010020026 |
         wsess | workspaceesentials | gsuiteessentials | essentials | d4e | driveenterprise | drive4enterprise | 1010060001
 <SKUIDList> ="<SKUID>(,<SKUID>)*"
 ```
+## Notes
+GAM maintains a table of Products and SKUs that it uses to validate `<ProductID>` and `<SKUID>`;
+an error is generated for values not in the table. This could cause a problem if Google adds
+additional Products or SKUs that are not in the table.
+
+You can enter a non-validated Product as follows:
+```
+nv:<String>
+```
+You can enter a non-validated SKU as follows:
+```
+nv:<String>:<String>
+```
+The first `<String>` is a Product and the second `<String>` is a SKU.
+
 ## Display license counts
 ```
 gam show licenses [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)|allskus|gsuite]

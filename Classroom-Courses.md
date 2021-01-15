@@ -220,8 +220,8 @@ gam update courses <CourseEntity> <CourseAttribute>+
     * `workstates <CourseWorkStateList>` - Copy class work with the specified states
         * `markpublishedasdraft false` - Do not relabel published work as draft; this is the default
         * `markpublishedasdraft|markpublishedasdraft true` - Relabel published work as draft
-        * `removeduedate false` - Do not remove due dates; this is the default
-        * `removeduedate|removeduedate true` - Remove due dates
+        * `removeduedate false` - Remove due dates before the current time; this is the default
+        * `removeduedate|removeduedate true` - Remove all due dates
 * Announcements and Work Materials files
     * `copymaterialsfiles false` - Copy links to files referenced by materials in the `copyfrom` course; this is the default
     * `copymaterialsfiles|copymaterialsfiles true` - Copy files referenced by materials in the `copyfrom` course
