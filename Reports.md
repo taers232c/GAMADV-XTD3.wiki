@@ -143,7 +143,7 @@ I excluded weekend days when the organization was closed to avoid dramatic "came
 Open the Sheet and click Insert > Chart
 
 ## Customer reports
-Customer reports are generaly available up to two days before the current date.
+Customer reports are generally available up to two days before the current date.
 ```
 <CustomerServiceName> ::=
         accounts|
@@ -236,7 +236,7 @@ Limit the time period.
 * `previousmonths <Integer>` - A number in the range 1 to 6 indicating calendar months previous to the current month
 
 ## User reports
-User reports are generaly available up to 14 days before the current date.
+User reports are generally available up to four days before the current date.
 ```
 <UserServiceName> ::=
         accounts|
@@ -295,13 +295,18 @@ Limit the number of activities downloaded per API call; infrequently used.
 * `maxresults <Number>`
 
 ### Examples
-This command reports on the users that haven't logged in in the last 5 years:
+
+Report on the users that haven't logged in in the last 5 years.
 ```
 gam report users parameters accounts:last_login_time filters "accounts:last_login_time<#filtertime#" filtertime -5y
 ```
-This command reports on the users that haven't ever logged in.
+Report on the users that haven't ever logged in.
 ```
 gam report users parameters accounts:last_login_time filters "accounts:last_login_time==#filtertime#" filtertime never
+```
+Report on users Google Drive usage.
+```
+gam report users parameters accounts:used_quota_in_mb
 ```
 Report on email activity for individual users.
 ```
