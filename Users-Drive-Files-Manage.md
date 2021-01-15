@@ -464,7 +464,7 @@ This command was added in version 5.31.04, you'll have to do `gam update project
 ```
 gam <UserTypeEntity> get document <DriveFileEntity>
         [viewmode default|suggestions_inline|preview_suggestions_accepted|preview_without_suggestions]
-        [targetfolder <FilePath>] [targetname -|<FileName>] [overwrite [<Boolean>]]
+        [targetfolder <FilePath>] [targetname <FileName>] [overwrite [<Boolean>]]
 ```
 By default, when getting a document, it is downloaded to the directory specified in `gam.cfg/drive_dir`.
 * `targetfolder <FilePath>` - Specify an alternate location for the downloaded document.
