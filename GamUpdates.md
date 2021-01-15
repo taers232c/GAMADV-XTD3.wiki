@@ -21,6 +21,8 @@ can not be copied.
 * `removeduedate false` - Remove due dates before the current time; this is the default
 * `removeduedate|removeduedate true` - Remove all due dates
 
+Fixed bug in `gam print courses` that caused a trap when there were no courses to print due to filtering.
+
 ### 5.31.04
 
 Added a command to download a Google Document in JSON format.
