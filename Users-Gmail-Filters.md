@@ -59,7 +59,8 @@ gam <UserTypeEntity> [create|add] filter
         ((json [charset <Charset>] <String>) |
          (json file <FileName> [charset <Charset>]))
 ```
-You specify criteria by selecting individual `<FilterCriteria>` or by selecting JSON data.
+You specify criteria by selecting individual `<FilterCriteria>` or by selecting JSON data created by
+`gam <UserTypeEntity> print filters formatjson`.
 
 The `excludechats` criteria is not typically used as it will never apply to incoming messages.
 It can be used in filters that are used to identify messages that have already been received.
@@ -73,7 +74,6 @@ All `<FilterAction>s` except `forward <EmailAddress>` involve adding/removing la
 * `neverspam` - Remove the label SPAM
 * `star` - Add the label STARRED
 * `trash` - Add the label TRASH
-* `label <GmailSystemLabel>` - 
 * `label <LabelName>` - Add the user label `<LabelName>`; only one user label can be specified. It will be created if necessary.
 
 ## Delete filters
