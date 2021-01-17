@@ -132,7 +132,7 @@ gam config csv_input_row_filter "'label:regex:^label Staff$'" csv filterjson.csv
 ```
 
 ### Delete filters referencing a particular label for a user
-This can be done in one of two ways; select the filters during `print filters` or during `create filter`.
+This can be done in one of two ways; select the filters during `print filters` or during `delete filter`.
 
 Generate a CSV file of the user's Gmail filters that reference label Staff; delete them.
 ```
