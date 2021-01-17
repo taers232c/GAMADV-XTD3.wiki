@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.31.06
+
+Updated `gam <UserTypeEntity> print|create filter` to make it easier to copy filters from
+one user to another.
+
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Gmail-Filters
+
 ### 5.31.05
 
 Improved error message generated when trying to move a calendar event to a calender without write access.

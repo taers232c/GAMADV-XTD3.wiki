@@ -2,8 +2,11 @@
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
-- [Manage filters](#manage-filters)
-- [Display filters](#display-filters)
+- [Create filters](#create-filters)
+- [Delete filters](#delete-filters)
+- [Display information about individual filters](#display-information-about-individual-filters)
+- [Display information about multiple filters](#display-information-about-multiple-filters)
+- [Examples](#examples)
 
 ## API documentation
 * https://developers.google.com/gmail/api/v1/reference/users/settings/filters
@@ -14,41 +17,116 @@
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
 <LabelID> ::= <String>
+<LabelName> ::= <String>
 
 <FilterID> ::= <String>
 <FilterIDList> ::= "<FilterID>(,<FilterID>)*"
 <FilterIDEntity> ::= <FilterIDList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 
+<GmailCategory> ::=
+        forums|
+        personal|
+        promotions|
+        social|
+        updates
+
 <FilterCriteria> ::=
         excludechats|
         (from <String>)|
-        (haswords|query <List>)|
+        (haswords|query <String>)|
         (musthaveattachment|hasattachment)|
-        (nowords|negatedquery <List>)|
+        (nowords|negatedquery <String>)|
         (size larger|smaller <ByteCount>)|
         (subject <String>)|
         (to <String>)
 
 <FilterAction> ::=
         archive|
+        (category <GmailCategory>)|
         (forward <EmailAddress>)|
-        (important|notimportant)|(star)|
-        (label <LabelID>)|
+        (important|notimportant)|
+        (label <LabelName>)|
         markread|
         neverspam|
+        star|
         trash
 ```
-## Manage filters
+## Create filters
+You create filters by defining criteria for selecting messages and actions to perform on them.
 ```
-gam <UserTypeEntity> [add] filter <FilterCriteria>+ <FilterAction>+
+gam <UserTypeEntity> [create|add] filter
+        (<FilterCriteria>+ <FilterAction>+) |
+        ((json [charset <Charset>] <String>) |
+         (json file <FileName> [charset <Charset>]))
+```
+You specify criteria by selecting individual `<FilterCriteria>` or by selecting JSON data.
+
+The `excludechats` criteria is not typically used as it will never apply to incoming messages.
+It can be used in filters that are used to identify messages that have already been received.
+
+All `<FilterAction>s` except `forward <EmailAddress>` involve adding/removing labels from a message.
+* `archive` - Remove the label INBOX
+* `category <GmailCategory>` - Add a CATEGORY label; only one CATEGORY label can be specified 
+* `important` - Add the label IMPORTANT
+* `notimportant` - Remove the label IMPORTANT
+* `markread` - Remove the label UNREAD
+* `neverspam` - Remove the label SPAM
+* `star` - Add the label STARRED
+* `trash` - Add the label TRASH
+* `label <GmailSystemLabel>` - 
+* `label <LabelName>` - Add the user label `<LabelName>`; only one user label can be specified. It will be created if necessary.
+
+## Delete filters
+```
 gam <UserTypeEntity> delete filters <FilterIDEntity>
+```
+
+## Display information about individual filters
+This command displays filters as an indented list of keys and values.
+```
 gam <UserTypeEntity> info filters <FilterIDEntity>
 ```
-## Display filters
+## Display information about multiple filters
 When you get a filter from Google, all labels mentioned in the filter are specified with their internal Id, not the label name the user sees.
 Gam has to make an extra API call to get the labels so it can map from id to name so the output reflects the label names that are familiar to the user.
-If you don't need to see the label names, you can eliminate the extra API call by specifying labelidsonly.
+If you don't need to see the label names, you can eliminate the extra API call by specifying `labelidsonly`.
 ```
 gam <UserTypeEntity> show filters [labelidsonly]
+```
+This command displays filters as an indented list of keys and values.
+```
 gam <UserTypeEntity> print filters [labelidsonly] [todrive <ToDriveAttribute>*]
+        [formatjson] [quotechar <Character>]
+```
+By default, Gam displays the filters as columns of fields; the following option adds a column displaying the filter in JSON format.
+* `formatjson` - Display the fields in JSON format.
+The columns of fields are for looking at filter characteristics, but are basically unusable as input to `create filter`;
+the JSON data can be used by `create filter`.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
+## Examples
+
+### Copy all filters from one user to another
+Generate a CSV file of the source user's Gmail filters; include JSON data, only save the JSON column.
+```
+gam config csv_output_header_filter JSON redirect csv filterjson.csv user sourceuser@domain.com print filters formatjson quotechar "'"
+```
+Create those filters for the target user.
+```
+gam csv filterjson.csv quotechar "'" gam user targetuser@domain.com create filter json "~JSON"
+```
+
+### Copy selected filters from one user to another
+Generate a CSV file of the source user's Gmail filters; include JSON data, save all columns for selection.
+```
+gam redirect csv filterjson.csv user sourceuser@domain.com print filters formatjson quotechar "'"
+```
+Create filters that have the label Staff for the target user.
+```
+gam config csv_input_row_filter "'label:regex:^label Staff$'" csv filterjson.csv quotechar "'" gam user targetuser@domain.com create filter json "~JSON"
 ```
