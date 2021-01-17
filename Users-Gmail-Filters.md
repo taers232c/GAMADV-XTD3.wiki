@@ -122,7 +122,7 @@ gam csv filterjson.csv quotechar "'" gam user targetuser@domain.com create filte
 ```
 
 ### Copy selected filters from one user to another
-Generate a CSV file of the source user's Gmail filters; include JSON data, save all columns for selection.
+Generate a CSV file of all of the source user's Gmail filters; include JSON data, save all columns for selection during creation.
 ```
 gam redirect csv filterjson.csv user sourceuser@domain.com print filters formatjson quotechar "'"
 ```
@@ -130,3 +130,19 @@ Create filters that have the label Staff for the target user.
 ```
 gam config csv_input_row_filter "'label:regex:^label Staff$'" csv filterjson.csv quotechar "'" gam user targetuser@domain.com create filter json "~JSON"
 ```
+
+### Delete filters referencing a particular label for a user
+This can be done in one of two ways; select the filters during `print filters` or during `create filter`.
+
+Generate a CSV file of the user's Gmail filters that reference label Staff; delete them.
+```
+gam config csv_output_row_filter "'label:regex:^label Staff$'" redirect csv filter.csv user user@domain.com print filters
+gam csv filter.csv gam user "~User" delete filter "~id"
+```
+
+Generate a CSV file of all of the user's Gmail filters; delete filters that reference label Staff.
+```
+gam redirect csv filter.csv user user@domain.com print filters
+gam config csv_input_row_filter "'label:regex:^label Staff$'" csv filter.csv gam user "~User" delete filter "~id"
+```
+
