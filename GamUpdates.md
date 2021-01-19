@@ -13,6 +13,7 @@ Updated `gam <UserTypeEntity> print users` to handle the following error:
 ```
 ERROR: 403: rateLimitExceeded - Quota exceeded for quota group 'default' and limit 'Queries per user per 100 seconds'
 of service 'admin.googleapis.com' for consumer 'project_number:Project#Here'.
+```
 
 ### 5.31.06
 
