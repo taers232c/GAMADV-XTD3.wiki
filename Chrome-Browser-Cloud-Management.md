@@ -177,7 +177,7 @@ By default, Gam displays the information as an indented list of keys and values:
 
 ```
 gam show browsers
-        ([browserou <OrgUnitPath>] [(query <QueryBrowser>)|(queries <QueryBrowserList>))|(select <BrowserEntity>))
+        ([ou|org|orgunit|browserou <OrgUnitPath>] [(query <QueryBrowser>)|(queries <QueryBrowserList>))|(select <BrowserEntity>))
         [querytime.* <Time>]
         [orderby <BrowserOrderByFieldName> [ascending|descending]]
         [basic|full|allfields|annotated] <BrowserFieldName>* [fields <BrowserFieldNameList>]
@@ -185,7 +185,7 @@ gam show browsers
 ```
 
 Use these options to select Chrome browsers; if none are chosen, all Chrome browsers in the account are selected:
-* `browserou <OrgUnitPath>` - Limit browsers to those in the specified OU; this option can be used in conjunction with query
+* `ou|org|orgunit|browserou <OrgUnitPath>` - Limit browsers to those in the specified OU; this option can be used in conjunction with query
 * `(query <QueryBrowser>)|(queries <QueryBrowserList>)` - Limit browsers to those that match a query
 * `select <BrowserEntity>` - Select a specific set of browsers to display
 
@@ -204,7 +204,7 @@ The characters following `querytime` can be any combination of lowercase letters
 
 ```
 gam print browsers [todrive <ToDriveAttribute>*]
-        ([browserou <OrgUnitPath>] [(query <QueryBrowser>)|(queries <QueryBrowserList>))|(select <BrowserEntity>))
+        ([ou|org|orgunit|browserou <OrgUnitPath>] [(query <QueryBrowser>)|(queries <QueryBrowserList>))|(select <BrowserEntity>))
         [querytime.* <Time>]
         [orderby <BrowserOrderByFieldName> [ascending|descending]]
         [basic|full|allfields|annotated] <BrowserFieldName>* [fields <BrowserFieldNameList>]
@@ -212,7 +212,7 @@ gam print browsers [todrive <ToDriveAttribute>*]
 ```
 
 Use these options to select Chrome browsers; if none are chosen, all Chrome browsers in the account are selected:
-* `browserou <OrgUnitPath>` - Limit browsers to those in the specified OU; this option can be used in conjunction with query
+* `ou|org|orgunit|browserou <OrgUnitPath>` - Limit browsers to those in the specified OU; this option can be used in conjunction with query
 * `(query <QueryBrowser>)|(queries <QueryBrowserList>)` - Limit browsers to those that match a query
 * `select <BrowserEntity>` - Select a specific set of browsers to display
 
@@ -352,10 +352,10 @@ Enter asset_id: as the operator. For example, to match the partial Asset ID 1234
 Create a browser enrollment token. The Google API that supports this call always returns an error.
 ```
 gam create browsertoken
-        [browserou <OrgUnitPath>] [expire|expires <Time>]
+        [ou|org|orgunit|browserou <OrgUnitPath>] [expire|expires <Time>]
         [formatjson]
 ```
-By default, the enrollment token is created for the root OU; use `browserou <OrgUnitPath>`
+By default, the enrollment token is created for the root OU; use `ou|org|orgunit|browserou <OrgUnitPath>`
 to create the token for a specific OU.
 
 By default, Gam displays the created token as an indented list of keys and values:
@@ -371,14 +371,14 @@ gam revoke browsertoken <BrowserTokenPermanentID>
 ## Display Chrome browser enrollment tokens
 ```
 gam show browsertokens
-        ([browserou <OrgUnitPath>] [(query <QueryBrowserToken)|(queries <QueryBrowserTokenList>)))
+        ([ou|org|orgunit|browserou <OrgUnitPath>] [(query <QueryBrowserToken)|(queries <QueryBrowserTokenList>)))
         [querytime.* <Time>]
         [orderby <BrowserTokenFieldName> [ascending|descending]]
         [allfields] <BrowserTokenFieldName>* [fields <BrowserTokenFieldNameList>]
         [formatjson]
 ```
 Use these options to select Chrome browsers; if none are chosen, all Chrome browsers in the account are selected:
-* `browserou <OrgUnitPath>` - Limit browsers to those in the specified OU; this option can be used in conjunction with query
+* `ou|org|orgunit|browserou <OrgUnitPath>` - Limit browsers to those in the specified OU; this option can be used in conjunction with query
 * `(query <QueryBrowserToken>)|(queries <QueryBrowserTokenList>)` - Limit browsers  to those that match a query
 
 Use the `querytime<String> <Time>` option to allow times, usually relative, to be substituted into the `query <QueryBrowserToken>` and `queries <QueryBrowserTokenList>` options.
@@ -394,14 +394,14 @@ By default, Gam displays the information as an indented list of keys and values:
 
 ```
 gam print browsertokens [todrive <ToDriveAttribute>*]
-        ([browserou <OrgUnitPath>] [(query <QueryBrowserToken)|(queries <QueryBrowserTokenList>)))
+        ([ou|org|orgunit|browserou <OrgUnitPath>] [(query <QueryBrowserToken)|(queries <QueryBrowserTokenList>)))
         [querytime.* <Time>]
         [orderby <BrowserTokenFieldName> [ascending|descending]]
         [allfields] <BrowserTokenFieldName>* [fields <BrowserTokenFieldNameList>]
         [sortheaders] [formatjson [quotechar <Character>]]
 ```
 Use these options to select Chrome browsers; if none are chosen, all Chrome browsers in the account are selected:
-* `browserou <OrgUnitPath>` - Limit browsers to those in the specified OU; this option can be used in conjunction with query
+* `ou|org|orgunit|browserou <OrgUnitPath>` - Limit browsers to those in the specified OU; this option can be used in conjunction with query
 * `(query <QueryBrowserToken>)|(queries <QueryBrowserTokenList>)` - Limit browser s to those that match a query
 
 Use the `querytime<String> <Time>` option to allow times, usually relative, to be substituted into the `query <QueryBrowserToken>` and `queries <QueryBrowserTokenList>` options.
