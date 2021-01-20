@@ -3,6 +3,7 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
 - [Special quoting for course aliases and topics](#special-quoting-for-course-aliases-and-topics)
+- [Updating course owner](#updating-course-owner)
 - [Create and update courses](#create-and-update-courses)
 - [Delete courses](#delete-courses)
 - [Manage course aliases](#manage-course-aliases)
@@ -177,6 +178,39 @@ The shell strips the `"` leaving a single argument `'d:Math Class'`; as gam is e
 For multiple aliases you must enter: `gam info courses "'d:Math Class','d:Science Class'"`
 
 See: [Lists and Collections](Lists-and-Collections)
+
+## Updating course owner
+When updating a course owner, the Classroom API generates an error if the new owner is not a co-teacher
+or is the current owner.
+
+Prior to version 5.31.08, if `<UserItem>` was not a co-teacher, you got this error:
+```
+$ gam update course 123929046789 teacher newteacher@domain.com
+Course: 123929046789, Update Failed: @IneligibleOwner Only a co-teacher can be invited as owner of the course
+```
+GAM now adds `<UserItem>` as a co-teacher of the course and then updates them to be the owner.
+```
+$ gam update course 123929046789 teacher newteacher@domain.com
+Course Name: Test, Course: 123929046789, Updated with new teacher as owner: newteacher@domain.com
+```
+
+Prior to version 5.31.08, if `<UserItem>` is the current owner, you got this error:
+```
+$ gam update course 123929046789 teacher newteacher@domain.com
+Course: 123929046789, Update Failed: @UserAlreadyOwner Cannot transfer course to the user who is already the owner
+
+```
+GAM now reports that the current owner was retained.
+```
+$ gam update course 123929046789 teacher newteacher@domain.com
+Course Name: Test, Course: 123929046789, Updated with current owner: newteacher@domain.com
+```
+
+In the normal case when `<UserItem>` is a co-teacher, GAM now reports the change.
+```
+$ gam update course 123929046789 teacher newteacher@domain.com
+Course Name: Test, Course: 123929046789, Updated with co-teacher as owner: newteacher@domain.com
+```
 
 ## Create and update courses
 The options `name <String>` and `teacher <UserItem>` are required when creating a class.
