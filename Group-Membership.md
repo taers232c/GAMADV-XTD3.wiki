@@ -1,1 +1,1 @@
-Please go here: https://github.com/taers232c/GAMADV-XTD3/wiki/Groups-Membership
+See here: https://github.com/taers232c/GAMADV-XTD3/wiki/Groups-Membership
