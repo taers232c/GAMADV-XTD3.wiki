@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.31.09
+
+Updated `create project` and `check|update serviceaccount` URLs to include administrator email address.
+
 ### 5.31.08
 
 Enhanced `gam update course <CourseID> teacher <UserItem>` to handle special situations better.
