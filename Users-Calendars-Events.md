@@ -8,8 +8,8 @@
 - [Calendar selection](#calendar-selection)
 - [Event selection](#event-selection)
 - [Add and import calendar events](#add-and-import-calendar-events)
-  - [Add calendar attendees](#add-calendar-attendees)
 - [Update calendar events](#update-calendar-events)
+  - [Add calendar attendees](#add-calendar-attendees)
   - [Update calendar attendees](#update-calendar-attendees)
 - [Specify calendar attendees with JSON data](#specify-calendar-attendees-with-JSON-data)
 - [Delete selected calendar events](#delete-selected-calendar-events)
@@ -376,6 +376,20 @@ is that you must specify an `iCalUID`. All instances of recurring events will ha
 event organizer, but the API doesn't seem to honor the values; the organizer is set to
 the calendar owner.
 
+## Update calendar events
+```
+gam <UserTypeEntity> update events <UserCalendarEntity> [<EventEntity>] <EventUpdateAttribute>+ [<EventNotificationAttribute>]
+```
+If `<EventEntity>` is not specified, all events in `<UserCalendarEntity>` are selected. This is not typically used
+unless you're trying to change a basic `<EventAttribute>`, e.g., `color`, on all events.
+
+You can clear/modify existing attributes:
+* `clearattachments` - Delete all attachments
+* `clearhangoutsmeet` - Clear Hangouts/Meet link
+* `clearprivateproperty <PropertyKey>` - Clear private properties
+* `clearsharedproperty <PropertyKey>` - Clear shared properties
+* `replacedescription <RegularExpression> <String>` - Modify the description
+
 ## Add calendar attendees
 You can specify attendees in the following ways:
 * `attendee <EmailAddress>` - The attendee attendance is required with status `needsaction'
@@ -390,20 +404,6 @@ You can specify attendees in the following ways:
   * If `<AttendeeStatus>` is not specified, `needsaction` is chosen
 
 For `<UserTypeEntity>` See: [Collections of Users](Collections-of-Users)
-
-## Update calendar events
-```
-gam <UserTypeEntity> update events <UserCalendarEntity> [<EventEntity>] <EventUpdateAttribute>+ [<EventNotificationAttribute>]
-```
-If `<EventEntity>` is not specified, all events in `<UserCalendarEntity>` are selected. This is not typically used
-unless you're trying to change a basic `<EventAttribute>`, e.g., `color`, on all events.
-
-You can clear/modify existing attributes:
-* `clearattachments` - Delete all attachments
-* `clearhangoutsmeet` - Clear Hangouts/Meet link
-* `clearprivateproperty <PropertyKey>` - Clear private properties
-* `clearsharedproperty <PropertyKey>` - Clear shared properties
-* `replacedescription <RegularExpression> <String>` - Modify the description
 
 ## Update calendar attendees
 The default behavior of `gam calendar <CalendarEntity> update events` has been changed regarding attendees.
