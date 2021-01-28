@@ -13,11 +13,11 @@
   - [Select based on permission matching](#select-based-on-permission-matching)
 - [Select root folder](#select-root-folder)
 - [Select a list of file IDs](#select-a-list-of-file-ids)
-- [Select Shared Drive file by ID](#select-team-drive-file-by-id)
-- [Select Shared Drive file by name](#select-team-drive-file-by-name)
-- [Select Shared Drive file by query](#select-team-drive-file-by-query)
-- [Select root folder of a Shared Drive by ID](#select-root-folder-of-a-team-drive-by-id)
-- [Select root folder of a Shared Drive by name](#select-root-folder-of-a-team-drive-by-name)
+- [Select Shared Drive file by ID](#select-shared-drive-file-by-id)
+- [Select Shared Drive file by name](#select-shared-drive-file-by-name)
+- [Select Shared Drive file by query](#select-shared-drive-file-by-query)
+- [Select root folder of a Shared Drive by ID](#select-root-folder-of-a-shared-drive-by-id)
+- [Select root folder of a Shared Drive by name](#select-root-folder-of-a-shared-drive-by-name)
 
 ## Definitions
 ```
