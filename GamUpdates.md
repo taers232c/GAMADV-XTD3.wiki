@@ -11,7 +11,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 Updated code to avoid a trap when an input CSV file is not encoded in UTF-8.
 You'll still get an error but not a trap.
-````
+```
 UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf3 in position 893: invalid continuation byte
 UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
 ```
