@@ -13,11 +13,11 @@
   - [Select based on permission matching](#select-based-on-permission-matching)
 - [Select root folder](#select-root-folder)
 - [Select a list of file IDs](#select-a-list-of-file-ids)
-- [Select Team Drive file by ID](#select-team-drive-file-by-id)
-- [Select Team Drive file by name](#select-team-drive-file-by-name)
-- [Select Team Drive file by query](#select-team-drive-file-by-query)
-- [Select root folder of a Team Drive by ID](#select-root-folder-of-a-team-drive-by-id)
-- [Select root folder of a Team Drive by name](#select-root-folder-of-a-team-drive-by-name)
+- [Select Shared Drive file by ID](#select-team-drive-file-by-id)
+- [Select Shared Drive file by name](#select-team-drive-file-by-name)
+- [Select Shared Drive file by query](#select-team-drive-file-by-query)
+- [Select root folder of a Shared Drive by ID](#select-root-folder-of-a-team-drive-by-id)
+- [Select root folder of a Shared Drive by name](#select-root-folder-of-a-team-drive-by-name)
 
 ## Definitions
 ```
@@ -42,31 +42,31 @@
 <DriveFileQueryEntity> ::= 
         (query <QueryDriveFile>) | (query:<QueryDriveFile>) |
         (fullquery <QueryDriveFile>)
-<TeamDriveID> ::= <String>
-<TeamDriveName> ::= <String>
-<TeamDriveIDEntity> ::= (teamdriveid <DriveFileItem>) | (teamdriveid:<DriveFileItem>)
-<TeamDriveNameEntity> ::= (teamdrive <TeamDriveName>) | (teamdrive:<TeamDriveName>)
-<TeamDriveFileNameEntity> ::= (teamdrivefilename <DriveFileName>) | (teamdrivefilename:<DriveFileName>)
+<SharedDriveID> ::= <String>
+<SharedDriveName> ::= <String>
+<SharedDriveIDEntity> ::= (teamdriveid <DriveFileItem>) | (teamdriveid:<DriveFileItem>)
+<SharedDriveNameEntity> ::= (teamdrive <SharedDriveName>) | (teamdrive:<SharedDriveName>)
+<SharedDriveFileNameEntity> ::= (teamdrivefilename <DriveFileName>) | (teamdrivefilename:<DriveFileName>)
 
-<TeamDriveEntity> ::=
-        <TeamDriveIDEntity> |
-        <TeamDriveNameEntity>
-<TeamDriveAdminQueryEntity> ::=
+<SharedDriveEntity> ::=
+        <SharedDriveIDEntity> |
+        <SharedDriveNameEntity>
+<SharedDriveAdminQueryEntity> ::=
         (teamdriveadminquery <QueryTeamDrive>) | (teamdriveadminquery:<QueryTeamDrive>)
-<TeamDriveEntityAdmin> ::=
-        <TeamDriveIDEntity> |
-        <TeamDriveNameEntity>|
-        <TeamDriveAdminQueryEntity>
+<SharedDriveEntityAdmin> ::=
+        <SharedDriveIDEntity> |
+        <SharedDriveNameEntity>|
+        <SharedDriveAdminQueryEntity>
 <DriveFileEntity> ::=
         <DriveFileIDEntity> |
         <DriveFileNameEntity> |
         <DriveFileQueryEntity> |
         <DriveFileQueryShortcut> |
         root|mydrive |
-        <TeamDriveIDEntity> [<TeamDriveFileQueryShortcut>] |
-        <TeamDriveNameEntity> [<TeamDriveFileQueryShortcut>] |
-        <TeamDriveFileNameEntity> |
-        <TeamDriveFileQueryEntity> |
+        <SharedDriveIDEntity> [<SharedDriveFileQueryShortcut>] |
+        <SharedDriveNameEntity> [<SharedDriveFileQueryShortcut>] |
+        <SharedDriveFileNameEntity> |
+        <SharedDriveFileQueryEntity> |
         <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVSubkeySelector>) | <CSVDataSelector>)
 ```
 ## Introduction
@@ -270,10 +270,10 @@ You can select a list of file IDs by referencing files that contain file IDs.
 ```
 * [Collections of Items](Collections-of-Items)
 
-## Select Team Drive file by ID
-Select a Team Drive file by giving its unique ID.
+## Select Shared Drive file by ID
+Select a Shared Drive file by giving its unique ID.
 ```
-<TeamDriveIDEntity> ::=
+<SharedDriveIDEntity> ::=
         <DriveFileItem> |
         (teamdriveid <DriveFileItem>) | (teamdriveid:<DriveFileItem>)
 ```
@@ -283,32 +283,32 @@ gam user testuser show fileinfo 1234ABCD
 gam user testuser show fileinfo id 1234ABCD
 gam user testuser show fileinfo teamdriveid 1234ABCD
 ```
-## Select Team Drive file by name
+## Select Shared Drive file by name
 If you have the name, a search must be performed to find the ID that matches the name.
-You must specify the Team Drive, either by ID or name, and the name of the file.
+You must specify the Shared Drive, either by ID or name, and the name of the file.
 
 Remember, searching for a file by name may return several file IDs if you have multiple files with the same name.
 ```
-<TeamDriveIDEntity> ::=
+<SharedDriveIDEntity> ::=
         (teamdriveid <DriveFileItem>) | (teamdriveid:<DriveFileItem>)
-<TeamDriveNameEntity> ::=
-        (teamdrive <TeamDriveName>) | (teamdrive:<TeamDriveName>)
-<TeamDriveFileNameEntity> ::=
+<SharedDriveNameEntity> ::=
+        (teamdrive <SharedDriveName>) | (teamdrive:<SharedDriveName>)
+<SharedDriveFileNameEntity> ::=
         (teamdrivefilename <DriveFileName>) | (teamdrivefilename:<DriveFileName>)
 ```
 ### Examples
 ```
 gam user testuser show fileinfo teamdriveid 1234ABCD teamdrivefilename  "Test File"
-gam user testuser show fileinfo teamdrive "Team Drive 1"  teamdrivefilename "Test File"
+gam user testuser show fileinfo teamdrive "Shared Drive 1"  teamdrivefilename "Test File"
 ```
-## Select Team Drive file by query
-You can use a query to find a file ID. You perform the query on all Team Drives or a specific Team Drive.
+## Select Shared Drive file by query
+You can use a query to find a file ID. You perform the query on all Shared Drives or a specific Shared Drive.
 
 See: [Drive Query](https://developers.google.com/drive/api/v3/search-files)
 ```
-<TeamDriveFileQueryEntity> ::=
+<SharedDriveFileQueryEntity> ::=
         (teamdrivequery <QueryDriveFile>) | (teamdrivequery:<QueryDriveFile>)
-<TeamDriveFileQueryShortcut> ::=
+<SharedDriveFileQueryShortcut> ::=
         all_files | all_folders | all_google_files | all_non_google_files | all_items
 ```
 Keyword to query mappings for `<DriveFileQueryShortcut>`:
@@ -322,13 +322,13 @@ Keyword to query mappings for `<DriveFileQueryShortcut>`:
 ```
 gam user testuser show fileinfo teamdrivequery "name='Test File'"
 gam user testuser show fileinfo teamdriveid 1234ABCD teamdrivequery "name='Test File'"
-gam user testuser show fileinfo teamdrive teamdrive "Team Drive 1" teamdrivequery "name='Test File'"
+gam user testuser show fileinfo teamdrive teamdrive "Shared Drive 1" teamdrivequery "name='Test File'"
 gam user testuser show fileinfo teamdriveid 1234ABCD all_non_google_files
 ```
-## Select root folder of a Team Drive by ID
-The root folder of a Team Drive is a folder, you select it by giving its unique ID.
+## Select root folder of a Shared Drive by ID
+The root folder of a Shared Drive is a folder, you select it by giving its unique ID.
 ```
-<TeamDriveIDEntity> ::=
+<SharedDriveIDEntity> ::=
         <DriveFileItem> |
         (teamdriveid <DriveFileItem>) | (teamdriveid:<DriveFileItem>)
 ```
@@ -338,14 +338,14 @@ gam user testuser show fileinfo 1234ABCD
 gam user testuser show fileinfo teamdriveid 1234ABCD
 
 ```
-## Select root folder of a Team Drive by name
-If you have a Team Drive name, a search must be performed to find the ID that matches the name.
+## Select root folder of a Shared Drive by name
+If you have a Shared Drive name, a search must be performed to find the ID that matches the name.
 ```
-<TeamDriveNameEntity> ::=
-        (teamdrive <TeamDriveName>) | (teamdrive:<TeamDriveName>)
+<SharedDriveNameEntity> ::=
+        (teamdrive <SharedDriveName>) | (teamdrive:<SharedDriveName>)
 ```
 ### Examples
 ```
-gam user testuser show fileinfo teamdrive "Team Drive 1"
+gam user testuser show fileinfo teamdrive "Shared Drive 1"
 
 ```

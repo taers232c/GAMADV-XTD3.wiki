@@ -1,20 +1,20 @@
-# Users - Shared/Team Drives
+# Users - Shared Drives
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
-- [Display Team Drive themes](#display-team-drive-themes)
-- [Manage Team Drives](#manage-team-drives)
-  - [Create a Team Drive](#create-a-team-drive)
-  - [Update Team Drive settings](#update-team-drive-settings)
-  - [Delete a Team Drive](#delete-a-team-drive)
-  - [Change Team Drive visibility](#change-team-drive-visibility)
-- [Display Team Drives](#display-team-drives)
-- [Manage Team Drive access](#manage-team-drive-access)
-- [Display Team Drive access](#display-team-drive-access)
-- [Delete empty folders on a Team Drive](#delete-empty-folders-on-a-team-drive)
-- [Empty the trash on a Team Drive](#empty-the-trash-on-a-team-drive)
-- [Commands not applicable to Team Drives](#commands-not-applicable-to-team-drives)
+- [Display Shared Drive themes](#display-team-drive-themes)
+- [Manage Shared Drives](#manage-team-drives)
+  - [Create a Shared Drive](#create-a-team-drive)
+  - [Update Shared Drive settings](#update-team-drive-settings)
+  - [Delete a Shared Drive](#delete-a-team-drive)
+  - [Change Shared Drive visibility](#change-team-drive-visibility)
+- [Display Shared Drives](#display-team-drives)
+- [Manage Shared Drive access](#manage-team-drive-access)
+- [Display Shared Drive access](#display-team-drive-access)
+- [Delete empty folders on a Shared Drive](#delete-empty-folders-on-a-team-drive)
+- [Empty the trash on a Shared Drive](#empty-the-trash-on-a-team-drive)
+- [Commands not applicable to Shared Drives](#commands-not-applicable-to-team-drives)
 
 ## API documentation
 * https://developers.google.com/drive/v3/reference/files
@@ -55,16 +55,16 @@
          <CSVkmdSelector> |
          <CSVDataSelector>
 
-<TeamDriveACLRole> ::= commenter|contentmanager|fileorganizer|organizer|reader|writer
-<TeamDriveACLRoleList> ::= "<TeamDriveACLRole>(,<TeamDriveACLRole>)*"
-<TeamDriveID> ::= <String>
-<TeamDriveName> ::= <String>
-<TeamDriveEntity> ::=
-        <TeamDriveID>|
-        (teamdriveid <TeamDriveID>)|(teamdriveid:<TeamDriveID>)|
-        (teamdrive <TeamDriveName>)|(teamdrive:<TeamDriveName>)
+<SharedDriveACLRole> ::= commenter|contentmanager|fileorganizer|organizer|reader|writer
+<SharedDriveACLRoleList> ::= "<SharedDriveACLRole>(,<SharedDriveACLRole>)*"
+<SharedDriveID> ::= <String>
+<SharedDriveName> ::= <String>
+<SharedDriveEntity> ::=
+        <SharedDriveID>|
+        (teamdriveid <SharedDriveID>)|(teamdriveid:<SharedDriveID>)|
+        (teamdrive <SharedDriveName>)|(teamdrive:<SharedDriveName>)
 
-<TeamDriveFieldName> ::=
+<SharedDriveFieldName> ::=
         backgroundimagefile|
         backgroundimagelink|
         capabilities|
@@ -73,56 +73,56 @@
         id|
         name|
         themeid
-<TeamDriveFieldNameList> ::= "<TeamDriveFieldName>(,<TeamDriveFieldName>)*"
+<SharedDriveFieldNameList> ::= "<SharedDriveFieldName>(,<SharedDriveFieldName>)*"
 
-<TeamDriveIDEntity> ::= (teamdriveid <DriveFileItem>) | (teamdriveid:<DriveFileItem>)
-<TeamDriveNameEntity> ::= (teamdrive <TeamDriveName>) | (teamdrive:<TeamDriveName>)
-<TeamDriveFileNameEntity> ::= (teamdrivefilename <DriveFileName>) | (teamdrivefilename:<DriveFileName>)
-<TeamDriveFileQueryEntity> ::= (teamdrivequery <QueryDriveFile>) | (teamdrivequery:<QueryDriveFile>)
-<TeamDriveFileQueryShortcut> ::=
+<SharedDriveIDEntity> ::= (teamdriveid <DriveFileItem>) | (teamdriveid:<DriveFileItem>)
+<SharedDriveNameEntity> ::= (teamdrive <SharedDriveName>) | (teamdrive:<SharedDriveName>)
+<SharedDriveFileNameEntity> ::= (teamdrivefilename <DriveFileName>) | (teamdrivefilename:<DriveFileName>)
+<SharedDriveFileQueryEntity> ::= (teamdrivequery <QueryDriveFile>) | (teamdrivequery:<QueryDriveFile>)
+<SharedDriveFileQueryShortcut> ::=
 	all_files | all_folders | all_google_files | all_non_google_files | all_items
 
-<TeamDriveFileEntity> ::=
-	<TeamDriveIDEntity> [<TeamDriveFileQueryShortcut>] |
-	<TeamDriveNameEntity> [<TeamDriveFileQueryShortcut>] |
-	<TeamDriveFileNameEntity> |
-        <TeamDriveFileQueryEntity> |
+<SharedDriveFileEntity> ::=
+	<SharedDriveIDEntity> [<SharedDriveFileQueryShortcut>] |
+	<SharedDriveNameEntity> [<SharedDriveFileQueryShortcut>] |
+	<SharedDriveFileNameEntity> |
+        <SharedDriveFileQueryEntity> |
 	<FileSelector> | <CSVkmdSelector> | <CSVSubkeySelector>) | <CSVDataSelector>)
 
-<TeamDriveRestrictionsSubfieldName> ::=
+<SharedDriveRestrictionsSubfieldName> ::=
         adminmanagedrestrictions|
         copyrequireswriterpermission|
         domainusersonly|
         drivemembersonly|teammembersonly
 ```
-## Display Team Drive themes
+## Display Shared Drive themes
 ```
 gam <UserTypeEntity> show teamdrivethemes
 ```
-## Manage Team Drives
+## Manage Shared Drives
 
-## Create a Team Drive
-The user that creates a Team Drive is given the permission role organizer for the Team Drive,
+## Create a Shared Drive
+The user that creates a Shared Drive is given the permission role organizer for the Shared Drive,
 ```
 gam <UserTypeEntity> create teamdrive <Name>
         [(theme|themeid <String>)|
          ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
-        (<TeamDriveRestrictionsSubfieldName> <Boolean>)*
+        (<SharedDriveRestrictionsSubfieldName> <Boolean>)*
         [hide <Boolean>]
         [csv [todrive <ToDriveAttribute>*]] [returnidonly]
 ```
-* `themeid` - a Team Drive themeId obtained from `show teamdrivethemes`
+* `themeid` - a Shared Drive themeId obtained from `show teamdrivethemes`
 * `customtheme` - set the backgroundImageFile property described here:  https://developers.google.com/drive/v3/reference/teamdrives
-* `color` - set the Team Drive color
-* `<TeamDriveRestrictionsSubfieldName> <Boolean>` - Set Team Drive Restrictions
-* `hide <Boolean>` - Set Team Drive visibility
+* `color` - set the Shared Drive color
+* `<SharedDriveRestrictionsSubfieldName> <Boolean>` - Set Shared Drive Restrictions
+* `hide <Boolean>` - Set Shared Drive visibility
 
-By default, the user and Team Drive id values are displayed on stdout.
-* `csv [todrive <ToDriveAttribute>*]` - Write user, Team Drive name and ID values to a CSV file.
-* `returnidonly` - Display just the ID of the created Team Drive as output
-When either of these options is chosen, no infomation about Team Drive restrictions or hiding will be displayed.
+By default, the user and Shared Drive id values are displayed on stdout.
+* `csv [todrive <ToDriveAttribute>*]` - Write user, Shared Drive name and ID values to a CSV file.
+* `returnidonly` - Display just the ID of the created Shared Drive as output
+When either of these options is chosen, no infomation about Shared Drive restrictions or hiding will be displayed.
 
-To retrieve the Team Drive ID with `returnidonly`:
+To retrieve the Shared Drive ID with `returnidonly`:
 ```
 Linux/MacOS
 teamDriveId=`gam user user@domain.com create teamdrive ... returnidonly`
@@ -130,58 +130,58 @@ Windows PowerShell
 $teamDriveId = & gam user user@domain.com create teamdrive ... returnidonly`
 ```
 
-## Update Team Drive settings
+## Update Shared Drive settings
 
-This command is used to set basic Team Drive settings.
+This command is used to set basic Shared Drive settings.
 ```
-gam <UserTypeEntity> update teamdrive <TeamDriveEntity> [adminaccess|asadmin] [name <Name>]
+gam <UserTypeEntity> update teamdrive <SharedDriveEntity> [adminaccess|asadmin] [name <Name>]
         [(theme|themeid <String>)|
          ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
-        (<TeamDriveRestrictionsSubfieldName> <Boolean>)*
+        (<SharedDriveRestrictionsSubfieldName> <Boolean>)*
 ```
-* `themeid` - a Team Drive themeId obtained from `show teamdrivethemes`
+* `themeid` - a Shared Drive themeId obtained from `show teamdrivethemes`
 * `customtheme` - set the backgroundImageFile property described here:  https://developers.google.com/drive/v3/reference/teamdrives
-* `color` - set the Team Drive color
-* `<TeamDriveRestrictionsSubfieldName> <Boolean>` - Set Team Drive Restrictions
-* `hide <Boolean>` - Set Team Drive visibility
+* `color` - set the Shared Drive color
+* `<SharedDriveRestrictionsSubfieldName> <Boolean>` - Set Shared Drive Restrictions
+* `hide <Boolean>` - Set Shared Drive visibility
 
-## Delete a Team Drive
+## Delete a Shared Drive
 ```
-gam <UserTypeEntity> delete teamdrive <TeamDriveEntity>
+gam <UserTypeEntity> delete teamdrive <SharedDriveEntity>
 ```
 
-## Change Team Drive visibility
+## Change Shared Drive visibility
 ```
-gam <UserTypeEntity> hide teamdrive <TeamDriveEntity>
-gam <UserTypeEntity> unhide teamdrive <TeamDriveEntity>
+gam <UserTypeEntity> hide teamdrive <SharedDriveEntity>
+gam <UserTypeEntity> unhide teamdrive <SharedDriveEntity>
 ```
-## Display Team Drives
+## Display Shared Drives
 ```
-gam <UserTypeEntity> show teamdriveinfo <TeamDriveEntity>
-gam <UserTypeEntity> info teamdrive <TeamDriveEntity>
-        [fields <TeamDriveFieldNameList>] [formatjson]
-gam <UserTypeEntity> show teamdriveinfo <TeamDriveEntity>
-        [fields <TeamDriveFieldNameList>] [formatjson]
+gam <UserTypeEntity> show teamdriveinfo <SharedDriveEntity>
+gam <UserTypeEntity> info teamdrive <SharedDriveEntity>
+        [fields <SharedDriveFieldNameList>] [formatjson]
+gam <UserTypeEntity> show teamdriveinfo <SharedDriveEntity>
+        [fields <SharedDriveFieldNameList>] [formatjson]
 gam <UserTypeEntity> show teamdrives
-        [matchname <RegularExpression>] (role|roles <TeamDriveACLRoleList>)*
-        [fields <TeamDriveFieldNameList>] [formatjson]
+        [matchname <RegularExpression>] (role|roles <SharedDriveACLRoleList>)*
+        [fields <SharedDriveFieldNameList>] [formatjson]
 ```
 By default, Gam displays all Teams Drives accessible by the user.
-* `matchname <RegularExpression>` - Display Team Drives with names that match a pattern.
-* `(role|roles <TeamDriveACLRoleList>)* - Display Team Drives where the user has one of the specified roles.
+* `matchname <RegularExpression>` - Display Shared Drives with names that match a pattern.
+* `(role|roles <SharedDriveACLRoleList>)* - Display Shared Drives where the user has one of the specified roles.
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam <UserTypeEntity> print teamdrives [todrive <ToDriveAttribute>*]
-        [matchname <RegularExpression>] (role|roles <TeamDriveACLRoleList>)*
-        [fields <TeamDriveFieldNameList>] [formatjson [quotechar <Character>]]
+        [matchname <RegularExpression>] (role|roles <SharedDriveACLRoleList>)*
+        [fields <SharedDriveFieldNameList>] [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays all Teams Drives accessible by the user.
-* `matchname <RegularExpression>` - Display Team Drives with names that match a pattern.
-* `(role|roles <TeamDriveACLRoleList>)* - Display Team Drives where the user has one of the specified roles.
+* `matchname <RegularExpression>` - Display Shared Drives with names that match a pattern.
+* `(role|roles <SharedDriveACLRoleList>)* - Display Shared Drives where the user has one of the specified roles.
 
-The Google Drive API does not list roles for Team Drives so GAM generates a role from the capabilities:
+The Google Drive API does not list roles for Shared Drives so GAM generates a role from the capabilities:
 * `commenter - canComment: True, canEdit: False`
 * `fileOrganizer - canAddChildren: True, canManageMembers: False`
 * `organizer - canManageMembers: True`
@@ -197,8 +197,8 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
-## Manage Team Drive access
-These commands must be issued by a user with Team Drive permission role organizer.
+## Manage Shared Drive access
+These commands must be issued by a user with Shared Drive permission role organizer.
 ### Process single ACLs.
 ```
 gam <UserTypeEntity> add drivefileacl <DriveFileEntity>
@@ -235,8 +235,8 @@ When adding permissions from JSON data, permissions with `deleted` true are neve
 
 When deleting permissions from JSON data, permissions with role `owner` true are never processed.
 
-## Display Team Drive access
-These commands must be issued by a user with Team Drive permission role organizer.
+## Display Shared Drive access
+These commands must be issued by a user with Shared Drive permission role organizer.
 ```
 gam <UserTypeEntity> show drivefileacl <DriveFileEntity>
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
@@ -251,33 +251,33 @@ gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttr
         
 gam <UserTypeEntity> show teamdriveacls
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
-        [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
+        [user|group <EmailAddress> [checkgroups]] (role|roles <SharedDriveACLRoleList>)*
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         [formatjson [quotechar <Character>]]
 gam <UserTypeEntity> print teamdriveacls [todrive <ToDriveAttribute>*]
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
-        [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
+        [user|group <EmailAddress> [checkgroups]] (role|roles <SharedDriveACLRoleList>)*
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         [formatjson [quotechar <Character>]]
 ```
-By default, all Team Drives are displayed; use the following options to select a subset of Team Drives:
-* `matchname <RegularExpression>` - Retrieve Team Drives with names that match a pattern.
+By default, all Shared Drives are displayed; use the following options to select a subset of Shared Drives:
+* `matchname <RegularExpression>` - Retrieve Shared Drives with names that match a pattern.
 * `user|group <EmailAddress> [checkgroups]` - Display ACLs for the specified `<EmailAddress>` only; if there is no ACL for `<EmailAddress>` and `checkgroups` is specified, display any ACLs for groups that have `<EmailAddress>` as a member.
-* `role|roles <TeamDriveACLRoleList>` - Display ACLs for the specified roles only.
+* `role|roles <SharedDriveACLRoleList>` - Display ACLs for the specified roles only.
 
-When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching Team Drive id and name. This simplifies processing the CSV file with subsequent Gam commands.
+When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching Shared Drive id and name. This simplifies processing the CSV file with subsequent Gam commands.
 
-## Delete empty folders on a Team Drive
-This command must be issued by a user with Team Drive permission role organizer.
+## Delete empty folders on a Shared Drive
+This command must be issued by a user with Shared Drive permission role organizer.
 ```
-gam <UserTypeEntity> delete emptydrivefolders <TeamDriveEntity>
+gam <UserTypeEntity> delete emptydrivefolders <SharedDriveEntity>
 ```
-## Empty the trash on a Team Drive
-This command must be issued by a user with Team Drive permission role organizer.
+## Empty the trash on a Shared Drive
+This command must be issued by a user with Shared Drive permission role organizer.
 ```
-gam <UserTypeEntity> empty drivetrash <TeamDriveEntity>
+gam <UserTypeEntity> empty drivetrash <SharedDriveEntity>
 ```
-## Commands not applicable to Team Drives
+## Commands not applicable to Shared Drives
 ```
     gam <UserTypeEntity> transfer drive <UserItem> [keepuser]
     gam <UserTypeEntity> transfer ownership <DriveFileEntity> <UserItem> [includetrashed] (orderby <DriveOrderByFieldName> [ascending|descending])* [preview] [filepath] [todrive <ToDriveAttribute>*]

@@ -428,9 +428,9 @@
 <SMTPHostName> ::= <String>
 <StudentItem> ::= <EmailAddress>|<UniqueID>|<String>
 <Tag> ::= <String>
-<TeamDriveACLRole> ::= commenter|contentmanager|fileorganizer|organizer|reader|writer
-<TeamDriveID> ::= <String>
-<TeamDriveName> ::= <String>
+<SharedDriveACLRole> ::= commenter|contentmanager|fileorganizer|organizer|reader|writer
+<SharedDriveID> ::= <String>
+<SharedDriveName> ::= <String>
 <ThreadID> ::= <String>
 <TimeZone> ::= <String>
         See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones

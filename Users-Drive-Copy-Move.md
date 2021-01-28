@@ -29,12 +29,12 @@
         (parentname <DriveFolderName>)|
         (anyownerparentname <DriveFolderName>)|
         (teamdriveparentid <DriveFolderID>)|
-        (teamdriveparent <TeamDriveName>)|
-        (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
-        (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>))|
-        (teamdriveparentid <DriveFolderID>)|(teamdriveparent <TeamDriveName>)|
-        (teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>)|
-        (teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>)
+        (teamdriveparent <SharedDriveName>)|
+        (teamdriveparentid <SharedDriveID> teamdriveparentname <DriveFolderName>)|
+        (teamdriveparent <SharedDriveName> teamdriveparentname <DriveFolderName>))|
+        (teamdriveparentid <DriveFolderID>)|(teamdriveparent <SharedDriveName>)|
+        (teamdriveparentid <SharedDriveID> teamdriveparentname <DriveFolderName>)|
+        (teamdriveparent <SharedDriveName> teamdriveparentname <DriveFolderName>)
 
 <DriveFileCopyAttribute> ::=
         <DriveFileParentAttribute>|
@@ -88,10 +88,10 @@ The `depth <Number>` argument controls which files or folders within the top fol
 * `parentid <DriveFolderID>` - The target folder is identified by `<DriveFolderID>` which must be writable by `<UserTypeEntity>`.
 * `parentname <DriveFolderName>` - A search is performed for a folder named `<DriveFolderName>` owned by `<UserTypeEntity>`.
 * `anyownerparentname <DriveFolderName>` - A search is performed for a folder named `<DriveFolderName>` owned by any user but must be writable by `<UserTypeEntity>`.
-* `teamdriveparentid <DriveFolderID>` - Team Drive folder ID; when used alone, this indicates a specfic Team Drive folder.
-* `teamdriveparent <TeamDriveName>` - Team Drive name; when used alone, this indicates the root level of the Team Drive.
-* `teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>` - A Team Drive ID and a folder name  on that Team Drive.
-* `teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>` - A Team Drive name and a folder name on that Team Drive.
+* `teamdriveparentid <DriveFolderID>` - Shared Drive folder ID; when used alone, this indicates a specfic Shared Drive folder.
+* `teamdriveparent <SharedDriveName>` - Shared Drive name; when used alone, this indicates the root level of the Shared Drive.
+* `teamdriveparentid <SharedDriveID> teamdriveparentname <DriveFolderName>` - A Shared Drive ID and a folder name  on that Shared Drive.
+* `teamdriveparent <SharedDriveName> teamdriveparentname <DriveFolderName>` - A Shared Drive name and a folder name on that Shared Drive.
 * If none of the parent options are specified, the copied file/folder will be located in the source folder.
 
 ### Example: Copy the content of one shared drive into another shared drive
@@ -202,10 +202,10 @@ This is the default mode.
 * `parentid <DriveFolderID>` - The target folder is identified by `<DriveFolderID>` which must be writable by `<UserTypeEntity>`.
 * `parentname <DriveFolderName>` - A search is performed for a folder named `<DriveFolderName>` owned by `<UserTypeEntity>`.
 * `anyownerparentname <DriveFolderName>` - A search is performed for a folder named `<DriveFolderName>` owned by any user but must be writable by `<UserTypeEntity>`.
-* `teamdriveparentid <DriveFolderID>` - Team Drive folder ID; when used alone, this indicates a specfic Team Drive folder.
-* `teamdriveparent <TeamDriveName>` - Team Drive name; when used alone, this indicates the root level of the Team Drive.
-* `teamdriveparentid <TeamDriveID> teamdriveparentname <DriveFolderName>` - A Team Drive ID and a folder name  on that Team Drive.
-* `teamdriveparent <TeamDriveName> teamdriveparentname <DriveFolderName>` - A Team Drive name and a folder name on that Team Drive.
+* `teamdriveparentid <DriveFolderID>` - Shared Drive folder ID; when used alone, this indicates a specfic Shared Drive folder.
+* `teamdriveparent <SharedDriveName>` - Shared Drive name; when used alone, this indicates the root level of the Shared Drive.
+* `teamdriveparentid <SharedDriveID> teamdriveparentname <DriveFolderName>` - A Shared Drive ID and a folder name  on that Shared Drive.
+* `teamdriveparent <SharedDriveName> teamdriveparentname <DriveFolderName>` - A Shared Drive name and a folder name on that Shared Drive.
 * If none of the parent options are specified, the moved file/folder will be located in the source folder.
 
 ### Duplicate files
@@ -241,5 +241,5 @@ When moving a folder you can use the `retainsourcefolders` option to cause Gam t
 
 Use the `summary` option to get a two-line summary of the actions performed.
 
-Moving a Drive folder to a Team Drive is not directly supported by the API; Gam has to make a copy of the folder on the Team Drive and
+Moving a Drive folder to a Shared Drive is not directly supported by the API; Gam has to make a copy of the folder on the Shared Drive and
 recursively adjust the files/folders within it to point to the new parent folder. Once the original folder is emptied, it is deleted unless `retainsourcefolders` is specified.

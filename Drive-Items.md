@@ -19,15 +19,15 @@
         (drivefilename <DriveFileName>) | (drivefilename:<DriveFileName>) |
         (anyname <DriveFileName>) | (anyname:<DriveFileName>) |
         (anydrivefilename <DriveFileName>) | (anydrivefilename:<DriveFileName>)
-<TeamDriveIDEntity> ::=
+<SharedDriveIDEntity> ::=
         <DriveFileItem> |
         (teamdriveid <DriveFileItem>) | (teamdriveid:<DriveFileItem>)
-<TeamDriveName> ::= <String>
-<TeamDriveNameEntity> ::=
-        (teamdrive <TeamDriveName>) | (teamdrive:<TeamDriveName>)
-<TeamDriveEntity> ::=
-        <TeamDriveIDEntity> |
-        <TeamDriveNameEntity>
-<TeamDriveFileNameEntity> ::=
+<SharedDriveName> ::= <String>
+<SharedDriveNameEntity> ::=
+        (teamdrive <SharedDriveName>) | (teamdrive:<SharedDriveName>)
+<SharedDriveEntity> ::=
+        <SharedDriveIDEntity> |
+        <SharedDriveNameEntity>
+<SharedDriveFileNameEntity> ::=
         (teamdrivefilename <DriveFileName>) | (teamdrivefilename:<DriveFileName>)
 ```

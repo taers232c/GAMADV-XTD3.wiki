@@ -4,19 +4,19 @@
 - [Definitions](#definitions)
 - [Delete empty folders on a Drive](#delete-empty-folders-on-a-drive)
 - [Empty the trash on a Drive](#empty-the-trash-on-a-drive)
-- [Delete empty folders on a Team Drive](#delete-empty-folders-on-a-team-drive)
-- [Empty the trash on a Team Drive](#empty-the-trash-on-a-team-drive)
+- [Delete empty folders on a Shared Drive](#delete-empty-folders-on-a-team-drive)
+- [Empty the trash on a Shared Drive](#empty-the-trash-on-a-team-drive)
 
 ## API documentation
 * https://developers.google.com/drive/v3/reference/files
 
 ## Definitions
 ```
-<TeamDriveID> ::= <String>
-<TeamDriveName> ::= <String>
-<TeamDriveEntity> ::=
-        <TeamDriveID>|(teamdriveid <TeamDriveID>)|(teamdriveid:<TeamDriveID>)|
-        (teamdrive <TeamDriveName>)|(teamdrive:<TeamDriveName>)
+<SharedDriveID> ::= <String>
+<SharedDriveName> ::= <String>
+<SharedDriveEntity> ::=
+        <SharedDriveID>|(teamdriveid <SharedDriveID>)|(teamdriveid:<SharedDriveID>)|
+        (teamdrive <SharedDriveName>)|(teamdrive:<SharedDriveName>)
 ```
 ## Delete empty folders on a Drive
 ```
@@ -26,11 +26,11 @@ gam <UserTypeEntity> delete|del emptydrivefolders
 ```
 gam <UserTypeEntity> empty drivetrash
 ```
-## Delete empty folders on a Team Drive
+## Delete empty folders on a Shared Drive
 ```
-gam <UserTypeEntity> delete emptydrivefolders <TeamDriveEntity>
+gam <UserTypeEntity> delete emptydrivefolders <SharedDriveEntity>
 ```
-## Empty the trash on a Team Drive
+## Empty the trash on a Shared Drive
 ```
-gam <UserTypeEntity> empty drivetrash <TeamDriveEntity>
+gam <UserTypeEntity> empty drivetrash <SharedDriveEntity>
 ```

@@ -381,10 +381,10 @@ See: [Drive File Selection](Drive-File-Selection) for details of `<DriveFileName
         <DriveFileQueryEntity> |
         <DriveFileQueryShortcut> |
         root|mydrive |
-        <TeamDriveIDEntity> [<TeamDriveFileQueryShortcut>] |
-        <TeamDriveNameEntity> [<TeamDriveFileQueryShortcut>] |
-        <TeamDriveFileNameEntity> |
-        <TeamDriveFileQueryEntity> |
+        <SharedDriveIDEntity> [<SharedDriveFileQueryShortcut>] |
+        <SharedDriveNameEntity> [<SharedDriveFileQueryShortcut>] |
+        <SharedDriveFileNameEntity> |
+        <SharedDriveFileQueryEntity> |
         <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVSubkeySelector>) | <CSVDataSelector>)
 ```
 
@@ -477,7 +477,7 @@ gam <UserTypeEntity> print filecounts [todrive <ToDriveAttribute>*]
         [((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>)
             (querytime<String> <Time>)*]
         [corpora <CorporaAttribute>]
-        [select <TeamDriveEntity>]
+        [select <SharedDriveEntity>]
         [anyowner|(showownedby any|me|others)]
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
         [filenamematchpattern <RegularExpression>]
@@ -488,7 +488,7 @@ gam <UserTypeEntity> show filecounts
         [((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>)
             (querytime<String> <Time>)*]
         [corpora <CorporaAttribute>]
-        [select <TeamDriveEntity>]
+        [select <SharedDriveEntity>]
         [anyowner|(showownedby any|me|others)]
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
         [filenamematchpattern <RegularExpression>]
@@ -505,7 +505,7 @@ See [Select files for Display file counts, list, tree](#select-files-for-Display
 You can limit the selection for files on a specific Shared drive.
 Any query will be applied to the Shared drive.
 ```
-select <TeamDriveEntity>
+select <SharedDriveEntity>
 ```
 Use the `excludetrashed` option to suppress counting files in the trash.
 
@@ -689,7 +689,7 @@ for each containing folder. For files with multiple parents, the maximum depth i
 
 If a query or select is performed, use these options to get file path information:
 * `filepath` - For files, no path information is shown; for folders, the paths of all of its children are shown starting at the selected folder
-* `fullpath` - For files and folders, display the full path(s) to them starting at the root (My Drive or Team Drive)
+* `fullpath` - For files and folders, display the full path(s) to them starting at the root (My Drive or Shared Drive)
 * `addpathstojson` - When this option and `formatjson` are specified, the path information will be included in the
 JSON data rather than as additional columns
 

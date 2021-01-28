@@ -29,14 +29,14 @@ Google Docs and Drive Files can be used to specify notes, messages and signature
 ## Read data from a Google Doc or Drive File
 ```
 <UserGoogleDoc> ::=
-        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<TeamDriveEntity> <TeamDriveFileNameEntity>)
+        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<SharedDriveEntity> <SharedDriveFileNameEntity>)
 ```
 * `<EmailAddress>` - The email address of a user with at least read access to the document
 
 Use one of the following to specify the file:
 * `<DriveFileIDEntity>` - The ID of the file on a Drive or Shared Drive
 * `<DriveFileNameEntity>` - The name of the file
-* `<TeamDriveEntity> <TeamDriveFileNameEntity>` - A Shared Drive and the name of the file on that drive
+* `<SharedDriveEntity> <SharedDriveFileNameEntity>` - A Shared Drive and the name of the file on that drive
 
 ## Plain Text
 Interpret a Google Doc as plain text or read a Drive file with MIME type text/plain.
@@ -55,14 +55,14 @@ ghtml <UserGoogleDoc>
 <SheetEntity> ::= <String>|id:<Number>
 
 <UserGoogleSheet> ::=
-        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<TeamDriveEntity> <TeamDriveFileNameEntity>) <SheetEntity>
+        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<SharedDriveEntity> <SharedDriveFileNameEntity>) <SheetEntity>
 ```
 * `<EmailAddress>` - The email address of a user with at least read access to the document
 
 Use one of the following to specify the file:
 * `<DriveFileIDEntity>` - The ID of the file on a Drive or Shared Drive
 * `<DriveFileNameEntity>` - The name of the file
-* `<TeamDriveEntity> <TeamDriveFileNameEntity>` - A Shared Drive and the name of the file on that drive
+* `<SharedDriveEntity> <SharedDriveFileNameEntity>` - A Shared Drive and the name of the file on that drive
 
 If a file name is specified, it must resolve to a single file ID; otherwise an error is generated.
 

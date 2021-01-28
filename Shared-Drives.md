@@ -1,18 +1,18 @@
-# Domain Administrators - Shared/Team Drives
+# Domain Administrators - Shared Drives
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
 - [Definitions](#definitions)
 - [Introduction](#introduction)
-- [Display Team Drive themes](#display-team-drive-themes)
-- [Manage Team Drives](#manage-team-drives)
-  - [Create a Team Drive](#create-a-team-drive)
-  - [Update Team Drive settings](#update-team-drive-settings)
-  - [Delete a Team Drive](#delete-a-team-drive)
-  - [Change Team Drive visibility](#change-team-drive-visibility)
-- [Display Team Drives](#display-team-drives)
-- [Manage Team Drive access](#manage-team-drive-access)
-- [Display Team Drive access for specific Team Drives](#display-team-drive-access-for-specific-Team-Drives)
-- [Display Team Drive access for selected Team Drives](#display-team-drive-access-for-selected-team-drives)
+- [Display Shared Drive themes](#display-team-drive-themes)
+- [Manage Shared Drives](#manage-team-drives)
+  - [Create a Shared Drive](#create-a-team-drive)
+  - [Update Shared Drive settings](#update-team-drive-settings)
+  - [Delete a Shared Drive](#delete-a-team-drive)
+  - [Change Shared Drive visibility](#change-team-drive-visibility)
+- [Display Shared Drives](#display-team-drives)
+- [Manage Shared Drive access](#manage-team-drive-access)
+- [Display Shared Drive access for specific Shared Drives](#display-team-drive-access-for-specific-Team-Drives)
+- [Display Shared Drive access for selected Shared Drives](#display-team-drive-access-for-selected-team-drives)
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
@@ -72,16 +72,16 @@
 <DrivePermissionsFieldNameList> ::= "<DrivePermissionsFieldName>(,<DrivePermissionsFieldName>)*"
 
 <QueryTeamDrive> ::= <String> See: https://developers.google.com/drive/api/v3/search-parameters
-<TeamDriveACLRole> ::= commenter|contentmanager|fileorganizer|organizer|reader|writer
-<TeamDriveACLRoleList> ::= "<TeamDriveACLRole>(,<TeamDriveACLRole>)*"
-<TeamDriveID> ::= <String>
-<TeamDriveName> ::= <String>
-<TeamDriveEntity> ::=
-        <TeamDriveID>|
-        (teamdriveid <TeamDriveID>)|(teamdriveid:<TeamDriveID>)|
-        (teamdrive <TeamDriveName>)|(teamdrive:<TeamDriveName>)
+<SharedDriveACLRole> ::= commenter|contentmanager|fileorganizer|organizer|reader|writer
+<SharedDriveACLRoleList> ::= "<SharedDriveACLRole>(,<SharedDriveACLRole>)*"
+<SharedDriveID> ::= <String>
+<SharedDriveName> ::= <String>
+<SharedDriveEntity> ::=
+        <SharedDriveID>|
+        (teamdriveid <SharedDriveID>)|(teamdriveid:<SharedDriveID>)|
+        (teamdrive <SharedDriveName>)|(teamdrive:<SharedDriveName>)
 
-<TeamDriveFieldName> ::=
+<SharedDriveFieldName> ::=
         backgroundimagefile|
         backgroundimagelink|
         capabilities|
@@ -90,65 +90,65 @@
         id|
         name|
         themeid
-<TeamDriveFieldNameList> ::= "<TeamDriveFieldName>(,<TeamDriveFieldName>)*"
+<SharedDriveFieldNameList> ::= "<SharedDriveFieldName>(,<SharedDriveFieldName>)*"
 
-<TeamDriveIDEntity> ::=
+<SharedDriveIDEntity> ::=
         <DriveFileItem>|(teamdriveid <DriveFileItem>)|(teamdriveid:<DriveFileItem>)
-<TeamDriveNameEntity> ::=
-        (teamdrive <TeamDriveName>)|(teamdrive:<TeamDriveName>)
-<TeamDriveAdminQueryEntity> ::=
+<SharedDriveNameEntity> ::=
+        (teamdrive <SharedDriveName>)|(teamdrive:<SharedDriveName>)
+<SharedDriveAdminQueryEntity> ::=
         (teamdriveadminquery <QueryTeamDrive>)|(teamdriveadminquery:<QueryTeamDrive>)
 
-<TeamDriveEntityAdmin> ::=
-        <TeamDriveIDEntity> |
-        <TeamDriveNameEntity> |
-        <TeamDriveAdminQueryEntity>
+<SharedDriveEntityAdmin> ::=
+        <SharedDriveIDEntity> |
+        <SharedDriveNameEntity> |
+        <SharedDriveAdminQueryEntity>
 
-<TeamDriveRestrictionsFieldName> ::=
+<SharedDriveRestrictionsFieldName> ::=
         adminmanagedrestrictions|
         copyrequireswriterpermission|
         domainusersonly|
         teammembersonly
 ```
 ## Introduction
-A domain administrator with the Drive and Docs administrator privilege can search for Team Drives or update permissions for Team Drives
-owned by their organization, regardless of the admin's membership in any given Team Drive.
+A domain administrator with the Drive and Docs administrator privilege can search for Shared Drives or update permissions for Shared Drives
+owned by their organization, regardless of the admin's membership in any given Shared Drive.
 
 Two forms of the commands are available:
 * administrator named in oauth2.txt - domain administrator access implied
 * administrator specified on the command line - use the `adminaccess` option to choose domain adminstrator access as opposed to member access
 
-## Display Team Drive themes
+## Display Shared Drive themes
 ```
 gam show teamdrivethemes
 ```
-## Manage Team Drives
+## Manage Shared Drives
 
-## Create a Team Drive
+## Create a Shared Drive
 ### oauth2.txt administrator access
 In these commands, the Google administrator named in oauth2.txt is used.
 
-The user that creates a Team Drive is given the permission role organizer for the Team Drive,
+The user that creates a Shared Drive is given the permission role organizer for the Shared Drive,
 ```
 gam create teamdrive <Name>
         [(theme|themeid <String>)|
          ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
-        (<TeamDriveRestrictionsSubfieldName> <Boolean>)*
+        (<SharedDriveRestrictionsSubfieldName> <Boolean>)*
         [hide <Boolean>]
         [csv [todrive <ToDriveAttribute>*]] [returnidonly]
 ```
-* `themeid` - a Team Drive themeId obtained from `show teamdrivethemes`
+* `themeid` - a Shared Drive themeId obtained from `show teamdrivethemes`
 * `customtheme` - set the backgroundImageFile property described here:  https://developers.google.com/drive/v3/reference/teamdrives
-* `color` - set the Team Drive color
-* `<TeamDriveRestrictionsSubfieldName> <Boolean>` - Set Team Drive Restrictions
-* `hide <Boolean>` - Set Team Drive visibility
+* `color` - set the Shared Drive color
+* `<SharedDriveRestrictionsSubfieldName> <Boolean>` - Set Shared Drive Restrictions
+* `hide <Boolean>` - Set Shared Drive visibility
 
-By default, the Google Administrator  and Team Drive id values are displayed on stdout.
-* `csv [todrive <ToDriveAttribute>*]` - Write Google Administrator, Team Drive name and ID values to a CSV file.
-* `returnidonly` - Display just the ID of the created Team Drive as output
-When either of these options is chosen, no infomation about Team Drive restrictions or hiding will be displayed.
+By default, the Google Administrator  and Shared Drive id values are displayed on stdout.
+* `csv [todrive <ToDriveAttribute>*]` - Write Google Administrator, Shared Drive name and ID values to a CSV file.
+* `returnidonly` - Display just the ID of the created Shared Drive as output
+When either of these options is chosen, no infomation about Shared Drive restrictions or hiding will be displayed.
 
-To retrieve the Team Drive ID with `returnidonly`:
+To retrieve the Shared Drive ID with `returnidonly`:
 ```
 Linux/MacOS
 teamDriveId=`gam create teamdrive ... returnidonly`
@@ -163,22 +163,22 @@ In these commands, you specify an administrator and then indicate that you want 
 gam <UserTypeEntity> create teamdrive <Name> [adminaccess|asadmin]
         [(theme|themeid <String>)|
          ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
-        (<TeamDriveRestrictionsSubfieldName> <Boolean>)*
+        (<SharedDriveRestrictionsSubfieldName> <Boolean>)*
         [hide <Boolean>]
         [csv [todrive <ToDriveAttribute>*]] [returnidonly]
 ```
-* `themeid` - a Team Drive themeId obtained from `show teamdrivethemes`
+* `themeid` - a Shared Drive themeId obtained from `show teamdrivethemes`
 * `customtheme` - set the backgroundImageFile property described here:  https://developers.google.com/drive/v3/reference/teamdrives
-* `color` - set the Team Drive color
-* `<TeamDriveRestrictionsSubfieldName> <Boolean>` - Set Team Drive Restrictions
-* `hide <Boolean>` - Set Team Drive visibility
+* `color` - set the Shared Drive color
+* `<SharedDriveRestrictionsSubfieldName> <Boolean>` - Set Shared Drive Restrictions
+* `hide <Boolean>` - Set Shared Drive visibility
 
-By default, the user and Team Drive id values are displayed on stdout.
-* `csv [todrive <ToDriveAttribute>*]` - Write user, Team Drive name and ID values to a CSV file.
-* `returnidonly` - Display just the ID of the created Team Drive as output
-When either of these options is chosen, no infomation about Team Drive restrictions or hiding will be displayed.
+By default, the user and Shared Drive id values are displayed on stdout.
+* `csv [todrive <ToDriveAttribute>*]` - Write user, Shared Drive name and ID values to a CSV file.
+* `returnidonly` - Display just the ID of the created Shared Drive as output
+When either of these options is chosen, no infomation about Shared Drive restrictions or hiding will be displayed.
 
-To retrieve the Team Drive ID with `returnidonly`:
+To retrieve the Shared Drive ID with `returnidonly`:
 ```
 Linux/MacOS
 teamDriveId=`gam user user@domain.com create teamdrive ... returnidonly`
@@ -186,57 +186,57 @@ Windows PowerShell
 $teamDriveId = & gam user user@domain.com create teamdrive ... returnidonly`
 ```
 
-## Update Team Drive settings
+## Update Shared Drive settings
 
-These commands are used to set basic Team Drive settings.
+These commands are used to set basic Shared Drive settings.
 ### oauth2.txt administrator access
 In these commands, the Google administrator named in oauth2.txt is used.
 ```
-gam update teamdrive <TeamDriveEntity> [name <Name>]
+gam update teamdrive <SharedDriveEntity> [name <Name>]
         [(theme|themeid <String>)|
          ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
-        (<TeamDriveRestrictionsFieldName> <Boolean>)*
+        (<SharedDriveRestrictionsFieldName> <Boolean>)*
 ```
 ### Named administrator access
 In these commands, you specify an administrator and then indicate that you want domain administrator access with the adminaccess option.
 ```
-gam <UserTypeEntity> update teamdrive <TeamDriveEntity> [adminaccess|asadmin] [name <Name>]
+gam <UserTypeEntity> update teamdrive <SharedDriveEntity> [adminaccess|asadmin] [name <Name>]
         [(theme|themeid <String>)|
          ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
-        (<TeamDriveRestrictionsFieldName> <Boolean>)*
+        (<SharedDriveRestrictionsFieldName> <Boolean>)*
 ```
-* `themeid` - a Team Drive themeId obtained from `show teamdrivethemes`
+* `themeid` - a Shared Drive themeId obtained from `show teamdrivethemes`
 * `customtheme` - set the backgroundImageFile property described here:  https://developers.google.com/drive/v3/reference/teamdrives
-* `color` - set the Team Drive color
-* `<TeamDriveRestrictionsFieldName> <Boolean>` - Set Team Drive Restrictions
+* `color` - set the Shared Drive color
+* `<SharedDriveRestrictionsFieldName> <Boolean>` - Set Shared Drive Restrictions
 
-## Delete a Team Drive
+## Delete a Shared Drive
 ```
-gam delete teamdrive <TeamDriveEntity>
-gam <UserTypeEntity> delete teamdrive <TeamDriveEntity>
+gam delete teamdrive <SharedDriveEntity>
+gam <UserTypeEntity> delete teamdrive <SharedDriveEntity>
 ```
 
-## Change Team Drive visibility
+## Change Shared Drive visibility
 ```
-gam hide teamdrive <TeamDriveEntity>
-gam <UserTypeEntity> hide teamdrive <TeamDriveEntity>
+gam hide teamdrive <SharedDriveEntity>
+gam <UserTypeEntity> hide teamdrive <SharedDriveEntity>
 
-gam  unhide teamdrive <TeamDriveEntity>
-gam <UserTypeEntity> unhide teamdrive <TeamDriveEntity>
+gam  unhide teamdrive <SharedDriveEntity>
+gam <UserTypeEntity> unhide teamdrive <SharedDriveEntity>
 ```
-## Display Team Drives
-These commands are used to get information about Team Drives themselves, not the files/folders on the Team Drives.
+## Display Shared Drives
+These commands are used to get information about Shared Drives themselves, not the files/folders on the Shared Drives.
 
 ### oauth2.txt administrator access
 In these commands, the Google administrator named in oauth2.txt is used.
 ```
-gam info teamdrive <TeamDriveEntity>
-        [fields <TeamDriveFieldNameList>] [formatjson]
-gam show teamdriveinfo <TeamDriveEntity>
-        [fields <TeamDriveFieldNameList>] [formatjson]
+gam info teamdrive <SharedDriveEntity>
+        [fields <SharedDriveFieldNameList>] [formatjson]
+gam show teamdriveinfo <SharedDriveEntity>
+        [fields <SharedDriveFieldNameList>] [formatjson]
 gam show teamdrives [teamdriveadminquery|query <QueryTeamDrive>]
         [matchname <RegularExpression>]
-        [fields <TeamDriveFieldNameList>] [formatjson]
+        [fields <SharedDriveFieldNameList>] [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -244,7 +244,7 @@ By default, Gam displays the information as an indented list of keys and values.
 gam print teamdrives [todrive <ToDriveAttribute>*]
         [teamdriveadminquery|query <QueryTeamDrive>]
         [matchname <RegularExpression>]
-        [fields <TeamDriveFieldNameList>] [formatjson [quotechar <Character>]]
+        [fields <SharedDriveFieldNameList>] [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
@@ -258,22 +258,22 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ### Named administrator access
 In these commands, you specify an administrator and then indicate that you want domain administrator access with the adminaccess option.
 ```
-gam <UserTypeEntity> info teamdrive <TeamDriveEntity> adminaccess
-        [fields <TeamDriveFieldNameList>] [formatjson]
-gam <UserTypeEntity> show teamdriveinfo <TeamDriveEntity> adminaccess
-        [fields <TeamDriveFieldNameList>] [formatjson]
+gam <UserTypeEntity> info teamdrive <SharedDriveEntity> adminaccess
+        [fields <SharedDriveFieldNameList>] [formatjson]
+gam <UserTypeEntity> show teamdriveinfo <SharedDriveEntity> adminaccess
+        [fields <SharedDriveFieldNameList>] [formatjson]
 gam <UserTypeEntity> show teamdrives
         [adminaccess|asadmin [teamdriveadminquery|query <QueryTeamDrive>]]
-        [matchname <RegularExpression>] (role|roles <TeamDriveACLRoleList>)*
-        [fields <TeamDriveFieldNameList>] [formatjson]
+        [matchname <RegularExpression>] (role|roles <SharedDriveACLRoleList>)*
+        [fields <SharedDriveFieldNameList>] [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam <UserTypeEntity> print teamdrives [todrive <ToDriveAttribute>*]
         [adminaccess|asadmin [teamdriveadminquery|query <QueryTeamDrive>]]
-        [matchname <RegularExpression>] (role|roles <TeamDriveACLRoleList>)*
-        [fields <TeamDriveFieldNameList>] [formatjson [quotechar <Character>]]
+        [matchname <RegularExpression>] (role|roles <SharedDriveACLRoleList>)*
+        [fields <SharedDriveFieldNameList>] [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
@@ -285,35 +285,35 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
 ### Examples
-Print information about all Team Drives in the organization.
+Print information about all Shared Drives in the organization.
 ```
 gam print teamdrives
 gam user admin@domain.com print teamdrives adminaccess
 ```
-Print information about all Team Drives in the organization with no organizers.
+Print information about all Shared Drives in the organization with no organizers.
 ```
 gam print teamdrives query "organizerCount = 0"
 gam user admin@domain.com print teamdrives adminaccess teamdriveadminquery "organizerCount = 0"
 ```
-Print information about Team Drives that have admin@domain.com as a member.
+Print information about Shared Drives that have admin@domain.com as a member.
 ```
 gam user admin@domain.com print teamdrives
 ```
-## Manage Team Drive access
-These commands are used to manage the ACLs on Team Drives themselves, not the files/folders on the Team Drives.
+## Manage Shared Drive access
+These commands are used to manage the ACLs on Shared Drives themselves, not the files/folders on the Shared Drives.
 ### oauth2.txt administrator access
 In these commands, the Google administrator named in oauth2.txt is used.
 ### Process single ACLs.
 ```
-gam add drivefileacl <TeamDriveEntityAdmin>
+gam add drivefileacl <SharedDriveEntityAdmin>
         anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>)
         (role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])]
         [expires|expiration <Time>] [sendemail] [emailmessage <String>]
         [showtitles] [nodetails]
-gam update drivefileacl <TeamDriveEntityAdmin> <DriveFilePermissionIDorEmail>
+gam update drivefileacl <SharedDriveEntityAdmin> <DriveFilePermissionIDorEmail>
         (role <DriveFileACLRole>) [expires|expiration <Time>] [removeexpiration [<Boolean>]]
         [showtitles] [nodetails]
-gam delete drivefileacl <TeamDriveEntityAdmin> <DriveFilePermissionIDorEmail>
+gam delete drivefileacl <SharedDriveEntityAdmin> <DriveFilePermissionIDorEmail>
         [showtitles]
 ```
 By default, when an ACL is added/updated, GAM outputs details of the ACL. The `nodetails` option
@@ -324,10 +324,10 @@ option; this requires an additional API call per file.
 
 ### Process multiple ACLs.
 ```
-gam add permissions <TeamDriveEntityAdmin> <DriveFilePermissionEntity>
+gam add permissions <SharedDriveEntityAdmin> <DriveFilePermissionEntity>
         [expires|expiration <Time>] [sendemail] [emailmessage <String>]
         <PermissionMatch>* [<PermissionMatchAction>]
-gam delete permissions <TeamDriveEntityAdmin> <DriveFilePermissionIDEntity>
+gam delete permissions <SharedDriveEntityAdmin> <DriveFilePermissionIDEntity>
         <PermissionMatch>* [<PermissionMatchAction>]
 ```
 Permission matching only applies when the `(json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])`
@@ -344,16 +344,16 @@ When deleting permissions from JSON data, permissions with role `owner` true are
 In these commands, you specify an administrator and then indicate that you want domain administrator access with the adminaccess option.
 ### Process single ACLs.
 ```
-gam <UserTypeEntity> create|add drivefileacl <TeamDriveEntityAdmin>
+gam <UserTypeEntity> create|add drivefileacl <SharedDriveEntityAdmin>
         anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>)
         (role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])]
         [expires|expiration <Time>] [sendemail] [emailmessage <String>]
         [showtitles] [nodetails] adminaccess
-gam <UserTypeEntity> update drivefileacl <TeamDriveEntityAdmin> <DriveFilePermissionIDorEmail>
+gam <UserTypeEntity> update drivefileacl <SharedDriveEntityAdmin> <DriveFilePermissionIDorEmail>
         (role <DriveFileACLRole>) [expires|expiration <Time>]
         [removeexpiration [<Boolean>]]
         [showtitles] [nodetails] adminaccess
-gam <UserTypeEntity> delete drivefileacl <TeamDriveEntityAdmin> <DriveFilePermissionIDorEmail>
+gam <UserTypeEntity> delete drivefileacl <SharedDriveEntityAdmin> <DriveFilePermissionIDorEmail>
         [showtitles] adminaccess
 ```
 By default, when an ACL is added/updated, GAM outputs details of the ACL. The `nodetails` option
@@ -364,10 +364,10 @@ option; this requires an additional API call per file.
 
 ### Process multiple ACLs.
 ```
-gam <UserTypeEntity> create|add permissions <TeamDriveEntityAdmin> <DriveFilePermissionEntity>
+gam <UserTypeEntity> create|add permissions <SharedDriveEntityAdmin> <DriveFilePermissionEntity>
         [expires|expiration <Time>] [sendemail] [emailmessage <String>] adminaccess
         <PermissionMatch>* [<PermissionMatchAction>]
-gam <UserTypeEntity> delete permissions <TeamDriveEntityAdmin> <DriveFilePermissionIDEntity> adminaccess
+gam <UserTypeEntity> delete permissions <SharedDriveEntityAdmin> <DriveFilePermissionIDEntity> adminaccess
         <PermissionMatch>* [<PermissionMatchAction>]
 ```
 Permission matching only applies when the `(json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])`
@@ -380,12 +380,12 @@ When adding permissions from JSON data, permissions with `deleted` true are neve
 
 When deleting permissions from JSON data, permissions with role `owner` true are never processed.
 
-## Display Team Drive access for specific Team Drives
-These commands are used to display the ACLs on Team Drives themselves, not the files/folders on the Team Drives.
+## Display Shared Drive access for specific Shared Drives
+These commands are used to display the ACLs on Shared Drives themselves, not the files/folders on the Shared Drives.
 ### oauth2.txt administrator access
 In these commands, the Google administrator named in oauth2.txt is used.
 ```
-gam info drivefileacl <TeamDriveEntityAdmin> <DriveFilePermissionIDorEmail>
+gam info drivefileacl <SharedDriveEntityAdmin> <DriveFilePermissionIDorEmail>
         [showtitles] [formatjson]
 gam show drivefileacls <DriveFileEntity>
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
@@ -410,13 +410,13 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ### Named administrator access
 In these commands, you specify an administrator and then indicate that you want domain administrator access with the adminaccess option.
 ```
-gam <UserTypeEntity> info drivefileacl <TeamDriveEntityAdmin> <DriveFilePermissionIDorEmail>
+gam <UserTypeEntity> info drivefileacl <SharedDriveEntityAdmin> <DriveFilePermissionIDorEmail>
         [showtitles] [formatjson] adminaccess
-gam <UserTypeEntity> show drivefileacls <TeamDriveEntityAdmin>
+gam <UserTypeEntity> show drivefileacls <SharedDriveEntityAdmin>
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson] adminaccess
-gam <UserTypeEntity> print drivefileacls <TeamDriveEntityAdmin> [todrive <ToDriveAttributes>*]
+gam <UserTypeEntity> print drivefileacls <SharedDriveEntityAdmin> [todrive <ToDriveAttributes>*]
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson [quotechar <Character>]] adminaccess
@@ -430,59 +430,59 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
-## Display Team Drive access for selected Team Drives
+## Display Shared Drive access for selected Shared Drives
 ### oauth2.txt administrator access
 In these commands, the Google administrator named in oauth2.txt is used.
 ```
 gam show teamdriveacls
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
-        [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
+        [user|group <EmailAddress> [checkgroups]] (role|roles <SharedDriveACLRoleList>)*
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         [formatjson [quotechar <Character>]]
 gam print teamdriveacls [todrive <ToDriveAttribute>*]
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
-        [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
+        [user|group <EmailAddress> [checkgroups]] (role|roles <SharedDriveACLRoleList>)*
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         [formatjson [quotechar <Character>]]
 ```
-By default, all Team Drives are displayed; use the following options to select a subset of Team Drives:
-* `matchname <RegularExpression>` - Retrieve Team Drives with names that match a pattern.
+By default, all Shared Drives are displayed; use the following options to select a subset of Shared Drives:
+* `matchname <RegularExpression>` - Retrieve Shared Drives with names that match a pattern.
 * `user|group <EmailAddress> [checkgroups]` - Display ACLs for the specified `<EmailAddress>` only; if there is no ACL for `<EmailAddress>` and `checkgroups` is specified, display any ACLs for groups that have `<EmailAddress>` as a member.
-* `role|roles <TeamDriveACLRoleList>` - Display ACLs for the specified roles only.
+* `role|roles <SharedDriveACLRoleList>` - Display ACLs for the specified roles only.
 
-When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching Team Drive id and name. This simplifies processing the CSV file with subsequent Gam commands.
+When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching Shared Drive id and name. This simplifies processing the CSV file with subsequent Gam commands.
 
 ### Named administrator access
 In these commands, you specify an administrator and then indicate that you want domain administrator access with the adminaccess option.
 ```
 gam <UserTypeEntity> show teamdriveacls
         teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
-        [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
+        [user|group <EmailAddress> [checkgroups]] (role|roles <SharedDriveACLRoleList>)*
         [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         [formatjson [quotechar <Character>]] adminaccess
 gam <UserTypeEntity> print teamdriveacls [todrive <ToDriveAttribute>*]
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
-        [user|group <EmailAddress> [checkgroups]] (role|roles <TeamDriveACLRoleList>)*
+        [user|group <EmailAddress> [checkgroups]] (role|roles <SharedDriveACLRoleList>)*
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         [formatjson [quotechar <Character>]] adminaccess
 ```
-By default, all Team Drives are displayed; use the following options to select a subset of Team Drives:
-* `matchname <RegularExpression>` - Retrieve Team Drives with names that match a pattern.
+By default, all Shared Drives are displayed; use the following options to select a subset of Shared Drives:
+* `matchname <RegularExpression>` - Retrieve Shared Drives with names that match a pattern.
 * `user|group <EmailAddress> [checkgroups]` - Display ACLs for the specified `<EmailAddress>` only; if there is no ACL for `<EmailAddress>` and `checkgroups` is specified, display any ACLs for groups that have `<EmailAddress>` as a member.
-* `role|roles <TeamDriveACLRoleList>` - Display ACLs for the specified roles only.
+* `role|roles <SharedDriveACLRoleList>` - Display ACLs for the specified roles only.
 
-When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching Team Drive id and name. This simplifies processing the CSV file with subsequent Gam commands.
+When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching Shared Drive id and name. This simplifies processing the CSV file with subsequent Gam commands.
 
 ### Examples
-Print ACLs for all Team Drives in the organization created after November 1, 2017.
+Print ACLs for all Shared Drives in the organization created after November 1, 2017.
 ```
 gam print teamdriveacls teamdriveadminquery "createdTime > '2017-11-01T00:00:00'"
 ```
-Print ACLs for all Team Drives in the organization with foo@bar.com as an organizer.
+Print ACLs for all Shared Drives in the organization with foo@bar.com as an organizer.
 ```
 gam print teamdriveacls user foo@bar.com role organizer
 ```
-Print ACLs for all Team Drives in the organization with foo@bar.com or groups that contain foo@bar.com as a reader.
+Print ACLs for all Shared Drives in the organization with foo@bar.com or groups that contain foo@bar.com as a reader.
 ```
 gam print teamdriveacls user foo@bar.com role reader checkgroups
 ```
