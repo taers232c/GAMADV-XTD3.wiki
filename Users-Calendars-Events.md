@@ -538,7 +538,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 
 ## Update calendar event attendees
 ```
-gam <UserTypeEntity> update calattendees <UserCalendarEntity> [<EventEntity>] [anyorganizer]
+gam <UserTypeEntity> update calattendees <UserCalendarEntity> <EventEntity> [anyorganizer]
         [<EventNotificationAttribute>] [doit]
         (csv <FileName>|(gsheet <UserGoogleSheet>))*
         (delete <EmailAddress>)*
@@ -552,8 +552,8 @@ gam <UserTypeEntity> update calattendees <UserCalendarEntity> [<EventEntity>] [a
         (updatestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>)*
         (updateentitystatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddressEntity>)*
 ```
-By default, only events organized by the user are selected.
-* `anyorganizer|allevents` - All events are selected.
+By default, only events in `<EventEntity>` organized by the user are selected.
+* `anyorganizer|allevents` - All events in `<EventEntity>` are selected.
 
 * `csv <FileName>` - A CSV file with no header row and two to four columns; the last two columns are optional
     * `<EmailAddress>,add,<AttendeeAttendance>,<AttendeeStatus>` - Add an attendee
