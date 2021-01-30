@@ -39,8 +39,7 @@ There are two methods for transferring files from one user to another:
 ```
 gam <UserTypeEntity> transfer drive <UserItem> [select <DriveFileEntity>]
         [(targetfolderid <DriveFolderID>)|(targetfoldername <DriveFolderName>)]
-        [targetuserfoldername <DriveFolderName>]
-        [targetuserorphansfoldername <DriveFolderName>]
+        [targetuserfoldername <DriveFolderName>] [targetuserorphansfoldername <DriveFolderName>]
         [skipids <DriveFileEntity>]
         [keepuser|(retainrole reader|commenter|writer|editor|contentmanager|fileorganizer|none)]
         [noretentionmessages]
@@ -100,7 +99,7 @@ In `<DriveFolderName>`, the following substitutions will be made:
 * `#email#` - Will be replaced by the source users email address.
 * `#username#` - Will be replaced by the portion of the source users email address before the @.
 
-Use the `preview` option to output a CSV file showing the files to be transferrd without actually performing the transfer.
+Use the `preview` option to output a CSV file showing the files to be transferred without actually performing the transfer.
 The column headers are: `OldOwner, NewOwner, type, id, title`.
 
 ### Examples
