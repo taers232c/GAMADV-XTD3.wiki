@@ -57,6 +57,9 @@ relative file path starting from the top level folder being transferred.
 * `buildtree` - Download all user files so that full filepath information is available.
 
 ## Claim ownership of files that other users own
+This is typically used in a classroom setting where a teacher has shared a folder to students;
+the students create files in the folder and the teacher claims ownership of the files at some
+point to control the students further access to the files.
 ```
 gam <UserTypeEntity> claim ownership <DriveFileEntity> [includetrashed]
         [skipids <DriveFileEntity>] [skipusers <UserTypeEntity>] [subdomains <DomainNameEntity>]
