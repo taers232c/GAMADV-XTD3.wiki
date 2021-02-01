@@ -40,6 +40,7 @@ There are two methods for transferring files from one user to another:
 gam <UserTypeEntity> transfer drive <UserItem> [select <DriveFileEntity>]
         [(targetfolderid <DriveFolderID>)|(targetfoldername <DriveFolderName>)]
         [targetuserfoldername <DriveFolderName>] [targetuserorphansfoldername <DriveFolderName>]
+        [mergewithtarget [<Boolean>]]
         [skipids <DriveFileEntity>]
         [keepuser|(retainrole reader|commenter|writer|editor|contentmanager|fileorganizer|none)]
         [noretentionmessages]
