@@ -90,6 +90,9 @@ This folder will be created if necessary. If `targetuserfoldername` is not speci
 * `targetuserfoldername <DriveFolderName>` - The name of a subfolder under the parent folder.
 * `targetuserfoldername ""` - No subfolder will be created, the transferred files will be transferred to the parent folder.
 
+The option `mergewithtarget`, when used with `select <DriveFileItem>`, transfers a folder without creating a new folder in the target user folder.
+The contents of the folder, but not the folder itself, are transferred to the new owner.
+
 Use the following option to specify the subfolder of the parent folder to receive the transferred orphaned files.
 This folder will be created if necessary. If `targetuserorphansfoldername` is not specified, the default value `#user# orphaned files` will be used.
 * `targetuserorphansfoldername <DriveFolderName>` - The name of a subfolder under the parent folder.
