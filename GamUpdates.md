@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.31.14
+
+Fixed bug in `gam <UserTypeEntity> print filters formatjson quotechar <Character>` that caused a trap.
+
 ### 5.31.13
 
 Updated `gam update|delete|info resoldsubscription` to allow SKU abbreviations.
