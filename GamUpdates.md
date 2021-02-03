@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.31.12
+
+Fixed bug in `gam print licenses allskus|gsuite` that produced garbage output.
+
 ### 5.31.11
 
 Updated code to handle the following error when getting lists of students/teachers from courses.
