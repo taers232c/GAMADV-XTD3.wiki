@@ -4,6 +4,7 @@
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Delete file revisions](#delete-file-revisions)
+- [Manage file revisions publishing](#manage-file-revisions-publishing)
 - [Display file revisions](#display-file-revisions)
 
 ## API documentation
@@ -76,20 +77,41 @@ the following adjustments are made:
 * `after <Time>` - leave the earleist revision
 * `range <Time> <Time>` - leave the earliest revision
 
+## Manage file revisions publishing
+If you publish a revision, Google doesn't return the Web link, so setting `published true` is of little
+value at the moment.
+```
+gam <UserTypeEntity> update filerevisions <DriveFileEntity> select <DriveFileRevisionIDEntity>
+        [published [<Boolean>]] [publishauto [<Boolean>]] [publishedoutsidedomain [<Boolean>]]
+        [previewupdate] [showtitles] [doit] [max_to_update <Number>]
+```
+* `published True` - Publish this revision to the web
+* `published False` - Do not publish this revision to the web
+* `publishauto True` - Automaticaly publish subsequent revisions to the web
+* `publishauto False` - Do not automaticaly publish subsequent revisions to the web
+* `publishedoutsidedomain True` - Publish this revision outside the domain
+* `publishedoutsidedomain  False` - Do not publish this revision outside the domain
+
+* `showtitles` - output file title as well as file id in messages; this requires an additional API call per file.
+* `previewupdate` - output revisions to be updated but do not update them
+* `doit` - no revisions are updated unless doit is specified
+* `max_to_update <Number>` - no revisions are updated if the number of revisions to update exceeds `<Number>`; the default value is one. Set `<Number>` to 0 for no limit.
+
 ## Display file revisions
 ```
 gam <UserTypeEntity> show filerevisions <DriveFileEntity>
         [select <DriveFileRevisionIDEntity>]
-        [previewdelete] [showtitles]
+        [previewdelete|previewupdate] [showtitles]
         [<RevisionsFieldName>*|(fields <RevisionsFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
 gam <UserTypeEntity> print filerevisions <DriveFileEntity> [todrive <ToDriveAttribute>*]
         [select <DriveFileRevisionIDEntity>]
-        [previewdelete] [showtitles] [oneitemperrow]
+        [previewdelete|previewupdate] [showtitles] [oneitemperrow]
         [<RevisionsFieldName>*|(fields <RevisionsFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
 ```
-When `select <DriveFileRevisionIDEntity>` is omitted, all revisions are displayed. When `select <DriveFileRevisionIDEntity>`is specified, `previewdelete` will make the list of revisions displayed match the list that would be processed by `delete filerevisions`.
+When `select <DriveFileRevisionIDEntity>` is omitted, all revisions are displayed. When `select <DriveFileRevisionIDEntity>`is specified,
+`previewdelete|previewupdate` will make the list of revisions displayed match the list that would be processed by `delete|update filerevisions`.
 
 * `showtitles` - output file title as well as file id in output; this requires an additional API call per file.
 

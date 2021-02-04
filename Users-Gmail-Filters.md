@@ -121,6 +121,22 @@ Create those filters for the target user.
 gam csv filterjson.csv quotechar "'" gam user targetuser@domain.com create filter json "~JSON"
 ```
 
+### Copy all filters from one user to multiple other users
+Generate a CSV file of the source user's Gmail filters; include JSON data, only save the JSON column.
+```
+gam config csv_output_header_filter JSON redirect csv filterjson.csv user sourceuser@domain.com print filters formatjson quotechar "'"
+```
+Create those filters for the target users.
+Make a file CopyFilters.bat containing a line like the following for each user.
+```
+gam csv filterjson.csv quotechar "'" gam user targetuser@domain.com create filter json "~JSON"
+```
+
+Execute the batch.
+```
+gam tbatch CopyFilters.bat
+```
+
 ### Copy selected filters from one user to another
 Generate a CSV file of all of the source user's Gmail filters; include JSON data, save all columns for selection during creation.
 ```

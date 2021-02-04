@@ -7,6 +7,12 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.31.15
+
+Added command to manage publishing file revisions to the web.
+
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Drive-Revisions#manage-file-revisions-publishing
+
 ### 5.31.14
 
 Fixed bug in `gam <UserTypeEntity> print filters formatjson quotechar <Character>` that caused a trap.
