@@ -85,12 +85,14 @@ gam <UserTypeEntity> update filerevisions <DriveFileEntity> select <DriveFileRev
         [published [<Boolean>]] [publishauto [<Boolean>]] [publishedoutsidedomain [<Boolean>]]
         [previewupdate] [showtitles] [doit] [max_to_update <Number>]
 ```
-* `published True` - Publish this revision to the web
-* `published False` - Do not publish this revision to the web
-* `publishauto True` - Automaticaly publish subsequent revisions to the web
-* `publishauto False` - Do not automaticaly publish subsequent revisions to the web
-* `publishedoutsidedomain True` - Publish this revision outside the domain
-* `publishedoutsidedomain  False` - Do not publish this revision outside the domain
+When `select <DriveFileRevisionIDEntity>` is omitted, all revisions are updated. 
+
+* `published true` - Publish these revision to the web
+* `published false` - Do not publish these revision to the web
+* `publishauto true` - Automaticaly publish subsequent revisions to the web
+* `publishauto false` - Do not automaticaly publish subsequent revisions to the web
+* `publishedoutsidedomain true` - Publish these revisions outside the domain
+* `publishedoutsidedomain  false` - Do not publish these revisions outside the domain
 
 * `showtitles` - output file title as well as file id in messages; this requires an additional API call per file.
 * `previewupdate` - output revisions to be updated but do not update them
@@ -101,18 +103,20 @@ gam <UserTypeEntity> update filerevisions <DriveFileEntity> select <DriveFileRev
 ```
 gam <UserTypeEntity> show filerevisions <DriveFileEntity>
         [select <DriveFileRevisionIDEntity>]
-        [previewdelete|previewupdate] [showtitles]
+        [previewdelete] [showtitles]
         [<RevisionsFieldName>*|(fields <RevisionsFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
 gam <UserTypeEntity> print filerevisions <DriveFileEntity> [todrive <ToDriveAttribute>*]
         [select <DriveFileRevisionIDEntity>]
-        [previewdelete|previewupdate] [showtitles] [oneitemperrow]
+        [previewdelete] [showtitles] [oneitemperrow]
         [<RevisionsFieldName>*|(fields <RevisionsFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
 ```
 When `select <DriveFileRevisionIDEntity>` is omitted, all revisions are displayed. When `select <DriveFileRevisionIDEntity>`is specified,
-`previewdelete|previewupdate` will make the list of revisions displayed match the list that would be processed by `delete|update filerevisions`.
+`previewdelete` will make the list of revisions displayed match the list that would be processed by `delete filerevisions` due to the fact
+that the last remaining revision can not be deleted.
 
 * `showtitles` - output file title as well as file id in output; this requires an additional API call per file.
 
-With `print filerevisions`, by default the revisions selected for display are all output on one line as a repeating item with the matching file id. When `oneitemperrow` is specified, each revision is output on a separate row with the matching file id. This simplifies processing the CSV file with subsequent Gam commands.
+With `print filerevisions`, by default the revisions selected for display are all output on one line as a repeating item with the matching file id.
+When `oneitemperrow` is specified, each revision is output on a separate row with the matching file id. This simplifies processing the CSV file with subsequent Gam commands.
