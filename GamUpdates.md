@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.31.19
+
+Updated code to handle the following error when moving calendar events.
+```
+ERROR: 400: invalid - Cannot have multiple conferences of type Hangout and NamedHangout.
+```
+
 ### 5.31.18
 
 Updated `gam info cros <CrOSEntity>` and `gam print cros` to avoid trap caused by change in API behavior.
