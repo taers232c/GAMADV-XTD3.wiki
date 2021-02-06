@@ -281,6 +281,7 @@ gam config auto_batch_min 1 groups_inde EastOffice delete message query "rfc822m
 gam <UserTypeEntity> show messages|threads
         (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])*
          [quick|notquick] [max_to_show <Number>] [includespamtrash])|(ids <MessageIDEntity>)
+	[labelmatchpattern <RegularExpression>]
         [countsonly|positivecountsonly] [useronly]
         [headers all|<SMTPHeaderList>]
         [showlabels] [showbody] [showsize] [showsnippet]
@@ -290,6 +291,7 @@ gam <UserTypeEntity> show messages|threads
 gam <UserTypeEntity> print messages|threads [todrive <ToDriveAttribute>*]
         (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])*
          [quick|notquick] [max_to_print <Number>] [includespamtrash])|(ids <MessageIDEntity>)
+	[labelmatchpattern <RegularExpression>]
         [countsonly|positivecountsonly] [useronly]
         [headers all|<SMTPHeaderList>]
         [showlabels] [showbody] [showsize] [showsnippet]
@@ -307,6 +309,10 @@ By default, Gam displays all messages.
 * `((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+` - Criteria to select messages
 * `max_to_xxx` - Limit the number of messages that will be displayed
 * `includespamtrash` - Include messages in the Spam and Trash folders
+* `labelmatchpattern <RegularExpression>` - Only display messages with some label that matches `<RegularExpression>`
+  * `labelmatchpattern xyz` - Label must start with xyz
+  * `labelmatchpattern .*xyz.*` - Label must contain xyz
+  * `labelmatchpattern .*xyz` - Label must end with xyz
 
 By default, Gam fetches only `max_to_process` matching messages from Google and then displays them.
 To see how many messages actually match, specify `notquick` and all matching messages will be fetched; only `max_to_process` of them will be displayed.
