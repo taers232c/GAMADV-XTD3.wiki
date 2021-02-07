@@ -1,5 +1,5 @@
 # Collections of ChromeOS Devices
-- [Python Regular Expressions](Python-Regular-Expressions)
+- [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Definitions](#definitions)
 - [CrOS Type Entity](#cros-type-entity)
   - [All ChromeOS devices](#all-chromeos-devices)

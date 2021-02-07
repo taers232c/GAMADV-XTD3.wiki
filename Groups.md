@@ -1,7 +1,7 @@
 # Groups
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
-- [Python Regular Expressions](Python-Regular-Expressions)
+- [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Cloud Identity Groups](#cloud-identity-groups)
 - [Security Groups](#security-groups)
 - [Transition to new Group Settings](#transition-to-new-Group-settings)

@@ -1,7 +1,7 @@
 # Domain Shared Contacts - Global Address List
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
-- [Python Regular Expressions](Python-Regular-Expressions)
+- [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Definitions](#definitions)
 - [Create domain shared contacts](#create-domain-shared-contacts)
 - [Select domain shared contacts](#select-domain-shared-contacts)

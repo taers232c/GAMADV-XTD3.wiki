@@ -2,7 +2,7 @@
 - [Introduction](#introduction)
 - [Version 5 Update](#version-5-update)
 - [API documentation](#api-documentation)
-- [Python Regular Expressions](Python-Regular-Expressions)
+- [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Definitions](#definitions)
 - [Notes](#notes)
 - [Manage Projects](#manage-projects)

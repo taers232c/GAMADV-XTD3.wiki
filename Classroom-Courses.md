@@ -1,6 +1,6 @@
 # Classroom - Courses
 - [API documentation](#api-documentation)
-- [Python Regular Expressions](Python-Regular-Expressions)
+- [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Definitions](#definitions)
 - [Special quoting for course aliases and topics](#special-quoting-for-course-aliases-and-topics)
 - [Updating course owner](#updating-course-owner)

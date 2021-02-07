@@ -1,9 +1,9 @@
 # Cloud Identity Groups
 - [API documentation](#api-documentation)
+- [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Query documentation](#query-documentation)
 - [Cloud Identity Group Documentation](#cloud-identity-group-documentation)
 - [Security Group Documentation](#security-group-documentation)
-- [Python Regular Expressions](Python-Regular-Expressions)
 - [Notes](#Notes)
 - [Definitions](#definitions)
 - [Manage groups](#manage-groups)

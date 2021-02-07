@@ -1,7 +1,7 @@
 # Aliases
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
-- [Python Regular Expressions](Python-Regular-Expressions)
+- [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Definitions](#definitions)
 - [Manage aliases](#manage-aliases)
 - [Delete all of a user's aliases](#delete-all-of-a-users-aliases)

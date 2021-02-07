@@ -1,7 +1,7 @@
 # User Contacts
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
-- [Python Regular Expressions](Python-Regular-Expressions)
+- [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Special quoting for contact groups](#special-quoting-for-contact-groups)

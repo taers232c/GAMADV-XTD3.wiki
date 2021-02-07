@@ -1,6 +1,6 @@
 # Users - Gmail - Labels
 - [API documentation](#api-documentation)
-- [Python Regular Expressions](Python-Regular-Expressions)
+- [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Add a label](#add-a-label)

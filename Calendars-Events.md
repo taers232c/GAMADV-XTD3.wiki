@@ -1,7 +1,7 @@
 # Calendars - Events
 - [Notes](#Notes)
 - [API documentation](#api-documentation)
-- [Python Regular Expressions](Python-Regular-Expressions)
+- [Python Regular Expressions](Python-Regular-Expressions) Search function
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Recurrence rules](#recurrence-rules)

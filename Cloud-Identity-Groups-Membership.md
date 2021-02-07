@@ -3,7 +3,7 @@
 - [Query documentation](#query-documentation)
 - [Cloud Identity Group Documentation](#cloud-identity-group-documentation)
 - [Security Group Documentation](#security-group-documentation)
-- [Python Regular Expressions](Python-Regular-Expressions)
+- [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Definitions](#definitions)
 - [Notes](#Notes)
 - [Collections of Users](#collections-of-users)

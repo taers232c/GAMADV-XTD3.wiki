@@ -1,6 +1,6 @@
 # Groups - Membership
 - [API documentation](#api-documentation)
-- [Python Regular Expressions](Python-Regular-Expressions)
+- [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Definitions](#definitions)
 - [Collections of Users](#collections-of-users)
 - [Add members to a group](#add-members-to-a-group)
