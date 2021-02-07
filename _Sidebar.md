@@ -22,6 +22,7 @@ Notes and Information
 * [Drive REST API v3](Drive-REST-API-v3)
 * [BNF Syntax](BNF-Syntax)
 * [GAM Return Codes](GAM-Return-Codes)
+- [Python Regular Expressions](Python-Regular-Expressions)
 * [Rclone](Rclone)
 
 Definitions
