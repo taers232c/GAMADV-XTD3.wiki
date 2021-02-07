@@ -1,5 +1,5 @@
 # CSV Output Filtering
-- [Python Regular Expressions](Python-Regular-Expressions)
+- [Python Regular Expressions](Python-Regular-Expressions) Search function
 - [Definitions](#definitions)
 - [Quoting rules](#quoting-rules)
 - [Column header filtering](#column-header-filtering)
