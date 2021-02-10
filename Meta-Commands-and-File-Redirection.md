@@ -12,10 +12,10 @@ Meta commands are used to configure GAM operation. File redirection is used to i
 
 The meta commands and file redirection must come before all other arguments and in this order,  ... indicates that additional GAM arguments may appear.
 ```
-gam [<Select>] [<SelectFilter>] [<Config>] [<Redirect>] ...
+gam [<Select>] [showsections] [<SelectOutputFilter>|<SelectInputFilter>] [<Config>] [<Redirect>] ...
 ```
 
-### Meta Commands
+## Meta Commands
 
 ### Select a section from gam.cfg and process a GAM command using values from that section.
 ```
@@ -28,12 +28,20 @@ gam [<Select>] [<SelectFilter>] [<Config>] [<Redirect>] ...
   - Print the variable values for the selected section
   - Values are determined in this order: Selected section, DEFAULT section, Program default
 
-### Select a filter section from gam.cfg and process a GAM command using values from that section
-The only `<VariableName>`s recognized in this `<Section>` are: `csv_output_header_filter`, `csv_output_header_drop_filter` and `csv_output_row_filter`
-```.
-<SelectFilter> ::=
-        selectfilter <Section>
+### Display all of the sections in gam.cfg and mark the currently selected section with a *.
+showsections
+
+### Select an output filter section from gam.cfg and process a GAM command using values from that section
+The only `<VariableName>`s recognized in this `<Section>` are: `csv_output_header_filter`, `csv_output_header_drop_filter` and `csv_output_row_filter`.
 ```
+<SelectOutputFilter> ::=
+        selectfilter|selectoutputfilter <Section>
+```
+## Select an input filter section from gam.cfg and process a GAM command using values from that section
+The only <VariableName>s recognized in this <Section> are: csv_input_row_filter and csv_input_row_drop_filter.
+<SelectInputFilter> ::=
+        selectinputfilter <Section>
+
 ### Set variables in gam.cfg.
 
 ```

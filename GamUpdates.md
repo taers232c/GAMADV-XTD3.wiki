@@ -7,6 +7,20 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.31.21
+
+Added meta-command `showsections` that displays all of the sections in gam.cfg and marks the currently selected section with a *.
+```
+gam showsections
+$ gam showsections
+Config File: /Users/admin/GamConfig/gam.cfg
+  DEFAULT
+  Client1
+  Client2
+  Client3 *
+  Client4
+```
+
 ### 5.31.20
 
 Added option `labelmatchpattern <RegularExpression>` to `gam <UserTypeEntity> print|show messages|threads`
