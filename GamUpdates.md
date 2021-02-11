@@ -10,7 +10,8 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 ### 5.31.22
 
 Updated `gam <UserTypeEntity> get document|drivefile <DriveFileEntity>` to add `*|~` to the list
-of characters in Google Drive file names that are changed to `_`. The copmplete list is now `\/:*|~`.
+of characters in Google Drive file names that are changed to `_`; the copmplete list is now `\/:*|~`.
+This is to prevent local file system errors.
 
 ### 5.31.21
 
