@@ -28,7 +28,7 @@
 <SiteEntity> ::=
         <SiteList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 
-<SiteACLRole> ::= editor|invite|owner|reader|writer
+<SiteACLRole> ::= editor|owner|reader|writer
 <SiteACLRoleList> ::= "<SiteACLRole>(,<SiteACLRole>)*"
 
 <SiteAttribute> ::=
