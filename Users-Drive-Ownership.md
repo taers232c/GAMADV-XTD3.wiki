@@ -87,7 +87,7 @@ These options handle special cases where you want to restrict access to the clai
 * `writerscantshare [<Boolean>]` - Prevent writers from sharing the document with other users.
 
 Specify role for original owner.
-* `keepuser` - Original owner retains the role of writer
+* `keepuser` - Original owner retains the role of writer; this is the default
 * `retainrole reader|commenter|writer|editor` - Original owner retains the specified role
 * `retainrole none` - Orginal owner retains no role
 
