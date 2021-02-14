@@ -13,6 +13,7 @@
   - [Update existing file with a new sheet](#update-existing-file-with-a-new-sheet)
   - [Add a new sheet to an existing file](#add-a-new-sheet-to-an-existing-file)
   - [Update an existing sheet within an existing file](#update-an-existing-sheet-within-an-existing-file)
+  - [Handle CSV files with no data rows](#handle-csv-files-with-no-data-rows)
 - [Redirect CSV](#redirect-csv)
 - [Limited Service Account Access](#limited-service-account-access)
 - [No Service Account Access](#no-service-account-access)
@@ -155,6 +156,9 @@ todrive_timezone
         The Spreadsheet settings Timezone value.
         See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
         Default: ''
+todrive_upload_nodata
+        Enable/disable uploading CSV files with no data rows
+        Default: True
 todrive_user
         Email address of user to receive CSV files when todrive is specified
         Default: '' which becomes admin user in oauth2.txt
@@ -186,6 +190,7 @@ direct the uploaded file to a particular user and location and add a timestamp t
         (tdtitle <String>)|
         (tdcellwrap clip|overflow|wrap)|
         (tdupdatesheet [<Boolean>])|
+        (tduploadnodata [<Boolean>])|
         (tduser <EmailAddress>)
 ```
 
@@ -242,7 +247,8 @@ If `tdfileid <DriveFileID>` is not specified, a new file is created.
 * `tdcopysheet (id:<Number>|<String>` -  An existing sheet will be updated with the contents of `tdsheet (id:<Number>)|<String>)` after that sheet is updated.
 * `tdclearfilter [<Boolean>]` - Should the spreadsheet basic filter be cleared; if not specified, the `todrive_clearfilter` value from gam.cfg is used, that value defaults to False. When False, the current/default behavior, the data suppressed by an existing filter is not replaced by the uploaded data. This might be desirable if you wanted to compare the previous and current data, but in general you probably want a value of True so that the uploaded data completely replaces the existing data.
 
-
+## Handle CSV files with no data rows
+* `tduploadnodata` - Enable/disable uploading CSV files with no data rows; if not specified, the `todrive_upload_nodata` value from gam.cfg is used; that value defaults to true
 
 ## Redirect CSV
 You can specify `todrive` options in conjunction with `redirect csv`.
