@@ -161,7 +161,7 @@ todrive_upload_nodata
         Default: True
 todrive_user
         Email address of user to receive CSV files when todrive is specified
-        Default: '' which becomes admin user in oauth2.txt
+        Default: '' which becomes admin user in admin_email or address from oauth2.txt
 ```
 
 ## Command line options

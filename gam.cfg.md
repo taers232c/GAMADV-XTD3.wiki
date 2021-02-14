@@ -229,9 +229,9 @@ email_batch_size
         Range: 1 - 100
 enable_dasa
         Enable/disable Delegated Admin Service Account API Access
-	Will be used in the future to make all GAMADV-XTD3 API access via a service account
+        Will be used in the future to make all GAMADV-XTD3 API access via a service account
         This is for non-production testing only!
-	admin_email, customer_id and domain must be set when enable_dasa is True,
+        admin_email, customer_id and domain must be set when enable_dasa is True,
         customer_id may not be set to my_customer
         Signal file: OldGamPath/enabledasa.txt
 event_max_results
@@ -308,7 +308,7 @@ oauth2service_json
         Default: GamConfigDir/oauth2service.json
         Environment variable: OAUTHSERVICEFILE
 quick_info_user
-	Enable/disable display of information requiring additional API calls with "gam info user"
+        Enable/disable display of information requiring additional API calls with "gam info user"
         Default: False
 section
         Default section of gam.cfg.
@@ -352,11 +352,14 @@ timezone
 tls_max_version
         Allowed values: '', tlsv1, tlsv1_0, tlsv1.0, tlsv1_1, tlsv1.1, tlsv1_2, tlsv1.2, tlsv1_3, tlsv1.3
         The maximum TLS version to use in https connections
-	Default: ''
+        Default: ''
 tls_min_version
         Allowed values: '', tlsv1, tlsv1_0, tlsv1.0, tlsv1_1, tlsv1.1, tlsv1_2, tlsv1.2, tlsv1_3, tlsv1.3
         The minimum TLS version to use in https connections
-	Default: ''
+        Default: ''
+todrive_clearfilter
+        Enable/disable clearing the spreadsheet basic filter when uploading data to an existing sheet in an existing file.
+        Default: False
 todrive_clientaccess
         Enable/disable use of client access rather than service account access when uploading files with todrive
         Default: False
@@ -368,7 +371,7 @@ todrive_localcopy
         Default: False
 todrive_locale
         The Spreadsheet settings Locale value.
-	Default: ''
+        Default: ''
 todrive_nobrowser
         Enable/disable opening a browser when todrive is specified
         Default: False
@@ -390,10 +393,18 @@ todrive_sheet_timeformat
 todrive_timestamp
         Enable/disable adding a timestamp to the title of CSV files when todrive is specified
         Default: False
+todrive_timeformat
+        Format of the timestamp added to the title of CSV files
+        See: https://docs.python.org/3/library/datetime.html#strftime-strptime-behavior
+        Default: '' which selects an ISO format timestamp
+        Example: %Y-%m-%dT%H:%M:%S will display as 2020-07-06T17:48:54
 todrive_timezone
         The Spreadsheet settings Timezone value.
         See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-	Default: ''
+        Default: ''
+todrive_upload_nodata
+        Enable/disable uploading CSV files with no data rows
+        Default: True
 todrive_user
         Email address of user to receive CSV files when todrive is specified
         Default: '' which becomes admin user in admin_email or address from oauth2.txt
@@ -494,6 +505,7 @@ Section: DEFAULT
   todrive_timeformat = ''
   todrive_timestamp = false
   todrive_timezone = ''
+  todrive_upload_nodata = true
   todrive_user = ''
   user_max_results = 500
   user_service_account_access_only = false
@@ -519,7 +531,7 @@ Edit `gam.cfg` on the other computer
     * drive_dir
 
 ## Multiple Customers and Domains
-There are three new arguments to GAM that should simplify how you use GAM with multiple clients/domains.
+There are four arguments to GAM that should simplify how you use GAM with multiple clients/domains.
 Each client/domain will have a section in gam.cfg that sets the values specific to it.
 The select argument specifies the section of gam.cfg to use for processing the rest of the GAM command;
 it's how you quickly switch from from one client to another.
@@ -535,6 +547,10 @@ select <Section> [save] [verify]
     verify
         Print the variable values for the current section
         Values are determined in this order: Current section, DEFAULT section, Program default
+```
+Display all of the sections in gam.cfg and mark the currently selected section with a *.
+```
+showsections
 ```
 The config argument is used to set selected variables in gam.cfg via the command line.
 ```
@@ -662,6 +678,7 @@ todrive_sheet_timeformat = ''
 todrive_sheet_timestamp = false
 todrive_timestamp = false
 todrive_timezone = ''
+todrive_upload_nodata = true
 todrive_user = ''
 user_max_results = 500
 user_service_account_access_only = false
