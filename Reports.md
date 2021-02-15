@@ -40,7 +40,7 @@
         useraccounts
 
 gam report <ActivityApplicationName> [todrive <ToDriveAttributes>*]
-        [(user all|<UserItem>)|(orgunit|org|ou <OrgUnitPath>)|(select <UserTypeEntity>)]
+        [(user all|<UserItem>)|(orgunit|org|ou <OrgUnitPath> [showorgunit])|(select <UserTypeEntity>)]
         [([start <Time>] [end <Time>])|(range <Time> <Time>)|
          yesterday|thismonth|(previousmonths <Integer>)]
         [filtertime.* <Time>] [filter|filters <String>]
@@ -54,6 +54,7 @@ Select the users for whom information is desired.
 * `user all` - All users, the default; there is one API call
 * `user <UserItem>` - An individual user; there is one API call
 * `orgunit|org|ou <OrgUnitPath>` - All users in the specified OU; there is one API call
+  * `showorgunit` - Add a column labelled `actor.orgUnitPath` to the output; an additional API call is made to get the email addresses of the users in `<OrgUnitPath>`
 * `select <UserTypeEntity>` - A selected collection of users, e.g., `select group staff@domain.com`; there is one API call per user
 
 Limit the time period.
@@ -220,13 +221,18 @@ date,gmail:num_emails_received,gmail:num_emails_sent
 Display user usage data over a date range.
 ```
 gam report usage user [todrive]
-	[<UserTypeItem>|(orgunit|org|ou <OrgUnitPath>)]
+        [(user all|<UserItem>)|(orgunit|org|ou <OrgUnitPath> [showorgunit])|(select <UserTypeEntity>)]
         [([start|startdate <Date>] [end|enddate <Date>])|(range <Date> <Date>)|
          thismonth|(previousmonths <Integer>)]
 	[skipdates <Date>[:<Date>](,<Date>[:<Date>])*] [skipdaysofweek <DayOfWeek>(,<DayOfWeek>)*]
 	[fields|parameters <String>]
 ```
-If neither `<UserTypeItem>` nor `orgunit|org|ou <OrgUnitPath>` is specified, the report is run for all users.
+Select the users for whom information is desired.
+* `user all` - All users, the default; there is one API call
+* `user <UserItem>` - An individual user; there is one API call
+* `orgunit|org|ou <OrgUnitPath>` - All users in the specified OU; there is one API call
+  * `showorgunit` - Add a column labelled `orgUnitPath` to the output; an additional API call is made to get the email addresses of the users in `<OrgUnitPath>`
+* `select <UserTypeEntity>` - A selected collection of users, e.g., `select group staff@domain.com`; there is one API call per user
 
 Limit the time period.
 * `start <Date>` - Default value is 30 days prior to `end <Date>`
@@ -248,7 +254,7 @@ User reports are generally available up to four days before the current date.
 <UserServiceNameList> ::= "<UserServiceName>(,<UserServiceName>)*"
 
 gam report users|user [todrive <ToDriveAttributes>*]
-        [(user all|<UserItem>)|(orgunit|org|ou <OrgUnitPath>)|(select <UserTypeEntity>)]
+        [(user all|<UserItem>)|(orgunit|org|ou <OrgUnitPath> [showorgunit])|(select <UserTypeEntity>)]
         [(date <Date>)|(range <Date> <Date>)|
          yesterday|thismonth|(previousmonths <Integer>)]
         [nodatechange|(fulldatarequired all|<UserServiceNameList>)]
@@ -261,6 +267,7 @@ Select the users for whom information is desired.
 * `user all` - All users, the default; there is one API call
 * `user <UserItem>` - An individual user; there is one API call
 * `orgunit|org|ou <OrgUnitPath>` - All users in the specified OU; there is one API call
+  * `showorgunit` - Add a column labelled `orgUnitPath` to the output; an additional API call is made to get the email addresses of the users in `<OrgUnitPath>`
 * `select <UserTypeEntity>` - A selected collection of users, e.g., `select group staff@domain.com`; there is one API call per user
 
 Specify the report date.

@@ -7,6 +7,17 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.31.25
+
+Added option `showorgunit` to the following `gam report` commands that causes a column labelled
+`orgUnitPath` to be added to the output. GAM makes an additional API call to get the email addresses
+of the users in `<OrgUnitPath>`.
+```
+gam report usage user orgunit|org|ou <OrgUnitPath> showorgunit ...
+gam report <ActivityApplicationName> orgunit|org|ou <OrgUnitPath> showorgunit ...
+gam report user orgunit|org|ou <OrgUnitPath> showorgunit ...
+```
+
 ### 5.31.24
 
 Added `todrive_upload_nodata [<Boolean>]` to `gam.cfg` and `tduploadnodata [<Boolean>]` to `<ToDriveAttribute>`.
