@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.31.27
+
+Upgraded to Python 3.9.2.
+
 ### 5.31.26
 
 Upgraded to OpenSSL 1.1.1j.
