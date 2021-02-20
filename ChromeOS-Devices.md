@@ -419,11 +419,11 @@ gam print cros query "sync:#querytime1#..#querytime2#" querytime1 -45d querytime
 
 ```
 gam print crosactivity [todrive <ToDriveAttribute>*]
-        [(query <QueryCrOS>)|(queries <QueryCrOSList>)] [limittoou <OrgUnitItem>]
-        (querytime<String> <Time>)*
+        [(query <QueryCrOS>)|(queries <QueryCrOSList>)|(select <CrOSTypeEntity>)] [limittoou <OrgUnitItem>]
+        [querytime.* <Time>] [start <Date>] [end <Date>]
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
-        [recentusers] [timeranges] [both] [devicefiles] [all]
-        [listlimit <Number>] [start <Date>] [end <Date>] [timerangeorder ascending|descending]
+        [recentusers] [timeranges] [both] [devicefiles] [all] [oneuserperrow]
+        [listlimit <Number>] [timerangeorder ascending|descending]
         [delimiter <Character>] [formatjson [quotechar <Character>]]
 ```
 
@@ -447,21 +447,24 @@ querytime1year -1y query "sync:..#querytime1year#"
 
 ```
 gam print crosactivity [todrive <ToDriveAttribute>*] select <CroSTypeEntity>
+        [start <Date>] [end <Date>]
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
-        [recentusers] [timeranges] [both] [devicefiles] [all]
-        [listlimit <Number>] [start <Date>] [end <Date>] [timerangeorder ascending|descending]
+        [recentusers] [timeranges] [both] [devicefiles] [all] [oneuserperrow]
+        [listlimit <Number>] [timerangeorder ascending|descending]
         [delimiter <Character>] [formatjson [quotechar <Character>]]
 
 gam <CrOSTypeEntity> print crosactivity [todrive <ToDriveAttribute>*]
+        [start <Date>] [end <Date>]
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
-        [recentusers] [timeranges] [both] [devicefiles] [all]
-        [listlimit <Number>] [start <Date>] [end <Date>] [timerangeorder ascending|descending]
+        [recentusers] [timeranges] [both] [devicefiles] [all] [oneuserperrow]
+        [listlimit <Number>] [timerangeorder ascending|descending]
         [delimiter <Character>] [formatjson [quotechar <Character>]]
 ```
 
 - The basic column headers are: deviceId,annotatedAssetId,annotatedLocation,serialNumber,orgUnitPath.
 - `recentusers` - All of the recent users email addresses, separated by the delimiter `<Character>`, with header recentUsers.email, are output with the basic headers.
-- The delimiter defaults to `gam.cfg/csv_output_field_delimiter`.
+  - The delimiter defaults to `gam.cfg/csv_output_field_delimiter`.
+  - If `oneuserperrow` is specified, each recent user is output on a separate row with header recentUsers.email and the basic headers.
 - `timeranges` - For each time range entry, activeTimeRanges.date, activeTimeRanges.duration and activeTimeRanges.minutes are output on a separate row with the basic headers.
 - `devicefiles` - For each device file, the columns deviceFiles.type and deviceFiles.createTime are output on a separate row with the basic headers.
 
