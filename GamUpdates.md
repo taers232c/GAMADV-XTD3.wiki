@@ -7,6 +7,18 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.33.00
+
+Eliminated automatic checking for a new GAM version, `no_update_check` in `gam.cfg` is now ignored.
+Previously, when `no_update_check` was `false`, a file was opened and read on every execution of GAM.
+You can check for a new version with `gam version check`.
+
+A new GAM executable (gamadv-xtd3-5.xy.wz-macos-x86_64.tar) that should run on all versions of Mac OS from 10.10 on is now being built.
+For now, the version specific executables will still be built. You can download the new executable with:
+```
+bash <(curl -s -S -L https://git.io/fhZWP) -l -b allmacos
+```
+
 ### 5.31.28
 
 Added option `oneuserperrow` to `gam print crosactivity recentusers` to make the output of the recent users
