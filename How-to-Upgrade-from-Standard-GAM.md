@@ -123,7 +123,7 @@ Section: DEFAULT
   never_time = Never
   no_browser = false
   no_cache = false
-  no_update_check = false
+  no_update_check = true
   no_verify_ssl = false
   num_tbatch_threads = 2
   num_threads = 5
@@ -253,7 +253,7 @@ You will be given instructions on how to get the authorization on another comput
 admin@server:/Users/admin/bin/gamadv-xtd3$ rm -f /Users/admin/GAMConfig/oauth2.txt
 admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam version
 WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/GAMConfig/oauth2.txt, Not Found
-GAM 5.31.24 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAM 5.33.00 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.9.1 64-bit final
 google-api-python-client 1.9.3
@@ -415,7 +415,6 @@ admin@server:/Users/admin/bin/gamadv-xtd3$
 * `customer_id` - Having this data keeps Gam from having to make extra API calls
 * `domain` - This allows you to omit the domain portion of email addresses
 * `timezone local` - Gam will convert all UTC times to your local timezone
-* `no_update_check true` - Gam will not make automatic version update checks
 ```
 admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam info domain
 Customer ID: C01234567
@@ -425,7 +424,7 @@ Primary Domain Verified: True
 Default Language: en
 ...
 
-admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam config customer_id C01234567 domain domain.com timezone local no_update_check true save verify
+admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam config customer_id C01234567 domain domain.com timezone local save verify
 Config File: /Users/admin/GAMConfig/gam.cfg, Saved
 Section: DEFAULT
   activity_max_results = 100
@@ -631,7 +630,7 @@ Section: DEFAULT
   never_time = Never
   no_browser = false
   no_cache = false
-  no_update_check = false
+  no_update_check = true
   no_verify_ssl = false
   num_tbatch_threads = 2
   num_threads = 5
@@ -797,7 +796,7 @@ back to your Command Prompt/PowerShell window.
 C:\GAMADV-XTD3>del C:\GAMConfig\oauth2.txt
 C:\GAMADV-XTD3>gam version
 WARNING: Config File: C:\GAMConfig\gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: C:\GAMConfig\oauth2.txt, Not Found
-GAM 5.31.24 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAM 5.33.00 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.9.1 64-bit final
 google-api-python-client 1.9.3
@@ -958,7 +957,6 @@ C:\GAMADV-XTD3>
 * `customer_id` - Having this data keeps Gam from having to make extra API calls
 * `domain` - This allows you to omit the domain portion of email addresses
 * `timezone local` - Gam will convert all UTC times to your local timezone
-* `no_update_check true` - Gam will not make automatic version update checks
 ```
 C:\GAMADV-XTD3>gam info domain
 Customer ID: C01234567
@@ -968,7 +966,7 @@ Primary Domain Verified: True
 Default Language: en
 ...
 
-C:\GAMADV-XTD3>gam config customer_id C01234567 domain domain.com timezone local no_update_check true save verify
+C:\GAMADV-XTD3>gam config customer_id C01234567 domain domain.com timezone local save verify
 Config File: C:\GAMConfig\gam.cfg, Saved
 Section: DEFAULT
   activity_max_results = 100

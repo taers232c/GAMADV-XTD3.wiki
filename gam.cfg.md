@@ -285,9 +285,6 @@ no_browser
 no_cache
         Disable GAM API caching
         Signal file: OldGamPath/nocache.txt
-no_update_check
-        Disable GAM update check
-        Signal file: OldGamPath/noupdatecheck.txt
 no_verify_ssl
         Disable SSL certificate validation
 num_tbatch_threads
