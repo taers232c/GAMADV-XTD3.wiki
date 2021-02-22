@@ -1,6 +1,7 @@
 # Users
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
+- [Quoting rules](#quoting-rules)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
@@ -36,6 +37,24 @@
 
 ## Query documentation
 * https://developers.google.com/admin-sdk/directory/v1/guides/search-users
+
+## Quoting rules
+Items in a list can be separated by commas or spaces; if an item itself contains a comma, a space or a single quote, special quoting must be used.
+Typically, you will enclose the entire list in double quotes and quote each item in the list as detailed below.
+
+- Items, separated by commas, without spaces, commas or single quotes in the items themselves
+   * ```"item,item,item"```
+- Items, separated by spaces, without spaces, commas or single quotes in the items themselves
+   * ```"item item item"```
+- Items, separated by commas, with spaces, commas or single quotes in the items themselves
+   * ```"'it em','it,em',\"it'em\""```
+- Items, separated by spaces, with spaces, commas or single quotes in the items themselves
+   * ```"'it em' 'it,em' \"it'em\""```
+
+For example, a list of queries for Org Units where the Org Unit names contain spaces:
+```
+queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Lower School'\""
+```
 
 ## Definitions
 * [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
