@@ -66,7 +66,6 @@ Client Access
 * [Domains](Domains)
 * [Domains - Verification](Domains-Verification)
 * [Domain Shared Contacts - Global Address List](Contacts-GAL)
-* [Email Auditing](Email-Auditing)
 * [Find File Owner](Find-File-Owner)
 * [Groups](Groups)
 * [Groups - Membership](Groups-Membership)

@@ -7,6 +7,17 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.34.00
+
+Eliminated all `gam audit` commands that used the Email Audit API; use `vault` commands as replacements.
+
+The Mac OS version specific builds (gamadv-xtd3-5.xy.wz-macos-10.vv-x86_64.tar) have been eliminated;
+the all version build (gamadv-xtd3-5.xy.wz-macos-x86_64.tar) is now the only Mac OS build.
+You can download the new executable with (the -b allmacos option is no longer required):
+```
+bash <(curl -s -S -L https://git.io/fhZWP) -l
+```
+
 ### 5.33.00
 
 Eliminated automatic checking for a new GAM version, `no_update_check` in `gam.cfg` is now ignored.
