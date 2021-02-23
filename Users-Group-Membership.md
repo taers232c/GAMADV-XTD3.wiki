@@ -6,6 +6,11 @@
 - [Update users group roles and delivery settings](#update-users-group-roles-and-delivery-settings)
 - [Synchronize users group membership](#synchronize-users-group-membership)
 - [Display users group membership](#display-users-group-membership)
+  - [Display group details as an indented list](#display-group-details-as-an-indented-list)
+  - [Display group details in CSV format](#display-group-details-in-csv-format)
+  - [Display group counts as an indented list](#display-group-counts-as-an-indented-list)
+  - [Display group counts in CSV format](#display-group-counts-in-csv-format)
+  - [Display group addresses in CSV format](#display-group-addresses-in-csv-format)
 
 ## Definitions
 ```
@@ -311,13 +316,6 @@ There is one row per group to which a user belongs showing role, status and deli
 gam <UserTypeEntity> show groups [roles <GroupRoleList>] [domain <DomainName>]
 ```
 
-### Display group counts as an indented list
-There is one row per user displaying the number of groups, by role, to which a user belongs.
-```
-gam <UserTypeEntity> show groups [roles <GroupRoleList>] [domain <DomainName>]
-```
-If `countsonly` is specified, GAM displays the number of groups, by role, to which a user belongs rather than listing the group details.
-
 ### Display group details in CSV format
 There is one row per user/group combination displaying role, status and delivery information.
 ```
@@ -327,6 +325,13 @@ gam <UserTypeEntity> print groups [roles <GroupRoleList>] [domain <DomainName>]
 By default, all groups to which a member belongs are displayed, these options allow selection of subsets of groups:
 * `roles <GroupRoleList>` - Limit display to those groups for which the user has a specific role
 * `domain <DomainName>` - Limit display to groups in the domain `<DomainName>`
+
+### Display group counts as an indented list
+There is one row per user displaying the number of groups, by role, to which a user belongs.
+```
+gam <UserTypeEntity> show groups [roles <GroupRoleList>] [domain <DomainName>]
+        countsonly
+```
 
 ### Display group counts in CSV format
 There is one row per user displaying the number of groups, by role, to which a user belongs.
