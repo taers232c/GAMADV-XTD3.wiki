@@ -12,7 +12,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 Fixed bug introduced in 5.33.00 where `gam version checkrc` incorrectly set the return code to 1
 even when you have the current version of GAM.
 
-Added new Google Workspace for Edutation products and SKUs.
+Added new Google Workspace for Education products and SKUs.
 
 ### 5.34.00
 
