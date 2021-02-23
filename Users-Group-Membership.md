@@ -185,7 +185,9 @@ $ gam user uid:107706166545652211383 delete groups
 User: 107706166545652211383, Delete from 2 Groups
   Group: testexternal@domain.com, Member: 107706166545652211383, Deleted (1/2)
   Group: testgroup@domain.com, Member: 107706166545652211383, Deleted (2/2)
-```## Update users group roles and delivery settings
+```
+
+## Update users group roles and delivery settings
 For each user in `<UserTypeEntity>` update their current group role and delivery settings.
 ```
 gam <UserTypeEntity> update groups ([<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)+
