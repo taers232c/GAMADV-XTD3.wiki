@@ -85,7 +85,6 @@
         101037 |
         Google-Apps |
         Google-Chrome-Device-Management |
-        Google-Coordinate |
         Google-Drive-storage |
         Google-Vault
 <ProductIDList> ::= "(<ProductID>|SKUID>)(,<ProductID>|SKUID>)*"

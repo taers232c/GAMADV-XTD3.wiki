@@ -30,33 +30,48 @@
         (zipcode|postal|postalcode <String>)|
         (country|countrycode <String>)
 <SKUID> ::=
-        cloudidentity|identity|1010010001|
-        cloudidentitypremium|identitypremium|1010050001|
-        free|standard|Google-Apps|
-        gafb|gafw|basic|gsuitebasic|Google-Apps-For-Business|
-        gafg|gsuitegovernment|gsuitegov|Google-Apps-For-Government|
-        gams|postini|gsuitegams|gsuitepostini|gsuitemessagesecurity|Google-Apps-For-Postini|
-        gal|gsl|lite|gsuitelite|Google-Apps-Lite|
-        gau|gsb|unlimited|gsuitebusiness|Google-Apps-Unlimited|
-        gae|gse|enterprise|gsuiteenterprise|1010020020|
-        gsefe|e4e|gsuiteenterpriseeducation|1010310002|
-        gsefes|e4es|gsuiteenterpriseeducationstudent|1010310003|
-        gsbau|businessarchived|gsuitebusinessarchived|
-	gseau|enterprisearchived|gsuiteenterprisearchived|
-        chrome|cdm|googlechromedevicemanagement|Google-Chrome-Device-Management|
-        coordinate|googlecoordinate|Google-Coordinate|
-        gsuiteessentials|essentials|d4e|driveenterprise|drive4enterprise|
-        drive20gb|20gb|googledrivestorage20gb|Google-Drive-storage-20GB|
-        drive50gb|50gb|googledrivestorage50gb|Google-Drive-storage-50GB|
-        drive200gb|200gb|googledrivestorage200gb|Google-Drive-storage-200GB|
-        drive400gb|400gb|googledrivestorage400gb|Google-Drive-storage-400GB|
-        drive1tb|1tb|googledrivestorage1tb|Google-Drive-storage-1TB|
-        drive2tb|2tb|googledrivestorage2tb|Google-Drive-storage-2TB|
-        drive4tb|4tb|googledrivestorage4tb|Google-Drive-storage-4TB|
-        drive8tb|8tb|googledrivestorage8tb|Google-Drive-storage-8TB|
-        drive16tb|16tb|googledrivestorage16tb|Google-Drive-storage-16TB|
-        vault|googlevault|Google-Vault|
-        vfe|googlevaultformeremployee|Google-Vault-Former-Employee
+        nv:<String>:<String> |
+        20gb | drive20gb | googledrivestorage20gb | Google-Drive-storage-20GB |
+        50gb | drive50gb | googledrivestorage50gb | Google-Drive-storage-50GB |
+        200gb | drive200gb | googledrivestorage200gb | Google-Drive-storage-200GB |
+        400gb | drive400gb | googledrivestorage400gb | Google-Drive-storage-400GB |
+        1tb | drive1tb | googledrivestorage1tb | Google-Drive-storage-1TB |
+        2tb | drive2tb | googledrivestorage2tb | Google-Drive-storage-2TB |
+        4tb | drive4tb | googledrivestorage4tb | Google-Drive-storage-4TB |
+        8tb | drive8tb | googledrivestorage8tb | Google-Drive-storage-8TB |
+        16tb | drive16tb | googledrivestorage16tb | Google-Drive-storage-16TB |
+        cdm | chrome | googlechromedevicemanagement | Google-Chrome-Device-Management |
+        cloudidentity | identity | 1010010001 |
+        cloudidentitypremium | identitypremium | 1010050001 |
+        gsuitebasic | gafb | gafw | basic | Google-Apps-For-Business |
+        gsuitebusiness | gau | gsb | unlimited | Google-Apps-Unlimited |
+        gsuitebusinessarchived | gsbau | businessarchived | 1010340002 |
+        gsuiteenterprisearchived | gseau | enterprisearchived | 1010340001 |
+        gsuiteenterpriseeducation | gsefe | e4e | 1010310002 |
+        gsuiteenterpriseeducationstudent | gsefes | e4es | 1010310003 |
+        gsuitegov | gafg | gsuitegovernment | Google-Apps-For-Government |
+        gsuitelite | gal | gsl | lite | Google-Apps-Lite |
+        gwep | workspaceeducationplus | 1010310008 |
+        gwepstaff | workspaceeducationplusstaff | 1010310009 |
+        gwepstudent | workspaceeducationplusstudent | 1010310010 |
+        gwes | workspaceeducationstandard | 1010310005 |
+        gwesstaff | workspaceeducationstandardstaff | 1010310006 |
+        gwesstudent | workspaceeducationstandardstudent | 1010310007 |
+        gwetlu | workspaceeducationupgrade | 1010370001 |
+        postini | gams | gsuitegams | gsuitepostini | gsuitemessagesecurity | Google-Apps-For-Postini |
+        standard | free | Google-Apps |
+        vault | googlevault | Google-Vault |
+        vfe | googlevaultformeremployee | Google-Vault-Former-Employee |
+        voicepremier | gvpremier | googlevoicepremier | 1010330002 |
+        voicestandard | gvstandard | googlevoicestandard | 1010330004 |
+        voicestarter | gvstarter | googlevoicestarter | 1010330003 |
+        wsbizplus | workspacebusinessplus | 1010020025 |
+        wsbizstan | workspacebusinessstandard | 1010020028 |
+        wsbizstart | workspacebusinessstarter | 1010020027 |
+        wsentess | workspaceenterpriseessentials | 1010060003 |
+        wsentplus | workspaceenterpriseplus | gae | gse | enterprise | gsuiteenterprise | 1010020020 |
+        wsentstan | workspaceenterprisestandard | 1010020026 |
+        wsess | workspaceesentials | gsuiteessentials | essentials | d4e | driveenterprise | drive4enterprise | 1010060001
 ```
 ## Manage Resold Customers
 ```
