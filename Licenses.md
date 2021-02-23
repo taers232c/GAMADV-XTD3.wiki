@@ -21,7 +21,8 @@
 | Cloud Identity Free | 101001 |
 | Cloud Identity Premium | 101005 |
 | G Suite Archived | 101034 |
-| G Suite Enterprise for Education | 101031 |
+| Google Workspace for Education | 101031 |
+| Google Workspace for Education | 101037 |
 | Google Chrome Device Management | Google-Chrome-Device-Management |
 | Google Drive Storage | Google-Drive-storage |
 | Google Vault |Google-Vault |
@@ -36,8 +37,6 @@
 | G Suite Business Archived | 1010340002 | gsuitebusinessarchived |
 | G Suite Business | Google-Apps-Unlimited | gsuitebusiness |
 | G Suite Enterprise Plus Archived | 1010340001 | gsuiteenterprisearchived |
-| G Suite Enterprise for Education | 1010310002 | gsuiteenterpriseeducation |
-| G Suite Enterprise for Education (Student) | 1010310003 | gsuiteenterpriseeducationstudent |
 | G Suite Free/Standard | Google-Apps | standard |
 | G Suite Government | Google-Apps-For-Government | gsuitegov |
 | G Suite Lite | Google-Apps-Lite | gsuitelite |
@@ -64,6 +63,15 @@
 | Google Workspace Enterprise Plus | 1010020020 | wsentplus |
 | Google Workspace Enterprise Standard | 1010020026 | wsentstan |
 | Google Workspace Essentials | 1010060001 | wsess |
+| Google Workspace for Education Plus - Legacy | 1010310002 | gsuiteenterpriseeducation |
+| Google Workspace for Education Plus - Legacy (Student) | 1010310003 | gsuiteenterpriseeducationstudent |
+| Google Workspace for Education Plus | 1010310008 | gwep |
+| Google Workspace for Education Plus (Staff) | 1010310009 | gwepstaff |
+| Google Workspace for Education Plus (Extra Student) | 1010310010 | gwepstudent |
+| Google Workspace for Education Standard | 1010310005 | gwes |
+| Google Workspace for Education Standard (Staff) | 1010310006 | gwesstaff |
+| Google Workspace for Education Standard (Extra Student) | 1010310007 | gwesstudent |
+| Google Workspace for Edutation: Teaching and Learning Upgrde | 1010370001 | gwetlu |
 
 ## Definitions
 ```
@@ -74,6 +82,7 @@
         101031 |
         101033 |
         101034 |
+        101037 |
         Google-Apps |
         Google-Chrome-Device-Management |
         Google-Coordinate |
@@ -103,6 +112,13 @@
         gsuiteenterpriseeducationstudent | gsefes | e4es | 1010310003 |
         gsuitegov | gafg | gsuitegovernment | Google-Apps-For-Government |
         gsuitelite | gal | gsl | lite | Google-Apps-Lite |
+        gwep | workspaceeducationplus | 1010310008 |
+        gwepstaff | workspaceeducationplusstaff | 1010310009 |
+        gwepstudent | workspaceeducationplusstudent | 1010310010 |
+        gwes | workspaceeducationstandard | 1010310005 |
+        gwesstaff | workspaceeducationstandardstaff | 1010310006 |
+        gwesstudent | workspaceeducationstandardstudent | 1010310007 |
+        gwetlu | workspaceeducationupgrade | 1010370001 |
         postini | gams | gsuitegams | gsuitepostini | gsuitemessagesecurity | Google-Apps-For-Postini |
         standard | free | Google-Apps |
         vault | googlevault | Google-Vault |
