@@ -3,6 +3,7 @@
 - [Collections of Users](Collections-of-Users)
 - [Add users to groups](#add-users-to-groups)
 - [Delete users from groups](#delete-users-from-groups)
+- [Delete external user from groups](#delete-external-user-from-groups)
 - [Update users group roles and delivery settings](#update-users-group-roles-and-delivery-settings)
 - [Synchronize users group membership](#synchronize-users-group-membership)
 - [Display users group membership](#display-users-group-membership)
@@ -146,7 +147,45 @@ User: testuser3@domain.com, Delete from 2 Groups (3/3)
 $ gam csvkmd users UserGroupRole.csv keyfield User print groups
 User,Group,Role,Status,Delivery
 ```
-## Update users group roles and delivery settings
+## Delete external user from groups
+There is a user from outside of your domain that you would like to delete from all groups.
+```
+$ gam user user@external.com delete groups
+User: user@external.com, Delete from 0 Groups
+```
+
+There is a Goggle issue that causes this to fail for a few external addresses.
+To solve this problem, you need the unique ID for the external address;
+the following steps show how to do this.
+
+Create a test group.
+```
+$ gam create group testexternal description "Test External Email Addresses"
+Group: testexternal@rdschool.org, Created
+```
+
+Add the external address to that group.
+```
+$ gam update group testexternal add member user@external.com
+Group: testexternal@domain.com, Add 1 Member
+  Group: testexternal@domain.com, Member: user@external.com, Added: Role: MEMBER
+```
+
+Print the group members of the group to get the unique ID of the external address.
+```
+$ gam print group-members group testexternal
+Getting all Members, Managers, Owners for testexternal@domain.com
+group,type,role,id,status,email
+testexternal@domain.com,USER,MEMBER,107706166545652211383,,user@external.com
+```
+
+Delete the external address from all groups.
+```
+$ gam user uid:107706166545652211383 delete groups
+User: 107706166545652211383, Delete from 2 Groups
+  Group: testexternal@domain.com, Member: 107706166545652211383, Deleted (1/2)
+  Group: testgroup@domain.com, Member: 107706166545652211383, Deleted (2/2)
+```## Update users group roles and delivery settings
 For each user in `<UserTypeEntity>` update their current group role and delivery settings.
 ```
 gam <UserTypeEntity> update groups ([<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)+
