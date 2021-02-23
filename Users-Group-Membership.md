@@ -176,15 +176,15 @@ Print the group members of the group to get the unique ID of the external addres
 $ gam print group-members group testexternal
 Getting all Members, Managers, Owners for testexternal@domain.com
 group,type,role,id,status,email
-testexternal@domain.com,USER,MEMBER,107706166545652211383,,user@external.com
+testexternal@domain.com,USER,MEMBER,123406166545652215678,,user@external.com
 ```
 
 Delete the external address from all groups.
 ```
-$ gam user uid:107706166545652211383 delete groups
-User: 107706166545652211383, Delete from 2 Groups
-  Group: testexternal@domain.com, Member: 107706166545652211383, Deleted (1/2)
-  Group: testgroup@domain.com, Member: 107706166545652211383, Deleted (2/2)
+$ gam user uid:123406166545652215678 delete groups
+User: 123406166545652215678, Delete from 2 Groups
+  Group: testexternal@domain.com, Member: 123406166545652215678, Deleted (1/2)
+  Group: testgroup@domain.com, Member: 123406166545652215678, Deleted (2/2)
 ```
 
 ## Update users group roles and delivery settings
