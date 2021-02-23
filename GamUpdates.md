@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.34.02
+
+Fixed bug in `gam <UserTypeEntity> update calattendees ... csv <FileName>` that caused a trap.
+
 ### 5.34.01
 
 Fixed bug introduced in 5.33.00 where `gam version checkrc` incorrectly set the return code to 1

@@ -128,8 +128,8 @@ Client access works when accessing Resource calendars.
 <AttendeeStatus> ::= accepted|declined|needsaction|tentative
 
 <EventSelectProperty> ::=
-        (after|starttime|timemin <Time>)|
-        (before|endtime|timemax <Time>)|
+        (after|start|starttime|timemin <Time>)|
+        (before|end|endtime|timemax <Time>)|
         (query <QueryCalendar>)|
         (privateextendedproperty <String>)|
         (sharedextendedproperty <String>)|
