@@ -45,7 +45,7 @@ Your system time differs from www.googleapis.com by less than 1 second
 
 Print the current and latest versions of Gam and:
 * set the return code to 0 if the current version is the latest version
-* set the retrun code to 1 if the current version is not the latest
+* set the return code to 1 if the current version is not the latest
 ```
 gam version checkrc
 GAM 4.99.28 - https://github.com/taers232c/GAMADV-XTD3

@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.34.01
+
+Fixed bug introduced in 5.33.00 where `gam version checkrc` incorrectly set the return code to 1
+even when you have the current version of GAM.
+
 ### 5.34.00
 
 Eliminated all `gam audit` commands that used the Email Audit API; use `vault` commands as replacements.
