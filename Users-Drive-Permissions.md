@@ -187,20 +187,21 @@ When deleting permissions from JSON data, permissions with role `owner` true are
 gam <UserTypeEntity> info drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
         [showtitles] [formatjson]
 gam <UserTypeEntity> show drivefileacls <DriveFileEntity>
+        <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
-        <PermissionMatch>* [<PermissionMatchAction>]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson]
 gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttributes>*]
+        <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
-        <PermissionMatch>* [<PermissionMatchAction>]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson [quotechar <Character>]]
 ```
 By default, the file ID is displayed in the output; to see the file name, use the 'showtitles`
 option; this requires an additional API call per file.
 
-Use `<PermissionMatch>* [<PermissionMatchAction>]` to display a subset of the ACLs.
+Use `<PermissionMatch>* [<PermissionMatchAction>]` to display a subset of the ACLs for each file.
+Use `pmselect` with `<PermissionMatch>* [<PermissionMatchAction>]` to select files but display all ACLs for the selected files.
 
 With `print drivefileacls` or `show drivefileacls formatjson`, the ACLs selected for display are all output on one row/line as a repeating item with the matching file id.
 When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching file id. This simplifies processing the CSV file with subsequent Gam commands.

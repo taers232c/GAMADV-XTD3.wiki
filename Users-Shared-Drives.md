@@ -12,6 +12,8 @@
 - [Display Shared Drives](#display-shared-drives)
 - [Manage Shared Drive access](#manage-shared-drive-access)
 - [Display Shared Drive access](#display-shared-drive-access)
+  - [Display Shared Drive access for specific Shared Drives](#display-shared-drive-access-for-specific-shared-drives)
+  - [Display Shared Drive access for selected Shared Drives](#display-shared-drive-access-for-selected-shared-drives)
 - [Delete empty folders on a Shared Drive](#delete-empty-folders-on-a-shared-drive)
 - [Empty the trash on a Shared Drive](#empty-the-trash-on-a-shared-drive)
 - [Commands not applicable to Shared Drives](#commands-not-applicable-to-shared-drives)
@@ -236,29 +238,68 @@ When adding permissions from JSON data, permissions with `deleted` true are neve
 When deleting permissions from JSON data, permissions with role `owner` true are never processed.
 
 ## Display Shared Drive access
+
+## Display Shared Drive access for specific Shared Drives
 These commands must be issued by a user with Shared Drive permission role organizer.
 ```
 gam <UserTypeEntity> show drivefileacl <DriveFileEntity>
+        <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
-        <PermissionMatch>* [<PermissionMatchAction>]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson] [adminaccess|asadmin]
 gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttribute>*]
+        <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
-        <PermissionMatch>* [<PermissionMatchAction>]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson [quotechar <Character>]] [adminaccess|asadmin]
-        
+```
+Use `<PermissionMatch>* [<PermissionMatchAction>]` to display a subset of the ACLs for each Shared Drive.
+Use `pmselect` with `<PermissionMatch>* [<PermissionMatchAction>]` to select files but display all ACLs for the selected Shared Drives.
+
+When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching Shared Drive id and name. This simplifies processing the CSV file with subsequent Gam commands.
+
+## Display Shared Drive access for selected Shared Drives
+### oauth2.txt administrator access
+In these commands, the Google administrator named in oauth2.txt is used.
+```
 gam <UserTypeEntity> show teamdriveacls
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
         [user|group <EmailAddress> [checkgroups]] (role|roles <SharedDriveACLRoleList>)*
+        <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         [formatjson [quotechar <Character>]]
 gam <UserTypeEntity> print teamdriveacls [todrive <ToDriveAttribute>*]
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
         [user|group <EmailAddress> [checkgroups]] (role|roles <SharedDriveACLRoleList>)*
+        <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         [formatjson [quotechar <Character>]]
+```
+By default, all Shared Drives are displayed; use the following options to select a subset of Shared Drives:
+* `matchname <RegularExpression>` - Retrieve Shared Drives with names that match a pattern.
+* `user|group <EmailAddress> [checkgroups]` - Display ACLs for the specified `<EmailAddress>` only; if there is no ACL for `<EmailAddress>` and `checkgroups` is specified, display any ACLs for groups that have `<EmailAddress>` as a member.
+* `role|roles <SharedDriveACLRoleList>` - Display ACLs for the specified roles only.
+
+Use `<PermissionMatch>* [<PermissionMatchAction>]` to display a subset of the ACLs for each Shared Drive.
+Use `pmselect` with `<PermissionMatch>* [<PermissionMatchAction>]` to select files but display all ACLs for the selected Shared Drives.
+
+When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching Shared Drive id and name. This simplifies processing the CSV file with subsequent Gam commands.
+
+### Named administrator access
+In these commands, you specify an administrator and then indicate that you want domain administrator access with the adminaccess option.
+```
+gam <UserTypeEntity> show teamdriveacls
+        teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
+        [user|group <EmailAddress> [checkgroups]] (role|roles <SharedDriveACLRoleList>)*
+        [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        [formatjson [quotechar <Character>]] adminaccess
+gam <UserTypeEntity> print teamdriveacls [todrive <ToDriveAttribute>*]
+        [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
+        [user|group <EmailAddress> [checkgroups]] (role|roles <SharedDriveACLRoleList>)*
+        [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        [formatjson [quotechar <Character>]] adminaccess
 ```
 By default, all Shared Drives are displayed; use the following options to select a subset of Shared Drives:
 * `matchname <RegularExpression>` - Retrieve Shared Drives with names that match a pattern.

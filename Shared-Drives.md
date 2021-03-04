@@ -11,8 +11,9 @@
   - [Change Shared Drive visibility](#change-shared-drive-visibility)
 - [Display Shared Drives](#display-shared-drives)
 - [Manage Shared Drive access](#manage-shared-drive-access)
-- [Display Shared Drive access for specific Shared Drives](#display-shared-drive-access-for-specific-shared-drives)
-- [Display Shared Drive access for selected Shared Drives](#display-shared-drive-access-for-selected-shared-drives)
+- [Display Shared Drive access](#display-shared-drive-access)
+  - [Display Shared Drive access for specific Shared Drives](#display-shared-drive-access-for-specific-shared-drives)
+  - [Display Shared Drive access for selected Shared Drives](#display-shared-drive-access-for-selected-shared-drives)
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
@@ -380,6 +381,8 @@ When adding permissions from JSON data, permissions with `deleted` true are neve
 
 When deleting permissions from JSON data, permissions with role `owner` true are never processed.
 
+## Display Shared Drive access
+
 ## Display Shared Drive access for specific Shared Drives
 These commands are used to display the ACLs on Shared Drives themselves, not the files/folders on the Shared Drives.
 ### oauth2.txt administrator access
@@ -389,15 +392,18 @@ gam info drivefileacl <SharedDriveEntityAdmin> <DriveFilePermissionIDorEmail>
         [showtitles] [formatjson]
 gam show drivefileacls <DriveFileEntity>
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
-        <PermissionMatch>* [<PermissionMatchAction>]
+        <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson]
 gam print drivefileacls <DriveFileEntity> [todrive <ToDriveAttributes>*]
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
-        <PermissionMatch>* [<PermissionMatchAction>]
+        <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson [quotechar <Character>]]
 ```
+Use `<PermissionMatch>* [<PermissionMatchAction>]` to display a subset of the ACLs for each Shared Drive.
+Use `pmselect` with `<PermissionMatch>* [<PermissionMatchAction>]` to select Shared Drives but display all ACLs for the selected Shared Drives.
+
 With `print drivefileacls` or `show drivefileacls formatjson`, the ACLs selected for display are all output on one row/line as a repeating item with the matching file id.
 When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching file id. This simplifies processing the CSV file with subsequent Gam commands.
 
@@ -414,13 +420,18 @@ gam <UserTypeEntity> info drivefileacl <SharedDriveEntityAdmin> <DriveFilePermis
         [showtitles] [formatjson] adminaccess
 gam <UserTypeEntity> show drivefileacls <SharedDriveEntityAdmin>
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson] adminaccess
 gam <UserTypeEntity> print drivefileacls <SharedDriveEntityAdmin> [todrive <ToDriveAttributes>*]
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson [quotechar <Character>]] adminaccess
 ```
+Use `<PermissionMatch>* [<PermissionMatchAction>]` to display a subset of the ACLs for each Shared Drive.
+Use `pmselect` with `<PermissionMatch>* [<PermissionMatchAction>]` to select Shared Drives but display all ACLs for the selected Shared Drives.
+
 With `print drivefileacls` or `show drivefileacls formatjson`, the ACLs selected for display are all output on one row/line as a repeating item with the matching file id.
 When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching file id. This simplifies processing the CSV file with subsequent Gam commands.
 
