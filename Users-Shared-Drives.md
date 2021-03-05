@@ -258,7 +258,7 @@ gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttr
 By default, all Shared Drives specified are displayed; use the following option to select a subset of those Shared Drives.
 * `<PermissionMatch>* [<PermissionMatchAction>] pmselect` - Use permission matching to select Shared Drives
 
-Dy default, all ACLS are displayed; use the following option to select a subset of the ACLS to display.
+By default, all ACLS are displayed; use the following option to select a subset of the ACLS to display.
 * `<PermissionMatch>* [<PermissionMatchAction>]` - Use permission matching to display a subset of the ACLs for each Shared Drive; this only applies when `pmselect` is not specified
 
 With `print drivefileacls` or `show drivefileacls formatjson`, the ACLs selected for display are all output on one row/line as a repeating item with the matching file id.
@@ -291,7 +291,7 @@ By default, all Shared Drives are displayed; use the following options to select
 * `matchname <RegularExpression>` - Retrieve Shared Drives with names that match a pattern.
 * `<PermissionMatch>* [<PermissionMatchAction>] pmselect` - Use permission matching to select Shared Drives
 
-Dy default, all ACLS are displayed; use the following options to select a subset of the ACLS to display.
+By default, all ACLS are displayed; use the following options to select a subset of the ACLS to display.
 * `user|group <EmailAddress> [checkgroups]` - Display ACLs for the specified `<EmailAddress>` only; if there is no ACL for `<EmailAddress>` and `checkgroups` is specified, display any ACLs for groups that have `<EmailAddress>` as a member.
 * `role|roles <SharedDriveACLRoleList>` - Display ACLs for the specified roles only.
 * `<PermissionMatch>* [<PermissionMatchAction>]` - Use permission matching to display a subset of the ACLs for each Shared Drive; this only applies when `pmselect` is not specified
