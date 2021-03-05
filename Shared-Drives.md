@@ -462,13 +462,14 @@ gam print teamdriveacls [todrive <ToDriveAttribute>*]
         [formatjson [quotechar <Character>]]
 ```
 By default, all Shared Drives are displayed; use the following options to select a subset of Shared Drives:
+* `teamdriveadminquery|query <QueryTeamDrive>` - Use a query to select Shared Drives
 * `matchname <RegularExpression>` - Retrieve Shared Drives with names that match a pattern.
+* `<PermissionMatch>* [<PermissionMatchAction>] pmselect` Use permission matching to select Shared Drives
+
+Dy default, all ACLS are displayed; use the following options to select a subset of the ACLS to display.
 * `user|group <EmailAddress> [checkgroups]` - Display ACLs for the specified `<EmailAddress>` only; if there is no ACL for `<EmailAddress>` and `checkgroups` is specified, display any ACLs for groups that have `<EmailAddress>` as a member.
 * `role|roles <SharedDriveACLRoleList>` - Display ACLs for the specified roles only.
-
-Use `<PermissionMatch>* [<PermissionMatchAction>]` to display a subset of the ACLs for each Shared Drive.
-
-Use `pmselect` with `<PermissionMatch>* [<PermissionMatchAction>]` to select Shared Drives but display all ACLs for the selected Shared Drives.
+* `<PermissionMatch>* [<PermissionMatchAction>]` - Use permission matching to display a subset of the ACLs for each Shared Drive; this only applies when `pmselect` is not specified
 
 When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching Shared Drive id and name. This simplifies processing the CSV file with subsequent Gam commands.
 
@@ -495,13 +496,14 @@ gam <UserTypeEntity> print teamdriveacls [todrive <ToDriveAttribute>*]
         [formatjson [quotechar <Character>]] adminaccess
 ```
 By default, all Shared Drives are displayed; use the following options to select a subset of Shared Drives:
+* `teamdriveadminquery|query <QueryTeamDrive>` - Use a query to select Shared Drives
 * `matchname <RegularExpression>` - Retrieve Shared Drives with names that match a pattern.
+* `<PermissionMatch>* [<PermissionMatchAction>] pmselect` Use permission matching to select Shared Drives
+
+Dy default, all ACLS are displayed; use the following options to select a subset of the ACLS to display.
 * `user|group <EmailAddress> [checkgroups]` - Display ACLs for the specified `<EmailAddress>` only; if there is no ACL for `<EmailAddress>` and `checkgroups` is specified, display any ACLs for groups that have `<EmailAddress>` as a member.
 * `role|roles <SharedDriveACLRoleList>` - Display ACLs for the specified roles only.
-
-Use `<PermissionMatch>* [<PermissionMatchAction>]` to display a subset of the ACLs for each Shared Drive.
-
-Use `pmselect` with `<PermissionMatch>* [<PermissionMatchAction>]` to select Shared Drives but display all ACLs for the selected Shared Drives.
+* `<PermissionMatch>* [<PermissionMatchAction>]` - Use permission matching to display a subset of the ACLs for each Shared Drive; this only applies when `pmselect` is not specified
 
 When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching Shared Drive id and name. This simplifies processing the CSV file with subsequent Gam commands.
 
