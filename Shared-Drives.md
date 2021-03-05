@@ -488,7 +488,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 In these commands, you specify an administrator and then indicate that you want domain administrator access with the adminaccess option.
 ```
 gam <UserTypeEntity> show teamdriveacls
-        teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
+        [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
         [user|group <EmailAddress> [checkgroups]] (role|roles <SharedDriveACLRoleList>)*
         <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
