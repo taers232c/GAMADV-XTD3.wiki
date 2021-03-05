@@ -239,10 +239,12 @@ When deleting permissions from JSON data, permissions with role `owner` true are
 
 ## Display Shared Drive access
 
+These commands are used to display the ACLs on Shared Drives themselves, not the files/folders on the Shared Drives.
+
 ## Display Shared Drive access for specific Shared Drives
 These commands must be issued by a user with Shared Drive permission role organizer.
 ```
-gam <UserTypeEntity> show drivefileacl <DriveFileEntity>
+gam <UserTypeEntity> show drivefileacls <DriveFileEntity>
         <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
@@ -254,28 +256,33 @@ gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttr
         [formatjson [quotechar <Character>]] [adminaccess|asadmin]
 ```
 Use `<PermissionMatch>* [<PermissionMatchAction>]` to display a subset of the ACLs for each Shared Drive.
-Use `pmselect` with `<PermissionMatch>* [<PermissionMatchAction>]` to select files but display all ACLs for the selected Shared Drives.
 
+Use `pmselect` with `<PermissionMatch>* [<PermissionMatchAction>]` to select Shared Drives but display all ACLs for the selected Shared Drives.
+
+With `print drivefileacls` or `show drivefileacls formatjson`, the ACLs selected for display are all output on one row/line as a repeating item with the matching file id.
 When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching Shared Drive id and name. This simplifies processing the CSV file with subsequent Gam commands.
 
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
 ## Display Shared Drive access for selected Shared Drives
-### oauth2.txt administrator access
-In these commands, the Google administrator named in oauth2.txt is used.
+These commands must be issued by a user with Shared Drive permission role organizer.
 ```
 gam <UserTypeEntity> show teamdriveacls
-        [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
+        teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
         [user|group <EmailAddress> [checkgroups]] (role|roles <SharedDriveACLRoleList>)*
         <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
-        [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
-        <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
-        [formatjson [quotechar <Character>]]
+        [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        [formatjson [quotechar <Character>]] adminaccess
 gam <UserTypeEntity> print teamdriveacls [todrive <ToDriveAttribute>*]
         [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
         [user|group <EmailAddress> [checkgroups]] (role|roles <SharedDriveACLRoleList>)*
         <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
-        <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
-        [formatjson [quotechar <Character>]]
+        [formatjson [quotechar <Character>]] adminaccess
 ```
 By default, all Shared Drives are displayed; use the following options to select a subset of Shared Drives:
 * `matchname <RegularExpression>` - Retrieve Shared Drives with names that match a pattern.
@@ -283,28 +290,8 @@ By default, all Shared Drives are displayed; use the following options to select
 * `role|roles <SharedDriveACLRoleList>` - Display ACLs for the specified roles only.
 
 Use `<PermissionMatch>* [<PermissionMatchAction>]` to display a subset of the ACLs for each Shared Drive.
+
 Use `pmselect` with `<PermissionMatch>* [<PermissionMatchAction>]` to select files but display all ACLs for the selected Shared Drives.
-
-When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching Shared Drive id and name. This simplifies processing the CSV file with subsequent Gam commands.
-
-### Named administrator access
-In these commands, you specify an administrator and then indicate that you want domain administrator access with the adminaccess option.
-```
-gam <UserTypeEntity> show teamdriveacls
-        teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
-        [user|group <EmailAddress> [checkgroups]] (role|roles <SharedDriveACLRoleList>)*
-        [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
-        [formatjson [quotechar <Character>]] adminaccess
-gam <UserTypeEntity> print teamdriveacls [todrive <ToDriveAttribute>*]
-        [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
-        [user|group <EmailAddress> [checkgroups]] (role|roles <SharedDriveACLRoleList>)*
-        [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
-        [formatjson [quotechar <Character>]] adminaccess
-```
-By default, all Shared Drives are displayed; use the following options to select a subset of Shared Drives:
-* `matchname <RegularExpression>` - Retrieve Shared Drives with names that match a pattern.
-* `user|group <EmailAddress> [checkgroups]` - Display ACLs for the specified `<EmailAddress>` only; if there is no ACL for `<EmailAddress>` and `checkgroups` is specified, display any ACLs for groups that have `<EmailAddress>` as a member.
-* `role|roles <SharedDriveACLRoleList>` - Display ACLs for the specified roles only.
 
 When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching Shared Drive id and name. This simplifies processing the CSV file with subsequent Gam commands.
 
