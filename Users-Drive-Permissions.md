@@ -200,8 +200,11 @@ gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttr
 By default, the file ID is displayed in the output; to see the file name, use the 'showtitles`
 option; this requires an additional API call per file.
 
-Use `<PermissionMatch>* [<PermissionMatchAction>]` to display a subset of the ACLs for each file.
-Use `pmselect` with `<PermissionMatch>* [<PermissionMatchAction>]` to select files but display all ACLs for the selected files.
+By default, all files specified are displayed; use the following option to select a subset of those files.
+* `<PermissionMatch>* [<PermissionMatchAction>] pmselect` - Use permission matching to select files
+
+By default, all ACLS are displayed; use the following option to select a subset of the ACLS to display.
+* `<PermissionMatch>* [<PermissionMatchAction>]` - Use permission matching to display a subset of the ACLs for each file; this only applies when `pmselect` is not specified
 
 With `print drivefileacls` or `show drivefileacls formatjson`, the ACLs selected for display are all output on one row/line as a repeating item with the matching file id.
 When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching file id. This simplifies processing the CSV file with subsequent Gam commands.
