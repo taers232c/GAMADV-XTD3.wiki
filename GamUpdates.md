@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.35.02
+
+Fixed bug in `gam <UserTypeEntity> move events` where `destination` was not recognized as a synonym for `to`.
+
 ### 5.35.01
 
 Fixed bug in `gam print users` that caused a trap when `limittoou <OrgUnitItem>` and `allfields`
