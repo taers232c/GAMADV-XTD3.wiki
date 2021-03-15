@@ -287,7 +287,10 @@ gam print cros [todrive <ToDriveAttribute>*]
         [sortheaders] [formatjson [quotechar <Character>]]
 ```
 
-Use these options to select CrOS devices; if none are chosen, all CrOS devices in the account are selected:
+Use these options to select CrOS devices; if none are chosen, all CrOS devices in the account are selected.
+
+If only `(query <QueryCrOS>)|(queries <QueryCrOSList>)` is specified, the query applies to all devices. If one of the `cros_ou` options
+is also specified, the query applies to devices within the OUs.
 
 - `(query <QueryCrOS>)|(queries <QueryCrOSList>)` - Select CrOS devices that match a query
 - `limittoou|cros_ou|cros_org <OrgUnitItem>` - Select CrOS devices directly in the OU `<OrgUnitItem>`
@@ -384,7 +387,10 @@ gam print crosactivity [todrive <ToDriveAttribute>*]
         [delimiter <Character>] [formatjson [quotechar <Character>]]
 ```
 
-Use these options to select CrOS devices; if none are chosen, all CrOS devices in the account are selected:
+Use these options to select CrOS devices; if none are chosen, all CrOS devices in the account are selected.
+
+If only `(query <QueryCrOS>)|(queries <QueryCrOSList>)` is specified, the query applies to all devices. If one of the `cros_ou` options
+is also specified, the query applies to devices within the OUs.
 
 - `(query <QueryCrOS>)|(queries <QueryCrOSList>)` - Select CrOS devices that match a query
 - `limittoou|cros_ou|cros_org <OrgUnitItem>` - Select CrOS devices directly in the OU `<OrgUnitItem>`
