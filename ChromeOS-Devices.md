@@ -10,9 +10,7 @@
     - [Example: Add a new note to existing notes](#example-add-a-new-note-to-existing-notes)
   - [Action ChromeOS devices](#action-chromeos-devices)
   - [Send remote commands to ChromeOS devices](#send-remote-commands-to-chromeos-devices)
-  - [Display ChromeOS devices](#display-chromeos-devices)
-  - [Download a ChromeOS device file](#download-a-chromeos-device-file)
-    - [Example](#example)
+  - [Display information about ChromeOS devices](#display-information-about-chromeos-devices)
   - [Print ChromeOS devices](#print-chromeos-devices)
     - [Print no header row and deviceId for specified CrOS devices](#print-no-header-row-and-deviceid-for-specified-cros-devices)
     - [Print a header row and fields for selected CrOS devices](#print-a-header-row-and-fields-for-selected-cros-devices)
@@ -22,6 +20,8 @@
     - [Print a header row and activity for selected CrOS devices](#print-a-header-row-and-activity-for-selected-cros-devices)
     - [Print a header row and activity for specified CrOS devices](#print-a-header-row-and-activity-for-specified-cros-devices)
   - [CrOS Query Searchable Fields](#cros-query-searchable-fields)
+  - [Download a ChromeOS device file](#download-a-chromeos-device-file)
+    - [Example](#example)
 
 ## API documentation
 
@@ -243,7 +243,7 @@ Use `wipe_users` if that's going to create too much work for you.
 gam issuecommand cros "query:orgunitpath:/StudentCarts" command remote_powerwash times_to_check_status 0 doit
 gam cros_ou /StudentCarts issuecommand command remote_powerwash times_to_check_status 0 doit
 ```
-## Display ChromeOS devices
+## Display information about ChromeOS devices
 
 ```
 gam info cros <CrOSEntity> [nolists] [listlimit <Number>] [start <Date>] [end <Date>]
@@ -263,58 +263,6 @@ By default, Gam displays the information as an indented list of keys and values:
 
 - `formatjson` - Display the fields in JSON format.
 
-## Download a ChromeOS device file
-
-```
-gam info cros <CrOSEntity> [downloadfile latest|<Time>] [targetfolder <FilePath>]
-gam <CrOSTypeEntity> info [downloadfile latest|<Time>] [targetfolder <FilePath>]
-```
-
-Select the device file to download by its timestamp.
-
-- `downloadfile latest` - Download the device file with the most recent timestamp.
-- `downloadfile <Time>` - Download the device file with the `<`Time>` timestamp.
-
-By default, when getting a device file, it is downloaded to the directory specified in `gam.cfg/drive_dir`.
-
-- `targetfolder <FilePath>` - Specify an alternate location for the downloaded file.
-
-### Example
-
-Suppuse that you have an OU "/Kiosk Chromebooks" that contains ChromeOS devices running in kiosk mode and you want to download their device files.
-
-Get the list of device files.
-
-```
-gam redirect csv ./CrOSDeviceFiles.csv cros_ou "/Kiosk ChromeBooks" print cros fields deviceId,devicefiles
-```
-
-Download the device files serially.
-
-```
-gam redirect stdout ./CrOSDeviceFiles.out redirect stderr stdout csvkmd cros ./CrOSDeviceFiles.csv keyfield deviceId matchfield deviceFiles.type LOG_FILE datafield deviceFiles.createTime get devicefile select csvdata deviceFiles.createTime
-```
-
-Download the device files in parallel.
-
-```
-gam redirect stdout ./CrOSDeviceFiles.out multiprocess redirect stderr stdout csv ./CrOSDeviceFiles.csv matchfield deviceFiles.type LOG_FILE gam cros ~deviceId get devicefile select ~deviceFiles.createTime
-```
-
-Suppose you want only the last device file for each Chromebook.
-
-Download the device files serially.
-
-```
-gam redirect stdout ./CrOSDeviceFiles.out redirect stderr stdout cros_ou "/Kiosk ChromeBooks" get devicefile select last 1
-```
-
-Download the device files in parallel
-
-```
-gam config auto_batch_min 1 redirect stdout ./CrOSDeviceFiles.out multiprocess redirect stderr stdout cros_ou "/Kiosk ChromeBooks" get devicefile select last 1
-```
-
 ## Print ChromeOS devices
 
 ### Print no header row and deviceId for specified CrOS devices
@@ -328,19 +276,24 @@ gam <CrOSTypeEntity> print cros
 
 ```
 gam print cros [todrive <ToDriveAttribute>*]
-        [(query <QueryCrOS>)|(queries <QueryCrOSList>)] [limittoou <OrgUnitItem>]
-        (querytime<String> <Time>)*
+        [(query <QueryCrOS>)|(queries <QueryCrOSList>) [querytime.* <Time>]
+         [(limittoou|cros_ou|cros_org <OrgUnitItem>)|(cros_ou_and_children|cros_org_and_children <OrgUnitItem>)|
+          (cros_ous|cros_orgs <OrgUnitList>)|(cros_ous_and_children|cros_orgs_and_children <OrgUnitList>)]]
+        [start <Date>] [end <Date>]
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
-        [nolists|(<CrOSListFieldName>* [onerow]) [listlimit <Number>] [start <Date>] [end <Date>]
-        [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
+        [nolists|(<CrOSListFieldName>* [onerow])] [listlimit <Number>]
         [timerangeorder ascending|descending]
+        [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
         [sortheaders] [formatjson [quotechar <Character>]]
 ```
 
 Use these options to select CrOS devices; if none are chosen, all CrOS devices in the account are selected:
 
-- `(query <QueryCrOS>)|(queries <QueryCrOSList>)` - Limit CrOS devices to those that match a query
-- `limittoou <OrgUnitItem>` - Limit CrOS devices to those directly in the OU `<OrgUnitItem>`
+- `(query <QueryCrOS>)|(queries <QueryCrOSList>)` - Select CrOS devices that match a query
+- `limittoou|cros_ou|cros_org <OrgUnitItem>` - Select CrOS devices directly in the OU `<OrgUnitItem>`
+- `cros_ou_and_children|cros_org_and_children <OrgUnitItem>` - Select CrOS devices in the OU `<OrgUnitItem>` and its sub OUs
+- `cros_ous|cros_orgs <OrgUnitList>` - Select CrOS devices directly in the OUs `<OrgUnitList>`
+- `cros_ous_and_children|cros_orgs_and_children <OrgUnitList>` - Select CrOS devices in the OUs `<OrgUnitList>` and their sub OUs
 
 Use the `querytime<String> <Time>` option to allow times, usually relative, to be substituted into the `query <QueryCrOS>` and `queries <QueryCrOSList>` options.
 The `querytime<String> <Time>` value replaces the string `#querytime<String>#` in any queries.
@@ -355,6 +308,8 @@ querytime1year -1y query "sync:..#querytime1year#"
 
 ### Print a header row and fields for specified CrOS devices
 
+Use [Print a header row and fields for selected CrOS devices](#print-a-header-row-and-fields-for-selected-cros-devices) if
+you are specifying devices by OU; it will be much faster.
 ```
 gam print cros [todrive <ToDriveAttribute>*] select <CrOSTypeEntity>
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
@@ -419,8 +374,10 @@ gam print cros query "sync:#querytime1#..#querytime2#" querytime1 -45d querytime
 
 ```
 gam print crosactivity [todrive <ToDriveAttribute>*]
-        [(query <QueryCrOS>)|(queries <QueryCrOSList>)|(select <CrOSTypeEntity>)] [limittoou <OrgUnitItem>]
-        [querytime.* <Time>] [start <Date>] [end <Date>]
+        [(query <QueryCrOS>)|(queries <QueryCrOSList>) [querytime.* <Time>]
+         [(limittoou|cros_ou|cros_org <OrgUnitItem>)|(cros_ou_and_children|cros_org_and_children <OrgUnitItem>)|
+          (cros_ous|cros_orgs <OrgUnitList>)|(cros_ous_and_children|cros_orgs_and_children <OrgUnitList>)]]
+        [start <Date>] [end <Date>]
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [recentusers] [timeranges] [both] [devicefiles] [all] [oneuserperrow]
         [listlimit <Number>] [timerangeorder ascending|descending]
@@ -429,8 +386,11 @@ gam print crosactivity [todrive <ToDriveAttribute>*]
 
 Use these options to select CrOS devices; if none are chosen, all CrOS devices in the account are selected:
 
-- `(query <QueryCrOS>)|(queries <QueryCrOSList>)` - Limit CrOS devices to those that match a query
-- `limittoou <OrgUnitItem>` - Limit CrOS devices to those directly in the OU `<OrgUnitItem>`
+- `(query <QueryCrOS>)|(queries <QueryCrOSList>)` - Select CrOS devices that match a query
+- `limittoou|cros_ou|cros_org <OrgUnitItem>` - Select CrOS devices directly in the OU `<OrgUnitItem>`
+- `cros_ou_and_children|cros_org_and_children <OrgUnitItem>` - Select CrOS devices in the OU `<OrgUnitItem>` and its sub OUs
+- `cros_ous|cros_orgs <OrgUnitList>` - Select CrOS devices directly in the OUs `<OrgUnitList>`
+- `cros_ous_and_children|cros_orgs_and_children <OrgUnitList>` - Select CrOS devices in the OUs `<OrgUnitList>` and their sub OUs
 
 Use the `querytime<String> <Time>` option to allow times, usually relative, to be substituted into the `query <QueryCrOS>` and `queries <QueryCrOSList>` options.
 The `querytime<String> <Time>` value replaces the string `#querytime<String>#` in any queries.
@@ -445,6 +405,8 @@ querytime1year -1y query "sync:..#querytime1year#"
 
 ### Print a header row and activity for specified CrOS devices
 
+Use [Print a header row and activity for selected CrOS devices](#print-a-header-row-and-activity-for-selected-cros-devices)
+you are specifying devices by OU; it will be much faster.
 ```
 gam print crosactivity [todrive <ToDriveAttribute>*] select <CroSTypeEntity>
         [start <Date>] [end <Date>]
@@ -560,3 +522,62 @@ Enter wifi_mac: as the operator. Address should be entered without spaces or col
 Enter ethernet_mac: as the operator. Address should be entered without spaces or colons. Partial address matching is not supported. Be aware that multiple devices may report the same address to the Admin console, and more than one result may be returned. For example, to search for the device(s) with ethernet MAC E8:EA:6A:15:79:81, enter the following:
 
 `gam print cros query "ethernet_mac:e8ea6a157981"`
+
+## Download a ChromeOS device file
+
+```
+gam info cros <CrOSEntity> [downloadfile latest|<Time>] [targetfolder <FilePath>]
+gam <CrOSTypeEntity> info [downloadfile latest|<Time>] [targetfolder <FilePath>]
+```
+
+Select the device file to download by its timestamp.
+
+- `downloadfile latest` - Download the device file with the most recent timestamp.
+- `downloadfile <Time>` - Download the device file with the `<`Time>` timestamp.
+
+By default, when getting a device file, it is downloaded to the directory specified in `gam.cfg/drive_dir`.
+
+- `targetfolder <FilePath>` - Specify an alternate location for the downloaded file.
+
+### Example
+
+Suppose that you have an OU "/Kiosk Chromebooks" that contains ChromeOS devices running in kiosk mode and you want to download their device files.
+
+Get the list of device files.
+
+GAM versions 5.35.04 and earlier
+```
+gam redirect csv ./CrOSDeviceFiles.csv cros_ou "/Kiosk ChromeBooks" print cros fields deviceId,devicefiles
+```
+
+GAM versions 5.35.05 and later
+```
+gam redirect csv ./CrOSDeviceFiles.csv print cros cros_ou "/Kiosk ChromeBooks" fields deviceId,devicefiles
+```
+
+Download the device files serially.
+
+```
+gam redirect stdout ./CrOSDeviceFiles.out redirect stderr stdout csvkmd cros ./CrOSDeviceFiles.csv keyfield deviceId matchfield deviceFiles.type LOG_FILE datafield deviceFiles.createTime get devicefile select csvdata deviceFiles.createTime
+```
+
+Download the device files in parallel.
+
+```
+gam redirect stdout ./CrOSDeviceFiles.out multiprocess redirect stderr stdout csv ./CrOSDeviceFiles.csv matchfield deviceFiles.type LOG_FILE gam cros ~deviceId get devicefile select ~deviceFiles.createTime
+```
+
+Suppose you want only the last device file for each Chromebook.
+
+Download the device files serially.
+
+```
+gam redirect stdout ./CrOSDeviceFiles.out redirect stderr stdout cros_ou "/Kiosk ChromeBooks" get devicefile select last 1
+```
+
+Download the device files in parallel
+
+```
+gam config auto_batch_min 1 redirect stdout ./CrOSDeviceFiles.out multiprocess redirect stderr stdout cros_ou "/Kiosk ChromeBooks" get devicefile select last 1
+```
+
