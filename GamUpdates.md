@@ -13,7 +13,7 @@ Modified how `gam cros_ou_and_children <OrgUnitItem> ...` and `gam cros_ous_and_
 The Google Directory API does not support getting all CrOS devices in an OU and its sub OUs; previously, when these options
 were used, GAM made a single API call to retrieve the entire list of CrOS devices and selected the desired devices.
 For customers with a small number of CrOS devices this didn't cause an issue, for customers with large numbers of CrOS devices,
-this could be slow. Now, GAM makes a separate API call for the OU and ech of its sub OUs to retrieve the CrOS devices.
+this could be slow. Now, GAM makes a separate API call for the OU and each of its sub OUs to retrieve the CrOS devices.
 
 Expanded the options to select CrOS devices by OU in `gam print cros` and `gam print crosactivity`.
 ```
