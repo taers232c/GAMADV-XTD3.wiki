@@ -118,7 +118,7 @@ gam config csv_output_header_filter JSON redirect csv filterjson.csv user source
 ```
 Create those filters for the target user.
 ```
-gam csv filterjson.csv quotechar "'" gam user targetuser@domain.com create filter json "~JSON"
+gam config num_threads 1 csv filterjson.csv quotechar "'" gam user targetuser@domain.com create filter json "~JSON"
 ```
 
 ### Copy all filters from one user to multiple other users
@@ -129,7 +129,7 @@ gam config csv_output_header_filter JSON redirect csv filterjson.csv user source
 Create those filters for the target users.
 Make a file CopyFilters.bat containing a line like the following for each user.
 ```
-gam csv filterjson.csv quotechar "'" gam user targetuser@domain.com create filter json "~JSON"
+gam config num_threads 1 csv filterjson.csv quotechar "'" gam user targetuser@domain.com create filter json "~JSON"
 ```
 
 Execute the batch.
@@ -144,7 +144,7 @@ gam redirect csv filterjson.csv user sourceuser@domain.com print filters formatj
 ```
 Create filters that have the label Staff for the target user.
 ```
-gam config csv_input_row_filter "'label:regex:^label Staff$'" csv filterjson.csv quotechar "'" gam user targetuser@domain.com create filter json "~JSON"
+gam config num_threads 1 csv_input_row_filter "'label:regex:^label Staff$'" csv filterjson.csv quotechar "'" gam user targetuser@domain.com create filter json "~JSON"
 ```
 
 ### Delete filters referencing a particular label for a user
