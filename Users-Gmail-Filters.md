@@ -117,6 +117,7 @@ Generate a CSV file of the source user's Gmail filters; include JSON data, only 
 gam config csv_output_header_filter JSON redirect csv filterjson.csv user sourceuser@domain.com print filters formatjson quotechar "'"
 ```
 Create those filters for the target user.
+Use a single thread as Google has issues occasionally when multiple filters are being created simultaneously.
 ```
 gam config num_threads 1 csv filterjson.csv quotechar "'" gam user targetuser@domain.com create filter json "~JSON"
 ```
@@ -128,6 +129,7 @@ gam config csv_output_header_filter JSON redirect csv filterjson.csv user source
 ```
 Create those filters for the target users.
 Make a file CopyFilters.bat containing a line like the following for each user.
+Use a single thread as Google has issues occasionally when multiple filters are being created simultaneously.
 ```
 gam config num_threads 1 csv filterjson.csv quotechar "'" gam user targetuser@domain.com create filter json "~JSON"
 ```
@@ -143,6 +145,7 @@ Generate a CSV file of all of the source user's Gmail filters; include JSON data
 gam redirect csv filterjson.csv user sourceuser@domain.com print filters formatjson quotechar "'"
 ```
 Create filters that have the label Staff for the target user.
+Use a single thread as Google has issues occasionally when multiple filters are being created simultaneously.
 ```
 gam config num_threads 1 csv_input_row_filter "'label:regex:^label Staff$'" csv filterjson.csv quotechar "'" gam user targetuser@domain.com create filter json "~JSON"
 ```
