@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 5.35.07
+
+Fixed bug in all `gam browser|browsertoken` commands that displayed an error like this:
+```
+ERROR: 400: invalid - Invalid Customer ID: customers/xxx
+```
+
 ### 5.35.06
 
 Fixed bug in `gam <UserTypeEntity> create filter` that caused a trap.
