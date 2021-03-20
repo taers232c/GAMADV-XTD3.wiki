@@ -265,6 +265,7 @@
 <AccessToken> ::= <String>
 <AlertID> ::= <String>
 <APIScopeURL> ::= <String>
+<APPID> ::= <String>
 <ASPID> ::= <String>
 <AssetTag> ::= <String>
 <BuildingID> ::= <String>|id:<String>
@@ -373,13 +374,7 @@
 <ParameterKey> ::= <String>
 <ParameterValue> ::= <String>
 <Password> ::= <String>
-<PrinterACLScope> ::=
-        <UserTypeEntity>|user:<EmailAdress>|group:<EmailAddress>|
-        domain:<DomainName>)|domain|public
 <PrinterID> ::= <String>
-<PrintJobAge> ::= <Number>(m|h|d|w)
-<PrintJobID> ::= <String>
-<PrintJobStatus> ::= done|error|held|in_progress|queued|submitted
 <ProjectID> ::= <String>
         Must match this Python Regular Expression: [a-z][a-z0-9-]{4,28}[a-z0-9]
 <ProjectName> ::= <String>
@@ -407,10 +402,6 @@
         See: https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
 <QueryMobile> ::= <String>
         See: https://support.google.com/a/answer/7549103
-<QueryPrinter> ::= <String>
-        See: https://developers.google.com/cloud-print/docs/appInterfaces#search
-<QueryPrintJob> ::= <String>
-        See: https://developers.google.com/cloud-print/docs/appInterfaces#parameters_3
 <QueryTeamDrive> ::= <String>
         See: https://developers.google.com/drive/api/v3/search-parameters
 <QueryUser> ::= <String>

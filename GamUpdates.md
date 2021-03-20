@@ -7,6 +7,18 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.00.00
+
+Following Jay's lead, added the capability to manage three new areas.
+
+* Chrome Policies - https://github.com/taers232c/GAMADV-XTD3/wiki/Chrome-Policies
+* Chrome Printers - https://github.com/taers232c/GAMADV-XTD3/wiki/Chrome-Printers
+* Unmanaged Accounts - https://github.com/taers232c/GAMADV-XTD3/wiki/Unmanaged-Accounts
+
+You'll have to do `gam update project` and `gam oauth create` to enable these commands.
+
+As with any initial release, proceed with care and report any problems.
+
 ### 5.35.08
 
 Fixed bug in `gam calendar <CalendarEntity> create|import|update event` where `noreminders` was not disabling reminders.
