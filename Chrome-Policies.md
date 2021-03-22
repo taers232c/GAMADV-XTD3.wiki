@@ -31,22 +31,24 @@ gam oauth create
 <SchemaName> ::= <String>
 ```
 ## Update Chrome policy
-You can update a policy for all printers/users within an OU or for a specific
-printer within an OU.
+You can update a policy for all printers/users within an OU or for a specific printer within an OU.
 ```
 gam update chromepolicy (<SchemaName> (<Field> <Value>)+)+
         ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
 ```
+### Example
+Restrict students from adding addittional printers and set default printing to black and white.
+```
+gam update chromepolicy chrome.users.UserPrintersAllowed userPrintersAllowed false chrome.users.DefaultPrintColor printingColorDefault MONOCHROME orgunit "/Students" 
+```
 ## Delete Chrome policy
-You can delete a policy for all printers/users within an OU or for a specific
-printer within an OU.
+You can delete a policy for all printers/users within an OU or for a specific printer within an OU.
 ```
 gam delete chromepolicy <SchemaName>+
         ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
 ```
 ## Display Chrome policies
-You can display a policy for all printers/users within an OU or for a specific
-printer within an OU.
+You can display a policy for all printers/users within an OU or for a specific` printer within an OU.
 ```
 gam show chromepolicies
         ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
