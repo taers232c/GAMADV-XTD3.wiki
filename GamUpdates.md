@@ -7,6 +7,12 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.00.01
+
+Improve error handling in `gam delete|update chromepolicy` and `gam show chromepolicies`.
+
+When showing Chrome Policies, display OU and optional printerid/appid at top of output.
+
 ### 6.00.00
 
 Following Jay's lead, added the capability to manage three new areas.
