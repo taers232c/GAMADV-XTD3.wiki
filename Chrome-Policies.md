@@ -3,10 +3,10 @@
 - [Chrome Policies](#chrome-policies)
   - [API documentation](#api-documentation)
   - [Definitions](#definitions)
+  - [Display Chrome policy schemas](#display-chrome-policy-schemas)
   - [Update Chrome policy](#update-chrome-policy)
   - [Delete Chrome policy](#delete-chrome-policy)
   - [Display Chrome policies](#display-chrome-policies)
-  - [Display Chrome policy schemas](#display-chrome-policy-schemas)
 
 ## API documentation
 
@@ -30,12 +30,38 @@ gam oauth create
 <PrinterID> ::= <String>
 <SchemaName> ::= <String>
 ```
+## Display Chrome policy schemas
+Run this command and save the output in a text file for reference when updating Chrome policies.
+```
+gam show chromeschemas
+        [filter <String>]
+```
+By default, all Chrome policy schemas are displayed; use `filter <String>` to display a particular schema based on fields like its resource name, description and additionalTargetKeyNames.
+
+Schemas are formatted based on their field types; a schema may have multiple fields.
+```
+SchemaName: description
+  Field: TYPE_ENUM
+    Value1: description
+    Value2: description
+    ...
+  Field: TYPE_BOOL
+    true: description
+    false: description
+  Field: TYPE_STRING
+    description
+  Field: TYPE_LIST
+    description
+```
+
 ## Update Chrome policy
 You can update a policy for all printers/users within an OU or for a specific printer within an OU.
 ```
 gam update chromepolicy (<SchemaName> (<Field> <Value>)+)+
         ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
 ```
+You update a schema by specifying its name and one or more fields and values.
+
 ### Example
 Restrict students from adding addittional printers and set default printing to black and white.
 ```
@@ -53,9 +79,10 @@ You can display a policy for all printers/users within an OU or for a specific` 
 gam show chromepolicies
         ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
 ```
-## Display Chrome policy schemas
+Policies are formatted as follows.
 ```
-gam show chromeschemas
-        [filter <String>]
+SchemaName
+  Field: Value
+  Field: Value
+  ...
 ```
-By default, all Chrome policy schemas are displayed; use `filter <String>` to display a particular schema based on fields like its resource name, description and additionalTargetKeyNames.
