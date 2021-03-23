@@ -9,7 +9,7 @@
 - [Display domain aliases](#display-domain-aliases)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/directory/v1/reference/domains
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/domains
 
 ## Definitions
 ```

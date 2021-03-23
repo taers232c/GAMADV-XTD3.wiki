@@ -7,7 +7,7 @@
 - [Print mobile devices](#print-mobile-devices)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/directory/v1/reference/mobiledevices
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/mobiledevices
 
 ## Query documentation
 * https://support.google.com/a/answer/7549103

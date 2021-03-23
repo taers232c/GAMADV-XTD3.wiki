@@ -5,7 +5,7 @@
 - [Display backup verification codes](#display-backup-verification-codes)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/directory/v1/reference/verificationCodes
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/verificationCodes
 
 ## Manage backup verification codes
 ```

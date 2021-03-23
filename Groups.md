@@ -14,7 +14,7 @@
 - [Display a group and its parents](#Display-a-group-and-its-parents)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/directory/v1/reference/groups
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/groups
 * https://developers.google.com/admin-sdk/groups-settings/v1/reference/groups
 * https://cloud.google.com/identity/docs/groups
 * https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups

@@ -5,8 +5,8 @@
 - [Turn off 2-Step Verification](#turn-off-2-step-verification)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/directory/v1/reference/users/signOut
-* https://developers.google.com/admin-sdk/directory/v1/reference/twoStepVerification/turnOff
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/users/signOut
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/twoStepVerification/turnOff
 
 ## Signout Users
 Sign a user out of all web and device sessions and reset their sign-in cookies.

@@ -6,7 +6,7 @@
 - [Display application specific passwords](#display-application-specific-passwords)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/directory/v1/reference/asps
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/asps
 
 ## Definitions
 ```

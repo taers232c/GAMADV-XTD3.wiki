@@ -8,7 +8,7 @@
 - [Download a user's Profile photo](#download-a-users-profile-photo)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/directory/v1/reference/users/photos
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/users/photos
 * https://developers.google.com/people/api/rest/v1/people
 
 ## Upload a user's Gmail photo specifying full path

@@ -9,8 +9,8 @@
 - [Determine if an address is a user, user alias, group or group alias.](#determine-if-an-address-is-a-user-user-alias-group-or-group-alias)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/directory/v1/reference/users/aliases
-* https://developers.google.com/admin-sdk/directory/v1/reference/groups/aliases
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/users/aliases
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/groups/aliases
 
 ## Query documentation
 * https://developers.google.com/admin-sdk/directory/v1/guides/search-users

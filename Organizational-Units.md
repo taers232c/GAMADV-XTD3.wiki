@@ -13,7 +13,7 @@
 - [Special case handling for large number of organizational units](#special-case-handling-for-large-number-of-organizational-units)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/directory/v1/reference/orgunits
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/orgunits
 
 ## Definitions
 ```

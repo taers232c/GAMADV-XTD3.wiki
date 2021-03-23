@@ -32,8 +32,8 @@
     - [Print domain counts for users specified by `<UserTypeEntity>`](#print-domain-counts-for-users-specified-by-UserTypeEntity)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/directory/v1/reference/users
-* https://developers.google.com/admin-sdk/directory/v1/reference/schemas
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/users
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/schemas
 
 ## Query documentation
 * https://developers.google.com/admin-sdk/directory/v1/guides/search-users
@@ -332,7 +332,7 @@ By default, messages are sent as plain text, use `html` or `html true` to indica
 
 ## Define schema fields
 You can set custom schema field values for users; schema fields can be scalar, a single value, or can be multivalued.
-* https://developers.google.com/admin-sdk/directory/v1/reference/schemas
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/schemas
 
 Schema fields can have one of seven types:
 * `bool` - `true` and `yes` are interpreted as `True`, all other values, including an empty value, are interpreted as `False`

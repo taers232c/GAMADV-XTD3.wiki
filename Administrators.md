@@ -13,9 +13,9 @@
 * https://support.google.com/a/answer/33325?ref_topic=4514341
 
 ## API documentation
-* https://developers.google.com/admin-sdk/directory/v1/reference/privileges
-* https://developers.google.com/admin-sdk/directory/v1/reference/roles
-* https://developers.google.com/admin-sdk/directory/v1/reference/roleAssignments
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/privileges
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/roles
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/roleAssignments
 
 ## Definitions
 ```
