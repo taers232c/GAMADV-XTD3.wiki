@@ -13,9 +13,9 @@
 ## API documentation
 * https://support.google.com/a/answer/1033925
 * https://support.google.com/a/answer/7540850
-* https://developers.google.com/admin-sdk/directory/v1/reference/resources/calendars
-* https://developers.google.com/admin-sdk/directory/v1/reference/resources/buildings
-* https://developers.google.com/admin-sdk/directory/v1/reference/resources/features
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/resources.calendars
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/resources.buildings
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/resources.features
 * https://developers.google.com/my-business/reference/rest/v4/PostalAddress
 
 As resource calendar ids can contain spaces, some care must be used when entering `<ResourceID>` and `<ResourceEntity>`.
