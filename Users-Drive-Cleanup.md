@@ -4,8 +4,8 @@
 - [Definitions](#definitions)
 - [Delete empty folders on a Drive](#delete-empty-folders-on-a-drive)
 - [Empty the trash on a Drive](#empty-the-trash-on-a-drive)
-- [Delete empty folders on a Shared Drive](#delete-empty-folders-on-a-team-drive)
-- [Empty the trash on a Shared Drive](#empty-the-trash-on-a-team-drive)
+- [Delete empty folders on a Shared Drive](#delete-empty-folders-on-a-shared-drive)
+- [Empty the trash on a Shared Drive](#empty-the-trash-on-a-shared-drive)
 
 ## API documentation
 * https://developers.google.com/drive/v3/reference/files
