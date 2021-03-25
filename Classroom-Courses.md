@@ -1,5 +1,6 @@
 # Classroom - Courses
 - [API documentation](#api-documentation)
+- [Notes](#notes)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Definitions](#definitions)
 - [Special quoting for course aliases and topics](#special-quoting-for-course-aliases-and-topics)
@@ -10,6 +11,7 @@
 - [Manage course topics](#manage-course-topics)
 - [Display courses](#display-courses)
 - [Display course announcements](#display-course-announcements)
+- [Display course materials](#display-course-materials)
 - [Display course topics](#display-course-topics)
 - [Display course work](#display-course-work)
 - [Display course submissions](#display-course-submissions)
@@ -21,7 +23,18 @@
 * https://developers.google.com/classroom/reference/rest/v1/courses.announcements/list
 * https://developers.google.com/classroom/reference/rest/v1/courses.topics/list
 * https://developers.google.com/classroom/reference/rest/v1/courses.courseWork/list
+* https://developers.google.com/classroom/reference/rest/v1/courses.courseWorkMaterials/list
 * https://developers.google.com/classroom/reference/rest/v1/courses.courseWork.studentSubmissions/list
+
+## Notes
+In this document, `course materials` refers to stand-alone materials, not the materials associated with
+`course announcements` or `course work`. Google added support for stand-alone materials in early 2021.
+
+To use the course materials features you must authorize the appropriate scope: `Classroom API - Course Work/Materials`.
+```
+gam oauth create
+gam user user@domain.com check|update serviceaccount
+```
 
 ## Definitions
 ```
@@ -44,6 +57,11 @@
 <CourseIDList> ::= "<CourseID>(,<CourseID>)*"
 <CourseEntity> ::=
         <CourseIDList>|<FileSelector>|<CSVFileSelector>|<CSVkmdSelector>
+<CourseMaterialID> ::= <Number>
+<CourseMaterialIDList> ::= "<CourseMaterialID>(,<CourseMaterialID>)*"
+<CourseMaterialState> ::= draft|published|deleted
+<CourseMaterialStateList> ::= all|"<CourseMaterialState>(,<CourseMaterialState>)*"
+<CourseMaterialIDEntity> ::= <CourseMaterialIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVSubkeySelector> | <CSVDataSelector>
 <CourseState> ::= active|archived|provisioned|declined|suspended
 <CourseStateList> ::= all|"<CourseState>(,<CourseState>)*"
 <CourseSubmissionID> ::= <Number>
@@ -112,6 +130,28 @@
 <CourseAnnouncementFieldNameList> ::= "<CourseAnnouncementFieldName>(,<CourseAnnouncementFieldName>)*"
 
 <CourseAnnouncementOrderByFieldName> ::=
+        updatetime|
+        updatedate
+
+<CourseMaterialFieldName> ::=
+        alternatelink|
+        assigneemode|
+        courseid|
+        courseworkmaterialid|
+        creationtime|
+        creator|creatoruserid|
+        description|
+        id|
+        materials|
+        scheduledtime|
+        state|
+        title|
+        topicid|
+        updatetime|
+        workmaterialid
+<CourseMaterialFieldNameList> ::= "<CourseMaterialFieldName>(,<CourseMaterialFieldName>)*"
+
+<CourseMaterialOrderByFieldName> ::=
         updatetime|
         updatedate
 
@@ -218,6 +258,7 @@ The options `name <String>` and `teacher <UserItem>` are required when creating 
 gam create|add course [id|alias <CourseAlias>] <CourseAttribute>*
         [copyfrom <CourseID>
             [announcementstates <CourseAnnouncementStateList>]
+            [materialstates <CourseMaterialStateList>]
             [workstates <CourseWorkStateList>]
                 [markpublishedasdraft [<Boolean>]] [removeduedate [<Boolean>]]
                 [mapsharemodestudentcopy edit|none|view]
@@ -229,6 +270,7 @@ gam create|add course [id|alias <CourseAlias>] <CourseAttribute>*
 gam update course <CourseID> <CourseAttribute>+
         [copyfrom <CourseID>
             [announcementstates <CourseAnnouncementStateList>]
+            [materialstates <CourseMaterialStateList>]
             [workstates <CourseWorkStateList>]
                 [markpublishedasdraft [<Boolean>]] [removeduedate [<Boolean>]]
                 [mapsharemodestudentcopy edit|none|view]
@@ -239,6 +281,7 @@ gam update course <CourseID> <CourseAttribute>+
 gam update courses <CourseEntity> <CourseAttribute>+
         [copyfrom <CourseID>
             [announcementstates <CourseAnnouncementStateList>]
+            [materialstates <CourseMaterialStateList>]
             [workstates <CourseWorkStateList>]
                 [markpublishedasdraft [<Boolean>]] [removeduedate [<Boolean>]]
                 [mapsharemodestudentcopy edit|none|view]
@@ -250,13 +293,15 @@ gam update courses <CourseEntity> <CourseAttribute>+
 `copyfrom <CourseID>` allows copying of course announcements, work, topics and members from one course to another.
 * Accouncements - By default, no course announcements are copied
     * `announcementstates <CourseAnnouncementStateList>` - Copy class announcements with the specified states
+* Materials - By default, no course materials are copied
+    * `materialstates <CourseMaterialsStateList>` - Copy class materials with the specified states
 * Work - By default, no course work is copied
     * `workstates <CourseWorkStateList>` - Copy class work with the specified states
         * `markpublishedasdraft false` - Do not relabel published work as draft; this is the default
         * `markpublishedasdraft|markpublishedasdraft true` - Relabel published work as draft
         * `removeduedate false` - Remove due dates before the current time; this is the default
         * `removeduedate|removeduedate true` - Remove all due dates
-* Announcements and Work Materials files
+* Announcements, Materials and Work Materials files
     * `copymaterialsfiles false` - Copy links to files referenced by materials in the `copyfrom` course; this is the default
     * `copymaterialsfiles|copymaterialsfiles true` - Copy files referenced by materials in the `copyfrom` course
         * You must verify that the teacher of the course being created/updated has access to the files in the `copyfrom` course
@@ -274,8 +319,6 @@ When true, `logdrivefileids [<Boolean>>]` generates a CSV file with headers `cou
 lists all drive files in the course.
 
 The Classroom API does not support course materials of type `form`, they will not be copied.
-
-The Classroom API does not support stand-alone course material (+Create Material), it will not be copied.
 
 Drive files with `shareMode` `Each student will get a copy` don't seem to be able to be copied.
   * `mapsharemodestudentcopy edit` - Map `Each student will get a copy` to `Students can edit file`
@@ -414,6 +457,52 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
+## Display course materials
+```
+gam print course-materials [todrive <ToDriveAttribute>*]
+        (course|class <CourseEntity>)*|([teacher <UserItem>] [student <UserItem>] states <CourseStateList>])
+        (materialids <CourseMaterialIDEntity>)|((materialstates <CourseMaterialStateList>)*
+        (orderby <CourseMaterialOrderByFieldName> [ascending|descending])*)
+        [showcreatoremails|creatoremail] [showtopicnames] [fields <CourseMaterialFieldNameList>] [formatjson [quotechar <Character>]]
+        [timefilter creationtime|updatetime|scheduledtime] [start|starttime <Date>|<Time>] [end|endtime <Date>|<Time>]
+```
+By default, the `print course-materials` command displays course materials information for all courses.
+
+To get course materials information for a specific set of courses, use the following option; it can be repeated to select multiple courses.
+* `(course|class <CourseEntity>)*` - Display courses with the IDs specified in `<CourseEntity>`.
+
+To get course materials information for courses based on their having a particular participant, use the following options. Both options can be specified.
+* `teacher <UserItem>` - Display courses with the specified teacher.
+* `student <UserItem>` - Display courses with the specified student.
+
+To get course materials information for courses based on their state, use the following option. This option can be combined with the `teacher` and `student` options.
+By default, all course states are selected.
+* `states <CourseStateList>` - Display courses with any of the specified states.
+
+To get information about course materials created/updated/scheduled within a particular time frame, use the following options.
+* `timefilter creationtime|updatetime|scheduledtime` - select which event to filter
+* `start|starttime <Date>|<Time>` - specify the start of the time frame; if not specified, the time frame will be open ended at the start
+* `end|endtime <Date>|<Time>` - specify the end of the time frame; if not specified, the time frame will be open ended at the end
+For the filter to apply, `timefilter` and at least one of `start|starttime` and `end|endtime` must be specified.
+
+By default, all published course materials for a course are displayed; use the following options to select specific course materials.
+* `materialsids <CourseMaterialsIDEntity>` - Display course materials with the IDs specified in `<CourseMaterialsIDEntity>`.
+* `materialsstates <CourseMaterialsStateList>` - Display course materials with any of the specified states.
+
+By default, all course materials fields are displayed; use the following options to modify the output.
+* `showcreatoremails` - Display course materials creator email; requires an additional API call per course materials.
+* `showtopicnames` - Display topic names; requires and additional API call per course.
+* `fields <CourseMaterialsFieldNameList>` - Select specific fields to display.
+
+By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
+* `formatjson` - Display the fields in JSON format.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
 ## Display course topics
 ```
 gam print course-topics [todrive <ToDriveAttribute>*]
@@ -465,8 +554,6 @@ gam print course-work [todrive <ToDriveAttribute>*]
 ```
 By default, the `print course-work` command displays course work information for all courses.
 
-The Classroom API does not support stand-alone course material (+Create Material), it will not be displayed.
-
 To get course work information for a specific set of courses, use the following option; it can be repeated to select multiple courses.
 * `(course|class <CourseEntity>)*` - Display courses with the IDs specified in `<CourseEntity>`.
 
@@ -484,7 +571,7 @@ To get information about course work created/updated/scheduled within a particul
 * `end|endtime <Date>|<Time>` - specify the end of the time frame; if not specified, the time frame will be open ended at the end
 For the filter to apply, `timefilter` and at least one of `start|starttime` and `end|endtime` must be specified.
 
-By default, all course work for a course is displayed; use the following options to select specific course work.
+By default, all pub`lished course work for a course is displayed; use the following options to select specific course work.
 * `workids <CourseWorkIDEntity>` - Display course work with the IDs specified in `<CourseWorkIDEntity>`.
 * `workstates <CourseWorkStateList>` - Display course work with any of the specified states.
 
