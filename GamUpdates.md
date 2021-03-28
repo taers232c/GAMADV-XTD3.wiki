@@ -7,6 +7,24 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.00.04
+
+Updated `<CalendarAttribute>` to allow specifying a list of email notification event types.
+
+Previously, you had to specify each email notification event type individually (this still works).
+```
+<CalendarEmailNotificatonEventType> ::=
+        eventcreation|eventchange|eventcancellation|eventresponse|agenda
+<CalendarEmailNotificatonEventTypeList> ::=
+        <CalendarEmailNotificatonEventType>(,<CalendarEmailNotificatonEventType>)*
+
+<CalendarAttribute> ::=
+...
+        (notification clear|(email <CalendarEmailNotificatonEventTypeList>))|
+
+gam user user@domain.con update calendar primary notification email eventchange,eventcancellation
+```
+
 ### 6.00.03
 
 Fixed bug in `gam calendar update event` introduced in 5.34.02 where updating an event's start or end time appeared to work

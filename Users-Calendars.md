@@ -77,13 +77,17 @@
         grape|graphite|lavender|mango|peacock|pistachio|
         pumpkin|radicchio|sage|tangerine|tomato|wisteria|
 
+<CalendarEmailNotificatonEventType> ::=
+        eventcreation|eventchange|eventcancellation|eventresponse|agenda
+<CalendarEmailNotificatonEventTypeList> ::=
+        <CalendarEmailNotificatonEventType>(,<CalendarEmailNotificatonEventType>)*"
+				   
 <CalendarAttribute> ::=
         (backgroundcolor <ColorValue>)|
         (colorindex|colorid <CalendarColorIndex>)|
         (foregroundcolor <ColorValue>)|
         (hidden <Boolean>)|
-        (notification clear|(email eventcreation|eventchange|eventcancellation|
-                                       eventresponse|agenda))|
+        (notification clear|(email <CalendarEmailNotificatonEventTypeList>))|
         (reminder clear|(email|popup <Number>)|(<Number> email|popup))|
         (selected <Boolean>)|
         (summary <String>)
