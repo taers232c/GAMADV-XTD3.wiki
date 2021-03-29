@@ -52,7 +52,7 @@ By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 
 ## Display invitations status
-Yhis is the same list as found at: Admin Console/Users/More (top right)/Transfer tool for unmanaged users
+This is the same list as found at: Admin Console/Users/More (top right)/Transfer tool for unmanaged users
 ```
 gam show userinvitations
         [state notyetsent|invited|accepted|declined]
