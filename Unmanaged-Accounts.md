@@ -7,8 +7,8 @@
 - [Cancel an invitation](#cancel-an-invitation)
 - [Check status of an invitation](#check-status-of-an-invitation)
 - [Display invitations status](#display-invitations-status)
-- [Verify eligibility for invitation](#verify-eligibility-for_invitation)
-- [Bulk verify eligibility for invitation](#bulk-verify-eligibility-for_invitation)
+- [Verify eligibility for invitation](#verify-eligibility-for-invitation)
+- [Bulk verify eligibility for invitation](#bulk-verify-eligibility-for-invitation)
 
 ## API documentation
 * https://support.google.com/a/answer/6178640
