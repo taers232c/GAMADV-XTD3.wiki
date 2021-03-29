@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.00.05
+
+Fixed bug in `gam print vaultcounts ... everyone` which caused the following error:
+```
+ERROR: getUsersToModify coding error
+```
+
 ### 6.00.04
 
 Updated `<CalendarAttribute>` to allow specifying a list of email notification event types.
