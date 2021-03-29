@@ -47,6 +47,7 @@ Collections
 * [Drive File Selection](Drive-File-Selection)
 
 Client Access
+* [Addresses](Addresses)
 * [Administrators](Administrators)
 * [Alert Center](Alert-Center)
 * [Aliases](Aliases)
