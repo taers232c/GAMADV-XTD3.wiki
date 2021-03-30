@@ -639,7 +639,7 @@ gam info user [<UserItem>]
         [nobuildingnames|buildingnames]
         [nogroups|groups]
         [nolicenses|nolicences|licenses|licences]
-        [noschemas|allschemas|(schemas|custom <SchemaNameList>)|(customschemas <SchemaNameList>)]
+        [noschemas|allschemas|(schemas|custom|customschemas <SchemaNameList>)]
         [userview] <UserFieldName>* [fields <UserFieldNameList>]
         [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
 ```
@@ -651,7 +651,7 @@ gam info users <UserTypeEntity>
         [nobuildingnames|buildingnames]
         [nogroups|groups]
         [nolicenses|nolicences|licenses|licences]
-        [noschemas|allschemas|(schemas|custom <SchemaNameList>)|(customschemas <SchemaNameList>)]
+        [noschemas|allschemas|(schemas|custom|customschemas <SchemaNameList>)]
         [userview] <UserFieldName>* [fields <UserFieldNameList>]
         [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
 gam <UserTypeEntity> info users
@@ -660,7 +660,7 @@ gam <UserTypeEntity> info users
         [nobuildingnames|buildingnames]
         [nogroups|groups]
         [nolicenses|nolicences|licenses|licences]
-        [noschemas|allschemas|(schemas|custom <SchemaNameList>)|(customschemas <SchemaNameList>)]
+        [noschemas|allschemas|(schemas|custom|customschemas <SchemaNameList>)]
         [userview] <UserFieldName>* [fields <UserFieldNameList>]
         [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
 ```
@@ -671,6 +671,7 @@ Starting in version `5.23.01`, the variable `quick_info_user` was added to `gam.
 (Prior to version `5.23.01`, assume `quick_info_user = False`.)
 
 `quick_info_user = False`: Gam makes additional API calls to get more information; you can selectively eliminate these calls to improve performance.
+
 * `noaliases` - Do not get alias information
 * `nobuildingnames` - Do not get building names for locations
 * `nogroups` - Do not get group membership information
@@ -686,7 +687,7 @@ Starting in version `5.23.01`, the variable `quick_info_user` was added to `gam.
 * `allschemas` - Display all custom schemas
 
 These existing options enable the display of additional information.
-* `schemas|custom <SchemaNambeList>` - Display the specified custom schemas
+* `schemas|custom|customschemas <SchemaNameList>` - Display the specified custom schemas
 * `(products|product <ProductIDList>)|(skus|sku <SKUIDList>)` - Display license information for a selected list of products/SKUs.
 
 By default, Gam displays fields that only an adminstrator can view.
@@ -694,7 +695,6 @@ By default, Gam displays fields that only an adminstrator can view.
 
 By default, Gam displays all fields for a user.
 * `<UserFieldName>* [fields <UserFieldNameList>]` - Only display selected fields.
-* `customschemas <SchemaNameList>` - Display selected list of schemas
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -721,7 +721,8 @@ gam print users [todrive <ToDriveAttribute>*]
          [limittoou <OrgUnitPath>] [deleted_only|only_deleted])
         [orderby <UserOrderByFieldName> [ascending|descending]]
         [groups|groupsincolumns] [license|licenses|licence|licences]
-        [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
+	[schemas|custom|customschemas all|<SchemaNameList>]
+        [emailpart|emailparts|username]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
         [delimiter <Character>] [sortheaders [<Boolean>]] [scalarsfirst [<Boolean>]]
         [formatjson [quotechar <Character>]] [quoteplusphonenumbers]
@@ -740,7 +741,8 @@ By default, users in all domains in the account are selected; these options allo
 gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
         [orderby <UserOrderByFieldName> [ascending|descending]]
         [groups|groupsincolumns] [license|licenses|licence|licences]
-        [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
+	[schemas|custom|customschemas all|<SchemaNameList>]
+        [emailpart|emailparts|username][schemas|custom all|<SchemaNameList>]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
         [delimiter <Character>] [sortheaders [<Boolean>]] [scalarsfirst [<Boolean>]]
         [formatjson [quotechar <Character>]] [quoteplusphonenumbers]
@@ -748,7 +750,8 @@ gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
 gam <UserTypeEntity> print users [todrive <ToDriveAttribute>*]
         [orderby <UserOrderByFieldName> [ascending|descending]]
         [groups|groupsincolumns] [license|licenses|licence|licences]
-        [emailpart|emailparts|username] [schemas|custom all|<SchemaNameList>]
+	[schemas|custom|customschemas all|<SchemaNameList>]
+        [emailpart|emailparts|username]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
         [delimiter <Character>] [sortheaders [<Boolean>]] [scalarsfirst [<Boolean>]]
         [formatjson [quotechar <Character>]] [quoteplusphonenumbers]
