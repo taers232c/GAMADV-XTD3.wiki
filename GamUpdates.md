@@ -7,6 +7,15 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.00.08
+
+Fixed bug in `gam print course-materials fields <CourseAnnouncementFieldNameList>` that caused the following error:
+```
+Course: <CourseID>, Print Failed: Request contains an invalid argument.
+```
+
+Code cleanup for `gam print course-work` and `gam print course-materials`.
+
 ### 6.00.07
 
 Added option `splitupdate` to `gam <UserTypeEntity> update calattendees` to handle replacing
