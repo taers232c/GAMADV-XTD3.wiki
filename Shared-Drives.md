@@ -218,13 +218,13 @@ gam <UserTypeEntity> delete teamdrive <SharedDriveEntity>
 ```
 
 ## Change Shared Drive visibility
+These commands change the visibiity for the Google administrator named in oauth2.txt
+who must be a member of the Shared Drive.
 ```
 gam hide teamdrive <SharedDriveEntity>
-gam <UserTypeEntity> hide teamdrive <SharedDriveEntity>
-
-gam  unhide teamdrive <SharedDriveEntity>
-gam <UserTypeEntity> unhide teamdrive <SharedDriveEntity>
+gam unhide teamdrive <SharedDriveEntity>
 ```
+
 ## Display Shared Drives
 These commands are used to get information about Shared Drives themselves, not the files/folders on the Shared Drives.
 
