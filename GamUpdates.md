@@ -7,6 +7,15 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.00.07
+
+Added option `splitupdate` to `gam <UserTypeEntity> update calattendees` to handle replacing
+an email alias with its primary email in the event attendee list.
+By default, when you try to replace an email alias with its primary email, the Google Calendar API
+detects that the underlying user ID is the same and doesn't change the address. The `splitupdate`
+option causes GAM to make two updates to the attendee list; the first removes the alias and
+the second adds the primary email.
+
 ### 6.00.06
 
 Added command `gam print addresses [todrive <ToDriveAttribute>*]` that produces a
@@ -439,7 +448,7 @@ In previous versions, you had to surround `<FieldNameFilter>` with `^$` to get t
 
 ### 5.25.19
 
-Fixed bug introduced in 5.25.18  where using `todrive_noemail false` or `tdnoemail false` caused a trap. 
+Fixed bug introduced in 5.25.18  where using `todrive_noemail false` or `tdnoemail false` caused a trap.
 
 ### 5.25.18
 
@@ -1125,7 +1134,7 @@ This is Beta software from Google, use with caution.
 
 ### 5.11.00
 
-Added options `ciallfields` and `cifields <CIGroupFieldNameList>` to `gam info|print groups`. 
+Added options `ciallfields` and `cifields <CIGroupFieldNameList>` to `gam info|print groups`.
 These allow display of `Cloud Identity Groups` information.
 * https://cloud.google.com/identity/docs/groups
 * https://gsuiteupdates.googleblog.com/2020/08/new-api-cloud-identity-groups-google.html
@@ -1219,7 +1228,7 @@ Improved error handling in `gam create vaultexport matter <MatterItem>` of `quot
 ### 5.08.16
 
 Updated code in `gam <UserTypeEntity> get drivefile <DriveFileEntity> csvsheet <SheetEntity>` and `gsheet(:<FieldName>)+ <UserGoogleSheet>`
-to handle unexpected data in Spreadsheet URL. 
+to handle unexpected data in Spreadsheet URL.
 
 ### 5.08.15
 
@@ -2054,7 +2063,7 @@ Added `csv_output_header_drop_filter` to `gam.cfg` to allow CSV header filtering
 Thanks to @bousquf for the following enhancement. You want to send a message from an authorized group
 but a group email address can't be used in the Gmail API as the sender.
 
-Added the option `mailbox <EmailAddress>` to `gam sendemail` to allow specifying the sender email address used in the Gmail API as different from `from <EmailAddress>`. 
+Added the option `mailbox <EmailAddress>` to `gam sendemail` to allow specifying the sender email address used in the Gmail API as different from `from <EmailAddress>`.
 
 For example:
 ```
@@ -2371,7 +2380,7 @@ Added `showcmds` option to `gam csv` to allow monitoring of execution processing
 
 Instruct user to perform `gam update project` when permission is denied to access service account keys.
 
-### 4.99.14 
+### 4.99.14
 
 Improve error handling in `gam check serviceaccount` when checking the age of the private key in `oauth2service.json`.
 
@@ -2547,7 +2556,7 @@ equivalent to the old forms; the old forms are still defined.
 ```
 New
 gam check svcacct <UserTypeEntity> (scope|scopes <APIScopeURLList>)*
-gam update svcacct <UserTypeEntity> 
+gam update svcacct <UserTypeEntity>
 
 Old
 gam <UserTypeEntity> check serviceaccount (scope|scopes <APIScopeURLList>)*
@@ -2957,7 +2966,7 @@ gam user user@domain.com print filelist corpora onlyteamdrives allfields showdri
 When you execute a `gam print filelist` command with a query or permission match, there may be no files output;
 in this case, there is only a header row: `Owner'. Subsequent gam commands to process the file will fail.
 ```
-$ gam redirect csv ./Files.csv user user@domain.com print filelist query "name contains 'abcd'" fields id,name 
+$ gam redirect csv ./Files.csv user user@domain.com print filelist query "name contains 'abcd'" fields id,name
 Getting all Drive Files/Folders that match query ('me' in owners and name contains 'abcd') for user@domain.com
 Got 0 Drive Files/Folders that matched query ('me' in owners and name contains 'abcd') for user@domain.com...
 $ more Files.csv
@@ -3235,7 +3244,7 @@ Following Jay's lead, added additional platform information to `gam version`.
 ### 4.94.03
 
 Added additional client access scopes for `todrive_clientaccess`.
-* [Todrive](Todrive) See Client access 
+* [Todrive](Todrive) See Client access
 
 ### 4.94.02
 
@@ -3888,7 +3897,7 @@ domains under one Customer ID, this allows selection of users from specific doma
 * `domains <DomainNameListList>` - All users
 * `domains_ns <DomainNameListList>` - Non-suspended users
 * `domains_susp <DomainNameListList>` - Suspended users
-  
+
 Added `attendeestatus [optional] [accepted|declined|needsaction|tentative] <EmailAddress>`
 to `gam calendar create/update event` to allow adding an attendee with the specified status.
 

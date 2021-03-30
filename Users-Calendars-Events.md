@@ -541,7 +541,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Update calendar event attendees
 ```
 gam <UserTypeEntity> update calattendees <UserCalendarEntity> <EventEntity> [anyorganizer]
-        [<EventNotificationAttribute>] [doit]
+        [<EventNotificationAttribute>] [splitupdate] [doit]
         (csv <FileName>|(gsheet <UserGoogleSheet>))*
         (delete <EmailAddress>)*
         (deleteentity <EmailAddressEntity>)*
@@ -585,5 +585,10 @@ For `add`, `addstatus` and `addentitystatus`:
 For `replace`, `replacestatus`, `updatestatus` and `updateentitystatus`:
 * `<AttendeeAttendance>` - Default is no change from current value
 * `<AttendanceStatus>` - Default is no change from current value
+
+By default, when you try to replace an email alias with its primary email, the Google Calendar API
+detects that the underlying user ID is the same and doesn't change the address. The `splitupdate`
+option causes GAM to make two updates to the attendee list; the first removes the alias and
+the second adds the primary email.
 
 The attendee changes are displayed but not processed unless `doit` is specified.
