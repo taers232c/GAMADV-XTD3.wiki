@@ -5,7 +5,7 @@
   - [Definitions](#definitions)
   - [Quoting rules](#quoting-rules)
   - [Display Chrome installed apps counts](#display-chrome-installed-apps-counts)
-  - [Display Chrome devices with a specific installed application](#display-chrome-with-a-specific-installed-application)
+  - [Display Chrome devices with a specific installed application](#display-chrome-devices-with-a-specific-installed-application)
 
 ## API documentation
 
