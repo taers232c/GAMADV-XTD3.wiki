@@ -86,7 +86,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Display Chrome devices with a specific installed application
 ```
 gam show chromeappdevices
-        appid <AppID> apptype extension|app|theme|hostedapp|androidapp
+        appid <AppID> apptype <AppType>
         [(ou <OrgUnitItem>)|(ou_and_children <OrgUnitItem>)|
          (ous <OrgUnitList>)|(ous_and_children <OrgUnitList>)]
         [start <Date>] [end <Date>]
@@ -106,7 +106,7 @@ By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam print chromeappdevices [todrive <ToDriveAttribute>*]
-        appid <AppID> apptype extension|app|theme|hostedapp|androidapp
+        appid <AppID> apptype <AppType)
         [(ou <OrgUnitItem>)|(ou_and_children <OrgUnitItem>)|
          (ous <OrgUnitList>)|(ous_and_children <OrgUnitList>)]
         [start <Date>] [end <Date>]
