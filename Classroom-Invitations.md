@@ -125,7 +125,7 @@ By default, all course states are selected.
 By default, for `show`, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 
-By default, for `print`, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
+By default, for `print`, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain

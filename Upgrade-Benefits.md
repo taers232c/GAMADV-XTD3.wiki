@@ -50,7 +50,7 @@ gam redirect stdout ./File.out multiprocess redirect stderr ./File.err multiproc
 gam redirect stdout ./File.out multiprocess redirect stderr stderr csv File.csv gam <Command>
 ```
 
-You can choose to have GAMADV-XTD3 bracket the ouput from each process with lines that show the command being executed.
+You can choose to have GAMADV-XTD3 bracket the output from each process with lines that show the command being executed.
 ```
 gam config show_multiprocess_info true redirect stdout ./File.out multiprocess redirect stderr ./File.err multiprocess csv File.csv gam <Command>
 gam config show_multiprocess_info true redirect stdout ./File.out multiprocess redirect stderr stderr csv File.csv gam <Command>

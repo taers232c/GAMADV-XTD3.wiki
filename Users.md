@@ -794,7 +794,7 @@ In the output, primaryEmail is the always the first column; these options contro
 * `<UserFieldName>*|fields <UserFieldNameList>` - The columns appear in the order that the fields are specified.
 * `scalarsfirst [true]` - When columns are sorted by name, scalar fields appear before repeating fields.
 
-By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
 
 When you perform `gam print users` with the following `todrive` options to update a sheet within a Google Sheets file:
@@ -834,7 +834,7 @@ gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
 gam <UserTypeEntity> print users [todrive <ToDriveAttribute>*]
         [formatjson [quotechar <Character>]] [countonly]
 ```
-By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain

@@ -175,7 +175,7 @@ By default, Gam displays informations for all guardians; you can limit the displ
 
 The Classroom API does not return the student email address, use the `showstudentemails` option to get the student email address. This requires an additional API call per student.
 
-By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain

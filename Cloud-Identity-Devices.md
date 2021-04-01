@@ -199,7 +199,7 @@ To OR query terms, put the terms im multiple queries:
 ```
 gam print devices queries "'model:iPhone 6','model:samsung'"
 ```
-By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
@@ -254,7 +254,7 @@ gam print deviceusers [todrive <ToDriveAttribute>*]
         [orderby <DeviceOrderByFieldName> [ascending|descending]]
         [formatjson [quotechar <Character>]]
 ```
-By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain

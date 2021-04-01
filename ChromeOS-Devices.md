@@ -341,7 +341,7 @@ otherwise, the remaining field names will appear in the order specified.
 - `start <Date>` and `end <Date>` - Constrain activeTimeRanges, cpuStatusReports, deviceFiles and systemRamFreeReports to fall within the specified `<Dates>`. If a `<Date>` isn't specified, there is no filtering in that range.
 - `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
 
-By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format:
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format:
 
 - `formatjson` - Display the fields in JSON format.
 
@@ -445,7 +445,7 @@ gam <CrOSTypeEntity> print crosactivity [todrive <ToDriveAttribute>*]
 
 - `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
 
-By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format:
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format:
 
 - `formatjson` - Display the fields in JSON format.
 

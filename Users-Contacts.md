@@ -339,7 +339,7 @@ If `showgroupnameslist` and `formatjson` are both specified, the key `ContactGro
 will be added to the JSON output.
 This key and its values can be used when creating contacts with the `json` option to set contact groups.
 
-By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
@@ -370,7 +370,7 @@ gam <UserTypeEntity> print contactgroups [todrive <ToDriveAttribute>*] [updated_
         [orderby <ContactOrderByFieldName> [ascending|descending]]
         [formatjson [quotechar <Character>]]
 ```
-By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain

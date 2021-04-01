@@ -265,7 +265,7 @@ If `<ContactSelection>` is not specified, all contacts are displayed.
 
 If `countsonly` is specified, no contact fields are displayed, just the number of contacts.
 
-By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format,
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain

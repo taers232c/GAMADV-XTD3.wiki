@@ -234,7 +234,7 @@ Select the fields to be displayed:
 * `allfields/full` - Display all fields
 * `<BrowserFieldName>* [fields <BrowserFieldNameList>]` - Displaya selected list of fields
 
-By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format:
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format:
 * `formatjson` - Display the fields in JSON format.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
@@ -415,7 +415,7 @@ Select the fields to be displayed:
 * `allfields` - Display all fields; this is the default
 * `<BrowserTokenFieldName>* [fields <BrowserTokenFieldNameList>]` - Displaya selected list of fields
 
-By default, Gam displays the information as columns of fields; the following option causes the ouput to be in JSON format:
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format:
 * `formatjson` - Display the fields in JSON format.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
