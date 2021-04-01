@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.01.01
+
+Updated `gam print|show chromeversions` to avoid a trap where a version was returned without a `version` field.
+
 ### 6.01.00
 
 Added the capability to access two new areas.
