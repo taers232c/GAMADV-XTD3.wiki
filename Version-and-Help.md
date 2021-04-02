@@ -3,9 +3,9 @@
 Print the current version of Gam with details
 ```
 gam version
-GAMADV-XTD3 6.01.02 - https://github.com/taers232c/GAMADV-XTD3
+GAMADV-XTD3 6.01.03 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
-Python 3.9.2 64-bit final
+Python 3.9.3 64-bit final
 google-api-python-client 2.0.2
 httplib2 0.19.0
 MacOS High Sierra 10.13.6 x86_64
@@ -16,9 +16,9 @@ Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, customer_id: my_c
 Print the current version of Gam with details and time offset information
 ```
 gam version timeoffset
-GAMADV-XTD3 6.01.02 - https://github.com/taers232c/GAMADV-XTD3
+GAMADV-XTD3 6.01.03 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
-Python 3.9.2 64-bit final
+Python 3.9.3 64-bit final
 google-api-python-client 2.0.2
 httplib2 0.19.0
 MacOS High Sierra 10.13.6 x86_64
@@ -30,15 +30,15 @@ Your system time differs from www.googleapis.com by less than 1 second
 Print the current version of Gam with details and SSL information
 ```
 gam version extended
-GAMADV-XTD3 6.01.02 - https://github.com/taers232c/GAMADV-XTD3
+GAMADV-XTD3 6.01.03 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
-Python 3.9.2 64-bit final
+Python 3.9.3 64-bit final
 google-api-python-client 2.0.2
 httplib2 0.19.0
 MacOS High Sierra 10.13.6 x86_64
 Path: /Users/Admin/bin/gamadv-xtd3
 Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, customer_id: my_customer, domain.com
-OpenSSL 1.1.1g  21 Apr 2020
+OpenSSL 1.1.1k  21 Apr 2020
 www.googleapis.com connects using TLSv1.2 ECDHE-RSA-CHACHA20-POLY1305
 Your system time differs from www.googleapis.com by less than 1 second
 ```
@@ -58,7 +58,7 @@ MacOS High Sierra 10.13.6 x86_64
 Path: /Users/Admin/bin/gamadv-xtd3
 Version Check:
   Current: 4.99.28
-   Latest: 6.01.02
+   Latest: 6.01.03
 echo $?
 1
 ```
@@ -66,7 +66,7 @@ echo $?
 Print the current version number without details
 ```
 gam version simple
-6.01.02
+6.01.03
 ```
 In Linux/MacOS you can do:
 ```
@@ -76,9 +76,9 @@ echo $VER
 Print the current version of Gam and address of this Wiki
 ```
 gam help
-GAM 6.01.02 - https://github.com/taers232c/GAMADV-XTD3
+GAM 6.01.03 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
-Python 3.9.2 64-bit final
+Python 3.9.3 64-bit final
 google-api-python-client 2.0.2
 httplib2 0.19.0
 MacOS High Sierra 10.13.6 x86_64
