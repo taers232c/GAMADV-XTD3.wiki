@@ -6,6 +6,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
   - `bash <(curl -s -S -L https://git.io/fhZWP) -l -d <Path>`
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
+### 6.01.03
+
+Upgraded to Python 3.9.3.
+
+Upgraded to OpenSSL 1.1.1k.
 
 ### 6.01.02
 
