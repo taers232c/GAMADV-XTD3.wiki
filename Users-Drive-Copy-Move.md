@@ -16,7 +16,7 @@
 * https://developers.google.com/drive/api/v3/search-files
 
 ## Definitions
-[Drive File Selection](Drive-File-Selection)
+See [Drive File Selection](Drive-File-Selection) for symbols not listed here, such as `<DriveFileEntity>`
 ```
 <CorporaAttribute> ::= allteamdrives|domain|onlyteamdrives|user
 <DomainName> ::= <String>(.<String>)+

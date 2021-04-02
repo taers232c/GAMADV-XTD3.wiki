@@ -20,7 +20,7 @@
     * Explains how background transfers work, including orphaned files, trashed file behaviour (not transfered), etc.
 
 ## Definitions
-[Drive File Selection](Drive-File-Selection)
+See [Drive File Selection](Drive-File-Selection) for symbols not listed here, such as `<DriveFileEntity>`
 ```
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>

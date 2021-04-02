@@ -26,7 +26,7 @@
 * https://developers.google.com/drive/api/v3/search-shareddrives
 
 ## Definitions
-[Drive File Selection](Drive-File-Selection)
+See [Drive File Selection](Drive-File-Selection) for symbols not listed here, such as `<DriveFileEntity>`
 ```
 <DriveFileACLRole> ::=
         commenter|contentmanager|editor|fileorganizer|organizer|owner|reader|writer

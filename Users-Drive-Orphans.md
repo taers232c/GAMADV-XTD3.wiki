@@ -8,6 +8,7 @@
 * https://developers.google.com/drive/v3/reference/files
 
 ## Definitions
+See [Drive File Selection](Drive-File-Selection) for symbols not listed here, such as `<DriveFileEntity>`
 ```
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
