@@ -1,10 +1,10 @@
 # Chrome Version Counts
 
-- [Chrome Version Counts](#chrome-versions-counts)
+- [Chrome Version Counts](#chrome-version-counts)
   - [API documentation](#api-documentation)
   - [Definitions](#definitions)
   - [Quoting rules](#quoting-rules)
-  - [Display Chrome versions counts](#display-chrome-versions-counts)
+  - [Display Chrome version counts](#display-chrome-version-counts)
 
 ## API documentation
 
@@ -43,7 +43,7 @@ Typically, you will enclose the entire list in double quotes and quote each item
 - Items, separated by spaces, with spaces, commas or single quotes in the items themselves
    * ```"'it em' 'it,em' \"it'em\""```
 
-## Display Chrome versions counts
+## Display Chrome version counts
 ```
 gam show chromeversions
         [(ou <OrgUnitItem>)|(ou_and_children <OrgUnitItem>)|
