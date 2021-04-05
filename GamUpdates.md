@@ -7,6 +7,17 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.01.05
+
+Added the capability to display Chrome version history.
+* https://github.com/taers232c/GAMADV-XTD3/wiki/Chrome-Version-History
+
+Added the option `verifynotinvitable` to `gam create|update alias|group|user` that causes GAM to verify
+that the email address being created/updated is not that of an unmanaged account; if it is, the
+command is not performed.
+
+Updated google-api-python-client to version 2.1.0.
+
 ### 6.01.04
 
 Fixed bug in `gam report usage customer` that caused a trap.

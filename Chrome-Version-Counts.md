@@ -1,6 +1,6 @@
-# Chrome Versions Counts
+# Chrome Version Counts
 
-- [Chrome Versions Counts](#chrome-versions-counts)
+- [Chrome Version Counts](#chrome-versions-counts)
   - [API documentation](#api-documentation)
   - [Definitions](#definitions)
   - [Quoting rules](#quoting-rules)
