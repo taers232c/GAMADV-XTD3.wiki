@@ -45,7 +45,7 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         (teamdriveparentid <DriveFolderID>)|(teamdriveparent <SharedDriveName>)|
         (teamdriveparentid <SharedDriveID> teamdriveparentname <DriveFolderName>)|
         (teamdriveparent <SharedDriveName> teamdriveparentname <DriveFolderName>)
-
+```
 * The following right-hand side characters are literal: `{}[],'":`
 * The following right-hand side characters are part of the meta-syntax: `<>()*|`
 ```
