@@ -42,7 +42,7 @@ Foe `google data studio` and `drive and docs`, there are options to control the 
 * `all` or `privacy_level private,shared` - Transfer all files
 
 For calendars, there is an option to indicate whether to release resources for future events; if the option is not specified, resources will not be released.
-* `release_resources` or `release_resources r=true` - Release resources for future events
+* `release_resources` or `release_resources true` - Release resources for future events
 
 A `<TransferID>` is returned which can be used to monitor the progress of the transfer.
 
