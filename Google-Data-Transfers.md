@@ -1,6 +1,5 @@
 # Google Data Transfers
 - [API documentation](#api-documentation)
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Display transfer apps](#display-transfer-apps)
 - [Create transfers](#create-transfers)
