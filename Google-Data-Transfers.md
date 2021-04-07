@@ -1,7 +1,6 @@
 # Google Data Transfers
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
-- [Quoting rules](#quoting-rules)
 - [Special quoting](#special-quoting)
 - [Display transfer apps](#display-transfer-apps)
 - [Create transfers](#create-transfers)
@@ -25,18 +24,6 @@
 <NewOwnerID> ::= <UserItem>
 <TransferID> ::= <String>
 ```
-## Quoting rules
-Items in a list can be separated by commas or spaces; if an item itself contains a comma, a space or a single quote, special quoting must be used.
-Typically, you will enclose the entire list in double quotes and quote each item in the list as detailed below.
-
-- Items, separated by commas, without spaces, commas or single quotes in the items themselves
-   * ```"item,item,item"```
-- Items, separated by spaces, without spaces, commas or single quotes in the items themselves
-   * ```"item item item"```
-- Items, separated by commas, with spaces, commas or single quotes in the items themselves
-   * ```"'it em','it,em',\"it'em\""```
-- Items, separated by spaces, with spaces, commas or single quotes in the items themselves
-   * ```"'it em' 'it,em' \"it'em\""```
 
 ## Display transfer apps
 ```
