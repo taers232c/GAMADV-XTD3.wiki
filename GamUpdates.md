@@ -7,6 +7,12 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.01.08
+
+Following Jay's lead, cleaned up field names in `gam print chromehistory`.
+
+Following Jay's lead, added new license SKU `Google Workspace Frontline'
+
 ### 6.01.07
 
 Following Jay's lead, added additional columns to `gam print chromehistory`.

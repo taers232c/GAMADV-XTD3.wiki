@@ -71,7 +71,8 @@
 | Google Workspace for Education Standard | 1010310005 | gwes |
 | Google Workspace for Education Standard (Staff) | 1010310006 | gwesstaff |
 | Google Workspace for Education Standard (Extra Student) | 1010310007 | gwesstudent |
-| Google Workspace for Edutation: Teaching and Learning Upgrde | 1010370001 | gwetlu |
+| Google Workspace for Edutation: Teaching and Learning Upgrade | 1010370001 | gwetlu |
+| Google Workspace Frontline | 1010020030 | workspacefrontline | workspacefrontlineworker |
 
 ## Definitions
 ```
@@ -122,6 +123,7 @@
         standard | free | Google-Apps |
         vault | googlevault | Google-Vault |
         vfe | googlevaultformeremployee | Google-Vault-Former-Employee |
+        workspacefrontline | workspacefrontlineworker | 1010020030 |
         voicepremier | gvpremier | googlevoicepremier | 1010330002 |
         voicestandard | gvstandard | googlevoicestandard | 1010330004 |
         voicestarter | gvstarter | googlevoicestarter | 1010330003 |
