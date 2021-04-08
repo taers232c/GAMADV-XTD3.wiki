@@ -232,7 +232,7 @@ Here is how that data is represented in GAM:
 Locations:
   type: desk
     area: desk
-    buildingId: 0e466df8-0000-1111-2222-ca7a664db29a
+    buildingId: Building-ID
     buildingName: Building name
     floorName: Floor name
     floorSection: Floor section
@@ -252,7 +252,7 @@ External IDs:
 ```
 These options will set those values:
 ```
-location type desk area desk buildingid 0e466df8-0000-1111-2222-ca7a664db29a floorname "Floor name" floorsection "Floor section" endlocation
+location type desk area desk buildingid Building-ID floorname "Floor name" floorsection "Floor section" endlocation
 organization customtype "" description "Type of employee" costcenter "Cost center" department "Department" title "Job Title" primary
 relation manager manageremail@domain.com
 externalid organization "Employee ID"
