@@ -14,7 +14,7 @@
 <DataTransferService> ::=
         calendar|
         currents|
-        "google data studio"|
+        datastudio|"google data studio"|
         googledrive|gdrive|drive|"drive and docs"
 <DataTransferServiceList> ::= "<DataTransferService>(,<DataTransferService>)*"
 
