@@ -188,6 +188,7 @@ drwxr-x---+ 16 admin  admin   544 Nov  2 07:25 gamcache
 
 admin@server:/Users/admin/bin/gamadv-xtd3$ cp -p $OLDGAMPATH/client_secrets.json ~/.gam/
 admin@server:/Users/admin/bin/gamadv-xtd3$ cp -p $OLDGAMPATH/oauth2service.json ~/.gam/
+admin@server:/Users/admin/bin/gamadv-xtd3$ cp -p $OLDGAMPATH/oauth2.txt ~/.gam/
 admin@server:/Users/admin/bin/gamadv-xtd3$ ls -l ~/.gam
 total 40
 -rw-r-----+ 1 admin  staff   553 Mar  3 09:23 client_secrets.json
