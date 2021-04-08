@@ -1,6 +1,7 @@
 # Chrome Policies
 
 - [Chrome Policies](#chrome-policies)
+  - [Chrome Version History](Chrome-Version-History)
   - [API documentation](#api-documentation)
   - [Definitions](#definitions)
   - [Display Chrome policy schemas](#display-chrome-policy-schemas)
@@ -62,11 +63,16 @@ gam update chromepolicy (<SchemaName> (<Field> <Value>)+)+
 ```
 You update a schema by specifying its name and one or more fields and values.
 
-### Example
-Restrict students from adding addittional printers and set default printing to black and white.
+### Examples
+Restrict student users from adding additional printers and set default printing to black and white.
 ```
 gam update chromepolicy chrome.users.UserPrintersAllowed userPrintersAllowed false chrome.users.DefaultPrintColor printingColorDefault MONOCHROME orgunit "/Students" 
 ```
+For student users, specify that Chrome browsers should be updated to the latest stable Chrome browser version.
+```
+gam update chromepolicy chrome.users.chromeBrowserUpdates targetVersionPrefixSetting stable-0  orgunit "/Students" 
+```
+
 ## Delete Chrome policy
 You can delete a policy for all printers/users within an OU or for a specific printer within an OU.
 ```

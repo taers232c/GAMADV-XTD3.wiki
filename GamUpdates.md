@@ -11,7 +11,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 Following Jay's lead, cleaned up field names in `gam print chromehistory`.
 
-Following Jay's lead, added new license SKU `Google Workspace Frontline'
+Following Jay's lead, added new license SKU `Google Workspace Frontline`.
 
 ### 6.01.07
 
