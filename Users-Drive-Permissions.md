@@ -188,11 +188,13 @@ gam <UserTypeEntity> info drivefileacl <DriveFileEntity> <DriveFilePermissionIDo
         [showtitles] [formatjson]
 gam <UserTypeEntity> show drivefileacls <DriveFileEntity>
         <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
+        [includepermissionsforview published]
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson]
 gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttributes>*]
         <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
+        [includepermissionsforview published]
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson [quotechar <Character>]]

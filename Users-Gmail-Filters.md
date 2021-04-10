@@ -96,7 +96,7 @@ gam <UserTypeEntity> show filters [labelidsonly]
 This command displays filters as an indented list of keys and values.
 ```
 gam <UserTypeEntity> print filters [labelidsonly] [todrive <ToDriveAttribute>*]
-        [formatjson] [quotechar <Character>]
+        [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays the filters as columns of fields; the following option adds a column displaying the filter in JSON format.
 * `formatjson` - Display the fields in JSON format.

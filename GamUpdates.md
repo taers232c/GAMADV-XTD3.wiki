@@ -7,6 +7,14 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.01.09
+
+Added support for `localfile -` in `gam <UserTypeEntity> create|update drivefile` which allows
+commands/programs to output data to stdout which can then be uploaded to a Google Drive file.
+```
+generatedata | gam user user@domain.com create drivefile drivefilename test.csv localfile - mimetype gsheet
+```
+
 ### 6.01.08
 
 Following Jay's lead, cleaned up field names in `gam print chromehistory`.
