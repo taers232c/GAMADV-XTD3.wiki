@@ -129,11 +129,15 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 ## Create files
 ```
 gam <UserTypeEntity> create|add drivefile [drivefilename <DriveFileName>]
-        [localfile <FileName>]
+        [localfile <FileName>|-]
         <DriveFileCreateAttribute>* [enforcesingleparent <Boolean>]
         [csv [todrive <ToDriveAttribute>*]] [returnidonly|returnlinkonly]
 ```
-By default, an empty file is created; use `localfile <FileName>` to upload content to the file.
+By default, an empty file is created.
+
+To upload content to the file use:
+* `localfile <FileName>` - Upload content from `<FileName>`
+* `localfile -` - Upload content from stdin
 
 You can specify where the new file is to be located:
 * `parentid <DriveFolderID>` - Folder ID.
@@ -200,11 +204,15 @@ user Fred@yourdomain.com create drivefile drivefilename FooFolder mimetype gfold
 ## Update files
 ```
 gam <UserTypeEntity> update drivefile <DriveFileEntity> [copy] [returnidonly|returnlinkonly]
-        [localfile <FileName>] [retainname|(newfilename <DriveFileName>)]
+        [localfile <FileName>|-] [retainname|(newfilename <DriveFileName>)]
         <DriveFileUpdateAttribute>* [enforcesingleparent <Boolean>]
         [gsheet|csvsheet <SheetEntity>] [charset <CharSet>] [columndelimiter <Character>]
 ```
-By default, an existing file's attributes are updated; use `localfile <FileName>` to upload content to the file.
+By default, an existing file's attributes are updated.
+
+To upload content to the file use:
+* `localfile <FileName>` - Upload content from `<FileName>`
+* `localfile -` - Upload content from stdin
 
 You can change where the new file is to be located; this removes all other parent folders:
 * `parentid <DriveFolderID>` - Folder ID.
@@ -264,7 +272,7 @@ By default, a file or folder is updated. Use the `copy` option to copy a file or
 ```
 gam <UserTypeEntity> get drivefile <DriveFileEntity> [revision <DriveFileRevisionID>]
         [(format <FileFormatList>)|(gsheet|csvsheet <SheetEntity>)] [exportsheetaspdf <String>]
-        [targetfolder <FilePath>] [targetname -|<FileName>] [overwrite [<Boolean>]] [showprogress [<Boolean>]]
+        [targetfolder <FilePath>] [targetname <FileName>|-] [overwrite [<Boolean>]] [showprogress [<Boolean>]]
 ```
 By default, Google Docs/Sheets/Slides are converted to Open Office format when downloaded. If you want a
 different format for these files or are downloading a different type of file, you must specify the format.
