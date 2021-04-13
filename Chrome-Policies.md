@@ -3,6 +3,7 @@
 - [Chrome Policies](#chrome-policies)
   - [Chrome Version History](Chrome-Version-History)
   - [API documentation](#api-documentation)
+  - [Notes](#notes)
   - [Definitions](#definitions)
   - [Display Chrome policy schemas](#display-chrome-policy-schemas)
   - [Update Chrome policy](#update-chrome-policy)

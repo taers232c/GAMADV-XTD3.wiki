@@ -164,7 +164,8 @@
         gsheet|gspreadsheet|
         gshortcut|
         g3pshortcut|
-        gsite
+        gsite|
+        shortcut
 <MimeTypeName> ::= application|audio|font|image|message|model|multipart|text|video
 <MimeType> ::= <MimeTypeShortcut>|(<MimeTypeName>/<String>)
 <ProductID> ::=
@@ -215,6 +216,7 @@
         voicepremier | gvpremier | googlevoicepremier | 1010330002 |
         voicestandard | gvstandard | googlevoicestandard | 1010330004 |
         voicestarter | gvstarter | googlevoicestarter | 1010330003 |
+        workspacefrontline | workspacefrontlineworker | 1010020030 |
         wsbizplus | workspacebusinessplus | 1010020025 |
         wsbizstan | workspacebusinessstandard | 1010020028 |
         wsbizstart | workspacebusinessstarter | 1010020027 |
@@ -268,11 +270,14 @@
 <APPID> ::= <String>
 <ASPID> ::= <String>
 <AssetTag> ::= <String>
+<BrowserTokenPermanentID> ::= <String>
 <BuildingID> ::= <String>|id:<String>
 <CalendarACLScope> ::=
         <EmailAddress>|user:<EmailAddress>|group:<EmailAddress>|
         domain:<DomainName>)|domain|default
 <CalendarItem> ::= <EmailAddress>|<String>
+<GIGroupItem> ::= <EmailAddress>|<UniqueID>|groups/<String>
+<CIGroupType> ::= customer|group|serviceaccount|user
 <ChatRoom> ::= <String>
 <ClassroomInvitationID> ::= <String>
 <ClientID> ::= <String>
@@ -287,6 +292,8 @@
 <CourseAnnouncementID> ::= <Number>
 <CourseAnnouncementState> ::= draft|published|deleted
 <CourseID> ::= <Number>|d:<CourseAlias>
+<CourseMaterialID> ::= <Number>
+<CourseMaterialState> ::= draft|published|deleted
 <CourseParticipantType> ::= teacher|teachers|student|students
 <CourseState> ::= active|archived|provisioned|declined|suspended
 <CourseSubmissionID> ::= <Number>
@@ -297,6 +304,12 @@
 <CourseWorkState> ::= draft|published|deleted
 <CrOSID> ::= <String>
 <CustomerID> ::= <String>
+<DataStudioAssetID> ::= <String>
+<DataStudioPermission> ::=
+        user:<EmailAddress>|
+        group:<emailAddress>|
+        domain:<DomainName>|
+        serviceAccount:<EmailAddress>
 <DeliverySetting> ::=
         allmail|
         abridged|daily|
@@ -385,6 +398,8 @@
         See: https://developers.google.com/admin-sdk/alertcenter/guides/query-filters
 <QueryBrowser> ::= <String>
         See: https://support.google.com/chrome/a/answer/9681204#retrieve_all_chrome_devices_for_an_account
+<QueryBrowserToken> ::= <String>
+        See: https://support.google.com/chrome/a/answer/9949706?ref_topic=9301744
 <QueryCalendar> ::= <String>
 <QueryContact> ::= <String>
         See: https://developers.google.com/google-apps/contacts/v3/reference#contacts-query-parameters-reference
@@ -439,6 +454,7 @@
         See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 <Title> ::= <String>
 <ToDriveAttribute> ::=
+        (tdaddsheet [<Boolean>])|
         (tdbackupsheet (id:<Number>)|<String>)|
         (tdclearfilter [<Boolean>])|
         (tdcopysheet (id:<Number>)|<String>)|
@@ -450,12 +466,15 @@
         (tdnoemail [<Boolean>])|
         (tdparent (id:<DriveFolderID>)|<DriveFolderName>)|
         (tdsheet (id:<Number>)|<String>)|
+        (tdsheettimestamp [<Boolean>] [tdsheettimeformat <String>])
+        ([tdsheetdaysoffset <Number>] [tdsheethoursoffset <Number])|
         (tdtimestamp [<Boolean>] [tdtimeformat <String>]
             [tddaysoffset <Number>] [tdhoursoffset <Number])|
         (tdtimezone <TimeZone>)|
         (tdtitle <String>)|
         (tdcellwrap clip|overflow|wrap)|
         (tdupdatesheet [<Boolean>])|
+        (tduploadnodata [<Boolean>])|
         (tduser <EmailAddress>)
 <TransferID> ::= <String>
 <URI> ::= <String>

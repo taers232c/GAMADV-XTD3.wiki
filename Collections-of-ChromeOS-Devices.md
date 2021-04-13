@@ -46,7 +46,7 @@
                         [charset <Charset>] [delimiter <Character>]))|
         (croscsvfile|croscsvfile_sn
                 ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)
-                        [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>])
+                        [charset <Charset>] [warnifnodata] [columndelimiter <Character>] [quotechar <Character>])
                 [fields <FieldNameList>]
                 (matchfield|skipfield <FieldName> <RegularExpression>)*
                 [delimiter <Character>])|
@@ -54,13 +54,13 @@
                 (<FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>]))|
         (csvdatafile cros|cros_sn|cros_ous|cros_ous_and_children
                 ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)
-                        [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>])
+                        [charset <Charset>] [warnifnodata] [columndelimiter <Character>] [quotechar <Character>])
                 [fields <FieldNameList>]
                 (matchfield|skipfield <FieldName> <RegularExpression>)*
                 [delimiter <Character>])|
         (csvkmd cros|cros_sn|cros_ous|cros_ous_and_children
-                (<FileName>|(gsheet <UserGoogleSheet>) 
-                        [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>])
+                (<FileName>|(gsheet <UserGoogleSheet>)
+                        [charset <Charset>] [warnifnodata] [columndelimiter <Character>] [quotechar <Character>])
                  [fields <FieldNameList>]
                 (keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>])+
                 (subkeyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>])
@@ -136,6 +136,7 @@ queries "\"orgUnitPath='/Path/To/OU 1'\",\"orgUnitPath='/Path/To/OU 2'\",\"orgUn
 * `croscsvfile (<FileName>(:<FieldName>)+ [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>] (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain ChromeOS deviceIds
     * `gsheet(:<FieldName>)+ <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain ChromeOS deviceIds
+    * `warnifnodata` - Issue message 'No CSV file data found' and exit with return code 60 if there is no data selected from the file
     * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
     * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
     * `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings
@@ -146,6 +147,7 @@ queries "\"orgUnitPath='/Path/To/OU 1'\",\"orgUnitPath='/Path/To/OU 2'\",\"orgUn
 * `croscsvfile_sn (<FileName>(:<FieldName>)+ [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>] (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain ChromeOS deviceIds
     * `gsheet(:<FieldName>)+ <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain ChromeOS deviceIds
+    * `warnifnodata` - Issue message 'No CSV file data found' and exit with return code 60 if there is no data selected from the file
     * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
     * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
     * `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings
@@ -164,6 +166,7 @@ queries "\"orgUnitPath='/Path/To/OU 1'\",\"orgUnitPath='/Path/To/OU 2'\",\"orgUn
     * `cros|cros_ous|cros_ous_and_children` - The type of item in the file
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain ChromeOS deviceIds
     * `gsheet(:<FieldName>)+ <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain ChromeOS deviceIds
+    * `warnifnodata` - Issue message 'No CSV file data found' and exit with return code 60 if there is no data selected from the file
     * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
     * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
     * `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings
@@ -180,6 +183,7 @@ queries "\"orgUnitPath='/Path/To/OU 1'\",\"orgUnitPath='/Path/To/OU 2'\",\"orgUn
     * `cros|cros_ous|cros_ous_and_children` - The type of item in the file
     * `<FileName>` - A CSV file containing rows with columns of the type of item specified
     * `gsheet <UserGoogleSheet>` - A Google Sheet containing rows with columns of the type of item specified
+    * `warnifnodata` - Issue message 'No CSV file data found' and exit with return code 60 if there is no data selected from the file
     * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
     * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
     * `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings
