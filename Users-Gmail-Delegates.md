@@ -26,6 +26,14 @@ These two commands are equivalent.
 gam <UserTypeEntity> add delegate|delegates <UserEntity>
 gam <UserTypeEntity> delegate|delegates to <UserEntity>
 ```
+### Example
+
+To give Bob access to Fred's mailbox as a delegate:
+
+```
+gam user fred@domain.com add delegate bob@domain.com
+```
+
 ## Delete Gmail delegates
 ```
 gam <UserTypeEntity> delete|del delegate|delegates <UserEntity>
