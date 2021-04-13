@@ -3,7 +3,7 @@
 - [Notes](#notes)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
-- [Display Data Studio assests](#display-data-studio-assets)
+- [Display Data Studio assets](#display-data-studio-assets)
 - [Manage Data Studio permissions](#manage-data-studio-permissions)
 - [Display Data Studio permissions](#display-data-studio-permissions)
 
@@ -24,7 +24,6 @@ gam user user@domain.com check serviceaccount
 <UniqueID> ::= uid:<String>
 <UserItem> ::= <EmailAddress>|<UniqueID>|<String>
 
-```
 <DataStudioAssetID> ::= <String>
 <DataStudioAssetIDList> ::= "<DataStudioAssetID>(,<DataStudioAssetID>)*"
 <DataStudioAssetIDEntity> ::=
