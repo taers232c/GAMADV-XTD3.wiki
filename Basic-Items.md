@@ -2,6 +2,7 @@
 - [Primitives](#primitives)
 - [Items built from primitives](#items-built-from-primitives)
 - [Named items](#named-items)
+- [List Items](List-Items)
 
 ## Primitives
 ```

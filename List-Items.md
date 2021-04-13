@@ -1,9 +1,9 @@
 ## List Items
 - [Lists of basic items](#lists-of-basic-items)
 - [Quoting rules](#quoting-rules)
+- [Basic Items](Basic-Items)
 
 ## Lists of basic items
-[Basic Items](Basic-Items)
 ```
 <APIScopeURLList> ::= "<APIScopeURL>(,<APIScopeURL>)*"
 <ASPIDList> ::= "<ASPID>(,<ASPID>)*"
