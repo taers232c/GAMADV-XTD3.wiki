@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.02.01
+
+Fixed bug in `gam <UserTypeEntity> add datastudiopermissions` that caused a trap.
+
 ### 6.02.00
 
 Following Jay's lead, aliases are converted to primary email addresses when adding delegates.
