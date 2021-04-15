@@ -2,6 +2,7 @@
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
+- [Aliases](#aliases)
 - [Create Gmail delegates](#create-gmail-delegates)
 - [Delete Gmail delegates](#delete-gmail-delegates)
 - [Update Gmail delegates](#update-gmail-delegates)
@@ -20,11 +21,18 @@
 <UserList> ::= "<UserItem>(,<UserItem>)*"
 <UserEntity> ::= <UserList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 ```
+## Aliases
+
+It is an error to use a user'a alias as a delegate; if you try, an error will be generated.
+The `convertalias` option causes GAM to make an extra API call per user in `<UserEntity>`
+to convert aliases to primary email addresses. If you know that all of the email addresses
+in `<UserEntity>` are primary, you can omit `convertalias` and avoid the extra API calls.
+
 ## Create Gmail delegates
 These two commands are equivalent.
 ```
-gam <UserTypeEntity> add delegate|delegates <UserEntity>
-gam <UserTypeEntity> delegate|delegates to <UserEntity>
+gam <UserTypeEntity> add delegate|delegates [convertalias] <UserEntity>
+gam <UserTypeEntity> delegate|delegates to [convertalias] <UserEntity>
 ```
 ### Example
 
@@ -36,12 +44,12 @@ gam user fred@domain.com add delegate bob@domain.com
 
 ## Delete Gmail delegates
 ```
-gam <UserTypeEntity> delete|del delegate|delegates <UserEntity>
+gam <UserTypeEntity> delete|del delegate|delegates [convertalias] <UserEntity>
 ```
 ## Update Gmail delegates
 Update delegates to be able to access a user's contacts.
 ```
-gam <UserTypeEntity> update delegate|delegates [<UserEntity>]
+gam <UserTypeEntity> update delegate|delegates [convertalias] [<UserEntity>]
 ```
 If `<UserEntity>` is omitted, all of a user's accepted delegates are updated.
 
