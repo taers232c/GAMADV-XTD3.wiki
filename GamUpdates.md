@@ -7,6 +7,12 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.02.02
+
+Thanks to Jay's assistance in getting a Data Studio API discovery document,
+updated the Data Studio permissions commands.
+* https://github.com/taers232c/GAMADV-XTD3/wiki/Users-DataStudio
+
 ### 6.02.01
 
 Fixed bug in `gam <UserTypeEntity> add datastudiopermissions` that caused a trap.

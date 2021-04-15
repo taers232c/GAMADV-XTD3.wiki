@@ -42,30 +42,40 @@ gam user user@domain.com check serviceaccount
 ```
 gam <UserTypeEntity> show datastudioassets
         [([assettype report|datasource] [title <String>]
-          [owner <Emailddress>] [includetrashed])]
-        [orderby title [ascending|descending]]
+          [owner <Emailddress>] [includetrashed]
+          [orderby title [ascending|descending]]) |
+         (assetids <DataStudioAssetIDEntity>)]
         [formatjson]
 ```
 By default, all assets of type `report` not in the trash are displayed; use the following options to select a subset of assets.
-* `assettype report|datasource` - Display assets with the specified `assettype`
-* `title <String>` - Display assets with the specified `title`
-* `owner <Emailddress>` - Display assets with the specified `owner`
-* `includetrashed` - Display assets in the trash
+* Search
+  * `assettype report|datasource` - Display assets with the specified `assettype`
+  * `title <String>` - Display assets with the specified `title`
+  * `owner <Emailddress>` - Display assets with the specified `owner`
+  * `includetrashed` - Display assets in the trash
+  * `orderby title [ascending|descending]` - Order of assets
+* Specific
+  * `assetids <DataStudioAssetIDEntity>` - Display a specific list of `assetids`
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam <UserTypeEntity> print datastudioassets [todrive <ToDriveAttribute>*]
         [([assettype report|datasource] [title <String>]
-          [owner <Emailddress>] [includetrashed])]
-        [orderby title [ascending|descending]]
+          [owner <Emailddress>] [includetrashed]
+          [orderby title [ascending|descending]]) |
+         (assetids <DataStudioAssetIDEntity>)]
         [formatjson [quotechar <Character>]]
 ```
 By default, all assets of type `report` not in the trash are displayed; use the following options to select a subset of assets.
-* `assettype report|datasource` - Display assets with the specified `assettype`
-* `title <String>` - Display assets with the specified `title`
-* `owner <Emailddress>` - Display assets with the specified `owner`
-* `includetrashed` - Display assets in the trash
+* Search
+  * `assettype report|datasource` - Display assets with the specified `assettype`
+  * `title <String>` - Display assets with the specified `title`
+  * `owner <Emailddress>` - Display assets with the specified `owner`
+  * `includetrashed` - Display assets in the trash
+  * `orderby title [ascending|descending]` - Order of assets
+* Specific
+  * `assetids <DataStudioAssetIDEntity>` - Display a specific list of `assetids`
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
@@ -74,56 +84,99 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
 ## Manage Data Studio permissions
+The owner of an asset can not have it's role changed.
+The owner of an asset can not be deleted.
+A new owner can not be added to an asset.
+
+### Add permissions
 ```
 gam <UserTypeEntity> add datastudiopermissions
         [([assettype report|datasource] [title <String>]
-          [owner <Emailddress>] [includetrashed]) |
+          [owner <Emailddress>] [includetrashed]
+          [orderby title [ascending|descending]]) |
          (assetids <DataStudioAssetIDEntity)]
-        (role editor|owner|viewer members <DataStudioPermissionEntity>)+
+        (role editor|viewer <DataStudioPermissionEntity>)+
         [nodetails]
 ```
 By default, the permission is added to all assets of type `report` not in the trash; use the following options to select a subset of assets.
-* `assettype report|datasource` - Add permission to assets with the specified `assettype`
-* `title <String>` - Add permission to assets with the specified `title`
-* `owner <Emailddress>` - Add permission to assets with the specified `owner`
-* `includetrashed` - Add permission to assets in the trash
-* `assetids <DataStudioAssetIDEntity>` - Add permission to a specific list of `assetids`
+* Search
+  * `assettype report|datasource` - Add permission to assets with the specified `assettype`
+  * `title <String>` - Add permission to assets with the specified `title`
+  * `owner <Emailddress>` - Add permission to assets with the specified `owner`
+  * `includetrashed` - Add permission to assets in the trash
+  * `orderby title [ascending|descending]` - Order of assets
+* Specific
+  * `assetids <DataStudioAssetIDEntity>` - Add permission to a specific list of `assetids`
 
 By default, when a permission is added, GAM outputs details of the permission. The `nodetails` option
 suppresses this output.
+
+### Delete permissions
 ```
 gam <UserTypeEntity> delete datastudiopermissions
         [([assettype report|datasource] [title <String>]
-          [owner <Emailddress>] [includetrashed]) |
+          [owner <Emailddress>] [includetrashed]
+          [orderby title [ascending|descending]]) |
          (assetids <DataStudioAssetIDEntity)]
-        members <DataStudioPermissionEntity>
+        (role any <DataStudioPermissionEntity>)+
         [nodetails]
 ```
 By default, the permission is deleted from all assets of type `report` not in the trash; use the following options to select a subset of assets.
-* `assettype report|datasource` - Delete permission from assets with the specified `assettype`
-* `title <String>` - Delete permission from assets with the specified `title`
-* `owner <Emailddress>` - Delete permission from assets with the specified `owner`
-* `includetrashed` - Delete permission from assets in the trash
-* `assetids <DataStudioAssetIDEntity>` - Delete permission from a specific list of `assetids`
+* Search
+  * `assettype report|datasource` - Delete permission from assets with the specified `assettype`
+  * `title <String>` - Delete permission from assets with the specified `title`
+  * `owner <Emailddress>` - Delete permission from assets with the specified `owner`
+  * `includetrashed` - Delete permission from assets in the trash
+  * `orderby title [ascending|descending]` - Order of assets
+* Specific
+  * `assetids <DataStudioAssetIDEntity>` - Delete permission from a specific list of `assetids`
 
 By default, when a permission is deleted, GAM outputs details of the permission. The `nodetails` option
+suppresses this output.
+
+### Update permissions
+A permission is updated by deleting the existing permission and then added the new permission.
+```
+gam <UserTypeEntity> update datastudiopermissions
+        [([assettype report|datasource] [title <String>]
+          [owner <Emailddress>] [includetrashed]
+          [orderby title [ascending|descending]]) |
+         (assetids <DataStudioAssetIDEntity)]
+        (role editor|viewer <DataStudioPermissionEntity>)+
+        [nodetails]
+```
+By default, the permission is updated in all assets of type `report` not in the trash; use the following options to select a subset of assets.
+* Search
+  * `assettype report|datasource` - Update permission in assets with the specified `assettype`
+  * `title <String>` - Update permission in assets with the specified `title`
+  * `owner <Emailddress>` - Update permission in assets with the specified `owner`
+  * `includetrashed` - Update permission in assets in the trash
+  * `orderby title [ascending|descending]` - Order of assets
+* Specific
+  * `assetids <DataStudioAssetIDEntity>` - Update permission in a specific list of `assetids`
+
+By default, when a permission is updated, GAM outputs details of the permission. The `nodetails` option
 suppresses this output.
 
 ## Display Data Studio permissions
 ```
 gam <UserTypeEntity> show datastudiopermissions
         [([assettype report|datasource] [title <String>]
-          [owner <Emailddress>] [includetrashed]) |
+          [owner <Emailddress>] [includetrashed]
+          [orderby title [ascending|descending]]) |
          (assetids <DataStudioAssetIDEntity>)]
         [role editor|owner|viewer]
         [formatjson]
 ```
 By default, permissions for all assets of type `report` not in the trash are displayed; use the following options to select a subset of assets.
-* `assettype report|datasource` - Display permissions for assets with the specified `assettype`
-* `title <String>` - Display permissions for assets with the specified `title`
-* `owner <Emailddress>` - Display permissions for assets with the specified `owner`
-* `includetrashed` - Display permissions for assets in the trash
-* `assetids <DataStudioAssetIDEntity>` - Display permissions for a specific list of `assetids`
+* Search
+  * `assettype report|datasource` - Display permissions for assets with the specified `assettype`
+  * `title <String>` - Display permissions for assets with the specified `title`
+  * `owner <Emailddress>` - Display permissions for assets with the specified `owner`
+  * `includetrashed` - Display permissions for assets in the trash
+  * `orderby title [ascending|descending]` - Order of assets
+* Specific
+  * `assetids <DataStudioAssetIDEntity>` - Display permissions for a specific list of `assetids`
 
 The Data Studio API defines this parameter `role editor|owner|viewer` but it doesn't seem to have any effect.
 
@@ -133,17 +186,21 @@ By default, Gam displays the information as an indented list of keys and values.
 ```
 gam <UserTypeEntity> print datastudiopermissions [todrive <ToDriveAttribute>*]
         [([assettype report|datasource] [title <String>]
-          [owner <Emailddress>] [includetrashed]) |
+          [owner <Emailddress>] [includetrashed]
+          [orderby title [ascending|descending]]) |
          (assetids <DataStudioAssetIDEntity>)]
         [role editor|owner|viewer]
         [formatjson [quotechar <Character>]]
 ```
 By default, permissions for all assets of type `report` not in the trash are displayed; use the following options to select a subset of assets.
-* `assettype report|datasource` - Display permissions for assets with the specified `assettype`
-* `title <String>` - Display permissions for assets with the specified `title`
-* `owner <Emailddress>` - Display permissions for assets with the specified `owner`
-* `includetrashed` - Display permissions for assets in the trash
-* `assetids <DataStudioAssetIDEntity>` - Display permissions for a specific list of `assetids`
+* Search
+  * `assettype report|datasource` - Display permissions for assets with the specified `assettype`
+  * `title <String>` - Display permissions for assets with the specified `title`
+  * `owner <Emailddress>` - Display permissions for assets with the specified `owner`
+  * `includetrashed` - Display permissions for assets in the trash
+  * `orderby title [ascending|descending]` - Order of assets
+* Specific
+  * `assetids <DataStudioAssetIDEntity>` - Display permissions for a specific list of `assetids`
 
 The Data Studio API defines this parameter `role editor|owner|viewer` but it doesn't seem to have any effect.
 
