@@ -88,6 +88,7 @@ The owner of an asset can not have it's role changed.
 The owner of an asset can not be deleted.
 A new owner can not be added to an asset.
 
+A viewer can not manage permissions.
 ### Add permissions
 ```
 gam <UserTypeEntity> add datastudiopermissions
@@ -159,6 +160,8 @@ By default, when a permission is updated, GAM outputs details of the permission.
 suppresses this output.
 
 ## Display Data Studio permissions
+
+A viewer can not display permissions.
 ```
 gam <UserTypeEntity> show datastudiopermissions
         [([assettype report|datasource] [title <String>]
