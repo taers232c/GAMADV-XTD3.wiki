@@ -139,7 +139,7 @@ By default, when a permission is deleted, GAM outputs details of the permission.
 suppresses this output.
 
 ### Update permissions
-A permission is updated by deleting the existing permission and then added the new permission.
+A permission is updated by deleting the existing permission and then adding the new permission.
 ```
 gam <UserTypeEntity> update datastudiopermissions
         [([assettype report|datasource] [title <String>]
