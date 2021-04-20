@@ -25,7 +25,7 @@
 
 ## API documentation
 
-* https://developers.google.com/admin-sdk/directory/reference/rest/v1/
+* https://developers.google.com/admin-sdk/directory/reference/rest/v1/chromeosdevices
 
 ## Query documentation
 * https://support.google.com/chrome/a/answer/1698333
