@@ -18,16 +18,20 @@ In these commands, an additional Directory API call is required per user to conv
         ageranges|
         biographies|
         birthdays|
-        braggingrights|
+        calendarurls|
+        clientdata|
         coverphotos|
         emailaddresses|
         events|
+        externalids|
         genders|
         imclients|
         interests|
         locales|
+        locations|
         memberships|
         metadata|
+        misckeywords|
         names|
         nicknames|
         occupations|
@@ -35,12 +39,8 @@ In these commands, an additional Directory API call is required per user to conv
         phonenumbers|
         photos|
         relations|
-        relationshipinterests|
-        relationshipstatuses|
-        residences|
         sipaddresses|
         skills|
-        taglines|
         urls|
         userdefined
 <PeopleFieldNameList> ::= "<PeopleFieldName>(,<PeopleFieldName>)*"
