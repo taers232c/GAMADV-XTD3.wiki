@@ -20,6 +20,7 @@
 |--------------|------------|
 | Cloud Identity Free | 101001 |
 | Cloud Identity Premium | 101005 |
+| Cloud Search | 101035 |
 | G Suite Archived | 101034 |
 | Google Workspace for Education | 101031 |
 | Google Workspace for Education | 101037 |
@@ -33,6 +34,7 @@
 |--------------|-------------|---------------|
 | Cloud Identity Free | 1010010001 | cloudidentity |
 | Cloud Identity Premium | 1010050001 | cloudidentitypremium |
+| Cloud Search | 1010350001 | cloudsearch |
 | G Suite Basic | Google-Apps-For-Business | gsuitebasic |
 | G Suite Business Archived | 1010340002 | gsuitebusinessarchived |
 | G Suite Business | Google-Apps-Unlimited | gsuitebusiness |

@@ -79,6 +79,7 @@ Client Access
 * [Licenses](Licenses)
 * [Mobile Devices](Mobile-Devices)
 * [Organizational Units](Organizational-Units)
+* [People](People)
 * [Reports](Reports)
 * [Reseller](Reseller)
 * [Resources](Resources)
