@@ -6,6 +6,9 @@
 - [Display People](#display-people)
 
 ## API documentation
+* https://developers.google.com/contacts/v3/announcement
+* https://developers.google.com/people/contacts-api-migration
+* https://developers.google.com/people
 * https://developers.google.com/people/api/rest/v1/people/listDirectoryPeople
 * https://developers.google.com/people/api/rest/v1/people/searchDirectoryPeople
 
@@ -83,6 +86,9 @@ By default, GAM displays domain profiles; use `sources` to select data sources:
 * `contact` - Domain shared contacts
 * `profile` - Domain profiles
 
+Google explanation of `mergesources`: Additional data to merge into the directory sources
+if they are connected through verified join keys such as email addresses or phone numbers.
+
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 
@@ -103,6 +109,9 @@ Use `query <String>` to select people based on the data in their fields.
 By default, GAM displays domain profiles; use `sources` to select data sources:
 * `contact` - Domain shared contacts
 * `profile` - Domain profiles
+
+Google explanation of `mergesources`: Additional data to merge into the directory sources
+if they are connected through verified join keys such as email addresses or phone numbers.
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
