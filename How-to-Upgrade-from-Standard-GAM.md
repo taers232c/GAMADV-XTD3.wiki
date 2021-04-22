@@ -518,11 +518,17 @@ admin@server:/Users/admin/bin/gamadv-xtd3$
 This example assumes that GAMADV-XTD3 has been installed in C:\GAMADV-XTD3; if you've installed
 GAMADV-XTD3 in another directory, substitute that value in the directions.
 
+These steps assume Command Prompt, adjust if you're using PowerShell.
+
+### Set a confguration directory
+
 The default GAM confguration directory is C:\Users\<UserName>\.gam; for more flexibility you
 probably want to select a non user-specific location. This example assumes that the GAM
 configuration directory will be C:\GAMConfig; If you've chosen another directory,
 substitute that value in the directions.
 * Make the C:\GAMConfig directory before proceeding.
+
+### Set a working directory
 
 You should extablish a GAM working directory; you will store your GAM related
 data in this folder and execute GAM commands from this folder. You should not use
@@ -555,6 +561,8 @@ Click OK
 Click OK
 Exit Control Panel
 ```
+
+At this point, you should restart Command Prompt so that it has the updated path and environment variables.
 
 Set environment variable OLDGAMPATH to point to the existing Gam directory; C:\GAM will be used in this example.
 If your existing Gam is in another directory, substitute that value in the directions.

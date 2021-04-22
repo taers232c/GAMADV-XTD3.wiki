@@ -496,6 +496,8 @@ admin@server:/Users/admin/bin/gamadv-xtd3$
 This example assumes that GAMADV-XTD3 has been installed in C:\GAMADV-XTD3; if you've installed
 GAMADV-XTD3 in another directory, substitute that value in the directions.
 
+These steps assume Command Prompt, adjust if you're using PowerShell.
+
 ### Set a confguration directory
 
 The default GAM confguration directory is C:\Users\<UserName>\.gam; for more flexibility you
@@ -534,6 +536,8 @@ Click OK
 Click OK
 Exit Control Panel
 ```
+
+At this point, you should restart Command Prompt so that it has the updated path and environment variables.
 
 ### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
 ```
