@@ -29,6 +29,14 @@ gam create alias|aliases <EmailAddressEntity> user|group|target <UniqueID>|<Emai
 gam update alias|aliases <EmailAddressEntity> user|group|target <UniqueID>|<EmailAddress>
 gam delete alias|aliases [user|group|target] <EmailAddressEntity>
 ```
+### Example
+
+To allow Robert to also receive mail as Bob:
+
+```
+gam create alias bob[@yourdomain.com] user robert[@yourdomain.com]
+```
+
 ## Delete all of a user's aliases
 ```
 gam <UserTypeEntity> delete aliases
