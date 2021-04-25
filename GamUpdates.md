@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.03.01
+
+Added option `showsource` to `gam <UserTypeEntity> print filelist countsonly` that adds an additional
+column `Source` that indicates the top level folder ID from which the counts are derived.
+
 ### 6.03.00
 
 As the Contacts API is being deprecated in June, additional support for the People API has been added.
