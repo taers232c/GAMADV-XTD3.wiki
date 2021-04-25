@@ -729,6 +729,7 @@ The `countsonly` suboption `summary none|only|plus` specifies display of a summa
 * `none` - No summary is displayed; this is the default
 * `only` - Only the summary is displayed, no individual user file counts are displayed
 * `plus` - The summary is displayed in addition to the individual user file counts
+
 The `countsonly` suboption `showsource` adds an additional column `Source` that indicates the top level folder ID from which the counts are derived.
 
 By default, when `countsonly` is specified, GAM applies `config csv_output_row_filter` to the file details to select which files are counted.
