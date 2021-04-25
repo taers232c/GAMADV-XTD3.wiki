@@ -480,7 +480,7 @@ Each row contains a group email address, member role (OWNER, MEMBER, MANAGER) an
 
 The following command will synchronize the membership for all groups and roles.
 ```
-gam redirect stdout ./MemberUpdates.txt redirect stderr stdout update group csvkmd gsheet `user@domain.com <DriveFileID> <SheetEntity> keyfield group subkeyfield role datafield email sync csvdata email
+gam redirect stdout ./MemberUpdates.txt redirect stderr stdout update group csvkmd gsheet user@domain.com <DriveFileID> <SheetEntity> keyfield group subkeyfield role datafield email sync csvdata email
 ```
 
 ## Examples using CSV files to print users from groups
