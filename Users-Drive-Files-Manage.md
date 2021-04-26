@@ -64,7 +64,7 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         gshortcut|
         g3pshortcut|
         gsite|
-        gsheet|gspreadsheet
+        
 
 <MimeTypeName> ::= application|audio|font|image|message|model|multipart|text|video
 
