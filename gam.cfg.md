@@ -55,10 +55,10 @@ admin_email
         Default: Blank, address from OAUTH2.TXT will be used
         Environment variable: GA_ADMIN_EMAIL
 api_calls_rate_check = false
-        Should rate of Google API calls per 100 seconds be checked
+        Should rate of Google API calls per 60 seconds be checked
         Default: False
 api_calls_rate_limit = 1000
-        Limit on number of Google API calls per 100 seconds
+        Limit on number of Google API calls per 60 seconds
         Default: 1000
         Range: 100 - Unlimited
 auto_batch_min

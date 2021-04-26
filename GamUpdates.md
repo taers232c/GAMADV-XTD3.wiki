@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.03.02
+
+Changed the time window for `api_calls_rate_check` from 100 seconds to 60 seconds as Google
+seems to be changing quota limits to be measured over 60 seconds.
+
 ### 6.03.01
 
 Added option `showsource` to `gam <UserTypeEntity> print filelist countsonly` that adds an additional
