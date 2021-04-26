@@ -287,7 +287,7 @@ Recurring events require a rule: `recurrence <RRULE, EXRULE, RDATE and EXDATE li
 * https://tools.ietf.org/html/rfc5545#section-3.8.5
 
 This is dense reading; a simpler approach is to define a test event in Google Calendar with
-the recurrence rule that you want, then use `gam info event` to get the recurrence rule and use it in subsequent commands.
+the recurrence rule that you want, then use `gam calendar <EmailAddress> info events eventid <EventId>` to get the recurrence rule and use it in subsequent commands.
 
 ## Event colors
 The event color grid presented in calendar.google.com and `<EventColorIndex>` are related like this:
