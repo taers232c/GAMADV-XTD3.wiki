@@ -46,7 +46,7 @@
 ### Display as an indented list of keys and values.
 ```
 gam <UserTypeEntity> show peopleprofile
-        [allfields|(fields <PeopleFieldNameList>]) [peoplelookupuser <EmailAddress>]
+        [allfields|(fields <PeopleFieldNameList>])
         [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
@@ -55,7 +55,7 @@ By default, Gam displays the information as an indented list of keys and values.
 ### Display as a CSV file.
 ```
 gam <UserTypeEntity> print peopleprofile [todrive <ToDriveAttribute>*]
-        [allfields|(fields <PeopleFieldNameList>)] [peoplelookupuser <EmailAddress>]
+        [allfields|(fields <PeopleFieldNameList>)]
         [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
@@ -66,11 +66,6 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
-
-Data are not retrieved in all cases and success is dependent on what user is used to perform the retrievals.
-* default - Use the administrator named in oauth2.txt to perform the retrievals
-* `peoplelookupuser <EmailAddress>` - Use `<EmailAddress>` to perform the retrievals
-
 
 ## Display User Contacts
 ### Display as an indented list of keys and values.
