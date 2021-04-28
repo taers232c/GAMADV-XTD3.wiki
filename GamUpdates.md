@@ -9,6 +9,8 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.03.04
 
+Added commands to display user's other contacts using the People API.
+
 Added commands to display user's contact groups using the People API.
 * https://github.com/taers232c/GAMADV-XTD3/wiki/Users-People
 
