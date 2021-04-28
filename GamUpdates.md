@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.03.04
+
+Added commands to display user's contact groups using the People API.
+* https://github.com/taers232c/GAMADV-XTD3/wiki/Users-People
+
 ### 6.03.03
 
 Added commands to display user's contacts using the People API.
