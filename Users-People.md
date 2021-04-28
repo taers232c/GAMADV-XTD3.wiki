@@ -4,12 +4,19 @@
 - [Definitions](#definitions)
 - [Display User People Profile](#display-user-people-profile)
 - [Display User Contacts](#display-user-contacts)
+- [Display User Other Contacts](#display-user-other-contacts)
 
 ## API documentation
 * https://developers.google.com/people/api/rest/v1/people/get
 
 
 ## Definitions
+<OtherContactFieldName> ::=
+        emailaddresses|
+        phonenumbers|
+        names
+<OtherContactFieldNameList> ::= "<OtherContactFieldName>(,<OtherContactFieldName>)*"
+
 <PeopleFieldName> ::=
         addresses|
         ageranges|
@@ -42,7 +49,7 @@
         userdefined
 <PeopleFieldNameList> ::= "<PeopleFieldName>(,<PeopleFieldName>)*"
 
-## Display People User Profile
+## Display User People Profile
 ### Display as an indented list of keys and values.
 ```
 gam <UserTypeEntity> show peopleprofile
@@ -77,7 +84,7 @@ gam <UserTypeEntity> show peoplecontacts
         [fields <PeopleFieldNameList>] [formatjson]
 ```
 Use `query <String>` to select contacts based on the data in their fields;
-a maximum of 10 contacts will be returned. `orderBy` is not used with `quwry`.
+a maximum of 10 contacts will be returned. `orderBy` is not used with `query`.
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -89,8 +96,8 @@ gam <UserTypeEntity> print peoplecontacts [todrive <ToDriveAttribute>*]
         [orderby firstname|lastname|(lastmodified asdending)|(lastnodified descending)
         [allfields|(fields <PeopleFieldNameList>)] [formatjson]
 ```
-Use `query <String>` to select contacts based on the data in their field;
-a maximum of 10 contacts will be returned. `orderBy` is not used with `quwry`.
+Use `query <String>` to select contacts based on the data in their fields;
+a maximum of 10 contacts will be returned. `orderBy` is not used with `query`.
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
@@ -101,3 +108,35 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
+
+## Display User Other Contacts
+### Display as an indented list of keys and values.
+```
+gam <UserTypeEntity> show othercontacts
+        [query <String>]
+        [allfields|(fields <OtherContactFieldNameList>)] [formatjson]
+        [fields <PeopleFieldNameList>] [formatjson]
+```
+Use `query <String>` to select other contacts based on the data in their fields;
+a maximum of 10 contacts will be returned.
+
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+
+### Display as a CSV file.
+```
+gam <UserTypeEntity> print othercontacts [todrive <ToDriveAttribute>*]
+        [query <String>]
+        [allfields|(fields <OtherContactFieldNameList>)] [formatjson]
+```
+Use `query <String>` to select other contacts based on the data in their fields;
+a maximum of 10 contacts will be returned.
+
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
+* `formatjson` - Display the fields in JSON format.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
