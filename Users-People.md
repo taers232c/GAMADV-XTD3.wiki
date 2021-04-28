@@ -1,5 +1,6 @@
 # Users - People
 - [API documentation](#api-documentation)
+- [Notes](#notes)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Display User People Profile](#display-user-people-profile)
@@ -10,6 +11,18 @@
 ## API documentation
 * https://developers.google.com/people/api/rest/v1/people/get
 
+## Notes
+To use these commands you must add the `People API` to your project and authorize the appropriate scopes:
+* `Client Access` - `People Directory API - read only`.
+* `Service Account Access`
+  * `People API - Other Contacts - read only`: https://www.googleapis.com/auth/contacts.other.readonly
+  * `People Directory API - read only`: https://www.googleapis.com/auth/directory.readonly
+  * `OAuth2 API`: https://www.googleapis.com/auth/userinfo.profile
+```
+gam update project
+gam oauth create
+gam user user@domain.com check serviceaccount
+```
 
 ## Definitions
 <OtherContactFieldName> ::=
