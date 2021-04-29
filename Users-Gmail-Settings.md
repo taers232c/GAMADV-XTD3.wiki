@@ -3,7 +3,9 @@
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Manage IMAP/POP](#manage-imappop)
+- [Display IMAP/POP](#display-imappop)
 - [Manage Language](#manage-language)
+- [Display Language](#display-language)
 
 ## API Documentation
 * https://developers.google.com/gmail/api/v1/reference/users/settings
@@ -25,15 +27,27 @@
 ```
 gam <UserTypeEntity> imap|imap4 <Boolean> [noautoexpunge]
         [expungebehavior archive|deleteforever|trash] [maxfoldersize 0|1000|2000|5000|10000]
-gam <UserTypeEntity> show imap|imap4
 
 gam <UserTypeEntity> pop|pop3 <Boolean> [for allmail|newmail|mailfromnowon|fromnowown]
         [action keep|leaveininbox|archive|delete|trash|markread]
+```
+## Display IMAP/POP
+```
+gam <UserTypeEntity> print imap|imap4 [todrive <ToDriveAttribute>*]
+gam <UserTypeEntity> show imap|imap4
+
+gam <UserTypeEntity> print pop|pop3 [todrive <ToDriveAttribute>*]
 gam <UserTypeEntity> show pop|pop3
 ```
+
 ## Manage Language
 This command changes the language for Gmail.
 ```
 gam <UserTypeEntity> language <Language>
+```
+
+## Display Language
+```
+gam <UserTypeEntity> print language [todrive <ToDriveAttribute>*]
 gam <UserTypeEntity> show language
 ```

@@ -7,6 +7,15 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.03.05
+
+Added commands to print Gmail imap/pop/language settings to CSV files.
+```
+gam <UserTypeEntity> print imap|imap4 [todrive <ToDriveAttribute>*]
+gam <UserTypeEntity> print pop|pop3 [todrive <ToDriveAttribute>*]
+gam <UserTypeEntity> print language [todrive <ToDriveAttribute>*]
+```
+
 ### 6.03.04
 
 Added commands to display user's other contacts using the People API.
