@@ -27,7 +27,7 @@ Added commands to display user's contact groups using the People API.
 Added commands to display user's contacts using the People API.
 * https://github.com/taers232c/GAMADV-XTD3/wiki/Users-People
 
-Simplifed commands for displaying domain conatcts/profiles with the People API.
+Simplified commands for displaying domain contacts/profiles with the People API.
 * https://github.com/taers232c/GAMADV-XTD3/wiki/People
 
 ### 6.03.02
