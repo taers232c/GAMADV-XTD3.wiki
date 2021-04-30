@@ -4,7 +4,7 @@
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Display User People Profile](#display-user-people-profile)
-- [Display User Contacts](#display-user-contacts)
+- [Display User People Contacts](#display-user-people-contacts)
 - [Display User Other Contacts](#display-user-other-contacts)
 - [Display User Contact Groups](#display-user-contact-groups)
 
@@ -100,7 +100,7 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
-## Display User Contacts
+## Display User People Contacts
 ### Display as an indented list of keys and values.
 ```
 gam <UserTypeEntity> show peoplecontacts
