@@ -5,7 +5,6 @@
   - [API documentation](#api-documentation)
   - [Notes](#notes)
   - [Definitions](#definitions)
-  - [## Display a speific Chrome policy schema
   - [Display a specific Chrome policy schema](#display-a-specific-chrome-policy-schema)
   - [Display all or filtered Chrome policy schemas](#display-all-or-filtered-chrome-policy-schemas)
   - [Display Chrome policy schemas in same format as Standard GAM](#display-chrome-policy-schemas-in-same-format-as-standard-gam)
