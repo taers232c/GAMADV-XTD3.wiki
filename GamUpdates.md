@@ -7,6 +7,23 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.03.06
+
+Added enhanced commands for displaying Chrome Policy schemas.
+```
+gam info chromeschema <SchemaName>
+        <ChromePolicySchemaFieldName>* [fields <ChromePolicySchemaFieldNameList>]
+        [formatjson]
+gam show chromeschemas
+        [filter <String>]
+        <ChromePolicySchemaFieldName>* [fields <ChromePolicySchemaFieldNameList>]
+        [formatjson]
+gam print chromschemas [todrive <ToDriveAttribute>*]
+        [filter <String>]
+        <ChromePolicySchemaFieldName>* [fields <ChromePolicySchemaFieldNameList>]
+        [[formatjson [quotechar <Character>]]
+```
+
 ### 6.03.05
 
 Added commands to print Gmail imap/pop/language settings to CSV files.
