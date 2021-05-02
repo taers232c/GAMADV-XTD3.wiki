@@ -111,7 +111,7 @@ SchemaName: description
 ```
 
 ## Update Chrome policy
-You can update a policy for all printers/users within an OU or for a specific printer within an OU.
+You can update a policy for all devices/users within an OU or for a specific printer or application within an OU.
 ```
 gam update chromepolicy (<SchemaName> (<Field> <Value>)+)+
         ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
@@ -129,13 +129,13 @@ gam update chromepolicy chrome.users.chromeBrowserUpdates targetVersionPrefixSet
 ```
 
 ## Delete Chrome policy
-You can delete a policy for all printers/users within an OU or for a specific printer within an OU.
+You can delete a policy for all devices/users within an OU or for a specific printer or application within an OU.
 ```
 gam delete chromepolicy <SchemaName>+
         ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
 ```
 ## Display Chrome policies
-You can display a policy for all printers/users within an OU or for a specific` printer within an OU.
+You can display a policy for all devices/users within an OU or for a specific printer or application within an OU.
 ```
 gam show chromepolicies
         ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
