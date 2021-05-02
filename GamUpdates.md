@@ -7,6 +7,20 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.03.08
+
+Added commands to display specific domain profiles and user's contacts using the People API.
+```
+gam info domainprofiles <PeopleResourceNameEntity>
+        [allfields|(fields <PeopleFieldNameList>)]
+        [formatjson]
+gam <UserTypeEntity> info peoplecontacts <PeopleResourceNameEntity>
+        [allfields|(fields <PeopleFieldNameList>)]
+        [formatjson]
+```
+* https://github.com/taers232c/GAMADV-XTD3/wiki/People
+* https://github.com/taers232c/GAMADV-XTD3/wiki/Users-People
+
 ### 6.03.07
 
 Updated code to properly set the values for the following Chrome Policy schema values:

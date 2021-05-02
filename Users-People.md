@@ -25,6 +25,11 @@ gam user user@domain.com check serviceaccount
 ```
 
 ## Definitions
+<PeopleResourceName> ::= people/<String>
+<PeopleResourceNameList> ::= "<PeopleResourceName>(,<PeopleResourceName>)*"
+<PeopleResourceNameEntity> ::=
+        <PeopleResourceNameNameList> | <FileSelector> | <CSVFileSelector> | <CSVDataSelector>
+
 <OtherContactFieldName> ::=
         emailaddresses|
         phonenumbers|
@@ -78,7 +83,8 @@ gam <UserTypeEntity> show peopleprofile
         [allfields|(fields <PeopleFieldNameList>])
         [formatjson]
 ```
-By defailt, Gam displays the fields `names,emailaddresses`.
+By default, Gam displays the fields `names,emailaddresses`.
+* `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -89,7 +95,8 @@ gam <UserTypeEntity> print peopleprofile [todrive <ToDriveAttribute>*]
         [allfields|(fields <PeopleFieldNameList>)]
         [formatjson [quotechar <Character>]]
 ```
-By defailt, Gam displays the fields `names,emailaddresses`.
+By default, Gam displays the fields `names,emailaddresses`.
+* `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
@@ -103,16 +110,28 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Display User People Contacts
 ### Display as an indented list of keys and values.
 ```
+gam <UserTypeEntity> info peoplecontacts <PeopleResourceNameEntity>                                                                                                                                                                                                 
+        [allfields|(fields <PeopleFieldNameList>)]
+        [formatjson]                                                                                                                                                                                                 
+```
+By default, Gam displays the fields `names,emailaddresses`.
+* `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
+
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+```
 gam <UserTypeEntity> show peoplecontacts
         [query <String>]
-        [orderby firstname|lastname|(lastmodified asdending)|(lastnodified descending)
+        [orderby firstname|lastname|(lastmodified ascending)|(lastnodified descending)
         [allfields|(fields <PeopleFieldNameList>)]
         [formatjson]
 ```
-Use `query <String>` to select contacts based on the data in their fields;
-a maximum of 10 contacts will be returned. `orderBy` is not used with `query`.
+By default, Gam displays all of a user's people contacts.
+* `query <String>` - Display contacts based on the data in their fields
+A maximum of 10 contacts will be returned. `orderBy` is not used with `query`.
 
-By defailt, Gam displays the fields `names,emailaddresses`.
+By default, Gam displays the fields `names,emailaddresses`.
+* `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -121,14 +140,16 @@ By default, Gam displays the information as an indented list of keys and values.
 ```
 gam <UserTypeEntity> print peoplecontacts [todrive <ToDriveAttribute>*]
         [query <String>]
-        [orderby firstname|lastname|(lastmodified asdending)|(lastnodified descending)
+        [orderby firstname|lastname|(lastmodified ascending)|(lastnodified descending)
         [allfields|(fields <PeopleFieldNameList>)]
         [formatjson [quotechar <Character>]]
 ```
-Use `query <String>` to select contacts based on the data in their fields;
-a maximum of 10 contacts will be returned. `orderBy` is not used with `query`.
+By default, Gam displays all of a user's people contacts.
+* `query <String>` - Display contacts based on the data in their fields
+A maximum of 10 contacts will be returned. `orderBy` is not used with `query`.
 
-By defailt, Gam displays the fields `names,emailaddresses`.
+By default, Gam displays the fields `names,emailaddresses`.
+* `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
@@ -147,10 +168,12 @@ gam <UserTypeEntity> show othercontacts
         [allfields|(fields <OtherContactFieldNameList>)]
         [formatjson]
 ```
-Use `query <String>` to select other contacts based on the data in their fields;
-a maximum of 10 contacts will be returned.
+By default, Gam displays all of a user's other contacts.
+* `query <String>` - Display contacts based on the data in their fields
+A maximum of 10 contacts will be returned. `orderBy` is not used with `query`.
 
-By defailt, Gam displays the fields `names,emailaddresses,phonenumbers`.
+By default, Gam displays the fields `names,emailaddresses,phonenumbers`.
+* `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -162,10 +185,12 @@ gam <UserTypeEntity> print othercontacts [todrive <ToDriveAttribute>*]
         [allfields|(fields <OtherContactFieldNameList>)]
         [formatjson [quotechar <Character>]]
 ```
-Use `query <String>` to select other contacts based on the data in their fields;
-a maximum of 10 contacts will be returned.
+By default, Gam displays all of a user's other contacts.
+* `query <String>` - Display contacts based on the data in their fields
+A maximum of 10 contacts will be returned. `orderBy` is not used with `query`.
 
-By defailt, Gam displays the fields `names,emailaddresses,phonenumbers`.
+By default, Gam displays the fields `names,emailaddresses,phonenumbers`.
+* `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
@@ -183,7 +208,8 @@ gam <UserTypeEntity> show peoplecontactgroups
         [allfields|(fields <PeopleContactGroupFieldNameList>)]
         [formatjson]
 ```
-By defailt, Gam displays the fields `name,metadata,grouptype,membercount`.
+By default, Gam displays the fields `name,metadata,grouptype,membercount`.
+* `allfields|(fields <PeopleContactGroupFieldNameList>) - Select fields to display
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -194,7 +220,8 @@ gam <UserTypeEntity> print peoplecontactgroups [todrive <ToDriveAttribute>*]
         [allfields|(fields <PeopleContactGroupFieldNameList>)]
         [formatjson [quotechar <Character>]]
 ```
-By defailt, Gam displays the fields `name,metadata,grouptype,membercount`.
+By default, Gam displays the fields `name,metadata,grouptype,membercount`.
+* `allfields|(fields <PeopleContactGroupFieldNameList>) - Select fields to display
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.

@@ -234,6 +234,8 @@ Data fields identified in a `csvkmd` argument.
         (query:<QueryMobile>) | (query <QueryMobile>)
 <OrgUnitEntity> ::=
         <OrgUnitList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector>
+<PeopleResourceNameEntity> ::=
+        <PeopleResourceNameNameList> | <FileSelector> | <CSVFileSelector> | <CSVDataSelector>
 <PrinterIDEntity> ::=
         <PrinterIDList> | <FileSelector> | <CSVFileSelector>
 <RecipientEntity> ::=

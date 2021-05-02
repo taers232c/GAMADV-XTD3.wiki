@@ -27,6 +27,11 @@ gam user user@domain.com check serviceaccount
 
 ## Definitions
 ```
+<PeopleResourceName> ::= people/<String>
+<PeopleResourceNameList> ::= "<PeopleResourceName>(,<PeopleResourceName>)*"
+<PeopleResourceNameEntity> ::=
+        <PeopleResourceNameNameList> | <FileSelector> | <CSVFileSelector> | <CSVDataSelector>
+
 <PeopleSourceName> ::=
         contact|contacts|
         profile|profiles
@@ -72,23 +77,24 @@ gam user user@domain.com check serviceaccount
 gam show domaincontacts
         [query <String>]
         [mergesources <PeopleMergeSourceName>]
-        [fields <PeopleFieldNameList>] [formatjson]
+        [allfields|(fields <PeopleFieldNameList>)]
+        [formatjson]
 
-gam [<UserTypeEntity>] show people
+gam show people
         source contacts
         [query <String>]
         [mergesources <PeopleMergeSourceName>]
         [allfields|(fields <PeopleFieldNameList>)]
         [formatjson]
 ```
-API access method:
-* `<UserTypeEntity> present` - Service Account Access
-* `<UserTypeEntity> omitted` - Client Access
+By default, Gam displays all domain contacts.
+* `query <String>` - Display contacts based on the data in their fields.
 
-Use `query <String>` to select people based on the data in their fields.
-
-Google explanation of `mergesources`: Additional data to merge into the directory sources
+Google's explanation of `mergesources`: Additional data to merge into the directory sources
 if they are connected through verified join keys such as email addresses or phone numbers.
+
+By default, Gam displays the fields `names,emailaddresses`.
+* `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -98,23 +104,24 @@ By default, Gam displays the information as an indented list of keys and values.
 gam print domaincontacts [todrive <ToDriveAttribute>*]
         [query <String>]
         [mergesources <PeopleMergeSourceName>]
-        [fields <PeopleFieldNameList>] [formatjson [quotechar <Character>]]
+        [allfields|(fields <PeopleFieldNameList>)]
+        [formatjson [quotechar <Character>]]
 
-gam [<UserTypeEntity>] print people [todrive <ToDriveAttribute>*]
+gam print people [todrive <ToDriveAttribute>*]
         source contacts
         [query <String>]
         [mergesources <PeopleMergeSourceName>]
         [allfields|(fields <PeopleFieldNameList>)]
         [formatjson [quotechar <Character>]]
 ```
-API access method:
-* `<UserTypeEntity> present` - Service Account Access
-* `<UserTypeEntity> omitted` - Client Access
+By default, Gam displays all domain contacts.
+* `query <String>` - Display contacts based on the data in their fields.
 
-Use `query <String>` to select people based on the data in their fields.
-
-Google explanation of `mergesources`: Additional data to merge into the directory sources
+Google's explanation of `mergesources`: Additional data to merge into the directory sources
 if they are connected through verified join keys such as email addresses or phone numbers.
+
+By default, Gam displays the fields `names,emailaddresses`.
+* `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
@@ -128,26 +135,37 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Display Domain Profiles
 ### Display as an indented list of keys and values.
 ```
+gam info domainprofiles <PeopleResourceNameEntity>
+        [allfields|(fields <PeopleFieldNameList>)]
+        [formatjson]
+```
+By default, Gam displays the fields `names,emailaddresses`.
+* `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
+
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+```
 gam show domainprofiles
         [query <String>]
         [mergesources <PeopleMergeSourceName>]
-        [fields <PeopleFieldNameList>] [formatjson]
+        [allfields|(fields <PeopleFieldNameList>)]
+        [formatjson]
 
-gam [<UserTypeEntity>] show people
+gam show people
         source profiles
         [query <String>]
         [mergesources <PeopleMergeSourceName>]
         [allfields|(fields <PeopleFieldNameList>)]
         [formatjson]
 ```
-API access method:
-* `<UserTypeEntity> present` - Service Account Access
-* `<UserTypeEntity> omitted` - Client Access
+By default, Gam displays all domain profiles.
+* `query <String>` - Display profiles based on the data in their fields.
 
-Use `query <String>` to select people based on the data in their fields.
-
-Google explanation of `mergesources`: Additional data to merge into the directory sources
+Google's explanation of `mergesources`: Additional data to merge into the directory sources
 if they are connected through verified join keys such as email addresses or phone numbers.
+
+By default, Gam displays the fields `names,emailaddresses`.
+* `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -157,23 +175,24 @@ By default, Gam displays the information as an indented list of keys and values.
 gam print domainprofiles [todrive <ToDriveAttribute>*]
         [query <String>]
         [mergesources <PeopleMergeSourceName>]
-        [fields <PeopleFieldNameList>] [formatjson [quotechar <Character>]]
+        [allfields|(fields <PeopleFieldNameList>)]
+        [formatjson [quotechar <Character>]]
 
-gam [<UserTypeEntity>] print people [todrive <ToDriveAttribute>*]
+gam print people [todrive <ToDriveAttribute>*]
         source profiles
         [query <String>]
         [mergesources <PeopleMergeSourceName>]
         [allfields|(fields <PeopleFieldNameList>)]
         [formatjson [quotechar <Character>]]
 ```
-API access method:
-* `<UserTypeEntity> present` - Service Account Access
-* `<UserTypeEntity> omitted` - Client Access
+By default, Gam displays all domain profiles.
+* `query <String>` - Display profiles based on the data in their fields.
 
-Use `query <String>` to select people based on the data in their fields.
-
-Google explanation of `mergesources`: Additional data to merge into the directory sources
+Google's explanation of `mergesources`: Additional data to merge into the directory sources
 if they are connected through verified join keys such as email addresses or phone numbers.
+
+By default, Gam displays the fields `names,emailaddresses`.
+* `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.

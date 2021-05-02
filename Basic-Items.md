@@ -176,6 +176,7 @@
         101031 |
         101033 |
         101034 |
+        101035 |
         101037 |
         Google-Apps |
         Google-Chrome-Device-Management |
@@ -195,6 +196,7 @@
         cdm | chrome | googlechromedevicemanagement | Google-Chrome-Device-Management |
         cloudidentity | identity | 1010010001 |
         cloudidentitypremium | identitypremium | 1010050001 |
+        cloudsearch | 1010350001 |
         gsuitebasic | gafb | gafw | basic | Google-Apps-For-Business |
         gsuitebusiness | gau | gsb | unlimited | Google-Apps-Unlimited |
         gsuitebusinessarchived | gsbau | businessarchived | 1010340002 |
@@ -308,7 +310,7 @@
 <DataStudioAssetID> ::= <String>
 <DataStudioPermission> ::=
         user:<EmailAddress>|
-        group:<emailAddress>|
+        group:<EmailAddress>|
         domain:<DomainName>|
         serviceAccount:<EmailAddress>
 <DeliverySetting> ::=
@@ -388,6 +390,7 @@
 <ParameterKey> ::= <String>
 <ParameterValue> ::= <String>
 <Password> ::= <String>
+<PeopleResourceName> ::= people/<String>
 <PrinterID> ::= <String>
 <ProjectID> ::= <String>
         Must match this Python Regular Expression: [a-z][a-z0-9-]{4,28}[a-z0-9]
