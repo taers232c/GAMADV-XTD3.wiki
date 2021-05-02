@@ -70,7 +70,7 @@ By default, Gam displays the information as an indented list of keys and values.
 
 ### Display as a CSV file.
 ```
-gam print chromschemas [todrive <ToDriveAttribute>*]
+gam print chromeschemas [todrive <ToDriveAttribute>*]
         [filter <String>]
         <ChromePolicySchemaFieldName>* [fields <ChromePolicySchemaFieldNameList>]
         [[formatjson [quotechar <Character>]]
