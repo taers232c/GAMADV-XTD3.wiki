@@ -110,9 +110,9 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Display User People Contacts
 ### Display as an indented list of keys and values.
 ```
-gam <UserTypeEntity> info peoplecontacts <PeopleResourceNameEntity>                                                                                                                                                                                                 
+gam <UserTypeEntity> info peoplecontacts <PeopleResourceNameEntity>
         [allfields|(fields <PeopleFieldNameList>)]
-        [formatjson]                                                                                                                                                                                                 
+        [formatjson]
 ```
 By default, Gam displays the fields `names,emailaddresses`.
 * `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
