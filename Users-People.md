@@ -209,7 +209,7 @@ gam <UserTypeEntity> show peoplecontactgroups
         [formatjson]
 ```
 By default, Gam displays the fields `name,metadata,grouptype,membercount`.
-* `allfields|(fields <PeopleContactGroupFieldNameList>) - Select fields to display
+* `allfields|(fields <PeopleContactGroupFieldNameList>)` - Select fields to display
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -221,7 +221,7 @@ gam <UserTypeEntity> print peoplecontactgroups [todrive <ToDriveAttribute>*]
         [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays the fields `name,metadata,grouptype,membercount`.
-* `allfields|(fields <PeopleContactGroupFieldNameList>) - Select fields to display
+* `allfields|(fields <PeopleContactGroupFieldNameList>)` - Select fields to display
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
