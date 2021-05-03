@@ -52,6 +52,10 @@ gam info chromeschema <SchemaName>
         <ChromePolicySchemaFieldName>* [fields <ChromePolicySchemaFieldNameList>]
         [formatjson]
 ```
+By default, all schema fields are displayed.
+* `<ChromePolicySchemaFieldName>*` - Specify individual fields
+* `fields <ChromePolicySchemaFieldNameList>` - Specify a list of fields
+
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 
@@ -66,6 +70,10 @@ gam show chromeschemas
 By default, all Chrome policy schemas are displayed.
 * `filter <String>` - Display schemas based on fields like its resource name, description and additionalTargetKeyNames.
 
+By default, all schema fields are displayed.
+* `<ChromePolicySchemaFieldName>*` - Specify individual fields
+* `fields <ChromePolicySchemaFieldNameList>` - Specify a list of fields
+
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 
@@ -79,6 +87,10 @@ gam print chromeschemas [todrive <ToDriveAttribute>*]
 ```
 By default, all Chrome policy schemas are displayed.
 * `filter <String>` - Display schemas based on fields like its resource name, description and additionalTargetKeyNames.
+
+By default, all schema fields are displayed.
+* `<ChromePolicySchemaFieldName>*` - Specify individual fields
+* `fields <ChromePolicySchemaFieldNameList>` - Specify a list of fields
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
@@ -173,7 +185,7 @@ gam show chromepolicies
         ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
         [formatjson]
 ```
-By default, all Chrome policy schemas are displayed.
+By default, all Chrome policies are displayed.
 * `filter <String>` - Display schemas based on fields like its resource name, description and additionalTargetKeyNames.
 
 By default, Gam displays the information as an indented list of keys and values.
@@ -186,7 +198,7 @@ gam print chromepolicies [todrive <ToDriveAttribute>*]
         ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
         [[formatjson [quotechar <Character>]]
 ```
-By default, all Chrome policy schemas are displayed.
+By default, all Chrome policies are displayed.
 * `filter <String>` - Display schemas based on fields like its resource name, description and additionalTargetKeyNames.
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
