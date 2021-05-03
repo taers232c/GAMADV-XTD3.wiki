@@ -7,6 +7,16 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.03.09
+
+Added command to print Chrome policies.
+```
+gam print chromepolicies [todrive <ToDriveAttribute>*]
+        [filter <String>]
+        ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
+        [[formatjson [quotechar <Character>]]
+```
+
 ### 6.03.08
 
 Added commands to display specific domain profiles and user's contacts using the People API.

@@ -63,7 +63,8 @@ gam show chromeschemas
         <ChromePolicySchemaFieldName>* [fields <ChromePolicySchemaFieldNameList>]
         [formatjson]
 ```
-By default, all Chrome policy schemas are displayed; use `filter <String>` to display a particular schema based on fields like its resource name, description and additionalTargetKeyNames.
+By default, all Chrome policy schemas are displayed.
+* `filter <String>` - Display schemas based on fields like its resource name, description and additionalTargetKeyNames.
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -76,7 +77,8 @@ gam print chromeschemas [todrive <ToDriveAttribute>*]
         [[formatjson [quotechar <Character>]]
 
 ```
-By default, all Chrome policy schemas are displayed; use `filter <String>` to display a particular schema based on fields like its resource name, description and additionalTargetKeyNames.
+By default, all Chrome policy schemas are displayed.
+* `filter <String>` - Display schemas based on fields like its resource name, description and additionalTargetKeyNames.
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
@@ -118,6 +120,33 @@ gam update chromepolicy (<SchemaName> (<Field> <Value>)+)+
 ```
 You update a schema by specifying its name and one or more fields and values.
 
+### TYPE_ENUM fields
+Here is a schema with an TYPE_ENUM field.
+```
+  Chrome Policy Schema: customers/C03kt1m66/policySchemas/chrome.users.DefaultPrintColor (143/279)
+    definition:
+      enumType:
+        name: DefaultPrintColorEnum
+          value:
+            name: DEFAULT_PRINT_COLOR_ENUM_UNSPECIFIED
+              number: 0
+            name: DEFAULT_PRINT_COLOR_ENUM_COLOR
+              number: 1
+            name: DEFAULT_PRINT_COLOR_ENUM_MONOCHROME
+              number: 2
+      messageType:
+        field:
+          label: LABEL_OPTIONAL
+            name: printingColorDefault
+            number: 1
+            type: TYPE_ENUM
+            typeName: DefaultPrintColorEnum
+          name: DefaultPrintColor
+```
+When specifying a value for this field you can enter the value in one of two ways:
+* `DEFAULT_PRINT_COLOR_ENUM_MONOCHROME` - The full value
+* `MONOCHROME` - The text following `..._ENUM_`
+
 ### Examples
 Restrict student users from adding additional printers and set default printing to black and white.
 ```
@@ -135,15 +164,36 @@ gam delete chromepolicy <SchemaName>+
         ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
 ```
 ## Display Chrome policies
-You can display a policy for all devices/users within an OU or for a specific printer or application within an OU.
+You can display policies for all devices/users within an OU or for a specific printer or application within an OU.
+
+### Display as an indented list of keys and values.
 ```
 gam show chromepolicies
+        [filter <String>]
         ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
+        [formatjson]
 ```
-Policies are formatted as follows.
+By default, all Chrome policy schemas are displayed.
+* `filter <String>` - Display schemas based on fields like its resource name, description and additionalTargetKeyNames.
+
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+
+### Display as a CSV file.
 ```
-SchemaName
-  Field: Value
-  Field: Value
-  ...
+gam print chromepolicies [todrive <ToDriveAttribute>*]
+        [filter <String>]
+        ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
+        [[formatjson [quotechar <Character>]]
 ```
+By default, all Chrome policy schemas are displayed.
+* `filter <String>` - Display schemas based on fields like its resource name, description and additionalTargetKeyNames.
+
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
+* `formatjson` - Display the fields in JSON format.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
