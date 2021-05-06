@@ -96,6 +96,13 @@ gam oauth update
 ```
 ## Notes
 
+Verify that all scopes are available:
+* Access the admin console and go to Apps -> Additional Google Services 
+* If this line is present: `Access to additional services without individual control for all organizational units is turned Off`
+* Click "CHANGE"
+* Select "ON for everyone"
+* Click "SAVE"
+
 If you are going to create a project from a Google Cloud Platform, verify the following steps:
 * Access the admin console and go to Apps -> Additional Google Services 
 * Look for the service "Google Cloud Platform" and click in the box next to it 
