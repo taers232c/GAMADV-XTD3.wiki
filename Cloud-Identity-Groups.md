@@ -7,6 +7,8 @@
 - [Notes](#Notes)
 - [Definitions](#definitions)
 - [Manage groups](#manage-groups)
+- [Display information about individual groups](#display-information-about-individual-groups)
+- [Display information about multiple groups](#display-information-about-multiple-groups)
 
 ## API documentation
 * https://developers.google.com/admin-sdk/directory/reference/rest/v1/groups
@@ -241,7 +243,7 @@ The `makeowner` option makes the administrator in `oauth2.txt` the initial owner
 This command displays information as an indented list of keys and values.
 ```
 gam info cigroups <GroupEntity>
-        [nousers] [quick] [noaliases]
+        [nousers|membertree] [quick] [noaliases]
         [allfields|<CIGroupFieldName>*|(fields <CIGroupFieldNameList>)]
         [roles <GroupRoleList>] [members] [managers] [owners]
         [types <CIGroupTypeList>]
