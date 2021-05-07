@@ -10,6 +10,7 @@
 * https://developers.google.com/admin-sdk/directory/reference/rest/v1/mobiledevices
 
 ## Query documentation
+* https://developers.google.com/admin-sdk/directory/v1/search-operators
 * https://support.google.com/a/answer/7549103
 
 ## Definitions
