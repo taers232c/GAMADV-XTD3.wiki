@@ -170,6 +170,11 @@ For student users, specify that Chrome browsers should be updated to the latest 
 gam update chromepolicy chrome.users.chromeBrowserUpdates targetVersionPrefixSetting stable-0  orgunit "/Students" 
 ```
 
+Copy policies from one OU to another.
+```
+gam csv ChromePolicies.csv gam update chromepolicy "~name" "~fields.0.name" "~fields.0.value" "~fields.1.name" "~fields.1.value" ou "/Path/To/OU"
+```
+
 ## Delete Chrome policy
 You can delete a policy for all devices/users within an OU or for a specific printer or application within an OU.
 ```

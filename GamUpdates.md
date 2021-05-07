@@ -7,6 +7,19 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.03.12
+
+Updated `gam update chromepolicy (<SchemaName> (<Field> <Value>)+)+` to allow empty
+`<Field> <Value>` pairs. This makes copying a set of policies from one OU to another easy
+without having to deal with policies with differing numbers of fields.
+```
+gam csv ChromePolicies.csv gam update chromepolicy "~name" "~fields.0.name" "~fields.0.value" "~fields.1.name" "~fields.1.value" ou "/Path/To/OU"
+```
+
+Following Jay's lead, added option 'grouptree` to `gam info user` and `membertree` to `gam info cigroup`.
+* https://github.com/taers232c/GAMADV-XTD3/wiki/Users#display-information-about-a-single-user
+* https://github.com/taers232c/GAMADV-XTD3/wiki/Cloud-Identity-Groups#display-information-about-individual-groups
+
 ### 6.03.11
 
 Upgraded to Python 3.9.5.
