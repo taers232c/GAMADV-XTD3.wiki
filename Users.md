@@ -21,6 +21,8 @@
   - [Update a user's OU based on group membership](#update-a-users-OU-based-on-group-membership)
 - [Delete or suspend users](#delete-or-suspend-users)
 - [Display information about users](#display-information-about-users)
+  - [Display information about a single user](#display-information-about-a-single-user)
+  - [Display information about a multiple users](#display-information-about-a-multiple-users)
 - [Print user primary email addresses](#print-user-primary-email-addresses)
     - [Print no header row and primaryEmail for specified users](#print-no-header-row-and-primaryemail-for-specified-users)
     - [Print a header row and primaryEmail for all users](#print-a-header-row-and-primaryemail-for-all-users)
@@ -631,25 +633,25 @@ gam <UserTypeEntity> unsuspend users [noactionifalias]
 No action is performed if `<UserItem>`, `<UserEntity>` or `<UserTypeEntity>` specifies an alias rather than a primary email address.
 
 ## Display information about users
-This command displays information about a single user.
+### Display information about a single user
 ```
 gam info user [<UserItem>]
         [quick]
         [noaliases|aliases]
         [nobuildingnames|buildingnames]
-        [nogroups|groups]
+        [nogroups|groups|grouptree]
         [nolicenses|nolicences|licenses|licences]
         [noschemas|allschemas|(schemas|custom|customschemas <SchemaNameList>)]
         [userview] <UserFieldName>* [fields <UserFieldNameList>]
         [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
 ```
-These commands display information about multiple users.
+### Display information about a multiple users
 ```
 gam info users <UserTypeEntity>
         [quick]
         [noaliases|aliases]
         [nobuildingnames|buildingnames]
-        [nogroups|groups]
+        [nogroups|groupsgrouptree]
         [nolicenses|nolicences|licenses|licences]
         [noschemas|allschemas|(schemas|custom|customschemas <SchemaNameList>)]
         [userview] <UserFieldName>* [fields <UserFieldNameList>]
@@ -658,7 +660,7 @@ gam <UserTypeEntity> info users
         [quick]
         [noaliases|aliases]
         [nobuildingnames|buildingnames]
-        [nogroups|groups]
+        [nogroups|groups|grouptree]
         [nolicenses|nolicences|licenses|licences]
         [noschemas|allschemas|(schemas|custom|customschemas <SchemaNameList>)]
         [userview] <UserFieldName>* [fields <UserFieldNameList>]
