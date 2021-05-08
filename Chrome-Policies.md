@@ -11,6 +11,7 @@
   - [Update Chrome policy](#update-chrome-policy)
   - [Delete Chrome policy](#delete-chrome-policy)
   - [Display Chrome policies](#display-chrome-policies)
+  - [Copy policies set directly in one OU to another OU](#copy-policies-set-directly-in-one-ou-to-another-ou)
 
 ## API documentation
 
@@ -169,12 +170,6 @@ For student users, specify that Chrome browsers should be updated to the latest 
 ```
 gam update chromepolicy chrome.users.chromeBrowserUpdates targetVersionPrefixSetting stable-0  orgunit "/Students" 
 ```
-
-Copy policies from one OU to another.
-```
-gam csv ChromePolicies.csv gam update chromepolicy "~name" "~fields.0.name" "~fields.0.value" "~fields.1.name" "~fields.1.value" ou "/Path/To/OU"
-```
-
 ## Delete Chrome policy
 You can delete a policy for all devices/users within an OU or for a specific printer or application within an OU.
 ```
@@ -189,10 +184,14 @@ You can display policies for all devices/users within an OU or for a specific pr
 gam show chromepolicies
         [filter <String>]
         ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
+        [show all|direct|inherited]
         [formatjson]
 ```
-By default, all Chrome policies are displayed.
-* `filter <String>` - Display schemas based on fields like its resource name, description and additionalTargetKeyNames.
+By default, all Chrome policies for the OU are displayed.
+* `filter <String>` - Display policies based on fields like its resource name, description and additionalTargetKeyNames.
+* `show all` - Display policies regardless of where set; this is the default
+* `show direct` - Display policies set directly in the OU
+* `show inherited` - Display policies set in a parent OU
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -202,10 +201,14 @@ By default, Gam displays the information as an indented list of keys and values.
 gam print chromepolicies [todrive <ToDriveAttribute>*]
         [filter <String>]
         ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
+        [show all|direct|inherited]
         [[formatjson [quotechar <Character>]]
 ```
-By default, all Chrome policies are displayed.
-* `filter <String>` - Display schemas based on fields like its resource name, description and additionalTargetKeyNames.
+By default, all Chrome policies for the OU are displayed.
+* `filter <String>` - Display policies based on fields like its resource name, description and additionalTargetKeyNames.
+* `show all` - Display policies regardless of where set; this is the default
+* `show direct` - Display policies set directly in the OU
+* `show inherited` - Display policies set in a parent OU
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
@@ -215,3 +218,16 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
+## Copy policies set directly in one OU to another OU
+Display direct policies, update all
+```
+gam redirect csv ChromePolicies.csv print chromepolicies ou "/Path/To/OU1" show direct
+gam csv ChromePolicies.csv gam update chromepolicy "~name" "~fields.0.name" "~fields.0.value" "~fields.1.name" "~fields.1.value" ou "/Path/To/OU2"
+```
+Display all policies, select direct on update
+```
+gam redirect csv ChromePolicies.csv print chromepolicies ou "/Path/To/OU1"
+gam config csv_input_row_filter "direct:boolean:true" csv ChromePolicies.csv gam update chromepolicy "~name" "~fields.0.name" "~fields.0.value" "~fields.1.name" "~fields.1.value" ou "/Path/To/OU2"
+```
+
