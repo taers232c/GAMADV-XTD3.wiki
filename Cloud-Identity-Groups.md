@@ -251,11 +251,12 @@ gam info cigroups <GroupEntity>
         [formatjson]
 ```
 
-By default, all members, managers and owners in the group are displayed; these options modify that behavior:
+By default, all direct members, managers and owners in the group are displayed; these options modify that behavior:
 * `members` - Display members
 * `managers` - Display managers
 * `owners` - Display owners
 * `nousers` or `quick` - Do not display any members, managers or owners
+* `membertree` - Display all roles; expand all groups
 
 By default, when displaying members from a group, all types of members (customer, group, serviceaccount, user) in the group are displayed; this option modifies that behavior:
 * `types <CIGroupTypeList>` - Display specified types
