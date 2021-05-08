@@ -7,6 +7,21 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.03.13
+
+Added option `show all|direct|inherited` to `gam print|show chromepolicies` which allows selection of
+policies by whether the policy is set directly on the OU or is inherited from a parent OU; the default is `all`.
+A Boolean field/column, `direct`, has been added to the output. This makes copying only direct policies from one OU to another easy.
+```
+# Display direct policies
+gam redirect csv ChromePolicies.csv print chromepolicies ou "/Path/To/OU1" show direct
+gam csv ChromePolicies.csv gam update chromepolicy "~name" "~fields.0.name" "~fields.0.value" "~fields.1.name" "~fields.1.value" ou "/Path/To/OU2"
+
+# Display all policies, select direct on update
+gam redirect csv ChromePolicies.csv print chromepolicies ou "/Path/To/OU1"
+gam config csv_input_row_filter "direct:boolean:true" csv ChromePolicies.csv gam update chromepolicy "~name" "~fields.0.name" "~fields.0.value" "~fields.1.name" "~fields.1.value" ou "/Path/To/OU2"
+```
+
 ### 6.03.12
 
 Updated `gam update chromepolicy (<SchemaName> (<Field> <Value>)+)+` to allow empty
