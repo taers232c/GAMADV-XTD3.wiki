@@ -22,7 +22,7 @@
 - [Delete or suspend users](#delete-or-suspend-users)
 - [Display information about users](#display-information-about-users)
   - [Display information about a single user](#display-information-about-a-single-user)
-  - [Display information about a multiple users](#display-information-about-a-multiple-users)
+  - [Display information about multiple users](#display-information-about-multiple-users)
 - [Print user primary email addresses](#print-user-primary-email-addresses)
     - [Print no header row and primaryEmail for specified users](#print-no-header-row-and-primaryemail-for-specified-users)
     - [Print a header row and primaryEmail for all users](#print-a-header-row-and-primaryemail-for-all-users)
@@ -645,13 +645,13 @@ gam info user [<UserItem>]
         [userview] <UserFieldName>* [fields <UserFieldNameList>]
         [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
 ```
-### Display information about a multiple users
+### Display information about multiple users
 ```
 gam info users <UserTypeEntity>
         [quick]
         [noaliases|aliases]
         [nobuildingnames|buildingnames]
-        [nogroups|groupsgrouptree]
+        [nogroups|groups|grouptree]
         [nolicenses|nolicences|licenses|licences]
         [noschemas|allschemas|(schemas|custom|customschemas <SchemaNameList>)]
         [userview] <UserFieldName>* [fields <UserFieldNameList>]
@@ -684,7 +684,8 @@ Starting in version `5.23.01`, the variable `quick_info_user` was added to `gam.
 `quick_info_user = true`: none of the additional API calls are made; these new options enable display of the additional information.
 * `aliases` - Display aliases
 * `buildingnames` - Display building names in locations
-* `groups` - Display groups
+* `groups` - Display groups of which the user is a direct member
+* `grouptree` - Display groups of which the user is a direct member and those groups parent groups. This requires an Enterprise license
 * `licenses` - Display licenses for all SKUs
 * `allschemas` - Display all custom schemas
 
