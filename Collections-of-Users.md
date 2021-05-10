@@ -21,9 +21,9 @@
   - [Users in the Organization Unit `<OrgUnitItem>` and all of its sub Organization Units](#users-in-the-organization-unit-orgunititem-and-all-of-its-sub-organization-units)
   - [Users directly in the Organization Units `<OrgUnitList>`](#users-directly-in-the-organization-units-orgunitlist)
   - [Users in the Organization Units `<OrgUnitList>` and all of their sub Organization Units](#users-in-the-organization-units-orgunitlist-and-all-of-their-sub-organization-units)
-  - [All of the non-suspended students and teachers in the courses specified in `<CourseIDList>`](#all-of-the-non-suspended-students-and-teachers-in-the-courses-specified-in-courseidlist)
-  - [All of the non-suspended students in the courses specified in `<CourseIDList>`](#all-of-the-non-suspended-students-in-the-courses-specified-in-courseidlist)
-  - [All of the non-suspended teachers in the courses specified in `<CourseIDList>`](#all-of-the-non-suspended-teachers-in-the-courses-specified-in-courseidlist)
+  - [All of the students and teachers in the courses specified in `<CourseIDList>`](#all-of-the-students-and-teachers-in-the-courses-specified-in-courseidlist)
+  - [All of the students in the courses specified in `<CourseIDList>`](#all-of-the-students-in-the-courses-specified-in-courseidlist)
+  - [All of the teachers in the courses specified in `<CourseIDList>`](#all-of-the-teachers-in-the-courses-specified-in-courseidlist)
   - [All Users with any of the licenses specified in `<SKUIDList>`](#all-users-with-any-of-the-licenses-specified-in-skuidlist)
   - [Users that match a query](#users-that-match-a-query)
   - [Users that match any query in a list of queries](#users-that-match-any-query-in-a-list-of-queries)
@@ -239,13 +239,13 @@ For quoting rules, see: [List Items](List-Items)
 
 For quoting rules, see: [List Items](List-Items)
 
-## All of the non-suspended students and teachers in the courses specified in `<CourseIDList>`
+## All of the students and teachers in the courses specified in `<CourseIDList>`
 * `courseparticipants <CourseIDList>`
 
-## All of the non-suspended students in the courses specified in `<CourseIDList>`
+## All of the students in the courses specified in `<CourseIDList>`
 * `students <CourseIDList>`
 
-## All of the non-suspended teachers in the courses specified in `<CourseIDList>`
+## All of the teachers in the courses specified in `<CourseIDList>`
 * `teachers <CourseIDList>`
 
 ## All Users with any of the licenses specified in `<SKUIDList>`
