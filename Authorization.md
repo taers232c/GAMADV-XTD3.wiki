@@ -103,6 +103,12 @@ Verify that all scopes are available:
 * Select "ON for everyone"
 * Click "SAVE"
 
+Verify that Classroom API is enabled.
+* Access the admin console and go to Apps -> Google Workspace - Classroom
+* Expand "Data access"
+* Check "Users can authorize apps to access their Google Classroom data."
+* Click "SAVE"
+
 If you are going to create a project from a Google Cloud Platform, verify the following steps:
 * Access the admin console and go to Apps -> Additional Google Services 
 * Look for the service "Google Cloud Platform" and click in the box next to it 
