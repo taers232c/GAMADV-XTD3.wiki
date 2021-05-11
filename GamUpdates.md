@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.03.16
+
+Fixed code to avoid trap on Windows when doing the following:
+```
+gam config debug_level 1 redirect stdout foo.txt multiprocess ..
+```
+
 ### 6.03.15
 
 Fixed bug in `gam update cigroup` where `dynamic <QueryDynamicGroup>` was makrked as invalid.
