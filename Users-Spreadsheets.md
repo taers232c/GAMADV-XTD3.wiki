@@ -79,17 +79,26 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 When entering JSON data from the command line, different quoting rules apply based on OS.
 
 ### Linux/Mac OS
-Surround entire argument in single quotes.
+In all cases, surround entire argument in single quotes.
 ```
+gam redirect stdout SheetData.json user testuser@domain.com show sheetrange name TestSheet range 'Sheet1!A1:B2' formatjson valuerangesonly
 gam user testuser@domain.com update sheetranges drivefilename TestSheet json '[{"range": "A1:C1", "values": [[1, 2, 3]], "majorDimension": "ROWS"}, {"range": "A3:C3", "values": [["10/01/2017 10:30:00", true, 6]], "majorDimension": "ROWS"}]' userentered includevaluesinresponse
 ```
 ### Windows PowerShell
-Surround entire argument in single quotes; guard double quotes with backslah.
+For JSON data without double quotes, surround entire argument in double quotes.
+```
+gam redirect stdout SheetData.json user testuser@domain.com show sheetrange name TestSheet range "Sheet1!A1:B2" formatjson valuerangesonly
+```
+For JSON data with double quotes, surround entire argument in single quotes; guard double quotes with backslah.
 ```
 gam user testuser@domain.com update sheetranges drivefilename TestSheet json '[{\"range\": \"A1:C1\", \"values\": [[1, 2, 3]], \"majorDimension\": \"ROWS\"}, {\"range\": \"A3:C3\", \"values\": [[\"10/01/2017 10:30:00\", true, 6]], \"majorDimension\": \"ROWS\"}]' userentered includevaluesinresponse
 ```
 ### Windows Command Prompt
-Surround entire argument in double quotes; guard double quotes with backslah.
+For JSON data without double quotes, surround entire argument in double quotes.
+```
+gam redirect stdout SheetData.json user testuser@domain.com show sheetrange name TestSheet range "Sheet1!A1:B2" formatjson valuerangesonly
+```
+For JSON data with double quotes, surround entire argument in double quotes; guard double quotes with backslah.
 ```
 gam user testuser@domain.com update sheetranges drivefilename TestSheet json "[{\"range\": \"A1:C1\", \"values\": [[1, 2, 3]], \"majorDimension\": \"ROWS\"}, {\"range\": \"A3:C3\", \"values\": [[\"10/01/2017 10:30:00\", true, 6]], \"majorDimension\": \"ROWS\"}]" userentered includevaluesinresponse
 ```
@@ -251,7 +260,7 @@ The `valuerangesonly` option used in conjunction with `formatjson` limits the di
 This will make it simpler to capture the sheetrange data, modify it, and update the sheet with the modified data.
 
 ### Examples
-In these examples, replace `'Sheet1!A1:B2'` with `"Sheet1!A1:B2"` on Windows.
+For Windows, see [JSON data quoting](#json-data-quoting)
 ```
 gam user testuser@domain.com show sheetrange name TestSheet range 'Sheet1!A1:B2' formatjson 
 Getting all Drive Files/Folders that match query ('me' in owners and name = 'TestSheet') for testuser@domain.com
@@ -323,7 +332,7 @@ With `append` and `update`, the output is formatted for human readability. Use t
 * `formatjson` - Display output in JSON format.
 
 ### Examples
-In these examples, replace `'Sheet1!A1:B2'` with `"Sheet1!A1:B2"` on Windows.
+For Windows, see [JSON data quoting](#json-data-quoting)
 
 Update a spreadhseet with JSON data from the command line. All of the data must be on one line.
 ```
@@ -346,7 +355,7 @@ gam user user@domain.com update sheetrange name TestSheet json file SheetData.js
 ```
 
 ## Extended Examples with show sheetrange
-In these examples, replace `'Sheet1!A1:B2'` with `"Sheet1!A1:B2"` on Windows.
+For Windows, see [JSON data quoting](#json-data-quoting)
 
 Increment values in a sheet with local data; repeat these steps as required.
 - Get the current sheet data with `show sheetrange`
@@ -374,7 +383,7 @@ gam user testuser@domain.com update sheetrange name TestSheet json file SheetDat
 ```
 
 ## Extended Examples with print sheetrange
-In these examples, replace `'Sheet1!A1:B2'` with `"Sheet1!A1:B2"` on Windows.
+For Windows, see [JSON data quoting](#json-data-quoting)
 
 Increment values in a sheet with local data; repeat these steps as required.
 - Get the current sheet data
