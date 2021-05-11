@@ -181,7 +181,7 @@ If no report is available for the specified date, can an earlier date be used?
 
 If only partial report data is available for the specified date and applications, can an earlier date be used?
 * `fulldatarequired all` - Back up to an earler date to get complete data until all applications have full report data
-* `fulldatarequired <UserServiceNameList>` - Back up to an earler date to get complete data until all applications in <UserServiceNameList> have full report data
+* `fulldatarequired <UserServiceNameList>` - Back up to an earler date to get complete data until all applications in `<UserServiceNameList>` have full report data
 
 By default, all porameters for all services are displayed, you select to display fewer parameters.
 * `fields|parameters <String>` - A list of service parameters separated by commas
@@ -282,7 +282,7 @@ If no report is available for the specified date, can an earlier date be used?
 
 If only partial report data is available for the specified date and applications, can an earlier date be used?
 * `fulldatarequired all` - Back up to an earler date to get complete data until all applications have full report data
-* `fulldatarequired <UserServiceNameList>` - Back up to an earler date to get complete data until all applications in <UserServiceNameList> have full report data
+* `fulldatarequired <UserServiceNameList>` - Back up to an earler date to get complete data until all applications in `<UserServiceNameList>` have full report data
 
 Apply filters.
 * `filter|filters <String>` - `<String>` is a comma separated list of filter expressions.
