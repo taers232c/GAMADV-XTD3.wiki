@@ -228,7 +228,7 @@ Prior to version 5.31.08, if `<UserItem>` was not a co-teacher, you got this err
 $ gam update course 123929046789 teacher newteacher@domain.com
 Course: 123929046789, Update Failed: @IneligibleOwner Only a co-teacher can be invited as owner of the course
 ```
-GAM now adds `<UserItem>` as a co-teacher of the course and then updates them to be the owner.
+GAM now adds `<UserItem>` as a co-teacher of the course, pauses 10 seconds, and then updates them to be the owner.
 ```
 $ gam update course 123929046789 teacher newteacher@domain.com
 Course Name: Test, Course: 123929046789, Updated with new teacher as owner: newteacher@domain.com
