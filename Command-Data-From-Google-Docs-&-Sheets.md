@@ -69,3 +69,6 @@ If a file name is specified, it must resolve to a single file ID; otherwise an e
 If a Shared Drive name is specified, it must resolve to a single Shared Drive ID; otherwise an error is generated.
 
 Select a sheet/tab from the Google Sheet with its ID or name; it is verified to exist within the Google Sheet.
+
+Example:
+``` gam csv gsheet you@exmaple.com <DriveFileIDEntity> "Sheet 1" gam create user firstname "~FirstName" lastname "~lastName" email "~email"```
