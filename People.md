@@ -4,7 +4,7 @@
 - [Notes](#notes)
 - [Definitions](#definitions)
 - [Display Domain Contacts](#display-domain-contacts)
-- [Delete Domain Profiles](#delete-domain-profiles)
+- [Delete Domain Contacts](#delete-domain-contacts)
 - [Display Domain Profiles](#display-domain-profiles)
 
 ## API documentation
@@ -72,8 +72,23 @@ gam user user@domain.com check serviceaccount
         userdefined
 <PeopleFieldNameList> ::= "<PeopleFieldName>(,<PeopleFieldName>)*"
 ```
+## Delete Domain Contacts
+```
+gam delete domaincontacts <PeopleResourceNameEntity>
+```
+
 ## Display Domain Contacts
 ### Display as an indented list of keys and values.
+```
+gam info domaincontacts <PeopleResourceNameEntity>
+        [allfields|(fields <PeopleFieldNameList>)]
+        [formatjson]
+```
+By default, Gam displays the fields `names,emailaddresses`.
+* `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
+
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
 ```
 gam show domaincontacts
         [query <String>]
@@ -132,11 +147,6 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
-
-## Delete Domain Profiles
-```
-gam delete domainprofiles <PeopleResourceNameEntity>
-```
 
 ## Display Domain Profiles
 ### Display as an indented list of keys and values.
