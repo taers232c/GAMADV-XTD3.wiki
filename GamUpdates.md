@@ -9,6 +9,14 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.03.18
 
+Added commands to delete specific domain profiles and user's contacts using the People API.
+```
+gam delete domainprofiles <PeopleResourceNameEntity>
+gam <UserTypeEntity> delete peoplecontacts <PeopleResourceNameEntity>
+```
+* https://github.com/taers232c/GAMADV-XTD3/wiki/People
+* https://github.com/taers232c/GAMADV-XTD3/wiki/Users-People
+
 Updated various google libraries.
 
 ### 6.03.17
