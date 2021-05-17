@@ -72,4 +72,6 @@ Select a sheet/tab from the Google Sheet with its ID or name; it is verified to 
 
 Example:
 
-``` gam csv gsheet you@exmaple.com <DriveFileIDEntity> "Sheet 1" gam create user firstname "~FirstName" lastname "~lastName" email "~email"```
+```
+gam csv gsheet you@exmaple.com <DriveFileIDEntity> "Sheet 1" gam create user firstname "~FirstName" lastname "~lastName" email "~email"
+```
