@@ -4,6 +4,7 @@
 - [Notes](#notes)
 - [Definitions](#definitions)
 - [Display Domain Contacts](#display-domain-contacts)
+- [Delete Domain Profiles](#delete-domain-profiles)
 - [Display Domain Profiles](#display-domain-profiles)
 
 ## API documentation
@@ -131,6 +132,11 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
+## Delete Domain Profiles
+```
+gam delete domainprofiles <PeopleResourceNameEntity>
+```
 
 ## Display Domain Profiles
 ### Display as an indented list of keys and values.

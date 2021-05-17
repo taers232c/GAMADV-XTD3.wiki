@@ -4,6 +4,7 @@
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Display User People Profile](#display-user-people-profile)
+- [Delete User People Contacts](#delete-user-people-contacts)
 - [Display User People Contacts](#display-user-people-contacts)
 - [Display User Other Contacts](#display-user-other-contacts)
 - [Display User Contact Groups](#display-user-contact-groups)
@@ -106,6 +107,11 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
+## Delete User People Contacts
+```
+gam <UserTypeEntity> delete peoplecontacts <PeopleResourceNameEntity>
+```
 
 ## Display User People Contacts
 ### Display as an indented list of keys and values.
