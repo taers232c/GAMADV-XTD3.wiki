@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.03.19 
+
+Added option `showattachments [attachmentnamepattern <RegularExpression>]` to
+`gam <UserTypeEntity> print messages|threads`. This adds the column `Attachments`
+that shows the number of attachments and columns `Attachments.n.name` and `Attachments.n.mimeType`
+that show the attachment names and MIME types.
+
 ### 6.03.18
 
 Added commands to delete specific domain contacts and user's contacts using the People API.
