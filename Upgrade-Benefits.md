@@ -140,6 +140,18 @@ GAMADV-XTD3 has more capabilites for transferring the Google Drive of a source u
 
 See: [Users - Drive - Transfer](Users-Drive-Transfer)
 
+## Send email messages
+
+GAMADV-XTD3 can send email messages.
+
+See: [Send Email](Send-Email)
+
+## Gmail
+
+GAMADV-XTD3 has commands for displaying Gmail messages.
+
+See: [Users - Gmail - Messages/Threads](Users-Gmail-Messages-Threads)
+
 ## Groups
 
 GAMADV-XTD3 allows selecting fields with `info group`.
@@ -147,6 +159,8 @@ GAMADV-XTD3 allows selecting fields with `info group`.
 See: [Groups](Groups)
 
 GAMADV-XTD3 has a more powerful `print group-members` command.
+
+GAMADV-XTD3 has a more powerful ways of specifying changes to group membership.
 
 See: [Group Membership](Group-Membership)
 
@@ -161,3 +175,17 @@ See: [Organizational Units](Organizational-Units)
 GAMADV-XTD3 supports managing resource calendar ACLs.
 
 See: [Resource Calendars](Resource-Calendars)
+
+## Shared Drives
+
+GAMADV-XTD3 has more powerful commands for managing Shared Drives.
+
+See: [Shared Drives](Shared-Drives)
+
+See: [Users - Shared Drives](Users-Shared-Drives)
+
+## Spreadsheets
+
+GAMADV-XTD3 can manipulate Google Sheets.
+
+See: [Users - Spreadsheets](Users-Spreadsheets)
