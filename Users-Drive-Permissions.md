@@ -224,5 +224,5 @@ gam redirect csv ./Permissions.csv user <UserItem> print drivefileacls <DriveFil
 ```
 Inspect Permissions.csv, verify that you want to proceed.
 ```
-gam config csv_input_row_drop_filter "permission.role:regex:owner" csv ./Permissions.csv gam user "~Owner" delete drivefileacl "~id" "id:~~permission.id~~"
+gam config csv_input_row_drop_filter "permission.role:regex:(owner)|(organizer)" csv ./Permissions.csv gam user "~Owner" delete drivefileacl "~id" "id:~~permission.id~~"
 ```
