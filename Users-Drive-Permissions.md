@@ -6,7 +6,7 @@
 - [Definitions](#definitions)
 - [Manage file permissions/sharing](#manage-file-permissionssharing)
 - [Display file permissions/sharing](#display-file-permissionssharing)
-
+- [Delete all ACLs except owner from a file](#delete-all-acls-except-owner-from-a-file)
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/permissions
 * https://developers.google.com/drive/api/v3/ref-single-parent
@@ -216,3 +216,13 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
+## Delete all ACLs except owner from a file
+Get the current ACLs.
+```
+gam redirect csv ./Permissions.csv user <UserItem> print drivefileacls <DriveFileID> oneitemperrow
+```
+Inspect Permissions.csv, verify that you want to proceed.
+```
+gam config csv_input_row_drop_filter "permission.role:regex:owner" csv ./Permissions.csv gam user "~Owner" delete drivefileacl "~id" "id:~~permission.id~~"
+```
