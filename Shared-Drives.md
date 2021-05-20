@@ -140,6 +140,9 @@ gam create teamdrive <Name>
 ```
 * `themeid` - a Shared Drive themeId obtained from `show teamdrivethemes`
 * `customtheme` - set the backgroundImageFile property described here:  https://developers.google.com/drive/v3/reference/teamdrives
+  * `<Float>` - X coordinate, typically 0.0
+  * `<Float>` - Y coordinate, typically 0.0
+  * `<Float>` - width, typically 1.0
 * `color` - set the Shared Drive color
 * `<SharedDriveRestrictionsSubfieldName> <Boolean>` - Set Shared Drive Restrictions
 * `hide <Boolean>` - Set Shared Drive visibility
