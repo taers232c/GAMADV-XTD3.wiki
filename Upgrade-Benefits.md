@@ -118,6 +118,8 @@ When updating a course, GAM can only add/delete a single alias; GAMADV-XTD3 can 
 When updating a course's membership, GAM can only add/delete a single student/teacher; GAMADV-XTD3 can
 add/delete multiple students/teachers.
 
+When creating/updating courses, GAMADV-XTD3 can copy settings from another course.
+
 See: [Courses](Courses)
 
 ## Drive File Orphans
@@ -154,7 +156,9 @@ See: [Users - Gmail - Messages/Threads](Users-Gmail-Messages-Threads)
 
 ## Groups
 
-GAMADV-XTD3 allows selecting fields with `info group`.
+GAMADV-XTD3 allows selecting fields with `info group`. The output is much easier to read.
+
+When creating/updating groups, GAMADV-XTD3 can copy settings from another group.
 
 See: [Groups](Groups)
 
