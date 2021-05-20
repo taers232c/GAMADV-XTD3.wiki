@@ -6,7 +6,7 @@
 - [CSV processing redirects](#csv-processing-redirects)
 - [Data selection](#data-selection)
 - [Specifying Google Drive files](#specifying-google-drive-files)
-- [Uploading CSV files from gam print commands to Google Drive](#uploading csv-files-from-gam-print-commands-to-Google-Drive)
+- [Uploading CSV files from gam print commands to Google Drive](#uploading-csv-files-from-gam-print-commands-to-google-drive)
 - [Calendars](#calendars)
 - [Contacts](#contacts)
 - [Courses](#courses)
