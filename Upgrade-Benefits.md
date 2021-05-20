@@ -1,8 +1,6 @@
 # Upgrade Benefits
 
-This is a work in progress.
-
-## gam.cfg
+## Configuration
 
 GAMADV-XTD3 uses a configuration file, gam.cfg, to store the values of the various environment variables
 and signal files used by earlier versions of GAM. Configuration files client_secrets.json, oauth2.txt, oauth2service.json and extra_args.txt
