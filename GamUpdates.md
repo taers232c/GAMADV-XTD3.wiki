@@ -7,6 +7,14 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.03.20
+
+Updated `gam <UserTypeEntity> print filelist select <DriveFileEntity>` to display progress
+messages as it recurses through the folder tree.
+
+Updated `gam <UserTypeEntity> print filelist select <DriveFileEntity> norecursion` to
+retrieve the selected folder without retrieving its direct children which aren't going to be displayed.
+
 ### 6.03.19 
 
 Added option `showattachments [attachmentnamepattern <RegularExpression>]` to
