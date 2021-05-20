@@ -1,4 +1,26 @@
 # Upgrade Benefits
+- [Configuration](#Configuration)
+- [Syntax Checking](#syntax-checking)
+- [API error checking](#api-error-checking)
+- [Batch files](#batch-files)
+- [CSV processing redirects](#csv-processing-redirects)
+- [Data selection](#data-selection)
+- [Specifying Google Drive files](#specifying-google-drive-files)
+- [Uploading CSV files from gam print commands to Google Drive](#uploading csv-files-from-gam-print-commands-to-Google-Drive)
+- [Calendars](#calendars)
+- [Contacts](#contacts)
+- [Courses](#courses)
+- [Drive File Orphans](#drive-file-orphans)
+- [Drive File Ownership](#drive-file-ownership)
+- [Drive File Revisions](#drive-file-revisions)
+- [Drive File Transfer](#drive-file-transfer)
+- [Send email messages](#send-email-messages)
+--[Gmail](#gmail)
+--[Groups](#groups)
+--[Organizational Units](#organizational-units)
+--[Resource Calendars](#resource-calendars)
+--[Shared Drives](#shared-drives)
+- [Spreadsheets](#Spreadsheets)
 
 ## Configuration
 
@@ -74,7 +96,7 @@ GAMADV-XTD3 has a consistent way of specifying Google Drive files for all comman
 
 See: [Drive File Selection](Drive-File-Selection)
 
-## Uploading CSV files from gam print commands to Google Drive.
+## Uploading CSV files from gam print commands to Google Drive
 
 GAM allows no options when you use the todrive option with a gam print command; the file is always uploaded with a fixed name to the root folder of
 Google Drive for the Google Admin user named in oauth2.txt.
@@ -134,11 +156,17 @@ GAMADV-XTD3 allows claiming ownership of of selected folders to which the user h
 
 See: [Users - Drive - Ownership](Users-Drive-Ownership)
 
+## Drive File Revisions
+
+GAMADV-XTD3 can manage drive file revisions.
+
 ## Drive File Transfer
 
 GAMADV-XTD3 has more capabilites for transferring the Google Drive of a source user to a target user.
 
 See: [Users - Drive - Transfer](Users-Drive-Transfer)
+
+See: [Users - Drive - Revisions](Users-Drive-Revisions)
 
 ## Send email messages
 
