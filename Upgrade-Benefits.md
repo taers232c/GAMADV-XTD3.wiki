@@ -15,11 +15,11 @@
 - [Drive File Revisions](#drive-file-revisions)
 - [Drive File Transfer](#drive-file-transfer)
 - [Send email messages](#send-email-messages)
---[Gmail](#gmail)
---[Groups](#groups)
---[Organizational Units](#organizational-units)
---[Resource Calendars](#resource-calendars)
---[Shared Drives](#shared-drives)
+- [Gmail](#gmail)
+- [Groups](#groups)
+- [Organizational Units](#organizational-units)
+- [Resource Calendars](#resource-calendars)
+- [Shared Drives](#shared-drives)
 - [Spreadsheets](#Spreadsheets)
 
 ## Configuration
