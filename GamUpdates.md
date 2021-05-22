@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.03.22
+
+Fixed bug in `gam <UserTypeEntity> update drivefile` where the options `retainname | (newfilename <DriveFileName>)`
+were ignored if they appeared after option `localfile <FileName>`; the options can now appear in any order.
+
 ### 6.03.21
 
 Updated the processing of `<UserTypeEntity>` to minimize memory usage when getting users directly in an OU.
