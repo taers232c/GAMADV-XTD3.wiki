@@ -174,7 +174,7 @@ Make a CSV file SharedDriveNames.csv with at least two columns, User and name.
 gam redirect csv ./SharedDriveNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv SharedDriveNames.csv gam user "~User" create teamdrive "~name" csv [other options as desired]
 ```
 This will create a three column CSV file SharedDriveNamesIDs.csv with columns: User,name,id
-*There will be a row for each Shared Drive.
+* There will be a row for each Shared Drive.
 
 ## Update Shared Drive settings
 
