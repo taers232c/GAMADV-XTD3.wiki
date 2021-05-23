@@ -207,8 +207,10 @@ Make a CSV file FileNames.csv with at least two columns, User and name.
 ```
 Files
 gam redirect csv ./FileNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv FileNames.csv gam user "~User" create drivefile drivefilename "~name" csv [other options as desired]
+
 Folders
 gam redirect csv ./FileNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv FileNames.csv gam user "~User" create drivefile drivefilename "~name" csv mimetype gfolder [other options as desired]
+
 Add a column mimetype to create files and folders
 gam redirect csv ./FileNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv FileNames.csv gam user "~User" create drivefile drivefilename "~name" csv mimetype "~mimetype" [other options as desired]
 ```
