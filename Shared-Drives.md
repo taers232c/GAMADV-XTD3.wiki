@@ -178,7 +178,7 @@ gam create teamdrive <Name>
 * `<SharedDriveRestrictionsSubfieldName> <Boolean>` - Set Shared Drive Restrictions
 * `hide <Boolean>` - Set Shared Drive visibility
 
-By default, the Google Administrator  and Shared Drive id values are displayed on stdout.
+By default, the Google Administrator and Shared Drive name and ID values are displayed on stdout.
 * `csv [todrive <ToDriveAttribute>*]` - Write Google Administrator, Shared Drive name and ID values to a CSV file.
 * `returnidonly` - Display just the ID of the created Shared Drive as output
 When either of these options is chosen, no infomation about Shared Drive restrictions or hiding will be displayed.
@@ -190,6 +190,15 @@ teamDriveId=`gam create teamdrive ... returnidonly`
 Windows PowerShell
 $teamDriveId = & gam create teamdrive ... returnidonly`
 ```
+
+### Bulk Create Shared Drives
+Make a CSV file SharedDriveNames.csv with at least one column, name.
+```
+gam redirect csv ./SharedDriveNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv SharedDriveNames.csv gam create teamdrive "~name" csv [other options as desired]
+```
+This will create a three column CSV file SharedDriveNamesIDs.csv with columns: User,name,id
+There will be a row for each Shared Drive.
+User will be the Google Administrator from oauth2.txt,
 
 ### Named administrator access
 In these commands, you specify an administrator and then indicate that you want domain administrator access with the adminaccess option.
@@ -208,7 +217,7 @@ gam <UserTypeEntity> create teamdrive <Name> [adminaccess|asadmin]
 * `<SharedDriveRestrictionsSubfieldName> <Boolean>` - Set Shared Drive Restrictions
 * `hide <Boolean>` - Set Shared Drive visibility
 
-By default, the user and Shared Drive id values are displayed on stdout.
+By default, the user and Shared Drive name and ID values are displayed on stdout.
 * `csv [todrive <ToDriveAttribute>*]` - Write user, Shared Drive name and ID values to a CSV file.
 * `returnidonly` - Display just the ID of the created Shared Drive as output
 When either of these options is chosen, no infomation about Shared Drive restrictions or hiding will be displayed.
@@ -220,6 +229,15 @@ teamDriveId=`gam user user@domain.com create teamdrive ... returnidonly`
 Windows PowerShell
 $teamDriveId = & gam user user@domain.com create teamdrive ... returnidonly`
 ```
+
+### Bulk Create Shared Drives
+Make a CSV file SharedDriveNames.csv with at least one column, name.
+```
+gam redirect csv ./SharedDriveNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv SharedDriveNames.csv gam create teamdrive "~name" csv  [other options as desired]
+```
+This will create a three column CSV file SharedDriveNamesIDs.csv with columns: User,name,id
+There will be a row for each Shared Drive.
+User will be the named Google Administrator.
 
 ## Update Shared Drive settings
 

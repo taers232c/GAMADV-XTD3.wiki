@@ -154,7 +154,7 @@ gam <UserTypeEntity> create teamdrive <Name>
 * `<SharedDriveRestrictionsSubfieldName> <Boolean>` - Set Shared Drive Restrictions
 * `hide <Boolean>` - Set Shared Drive visibility
 
-By default, the user and Shared Drive id values are displayed on stdout.
+By default, the user and Shared Drive name and ID values are displayed on stdout.
 * `csv [todrive <ToDriveAttribute>*]` - Write user, Shared Drive name and ID values to a CSV file.
 * `returnidonly` - Display just the ID of the created Shared Drive as output
 When either of these options is chosen, no infomation about Shared Drive restrictions or hiding will be displayed.
@@ -166,6 +166,14 @@ teamDriveId=`gam user user@domain.com create teamdrive ... returnidonly`
 Windows PowerShell
 $teamDriveId = & gam user user@domain.com create teamdrive ... returnidonly`
 ```
+
+### Bulk Create Shared Drives
+Make a CSV file SharedDriveNames.csv with at least two columns, User and name.
+```
+gam redirect csv ./SharedDriveNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv SharedDriveNames.csv gam user "~User" create teamdrive "~name" csv [other options as desired]
+```
+This will create a three column CSV file SharedDriveNamesIDs.csv with columns: User,name,id
+There will be a row for each Shared Drive.
 
 ## Update Shared Drive settings
 

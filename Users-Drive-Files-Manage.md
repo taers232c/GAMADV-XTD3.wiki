@@ -201,6 +201,19 @@ This only works if the folder name for the parent is unique. An alternative is t
 user Fred@yourdomain.com create drivefile drivefilename FooFolder mimetype gfolder parentid <FolderID>
 ```
 
+### Bulk Create Files/Folders
+Make a CSV file FileNames.csv with at least two columns, User and name.
+```
+Files
+gam redirect csv ./FileNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv FileNames.csv gam user "~User" create drivefile drivefilename "~name" csv [other options as desired]
+Folders
+gam redirect csv ./FileNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv FileNames.csv gam user "~User" create drivefile drivefilename "~name" csv mimetype gfolder [other options as desired]
+Add a column mimetype to create files and folders
+gam redirect csv ./FileNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv FileNames.csv gam user "~User" create drivefile drivefilename "~name" csv mimetype "~mimetype" [other options as desired]
+```
+This will create a three column CSV file SharedDriveNamesIDs.csv with columns: User,name,id
+There will be a row for each file/folder.
+
 ## Update files
 ```
 gam <UserTypeEntity> update drivefile <DriveFileEntity> [copy] [returnidonly|returnlinkonly]
