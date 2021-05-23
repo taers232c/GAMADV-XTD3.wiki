@@ -6,6 +6,7 @@
 - [Display Shared Drive themes](#display-shared-drive-themes)
 - [Manage Shared Drives](#manage-shared-drives)
   - [Create a Shared Drive](#create-a-shared-drive)
+    - [Bulk Create Shared Drives](#bulk-create-shared-drives)
   - [Update Shared Drive settings](#update-shared-drive-settings)
   - [Delete a Shared Drive](#delete-a-shared-drive)
   - [Change Shared Drive visibility](#change-shared-drive-visibility)
@@ -191,15 +192,6 @@ Windows PowerShell
 $teamDriveId = & gam create teamdrive ... returnidonly`
 ```
 
-### Bulk Create Shared Drives
-Make a CSV file SharedDriveNames.csv with at least one column, name.
-```
-gam redirect csv ./SharedDriveNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv SharedDriveNames.csv gam create teamdrive "~name" csv [other options as desired]
-```
-This will create a three column CSV file SharedDriveNamesIDs.csv with columns: User,name,id
-There will be a row for each Shared Drive.
-User will be the Google Administrator from oauth2.txt,
-
 ### Named administrator access
 In these commands, you specify an administrator and then indicate that you want domain administrator access with the adminaccess option.
 
@@ -230,14 +222,15 @@ Windows PowerShell
 $teamDriveId = & gam user user@domain.com create teamdrive ... returnidonly`
 ```
 
-### Bulk Create Shared Drives
+## Bulk Create Shared Drives
 Make a CSV file SharedDriveNames.csv with at least one column, name.
 ```
 gam redirect csv ./SharedDriveNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv SharedDriveNames.csv gam create teamdrive "~name" csv  [other options as desired]
+gam redirect csv ./SharedDriveNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv SharedDriveNames.csv gam user admin@domain.com create teamdrive "~name" asadmin csv  [other options as desired]
 ```
 This will create a three column CSV file SharedDriveNamesIDs.csv with columns: User,name,id
-There will be a row for each Shared Drive.
-User will be the named Google Administrator.
+* There will be a row for each Shared Drive.
+* User will be the Google Administrator.
 
 ## Update Shared Drive settings
 

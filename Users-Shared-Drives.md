@@ -6,6 +6,7 @@
 - [Display Shared Drive themes](#display-shared-drive-themes)
 - [Manage Shared Drives](#manage-shared-drives)
   - [Create a Shared Drive](#create-a-shared-drive)
+    - [Bulk Create Shared Drives](#bulk-create-shared-drives)
   - [Update Shared Drive settings](#update-shared-drive-settings)
   - [Delete a Shared Drive](#delete-a-shared-drive)
   - [Change Shared Drive visibility](#change-shared-drive-visibility)
@@ -167,13 +168,13 @@ Windows PowerShell
 $teamDriveId = & gam user user@domain.com create teamdrive ... returnidonly`
 ```
 
-### Bulk Create Shared Drives
+## Bulk Create Shared Drives
 Make a CSV file SharedDriveNames.csv with at least two columns, User and name.
 ```
 gam redirect csv ./SharedDriveNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv SharedDriveNames.csv gam user "~User" create teamdrive "~name" csv [other options as desired]
 ```
 This will create a three column CSV file SharedDriveNamesIDs.csv with columns: User,name,id
-There will be a row for each Shared Drive.
+*There will be a row for each Shared Drive.
 
 ## Update Shared Drive settings
 
