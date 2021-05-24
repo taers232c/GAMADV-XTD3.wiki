@@ -132,7 +132,7 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 gam <UserTypeEntity> create|add drivefile [drivefilename <DriveFileName>]
         [localfile <FileName>|-]
         <DriveFileCreateAttribute>* [enforcesingleparent <Boolean>]
-        [csv [todrive <ToDriveAttribute>*]] [returnidonly|returnlinkonly]
+        [csv [todrive <ToDriveAttribute>*]] [returnidonly|returnlinkonly|returneditlinkonly|showdetails]
 ```
 By default, an empty file is created.
 
@@ -172,6 +172,8 @@ By default, the user, file name and id values are displayed on stdout.
 * `csv [todrive <ToDriveAttribute>*]` - Write user, file name and id values to a CSV file.
 * `returnidonly` - Display just the file ID of the created file as output
 * `returnlinkonly` - Display just the file webViewLink of the created file as output
+* `returneditlinkonly` - Display just the file editLink of the created file as output
+* `showdetails` - Add the parent folder ID and MIME type to the output
 
 To retrieve the file ID with `returnidonly`:
 ```
