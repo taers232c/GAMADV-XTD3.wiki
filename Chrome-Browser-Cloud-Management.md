@@ -56,8 +56,8 @@
         browsers|
         browserversions|
         deviceid|
+        deviceidentifiershistory|
         extensioncount|
-        installedbrowserversion|
         lastactivitytime|
         lastdeviceuser|
         lastdeviceusers|
@@ -66,12 +66,11 @@
         laststatusreporttime|
         machinename|
         machinepolicies|
-        orgunitpath|org|orgunit|
+        orgunitpath|org|orgunit|ou|
         osarchitecture|
         osplatform|
         osplatformversion|
         osversion|
-        ou|
         policycount|
         safebrowsingclickthroughcount|
         serialnumber|

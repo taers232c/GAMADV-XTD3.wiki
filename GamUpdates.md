@@ -7,6 +7,14 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.03.23
+
+Updated `<BrowserFieldName>`:
+* Added `deviceidentifiershistory`
+* Removed `installedbrowserversion`
+
+Updated `gam print browsers` to avoid token expiration and minimize memory usage.
+
 ### 6.03.22
 
 Fixed bug in `gam <UserTypeEntity> update drivefile` where the options `retainname | (newfilename <DriveFileName>)`
