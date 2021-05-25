@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.03.25
+
+Updated `gam create project` to handle Google change that causes the following error:
+```
+ERROR: 403: Permission iam.serviceAccountKeys.create is required to perform this operation on service account
+```
+
 ### 6.03.24
 
 Added option `showdetails` to `gam <UserTypeEntity> create drivefile` that adds the
