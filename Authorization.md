@@ -96,6 +96,12 @@ gam oauth update
 ```
 ## Notes
 
+If you are going to create a project from a Google Cloud Platform, verify the following steps:
+* See https://support.google.com/a/answer/9197205?hl=en
+* Access the admin console and go to Apps -> Additional Google Services 
+* Look for the service "Google Cloud Platform"
+* Verify that it is on for the OU containing for the super admin you'll be using
+
 Verify that all scopes are available:
 * Access the admin console and go to Apps -> Additional Google Services 
 * If this line is present: `Access to additional services without individual control for all organizational units is turned Off`
@@ -108,12 +114,6 @@ Verify that Classroom API is enabled.
 * Expand "Data access"
 * Check "Users can authorize apps to access their Google Classroom data."
 * Click "SAVE"
-
-If you are going to create a project from a Google Cloud Platform, verify the following steps:
-* Access the admin console and go to Apps -> Additional Google Services 
-* Look for the service "Google Cloud Platform" and click in the box next to it 
-* In the top right corner click "ON"
-* Confirm you want to turn it on in the pop-up box.
 
 ## Manage Projects
 In all of the project commands, the Google Workspace admin/GCP project manager `<EmailAddress>` can be omitted; you will be prompted for a value.
