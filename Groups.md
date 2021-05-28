@@ -257,7 +257,7 @@ gam info group|groups <GroupEntity>
         [basic] <GroupFieldName>* [fields <GroupFieldNameList>] [nodeprecated]
         [ciallfields|(cifields <CIGroupFieldNameList>)]
         [roles <GroupRoleList>] [members] [managers] [owners]
-        [notsuspended|suspended
+        [notsuspended|suspended] [notarchived|archived]
         [types <GroupTypeList>]
         [memberemaildisplaypattern|memberemailskippattern <RegularExpression>]
         [formatjson]
@@ -271,6 +271,12 @@ By default, all members, managers and owners in the group are displayed; these o
 By default, when displaying members from a group, all members, whether suspended or not, are included.
 * `notsuspended` - Display only non-suspended members
 * `suspended` - Display only suspended members
+* `notarchived` - Display only non-archived members
+* `archived` - Display only archived members
+* `notsuspended notarchived` - Display only non-suspended and non-archived members
+* `suspended archived` - Display only suspended or archived members
+* `notsuspended archived` - Display only archived members
+* `suspended notarchived` - Display only suspended members
 
 By default, when displaying members from a group, all types of members (customer, group, user) in the group are displayed; this option modifies that behavior:
 * `types <GroupTypeList>` - Display specified types
@@ -313,7 +319,7 @@ gam print groups [todrive <ToDriveAttribute>*]
         [roles <GroupRoleList>]
         [members|memberscount] [managers|managerscount] [owners|ownerscount] [totalcount] [countsonly]
         [includederivedmembership]
-        [notsuspended|suspended]
+        [notsuspended|suspended] [notarchived|archived]
         [types <GroupTypeList>]
         [memberemaildisplaypattern|memberemailskippattern <RegularExpression>]
         [convertcrnl] [delimiter <Character>] [sortheaders]
@@ -381,6 +387,12 @@ The API produces inconsistent results, use with caution.
 By default, when displaying members from a group, all members, whether suspended or not, are included.
 * `notsuspended` - Display only non-suspended members
 * `suspended` - Display only suspended members
+* `notarchived` - Display only non-archived members
+* `archived` - Display only archived members
+* `notsuspended notarchived` - Display only non-suspended and non-archived members
+* `suspended archived` - Display only suspended or archived members
+* `notsuspended archived` - Display only archived members
+* `suspended notarchived` - Display only suspended members
 
 By default, when displaying members from a group, all types of members (customer, group, user) in the group are displayed; this option modifies that behavior:
 * `types <GroupTypeList>` - Display specified types

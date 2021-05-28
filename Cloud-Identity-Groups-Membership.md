@@ -86,7 +86,8 @@ for `<UserTypeEntity>`, see: [Collections of Users](Collections-of-Users)
 ## Add members to a group
 ```
 gam update cigroups <GroupEntity> create|add [<GroupRole>]
-        [usersonly|groupsonly] [notsuspended|suspended]
+        [usersonly|groupsonly]
+        [notsuspended|suspended] [notarchived|archived]
         [expire|expires <Time>] [preview] [actioncsv]
         <UserTypeEntity>
 ```
@@ -94,9 +95,19 @@ When `<UserTypeEntity>` specifies a group or groups:
 * `usersonly` - Only the user members from the specified groups are added
 * `groupsonly` - Only the group members from the specified groups are added
 
-By default, when adding members from groups or organization units, all users, whether suspended or not, are included.
+By default, when adding members from organization units, all users, whether suspended or not, are included.
 * `notsuspended` - Do not include suspended users, this is common
 * `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+
+By default, when adding members from groups, all users, whether suspended/archived or not, are included.
+* `notsuspended` - Do not include suspended users, this is common
+* `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+* `notarchived` - Do not include archived users
+* `archived` - Only include archived users, this is not common but allows creating groups that allow easy identification of archived users
+* `notsuspended notarchived` - Do not include suspended and archived users
+* `suspended archived` - Include only suspended or archived users
+* `notsuspended archived` - Only include archived users, this is not common but allows creating groups that allow easy identification of archived users
+* `suspended notarchived` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
 
 If `preview` is specified, the changes will be previewed but not executed.
 
@@ -119,7 +130,9 @@ testgroup@domain.com,testuser3@domain.com,MEMBER,Add Failed,Member already exist
 ## Delete members from a group
 ```
 gam update cigroups <GroupEntity> delete|remove [<GroupRole>]
-        [usersonly|groupsonly] [notsuspended|suspended] [preview] [actioncsv]
+        [usersonly|groupsonly]
+        [notsuspended|suspended] [notarchived|archived]
+        [preview] [actioncsv]
         <UserTypeEntity>
 ```
 `<GroupRole>` is ignored, deletions take place regardless of role.
@@ -128,11 +141,21 @@ When `<UserTypeEntity>` specifies a group or groups:
 * `usersonly` - Only the user members from the specified groups are deleted
 * `groupsonly` - Only the group members from the specified groups are deleted
 
-If `preview` is specified, the changes will be previewed but not executed.
-
-By default, when deleting members from groups or organization units, all users, whether suspended or not, are included.
+By default, when deleting members from organization units, all users, whether suspended or not, are included.
 * `notsuspended` - Do not include suspended users, this is common
 * `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+
+By default, when deleting members from groups, all users, whether suspended/archived or not, are included.
+* `notsuspended` - Do not include suspended users, this is common
+* `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+* `notarchived` - Do not include archived users
+* `archived` - Only include archived users, this is not common but allows creating groups that allow easy identification of archived users
+* `notsuspended notarchived` - Do not include suspended and archived users
+* `suspended archived` - Include only suspended or archived users
+* `notsuspended archived` - Only include archived users, this is not common but allows creating groups that allow easy identification of archived users
+* `suspended notarchived` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+
+If `preview` is specified, the changes will be previewed but not executed.
 
 If `actioncsv` is specified, a CSV file with columns `group,email,role,action,message` is generated
 that shows the actions performed when updating the group.
@@ -154,7 +177,8 @@ testgroup@domain.com,testuser4@domain.com,MEMBER,Remove Failed,Does not exist
 A synchronize operation gets the current membership for a group and does adds and deletes as necessary to make it match `<UserTypeEntity>`.
 ```
 gam update cigroups <GroupEntity> sync [<GroupRole>]
-        [usersonly|groupsonly] [addonly|removeonly] [notsuspended|suspended]
+        [usersonly|groupsonly] [addonly|removeonly]
+        [notsuspended|suspended] [notarchived|archived]
         [expire|expires <Time>] [preview] [actioncsv]
         <UserTypeEntity>
 ```
@@ -164,9 +188,19 @@ When `<UserTypeEntity>` specifies a group or groups:
 * `usersonly` - Only the user members from the specified groups are added/deleted
 * `groupsonly` - Only the group members from the specified groups are added/deleted
 
-By default, when synchronizing members from groups or organization units, all users, whether suspended or not, are included.
+By default, when synchronizing members from organization units, all users, whether suspended or not, are included.
 * `notsuspended` - Do not include suspended users, this is common
 * `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+
+By default, when synchronizing members from groups, all users, whether suspended/archived or not, are included.
+* `notsuspended` - Do not include suspended users, this is common
+* `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+* `notarchived` - Do not include archived users
+* `archived` - Only include archived users, this is not common but allows creating groups that allow easy identification of archived users
+* `notsuspended notarchived` - Do not include suspended and archived users
+* `suspended archived` - Include only suspended or archived users
+* `notsuspended archived` - Only include archived users, this is not common but allows creating groups that allow easy identification of archived users
+* `suspended notarchived` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
 
 Default:
 * members in `<UserTypeEntity>` that are not in the current membership will be added
@@ -243,7 +277,8 @@ that shows the actions performed when updating the group.
 ## Update member roles and expiration time
 ```
 gam update cigroups <GroupEntity> update [<GroupRole>]
-        [usersonly|groupsonly] [notsuspended|suspended]
+        [usersonly|groupsonly]
+        [notsuspended|suspended] [notarchived|archived]
         [expire|expires <Time>] [preview] [actioncsv]
         <UserTypeEntity>
 ```
@@ -251,15 +286,23 @@ There are two items that can be updated: role and expiration time. If neither op
 the users are updated to members; this is the behavior from previous versions. Otherwise,
 only the specified items are updated.
 
-The `usersonly` option is most useful when used with the `sync` option, it can be used with `create/delete/update` when `<UserTypeEntity>` specifies
-a group or groups. In ths case, only the user members from the specified groups are processed.
+When `<UserTypeEntity>` specifies a group or groups:
+* `usersonly` - Only the user members from the specified groups are added
+* `groupsonly` - Only the group members from the specified groups are added
 
-The `groupsonly` option works in the same manner as the `usersonly` option; it only processes group members that are groups.
-It only makes sense to use it when `<UserTypeEntity>` specifies a group or groups.
+By default, when updating members from organization units, all users, whether suspended or not, are included.
+* `notsuspended` - Do not include suspended users
+* `suspended` - Only include suspended users
 
-By default, when adding members from groups or organization units, all users, whether suspended or not, are included.
-* `notsuspended` - Do not include suspended users, this is common
-* `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+By default, when updating members from groups, all users, whether suspended/archived or not, are included.
+* `notsuspended` - Do not include suspended users
+* `suspended` - Only include suspended users
+* `notarchived` - Do not include archived users
+* `archived` - Only include archived users
+* `notsuspended notarchived` - Do not include suspended and archived users
+* `suspended archived` - Include only suspended or archived users
+* `notsuspended archived` - Only include archived users
+* `suspended notarchived` - Only include suspended users
 
 If `preview` is specified, the changes will be previewed but not executed.
 

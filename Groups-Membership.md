@@ -6,7 +6,7 @@
 - [Add members to a group](#add-members-to-a-group)
 - [Delete members from a group](#delete-members-from-a-group)
 - [Synchronize members in a group](#synchronize-members-in-a-group)
-- [Delete members from a group by role](#delete-members-from-a-group-by-role)
+- [Delete members from a group by role or status](#delete-members-from-a-group-by-role-or-status)
 - [Update member roles and delivery options](#update-member-roles-and-delivery-options)
 - [Bulk membership changes](#bulk-membership-changes)
 - [Display user group member options](#display-user-group-member-options)
@@ -56,7 +56,8 @@ for `<UserTypeEntity>`, see: [Collections of Users](Collections-of-Users)
 ## Add members to a group
 ```
 gam update group|groups <GroupEntity> create|add [<GroupRole>]
-        [usersonly|groupsonly] [notsuspended|suspended]
+        [usersonly|groupsonly]
+        [notsuspended|suspended] [notarchived|archived]
         [[delivery] <DeliverySetting>]
         [preview] [actioncsv]
         <UserTypeEntity>
@@ -65,9 +66,19 @@ When `<UserTypeEntity>` specifies a group or groups:
 * `usersonly` - Only the user members from the specified groups are added
 * `groupsonly` - Only the group members from the specified groups are added
 
-By default, when adding members from groups or organization units, all users, whether suspended or not, are included.
+By default, when adding members from organization units, all users, whether suspended or not, are included.
 * `notsuspended` - Do not include suspended users, this is common
 * `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+
+By default, when adding members from groups, all users, whether suspended/archived or not, are included.
+* `notsuspended` - Do not include suspended users, this is common
+* `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+* `notarchived` - Do not include archived users
+* `archived` - Only include archived users, this is not common but allows creating groups that allow easy identification of archived users
+* `notsuspended notarchived` - Do not include suspended and archived users
+* `suspended archived` - Include only suspended or archived users
+* `notsuspended archived` - Only include archived users, this is not common but allows creating groups that allow easy identification of archived users
+* `suspended notarchived` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
 
 You can set the `delivery` option for the new members:
 * `allmail` - All messages, delivered as soon as they arrive
@@ -106,6 +117,7 @@ testgroup@domain.com,testuser3@domain.com,MEMBER,Add Failed,Member already exist
 ```
 gam update group|groups <GroupEntity> delete|remove [<GroupRole>]
         [usersonly|groupsonly]
+        [notsuspended|suspended] [notarchived|archived]
         [preview] [actioncsv]
         <UserTypeEntity>
 ```
@@ -114,6 +126,20 @@ gam update group|groups <GroupEntity> delete|remove [<GroupRole>]
 When `<UserTypeEntity>` specifies a group or groups:
 * `usersonly` - Only the user members from the specified groups are deleted
 * `groupsonly` - Only the group members from the specified groups are deleted
+
+By default, when deleting members from organization units, all users, whether suspended or not, are included.
+* `notsuspended` - Do not include suspended users, this is common
+* `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+
+By default, when deleting members from groups, all users, whether suspended/archived or not, are included.
+* `notsuspended` - Do not include suspended users, this is common
+* `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+* `notarchived` - Do not include archived users
+* `archived` - Only include archived users, this is not common but allows creating groups that allow easy identification of archived users
+* `notsuspended notarchived` - Do not include suspended and archived users
+* `suspended archived` - Include only suspended or archived users
+* `notsuspended archived` - Only include archived users, this is not common but allows creating groups that allow easy identification of archived users
+* `suspended notarchived` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
 
 If `preview` is specified, the changes will be previewed but not executed.
 
@@ -145,7 +171,8 @@ testgroup@domain.com,testuser4@domain.com,MEMBER,Remove Failed,Does not exist
 A synchronize operation gets the current membership for a group and does adds and deletes as necessary to make it match `<UserTypeEntity>`.
 ```
 gam update group|groups <GroupEntity> sync [<GroupRole>]
-        [usersonly|groupsonly] [addonly|removeonly] [notsuspended|suspended]
+        [usersonly|groupsonly] [addonly|removeonly]
+        [notsuspended|suspended] [notarchived|archived]
         [remove_domain_nostatus_members]
         [[delivery] <DeliverySetting>]
         [preview] [actioncsv]
@@ -157,9 +184,19 @@ When `<UserTypeEntity>` specifies a group or groups:
 * `usersonly` - Only the user members from the specified groups are added/deleted
 * `groupsonly` - Only the group members from the specified groups are added/deleted
 
-By default, when synchronizing members from groups or organization units, all users, whether suspended or not, are included.
+By default, when synchronizing members from organization units, all users, whether suspended or not, are included.
 * `notsuspended` - Do not include suspended users, this is common
 * `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+
+By default, when synchronizing members from groups, all users, whether suspended/archived or not, are included.
+* `notsuspended` - Do not include suspended users, this is common
+* `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+* `notarchived` - Do not include archived users
+* `archived` - Only include archived users, this is not common but allows creating groups that allow easy identification of archived users
+* `notsuspended notarchived` - Do not include suspended and archived users
+* `suspended archived` - Include only suspended or archived users
+* `notsuspended archived` - Only include archived users, this is not common but allows creating groups that allow easy identification of archived users
+* `suspended notarchived` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
 
 The `remove_domain_nostatus_members` option is used to remove members from the group that are in your domain but have no status.
 These members were added to the group before the user or group that they represent was created.
@@ -230,10 +267,11 @@ group,email,role,action,message
 testgroup@domain.com,testuser2@domain.com,MEMBER,Removed,Success
 testgroup@domain.com,testuser4@domain.com,MEMBER,Added,Success
 ```
-## Delete members from a group by role
+## Delete members from a group by role or status
 ```
 gam update group|groups <GroupEntity> clear [member] [manager] [owner]
-        [usersonly|groupsonly] [notsuspended|suspended]
+        [usersonly|groupsonly]
+        [notsuspended|suspended] [notarchived|archived]
         [emailclearpattern|emailretainpattern <RegularExpression>]
         [remove_domain_nostatus_members]
         [preview] [actioncsv]
@@ -244,9 +282,15 @@ By default, when clearing members from a group, all members, whether users or gr
 * `usersonly` - Clear only the user members
 * `groupsonly` - Clear only the group members
 
-By default, when clearing members from a group, all members, whether suspended or not, are included.
-* `notsuspended` - Clear only non-suspended members, this is not common
-* `suspended` - Clear only suspended users, this is common
+By default, when clearing members from a group, all members, whether suspended/archived or not, are included.
+* `notsuspended` - Clear only non-suspended members
+* `suspended` - Clear only suspended members
+* `notarchived` - Clear only non-archived members
+* `archived` - Clear only archived users
+* `notsuspended notarchived` - Do not clear suspended and archived members
+* `suspended archived` - Clear suspended and archived members
+* `notsuspended archived` - Do not clear archived members
+* `suspended notarchived` - Do not clear suspended members
 
 Members that have met the above qualifications to be cleared can be further qualifed by their email address.
 * `emailclearpattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will be cleared; others will be retained
@@ -273,6 +317,7 @@ gam config batch_size 20 inter_batch_wait 2 update group testgroup@domain.com cl
 ```
 gam update group|groups <GroupEntity> update [<GroupRole>]
         [usersonly|groupsonly]
+        [notsuspended|suspended] [notarchived|archived]
         [[delivery] <DeliverySetting>]
         [createifnotfound]
         [preview] [actioncsv]
@@ -282,11 +327,23 @@ There are two items that can be updated: role and delivery. If neither option is
 the users are updated to members; this is the behavior from previous versions. Otherwise,
 only the specified items are updated.
 
-The `usersonly` option is most useful when used with the `sync` option, it can be used with `create/delete/update` when `<UserTypeEntity>` specifies
-a group or groups. In ths case, only the user members from the specified groups are processed.
+When `<UserTypeEntity>` specifies a group or groups:
+* `usersonly` - Only the user members from the specified groups are added
+* `groupsonly` - Only the group members from the specified groups are added
 
-The `groupsonly` option works in the same manner as the `usersonly` option; it only processes group members that are groups.
-It only makes sense to use it when `<UserTypeEntity>` specifies a group or groups.
+By default, when updating members from organization units, all users, whether suspended or not, are included.
+* `notsuspended` - Do not include suspended users
+* `suspended` - Only include suspended users
+
+By default, when updating members from groups, all users, whether suspended/archived or not, are included.
+* `notsuspended` - Do not include suspended users
+* `suspended` - Only include suspended users
+* `notarchived` - Do not include archived users
+* `archived` - Only include archived users
+* `notsuspended notarchived` - Do not include suspended and archived users
+* `suspended archived` - Include only suspended or archived users
+* `notsuspended archived` - Only include archived users
+* `suspended notarchived` - Only include suspended users
 
 You can set the `delivery` option for the updated members:
 * `allmail` - All messages, delivered as soon as they arrive
@@ -464,7 +521,7 @@ gam print group-members [todrive <ToDriveAttribute>*]
         [descriptionmatchpattern [not] <RegularExpression>]
         [admincreatedmatch <Boolean>]
         [roles <GroupRoleList>] [members] [managers] [owners] [membernames] <MembersFieldName>*
-        [notsuspended|suspended]
+        [notsuspended|suspended] [notarchived|archived]
         [types <GroupTypeList>]
         [memberemaildisplaypattern|memberemailskippattern <RegularExpression>]
         [fields <MembersFieldNameList>] [userfields <UserFieldNameList>]
@@ -504,9 +561,15 @@ By default, all types of members (customer, group, user) in the group are displa
 the default is to only display type user members. This option modifies those behaviors:
 * `types <GroupTypeList>` - Display specified types
 
-By default, when displaying members from a group, all members, whether suspended or not, are included.
+By default, when displaying members from a group, all members, whether suspended/archived or not, are included.
 * `notsuspended` - Display only non-suspended members
 * `suspended` - Display only suspended members
+* `notarchived` - Do not include archived members
+* `archived` - Only include archived members, this is not common but allows creating groups that allow easy identification of archived users
+* `notsuspended notarchived` - Do not include suspended and archived members
+* `suspended archived` - Include only suspended or archived members
+* `notsuspended archived` - Only include archived members, this is not common but allows creating groups that allow easy identification of archived users
+* `suspended notarchived` - Only include suspended members, this is not common but allows creating groups that allow easy identification of suspended users
 
 Members that have met the above qualifications to be displayed can be further qualifed by their email address.
 * `memberemaildisplaypattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will be displayed; others will not be displayed
@@ -558,7 +621,7 @@ gam show group-members
         [descriptionmatchpattern [not] <RegularExpression>]
         [admincreatedmatch <Boolean>]
         [roles <GroupRoleList>] [members] [managers] [owners] [depth <Number>]
-        [notsuspended|suspended]
+        [notsuspended|suspended] [notarchived|archived]
         [types <GroupTypeList>]
         [memberemaildisplaypattern|memberemailskippattern <RegularExpression>]
         [includederivedmembership]
@@ -591,9 +654,15 @@ By default, all members, managers and owners in the group are displayed; these o
 * `managers` - Display managers
 * `owners` - Display owners
 
-By default, when displaying members from a group, all members, whether suspended or not, are included.
+By default, when displaying members from a group, all members, whether suspended/archived or not, are included.
 * `notsuspended` - Display only non-suspended members
 * `suspended` - Display only suspended members
+* `notarchived` - Do not include archived members
+* `archived` - Only include archived members, this is not common but allows creating groups that allow easy identification of archived users
+* `notsuspended notarchived` - Do not include suspended and archived members
+* `suspended archived` - Include only suspended or archived members
+* `notsuspended archived` - Only include archived members, this is not common but allows creating groups that allow easy identification of archived users
+* `suspended notarchived` - Only include suspended members, this is not common but allows creating groups that allow easy identification of suspended users
 
 By default, all types of members (customer, group, user) in the group are displayed; this option modifies that behavior:
 * `types <GroupTypeList>` - Display specified types
