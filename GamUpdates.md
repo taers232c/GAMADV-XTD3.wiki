@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.03.28
+
+Fixed bug in `gam <UserTypeEntity> print filelist` where blank lines were being displayed after
+the `Got n Drive File/Folder ...` messages.
+
 ### 6.03.27
 
 Updated `gam print courses` to handle the following error.
