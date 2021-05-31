@@ -787,7 +787,7 @@ Create oauth2.txt; it must be deleted and recreated because it is in a different
 
 Typically, you will now run this command:
 ```
-gam config no_browser true oauth create
+gam oauth create
 ```
 
 If the PC on which you are running GAM does not have access to a browser or if
