@@ -27,7 +27,7 @@ These are the default values that GAM uses.
 * GamDriveDir: ~/Downloads
 
 If you are an existing GAM user and don't like the suggested locations or you already have some other scheme in use,
-set GAMCFGDIR to the desired path for gam.cfg. In gam.cfg, specify the desired values for the other locations.
+set the GAMCFGDIR environment variable to the desired path for gam.cfg. In gam.cfg, specify the desired values for the other locations.
 
 How will gam.cfg be used? At its simplest, it is created once and you can ignore it.
 Every once in a while, you edit gam.cfg to set some desired values and then you ignore it.
