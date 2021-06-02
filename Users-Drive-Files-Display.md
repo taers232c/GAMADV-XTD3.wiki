@@ -302,6 +302,7 @@ Display file details in indented keyword: value format.
 gam <UserTypeEntity> show fileinfo <DriveFileEntity>
         [filepath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)] [formatjson]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])* [showparentsidsaslist]
+        [stripcrsfromname]
 ```
 When `allfields` is specified (or no fields are specified), use `showdrivename` to display Shared(Team) Drive names.
 An additional API call is required to get each Shared(Team) Drive name; the names are cached so there is only one additional
@@ -321,6 +322,9 @@ The `showparentsidsaslist` option changes the output to this form:
   parentsIds: <DriveFileID> <DriveFileID> ...
 ```
 There is no `isRoot` information displayed.
+
+The `stripcrsfromname` option strips carriage returns from drive file names.
+This option is special purpose and will not generally be used.
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -536,9 +540,10 @@ gam <UserTypeEntity> print filetree [todrive <ToDriveAttribute>*]
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
         [filenamematchpattern <RegularExpression>]
         <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
-        [excludetrashed] [noindent]
+        [excludetrashed]
         [fields <FileTreeFieldNameList>]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>]
+        [noindent] [stripcrsfromname]
 gam <UserTypeEntity> show filetree
         [select <DriveFileEntity> [selectsubquery <QueryDriveFile>]
             [depth <Number>]]
@@ -549,6 +554,7 @@ gam <UserTypeEntity> show filetree
         [excludetrashed]
         [fields <FileTreeFieldNameList>]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>]
+        [stripcrsfromname]
 ```
 By default, the file tree starting at the root and all orphans are shown.
 
@@ -576,6 +582,9 @@ By default, only the file/folder name is displayed; use the following options to
 For fields `explicitlytrashed` and `trashed`, only True values are shown with `show filetree`; True and False values are shown with `print filetree`.
 
 For `print filetree`, use the `noindent` option to eliminate the indentation in front of the file name.
+
+The `stripcrsfromname` option strips carriage returns from drive file names.
+This option is special purpose and will not generally be used.
 
 ### Examples
 Show full file tree including the file id and mimetype:
@@ -606,7 +615,9 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         [filepath|fullpath [addpathstojson] [showdepth]] [buildtree]
         [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
         [showdrivename] [showparentsidsaslist] [showpermissionslast]
+        [stripcrsfromname]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>]
+        [stripcrsfromname]
         [formatjson [quotechar <Character>]]
 ```
 By default, print filelist displays all files owned by the specified `<UserTypeEntity>`.
@@ -734,6 +745,9 @@ The `countsonly` suboption `showsource` adds an additional column `Source` that 
 
 By default, when `countsonly` is specified, GAM applies `config csv_output_row_filter` to the file details to select which files are counted.
 Use the `countsrowfilter` option to have GAM to apply `config csv_output_row_filter` to the file counts rather than the file details.
+
+The `stripcrsfromname` option strips carriage returns from drive file names.
+This option is special purpose and will not generally be used.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.

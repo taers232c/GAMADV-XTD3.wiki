@@ -106,11 +106,13 @@ gam <UserTypeEntity> show filerevisions <DriveFileEntity>
         [previewdelete] [showtitles]
         [<RevisionsFieldName>*|(fields <RevisionsFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+        [stripcrsfromname]
 gam <UserTypeEntity> print filerevisions <DriveFileEntity> [todrive <ToDriveAttribute>*]
         [select <DriveFileRevisionIDEntity>]
         [previewdelete] [showtitles] [oneitemperrow]
         [<RevisionsFieldName>*|(fields <RevisionsFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+        [stripcrsfromname]
 ```
 When `select <DriveFileRevisionIDEntity>` is omitted, all revisions are displayed. When `select <DriveFileRevisionIDEntity>`is specified,
 `previewdelete` will make the list of revisions displayed match the list that would be processed by `delete filerevisions` due to the fact
@@ -120,3 +122,6 @@ that the last remaining revision can not be deleted.
 
 With `print filerevisions`, by default the revisions selected for display are all output on one line as a repeating item with the matching file id.
 When `oneitemperrow` is specified, each revision is output on a separate row with the matching file id. This simplifies processing the CSV file with subsequent Gam commands.
+
+The `stripcrsfromname` option strips carriage returns from drive file names.
+This option is special purpose and will not generally be used.
