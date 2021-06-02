@@ -15,7 +15,7 @@ specific situation; e.g., /home/administrator.
 This example assumes that GAMADV-XTD3 has been installed in /Users/admin/bin/gamadv-xtd3.
 If you've installed GAMADV-XTD3 in another directory, substitute that value in the directions.
 
-The default GAM confguration directory is /Users/admin/.gam; for more flexibility you
+The default GAM configuration directory is /Users/admin/.gam; for more flexibility you
 probably want to select a non-hidden location. This example assumes that the GAM
 configuration directory will be /Users/admin/GAMConfig; If you've chosen another directory,
 substitute that value in the directions.
@@ -520,9 +520,9 @@ GAMADV-XTD3 in another directory, substitute that value in the directions.
 
 These steps assume Command Prompt, adjust if you're using PowerShell.
 
-### Set a confguration directory
+### Set a configuration directory
 
-The default GAM confguration directory is C:\Users\<UserName>\.gam; for more flexibility you
+The default GAM configuration directory is C:\Users\<UserName>\.gam; for more flexibility you
 probably want to select a non user-specific location. This example assumes that the GAM
 configuration directory will be C:\GAMConfig; If you've chosen another directory,
 substitute that value in the directions.
@@ -787,7 +787,7 @@ Create oauth2.txt; it must be deleted and recreated because it is in a different
 
 Typically, you will now run this command:
 ```
-gam config no_browser true oauth create
+gam oauth create
 ```
 
 If the PC on which you are running GAM does not have access to a browser or if
