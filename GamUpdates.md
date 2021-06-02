@@ -7,6 +7,18 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.03.29
+
+Added option `stripcrsfromname` to the following commands that causes carriage returns `\r`
+to be stripped from drive file names. This option is special purpose and will not generally be used.
+```
+gam <UserTypeEntity> show fileinfo
+gam <UserTypeEntity> print filelist
+gam <UserTypeEntity> print|show filetree
+gam <UserTypeEntity> print|Show filerevisions
+```
+How did a carriage return get added to a drive file name? Good question; the files seen so far are named `Icon\r`.
+
 ### 6.03.28
 
 Fixed bug in `gam <UserTypeEntity> print filelist` where blank lines were being displayed after
