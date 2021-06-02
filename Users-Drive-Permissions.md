@@ -189,18 +189,21 @@ gam <UserTypeEntity> info drivefileacl <DriveFileEntity> <DriveFilePermissionIDo
 gam <UserTypeEntity> show drivefileacls <DriveFileEntity>
         <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         [includepermissionsforview published]
-        [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        [showtitles|(addtitle <String>)]]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson]
 gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttributes>*]
         <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         [includepermissionsforview published]
-        [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
+        [showtitles|(addtitle <String>)]]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson [quotechar <Character>]]
 ```
 By default, the file ID is displayed in the output; to see the file name, use the 'showtitles`
-option; this requires an additional API call per file.
+option; this requires an additional API call per file. If you are reading the file IDs from a
+CSV file that also includes the file name, you can use the `addtitle` option to supply the file name.
 
 By default, all files specified are displayed; use the following option to select a subset of those files.
 * `<PermissionMatch>* [<PermissionMatchAction>] pmselect` - Use permission matching to select files
@@ -216,6 +219,12 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
+For example, to get the ACLs for your Team Drives with the Team Drive name included in the output:
+```
+gam redirect csv ./TeamDrives.csv print teamdrives
+gam redirect csv ./TeamDriveACLs.csv multiprocess csv ./TeamDrives.csv gam print drivefileacls teamdriveid "~id" addtitle "~name" fields id,domain,emailaddress,role,type,deleted
+```
 
 ## Delete all ACLs except owner from a file
 Get the current ACLs.
