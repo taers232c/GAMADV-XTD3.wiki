@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.03.31
+
+Fixed a bug in `gam create|update user` where the required `area` field in `location`
+could be omitted and no error message was given.
+
 ### 6.03.30
 
 Added option `addtitle <String>` to `gam print|show drivefileacls` to provide more useful output
