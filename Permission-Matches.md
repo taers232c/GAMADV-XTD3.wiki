@@ -26,7 +26,7 @@
         pm|permissionmatch [not]
             [type <DriveFileACLType>] [role <DriveFileACLRole>]
             [allowfilediscovery|withlink <Boolean>]
-            [emailaddress <RegularExpression>] [domain <RegularExpression>]
+            [emailaddress <RegularExpression>] [domain|notdomain <RegularExpression>]
             [name|displayname <RegularExpression>]
             [expirationstart <Time>] [expirationend <Time>]
             [deleted <Boolean>]
@@ -68,6 +68,7 @@ In the `print/show drivefileacls` and `create/delete permissions` commands you c
 * `allowfilediscovery|withlink <Boolean>` - Whether a link is required or whether the file can be discovered through search.
 * `emailaddress <RegularExpression>` - For types user and group, the required email address.
 * `domain <RegularExpression>` - For type domain, the required domain name. For types user and group, the required domain name in the email address.
+* `notdomain <RegularExpression>` - For type domain, any domain name that doesn't match. For types user and group, any domain name that doesn't match in the email address.
 * `name|displayname <RegularExpression>` - For types domain, user and group, the displayable name.
 * `expirationstart <Time>` - For types user and group, will the permission expire on or after <Time>.
 * `expirationend <Time>` - For types user and group, will the permission expire before or on <Time>.
@@ -90,6 +91,10 @@ Process all files except those with permissions type anyone:
 ```
 pm type anyone em
 pma skip
+```
+Process all files owned by someout outside of your domain
+```
+pm type user role owner notdomain mydomain.com em
 ```
 Process all files with write access for group@domain.com or user@domain.com:
 ```
