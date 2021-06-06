@@ -44,7 +44,8 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 ```
 ## Copy files and folders
 ```
-gam <UserTypeEntity> copy drivefile <DriveFileEntity> [newfilename <DriveFileName>]
+gam <UserTypeEntity> copy drivefile <DriveFileEntity>
+        [newfilename <DriveFileName>] [stripnameprefix <String>]
         [summary [<Boolean>]] [excludetrashed] [returnidonly|returnlinkonly]
         <DriveFileCopyAttribute>* [mergewithparent [<Boolean>]] [recursive [depth <Number>]]
         [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
@@ -82,7 +83,9 @@ The `depth <Number>` argument controls which files or folders within the top fol
 
 ### Specify a new name for the file/folder
 * `newfilename <DriveFileName>` - The copied file/folder will be named `<DriveFileName>`
+  * If `stripnameprefix <String>` is specified, `<String>` will be stripped from the front of `<DriveFileName>
 * If you don't specify a new name, the copy will be named "Copy of `<ExistingName>`" if you're copying the file/folder into the source folder, otherwise the file/folder will retain its current name.
+
 
 ### Specify the target(parent) folder
 * `parentid <DriveFolderID>` - The target folder is identified by `<DriveFolderID>` which must be writable by `<UserTypeEntity>`.

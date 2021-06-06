@@ -160,8 +160,8 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 ```
 ## Create files
 ```
-gam <UserTypeEntity> create|add drivefile [drivefilename <DriveFileName>]
-        [localfile <FileName>|-]
+gam <UserTypeEntity> create|add drivefile
+        [localfile <FileName>|-] [drivefilename <DriveFileName>] [stripnameprefix <String>]
         <DriveFileCreateAttribute>* [enforcesingleparent <Boolean>]
         [csv [todrive <ToDriveAttribute>*]] [returnidonly|returnlinkonly|returneditlinkonly|showdetails]
 ```
@@ -198,6 +198,8 @@ On some Linux systems getting the createdtime is problematic.
 These are the naming rules:
 * `create drivefile localfile "LocalFile.csv"` - Google Drive file is named "LocalFile.csv"
 * `create drivefile drivefilename "GoogleFile.csv" localfile "LocalFile.csv"` - Google Drive file is named "GoogleFile.csv"
+
+If `stripnameprefix <String>` is specified, `<String>` will be stripped from the front of the Google Drive file name if present.
 
 By default, the user, file name and id values are displayed on stdout.
 * `csv [todrive <ToDriveAttribute>*]` - Write user, file name and id values to a CSV file.
@@ -253,7 +255,7 @@ This will create a three column CSV file SharedDriveNamesIDs.csv with columns: U
 ## Update files
 ```
 gam <UserTypeEntity> update drivefile <DriveFileEntity> [copy] [returnidonly|returnlinkonly]
-        [localfile <FileName>|-] [retainname|(newfilename <DriveFileName>)]
+        [localfile <FileName>|-] [retainname|(newfilename <DriveFileName>)] [stripnameprefix <String>]
         <DriveFileUpdateAttribute>* [enforcesingleparent <Boolean>]
         [gsheet|csvsheet <SheetEntity>] [charset <CharSet>] [columndelimiter <Character>]
 ```
@@ -293,6 +295,8 @@ These are the naming rules:
 * `update drivefile drivefilename "GoogleFile.csv" localfile "NewLocalFile.csv"` - Google Drive file "GoogleFile.csv" is renamed "NewLocalFile.csv"
 * `update drivefile drivefilename "GoogleFile.csv" newfilename "NewGoogleFile.csv" localfile "NewLocalFile.csv"` - Google Drive file "GoogleFile.csv" is renamed "NewGoogleFile.csv"
 * `update drivefile drivefilename "GoogleFile.csv" retainname localfile "NewLocalFile.csv"` - Google Drive file "GoogleFile.csv" is not renamed
+
+If 'retainname' is not specified and `stripnameprefix <String>` is specified, `<String>` will be stripped from the front of the Google Drive file name if present.
 
 You can update a specific sheet within a Google spreadsheet.
 * `gsheet|csvsheet <String>` - Specify a sheet by name in a Google Sheets file to be updated
