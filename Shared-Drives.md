@@ -15,6 +15,8 @@
 - [Display Shared Drive access](#display-shared-drive-access)
   - [Display Shared Drive access for specific Shared Drives](#display-shared-drive-access-for-specific-shared-drives)
   - [Display Shared Drive access for selected Shared Drives](#display-shared-drive-access-for-selected-shared-drives)
+- [Display ACLs for Shared Drives with no organizers](#display-acls-for-shared-drives-with-no-organizers)
+- [Display ACLs for Shared Drives with all ACLs outside of your domain](#display-acls-for-shared-drives-with-all-acls-outside-of-your-domain)
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
@@ -577,11 +579,44 @@ Print ACLs for all Shared Drives in the organization with foo@bar.com or groups 
 ```
 gam print teamdriveacls user foo@bar.com role reader checkgroups
 ```
-Print ACLs for all Shared Drives in the organization that are shared only to domains outside of your single domain.
+
+## Display ACLs for Shared Drives with no organizers
+### For all Shared Drives
 ```
-gam print teamdriveacls pm domain mydomain.com em pma skip pmselect
+One row per Shared Drive, all ACLs on the same row
+gam redirect csv ./TeamDriveACLsNoOrganizers.csv print teamdriveacls fields id,domain,emailaddress,role,type,deleted pm role organizer em pma skip pmselect
+
+A row per Shared Drive/ACL combination
+gam redirect csv ./TeamDriveACLsNoOrganizers.csv print teamdriveacls fields id,domain,emailaddress,role,type,deleted pm role organizer em pma skip pmselect oneitemperrow
 ```
-Print ACLs for all Shared Drives in the organization that are shared only to domains outside of your multiple domains.
+### For selected Shared Drives
+Create a CSV file TeamDrives.csv with at least two columns (id, name) for the selected Shared Drives.
 ```
-gam print teamdriveacls pm domain mydomain1.com em pm domain mydomain2.com em pmm or pma skip pmselect
+One row per Shared Drive, all ACLs on the same row
+gam redirect csv ./TeamDriveACLsNoOrganizers.csv multiprocess csv ./TeamDrives.csv gam print drivefileacls "~id" addtitle "~name" fields id,domain,emailaddress,role,type,deleted pm role organizer em pma skip pmselect
+
+A row per Shared Drive/ACL combination
+gam redirect csv ./TeamDriveACLsNoOrganizers.csv multiprocess csv ./TeamDrives.csv gam print drivefileacls "~id" addtitle "~name" fields id,domain,emailaddress,role,type,deleted pm role organizer em pma skip pmselect oneitemperrow
+```
+
+## Display ACLs for Shared Drives with all ACLs outside of your domain
+### For all Shared Drives
+Include a permission match `pm domain mydomain.com em` for each `mydomain.com` that is an internal domain.
+```
+One row per Shared Drive, all ACLs on the same row
+gam redirect csv ./TeamDriveACLsAllExternal.csv print teamdriveacls fields id,domain,emailaddress,role,type,deleted pm domain mydomain1.com em pm domain mydomain2.com em pmm or pma skip pmselect
+
+A row per Shared Drive/ACL combination
+gam redirect csv ./TeamDriveACLsAllExternal.csv print teamdriveacls fields id,domain,emailaddress,role,type,deleted pm domain mydomain1.com em pm domain mydomain2.com em pmm or pma skip pmselect oneitemperrow
+```
+### For selected Shared Drives
+Create a CSV file TeamDrives.csv with at least two columns (id, name) for the selected Shared Drives.
+
+Include a permission match `pm domain mydomain.com em` for each `mydomain.com` that is an internal domain.
+```
+One row per Shared Drive, all ACLs on the same row
+gam redirect csv ./TeamDriveACLsAllExternal.csv multiprocess csv ./TeamDrives.csv gam print drivefileacls "~id" addtitle "~name" fields id,domain,emailaddress,role,type,deleted pm domain mydomain1.com em pm domain mydomain2.com em pmm or pma skip pmselect
+
+A row per Shared Drive/ACL combination
+gam redirect csv ./TeamDriveACLsAllExternal.csv multiprocess csv ./TeamDrives.csv gam print drivefileacls "~id" addtitle "~name" fields id,domain,emailaddress,role,type,deleted pm domain mydomain1.com em pm domain mydomain2.com em pmm or pma skip pmselect oneitemperrow
 ```
