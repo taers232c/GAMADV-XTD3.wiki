@@ -9,6 +9,7 @@
 - [Create a Chat Message](#create-a-chat-message)
 - [Update a Chat Message](#update-a-chat-message)
 - [Delete a Chat Message](#delete-a-chat-message)
+- [Display a Chat Message](#display-a-chat-message)
 
 ## Notes
 This Wiki page was built directly from Jay Lee's Wiki page; my sincere thanks for his efforts.
@@ -179,6 +180,23 @@ gam delete chatmessage name <ChatMessage>
 ### Example
 ```
 gam delete chatmessage name spaces/AAAADi-pvqc/messages/PKJrx90ooIU.PKJrx90ooIU
+```
+
+----
+
+## Display a Chat Message
+Display the given Chat message.
+
+```
+gam display chatmessage name <ChatMessage>
+        [formatjson]
+```
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+
+### Example
+```
+gam display chatmessage name spaces/AAAADi-pvqc/messages/PKJrx90ooIU.PKJrx90ooIU
 ```
 
 ----
