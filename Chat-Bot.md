@@ -96,6 +96,7 @@ gam show chatmembers space <ChatSpace>
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 
+```
 gam print chatmembers [todrive <ToDriveAttribute>*] space <ChatSpace>
         [formatjson [quotechar <Character>]]
 ```
