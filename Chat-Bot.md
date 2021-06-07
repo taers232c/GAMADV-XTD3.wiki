@@ -31,7 +31,7 @@ This Wiki page was built directly from Jay Lee's Wiki page; my sincere thanks fo
 
 <ChatMember> ::= spaces/<String>/members/<String>
 <ChatMessage> ::= spaces/<String>/messages/<String>
-<ChatSpace> ::= <String>|spaces/<String>
+<ChatSpace> ::= spaces/<String> | <String>
 <ChatThread> ::= spaces/<String>/threads/<String>
 ```
 
