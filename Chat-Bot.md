@@ -4,8 +4,8 @@
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
 - [Set up a Chat Bot](#set-up-a-chat-bot)
-- [Display Rooms/Chats to which your Bot belongs](#display-rooms-chats-to-which-your-bot-belongs)
-- [Display Members of a Room/Chat](display-members-of-a-room-chat)
+- [Display Rooms and Chats to which your Bot belongs](#display-rooms-and-chats-to-which-your-bot-belongs)
+- [Display Members of a Room or Chat](#display-members-of-a-room-or-chat)
 - [Create a Chat Message](#create-a-chat-message)
 - [Update a Chat Message](#update-a-chat-message)
 - [Delete a Chat Message](#delete-a-chat-message)
@@ -47,7 +47,7 @@ Since GAM 6.04.00, GAM is capable of acting as a Chat Bot and sending messages t
 
 ----
 
-## Display Rooms/Chats to which your Bot belongs
+## Display Rooms and Chats to which your Bot belongs
 Display the spaces to which your Chat Bot can send messages.
 A space can be a direct message to a user, a chat group or a chat room.
 At first you'll have no spaces listed. Try [finding your bot and chatting it](https://support.google.com/chat/answer/7655820) and then your space will be listed with the above.
@@ -81,7 +81,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 
 ----
 
-## Display Members of a Room/Chat
+## Display Members of a Room or Chat
 ```
 gam info chatmember member <ChatMember>
         [formatjson]
