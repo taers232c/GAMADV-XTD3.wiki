@@ -44,6 +44,7 @@ Since GAM 6.04.00, GAM is capable of acting as a Chat Bot and sending messages t
 5. Configure permissions for who your bot can chat. The recommendation is everyone in your domain.
 6. Save changes.
 7. Now you are ready to start chatting.
+
 ----
 
 ## Display Rooms/Chats to which your Bot belongs
@@ -77,6 +78,7 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
 ----
 
 ## Display Members of a Room/Chat
@@ -140,6 +142,7 @@ This example reads the Google Doc MotD and posts its contents to Chat.
 ```
 gam create chatmessage spaces spaces/AAAADi-pvqc gdoc announcements@domain.com name "MotD"
 ```
+
 ----
 
 ## Update a Chat Message
@@ -158,6 +161,7 @@ This example updates an existing chat message with new text.
 ```
 gam update chatmessage name spaces/AAAADi-pvqc/messages/PKJrx90ooIU.PKJrx90ooIU text "HELLO CHAT?"
 ```
+
 ----
 
 ## Delete a Chat Message
@@ -171,4 +175,5 @@ gam delete chatmessage name <ChatMessage>
 ```
 gam delete chatmessage name spaces/AAAADi-pvqc/messages/PKJrx90ooIU.PKJrx90ooIU
 ```
+
 ----
