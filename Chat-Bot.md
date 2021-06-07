@@ -52,6 +52,7 @@ Display the spaces to which your Chat Bot can send messages.
 A space can be a direct message to a user, a chat group or a chat room.
 At first you'll have no spaces listed. Try [finding your bot and chatting it](https://support.google.com/chat/answer/7655820) and then your space will be listed with the above.
 
+Display information about a specific chat space
 ```
 gam info chatspace space <ChatSpace>
         [formatjson]
@@ -59,6 +60,7 @@ gam info chatspace space <ChatSpace>
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 
+Display information about all chat spaces
 ```
 gam show chatspaces
         [formatjson]
@@ -82,6 +84,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ----
 
 ## Display Members of a Room or Chat
+Display information about a specific chat member
 ```
 gam info chatmember member <ChatMember>
         [formatjson]
@@ -89,6 +92,7 @@ gam info chatmember member <ChatMember>
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 
+Display information about all chat members in a chat space
 ```
 gam show chatmembers space <ChatSpace>
         [formatjson]
@@ -112,7 +116,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ----
 
 ## Create a Chat Message
-Creates a chat message in the given space. Messages are limited to 4,096 characters and will be trimmed to that length.
+Create a chat message in a space. Messages are limited to 4,096 characters and will be trimmed to that length.
 
 Chat supports [simple formatting](https://developers.google.com/chat/reference/message-formats/basic#using_formatted_text_in_messages) allowing you to bold, underline, italics and strikethrough your text.
 ```
