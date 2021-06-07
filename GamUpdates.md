@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.04.00
+
+Following Jay's lead, added chat bot commands.
+* https://github.com/taers232c/GAMADV-XTD3/wiki/Chat-Bot
+
 ### 6.03.34
 
 Updated `gam copy drivefile` to handle the following error:

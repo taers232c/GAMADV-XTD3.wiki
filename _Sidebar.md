@@ -54,6 +54,7 @@ Client Access
 * [Calendars](Calendars)
 * [Calendars - Access](Calendars-Access)
 * [Calendars - Events](Calendars-Events)
+* [Chat Bot](Chat-Bot)
 * [Chrome Browser Cloud Management](Chrome-Browser-Cloud-Management)
 * [Chrome Installed Apps Counts](Chrome-Installed-Apps-Counts)
 * [Chrome Policies](Chrome-Policies)
