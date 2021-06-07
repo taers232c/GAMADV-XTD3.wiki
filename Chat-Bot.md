@@ -8,7 +8,7 @@
 - [Display Members of a Room/Chat](display-members-of-a-room-chat)
 - [Create a Chat Message](#create-a-chat-message)
 - [Update a Chat Message](#update-a-chat-message)
-- [Deletw a Chat Message](#delete-a-chat-message)
+- [Delete a Chat Message](#delete-a-chat-message)
 
 ## Notes
 This Wiki page was built directly from Jay Lee's Wiki page; my sincere thanks for his efforts.
