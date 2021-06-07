@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### Updated `gam copy drivefile` to handle the following error:
+```
+ERROR: internalError - Internal Error
+```
+
 ### 6.03.33
 
 Added option `stripnameprefix <String>` to `gam create|copy|update drivefile` to aid in the following situation.

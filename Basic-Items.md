@@ -282,7 +282,7 @@
 <CalendarItem> ::= <EmailAddress>|<String>
 <GIGroupItem> ::= <EmailAddress>|<UniqueID>|groups/<String>
 <CIGroupType> ::= customer|group|serviceaccount|user
-<ChatRoom> ::= <String>
+<ChatSpace> ::= <String>
 <ClassroomInvitationID> ::= <String>
 <ClientID> ::= <String>
 <CommandID> ::= <String>
