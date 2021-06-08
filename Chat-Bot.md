@@ -38,13 +38,17 @@ This Wiki page was built directly from Jay Lee's Wiki page; my sincere thanks fo
 ## Set up a Chat Bot
 Since GAM 6.04.00, GAM is capable of acting as a Chat Bot and sending messages to Chat Rooms or direct messages to users. You first need to configure your Chat Bot.
 
-1. Run the command `gam setup chat`; it will point you to a URL to configure your Chat Bot.
-2. Enter a name and description of your choosing. For the avatar URL you can use `https://dummyimage.com/384x256/4d4d4d/0011ff.png&text=+GAM` or a public URL to an image of your own choosing.
-3. In the Functionality section, check off both "Bot works in direct messages" and "Bot works in rooms and direct messages with multiple users"
-4. For Connection Settings, choose "Cloud Pub/Sub" and enter "no-topic" for the topic name. GAM doesn't yet listen to pub/sub so this option is not used.
-5. Configure permissions for who your bot can chat. The recommendation is everyone in your domain.
-6. Save changes.
-7. Now you are ready to start chatting.
+* Run the command `gam setup chat`; it will point you to a URL to configure your Chat Bot.
+* Enter a name and description of your choosing. For the avatar URL you can use `https://dummyimage.com/384x256/4d4d4d/0011ff.png&text=+GAM` or a public URL to an image of your own choosing.
+* In the Functionality section, check off both "Bot works in direct messages" and "Bot works in rooms and direct messages with multiple users"
+* For Connection Settings, choose "Cloud Pub/Sub" and enter "no-topic" for the topic name. GAM doesn't yet listen to pub/sub so this option is not used.
+* Configure permissions for who your bot can chat. The recommendation is everyone in your domain.
+* Save changes.
+* Log in to the admin console
+* Go to Apps/Google Workspace Marketplace apps
+* Click settings in the upper right
+* Select `Allow users to install any app from Google Workspace Marketplace`
+* Click Save
 
 ----
 

@@ -3,7 +3,7 @@
 Print the current version of Gam with details
 ```
 gam version
-GAMADV-XTD3 6.04.00 - https://github.com/taers232c/GAMADV-XTD3
+GAMADV-XTD3 6.04.01 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.9.5 64-bit final
 google-api-python-client 2.4.0
@@ -16,7 +16,7 @@ Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, customer_id: my_c
 Print the current version of Gam with details and time offset information
 ```
 gam version timeoffset
-GAMADV-XTD3 6.04.00 - https://github.com/taers232c/GAMADV-XTD3
+GAMADV-XTD3 6.04.01 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.9.5 64-bit final
 google-api-python-client 2.4.0
@@ -30,7 +30,7 @@ Your system time differs from www.googleapis.com by less than 1 second
 Print the current version of Gam with details and SSL information
 ```
 gam version extended
-GAMADV-XTD3 6.04.00 - https://github.com/taers232c/GAMADV-XTD3
+GAMADV-XTD3 6.04.01 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.9.5 64-bit final
 google-api-python-client 2.4.0
@@ -48,7 +48,7 @@ Print the current and latest versions of Gam and:
 * set the return code to 1 if the current version is not the latest
 ```
 gam version checkrc
-GAM 4.99.28 - https://github.com/taers232c/GAMADV-XTD3
+GAM 5.35.08 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.8.1 64-bit final
 google-api-python-client 1.7.11
@@ -57,8 +57,8 @@ oauth2client 4.1.3
 MacOS High Sierra 10.13.6 x86_64
 Path: /Users/Admin/bin/gamadv-xtd3
 Version Check:
-  Current: 4.99.28
-   Latest: 6.04.00
+  Current: 5.35.08
+   Latest: 6.04.01
 echo $?
 1
 ```
@@ -66,7 +66,7 @@ echo $?
 Print the current version number without details
 ```
 gam version simple
-6.04.00
+6.04.01
 ```
 In Linux/MacOS you can do:
 ```
@@ -76,7 +76,7 @@ echo $VER
 Print the current version of Gam and address of this Wiki
 ```
 gam help
-GAM 6.04.00 - https://github.com/taers232c/GAMADV-XTD3
+GAM 6.04.01 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.9.5 64-bit final
 google-api-python-client 2.4.0
