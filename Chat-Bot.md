@@ -48,7 +48,7 @@ Since GAM 6.04.00, GAM is capable of acting as a Chat Bot and sending messages t
 * Go to Apps/Google Workspace Marketplace apps
 * For each OU where you want the Chat Bot available
   * Click Settings in the uppper right
-  * Select `Allow users to install any app from Google Workspace Marketplace` for all OUs 
+  * Select `Allow users to install any app from Google Workspace Marketplace`
   * Click Save
 
 ----
