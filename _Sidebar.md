@@ -54,7 +54,6 @@ Client Access
 * [Calendars](Calendars)
 * [Calendars - Access](Calendars-Access)
 * [Calendars - Events](Calendars-Events)
-* [Chat Bot](Chat-Bot)
 * [Chrome Browser Cloud Management](Chrome-Browser-Cloud-Management)
 * [Chrome Installed Apps Counts](Chrome-Installed-Apps-Counts)
 * [Chrome Policies](Chrome-Policies)
@@ -93,6 +92,9 @@ Client Access
 * [Users - Signout and Turn off 2-Step Verification](Users-Signout-Turnoff2SV)
 * [Vault](Vault)
 * [Version and Help](Version-and-Help)
+
+Special Service Account Access
+* [Chat Bot](Chat-Bot)
 
 Service Account Access
 * [Users - Application Specific Passwords](Users-Application-Specific-Passwords)
