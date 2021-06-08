@@ -32,6 +32,7 @@
         group|groups|
         hangoutsmeet|meet|
         jamboard|
+        keep|
         login|logins|
         mobile|
         oauthtoken|token|tokens|
