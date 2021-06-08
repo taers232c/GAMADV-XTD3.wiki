@@ -9,7 +9,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.04.02
 
-Added `chrome`, 'contextawareaccess` and `datastudio` to `<ActivityApplicationName>` so you can do `gam report xxx`.
+Added `chrome`, `contextawareaccess` and `datastudio` to `<ActivityApplicationName>` so you can do `gam report xxx`.
 
 ### 6.04.01
 
