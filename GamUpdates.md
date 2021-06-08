@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.04.01
+
+Handle the following error when trying to share a folder on a Team Drive to a domain.
+```
+ERROR: 400: invalidLinkVisibility - Bad Request. User message: ""
+```
+
 ### 6.04.00
 
 Following Jay's lead, added chat bot commands.
