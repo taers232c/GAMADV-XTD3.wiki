@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.04.02
+
+Added `chrome`, 'contextawareaccess` and `datastudio` to `<ActivityApplicationName>` so you can do `gam report xxx`.
+
 ### 6.04.01
 
 Added `keep` to `<ActivityApplicationName>` so you can do `gam report keep`.

@@ -25,19 +25,22 @@
         admin|
         calendar|calendars|
         chat|
+        chrome|
+        contextawareaccess|
+        currents|gplus|google+|
+        datastudio|
         drive|doc|docs|
-        enterprisegroups|groupsenterprise|
         gcp|
-        google+|gplus|
-        group|groups|
-        hangoutsmeet|meet|
+        groups|group|
+        groupsenterprise|enterprisegroups|
         jamboard|
         keep|
         login|logins|
+        meet|hangoutsmeet|
         mobile|
-        oauthtoken|token|tokens|
         rules|
         saml|
+        token|tokens|oauthtoken|
         useraccounts
 
 gam report <ActivityApplicationName> [todrive <ToDriveAttributes>*]
