@@ -32,7 +32,7 @@ Definitions
 
 Command Processing
 * [Bulk Processing](Bulk-Processing)
-* [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
+* [Command data from Google Docs and Sheets](Command-Data-From-Google-Docs-And-Sheets)
 * [CSV Input Filtering](CSV-Input-Filtering)
 * [CSV Output Filtering](CSV-Output-Filtering)
 * [Meta Commands and File Redirection](Meta-Commands-and-File-Redirection)

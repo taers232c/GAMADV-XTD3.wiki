@@ -1,4 +1,4 @@
-# Command data from Google Docs/Sheets
+# Command data from Google Docs and Sheets
 - [Introduction](#introduction)
 - [Definitions](#definitions)
 - [Read data from a Google Doc or Drive File](#read-data-from-a-google-doc-or-drive-file)
