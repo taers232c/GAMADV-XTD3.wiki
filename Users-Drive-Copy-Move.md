@@ -110,14 +110,14 @@ When copying files, these options control the action Gam takes when a target fil
 * `duplicatefiles overwriteolder` - If the target file has an older `modifiedDate` than the source file, it will be deleted and replaced by the source file; otherwise no copy will be made; this is the default action.
 * `duplicatefiles overwriteall` - The target file will be deleted and replaced by the source file.
 * `duplicatefiles duplicatename` - The source file will be copied to a duplicate named target file.
-* `duplicatefiles uniquename` - The source file will be copied to the target file after adding a numeric suffix.
+* `duplicatefiles uniquename` - The source file will be copied to the target file after adding `(N)` to the base of the file name.
 * `duplicatefiles skip` - No copy will be made.
 
 ### Duplicate folders
 When copying folders, these options control the action Gam takes when a target folder has the same name as the source folder:
 * `duplicatefolders merge` - The contents of the source folder will be merged with the contents of the target folder; this is the default action.
 * `duplicatefolders duplicatename` - The source folder will be copied to a duplicate named target folder.
-* `duplicatefolders uniquename` - The source file will be copied to the target file after adding a numeric suffix.
+* `duplicatefolders uniquename` - The source file will be copied to the target file after adding `(N)` to the base of the file name.
 * `duplicatefolders skip` - No copy will be made.
 
 ### Multiple parents
@@ -216,14 +216,14 @@ When moving files, these options control the action Gam takes when a target file
 * `duplicatefiles overwriteolder` - If the target file has an older `modifiedDate` than the source file, it will be deleted and replaced by the source file; otherwise no move will be made; this is the default action.
 * `duplicatefiles overwriteall` - The target file will be deleted and replaced by the source file.
 * `duplicatefiles duplicatename` - The source file will be moved to a duplicate named target file.
-* `duplicatefiles uniquename` - The source file will be moved to the target folder after adding a numeric suffix.
+* `duplicatefiles uniquename` - The source file will be moved to the target folder after adding `(N)` to the base of the file name.
 * `duplicatefiles skip` - No move will be made.
 
 ### Duplicate folders
 When moving folders, these options control the action Gam takes when a target folder has the same name as the source folder:
 * `duplicatefolders merge` - The contents of the source folder will be merged with the contents of the target folder; this is the default action.
 * `duplicatefolders duplicatename` - The source folder will be moved to a duplicate named target folder.
-* `duplicatefolders uniquename` - The source file will be moved to the target folder after adding a numeric suffix.
+* `duplicatefolders uniquename` - The source file will be moved to the target folder after adding `(N)` to the base of the file name.
 * `duplicatefolders skip` - No move will be made.
 
 ### Multiple parents
