@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.04.05
+
+Fixed bug in `gam <UserTypeEntity> get drivefile` where an extension was added
+to a filename without the separating `.`.
+
 ### 6.04.04
 
 Fixed bug in `gam <UserTypeEntity> move drivefile ... duplicatefiles uniquename` that caused
