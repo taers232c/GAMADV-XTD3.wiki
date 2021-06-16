@@ -323,7 +323,7 @@
         disabled|
         none|nomail
 <DeviceID> ::= devices/<String>
-<DeviceType> ::= android|chrome_os|google_sync|ios|linux|mac_os|windows
+<DeviceType> ::= android|chrome_os|google_sync|linux|mac_os|windows
 <DeviceUserID> ::= devices/<String>/deviceUsers/<String>
 <DomainAlias> ::= <String>
 <DomainName> ::= <String>(.<String>)+
