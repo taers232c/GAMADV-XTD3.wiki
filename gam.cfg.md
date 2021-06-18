@@ -576,20 +576,6 @@ redirect stderr <FileName> [append]
         GAM output to stderr will be written to <FileName>
 ```
 Here is a sample multiple domain/client example.
-You have three clients: main, foo and goo; 90% of your work is with client main.
-
-* Clients main, foo and goo have distinct oauth2service.json and client_secrets.json files.
-* The files for foo and goo are in sub-directories.
-* All files are in OldGamPath. You have been using the environment variables CLIENTSECRETS, OAUTHFILE and OAUTHSERVICEFILE
-to specify the client on which to operate. You have:
-    - client_secrets.json, oauth2.txt, oauth2service.json
-    - foo/client_secrets.json, foo/oauth2.txt, foo/oauth2service.json
-    - goo/client_secrets.json, goo/oauth2.txt, goo/oauth2service.json
-
-client_secrets.json, oauth2.txt, oauth2service.json, extra_args.txt were copied to their new location
-when you initially executed the command: gam select default verify
-
-Copy the subdirectory and prefixed files to GamConfigDir by hand as necessary.
 
 Edit gam.cfg to set up additional clients; it should look like this when complete.
 ```
@@ -622,10 +608,10 @@ csv_output_quote_char = '"'
 csv_output_row_drop_filter = 
 csv_output_row_filter = ''
 csv_output_users_audit = false
-customer_id = C000000000
+customer_id = my_customer
 debug_level = 0
 device_max_results = 200
-domain = main.com
+domain = 
 drive_dir = /Users/admin/Downloads
 drive_max_results = 1000
 drive_v3_native_names = true
@@ -690,14 +676,37 @@ domain = goo.com
 customer_id = C222222222
 config_dir = goo
 ```
-To get information about your main client, don't select a section.
+### Existing clients that have been accessed with Standard GAM.
+You have two clients: foo and goo.
+Make sub-directories foo and goo in the same folder/directory as gam.cfg.
+For each client, copy the client_secrets.json and oauth2service.json files from their Standard GAM location
+to the appropriate sub-driectory. If the Standard Gam files do not have these names,
+rename them after copying them to the sub-directory.
+
+Perform the following commands for each client (replace xxx with foo and goo).
 ```
-$gam info domain
-Google Apps Domain: main.com
-Customer ID: C000000000
-...
+gam select xxx save
+gam update project
+gam oauth create
+gam info domain
+gam config customer_id <CustomerID> domain <Domain> save
 ```
-To get information about another client, select a section.
+
+### New clients
+You have a new client: foo.
+Make sub-directory foo the same folder/directory as gam.cfg.
+
+Perform the following commands for client foo.
+```
+gam select foo save
+gam create project
+gam oauth create
+gam info domain
+gam config customer_id <CustomerID> domain <Domain> save
+gam user user@foo.com check serviceaccount
+```
+
+To get information about a client, select a section.
 ```
 $gam select foo info domain
 Google Apps Domain: foo.com
@@ -737,30 +746,18 @@ $gam info user admin
 User: admin@goo.com
 ...
 ```
-If you have to switch back to main for a single command, select default, but don't save it, further commands without a select will be goo.
+To configure a keyword with a common value for all clients, select the default section.
 ```
-$gam select default info user admin
-User: admin@main.com
-...
-$gam info user admin
-User: admin@goo.com
-...
+$gam select default config keyword value save
 ```
-To use the DEFAULT section as the selected section, i.e., no automatic selection of a section, select default and save
+Reselect a client after configuring the common value and then configure a keyword with a unique value for the client.
 ```
-$gam select default save
-```
-GAM sets section = DEFAULT in the DEFAULT section, updates gam.cfg, selects DEFAULT for this and subsequent gam commands so you don't have to use select <Section> argument.
-```
-$gam info user admin
-User: admin@main.com
-...
+gam select foo config keyword value save
 ```
 The gam csv command and the select argument can be combined to perform powerful operations in a single command line.
 Suppose you have the following CSV file, InfoAdmins.csv:
 ```
 Section,AdminUser
-default,admin
 foo,fooadmin
 goo,gooadmin
 ```
