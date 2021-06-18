@@ -668,12 +668,12 @@ user_service_account_access_only = false
 
 [foo]
 domain = foo.com
-customer_id = C111111111
+customer_id = my_customer
 config_dir = foo
 
 [goo]
 domain = goo.com
-customer_id = C222222222
+customer_id = my_customer
 config_dir = goo
 ```
 ### Existing clients that have been accessed with Standard GAM.
@@ -689,7 +689,7 @@ gam select xxx save
 gam update project
 gam oauth create
 gam info domain
-gam config customer_id <CustomerID> domain <Domain> save
+gam config customer_id <CustomerID> save
 ```
 
 ### New clients
@@ -702,7 +702,7 @@ gam select foo save
 gam create project
 gam oauth create
 gam info domain
-gam config customer_id <CustomerID> domain <Domain> save
+gam config customer_id <CustomerID> save
 gam user user@foo.com check serviceaccount
 ```
 
