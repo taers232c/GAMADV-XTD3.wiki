@@ -4,7 +4,6 @@
 - [API documentation](#api-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Definitions](#definitions)
-- [Notes](#notes)
 - [Manage Projects](#manage-projects)
   - [Create a new project for GAM authorization](#create-a-new-project-for-gam-authorization)
   - [Use an existing project for GAM authorization](#use-an-existing-project-for-gam-authorization)
@@ -48,6 +47,29 @@ GAM requires authorization to perform tasks on your domain; the tasks break down
 * Service Account - Manipulate objects that belong to users; the Service Account acts on behalf of the user to perform the tasks. Examples: view user files, calendars.
 
 You create projects that define these authorizations.
+
+If you are going to create a project from a Google Cloud Platform, verify the following steps:
+* See https://support.google.com/a/answer/9197205?hl=en
+* Access the admin console and go to Apps -> Additional Google Services 
+* Look for the service "Google Cloud Platform"
+* Verify that it is on for the OU containing for the super admin you'll be using
+
+Verify that all scopes are available:
+* Access the admin console and go to Apps -> Additional Google Services 
+* If this line is present: `Access to additional services without individual control for all organizational units is turned Off`
+* Click "CHANGE"
+* Select "ON for everyone"
+* Click "SAVE"
+
+* Access the admin console and go to Security -> API Controls
+* Check "Trust internal, domain-owned apps"
+* Click "SAVE"
+
+Verify that Classroom API is enabled.
+* Access the admin console and go to Apps -> Google Workspace - Classroom
+* Expand "Data access"
+* Check "Users can authorize apps to access their Google Classroom data."
+* Click "SAVE"
 
 ## Version 5 Update
 GAM version `5.00.00` replaced the deprecated `oauth2client` library with the `google-auth` library.
@@ -94,27 +116,6 @@ gam oauth update
 <ServiceAccountUniqueID> ::= <Number>
 <ServiceAccountKey> ::= <String>
 ```
-## Notes
-
-If you are going to create a project from a Google Cloud Platform, verify the following steps:
-* See https://support.google.com/a/answer/9197205?hl=en
-* Access the admin console and go to Apps -> Additional Google Services 
-* Look for the service "Google Cloud Platform"
-* Verify that it is on for the OU containing for the super admin you'll be using
-
-Verify that all scopes are available:
-* Access the admin console and go to Apps -> Additional Google Services 
-* If this line is present: `Access to additional services without individual control for all organizational units is turned Off`
-* Click "CHANGE"
-* Select "ON for everyone"
-* Click "SAVE"
-
-Verify that Classroom API is enabled.
-* Access the admin console and go to Apps -> Google Workspace - Classroom
-* Expand "Data access"
-* Check "Users can authorize apps to access their Google Classroom data."
-* Click "SAVE"
-
 ## Manage Projects
 In all of the project commands, the Google Workspace admin/GCP project manager `<EmailAddress>` can be omitted; you will be prompted for a value.
 You must enter a full address, i.e., user@domain.com; you will be required to enter the password.
