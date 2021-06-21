@@ -6,6 +6,7 @@
 - [Display sendas](#display-sendas)
 - [Manage signature](#manage-signature)
 - [Display signature](#display-signature)
+  - [Display users without a primary email address signature](#display-users-without-a-primary-email-address-signature)
 - [Manage vacation](#manage-vacation)
 - [Display vacation](#display-vacation)
 - [User attribute `replace <Tag> <UserReplacement>` processing](Tag-Replace)
@@ -50,57 +51,118 @@ gam <UserTypeEntity> update sendas <EmailAddress> [name <String>]
         [html [<Boolean>]] [replyto <EmailAddress>] [default] [treatasalias <Boolean>]
 gam <UserTypeEntity> delete sendas <EmailAddressEntity>
 ```
+With `create|add`, the `<String>` following `<EmailAddress>` is the display name
+of the snedas address.
+
+The `default` option sets `<EmailAddress` as the default sendas address for the user.
+
 You can allow users to send mail through an external SMTP server when configuring a sendas address hosted outside your email domains. You must enable
 this capability in Admin Console/Apps/Google Workspace/Gmail/Advanced settings/End User Access/Allow per-user outbound gateways.
 
 Example:
 Paul shall send emails from the marketing email address with the name Paul from Example" and replies shall go back to them.  
-``` gam user paul add sendas marketing@example.com  "Paul from Example" replyto paul```
+``` gam user paul add sendas marketing@example.com "Paul from Example" replyto paul```
 
 ## Display sendas
+###Display the information as an indented list of keys and values.
 ```
 gam <UserTypeEntity> info sendas <EmailAddressEntity> [compact|format|html]
 gam <UserTypeEntity> show sendas [compact|format|html]
+        [primary|default] [verifyonly]
 ```
-Gam displays the information as an indented list of keys and values.
 
 These are the output formatting options:
 * `compact` - Escape carriage returns as \r and newlines as \n in original HTML; this format produces output that can be used as input to GAM
 * `format` - Strip HTML keywords leaving basic printable information
 * `html` - Show original HTML; this is the default option; the output is human readable but cannot be used an input to GAM
-```
-gam <UserTypeEntity> print sendas [compact] [todrive <ToDriveAttribute>*]
-```
-Gam displays the information in CSV form.
 
+By default, all sendas addresses are shown, use these options to limit the display:
+* `primary` - Display the primary email address
+* `default` - Display the default sendas address
+
+Use the `verifyonly` option to display `True` or `False` in the signature field based on whether the signature is non-blank.
+
+### Display the information in CSV form.
+```
+gam <UserTypeEntity> print sendas [compact]
+        [primary|default] [verifyonly] [todrive <ToDriveAttribute>*]
+```
+
+These are the output formatting options:
 * `compact` - Strip carriage returns and newlines in original HTML; this makes these values easier to process in the CSV file
 and can be used as input to GAM.
+
+By default, all sendas addresses are shown, use these options to limit the display:
+* `primary` - Display the primary email address
+* `default` - Display the default sendas address
+
+Use the `verifyonly` option to display `True` or `False` in the signature field based on whether the signature is non-blank.
 
 ## Manage signature
 ```
 gam <UserTypeEntity> signature|sig
-        <String>|(htmlsig <String>)|(file|htmlfile <FileName> [charset <Charset>])|(gdoc|ghtml <UserGoogleDoc>)
+        <String>|(file|htmlfile <FileName> [charset <Charset>])|(gdoc|ghtml <UserGoogleDoc>)
         (replace <Tag> <UserReplacement>)*
-        [html [<Boolean>]] [name <String>] [replyto <EmailAddress>]
-        [default] [primary] [treatasalias <Boolean>]
+        [html [<Boolean>]] [replyto <EmailAddress>] [default] [treatasalias <Boolean>]
+        [name <String>]
+        [primary]
 ```
+The `default` option sets `<EmailAddress` as the default sendas address for the user.
+
+When `<UserTypeEntity>` specifies an alias, the `primary` option causes the primary
+email address signature rather than the alias signature to be set.
+
 ## Display signature
+### Display the information as an indented list of keys and values.
 ```
-gam <UserTypeEntity> show signature|sig [compact|format|html] [primary]
+gam <UserTypeEntity> show signature|sig [compact|format|html]
+        [primary|default] [verifyonly]
 ```
-Gam displays the information as an indented list of keys and values.
 
 These are the output formatting options:
 * `compact` - Escape carriage returns as \r and newlines as \n in original HTML; this format produces output that can be used as input to GAM
 * `format` - Strip HTML keywords leaving basic printable information
 * `html` - Show original HTML; this is the default option; the output is human readable but cannot be used an input to GAM
-```
-gam <UserTypeEntity> print signature [compact] [todrive <ToDriveAttribute>*]
-```
-Gam displays the information in CSV form.
 
+By default, the signature for `<UserTypeEntity>` is displayed, use these options to alter the display:
+* `primary` - Display the primary email address signature
+* `default` - Display the default sendas address signature
+
+Use the `verifyonly` option to display `True` or `False` in the signature field based on whether the signature is non-blank.
+
+### Display the information in CSV form.
+```
+gam <UserTypeEntity> print signature [compact]
+            [primary|default] [verifyonly] [todrive <ToDriveAttribute>*]
+```
+
+These are the output formatting options:
 * `compact` - Strip carriage returns and newlines in original HTML; this makes these values easier to process in the CSV file
 and can be used as input to GAM.
+
+By default, the signature for `<UserTypeEntity>` is displayed, use these options to alter the display:
+* `primary` - Display the primary email address signature
+* `default` - Display the default sendas address signature
+
+Use the `verifyonly` option to display `True` or `False` in the signature field based on whether the signature is non-blank.
+
+## Display users without a primary email address signature
+The command line is wrapped for readability.
+```
+gam config csv_output_row_filter "signature:boolean:false"
+    csv_output_header_filter "User,displayName,signature"
+    auto_batch_min 1 num_threads 10
+    redirect csv ./NoPrimarySignature.txt multiprocess
+    all users print signature primary verifyonly
+
+Explanation:
+config csv_output_row_filter "signature:boolean:false" - Output rows that indicate no signature
+csv_output_header_filter "User,displayName,signature" - Output basic headers
+auto_batch_min 1 num_threads 10 - Turn on parallel processing
+redirect csv ./NoPrimarySignature.txt multiprocess - Intelligently combine output from all processes
+all users - Process all non-suspended users
+print signature primary verifyonly - Display state of primary email address signature
+```
 
 ## Manage vacation
 ```
