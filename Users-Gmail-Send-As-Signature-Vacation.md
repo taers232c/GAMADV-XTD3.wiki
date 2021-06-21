@@ -154,14 +154,13 @@ gam config csv_output_row_filter "signature:boolean:false"
     auto_batch_min 1 num_threads 10
     redirect csv ./NoPrimarySignature.txt multiprocess
     all users print signature primary verifyonly
-
-Explanation:
-config csv_output_row_filter "signature:boolean:false" - Output rows that indicate no signature
-csv_output_header_filter "User,displayName,signature" - Output basic headers
-auto_batch_min 1 num_threads 10 - Turn on parallel processing
-redirect csv ./NoPrimarySignature.txt multiprocess - Intelligently combine output from all processes
-all users - Process all non-suspended users
-print signature primary verifyonly - Display state of primary email address signature
+```
+* `config csv_output_row_filter "signature:boolean:false"` - Output rows that indicate no signature
+* `csv_output_header_filter "User,displayName,signature"` - Output basic headers
+* `auto_batch_min 1 num_threads 10` - Turn on parallel processing
+* `redirect csv ./NoPrimarySignature.txt multiprocess` - Intelligently combine output from all processes
+* `all users` - Process all non-suspended users
+* `print signature primary verifyonly` - Display state of primary email address signature
 ```
 
 ## Manage vacation
