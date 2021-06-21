@@ -161,7 +161,6 @@ gam config csv_output_row_filter "signature:boolean:false"
 * `redirect csv ./NoPrimarySignature.txt multiprocess` - Intelligently combine output from all processes
 * `all users` - Process all non-suspended users
 * `print signature primary verifyonly` - Display state of primary email address signature
-```
 
 ## Manage vacation
 ```
