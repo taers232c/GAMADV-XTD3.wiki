@@ -19,7 +19,6 @@ To use these commands you must add the 'Data Studio API' to your project and upd
 gam update project
 gam user user@domain.com check serviceaccount
 ```
-
 ## Definitions
 ```
 <DomainName> ::= <String>(.<String>)+
@@ -41,6 +40,10 @@ gam user user@domain.com check serviceaccount
 <DataStudioPermissionEntity> ::=
         <DataStudioPermissionList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 ```
+
+Data Studio assets have an ID that is referred to by Google as its `name`; this is the value
+you will use wherever `<DataStudioAssetID>` is required.
+
 ## Display Data Studio assets
 ```
 gam <UserTypeEntity> show datastudioassets
