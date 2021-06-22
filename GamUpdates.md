@@ -7,6 +7,14 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.04.08
+
+Updated processing of `<DriveFileURL>` as Google introduced this new form
+of a folder URL that GAM didn't recognize and thus couldn't isolate `<DriveFileID>`.
+```
+https://drive.google.com/drive/folders/<DriveFileID>?resourcekey=<String>
+```
+
 ### 6.04.07
 
 Changed `config csv_input_row_filter|csv_output_row_filter` processing of blank fields

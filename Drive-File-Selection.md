@@ -22,11 +22,16 @@
 ## Definitions
 ```
 <DriveFileID> ::= <String>
-<DriveFileURL> ::=
-        https://docs.google.com/a/<DomainName>/document/d/<DriveFileID>/<String>
         https://drive.google.com/open?id=<DriveFileID>
-        https://www.googleapis.com/drive/v2/files/<DriveFileID>
-        https://www.googleapis.com/drive/v2/folders/<DriveFileID>
+        https://drive.google.com/drive/files/<DriveFileID>
+        https://drive.google.com/drive/folders/<DriveFileID>
+        https://drive.google.com/drive/folders/<DriveFileID>?resourcekey=<String>
+        https://drive.google.com/file/d/<DriveFileID>/<String>
+        https://docs.google.com>/document/d/<DriveFileID>/<String>
+        https://docs.google.com>/drawings/d/<DriveFileID>/<String>
+        https://docs.google.com>/forms/d/<DriveFileID>/<String>
+        https://docs.google.com>/presentation/d/<DriveFileID>/<String>
+        https://docs.google.com>/spreadsheets/d/<DriveFileID>/<String>
 <DriveFileItem> ::= <DriveFileID>|<DriveFileURL>
 <DriveFileList> ::= "<DriveFileItem>(,<DriveFileItem>)*"
 <DriveFileIDEntity> ::=
