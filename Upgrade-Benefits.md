@@ -10,6 +10,7 @@
 - [Calendars](#calendars)
 - [Contacts](#contacts)
 - [Courses](#courses)
+- [Drive File Copy and Move](#drive-file-copy-and-move)
 - [Drive File Orphans](#drive-file-orphans)
 - [Drive File Ownership](#drive-file-ownership)
 - [Drive File Revisions](#drive-file-revisions)
@@ -141,6 +142,12 @@ add/delete multiple students/teachers.
 When creating/updating courses, GAMADV-XTD3 can copy settings from another course.
 
 See: [Courses](Courses)
+
+## Drive File Copy and Move
+
+GAMADV-XTD3 supports advanced file/folder copying/moving
+
+See: [Users - Drive - Copy/Move](Users-Drive-Copy-Move)
 
 ## Drive File Orphans
 
