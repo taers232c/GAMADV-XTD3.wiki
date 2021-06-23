@@ -170,6 +170,14 @@ For student users, specify that Chrome browsers should be updated to the latest 
 ```
 gam update chromepolicy chrome.users.chromeBrowserUpdates targetVersionPrefixSetting stable-0  orgunit "/Students" 
 ```
+Restrict students from accessing Blocked URLs.
+```
+gam update chromepolicy chrome.users.UrlBlocking urlBlocklist "https://socialmedia.com,https://videowebsite.com" orgunit "/Students"
+```
+For managed browsers, specify that users can only sign into managed accounts belonging to company/school domains.
+```
+gam update chromepolicy chrome.users.SecondaryGoogleAccountSignin allowedDomainsForApps company.com,company.net orgunit "/Managed Browsers"
+```
 ## Delete Chrome policy
 You can delete a policy for all devices/users within an OU or for a specific printer or application within an OU.
 ```
