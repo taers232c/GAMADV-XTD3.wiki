@@ -2,8 +2,10 @@
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
-- [Delete empty folders on a Drive](#delete-empty-folders-on-a-drive)
-- [Empty the trash on a Drive](#empty-the-trash-on-a-drive)
+- [Display empty folders on My Drive](#display-empty-folders-on-my-drive)
+- [Delete empty folders on My Drive](#delete-empty-folders-on-my-drive)
+- [Empty the trash on My Drive](#empty-the-trash-on-my-drive)
+- [Display empty folders on a Shared Drive](#display-empty-folders-on-a-shared-drive)
 - [Delete empty folders on a Shared Drive](#delete-empty-folders-on-a-shared-drive)
 - [Empty the trash on a Shared Drive](#empty-the-trash-on-a-shared-drive)
 
@@ -18,13 +20,22 @@
         <SharedDriveID>|(teamdriveid <SharedDriveID>)|(teamdriveid:<SharedDriveID>)|
         (teamdrive <SharedDriveName>)|(teamdrive:<SharedDriveName>)
 ```
-## Delete empty folders on a Drive
+## Display empty folders on My Drive
 ```
-gam <UserTypeEntity> delete|del emptydrivefolders
+gam <UserTypeEntity> print emptydrivefolders [todrive <ToDriveAttribute>*]
 ```
-## Empty the trash on a Drive
+## Delete empty folders on My Drive
+```
+gam <UserTypeEntity> delete emptydrivefolders
+```
+## Empty the trash on My Drive
 ```
 gam <UserTypeEntity> empty drivetrash
+```
+## Display empty folders on a Shared Drive
+```
+gam <UserTypeEntity> print emptydrivefolders [todrive <ToDriveAttribute>*]
+        select <SharedDriveEntity>
 ```
 ## Delete empty folders on a Shared Drive
 ```

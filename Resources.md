@@ -126,16 +126,28 @@ For `country|regioncode` see: http://www.unicode.org/cldr/charts/30/supplemental
 gam create|add building <BuildIngID> <Name> <BuildingAttribute>*
 gam update building <BuildIngID> <BuildingAttribute>*
 gam delete building <BuildingID>
-gam info building <BuildingID>
 ```
 ## Display buildings
 ```
+gam info building <BuildingID>
+        [formatjson]
 gam show buildings
         [allfields|<BuildingFildName>*|(fields <BuildingFieldNameList>)]
+        [formatjson]
+```
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+```
 gam print buildings [todrive <ToDriveAttribute>*]
         [allfields|<BuildingFildName>*|(fields <BuildingFieldNameList>)]
-        [delimiter <Character>]
+        [delimiter <Character>] [formatjson [quotechar <Character>]]
 ```
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
 ## Manage features
 ```
 gam create|add feature <Name>
@@ -161,12 +173,15 @@ gam delete resources <ResourceEntity>
 ```
 ## Display resources
 ```
-gam info resource <ResourceID> [acls] [calendar] [formatjson]
-gam info resources <ResourceEntity> [acls] [calendar] [formatjson]
+gam info resource <ResourceID> [acls] [calendar]
+        [formatjson]
+gam info resources <ResourceEntity> [acls] [calendar]
+        [formatjson]
 gam show resources
         [allfields|<ResourceFieldName>*|(fields <ResourceFieldNameList>)]
         [query <String>]
-        [acls] [calendar] [convertcrnl] [formatjson]
+        [acls] [calendar] [convertcrnl]
+        [formatjson]
 ```
 Optional data may be displayed for the resource:
 * `acls` - Display the resource calendar ACLs
@@ -178,7 +193,8 @@ By default, Gam displays the information as an indented list of keys and values.
 gam print resources [todrive <ToDriveAttribute>*]
         [allfields|<ResourceFieldName>*|(fields <ResourceFieldNameList>)]
         [query <String>]
-        [acls] [calendar] [convertcrnl] [formatjson [quotechar <Character>]]
+        [acls] [calendar] [convertcrnl]
+        [formatjson [quotechar <Character>]]
 ```
 Some text fields may contain carriage returns or line feeds, displaying fields containing these characters will make processing the CSV file with a script hard; this option converts those characters to a text form.
 The default value is `csv_output_convert_cr_nl` from `gam.cfg`
