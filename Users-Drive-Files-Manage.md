@@ -257,7 +257,8 @@ This will create a three column CSV file SharedDriveNamesIDs.csv with columns: U
 gam <UserTypeEntity> update drivefile <DriveFileEntity> [copy] [returnidonly|returnlinkonly]
         [localfile <FileName>|-] [retainname|(newfilename <DriveFileName>)] [stripnameprefix <String>]
         <DriveFileUpdateAttribute>* [enforcesingleparent <Boolean>]
-        [(gsheet|csvsheet <SheetEntity>)|(addsheet <String>)] [charset <CharSet>] [columndelimiter <Character>]
+        [(gsheet|csvsheet <SheetEntity> [clearfilter])|(addsheet <String>)]
+        [charset <CharSet>] [columndelimiter <Character>]
 ```
 By default, an existing file's attributes are updated.
 
@@ -301,6 +302,7 @@ If 'retainname' is not specified and `stripnameprefix <String>` is specified, `<
 You can update a specific sheet within a Google spreadsheet or add a new sheet to the spreadsheet
 * `gsheet|csvsheet <String>` - Specify a sheet by name in a Google Sheets file to be updated
 * `gsheet|csvsheet id:<Number>` - Specify a sheet by ID in a Google Sheets file to be updated
+  * `clearfilter` - When updating a sheet, this option causes GAM to clear the spreadsheet basic filter so hidden data will be overwritten
 * `addsheet <String>` - Specify a sheet name to be added to the Google Sheets file
 * `charset <CharSet>` - Specify the character set of the local file; if not specified, the value of `charset` from `gam.cfg` will be used
 * `columndelimiter <Character>` - Columns are separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
