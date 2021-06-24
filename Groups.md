@@ -1,5 +1,6 @@
 # Groups
 - [API documentation](#api-documentation)
+- [Name Guidelines](#name-guidelines)
 - [Query documentation](#query-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Cloud Identity Groups](#cloud-identity-groups)
@@ -18,6 +19,9 @@
 * https://developers.google.com/admin-sdk/groups-settings/v1/reference/groups
 * https://cloud.google.com/identity/docs/groups
 * https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups
+
+## Name Guidelines
+* https://support.google.com/a/answer/9193374?hl=en
 
 ## Query documentation
 * https://developers.google.com/admin-sdk/directory/v1/guides/search-groups

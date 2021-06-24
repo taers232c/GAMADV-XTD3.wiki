@@ -1,5 +1,6 @@
 # Users
 - [API documentation](#api-documentation)
+- [Name Guidelines](#name-guidelines)
 - [Query documentation](#query-documentation)
 - [Quoting rules](#quoting-rules)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
@@ -36,6 +37,9 @@
 ## API documentation
 * https://developers.google.com/admin-sdk/directory/reference/rest/v1/users
 * https://developers.google.com/admin-sdk/directory/reference/rest/v1/schemas
+
+## Name Guidelines
+* https://support.google.com/a/answer/9193374?hl=en
 
 ## Query documentation
 * https://developers.google.com/admin-sdk/directory/v1/guides/search-users
