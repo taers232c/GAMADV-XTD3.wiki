@@ -172,6 +172,7 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 <DriveShortcutDetailsSubfieldName> ::=
         shortcutdetails.targetid|
         shortcutdetails.targetmimetype
+        shortcutdetails.resourcekey
 ```
 ```
 <DriveFieldName> ::=
@@ -227,6 +228,7 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         permissionids|
         properties|
         quotabytesused|quotaused|
+        resourcekey|
         restricted|
         shareable|
         shared|
