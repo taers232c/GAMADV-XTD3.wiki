@@ -257,7 +257,7 @@ This will create a three column CSV file SharedDriveNamesIDs.csv with columns: U
 gam <UserTypeEntity> update drivefile <DriveFileEntity> [copy] [returnidonly|returnlinkonly]
         [localfile <FileName>|-] [retainname|(newfilename <DriveFileName>)] [stripnameprefix <String>]
         <DriveFileUpdateAttribute>* [enforcesingleparent <Boolean>]
-        [gsheet|csvsheet <SheetEntity>] [charset <CharSet>] [columndelimiter <Character>]
+        [(gsheet|csvsheet <SheetEntity>)|(addsheet <String>)] [charset <CharSet>] [columndelimiter <Character>]
 ```
 By default, an existing file's attributes are updated.
 
@@ -298,9 +298,10 @@ These are the naming rules:
 
 If 'retainname' is not specified and `stripnameprefix <String>` is specified, `<String>` will be stripped from the front of the Google Drive file name if present.
 
-You can update a specific sheet within a Google spreadsheet.
+You can update a specific sheet within a Google spreadsheet or add a new sheet to the spreadsheet
 * `gsheet|csvsheet <String>` - Specify a sheet by name in a Google Sheets file to be updated
 * `gsheet|csvsheet id:<Number>` - Specify a sheet by ID in a Google Sheets file to be updated
+* `addsheet <String>` - Specify a sheet name to be added to the Google Sheets file
 * `charset <CharSet>` - Specify the character set of the local file; if not specified, the value of `charset` from `gam.cfg` will be used
 * `columndelimiter <Character>` - Columns are separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
 If you want the Google spreadsheet to retain its name, specify: `retainname localfile LocalFile.csv`.
