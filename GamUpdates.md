@@ -7,6 +7,14 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.04.14
+
+Fixed bug in `gam <UserTypeEntity> print filelist filetree|filepath ..." where all
+files were not displayed.
+* `showownedby` not specified - Files owned by the user in `Shared with me` were not displayed
+* `showownedby me` - Files owned by the user in `Shared with me` were not displayed
+* `showownedby others` - Files not owned by the user that are orphans were not displayed
+
 ### 6.04.13
 
 Added option `clearfilter` to `gam <UserTypeEntity> update drivefile <DriveFileEntity> csvsheet <SheetEntity>`
