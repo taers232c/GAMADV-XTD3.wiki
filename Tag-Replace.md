@@ -101,7 +101,7 @@ gam sendemail <EmailAddressEntity> [from <UserItem>] [replyto <EmailAddress>]
 ```
 * Every instance of `{Tag}` in the message will be replaced by `<String>`.
 * Instances of the form `{RT}...{Tag1}...{Tag2}...{/RT}` will be eliminated if there are no `<String>` values for all `TagN` or if the `<String>` values are all empty strings.
-* Instances of the form `{RTL}...{RT}...{Tag1}...{/RT}{RT}...{Tag2}...{/RT}{/RTL}` will be elininated if none of the embedded `{RT}...{Tag}...{/RT}` have values.
+* Instances of the form `{RTL}...{RT}...{Tag1}...{/RT}{RT}...{Tag2}...{/RT}{/RTL}` will be eliminated if none of the embedded `{RT}...{Tag}...{/RT}` have values.
 
 ## User attribute `replace <Tag> <UserReplacement>` processing
 These commands allow simple text replacement in the message/signature as well as substitution of select user attributes.
@@ -169,7 +169,7 @@ gam <UserTypeEntity> vacation <TrueValues> subject <String>
 ```
 * Every instance of `{Tag}` in the message/signature will be replaced by `<UserReplacement>`.
 * Instances of the form `{RT}...{Tag1}...{Tag2}...{/RT}` will be eliminated if there are no `<UserReplacement>` values for all `TagN` or if the `<UserReplacement>` values are all empty strings.
-* Instances of the form `{RTL}...{RT}...{Tag1}...{/RT}{RT}...{Tag2}...{/RT}{/RTL}` will be elininated if none of the embedded `{RT}...{Tag}...{/RT}` have values.
+* Instances of the form `{RTL}...{RT}...{Tag1}...{/RT}{RT}...{Tag2}...{/RT}{/RTL}` will be eliminated if none of the embedded `{RT}...{Tag}...{/RT}` have values.
 
 `<UserReplacement>` specifies the data that replaces `{Tag}` in the message/signature.
 * `field:<UserReplacementFieldSubfield>` - A subfield value from a user attribute
