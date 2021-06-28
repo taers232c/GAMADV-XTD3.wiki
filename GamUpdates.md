@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.04.16
+
+Added fields `resourcekey  and `linksharemetadata` to `<DriveFieldName>`.
+
+Added option `securityupdate <Boolean>` to `<DriveFileAttribute>` that
+sets `linkShareMetadata.securityUpdateEnabled` to `<Boolean>`.
+
 ### 6.04.15
 
 Fixed bug in `gam <UserTypeEntity> sendemail newuser <EmailAddress> ...` that caused a trap.

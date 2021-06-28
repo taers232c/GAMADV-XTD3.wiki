@@ -211,6 +211,7 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         <DriveLastModifyingUserSubfieldName>|
         lastmodifyingusername|
         lastviewedbyme|lastviewedbymedate|lastviewedbymetime|lastviewedbyuser|
+        linksharemetadata|
         md5|md5checksum|md5sum|
         mime|mimetype|
         modifiedbyme|modifiedbymedate|modifiedbymetime|modifiedbyuser|

@@ -119,6 +119,7 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         (publicproperty <PropertyKey> <PropertyValue>)|
         (property <PropertyKey> <PropertyValue> [private|public])|
         (restricted|restrict [<Boolean>])|
+        (securityupdate [<Boolean>])|
         (starred|star [<Boolean>])|
         (trashed|trash [<Boolean>])|
         (viewed|view [<Boolean>])|
