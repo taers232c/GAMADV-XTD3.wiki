@@ -9,7 +9,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.04.16
 
-Added fields `resourcekey  and `linksharemetadata` to `<DriveFieldName>`.
+Added fields `resourcekey`  and `linksharemetadata` to `<DriveFieldName>`.
 
 Added option `securityupdate <Boolean>` to `<DriveFileAttribute>` that
 sets `linkShareMetadata.securityUpdateEnabled` to `<Boolean>`.
