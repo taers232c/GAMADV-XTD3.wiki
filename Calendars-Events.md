@@ -363,8 +363,12 @@ You can specify attendees in the following ways:
   * If `<AttendeeAttendance>` is not specified, all attendees are required to attend
   * If `<AttendeeStatus>` is not specified, `needsaction` is chosen
 
-For `<UserTypeEntity>` See: [Collections of Users](Collections-of-Users)
+To add an attendee to a single recurring calendar event, you need to specify the ID of that specific event. 
 
+gam calendar <CalendarEntity> update event id xxxxxxx_YYYYMMDDTHHMMSSZ attendee first.last
+```
+For `<UserTypeEntity>` See: [Collections of Users](Collections-of-Users)
+```
 ## Update calendar events
 ```
 gam calendar <CalendarEntity> update event [<EventEntity>] <EventUpdateAttribute>+ [<EventNotificationAttribute>]
