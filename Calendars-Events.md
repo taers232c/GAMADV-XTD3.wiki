@@ -365,7 +365,7 @@ You can specify attendees in the following ways:
 
 To add an attendee to a single recurring calendar event, you need to specify the ID of that specific event. 
 ```
-gam calendar <CalendarEntity> update event id xxxxxxx_YYYYMMDDTHHMMSSZ attendee first.last
+gam calendar <CalendarEntity> update event id xxxxxxx_YYYYMMDDTHHMMSSZ attendee attendee@domain.com
 ```
 For `<UserTypeEntity>` See: [Collections of Users](Collections-of-Users)
 
