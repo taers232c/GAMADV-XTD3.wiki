@@ -120,6 +120,16 @@ The `applications` field can have multiple values; the `appslimit` argument cont
 For a device with many applications, displaying all of the applications on one row can make an excessively long field;
 use the `oneappperrow` option to have each application be  displayed on a separate row with all of the other mobile device fields.
 
+Use the `querytime<String> <Time>` option to allow times, usually relative, to be substituted into the `query <QueryMobile>` option.
+The `querytime<String> <Time>` value replaces the string `#querytime<String>#` in any queries.
+The characters following `querytime` can be any combination of lowercase letters and numbers. This is most useful in scripts
+where you can specify a relative date without having to change the script.
+
+For example, query for mobile devices synced more that 30 days ago.
+```
+gam print mobile fields querytime30d -30d query "sync:..#querytime30d#"
+```
+
 To AND query terms, put all of your terms in one query:
 ```
 gam print mobile query "manufacturer:Meizu os:Android 7.0.0"
