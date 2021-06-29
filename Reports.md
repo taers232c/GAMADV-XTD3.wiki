@@ -49,6 +49,7 @@ gam report <ActivityApplicationName> [todrive <ToDriveAttributes>*]
          yesterday|thismonth|(previousmonths <Integer>)]
         [filtertime.* <Time>] [filter|filters <String>]
         [event|events <EventNameList>] [ip <String>]
+        [groupidfilter <String>]
         [maxactivities <Number>] [maxresults <Number>]
         [countsonly [summary] [eventrowfilter]]
 ```
@@ -82,6 +83,9 @@ Limit to a list of specific events.
 
 Limit to a specific IP address.
 * `ip <String>`
+
+Limit to those users that are a member of at least one of a list of groups.
+* `groupidfilter <String>` - Format: "id:abc123,id:xyz456"
 
 Limit the total number of activites.
 * `maxactivities <Number>`
