@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.04.19
+
+Updated processing of `query <QueryGmail>` that contain `(after|before|newer|older):YYYY/MM/DD`
+so that GAM results match Gmail results. The differences appeared to be caused by time zone issues.
+
 ### 6.04.18
 
 Handle the following error in `gam <UserTypeEntity> print filelist select teamdriveid <SharedDriveID>`
