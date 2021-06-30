@@ -7,6 +7,14 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.04.18
+
+Handle the following error in `gam <UserTypeEntity> print filelist select teamdriveid <SharedDriveID>`
+when `<SharedDriveID>` is not valid.
+```
+ERROR: 404: fileNotFound - Does not exist
+```
+
 ### 6.04.17
 
 * Upgraded to Python 3.9.6
