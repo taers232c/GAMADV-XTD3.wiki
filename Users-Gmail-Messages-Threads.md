@@ -377,7 +377,7 @@ By default, when downloading attachments, an existing local file will not be ove
 * `overwrite false` - Do not overwite an existing file; add a numeric prefix and create a new file
 
 ## Display messages sent by delegates for delegator
-Display messages sent by a paticular delegate for a delegator; the message is
+Display messages sent by a particular delegate for a delegator; the message is
 from the delegator but sent by the delegate.
 ```
 $ gam user delegator show messages query "in:sent" sendermatchpattern delegate1@domain.com headers from,to,sender

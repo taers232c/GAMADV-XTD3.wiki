@@ -13,7 +13,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 Added option `sendermatchpattern <RegularExpression>` to `gam <UserTypeEntity> print|show messages|threads`
 that causes GAM to display messages and threads only if the sender matches the `<RegularExpression>`.
-This is used to display messages sent by a paticular delegate for a delegator; the message is
+This is used to display messages sent by a particular delegate for a delegator; the message is
 from the delegator but sent by the delegate.
 
 See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Gmail-Messages-Threads#display-messages-sent-by-delegates-for-delegator
