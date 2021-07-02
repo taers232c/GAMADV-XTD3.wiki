@@ -18,6 +18,7 @@
   - [Print only options](#print-only-options)
   - [Show only options](#show-only-options)
   - [Download attachments](#download-attachments)
+  - [Display messages sent by delegates for delegator](#display-messages-sent-by-delegates-for-delegator)
 - [User attribute `replace <Tag> <UserReplacement>` processing](Tag-Replace)
 
 ## API documentation
@@ -281,7 +282,7 @@ gam config auto_batch_min 1 groups_inde EastOffice delete message query "rfc822m
 gam <UserTypeEntity> show messages|threads
         (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])*
          [quick|notquick] [max_to_show <Number>] [includespamtrash])|(ids <MessageIDEntity>)
-	[labelmatchpattern <RegularExpression>]
+	[labelmatchpattern <RegularExpression>] [sendermatchpattern <RegularExpression>]
         [countsonly|positivecountsonly] [useronly]
         [headers all|<SMTPHeaderList>]
         [showlabels] [showbody] [showsize] [showsnippet]
@@ -291,7 +292,7 @@ gam <UserTypeEntity> show messages|threads
 gam <UserTypeEntity> print messages|threads [todrive <ToDriveAttribute>*]
         (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])*
          [quick|notquick] [max_to_print <Number>] [includespamtrash])|(ids <MessageIDEntity>)
-	[labelmatchpattern <RegularExpression>]
+	[labelmatchpattern <RegularExpression>] [sendermatchpattern <RegularExpression>]
         [countsonly|positivecountsonly] [useronly]
         [headers all|<SMTPHeaderList>]
         [showlabels] [showbody] [showsize] [showsnippet]
@@ -314,6 +315,7 @@ By default, Gam displays all messages.
   * `labelmatchpattern xyz` - Label must start with xyz
   * `labelmatchpattern .*xyz.*` - Label must contain xyz
   * `labelmatchpattern .*xyz` - Label must end with xyz
+* `sendermatchpattern <RegularExpression>` - Only display messages if the sender matches the `<RegularExpression>`
 
 By default, Gam fetches only `max_to_process` matching messages from Google and then displays them.
 To see how many messages actually match, specify `notquick` and all matching messages will be fetched; only `max_to_process` of them will be displayed.
@@ -374,3 +376,38 @@ By default, when downloading attachments, an existing local file will not be ove
 * `overwrite true` - Overwite an existing file
 * `overwrite false` - Do not overwite an existing file; add a numeric prefix and create a new file
 
+## Display messages sent by delegates for delegator
+Display messages sent by a paticular delegate for a delegator; the message is
+from the delegator but sent by the delegate.
+```
+$ gam user delegator show messages query "in:sent" sendermatchpattern delegate1@domain.com headers from,to,sender
+Getting all Messages for delegator@domain.com
+Got 24 Messages...
+User: delegator@domain.com, Show maximum of 24 Messages of 24 Total Messages
+  Message: 17a63d9f459cb9be (2/24)
+    From: Test Simple <delegator@domain.com>
+    To: ross.scroggs@gmail.com
+    Sender: delegate1@domain.com
+
+$ gam user delegator show messages query "in:sent" sendermatchpattern delegate2@domain.com headers from,to,sender
+Getting all Messages for delegator@domain.com
+Got 24 Messages...
+User: delegator@domain.com, Show maximum of 24 Messages of 24 Total Messages
+  Message: 17a63dc2cb14ed1e (1/24)
+    From: Test Simple <delegator@domain.com>
+    To: ross.scroggs@gmail.com
+    Sender: delegate2@domain.com
+
+$ gam user delegator show messages query "in:sent" sendermatchpattern delegate.*@domain.com headers from,to,sender
+Getting all Messages for delegator@domain.com
+Got 24 Messages...
+User: delegator@domain.com, Show maximum of 24 Messages of 24 Total Messages
+  Message: 17a63dc2cb14ed1e (1/24)
+    From: Test Simple <delegator@domain.com>
+    To: ross.scroggs@gmail.com
+    Sender: delegate2@domain.com
+  Message: 17a63d9f459cb9be (2/24)
+    From: Test Simple <delegator@domain.com>
+    To: ross.scroggs@gmail.com
+    Sender: delegate1@domain.com
+```
