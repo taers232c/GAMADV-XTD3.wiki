@@ -392,6 +392,7 @@
 <MaximumNumberOfSeats> ::= <Number>
 <MessageID> ::= <String>
 <MobileID> ::= <String>
+<Namespace> ::= <String>
 <NumberOfSeats> ::= <Number>
 <OrgUnitID> ::= id:<String>
 <OrgUnitPath> ::= /|(/<String>)+

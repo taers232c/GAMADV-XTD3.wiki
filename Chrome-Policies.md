@@ -29,11 +29,13 @@ gam oauth create
 ## Definitions
 ```
 <AppID> ::= <String>
+<Namespace> ::= <String>
 <OrgUnitID> ::= id:<String>
 <OrgUnitPath> ::= /|(/<String>)+
 <OrgUnitItem> ::= <OrgUnitID>|<OrgUnitPath>
 <PrinterID> ::= <String>
 <SchemaName> ::= <String>
+<NamespaceList> ::= "<Namespace>(,<Namespace>)*"
 
 <ChromePolicySchemaFieldName> ::=
         accessrestrictions|
@@ -190,8 +192,8 @@ You can display policies for all devices/users within an OU or for a specific pr
 ### Display as an indented list of keys and values.
 ```
 gam show chromepolicies
-        [filter <String>]
         ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
+        [filter <String>] [namespace <NamespaceList>]
         [show all|direct|inherited]
         [formatjson]
 ```
@@ -201,14 +203,28 @@ By default, all Chrome policies for the OU are displayed.
 * `show direct` - Display policies set directly in the OU
 * `show inherited` - Display policies set in a parent OU
 
+These are the default namespaces; use `namespace <NamespaceList>` to override.
+* `default`
+  * chrome.users
+  * chrome.users.apps
+  * chrome.devices
+  * chrome.devices.kiosk
+  * chrome.devices.managedGuest
+* `appid <AppID>`
+  * chrome.users.apps
+  * chrome.devices.kiosk.apps
+  * chrome.devices.managedGuest.apps
+* `printerid <PrinterID>`
+  * chrome.printers
+                    
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 
 ### Display as a CSV file.
 ```
 gam print chromepolicies [todrive <ToDriveAttribute>*]
-        [filter <String>]
         ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
+        [filter <String>] [namespace <NamespaceList>]
         [show all|direct|inherited]
         [[formatjson [quotechar <Character>]]
 ```
@@ -218,6 +234,20 @@ By default, all Chrome policies for the OU are displayed.
 * `show direct` - Display policies set directly in the OU
 * `show inherited` - Display policies set in a parent OU
 
+These are the default namespaces; use `namespace <NamespaceList>` to override.
+* `default`
+  * chrome.users
+  * chrome.users.apps
+  * chrome.devices
+  * chrome.devices.kiosk
+  * chrome.devices.managedGuest
+* `appid <AppID>`
+  * chrome.users.apps
+  * chrome.devices.kiosk.apps
+  * chrome.devices.managedGuest.apps
+* `printerid <PrinterID>`
+  * chrome.printers
+                    
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
 
