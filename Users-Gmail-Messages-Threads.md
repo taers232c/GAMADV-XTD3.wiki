@@ -398,7 +398,7 @@ User: delegator@domain.com, Show maximum of 24 Messages of 24 Total Messages
     To: ross.scroggs@gmail.com
     Sender: delegate2@domain.com
 
-$ gam user delegator show messages query "in:sent" sendermatchpattern delegate.*@domain.com headers from,to,sender
+$ gam user delegator show messages query "in:sent" sendermatchpattern "delegate.*@domain.com" headers from,to,sender
 Getting all Messages for delegator@domain.com
 Got 24 Messages...
 User: delegator@domain.com, Show maximum of 24 Messages of 24 Total Messages
@@ -410,4 +410,16 @@ User: delegator@domain.com, Show maximum of 24 Messages of 24 Total Messages
     From: Test Simple <delegator@domain.com>
     To: ross.scroggs@gmail.com
     Sender: delegate1@domain.com
+```
+
+Display number of messages sent by delegates for a delegator; only delegates
+that sent messages will be displayed.
+```
+$ gam csv ./SentByDelegates.csv user delegator print messages query "in:sent" sendermatchpattern ".+" countsonly 
+Getting all Messages for delegator@domain.com
+Got 24 Messages...
+$ more SentByDelegates.csv
+User,Sender,messages
+delegator@domain.com,delegate1@domain.com,1
+delegator@domain.com,delegate2@domain.com,1
 ```
