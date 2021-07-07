@@ -52,7 +52,7 @@ gam <UserTypeEntity> update sendas <EmailAddress> [name <String>]
 gam <UserTypeEntity> delete sendas <EmailAddressEntity>
 ```
 With `create|add`, the `<String>` following `<EmailAddress>` is the display name
-of the snedas address.
+of the sendas address.
 
 The `default` option sets `<EmailAddress` as the default sendas address for the user.
 
