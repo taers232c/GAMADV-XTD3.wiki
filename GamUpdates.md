@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.04.22
+
+Added additional code to handle the following error in `gam print group-members`.
+```
+ERROR: 503: serviceNotAvailable - The service is currently unavailable.
+```
+
 ### 6.04.21
 
 Fixed bugs in `gam <UserTypeEntity> print|show messages|threads sendermatchpattern <RegularExpression> countsonly`.
