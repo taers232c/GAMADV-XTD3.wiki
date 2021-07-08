@@ -383,4 +383,4 @@ $ gam report usage customer parameters meet:total_call_minutes,meet:total_meetin
 
 **Notes;-**  
 
-You need to have already created the Google Sheet, to get the '<File ID>'. And tdtitle is not optional, although you should be able to specify "" (a blank name) if you just want the Google Sheet to show the updated date.
+You need to have already created the Google Sheet, to get the File ID. And tdtitle is not optional, although you should be able to specify "" (a blank name) if you just want the Google Sheet to show the updated date.
