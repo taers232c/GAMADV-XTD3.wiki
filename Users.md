@@ -12,6 +12,7 @@
 - [Define schema fields](#define-schema-fields)
 - [Clear schema fields](#clear-schema-fields)
 - [Create a user](#create-a-user)
+  - [Verify mailbox creation](#verify-mailbox-creation)
 - [Update a user](#update-a-user)
   - [Special case processing for update user](#special-case-processing-for-update-user)
   - [User attribute `replace <Tag> <UserReplacement>` processing](Tag-Replace)
@@ -428,6 +429,17 @@ gam redirect stdout CreateUsers.log multiprocess redirect stderr stdout csv Crea
      gam create user "~useremail" firstname "~firstname" lastname "~lastname" ou "~ou" password "~password"
      notify "~~notifyemail~~,helpdesk@domain.com"
 ```
+
+## Verify mailbox creation
+Creating a user is usually instantaneous but you can verify that a new user's mailbox has been setup.
+```
+gam <UserTypeEntity> waitformailbox [retries <Number>]
+```
+If `retries <Number>` is not specified, the command will keep retrying until the mailbox is setup or you hit Control-C.
+
+If `retries <Number>` is specified, the command will keep retrying until the mailbox is setup or the retries are exhausted.
+If the mailbox is setup, a zero return code is returned; if the retries are exhausted, a non-zero return code will be returned.
+
 
 ## Update a user
 ```

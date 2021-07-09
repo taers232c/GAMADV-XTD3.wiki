@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.04.23
+
+Following Jay's lead, improved `gam <UserTypeEntity> waitformailbox [retries <Number>]`.
+
 ### 6.04.22
 
 Added additional code to handle the following error in `gam print group-members`.
