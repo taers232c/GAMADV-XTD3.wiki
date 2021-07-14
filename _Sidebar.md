@@ -9,11 +9,12 @@ Installation
 * [How to Upgrade from GAMADV-X or GAMADV-XTD](How-to-Upgrade-from-GAMADV-X-or-GAMADV-XTD)
 * [GAMADV-XTD3 on Chrome OS Devices](GAMADV-XTD3-on-Chrome-OS-Devices)
 * [GAMADV-XTD3 on Android Devices](GAMADV-XTD3-on-Android-Devices)
+* [HTTPS Proxy](HTTPS-Proxy)
+* [SSL Root CA Certificates](SSL-Root-CA-Certificates)
 
 Configuration
 * [Authorization](Authorization)
 * [GAM Configuration](gam.cfg)
-* [SSL Root CA Certificates](SSL-Root-CA-Certificates)
 
 Notes and Information
 * [Upgrade Benefits](Upgrade-Benefits)
