@@ -152,7 +152,7 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
                                             (file|htmlfile <FileName> [charset <Charset>])|
                                             (gdoc|ghtml <UserGoogleDoc>)))|
         (org|ou|orgunitpath <OrgUnitPath>)
-        (password random|uniquerandom|<Password>)|
+        (password (random [<Integer>])|(uniquerandom [<Integer>])|blocklogin|<Password>)|
         (recoveryemail <EmailAddress>)|
         (recoveryphone <string>)|
         (suspended <Boolean>)|
@@ -269,6 +269,10 @@ externalid organization "Employee ID"
 To set a user's password, you specify a `<Password>` string and a hash method that specifies how to interpret the string
 * `password random|uniquerandom` - A 25 character plain text string of ASCII uppercase/lowecase letters, digits and punctuation
   * Do not specify a hash method, the string will be hashed with Crypt before being passed to Google
+* `password random <Integer>|uniquerandom <Integer>` - An `<Integer>` length plain text string of ASCII uppercase/lowecase letters, digits and punctuation
+  * `<Integer>` must be between 8 and 100
+  * Do not specify a hash method, the string will be hashed with Crypt before being passed to Google
+* `password blocklogin` - A 4096 character string comprised of random Unicode characters; it's purpose is to create a password that blocks logins
 * `password <Password>` - A string of characters; if no hash method is specified, `<Password>` is assumed to be plain text and is hashed with Crypt before being passed to Google
   * `base64-md5` - `<Password>` is a string hashed with MD5 and Base64 encoded
   * `base64-sha1` - `<Password>` is a string hashed with SHA1 and Base64 encoded
