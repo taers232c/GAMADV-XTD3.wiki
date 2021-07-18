@@ -18,6 +18,7 @@
 - [Send email messages](#send-email-messages)
 - [Gmail](#gmail)
 - [Groups](#groups)
+- [Keep](#keep)
 - [Organizational Units](#organizational-units)
 - [Resource Calendars](#resource-calendars)
 - [Shared Drives](#shared-drives)
@@ -200,6 +201,12 @@ GAMADV-XTD3 has a more powerful `print group-members` command.
 GAMADV-XTD3 has a more powerful ways of specifying changes to group membership.
 
 See: [Group Membership](Group-Membership)
+
+## Keep
+
+GAMADV-XTD3 supports commands to manage and display Google Keep notes.
+
+See: [Users - Keep](Users-Keep)
 
 ## Organizational Units
 

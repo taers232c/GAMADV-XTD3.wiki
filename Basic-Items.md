@@ -393,6 +393,7 @@
 <MessageID> ::= <String>
 <MobileID> ::= <String>
 <Namespace> ::= <String>
+<NotesName> ::= notes/<String>
 <NumberOfSeats> ::= <Number>
 <OrgUnitID> ::= id:<String>
 <OrgUnitPath> ::= /|(/<String>)+

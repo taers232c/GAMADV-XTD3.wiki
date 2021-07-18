@@ -90,9 +90,9 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
 ## Manage Data Studio permissions
-The owner of an asset can not have it's role changed.
-The owner of an asset can not be deleted.
-A new owner can not be added to an asset.
+* The owner of an asset can not have it's role changed.
+* The owner of an asset can not be deleted.
+* A new owner can not be added to an asset.
 
 A viewer can not manage permissions.
 ### Add permissions
