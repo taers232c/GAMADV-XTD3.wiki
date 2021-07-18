@@ -80,7 +80,7 @@ By default, Gam displays the created note as an indented list of keys and values
 gam <UserTypeEntity> delete note <NoteNameEntity>
 ```
 
-## Dsiplay Notes
+## Display Notes
 Display selected notes
 ```
 gam <UserTypeEntity> info note <NotesNameEntity>
@@ -135,6 +135,7 @@ Use the `user and `group`` options to specify email addresses.
 Use the `json` option to specify permissions.
 ```
 {"permissions": [{"email": "user@domain.com", "name": "notes/abc123xyz/permissions/def456uvw", "role": "WRITER", "user": {"email": "user@domain.com"}}]}
+```
 
 ## Examples
 ### Copy notes and permissions from one user to another.
