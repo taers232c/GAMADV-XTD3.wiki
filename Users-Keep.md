@@ -123,7 +123,12 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 gam <UserTypeEntity> create noteacl <NotesNameEntity>
         (user|group <EmailAddress>)+
         (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])
+        [nodetails]
 ```
+
+By default, Gam displays the user, note name, number of created permissions and the permission details
+* `nodetails` - Do not display the permission details
+
 ### Delete permissions
 ```
 gam <UserTypeEntity> delete noteacl <NotesNameEntity>
@@ -142,6 +147,12 @@ Use the `json` option to specify permissions.
 ```
 gam redirect csv ./notes.csv user user1@domain.com print notes formatjson quotechar "'"
 gam csv ./notes.csv quotechar "'" gam user user2@domain.com create note json "~JSON" copyacls
+```
+
+### Delete all permissions for a note
+```
+gam redirect stdout ./notes.json user user@domain.com info note notes/abc123xyz permissions formatjson
+gam user user@domain.com delete notesacl notes/abc123xyz json file notes.json
 ```
 
 ### Delete all of a user's notes.
