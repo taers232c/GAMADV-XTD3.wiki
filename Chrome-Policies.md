@@ -328,6 +328,11 @@ chrome.users.AllowPrinting: Printing.
     true: Enable printing.
     false: Disable printing.
 
+chrome.users.AllowSystemNotifications: System notifications.
+  allowSystemNotifications: TYPE_BOOL
+    true: Allow system notifications to be used.
+    false: Do not allow system notifications to be used.
+
 chrome.users.AllowWakeLocks: Wake locks.
   allowScreenWakeLocks: TYPE_BOOL
     true: Allow screen wake locks for power management.
@@ -448,6 +453,10 @@ chrome.users.AutoplayAllowlist: Autoplay video.
   autoplayAllowlist: TYPE_LIST
     Allowed URLs. URL patterns allowed to autoplay, one per line. Prefix domain with [*.] to include all subdomains. Use * to allow all domains.
 
+chrome.users.AutoUpdateCheckPeriodNew: Auto-update check period.
+  seconds: TYPE_INT64
+  nanos: TYPE_INT32
+
 chrome.users.Avatar: Custom avatar.
   downloadUri: TYPE_STRING
 
@@ -555,6 +564,10 @@ chrome.users.BrowserSwitcherUseIeSitelist: Use Internet Explorer site list.
     true: Use Internet Explorer's SiteList policy as a source of rules.
     false: Do not use Internet Explorer's SiteList policy as a source of rules.
 
+chrome.users.BrowserThemeColor: Custom theme color.
+  browserThemeColor: TYPE_STRING
+    Hex color. Enter a valid hex color, for instance #FFFFFF.
+
 chrome.users.BuiltInDnsClientEnabled: Built-in DNS client.
   builtInDnsClientEnabled: TYPE_ENUM
     UNSET: Use the built-in DNS client on macOS, Android and Chrome OS. Allow the user to change the setting.
@@ -611,6 +624,11 @@ chrome.users.ChromeBrowserUpdates: Chrome browser updates.
     UPDATES_ENABLED: Always allow updates.
     MANUAL_UPDATES_ONLY: Manual updates only.
     AUTOMATIC_UPDATES_ONLY: Automatic updates only.
+  targetChannelSetting: TYPE_ENUM
+    STABLE: Stable channel.
+    DEV: Dev channel.
+    BETA: Beta channel.
+    EXTENTED_STABLE: Extended stable channel.
 
 chrome.users.ChromeCleanupEnabled: Chrome Cleanup.
   chromeCleanupEnabled: TYPE_BOOL
@@ -625,6 +643,12 @@ chrome.users.ClearBrowserHistory: Clear browser history.
   allowDeletingBrowserHistory: TYPE_BOOL
     true: Allow clearing history in settings menu.
     false: Do not allow clearing history in settings menu.
+
+chrome.users.ClickToCall: Click to Call.
+  clickToCallEnabledTristate: TYPE_ENUM
+    UNSET: Allow the user to decide.
+    FALSE: Do not allow users to send phone numbers from Chrome to their phone.
+    TRUE: Allow users to send phone numbers from Chrome to their phone.
 
 chrome.users.ClientCertificateManagementAllowed: User management of installed client certificates.
   clientCertificateManagementAllowed: TYPE_ENUM
@@ -773,6 +797,15 @@ chrome.users.DnsInterceptionChecksEnabled: DNS interception checks enabled.
     true: Perform DNS interception checks.
     false: Do not perform DNS interception checks.
 
+chrome.users.DnsOverHttpsModeExtended: DNS-over-HTTPS.
+  dnsOverHttpsModeExtended: TYPE_ENUM
+    OFF: Disable DNS-over-HTTPS.
+    AUTOMATIC: Enable DNS-over-HTTPS with insecure fallback.
+    SECURE: Enable DNS-over-HTTPS without insecure fallback.
+    UNSET: May send DNS-over-HTTPS requests to user's configured custom name server.
+  dnsOverHttpsTemplatesExtended: TYPE_LIST
+    DNS-over-HTTPS templates. URI templates of desired DNS-over-HTTPS resolvers. If the URI template contains a '{?dns}' variable, requests to the resolver will use GET; otherwise requests will use POST.
+
 chrome.users.DownloadPreference: Cacheable URLs.
   downloadPreference: TYPE_ENUM
     NO_PREFERENCE: No preference.
@@ -807,6 +840,10 @@ chrome.users.EnterpriseHardwarePlatformApiEnabled: Enterprise Hardware Platform 
     true: Allow managed extensions to use the Enterprise Hardware Platform API.
     false: Do not allow managed extensions to use the Enterprise Hardware Platform API.
 
+chrome.users.ExplicitlyAllowedNetworkPorts: Allowed network ports.
+  explicitlyAllowedNetworkPorts: TYPE_LIST
+    {'value': '554', 'description': 'port 554 (expires 2021/10/15).'}
+
 chrome.users.ExternalProtocolDialogShowAlwaysOpenCheckbox: Show "Always open" checkbox in external protocol dialog.
   externalProtocolDialogShowAlwaysOpenCheckbox: TYPE_BOOL
     true: User may select "Always allow" to skip all future confirmation prompts.
@@ -817,6 +854,20 @@ chrome.users.ExternalStorage: External storage devices.
     READ_WRITE: Allow external storage devices.
     READ_ONLY: Allow external storage devices (read only).
     DISALLOW: Disallow external storage devices.
+
+chrome.users.FetchKeepaliveDurationSecondsOnShutdown: Keepalive duration.
+  seconds: TYPE_INT64
+  nanos: TYPE_INT32
+
+chrome.users.FileHandling: File Handling API.
+  defaultFileHandlingGuardSetting: TYPE_ENUM
+    UNSET: Allow the user to decide whether to allow access to the File Handling API.
+    BLOCK_FILE_HANDLING: Do not allow access to the File Handling API by default.
+    ASK_FILE_HANDLING: Allow apps to ask the user for access to the File Handling API by default.
+  fileHandlingAllowedForUrls: TYPE_LIST
+    Allow the File Handling API for these URLs.
+  fileHandlingBlockedForUrls: TYPE_LIST
+    Block the File Handling API for these URLs.
 
 chrome.users.FileSystemRead: File system read access.
   defaultFileSystemReadGuardSetting: TYPE_ENUM
@@ -925,6 +976,21 @@ chrome.users.Homepage: Homepage.
 chrome.users.HstsPolicyBypassList: HSTS policy bypass list.
   hstsPolicyBypassList: TYPE_LIST
     List of hostnames that will bypass the HSTS policy check . Enter a list of hostnames that will be exempt from the HSTS policy check, one per line.
+
+chrome.users.IdleSettings: Idle settings.
+  idleTimeoutMinutes: TYPE_STRING
+    Idle time in minutes. Leave empty for system default.
+  actionOnDeviceIdle: TYPE_ENUM
+    SLEEP: Sleep.
+    LOGOUT: Logout.
+    LOCK: Lock Screen.
+  actionOnLidClose: TYPE_ENUM
+    SLEEP: Sleep.
+    LOGOUT: Logout.
+  lockOnSleep: TYPE_ENUM
+    UNSET: Allow user to configure.
+    FALSE: Don't lock screen.
+    TRUE: Lock screen.
 
 chrome.users.Images: Images.
   defaultImagesSettings: TYPE_ENUM
@@ -1043,6 +1109,21 @@ chrome.users.KerberosTicketDelegation: Kerberos ticket delegation.
     true: Respect KDC policy.
     false: Ignore KDC policy.
 
+chrome.users.KerberosTickets: Kerberos tickets.
+  kerberosEnabled: TYPE_BOOL
+    false: Disable Kerberos.
+    true: Enable Kerberos.
+  kerberosPrincipal: TYPE_STRING
+    Principal name. Define a Kerberos account to be added on behalf of user. The following placeholders are supported: - ${LOGIN_ID}: Username part of principal, e.g. "user" if the user logs in as "user@REALM"- ${LOGIN_EMAIL}: Full principal, e.g. "user@REALM" if the user logs in as "user@REALM".
+  kerberosConfiguration: TYPE_LIST
+    Kerberos configuration.
+  kerberosAutoAccountEnabled: TYPE_BOOL
+    false: Do not automatically add a Kerberos account.
+    true: Automatically add a Kerberos account.
+  kerberosCustomConfigurationEnabled: TYPE_BOOL
+    false: Use default Kerberos configuration.
+    true: Customize Kerberos configuration.
+
 chrome.users.KeyboardFocusHighlightEnabled: Keyboard focus highlighting.
   keyboardFocusHighlightEnabled: TYPE_ENUM
     UNSET: Allow the user to decide.
@@ -1059,6 +1140,12 @@ chrome.users.LargeCursorEnabled: Large cursor.
     UNSET: Allow the user to decide.
     FALSE: Disable large cursor.
     TRUE: Enable large cursor.
+
+chrome.users.LegacySameSiteCookieBehaviorEnabled: Default legacy SameSite cookie behavior.
+  legacySameSiteCookieBehaviorEnabled: TYPE_ENUM
+    DEFAULT_TO_LEGACY_SAME_SITE_COOKIE_BEHAVIOR: Revert to legacy SameSite behavior for cookies on all sites.
+    DEFAULT_TO_SAME_SITE_BY_DEFAULT_COOKIE_BEHAVIOR: Use SameSite-by-default behavior for cookies on all sites.
+    DEFAULT_TO_USER_PERSONAL_CONFIGURATION: Use the user's personal configuration for SameSite features.
 
 chrome.users.LegacySameSiteCookieBehaviorEnabledForDomainList: Per-site legacy SameSite cookie behavior.
   legacySameSiteCookieBehaviorEnabledForDomainList: TYPE_LIST
@@ -1153,8 +1240,8 @@ chrome.users.NetworkFileShares: Network file shares.
     true: Use NTLM authentication.
     false: Do not use NTLM authentication.
   mode: TYPE_ENUM
-    DROP_DOWN: 
-    PRE_MOUNT: 
+    DROP_DOWN:
+    PRE_MOUNT:
   shareUrl: TYPE_STRING
 
 chrome.users.NewTabPageLocation: New tab page.
@@ -1228,6 +1315,11 @@ chrome.users.PaymentMethodQueryEnabled: Payment methods.
   paymentMethodQueryEnabled: TYPE_BOOL
     true: Allow websites to check if the user has payment methods saved.
     false: Always tell websites that no payment methods are saved.
+
+chrome.users.PdfAnnotationsEnabled: PDF Annotations.
+  pdfAnnotationsEnabled: TYPE_BOOL
+    true: Allow the PDF viewer to annotate PDFs.
+    false: Do not allow the PDF viewer to annotate PDFs.
 
 chrome.users.PhoneHub: Phone Hub.
   phoneHubAllowed: TYPE_BOOL
@@ -1335,6 +1427,10 @@ chrome.users.PrintingSendUsernameAndFilenameEnabled: CUPS Print job information.
   printingSendUsernameAndFilenameEnabled: TYPE_BOOL
     true: Include user account and filename in print job.
     false: Do not include user account and filename in print job.
+
+chrome.users.PrintJobHistoryExpirationPeriodNew: Print job history retention period.
+  seconds: TYPE_INT64
+  nanos: TYPE_INT32
 
 chrome.users.PrintPreview: Print preview.
   disablePrintPreview: TYPE_BOOL
@@ -1519,6 +1615,11 @@ chrome.users.SessionLength: Maximum user session length.
   sessionDurationLimit: TYPE_DURATION
   minutes: 1-1440
 
+chrome.users.SharedArrayBufferUnrestrictedAccessAllowed: SharedArrayBuffer.
+  sharedArrayBufferUnrestrictedAccessAllowed: TYPE_BOOL
+    true: Allow sites that are not cross-origin isolated to use SharedArrayBuffers.
+    false: Prevent sites that are not cross-origin isolated from using SharedArrayBuffers.
+
 chrome.users.SharedClipboardEnabled: Shared clipboard.
   sharedClipboardEnabled: TYPE_BOOL
     true: Enable the shared clipboard feature.
@@ -1589,7 +1690,7 @@ chrome.users.SingleSignOn: Single sign-on.
     true: Enable SAML-based single sign-on for Chrome devices.
     false: Disable SAML-based single sign-on for Chrome devices.
 
-chrome.users.SingleSignOnLoginFrequency: Single sign-on online login frequency.
+chrome.users.SingleSignOnLoginFrequency: SAML single sign-on login frequency.
   samlOfflineSigninTimeLimit: TYPE_ENUM
     SAML_ONE_DAY: Every day.
     SAML_THREE_DAYS: Every 3 days.
@@ -1728,6 +1829,14 @@ chrome.users.UnifiedDesktop: Unified Desktop (BETA).
     true: Make Unified Desktop mode available to user.
     false: Do not make Unified Desktop mode available to user.
 
+chrome.users.UpdatesSuppressed: Suppress auto-update check.
+  updatesSuppressedDurationMin: TYPE_INT64
+    Duration (minutes). Auto-update checks will begin to be suppressed at the start time specified in 'updatesSuppressedStartTime', for the duration specified here, in minutes. This duration does not take into account daylight savings time.
+  hours: TYPE_INT32
+  minutes: TYPE_INT32
+  seconds: TYPE_INT32
+  nanos: TYPE_INT32
+
 chrome.users.UrlBlocking: URL blocking.
   urlBlocklist: TYPE_LIST
     Blocked URLs. Any URL in this list will be blocked, unless it also appears in the list of exceptions specified in 'urlAllowlist'. Maximum of 1000 URLs. Note: to block OS and browser settings set the 'chrome.users.SystemFeaturesDisableList' policy instead of blocking 'chrome://' URLs.
@@ -1833,6 +1942,13 @@ chrome.users.WebrtcEventLogCollectionAllowed: WebRTC event log collection.
   webRtcEventLogCollectionAllowed: TYPE_BOOL
     true: Allow WebRTC event log collection.
     false: Do not allow WebRTC event log collection.
+
+chrome.users.WebRtcIpHandling: WebRTC IP handling.
+  webRtcIpHandling: TYPE_ENUM
+    DEFAULT: WebRTC will use all available interfaces when searching for the best path.
+    DEFAULT_PUBLIC_AND_PRIVATE_INTERFACES: WebRTC will only use the interface connecting to the public Internet, but may connect using private IP addresses.
+    DEFAULT_PUBLIC_INTERFACE_ONLY: WebRTC will only use the interface connecting to the public Internet, and will not connect using private IP addresses.
+    DISABLE_NON_PROXIED_UDP: WebRTC will use TCP on the public-facing interface, and will only use UDP if supported by a configured proxy.
 
 chrome.users.WebRtcLocalIpsAllowedUrls: WebRTC ICE candidate URLs for local IPs.
   webRtcLocalIpsAllowedUrls: TYPE_LIST
