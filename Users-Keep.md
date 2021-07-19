@@ -57,7 +57,7 @@ gam <UserTypeEntity> create note [title <String>]
          (textfile <FileName> [charset <CharSet>])|
          (gdoc <UserGoogleDoc>)|
          (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>]))
-	[copyacls]
+	[copyacls [copyowneraswriter]]
         [compact|formatjson|nodetails]
 ```
 Use the `text`, `textfile` and `gdoc` options to specify the note text.
@@ -68,7 +68,8 @@ The `title <String>` option takes precedence over the json title.
 json {"title": "Note Title", "body": {"text": {"text": "Note Text"}}
 ```
 If you specify options `json` and `copyacls`, the note is created and any ACLs
-from the json data are added to the note.
+from the json data are added to the note. If you also specify `copyowneraswriter`,
+the original note owner is added as a writer to the created note.
 
 By default, Gam displays the created note as an indented list of keys and values; the note text is displayed as individual lines.
 * `compact` - Display the note text with escaped carriage returns as \r and newlines as \n
@@ -95,8 +96,13 @@ Display all notes
 ```
 gam <UserTypeEntity> show notes
         [fields <NotesFieldList>] [filter <String>]
+        [role owner|writwer]
         [compact|formatjson]
 ```
+By default, GAM displays all non-trashed notes:
+* `filter trashed` - Display notes in the trash
+* `role owner|writer` - Display notes where the user has the specified role
+
 By default, Gam displays the information as an indented list of keys and values; the note text is displayed as individual lines.
 * `compact` - Display the note text with escaped carriage returns as \r and newlines as \n
 * `formatjson` - Display the note in JSON format
@@ -104,9 +110,14 @@ By default, Gam displays the information as an indented list of keys and values;
 ```
 gam <UserTypeEntity> print notes [todrive <ToDriveAttribute>*]
         [fields <NotesFieldList>] [filter <String>]
+        [role owner|writwer]
         [formatjson [quotechar <Character>]]
 
 ```
+By default, GAM displays all non-trashed notes:
+* `filter trashed` - Display notes in the trash
+* `role owner|writer` - Display notes where the user has the specified role
+
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
@@ -155,8 +166,8 @@ gam redirect stdout ./notes.json user user@domain.com info note notes/abc123xyz 
 gam user user@domain.com delete notesacl notes/abc123xyz json file notes.json
 ```
 
-### Delete all of a user's notes.
+### Delete all of a user's trashed notes.
 ```
-gam redirect csv ./notes.csv user user@domain.com print notes fields name
+gam redirect csv ./notes.csv user user@domain.com print notes fields name filter trashed
 gam user user@domain.com delete notes csvfile notes.csv:name
 ```
