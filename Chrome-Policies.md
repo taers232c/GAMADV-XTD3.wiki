@@ -454,8 +454,8 @@ chrome.users.AutoplayAllowlist: Autoplay video.
     Allowed URLs. URL patterns allowed to autoplay, one per line. Prefix domain with [*.] to include all subdomains. Use * to allow all domains.
 
 chrome.users.AutoUpdateCheckPeriodNew: Auto-update check period.
-  seconds: TYPE_INT64
-  nanos: TYPE_INT32
+  autoUpdateCheckPeriodMinutesNew: TYPE_DURATION
+  minutes: 0-720
 
 chrome.users.Avatar: Custom avatar.
   downloadUri: TYPE_STRING
@@ -856,8 +856,8 @@ chrome.users.ExternalStorage: External storage devices.
     DISALLOW: Disallow external storage devices.
 
 chrome.users.FetchKeepaliveDurationSecondsOnShutdown: Keepalive duration.
-  seconds: TYPE_INT64
-  nanos: TYPE_INT32
+  fetchKeepaliveDurationSecondsOnShutdown: TYPE_DURATION
+  seconds: 0-5
 
 chrome.users.FileHandling: File Handling API.
   defaultFileHandlingGuardSetting: TYPE_ENUM
@@ -1429,8 +1429,8 @@ chrome.users.PrintingSendUsernameAndFilenameEnabled: CUPS Print job information.
     false: Do not include user account and filename in print job.
 
 chrome.users.PrintJobHistoryExpirationPeriodNew: Print job history retention period.
-  seconds: TYPE_INT64
-  nanos: TYPE_INT32
+  printJobHistoryExpirationPeriodNew: TYPE_DURATION
+  days: -1-9999
 
 chrome.users.PrintPreview: Print preview.
   disablePrintPreview: TYPE_BOOL
@@ -1830,12 +1830,10 @@ chrome.users.UnifiedDesktop: Unified Desktop (BETA).
     false: Do not make Unified Desktop mode available to user.
 
 chrome.users.UpdatesSuppressed: Suppress auto-update check.
-  updatesSuppressedDurationMin: TYPE_INT64
+  updatesSuppressedStartTime: HH:MM
+  updatesSuppressedDurationMin: TYPE_DURATION
+  minutes: 0-1440
     Duration (minutes). Auto-update checks will begin to be suppressed at the start time specified in 'updatesSuppressedStartTime', for the duration specified here, in minutes. This duration does not take into account daylight savings time.
-  hours: TYPE_INT32
-  minutes: TYPE_INT32
-  seconds: TYPE_INT32
-  nanos: TYPE_INT32
 
 chrome.users.UrlBlocking: URL blocking.
   urlBlocklist: TYPE_LIST
