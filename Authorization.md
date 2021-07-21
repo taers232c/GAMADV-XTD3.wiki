@@ -5,6 +5,7 @@
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Definitions](#definitions)
 - [Manage Projects](#manage-projects)
+  - [Create a new GCP project folder](#create-a-new-gcp-project-folder)
   - [Create a new project for GAM authorization](#create-a-new-project-for-gam-authorization)
   - [Use an existing project for GAM authorization](#use-an-existing-project-for-gam-authorization)
   - [Update an existing project for GAM authorization](#update-an-existing-project-for-gam-authorization)
@@ -91,9 +92,9 @@ gam oauth update
 ```
 
 ## API documentation
-* https://cloud.google.com/resource-manager/reference/rest/v1/projects/create
-* https://cloud.google.com/resource-manager/reference/rest/v1/projects/list
-* https://cloud.google.com/resource-manager/reference/rest/v1/projects/getIamPolicy
+* https://cloud.google.com/resource-manager/reference/rest/v3/projects/create
+* https://cloud.google.com/resource-manager/reference/rest/v3/projects/list
+* https://cloud.google.com/resource-manager/reference/rest/v3/projects/getIamPolicy
 * https://developers.google.com/identity/protocols/googlescopes
 * https://cloud.google.com/iam/docs/understanding-service-accounts
 * https://developers.google.com/admin-sdk/directory/v1/guides/delegation
@@ -123,7 +124,14 @@ You must enter a full address, i.e., user@domain.com; you will be required to en
 For `print|show projects`, you can eliminate the password requirement by enabling the following scope in `gam update serviceaccount`;
 GAM will then user Service Account access to display projects.
 ```
-[*]  8)  Cloud Resource Manager API v1
+[*]  8)  Cloud Resource Manager API v3
+```
+
+## Create a new GCP project folder
+This folder can be used in a subsequent `gam create project parent <String>` command.
+```
+gam create gcpfolder <String>
+gam create gcpfolder [admin <EmailAddress] folder <String>
 ```
 
 ## Create a new project for GAM authorization
