@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.06.08
+
+Fixed bug in `gam update project` that caused a trap.
+
 ### 6.06.07
 
 Defined `<ProjectIDEntity>` to allow selection of project IDs from a flat or CSV file in addition
