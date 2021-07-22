@@ -105,6 +105,10 @@ gam oauth update
 <APIScopeURLList> ::= "<APIScopeURL>(,<APIScopeURL>)*"
 <ProjectID> ::= <String>
         Must match this Python Regular Expression: [a-z][a-z0-9-]{4,28}[a-z0-9]
+<ProjectIDList> ::= "<ProjectID>(,<ProjectID>)*"
+<ProjectIDEntity> ::=
+        current | gam | <ProjectID> | (filter <String>) |
+        (select <ProjectIDList> | <FileSelector> | <CSVFileSelector>)
 <ProjectName> ::= <String>
         Must match this Python Regular Expression: [a-zA-Z0-9 '"!-]{4,30}
 <ServiceAccountName> ::= <String>
@@ -204,7 +208,7 @@ gam use project [admin <EmailAddress>] [project <ProjectID>]
 ## Update an existing project for GAM authorization
 This command is used when GAM has added new capabilities that require additional APIs to be added to your project.
 ```
-gam update project [[admin] <EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
+gam update project [[admin] <EmailAddress>] [<ProjectIDEntity>]
 ```
 * `<EmailAddress>` - A Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
 
@@ -216,7 +220,7 @@ Use these options to select projects.
 
 ## Delete an existing project for GAM authorization
 ```
-gam delete project [[admin] <EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
+gam delete project [[admin] <EmailAddress>] [<ProjectIDEntity>]
 ```
 * `<EmailAddress>` - A Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
 
@@ -229,7 +233,7 @@ Use these options to select projects.
 ## Display projects
 Display Google API projects as an indented list of keys and values.
 ```
-gam show projects [[admin] <EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
+gam show projects [[admin] <EmailAddress>] [all|<ProjectIDEntity>]
         [states all|active|deleterequested] [showiampolicies 0|1|3]
 ```
 * `<EmailAddress>` - A Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
@@ -246,7 +250,7 @@ Use the `showiampolicies 0|1|3` option to display IAM policy information for the
 
 Display Google API projects as columns of fields.
 ```
-gam print projects [[admin] <EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)] [todrive <ToDriveAttribute>*]
+gam print projects [[admin] <EmailAddress>] [all|<ProjectIDEntity>] [todrive <ToDriveAttribute>*]
         [states all|active|deleterequested] [showiampolicies 0|1|3 [onememberperrow]]
         [delimiter <Character>]] [[formatjson [quotechar <Character>]]
 ```
@@ -393,7 +397,7 @@ file or define a new section in `gam.cfg` that refrences a different `oauth2serv
 * `<ServiceAccountDisplayName>` - `<ServiceAccountName>`
 * `<ServiceAccountDescription>` - `<ServiceAccountDisplayName>`
 ```
-gam create|add svcacct [[admin] <EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
+gam create|add svcacct [[admin] <EmailAddress>] [<ProjectIDEntity>]
         [saname <ServiceAccountName>] [sadisplayname <ServiceAccountDisplayName>]
         [sadescription <ServiceAccountDescription>]
 ```
@@ -415,7 +419,7 @@ After adding an additional service account, you can select specific access APIs 
 
 ## Delete Service Accounts from projects
 ```
-gam delete svcacct [[admin] <EmailAddress>] [current|gam|<ProjectID>|(filter <String>)]
+gam delete svcacct [[admin] <EmailAddress>] [<ProjectIDEntity>]
         (saemail <ServiceAccountEmail>)|(saname <ServiceAccountName>)|(sauniqueid <ServiceAccountUniqueID>)
 ```
 * `<EmailAddress>` - Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
@@ -429,12 +433,12 @@ Use these options to select projects.
 ## Display Service Accounts for projects
 Display Service Accounts as an indented list of keys and values.
 ```
-gam show svcaccts [[admin] <EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
+gam show svcaccts [[admin] <EmailAddress>] [all|<ProjectIDEntity>]
         [showsakeys all|system|user]
 ```
 Display Service Accounts as columns of fields.
 ```
-gam print svcaccts [[admin] <EmailAddress>] [all|current|gam|<ProjectID>|(filter <String>)]
+gam print svcaccts [[admin] <EmailAddress>] [all|<ProjectIDEntity>]
         [showsakeys all|system|user]
         [todrive <ToDriveAttribute>*] [formatjson [quotechar <Character>]]
 ```
