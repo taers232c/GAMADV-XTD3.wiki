@@ -9,7 +9,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.06.07
 
-Defined `<ProjectIDEntity>` to allow selection of project IDs from a flot or CSV file in addition
+Defined `<ProjectIDEntity>` to allow selection of project IDs from a flat or CSV file in addition
 to the current options.
 ```
 <ProjectIDList> ::= "<ProjectID>(,<ProjectID>)*"
