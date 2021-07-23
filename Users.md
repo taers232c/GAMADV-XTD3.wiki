@@ -423,7 +423,7 @@ If `ignorenullpassword` and a null password are entered, the user will be assign
 
 See [Password Notification](#password-notification)
 ```
-gam create user user@domain.com firtsname "First" lastname "Last" password "newpassword" notify user@home.com
+gam create user user@domain.com firstname "First" lastname "Last" password "newpassword" notify user@home.com
 ```
 
 ### Create users in bulk with password notifications to user and help desk
