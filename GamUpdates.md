@@ -7,7 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
-## 6.06.09
+### 6.06.10
+
+Code cleanup for internal routines cleanJSON, flattenJSON, showJSON.
+
+### 6.06.09
 
 Fixed more issues caused by update to Cloud Resource Manager API v3.
 
