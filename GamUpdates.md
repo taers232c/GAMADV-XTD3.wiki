@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.06.11
+
+Following Jay's lead, improved error messages when invalid client_secrets.json, oauth2service.json
+and oauth2.txt files are encountered.
+
 ### 6.06.10
 
 Code cleanup for internal routines cleanJSON, flattenJSON, showJSON.
