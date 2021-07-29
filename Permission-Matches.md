@@ -103,6 +103,10 @@ Process all files owned by someout outside of your domain
 ```
 pm type user role owner notdomain mydomain.com em
 ```
+Process all files shared to users outside of your domains
+```
+pm type user notrole owner notdomainlist mydomain1.com,mydomain2.com em
+```
 Process all files with write access for group@domain.com or user@domain.com:
 ```
 pm role writer type group emailaddress group@domain.com em
