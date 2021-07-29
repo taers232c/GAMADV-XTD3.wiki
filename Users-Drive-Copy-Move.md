@@ -50,8 +50,8 @@ gam <UserTypeEntity> copy drivefile <DriveFileEntity>
         <DriveFileCopyAttribute>* [mergewithparent [<Boolean>]] [recursive [depth <Number>]]
         [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
         [duplicatefolders merge|duplicatename|uniquename|skip]
-        [copytopfileparents none|all] [copytopfolderparents none|all]
-        [copysubfileparents nonpath|none|all] [copysubfolderparents nonpath|none|all]
+        [copytopfileparents none] [copytopfolderparents none]
+        [copysubfileparents none] [copysubfolderparents none]
         [copyfilepermissions [<Boolean>]]
         [copytopfolderpermissions [<Boolean>]] [copysubfolderpermissions [<Boolean>]]
 ```
@@ -123,18 +123,18 @@ When copying folders, these options control the action Gam takes when a target f
 ### Multiple parents
 Generally, files and folders have one parent folder; these options control the action Gam takes when a source file/folder has multiple parents.
 
+No existing parents are copied for source top/sub files/folders.
+
+The following options will generate an error.
+
 These options control the action Gam takes when a source top file/folder has multiple parents.
-* `copytopfileparents none` - Copy none of the existing parents; this is the default action for top files.
 * `copytopfileparents all` - Copy all of the existing parents.
-* `copytopfolderparents none` - Copy none of the existing parents; this is the default action for top folders.
 * `copytopfolderparents all` - Copy all of the existing parents.
 
 These options control the action Gam takes when a source sub file/folder has multiple parents.
 * `copysubfileparents nonpath` - Copy all of the existing parents except the parent on the path from the top folder; this is the default action.
-* `copysubfileparents none` - Copy none of the existing parents.
 * `copysubfileparents all` - Copy all of the existing parents.
 * `copysubfolderparents nonpath` - Copy all of the existing parents except the parent on the path from the top folder; this is the default action.
-* `copysubfolderparents none` - Copy none of the existing parents.
 * `copysubfolderparents all` - Copy all of the existing parents.
 
 ### Permissions
