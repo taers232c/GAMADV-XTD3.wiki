@@ -9,11 +9,9 @@
 
 ## Definitions
 ```
-<Time> ::=
-        <Year>-<Month>-<Day>(<Space>|T)<Hour>:<Minute>:<Second>[.<MilliSeconds>](Z|(+|-(<Hour>:<Minute>))) |
-        (+|-)<Number>(m|h|d|w|y) |
-        never|
-        now|today
+<DomainName> ::= <String>(.<String>)+
+<DomainNameList> ::= "<DomainName>(,<DomainName>)*"
+
 <DriveFileACLRole> ::=
         commenter|
         contentmanager|fileorganizer|
@@ -22,12 +20,18 @@
         reader|viewer
 <DriveFileACLType> ::= anyone|domain|group|user
 
+<Time> ::=
+        <Year>-<Month>-<Day>(<Space>|T)<Hour>:<Minute>:<Second>[.<MilliSeconds>](Z|(+|-(<Hour>:<Minute>))) |
+        (+|-)<Number>(m|h|d|w|y) |
+        never|
+        now|today
+
 <PermissionMatch> ::=
         pm|permissionmatch [not]
-            [type <DriveFileACLType>] [role <DriveFileACLRole>]
+            [type <DriveFileACLType>] [role|notrole <DriveFileACLRole>]
             [allowfilediscovery|withlink <Boolean>]
-            [emailaddress <RegularExpression>] [domain|notdomain <RegularExpression>]
-            [name|displayname <RegularExpression>]
+            [emailaddress <RegularExpression>] [name|displayname <String>]
+            [domain|notdomain <RegularExpression>] [domainlist|notdomainlist <DomainNameList>]
             [expirationstart <Time>] [expirationend <Time>]
             [deleted <Boolean>]
         em|endmatch
@@ -65,11 +69,14 @@ In the `print/show drivefileacls` and `create/delete permissions` commands you c
 * `not` - Negate the match.
 * `type <DriveFileACLType>` - The type of the grantee.
 * `role <DriveFileACLRole>` - The role granted by this permission.
+* `notrole <DriveFileACLRole>` - The role granted by this permission.
 * `allowfilediscovery|withlink <Boolean>` - Whether a link is required or whether the file can be discovered through search.
 * `emailaddress <RegularExpression>` - For types user and group, the required email address.
+* `name|displayname <RegularExpression>` - For types domain, user and group, the displayable name.
 * `domain <RegularExpression>` - For type domain, the required domain name. For types user and group, the required domain name in the email address.
 * `notdomain <RegularExpression>` - For type domain, any domain name that doesn't match. For types user and group, any domain name that doesn't match in the email address.
-* `name|displayname <RegularExpression>` - For types domain, user and group, the displayable name.
+* `domainlist <DomainNameList>` - For type domain, the required domain name. For types user and group, the required domain name in the email address.
+* `notdomainlist <DomainNameList>` - For type domain, any domain name that doesn't match. For types user and group, any domain name that doesn't match in the email address.
 * `expirationstart <Time>` - For types user and group, will the permission expire on or after <Time>.
 * `expirationend <Time>` - For types user and group, will the permission expire before or on <Time>.
 * `deleted <Boolean>` - For types user and groups, has the user or group been deleted.
