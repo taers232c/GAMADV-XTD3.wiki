@@ -71,7 +71,7 @@ gam csv <FileName>|-|(gsheet <UserGoogleSheet>) [charset <Charset>]
 
 gam loop <FileName>|-|(gsheet <UserGoogleSheet>) [charset <Charset>]
         [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
-        (matchfield|skipfield <FieldName> <RegularExpression>)*
+        (matchfield|skipfield <FieldName> <RegularExpression>)* [showcmds [<Boolean>]]
         gam <GAMArgumentList>
 ```
 * `gam csv` - Use parallel processing
