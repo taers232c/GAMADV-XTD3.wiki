@@ -54,10 +54,10 @@ admin_email
         Google Admin email address
         Default: Blank, address from OAUTH2.TXT will be used
         Environment variable: GA_ADMIN_EMAIL
-api_calls_rate_check = false
+api_calls_rate_check
         Should rate of Google API calls per 60 seconds be checked
         Default: False
-api_calls_rate_limit = 1000
+api_calls_rate_limit
         Limit on number of Google API calls per 60 seconds
         Default: 1000
         Range: 100 - Unlimited
@@ -104,6 +104,17 @@ client_secrets_json
         Path to client_secrets.json
         Default: GamConfigDir/client_secrets.json
         Environment variable: CLIENTSECRETS
+cmdlog
+        Path to GAM Log file
+        Default: ''
+cmdlog_max_backups
+        Maximum number of backup log files
+        Default: 5
+        Range: 1 - 10
+cmdlog_max_kilo_bytes
+        Maximum kilobytes per log file
+        Default: 1000
+        Range: 100 - 10000
 config_dir
         GAM config directory containing client_secrets.json, oauth2.txt, oauth2service.json
         and extra_args.txt
@@ -430,6 +441,9 @@ Section: DEFAULT
   cache_dir = /Users/admin/.gam/gamcache
   cache_discovery_only = true
   charset = utf-8
+  cmdlog = ''
+  cmdlog_max_backups = 5
+  cmdlog_max_kilo_bytes = 1000
   classroom_max_results = 0
   client_secrets_json = client_secrets.json ; /Users/admin/.gam/client_secrets.json
   config_dir = /Users/admin/.gam
@@ -590,6 +604,9 @@ cacerts_pem = ''
 cache_dir = /Users/admin/.gam/gamcache
 cache_discovery_only = true
 charset = utf-8
+cmdlog = ''
+cmdlog_max_backups = 5
+cmdlog_max_kilo_bytes = 1000
 classroom_max_results = 0
 client_secrets_json = client_secrets.json
 config_dir = /Users/admin/.gam

@@ -90,6 +90,9 @@ Section: DEFAULT
   cache_dir = /Users/admin/GAMConfig/gamcache
   cache_discovery_only = true
   charset = utf-8
+  cmdlog = ''
+  cmdlog_max_backups = 5
+  cmdlog_max_kilo_bytes = 1000
   classroom_max_results = 0
   client_secrets_json = client_secrets.json ; /Users/admin/GAMConfig/client_secrets.json
   config_dir = /Users/admin/GAMConfig
@@ -254,7 +257,7 @@ You will be given instructions on how to get the authorization on another comput
 admin@server:/Users/admin/bin/gamadv-xtd3$ rm -f /Users/admin/GAMConfig/oauth2.txt
 admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam version
 WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/GAMConfig/oauth2.txt, Not Found
-GAMADV-XTD3 6.06.11 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAMADV-XTD3 6.07.00 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.9.6 64-bit final
 google-api-python-client 2.10.0
@@ -438,6 +441,9 @@ Section: DEFAULT
   cache_dir = /Users/admin/GAMConfig/gamcache
   cache_discovery_only = true
   charset = utf-8
+  cmdlog = ''
+  cmdlog_max_backups = 5
+  cmdlog_max_kilo_bytes = 1000
   classroom_max_results = 0
   client_secrets_json = client_secrets.json ; /Users/admin/GAMConfig/client_secrets.json
   config_dir = /Users/admin/GAMConfig
@@ -606,6 +612,9 @@ Section: DEFAULT
   cache_dir = C:\GAMConfig\gamcache
   cache_discovery_only = true
   charset = utf-8
+  cmdlog = ''
+  cmdlog_max_backups = 5
+  cmdlog_max_kilo_bytes = 1000
   classroom_max_results = 0
   client_secrets_json = client_secrets.json ; C:\GAMConfig\client_secrets.json
   config_dir = C:\GAMConfig
@@ -805,7 +814,7 @@ back to your Command Prompt/PowerShell window.
 C:\GAMADV-XTD3>del C:\GAMConfig\oauth2.txt
 C:\GAMADV-XTD3>gam version
 WARNING: Config File: C:\GAMConfig\gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: C:\GAMConfig\oauth2.txt, Not Found
-GAMADV-XTD3 6.06.11 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAMADV-XTD3 6.07.00 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.9.6 64-bit final
 google-api-python-client 2.10.0
@@ -988,6 +997,9 @@ Section: DEFAULT
   cache_dir = C:\GAMConfig\gamcache
   cache_discovery_only = true
   charset = utf-8
+  cmdlog = ''
+  cmdlog_max_backups = 5
+  cmdlog_max_kilo_bytes = 1000
   classroom_max_results = 0
   client_secrets_json = client_secrets.json ; C:\GAMConfig\client_secrets.json
   config_dir = C:\GAMConfig
