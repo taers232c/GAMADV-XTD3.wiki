@@ -79,6 +79,9 @@ Section: DEFAULT
   cache_dir = /Users/admin/GAMConfig/gamcache
   cache_discovery_only = true
   charset = utf-8
+  cmdlog = ''
+  cmdlog_max_backups = 5
+  cmdlog_max_kilo_bytes = 1000
   classroom_max_results = 0
   client_secrets_json = client_secrets.json ; /Users/admin/GAMConfig/client_secrets.json
   config_dir = /Users/admin/GAMConfig
@@ -146,6 +149,7 @@ Section: DEFAULT
   todrive_timeformat = ''
   todrive_timestamp = false
   todrive_timezone = ''
+  todrive_upload_nodata = true
   todrive_user = ''
   user_max_results = 500
   user_service_account_access_only = false
@@ -417,6 +421,9 @@ Section: DEFAULT
   cache_dir = /Users/admin/GAMConfig/gamcache
   cache_discovery_only = true
   charset = utf-8
+  cmdlog = ''
+  cmdlog_max_backups = 5
+  cmdlog_max_kilo_bytes = 1000
   classroom_max_results = 0
   client_secrets_json = client_secrets.json ; /Users/admin/GAMConfig/client_secrets.json
   config_dir = /Users/admin/GAMConfig
@@ -484,6 +491,7 @@ Section: DEFAULT
   todrive_timeformat = ''
   todrive_timestamp = false
   todrive_timezone = ''
+  todrive_upload_nodata = true
   todrive_user = ''
   user_max_results = 500
   user_service_account_access_only = false
@@ -557,6 +565,9 @@ Section: DEFAULT
   cache_dir = C:\GAMConfig\gamcache
   cache_discovery_only = true
   charset = utf-8
+  cmdlog = ''
+  cmdlog_max_backups = 5
+  cmdlog_max_kilo_bytes = 1000
   classroom_max_results = 0
   client_secrets_json = client_secrets.json ; C:\GAMConfig\client_secrets.json
   config_dir = C:\GAMConfig
@@ -624,6 +635,7 @@ Section: DEFAULT
   todrive_timeformat = ''
   todrive_timestamp = false
   todrive_timezone = ''
+  todrive_upload_nodata = true
   todrive_user = ''
   user_max_results = 500
   user_service_account_access_only = false
@@ -907,6 +919,9 @@ Section: DEFAULT
   cache_dir = C:\GAMConfig\gamcache
   cache_discovery_only = true
   charset = utf-8
+  cmdlog = ''
+  cmdlog_max_backups = 5
+  cmdlog_max_kilo_bytes = 1000
   classroom_max_results = 0
   client_secrets_json = client_secrets.json ; C:\GAMConfig\client_secrets.json
   config_dir = C:\GAMConfig
@@ -974,6 +989,7 @@ Section: DEFAULT
   todrive_timeformat = ''
   todrive_timestamp = false
   todrive_timezone = ''
+  todrive_upload_nodata = true
   todrive_user = ''
   user_max_results = 500
   user_service_account_access_only = false
