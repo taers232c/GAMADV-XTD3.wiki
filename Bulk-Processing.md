@@ -28,7 +28,7 @@ gam tbatch <FileName>|-|(gdoc <UserGoogleDoc>) [charset <Charset>] [showcmds [<B
 * `<FileName>` - A flat file containing Gam commands
 * `-` - Gam commands coming from stdin
 * `gdoc <UserGoogleDoc>` - A Google Doc containing Gam commands
-* `showcmds` - Write `timestamp, process number, command` to stderr when each command starts; write `timestamp, process number, complete` to stderr when command completes
+* `showcmds` - Write `timestamp,command number/number of commands,command` to stderr when each command starts; write `timestamp, command number/numberof commands,complete` to stderr when command completes
 
 Batch files can contain the following types of lines:
 * Blank lines - Ignored
@@ -83,7 +83,7 @@ gam loop <FileName>|-|(gsheet <UserGoogleSheet>) [charset <Charset>]
 * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
 * `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings.
 * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
-* `showcmds` - Write `timestamp, process number, command` to stderr when each command starts; write `timestamp, process number, complete` to stderr when command completes
+* `showcmds` - Write `timestamp,command number/number of commands,command` to stderr when each command starts; write `timestamp, command number/numberof commands,complete` to stderr when command completes
 
 You can make substitutions in `<GAMArgumentList>` with values from the CSV file.
 - Reference the field xxx with `~xxx` if the argument contains no other text
