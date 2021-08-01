@@ -34,7 +34,7 @@ The log file being written to is always gam.log. When this log file is filled, i
 Commands are logged at completion with a timestamp, return code and the command line
 ```
 2021-08-01T08:40:30.777-07:00,0,/Users/admin/bin/gamadv-xtd3/gam info domain
-```.
+```
 
 Commands that generate sub-commands, `gam batch|tbatch|csv|loop`, log the initial command with a return code of `*`,
 the sub-command lines and the initial command with a numeric return code.
@@ -49,6 +49,7 @@ $ more /Library/Application\ Support/GAM/RDS.org/GamCommandLog.txt
 2021-08-01T10:39:54.202-07:00,0,gam info user testuser4@domain.com fields name quick
 2021-08-01T10:39:54.289-07:00,0,gam info user testuser1@domain.com fields name quick
 2021-08-01T10:39:54.440-07:00,0,/Users/admin/Documents/GoogleApps/GAM3/gam.py redirect stdout usernames.csv multiprocess redirect stderr stdout csv users.csv showcmds false gam info user ~primaryEmail fields name quick```
+```
 
 ## Command Progress
 Added the following keyword to `gam.cfg` to display sub-commands to stderr when executing `gam batch|tbatch|csv|loop`.
