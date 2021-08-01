@@ -321,6 +321,12 @@ quick_info_user
 section
         Default section of gam.cfg.
         Default: DEFAULT
+show_api_calls_retry_data
+        Enable/disable display of Google API calls retry data and end of processing
+        Default: False
+show_commands
+        Enable/disable display of commands to stderr when executing `gam batch|tbatch|csv|loop`.
+        Default: False
 show_convert_cr_nl
         Convert carriage returns (CR) to '\r' and newlines (NL) to '\n' embedded
         in data fields when showing data
@@ -491,6 +497,7 @@ Section: DEFAULT
   quick_info_user = False
   section =
   show_api_calls_retry_data = false
+  show_commands = false
   show_convert_cr_nl = false
   show_counts_min = 1
   show_gettings = true
@@ -654,6 +661,7 @@ oauth2service_json = oauth2service.json
 quick_info_user = False
 section =
 show_api_calls_retry_data = false
+show_commands = false
 show_convert_cr_nl = false
 show_counts_min = 1
 show_gettings = true

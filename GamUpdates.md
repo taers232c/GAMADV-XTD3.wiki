@@ -9,7 +9,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.07.00
 
-Added to following keywords to `gam.cfg` to support logging of GAM commands.
+Added the following keywords to `gam.cfg` to provide logging of GAM commands.
 ```
 cmdlog
         Path to GAM Log file
@@ -23,6 +23,16 @@ cmdlog_max_kilo_bytes
         Default: 1000
         Range: 100 - 10000
 ```
+See: https://github.com/taers232c/GAMADV-XTD3/wiki/Command-Logging-Progress#command-logging
+
+Added the following keyword to `gam.cfg` to display commands to stderr when executing `gam batch|tbatch|csv|loop`.
+```
+show_commands
+	Display commands to stderr when executing `gam batch|tbatch|csv|loop`.
+	Default: False
+```
+See: https://github.com/taers232c/GAMADV-XTD3/wiki/Command-Logging-Progress#command-progress
+
 
 ### 6.06.15
 

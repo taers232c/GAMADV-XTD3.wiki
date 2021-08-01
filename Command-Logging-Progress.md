@@ -31,7 +31,7 @@ When the log file is nearly `cmdlog_max_kilo_bytes` in length, it is closed and 
 The system will save old log files by appending `.N`, to the filename. For example, with a `cmdlog_max_backups` of 5 and a base log file name of gam.log, you would get gam.log, gam.log.1, gam.log.2, up to gam.log.5.
 The log file being written to is always gam.log. When this log file is filled, it is closed and renamed to gam.log.1, and if files gam.log.1, gam.log.2, etc. exist, then they are renamed to gam.log.2, gam.log.3 etc. respectively.
 
-Commands are logged at completion with a timestamp, return code and the comand line
+Commands are logged at completion with a timestamp, return code and the command line
 ```
 2021-08-01T08:40:30.777-07:00,0,/Users/admin/bin/gamadv-xtd3/gam info domain
 ```.
@@ -51,7 +51,7 @@ $ more /Library/Application\ Support/GAM/RDS.org/GamCommandLog.txt
 2021-08-01T10:39:54.440-07:00,0,/Users/admin/Documents/GoogleApps/GAM3/gam.py redirect stdout usernames.csv multiprocess redirect stderr stdout csv users.csv showcmds false gam info user ~primaryEmail fields name quick```
 
 ## Command Progress
-Added the following keyword to `gam.cfg` to display commands to stderr when executing `gam batch|tbatch|csv|loop`.
+Added the following keyword to `gam.cfg` to display sub-commands to stderr when executing `gam batch|tbatch|csv|loop`.
 The commands are displayed when initiated/completed so you can monitor GAM's progress.
 ```
 show_commands
@@ -59,6 +59,10 @@ show_commands
 	Default: False
 ```
 This value will be used when not overridden by the `showcmds [<Boolean>]` command line option; see [Bulk Processing](Bulk-Processing).
+
+Sub-commands are displayed at initiation with a timestamp, index/total, 0 and the sub-command line.
+
+Sub-commands are displayed at completion with a timestamp, index/total, return code and the sub-command line.
 
 ```
 $ gam redirect stdout usernames.csv multiprocess redirect stderr stdout csv users.csv gam info user ~primaryEmail fields name quick

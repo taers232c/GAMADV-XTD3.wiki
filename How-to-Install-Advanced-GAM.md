@@ -124,6 +124,7 @@ Section: DEFAULT
   quick_info_user = False
   section = ''
   show_api_calls_retry_data = false
+  show_commands = false
   show_convert_cr_nl = false
   show_counts_min = 1
   show_gettings = true
@@ -466,6 +467,7 @@ Section: DEFAULT
   quick_info_user = False
   section = ''
   show_api_calls_retry_data = false
+  show_commands = false
   show_convert_cr_nl = false
   show_counts_min = 1
   show_gettings = true
@@ -610,6 +612,7 @@ Section: DEFAULT
   quick_info_user = False
   section = ''
   show_api_calls_retry_data = false
+  show_commands = false
   show_convert_cr_nl = false
   show_counts_min = 1
   show_gettings = true
@@ -964,6 +967,7 @@ Section: DEFAULT
   quick_info_user = False
   section = ''
   show_api_calls_retry_data = false
+  show_commands = false
   show_convert_cr_nl = false
   show_counts_min = 1
   show_gettings = true
