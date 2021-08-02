@@ -6,6 +6,9 @@
 - [Add users to an organizational unit](#add-users-to-an-organizational-unit)
 - [Synchronize users with an organizational unit](#synchronize-users-with-an-organizational-unit)
 - [Add ChromeOS devices to an organizational unit](#add-chromeos-devices-to-an-organizational-unit)
+  - [Example: Move CrOS devices from one OU to another](#example-move-cros-devices-from-one-ou-to-another)
+  - [Example: Add ChromeOS devices to a single OU](#example-add-chromeos-devices-to-a-single-ou)
+  - [Example: Add ChromeOS devices to multiple OUs](#example-add-chromeos-devices-to-multiple-ous)
 - [Synchronize ChromeOS devices with an organizational unit](#synchronize-chromeos-devices-with-an-organizational-unit)
 - [Display organizational units](#display-organizational-units)
 - [Print organizational units](#print-organizational-units)
@@ -33,6 +36,10 @@
 <OrgUnitFieldNameList> ::= "<OrgUnitFieldName>(,<OrgUnitFieldName>)*"
 ```
 For `<OrgUnitEntity>`, see: [Collections of Items](Collections-of-Items)
+
+For `<UserTypeEntity>`, see: [Collections of Users](Collections-Of-Users)
+
+For `<CrOSTypeEntity>`, see: [Collections of ChromeOS Devices](Collections-of-ChromeOS-Devices)
 
 ## Special quoting
 You specify a single organizational unit with `org <OrgUnitPath>` and a list of organizationsl units with `orgs <OrgUnitList>`.
@@ -111,6 +118,24 @@ The `batch_size` value from gam.cfg controls the number of deviceIds handled in 
 In the new method, Google doesn't seem to do any error checking of the CrOS deviceIds, there is no error message
 given if invalid CrOS deviceIds are specified.
 
+### Example: Move CrOS devices from one OU to another
+```
+gam update ou /Students/2022 add cros_ou /Students/2021 quickcrosmove
+```
+
+### Example: Add ChromeOS devices to a single OU
+Suppose you have a CSV file cros.csv with a single column: deviceId
+```
+gam update ou /Students/2022 add cros_csvfile cros.csv:deviceId quickcrosmove
+```
+
+### Example: Add ChromeOS devices to multiple OUs
+Suppose you have a CSV file cros.csv with a two columns: deviceId,OU
+All OUs will be updated with their associated devices.
+```
+gam update ou csvkmd cros.csv keyfield OU datafield deviceId add csvdata deviceId
+```
+
 ## Synchronize ChromeOS devices with an organizational unit
 When adding ChromeOS devices to an OU, Gam uses a batch method to speed up processing. 
 
@@ -121,7 +146,7 @@ gam update org|ou <OrgUnitItem> sync <CrOSTypeEntity> [removetoou <OrgUnitItem>]
 gam update orgs|ous <OrgUnitEntity> sync <CrOSTypeEntity> [removetoou <OrgUnitItem>]
         [quickcrosmove [<Boolean>]]
 ```
-* CrOS devices in the `OU` but not in `<CrOSTypeEntity>` will be moved to `OU` / or the `OU` specified in removetoou <OrgUnitItem>
+* Cros devices in the `OU` but not in `<CrOSTypeEntity>` will be moved to `OU` / or the `OU` specified in removetoou <OrgUnitItem>
 * CrOS devices in `<CrOSTypeEntity>` but not in the `OU` are moved to the `OU`
 * CrOS devices in the `OU` and in `<CrOSTypeEntity>` are unaffected
 
@@ -135,11 +160,6 @@ The `batch_size` value from gam.cfg controls the number of deviceIds handled in 
 
 In the new method, Google doesn't seem to do any error checking of the CrOS deviceIds, there is no error message
 given if invalid CrOS deviceIds are specified.
-
-### Example: Move CrOS devices from one OU to another:
-```
-gam update ou /Students/2018 add cros_ou /Students/2017 quickcrosmove
-```
 
 ## Display organizational units
 These commands display information as an indented list of keys and values.

@@ -8,6 +8,9 @@
   - [Manage ChromeOS devices](#manage-chromeos-devices)
     - [Example: Move CrOS devices from one OU to another](#example-move-cros-devices-from-one-ou-to-another)
     - [Example: Add a new note to existing notes](#example-add-a-new-note-to-existing-notes)
+  - [Add ChromeOS devices to an organizational unit](#add-chromeos-devices-to-an-organizational-unit)
+    - [Example: Add ChromeOS devices to a single OU](#example-add-chromeos-devices-to-a-single-ou)
+    - [Example: Add ChromeOS devices to multiple OUs](#example-add-chromeos-devices-to-multiple-ous)
   - [Action ChromeOS devices](#action-chromeos-devices)
   - [Send remote commands to ChromeOS devices](#send-remote-commands-to-chromeos-devices)
   - [Display information about ChromeOS devices](#display-information-about-chromeos-devices)
@@ -117,6 +120,12 @@
         take_a_screenshot
 ```
 
+For `<OrgUnitEntity>`, see: [Collections of Items](Collections-of-Items)
+
+For `<UserTypeEntity>`, see: [Collections of Users](Collections-Of-Users)
+
+For `<CrOSTypeEntity>`, see: [Collections of ChromeOS Devices](Collections-of-ChromeOS-Devices)
+
 ## Manage ChromeOS devices
 
 ```
@@ -145,7 +154,7 @@ given if invalid CrOS deviceIds are specified.
 ### Example: Move CrOS devices from one OU to another
 
 ```
-gam cros_ou /Students/2017 update ou /Students/2018 quickcrosmove
+gam cros_ou /Students/2021 update ou /Students/2022 quickcrosmove
 ```
 
 ### Example: Add a new note to existing notes
@@ -158,6 +167,40 @@ this command will add a new line of notes to the front of the existing notes:
 
 ```
 gam csv UpdateCrOS.csv gam update cros ~deviceId updatenotes "~~notes~~\n#notes#"
+```
+
+## Add ChromeOS devices to an organizational unit
+When adding ChromeOS devices to an OU, Gam uses a batch method to speed up processing. 
+
+For `<CrOSTypeEntity>`, see: [Collections of ChromeOS Devices](Collections-of-ChromeOS-Devices)
+```
+gam update org|ou <OrgUnitPath> add|move <CrOSTypeEntity>
+        [quickcrosmove [<Boolean>]]
+gam update orgs|ous <OrgUnitEntity> add|move <CrOSTypeEntity>
+        [quickcrosmove [<Boolean>]]
+```
+Google has introduced a new, faster batch method for moving CrOS devices to a new OU. The `quickcrosmove` option controls which method Gam uses.
+* `quickcrosmove not specified` - use previous batch method
+* `quickcrosmove False` - use previous batch method
+* `quickcrosmove True` - use new batch method
+* `quickcrosmove` - use new batch method
+
+The `batch_size` value from gam.cfg controls the number of deviceIds handled in each batch by either method.
+
+In the new method, Google doesn't seem to do any error checking of the CrOS deviceIds, there is no error message
+given if invalid CrOS deviceIds are specified.
+
+### Example: Add ChromeOS devices to a single OU
+Suppose you have a CSV file cros.csv with a single column: deviceId
+```
+gam update ou /Students/2022 add cros_csvfile cros.csv:deviceId quickcrosmove
+```
+
+### Example: Add ChromeOS devices to multiple OUs
+Suppose you have a CSV file cros.csv with a two columns: deviceId,OU
+All OUs will be updated with their associated devices.
+```
+gam update ou csvkmd cros.csv keyfield OU datafield deviceId add csvdata deviceId
 ```
 
 ## Action ChromeOS devices
