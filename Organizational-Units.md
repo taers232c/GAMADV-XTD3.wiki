@@ -131,6 +131,7 @@ gam update ou /Students/2022 add cros_csvfile cros.csv:deviceId quickcrosmove
 
 ### Example: Add ChromeOS devices to multiple OUs
 Suppose you have a CSV file cros.csv with a two columns: deviceId,OU
+
 All OUs will be updated with their associated devices.
 ```
 gam update ou csvkmd cros.csv keyfield OU datafield deviceId add csvdata deviceId
