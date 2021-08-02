@@ -7,11 +7,13 @@
 ## Introduction
 Starting with version 6.07.00, GAM can log its commands to a file.
 
+Display of `gam batch|tbatch|csv|loop` progress messages has been improved.
+
 ## Command Logging
 The following keywords in `gam.cfg` control logging of GAM commands.
 ```
 cmdlog
-        Path to GAM Log file
+        Path to GAM Log file; there is no logging if cmdlog is empty
         Default: ''
 cmdlog_max_backups
         Maximum number of backup log files
@@ -33,22 +35,23 @@ The log file being written to is always gam.log. When this log file is filled, i
 
 Commands are logged at completion with a timestamp, return code and the command line
 ```
-2021-08-01T08:40:30.777-07:00,0,/Users/admin/bin/gamadv-xtd3/gam info domain
+2021-08-01T19:350:30.777-07:00,0,/Users/admin/bin/gamadv-xtd3/gam info domain
 ```
 
 Commands that generate sub-commands, `gam batch|tbatch|csv|loop`, log the initial command with a return code of `*`,
 the sub-command lines and the initial command with a numeric return code.
 ```
-$ gam redirect stdout usernames.csv multiprocess redirect stderr stdout csv users.csv  gam info user ~primaryEmail fields name quick
-2021-08-01T10:39:53.422-07:00,0/5,Using 5 processes...
-$ more /Library/Application\ Support/GAM/RDS.org/GamCommandLog.txt 
-2021-08-01T10:39:53.376-07:00,*,/Users/admin/nin/gamadv-xtd3/gam redirect stdout usernames.csv multiprocess redirect stderr stdout csv users.csv showcmds false gam info user ~primaryEmail fields name quick
-2021-08-01T10:39:54.073-07:00,0,gam info user testuser3@domain.com fields name quick
-2021-08-01T10:39:54.134-07:00,56,gam info user testuser2x@domain.com fields name quick
-2021-08-01T10:39:54.140-07:00,0,gam info user testuser5@domain.com fields name quick
-2021-08-01T10:39:54.202-07:00,0,gam info user testuser4@domain.com fields name quick
-2021-08-01T10:39:54.289-07:00,0,gam info user testuser1@domain.com fields name quick
-2021-08-01T10:39:54.440-07:00,0,/Users/admin/Documents/GoogleApps/GAM3/gam.py redirect stdout usernames.csv multiprocess redirect stderr stdout csv users.csv showcmds false gam info user ~primaryEmail fields name quick```
+$ gam redirect stdout usernames.csv multiprocess redirect stderr stdout csv users.csv gam info user "~primaryEmail" quick name
+2021-08-01T19:50:38.151-07:00,0/6,Using 6 processes...
+$ more ~/.gam/gam.log
+2021-08-01T19:50:38.120-07:00,*,/Users/admin/bin/gamadv-xtd3/gam redirect stdout usernames.csv multiprocess redirect stderr stdout csv users.csv showcmds false gam info user ~primaryEmail quick name
+2021-08-01T19:50:39.144-07:00,0,gam info user testuser2 quick name
+2021-08-01T19:50:39.358-07:00,0,gam info user testuser3 quick name
+2021-08-01T19:50:39.358-07:00,0,gam info user testuser1 quick name
+2021-08-01T19:50:39.401-07:00,0,gam info user testuser5 quick name
+2021-08-01T19:50:39.459-07:00,56,gam info user testuserx quick name
+2021-08-01T19:50:39.470-07:00,0,gam info user testuser4 quick name
+2021-08-01T19:50:39.483-07:00,0,/Users/admin/bin/gamadv-xtd3/gam redirect stdout usernames.csv multiprocess redirect stderr stdout csv users.csv showcmds false gam info user ~primaryEmail quick name
 ```
 
 ## Command Progress
@@ -61,23 +64,25 @@ show_commands
 ```
 This value will be used when not overridden by the `showcmds [<Boolean>]` command line option; see [Bulk Processing](Bulk-Processing).
 
-Sub-commands are displayed at initiation with a timestamp, index/total, 0 and the sub-command line.
+Sub-commands are displayed at initiation with a timestamp, index/total, Start, 0 and the sub-command line.
 
-Sub-commands are displayed at completion with a timestamp, index/total, return code and the sub-command line.
+Sub-commands are displayed at completion with a timestamp, index/total, End, return code and the sub-command line.
 
 ```
-$ gam redirect stdout usernames.csv multiprocess redirect stderr stdout csv users.csv gam info user ~primaryEmail fields name quick
-2021-08-01T10:35:25.784-07:00,0/5,Using 5 processes...
-2021-08-01T10:35:25.810-07:00,Start,1/5,0,gam info user testuser1@domain.com fields name quick
-2021-08-01T10:35:25.810-07:00,Start,4/5,0,gam info user testuser4@domain.com fields name quick
-2021-08-01T10:35:25.810-07:00,Start,3/5,0,gam info user testuser3@domain.com fields name quick
-2021-08-01T10:35:25.813-07:00,Start,2/5,0,gam info user testuser2x@domain.com fields name quick
-2021-08-01T10:35:25.813-07:00,Start,5/5,0,gam info user testuser5@domain.com fields name quick
-2021-08-01T10:35:26.452-07:00,End,1/5,0,gam info user testuser1@domain.com fields name quick
-2021-08-01T10:35:26.505-07:00,End,4/5,0,gam info user testuser4@domain.com fields name quick
-2021-08-01T10:35:26.549-07:00,End,2/5,56,gam info user testuser2x@domain.com fields name quick
-2021-08-01T10:35:26.578-07:00,End,3/5,0,gam info user testuser3@domain.com fields name quick
-2021-08-01T10:35:26.624-07:00,End,5/5,0,gam info user testuser5@domain.com fields name quick
-2021-08-01T10:35:26.790-07:00,0/5,Complete
+$ gam redirect stdout usernames.csv multiprocess redirect stderr stdout csv users.csv showcmds true gam info user "~primaryEmail" quick name
+2021-08-01T19:46:07.845-07:00,0/6,Using 6 processes...
+2021-08-01T19:46:07.846-07:00,1/6,Start,0,gam info user testuser1 quick name
+2021-08-01T19:46:07.846-07:00,2/6,Start,0,gam info user testuser2 quick name
+2021-08-01T19:46:07.846-07:00,3/6,Start,0,gam info user testuser3 quick name
+2021-08-01T19:46:07.846-07:00,4/6,Start,0,gam info user testuser4 quick name
+2021-08-01T19:46:07.846-07:00,5/6,Start,0,gam info user testuser5 quick name
+2021-08-01T19:46:07.846-07:00,6/6,Start,0,gam info user testuserx quick name
+2021-08-01T19:46:08.827-07:00,3/6,End,0,gam info user testuser3 quick name
+2021-08-01T19:46:08.983-07:00,2/6,End,0,gam info user testuser2 quick name
+2021-08-01T19:46:08.983-07:00,1/6,End,0,gam info user testuser1 quick name
+2021-08-01T19:46:09.049-07:00,6/6,End,56,gam info user testuserx quick name
+2021-08-01T19:46:09.059-07:00,5/6,End,0,gam info user testuser5 quick name
+2021-08-01T19:46:09.079-07:00,4/6,End,0,gam info user testuser4 quick name
+2021-08-01T19:46:09.083-07:00,0/6,Complete
 ```
 

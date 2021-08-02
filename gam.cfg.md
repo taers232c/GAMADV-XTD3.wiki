@@ -105,7 +105,7 @@ client_secrets_json
         Default: GamConfigDir/client_secrets.json
         Environment variable: CLIENTSECRETS
 cmdlog
-        Path to GAM Log file
+        Path to GAM Log file; there is no logging if cmdlog is empty
         Default: ''
 cmdlog_max_backups
         Maximum number of backup log files
