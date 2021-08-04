@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.07.01
+
+Updated `gam print|show admins` to allow specification of both `user <UserItem>`
+and `role <RoleItem>` and then avoid the undocumented API rule that disallowed both.
+
 ### 6.07.00
 
 Added the following keywords to `gam.cfg` to provide logging of GAM commands.
