@@ -10,7 +10,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 ### 6.07.01
 
 Updated `gam print|show admins` to allow specification of both `user <UserItem>`
-and `role <RoleItem>` and then avoid the undocumented API rule that disallowed both.
+and `role <RoleItem>` and then avoid the undocumented API rule that disallows both.
 
 ### 6.07.00
 

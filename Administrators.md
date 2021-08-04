@@ -75,4 +75,4 @@ options to limit the display:
 * `role <RoleItem>` - Display only administrators with this role
 
 In versions prior to 6.07.01, specification of both `user <UserItem>`
-and `role <RoleItem>` generated no output due to an undocumented API rule that disallowed both.
+and `role <RoleItem>` generated no output due to an undocumented API rule that disallows both.
