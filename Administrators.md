@@ -66,9 +66,17 @@ gam delete admin <RoleAssignmentId>
 ```
 ## Display administrators
 ```
-gam print admins [todrive <ToDriveAttribute>*] [user <UserItem>] [role <RoleItem>]
-gam show admins [user <UserItem>] [role <RoleItem>]
+gam print admins [todrive <ToDriveAttribute>*] [(user <UserItem>)|(role <RoleItem>)]
+gam show admins [(user <UserItem>)|(role <RoleItem>)]
 ```
-By default, all administrators and roles are displayed.
+By default, all administrators and roles are displayed; choose one of the following
+mutually exclusive options to limit the display:
 * `user <UserItem>` -  Display only this administrator
 * `role <RoleItem>` - Display only administrators with this role
+
+If you want to limit the display to a particular role for a user 
+you can use output row filtering to achieve what you want:
+```
+gam config csv_output_row_filter "roleId:regex:597407939166209" print admin user admin@domain.com
+gam config csv_output_row_filter "assignedToUser:regex:^admin@domain.com$" print admin role id:597407939166209
+```
