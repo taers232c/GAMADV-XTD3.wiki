@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.07.04
+
+Updated `gam copy drivefile` to avoid the following error when copying a shortcut to a folder.
+```
+ERROR: 403: fieldNotWritable - The resource body includes fields which are not directly writable.
+```
+
 ### 6.07.03
 
 Fixed bug in `gam show ownership` that always showed file name as blank.
