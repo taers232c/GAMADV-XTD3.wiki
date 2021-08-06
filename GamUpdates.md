@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.07.03
+
+Fixed bug in `gam show ownership` that always showed file name as blank.
+
 ### 6.07.02
 
 Updated various Google libraries and httplib2.
