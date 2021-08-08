@@ -142,11 +142,14 @@ A `<TransferID>` is returned which can be used to monitor the progress of the tr
 ## Display data transfers
 ```
 gam info datatransfer|transfer <TransferID>
+gam show datatransfers|transfers
+        [olduser|oldowner <UserItem>] [newuser|newowner <UserItem>]
+        [status completed|failed|inprogress] [delimiter <Character>]
 gam print datatransfers|transfers [todrive <ToDriveAttribute>*]
         [olduser|oldowner <UserItem>] [newuser|newowner <UserItem>]
-        [status <completed|failed|inprogress|pending>] [delimiter <Character>]
+        [status <completed|failed|inprogress>] [delimiter <Character>]
 ```
 By default, all data transfer operations are printed, use these options to select specific transfers.
 * `olduser|oldowner <UserItem>`
 * `newuser|newowner <UserItem>`
-* `status completed|failed|inprogress|pending`
+* `status completed|failed|inprogress`

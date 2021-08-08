@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.07.05
+
+Updated `gam print|show datatransfers status completed|failed|inprogress`;
+previously, `pending` was allowed but it generates an error.
+
 ### 6.07.04
 
 Updated `gam copy drivefile` to avoid the following error when copying a shortcut to a folder.
