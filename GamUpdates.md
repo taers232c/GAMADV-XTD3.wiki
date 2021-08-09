@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.07.06
+
+Handle the following error in `gam create|update drivefileacl`:
+```
+ERROR: 400: publishOutNotPermitted - Bad Request. User message: "publishOutNotPermitted"
+```
+
 ### 6.07.05
 
 Updated `gam print|show datatransfers status completed|failed|inprogress`;
