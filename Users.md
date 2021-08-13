@@ -404,6 +404,7 @@ clearschema <SchemaName>.<FieldName>
 ```
 gam create user <EmailAddress> [ignorenullpassword] <UserAttribute>*
         (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
+        [alias|aliases <EmailAddressList>]
         [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
@@ -412,10 +413,12 @@ gam create user <EmailAddress> [ignorenullpassword] <UserAttribute>*
 ```
 The user will be added to the groups specified by `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>`.
 
+The user aliases in `alias|aliases <EmailAddressList>` will be created.
+
 When creating a user, you can send a message with the account details to an email address; this might be the user's secondary email address.
 
 If you create a user with `random password`, the `lograndompassword <FileName>` option causes GAM
-to append the user email address and random password to `<FileName>`. If `<FileName` is `-`, the data is written to stdout.
+to append the user email address and random password to `<FileName>`. If `<FileName>` is `-`, the data is written to stdout.
 
 Option `ignorenullpassword` causes GAM to ignore options like `password ""` or `password ~password` where the
 CSV entry `password` is null; it must appear in the command before any null passwords.
@@ -455,6 +458,7 @@ gam update user <UserItem> [ignorenullpassword] <UserAttribute>* [noactionifalia
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
         [createifnotfound] [notfoundpassword random|<Password>]
         (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
+        [alias|aliases <EmailAddressList>]
         [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
@@ -466,7 +470,9 @@ gam update users <UserTypeEntity> [ignorenullpassword] <UserAttribute>* [noactio
             [columndelimiter <Character>] [quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
-        [createifnotfound] [notfoundpassword random|<Password>] (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
+        [createifnotfound] [notfoundpassword random|<Password>]
+        (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
+        [alias|aliases <EmailAddressList>]
         [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
@@ -478,7 +484,9 @@ gam <UserTypeEntity> update users [ignorenullpassword] <UserAttribute>* [noactio
             [columndelimiter <Character>] [quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
         [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
-        [createifnotfound] [notfoundpassword random|<Password>] (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
+        [createifnotfound] [notfoundpassword random|<Password>]
+        (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
+        [alias|aliases <EmailAddressList>]
         [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
@@ -490,12 +498,15 @@ No action is performed if `<UserItem>` or `<UserTypeEntity>` specifies an alias 
 
 The `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>` option only applies if `createifnotfound` is specified and the user has to be created; see below.
 
+The  `alias|aliases <EmailAddressList>` only applies if `createifnotfound` is specified and the user has to be created; see below.
+
 ## Special case processing for update user
 
 Some information systems output a CSV file of user data that can be used to create Google users but there is no indication as to which users are new. If you try to create all of
 the users you'll get `duplicate` errors for the existing users; if you try to update all of the users you'll get `not found` errors for the new users.
 The `createifnotfound` option causes Gam to create the new users if the `givenname`, `familyname` and `password` options are specified and `<UserItem>` or `<UserTypeEntity>` specify a single user.
 The user will be added to the groups specified by `groups <GroupRole> <GroupList>`.
+The user aliases in `alias|aliases <EmailAddressList>` will be created.
 
 For example, you are given a CSV file Users.csv with these headers: email,firstname,lastname,password,ou,altemail
 ```

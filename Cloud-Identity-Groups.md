@@ -224,10 +224,9 @@ to set `<GroupAttribute>`.
 ```
 gam create cigroup <EmailAddress> [copyfrom <GroupItem>] <GroupAttribute>
         [makeowner]
-        [alias|aliases <AliasList>] [dynamic <QueryDynamicGroup>]
+        [alias|aliases <EmailAddressList>] [dynamic <QueryDynamicGroup>]
 gam update cigroup <GroupEntity> [copyfrom <GroupItem>] <GroupAttribute>
-        [makesecuritygroup|security]
-        [alias|aliases <AliasList>] [dynamic <QueryDynamicGroup>]
+        [makesecuritygroup|security] [dynamic <QueryDynamicGroup>]
 gam delete cigroups <GroupEntity>
 ```
 The `copyfrom <GroupItem>` allows copying of group attributes from one group to another.

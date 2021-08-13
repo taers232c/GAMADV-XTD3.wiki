@@ -280,6 +280,7 @@
         <EmailAddress>|user:<EmailAddress>|group:<EmailAddress>|
         domain:<DomainName>)|domain|default
 <CalendarItem> ::= <EmailAddress>|<String>
+<GIGroupAlias> ::= <EmailAddress>|<String>
 <GIGroupItem> ::= <EmailAddress>|<UniqueID>|groups/<String>
 <CIGroupType> ::= customer|group|serviceaccount|user
 <ChatMember> ::= spaces/<String>/members/<String>

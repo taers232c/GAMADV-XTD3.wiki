@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.07.07
+
+Added option `alias|aliases <EmailAddressList>` to `gam create user` that causes GAM
+to create the user aliases in `<EmailAddressList>` after creation of the user. The
+same option was added to `gam update user createifnotfound` and applies when a user is
+not found and must be created.
+
 ### 6.07.06
 
 Handle the following error in `gam create|update drivefileacl`:
