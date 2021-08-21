@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.07.10
+
+Due to missing API documentation, `gam <UserTypeEntity> print|show datastudioassets orderby title ascending|descending`'
+displayed in the opposite of the specified order.
+
+Fixed bug that caused a trap in `gam print|show chromeschemas std`.
+
 ### 6.07.09
 
 Following Jay's suggestion, added `all` to `assettype` in all `datastudioassets`
