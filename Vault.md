@@ -245,7 +245,7 @@ For `corpus voice` you can specify thet data covered by the export:
 * `covereddata textmessages` - Voice text messages
 * `covereddata voicemail` - Voicemail
 
-Use the `region any|europe|us` option to specify the export location; it requires Google Workspave Enterprise or Google Workspace Business licenses.
+Use the `region any|europe|us` option to specify the export location; it requires Google Workspace Enterprise or Google Workspace Business licenses.
 
 Use the `showdetails` option to have the full details of the export displayed.
 
