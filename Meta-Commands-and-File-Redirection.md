@@ -47,7 +47,7 @@ The only `<VariableNames>` recognized in this `<Section>` are:
 <SelectInputFilter> ::=
         selectinputfilter <Section>
 ```
-The only `<VariableNames>` recognized in this <Section> are:
+The only `<VariableNames>` recognized in this `<Section>` are:
 * `csv_input_row_filter`
 * `csv_input_row_drop_filter`
 
