@@ -7,6 +7,12 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.07.09
+
+Following Jay's suggestion, added `all` to `assettype` in all `datastudioassets`
+and `datastudiopermissions` commands so you can get information on both `reports`
+and `datasources` in a single command.
+
 ### 6.07.08
 
 Fixed bug that caused a trap in `gam <UserTypeEntity> transfer calendars <UserItem> <UserCalendarEntity> append description|location|summary`.
