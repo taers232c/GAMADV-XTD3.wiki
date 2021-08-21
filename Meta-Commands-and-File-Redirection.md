@@ -45,10 +45,10 @@ The only `<VariableNames>` recognized in this `<Section>` are:
 The only `<VariableNames>` recognized in this <Section> are:
 * `csv_input_row_filter`
 * `csv_input_row_drop_filter`
-
+```
 <SelectInputFilter> ::=
         selectinputfilter <Section>
-
+```
 ### Set variables in gam.cfg.
 
 ```
