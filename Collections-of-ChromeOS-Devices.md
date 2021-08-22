@@ -47,7 +47,7 @@
         (croscsvfile|croscsvfile_sn
                 ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)
                         [charset <Charset>] [warnifnodata] [columndelimiter <Character>] [quotechar <Character>])
-                [fields <FieldNameList>]
+                [endcsv|(fields <FieldNameList>)]
                 (matchfield|skipfield <FieldName> <RegularExpression>)*
                 [delimiter <Character>])|
         (datafile cros|cros_sn|cros_ous|cros_ous_and_children
@@ -55,13 +55,13 @@
         (csvdatafile cros|cros_sn|cros_ous|cros_ous_and_children
                 ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)
                         [charset <Charset>] [warnifnodata] [columndelimiter <Character>] [quotechar <Character>])
-                [fields <FieldNameList>]
+                [endcsv|(fields <FieldNameList>)]
                 (matchfield|skipfield <FieldName> <RegularExpression>)*
                 [delimiter <Character>])|
         (csvkmd cros|cros_sn|cros_ous|cros_ous_and_children
                 (<FileName>|(gsheet <UserGoogleSheet>)
                         [charset <Charset>] [warnifnodata] [columndelimiter <Character>] [quotechar <Character>])
-                 [fields <FieldNameList>]
+                 [endcsv|(fields <FieldNameList>)]
                 (keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>])+
                 (subkeyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>])
                 (matchfield|skipfield <FieldName> <RegularExpression>)*
@@ -133,23 +133,25 @@ queries "\"orgUnitPath='/Path/To/OU 1'\",\"orgUnitPath='/Path/To/OU 2'\",\"orgUn
     * `delimiter <Character>` - There are multiple serial numbers per row separated by `<Character>`; if not specified, there is single serial number per row
 
 ## Selected ChromeOS deviceIds in a CSV file/Google Sheet
-* `croscsvfile (<FileName>(:<FieldName>)+ [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>] (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
+* `croscsvfile (<FileName>(:<FieldName>)+ [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [endcsv|(fields <FieldNameList>)] (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain ChromeOS deviceIds
     * `gsheet(:<FieldName>)+ <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain ChromeOS deviceIds
     * `warnifnodata` - Issue message 'No CSV file data found' and exit with return code 60 if there is no data selected from the file
     * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
     * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
+    * `endcsv` - Use this option to signal the end of the csvfile parameters in the case that the next argument on the command line is `fields` but is specifying the output field list for the command not column headings
     * `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings
     * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
     * `delimiter <Character>` - There are multiple deviceIds per column separated by `<Character>`; if not specified, there is single deviceId per column
 
 ## Selected ChromeOS serial numbers in a CSV file/Google Sheet
-* `croscsvfile_sn (<FileName>(:<FieldName>)+ [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>] (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
+* `croscsvfile_sn (<FileName>(:<FieldName>)+ [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [endcsv|(fields <FieldNameList>)] (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain ChromeOS deviceIds
     * `gsheet(:<FieldName>)+ <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain ChromeOS deviceIds
     * `warnifnodata` - Issue message 'No CSV file data found' and exit with return code 60 if there is no data selected from the file
     * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
     * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
+    * `endcsv` - Use this option to signal the end of the csvfile parameters in the case that the next argument on the command line is `fields` but is specifying the output field list for the command not column headings
     * `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings
     * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
     * `delimiter <Character>` - There are multiple deviceIds per column separated by `<Character>`; if not specified, there is single deviceId per column
@@ -162,13 +164,14 @@ queries "\"orgUnitPath='/Path/To/OU 1'\",\"orgUnitPath='/Path/To/OU 2'\",\"orgUn
     * `delimiter <Character>` - There are multiple items per row separated by `<Character>`; if not specified, there is single item per row
 
 ## ChromeOS deviceIds from OUs in a CSV file/Google Sheet
-* `csvdatafile cros|cros_ous|cros_ous_and_children (<FileName>(:<FieldName>)+ [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>] (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
+* `csvdatafile cros|cros_ous|cros_ous_and_children (<FileName>(:<FieldName>)+ [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [endcsv|(fields <FieldNameList>)] (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
     * `cros|cros_ous|cros_ous_and_children` - The type of item in the file
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain ChromeOS deviceIds
     * `gsheet(:<FieldName>)+ <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain ChromeOS deviceIds
     * `warnifnodata` - Issue message 'No CSV file data found' and exit with return code 60 if there is no data selected from the file
     * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
     * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
+    * `endcsv` - Use this option to signal the end of the csvfile parameters in the case that the next argument on the command line is `fields` but is specifying the output field list for the command not column headings
     * `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings
     * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
     * `delimiter <Character>` - There are multiple deviceIds per column separated by `<Character>`; if not specified, there is single deviceId per column
@@ -176,7 +179,7 @@ queries "\"orgUnitPath='/Path/To/OU 1'\",\"orgUnitPath='/Path/To/OU 2'\",\"orgUn
 ## ChromeOS devices directly in or from OUs in a CSV file/Google Sheet
 * `csvkmd cros|cros_ous|cros_ous_and_children
         (<FileName>|(gsheet <UserGoogleSheet>) [charset <Charset>]
-        [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>]
+        [columndelimiter <Character>] [quotechar <Character>]) [endcsv|(fields <FieldNameList>)]
         (keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>])+
         (matchfield|skipfield <FieldName> <RegularExpression>)*
         (datafield <FieldName>(:<FieldName)* [delimiter <Character>])*`
@@ -186,6 +189,7 @@ queries "\"orgUnitPath='/Path/To/OU 1'\",\"orgUnitPath='/Path/To/OU 2'\",\"orgUn
     * `warnifnodata` - Issue message 'No CSV file data found' and exit with return code 60 if there is no data selected from the file
     * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
     * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
+    * `endcsv` - Use this option to signal the end of the csvfile parameters in the case that the next argument on the command line is `fields` but is specifying the output field list for the command not column headings
     * `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings
     * `(keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>])+`
         * `keyfield <FieldName>` - The column containing key values

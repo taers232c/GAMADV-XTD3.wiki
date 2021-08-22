@@ -114,7 +114,7 @@ gdoc <UserGoogleDoc> and gsheet <UserGoogleSheet>
         (csvfile
                 ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)
                         [charset <Charset>] [warnifnodata] [columndelimiter <Character>] [quotechar <Character>])
-                [fields <FieldNameList>]
+                [endcsv|(fields <FieldNameList>)]
                 (matchfield|skipfield <FieldName> <RegularExpression>)*
                 [delimiter <Character>])|
         (datafile users|groups|groups_ns|groups_susp|groups_inde|ous|ous_ns|ous_susp|
@@ -126,7 +126,7 @@ gdoc <UserGoogleDoc> and gsheet <UserGoogleSheet>
                 courseparticipants|students|teachers
                 ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)
                         [charset <Charset>] [warnifnodata] [columndelimiter <Character>] [quotechar <Character>])
-                [fields <FieldNameList>]
+                [endcsv|(fields <FieldNameList>)]
                 (matchfield|skipfield <FieldName> <RegularExpression>)*
                 [delimiter <Character>])|
         (csvkmd users|groups|groups_ns|groups_susp|groups_inde|ous|ous_ns|ous_susp|
@@ -134,7 +134,7 @@ gdoc <UserGoogleDoc> and gsheet <UserGoogleSheet>
                 courseparticipants|students|teachers
                 (<FileName>|(gsheet <UserGoogleSheet>)
                         [charset <Charset>] [warnifnodata] [columndelimiter <Character>] [quotechar <Character>])
-                [fields <FieldNameList>]
+                [endcsv|(fields <FieldNameList>)]
                 (keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>]
                         [delimiter <Character>])+
                 (subkeyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>]
@@ -306,13 +306,14 @@ For quoting rules, see: [List Items](List-Items)
     * `delimiter <Character>` - There are multiple Users per row separated by `<Character>`; if not specified, there is single user per row
 
 ## Selected users in a CSV file/Google Sheet
-* `csvfile ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>]
+* `csvfile ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [endcsv|(fields <FieldNameList>)]
         (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain Users
     * `gsheet(:<FieldName>)+ <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain Users
     * `warnifnodata` - Issue message 'No CSV file data found' and exit with return code 60 if there is no data selected from the file
     * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
     * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
+    * `endcsv` - Use this option to signal the end of the csvfile parameters in the case that the next argument on the command line is `fields` but is specifying the output field list for the command not column headings
     * `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings
     * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
     * `delimiter <Character>` - There are multiple Users per column separated by `<Character>`; if not specified, there is single user per column
@@ -331,7 +332,7 @@ For quoting rules, see: [List Items](List-Items)
 * `csvdatafile users|groups|groups_ns|groups_susp|groups_inde|ous|ous_ns|ous_susp|
         ous_and_children|ous_and_children_ns|ous_and_children_susp|
         courseparticipants|students|teachers
-        ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>]
+        ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [endcsv|(fields <FieldNameList>)]
         (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
     * `users|groups|groups_ns|groups_susp|groups_inde|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers` - The type of item in the file
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain Users
@@ -339,6 +340,7 @@ For quoting rules, see: [List Items](List-Items)
     * `warnifnodata` - Issue message 'No CSV file data found' and exit with return code 60 if there is no data selected from the file
     * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
     * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
+    * `endcsv` - Use this option to signal the end of the csvfile parameters in the case that the next argument on the command line is `fields` but is specifying the output field list for the command not column headings
     * `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings
     * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
     * `delimiter <Character>` - There are multiple Users per column separated by `<Character>`; if not specified, there is single user per column
@@ -346,7 +348,7 @@ For quoting rules, see: [List Items](List-Items)
 ## Users directly in or from groups/OUs/courses in a CSV file/Google Sheet
 * `csvkmd users|groups|groups_ns_|groups_susp|groups_inde|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers
         (<FileName>|(gsheet <UserGoogleSheet>) [charset <Charset>]
-        [columndelimiter <Character>] [quotechar <Character>]) [fields <FieldNameList>]
+        [columndelimiter <Character>] [quotechar <Character>]) [endcsv|(fields <FieldNameList>)]
         (keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>])+
         (matchfield|skipfield <FieldName> <RegularExpression>)*
         (datafield <FieldName>(:<FieldName)* [delimiter <Character>])*`
@@ -356,6 +358,7 @@ For quoting rules, see: [List Items](List-Items)
     * `warnifnodata` - Issue message 'No CSV file data found' and exit with return code 60 if there is no data selected from the file
     * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
     * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
+    * `endcsv` - Use this option to signal the end of the csvfile parameters in the case that the next argument on the command line is `fields` but is specifying the output field list for the command not column headings
     * `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings
     * `(keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>])+`
         * `keyfield <FieldName>` - The column containing key values
