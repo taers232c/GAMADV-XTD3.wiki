@@ -232,7 +232,7 @@ Data fields identified in a `csvkmd` argument.
 <MessageIDEntity> ::=
         <MessageIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <MobileEntity> ::=
-        <MobileIDList> |
+        <ResourceIDList> |
         (query:<QueryMobile>) | (query <QueryMobile>)
 <NotesNameEntity> ::=
         <NotesNameList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>

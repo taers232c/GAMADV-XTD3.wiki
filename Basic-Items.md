@@ -392,7 +392,6 @@
 <MatterState> ::= open|closed|deleted
 <MaximumNumberOfSeats> ::= <Number>
 <MessageID> ::= <String>
-<MobileID> ::= <String>
 <Namespace> ::= <String>
 <NotesName> ::= notes/<String>
 <NumberOfSeats> ::= <Number>

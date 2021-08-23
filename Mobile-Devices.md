@@ -18,10 +18,10 @@
 <QueryMobile> ::= <String>
         See: https://support.google.com/a/answer/7549103
 <QueryMobileList> ::= "<QueryMobile>(,<QueryMobile>)*"
-<MobileID> ::= <String>
-<MobileIDList> ::= "<MobileID>(,<MobileID>)*"
+<ResourceID> ::= <String>
+<ResourceIDList> ::= "<ResourceID>(,<ResourceID>)*"
 <MobileEntity> ::=
-        <MobileIDList> |
+        <ResourceIDList> |
         (query:<QueryMobile>)|(query <QueryMobile>)
 
 <MobileAction> ::=
