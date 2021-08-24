@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.07.13
+
+Fixed `gam <UserTypeEntity> print filelist ... formatjson nodataheaders <String>` to
+output only `<String>` when there is no data.
+
 ### 6.07.12
 
 Updated various course related commands to handle the following error.
