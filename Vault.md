@@ -270,6 +270,9 @@ The extensions of the top level files will be appended to `<FileName>`.
 Alternatively, `<FileName>` can contain the strings `#objectname#`, `#filename#`
 and `#extension#` which will be replaced by the values from the original object names to construct a complete top level name.
 
+**If `<FileName>` does not contain `#filename#` and there are multiple top level files with the same extension, only the 
+last file with a given extension will be saved as the earlier files will be overwritten.**
+
 Zip files extracted from the top level Zip file will still have their long names.
 
 * `noverify` - Do not verify MD5 hash on downloaded file
