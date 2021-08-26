@@ -37,17 +37,29 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         (teamdriveparent <SharedDriveName> teamdriveparentname <DriveFolderName>)
 
 <DriveFileCopyAttribute> ::=
-        <DriveFileParentAttribute>|
+        (contentrestrictions readonly false)|
+        (contentrestrictions readonly true [reason <String>])|
+        (copyrequireswriterpermission [<Boolean>])|
+        (description <String>)|
         ignoredefaultvisibility|
+        (keeprevisionforever|pinned)|
+        (lastviewedbyme <Time>)|
         (modifieddate|modifiedtime <Time>)|
-        (mimetype <MimeType>)
+        (mimetype <MimeType>)|
+        (ocrlanguage <Language>)|
+        (privateproperty <PropertyKey> <PropertyValue>)|
+        (publicproperty <PropertyKey> <PropertyValue>)|
+        (property <PropertyKey> <PropertyValue> [private|public])|
+        (viewerscancopycontent [<Boolean>])|
+        (writerscanshare|writerscantshare [<Boolean>])
 ```
 ## Copy files and folders
 ```
 gam <UserTypeEntity> copy drivefile <DriveFileEntity>
         [newfilename <DriveFileName>] [stripnameprefix <String>]
         [summary [<Boolean>]] [excludetrashed] [returnidonly|returnlinkonly]
-        <DriveFileCopyAttribute>* [mergewithparent [<Boolean>]] [recursive [depth <Number>]]
+        <DriveFileParentAttribute> [mergewithparent [<Boolean>]] [recursive [depth <Number>]]
+        <DriveFileCopyAttribute>*
         [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
         [duplicatefolders merge|duplicatename|uniquename|skip]
         [copytopfileparents none] [copytopfolderparents none]
