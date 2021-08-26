@@ -734,12 +734,12 @@ gam user user@foo.com check serviceaccount
 To get information about a client, select a section.
 ```
 $gam select foo info domain
-Google Apps Domain: foo.com
 Customer ID: C111111111
+Primary Domain: foo.com
 ...
 $gam select goo info domain
-Google Apps Domain: goo.org
 Customer ID: C222222222
+Primary Domain: goo.org
 ...
 ```
 Suppose you want to work with foo for a while, then switch to goo but don't want to keep typing gam select.
