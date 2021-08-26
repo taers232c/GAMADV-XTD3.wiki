@@ -705,7 +705,7 @@ config_dir = goo
 You have two clients: foo and goo.
 Make sub-directories foo and goo in the same folder/directory as gam.cfg.
 For each client, copy the client_secrets.json and oauth2service.json files from their Standard GAM location
-to the appropriate sub-driectory. If the Standard Gam files do not have these names,
+to the appropriate sub-directory. If the Standard Gam files do not have these names,
 rename them after copying them to the sub-directory.
 
 Perform the following commands for each client (replace xxx with foo and goo).
@@ -734,12 +734,12 @@ gam user user@foo.com check serviceaccount
 To get information about a client, select a section.
 ```
 $gam select foo info domain
-Google Apps Domain: foo.com
 Customer ID: C111111111
+Primary Domain: foo.com
 ...
 $gam select goo info domain
-Google Apps Domain: goo.org
 Customer ID: C222222222
+Primary Domain: goo.org
 ...
 ```
 Suppose you want to work with foo for a while, then switch to goo but don't want to keep typing gam select.
