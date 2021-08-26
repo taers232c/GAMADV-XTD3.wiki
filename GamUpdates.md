@@ -7,6 +7,12 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.07.14
+
+Following Jay's suggestions, updated `gam download vaultexport <ExportItem> matter <MatterItem> targetname <FileName>`
+to avaid data loss when `<FileName>` does not contain `#filename#` and there are multiple top level files with the same extension.
+The files will be named `FileName-N.ext` where `N` is `1,2,3,...`.
+
 ### 6.07.13
 
 Fixed `gam <UserTypeEntity> print filelist ... formatjson nodataheaders <String>` to
