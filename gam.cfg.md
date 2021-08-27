@@ -204,7 +204,7 @@ csv_output_users_audit
         they can not be successfuly used in a gam csv command.
         Default: False
 customer_id
-        Google Custmer ID
+        Google Customer ID
         Default: Blank
         Environment variable: CUSTOMER_ID
 debug_level
