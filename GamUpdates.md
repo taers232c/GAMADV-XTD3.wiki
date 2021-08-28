@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.07.17
+
+Following Jay's suggestion, added option `maxresults <Number>` to `gam print|show resoldsubscriptions`;
+the default value is 100 and the range is 1-100.
+
 ### 6.07.16
 
 Updated `gam <UserTypeEntity> claim|transfer ownership <DriveFileEntity>` to handle the following error:
