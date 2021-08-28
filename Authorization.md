@@ -266,10 +266,10 @@ Use these options to select projects.
 
 Use the `showiampolicies 0|1|3` option to display IAM policy information for the project. Each role in the policy will be displayed on
 a separate row; by default, all members will be shown on that row. By default, the members are separated by
-the `csv_output_field_delimiter' from `gam.cfg`.
+the `csv_output_field_delimiter` from `gam.cfg`.
 * `delimiter <Character>` - Separate list items with `<Character>`
 
-Use the `onememberperrow` option to show separate rows for each tole/member combination.
+Use the `onememberperrow` option to show separate rows for each role/member combination.
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
