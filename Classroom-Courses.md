@@ -260,10 +260,11 @@ gam create|add course [id|alias <CourseAlias>] <CourseAttribute>*
             [announcementstates <CourseAnnouncementStateList>]
             [materialstates <CourseMaterialStateList>]
             [workstates <CourseWorkStateList>]
-                [markpublishedasdraft [<Boolean>]] [removeduedate [<Boolean>]]
+                [removeduedate [<Boolean>]]
                 [mapsharemodestudentcopy edit|none|view]
             [copymaterialsfiles [<Boolean>]]
             [copytopics [<Boolean>]]
+            [markpublishedasdraft [<Boolean>]]
             [members none|all|students|teachers]]
             [logdrivefileids [<Boolean>>]]
 
@@ -272,10 +273,11 @@ gam update course <CourseID> <CourseAttribute>+
             [announcementstates <CourseAnnouncementStateList>]
             [materialstates <CourseMaterialStateList>]
             [workstates <CourseWorkStateList>]
-                [markpublishedasdraft [<Boolean>]] [removeduedate [<Boolean>]]
+                [removeduedate [<Boolean>]]
                 [mapsharemodestudentcopy edit|none|view]
             [copymaterialsfiles [<Boolean>]]
             [copytopics [<Boolean>]]
+            [markpublishedasdraft [<Boolean>]]
             [members none|all|students|teachers]]
             [logdrivefileids [<Boolean>>]]
 gam update courses <CourseEntity> <CourseAttribute>+
@@ -283,10 +285,11 @@ gam update courses <CourseEntity> <CourseAttribute>+
             [announcementstates <CourseAnnouncementStateList>]
             [materialstates <CourseMaterialStateList>]
             [workstates <CourseWorkStateList>]
-                [markpublishedasdraft [<Boolean>]] [removeduedate [<Boolean>]]
+                [removeduedate [<Boolean>]]
                 [mapsharemodestudentcopy edit|none|view]
             [copymaterialsfiles [<Boolean>]]
             [copytopics [<Boolean>]]
+            [markpublishedasdraft [<Boolean>]]
             [members none|all|students|teachers]]
             [logdrivefileids [<Boolean>>]]
 ```
@@ -297,8 +300,6 @@ gam update courses <CourseEntity> <CourseAttribute>+
     * `materialstates <CourseMaterialsStateList>` - Copy class materials with the specified states
 * Work - By default, no course work is copied
     * `workstates <CourseWorkStateList>` - Copy class work with the specified states
-        * `markpublishedasdraft false` - Do not relabel published work as draft; this is the default
-        * `markpublishedasdraft|markpublishedasdraft true` - Relabel published work as draft
         * `removeduedate false` - Remove due dates before the current time; this is the default
         * `removeduedate|removeduedate true` - Remove all due dates
 * Announcements, Materials and Work Materials files
@@ -309,6 +310,9 @@ gam update courses <CourseEntity> <CourseAttribute>+
 * Topics - By default, no course topics are copied; if topics are not copied, references to them will be deleted from class work that is copied
     * `copytopics false` - No course topics are copies
     * `copytopics|copytopics true` - Copy topics
+* Published Material and Work - By default, published material and work is not relabeled
+    * `markpublishedasdraft false` - Do not relabel published material/work as draft; this is the default
+    * `markpublishedasdraft|markpublishedasdraft true` - Relabel published material/work as draft
 * Members - By default, no course members are copied
     * `members none` - No course members are copied
     * `members all` - Copy course students and teachers
