@@ -168,7 +168,7 @@ gam create project [admin <EmailAddress>] [project <ProjectID>]
 ```
 * `admin <EmailAddress>` - Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
 * `appname <String>` - Application name, defaults to `GAM`
-* `supportemail <EmailAddress>` - Adminisrator to contact about GAM authentication, defaults to `admin <EmailAddress>`
+* `supportemail <EmailAddress>` - Administrator to contact about GAM authentication, defaults to `admin <EmailAddress>`
 * `project <ProjectID>` - A new Google project ID; if omitted, a default value will be used
 * `projectname <ProjectName>` - Google project name
 * `parent <String>` - A Resource Manager folder name
