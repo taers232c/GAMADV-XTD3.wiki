@@ -146,7 +146,7 @@ suppresses this output.
 gam <UserTypeEntity> delete|del drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
         [showtitles]
 ```
-By default, the file ID is displayed in the output for all ACL commands; to see the file name, use the 'showtitles`
+By default, the file ID is displayed in the output for all ACL commands; to see the file name, use the `showtitles`
 option; this requires an additional API call per file.
 
 ### Process multiple ACLs.
