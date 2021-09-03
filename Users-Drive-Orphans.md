@@ -49,7 +49,7 @@ to other users and files can now have only one parent.
 * `preview` - If `preview` is specified, no files are collected; a CSV file listing the files to be collected is output.
 
 ### Example
-Collect a users orphaned files into the folder "Orphans - testuser@domain.com" on their Drive; use shortcuts rathr than changing the orphan's parents.
+Collect a users orphaned files into the folder "Orphans - testuser@domain.com" on their Drive; use shortcuts rather than changing the orphan's parents.
 ```
 gam user testuser@domain.com collect orphans targetuserfoldername "Orphans - #user#" useshortcuts
 ```
