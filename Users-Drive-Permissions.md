@@ -201,7 +201,7 @@ gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttr
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson [quotechar <Character>]]
 ```
-By default, the file ID is displayed in the output; to see the file name, use the 'showtitles`
+By default, the file ID is displayed in the output; to see the file name, use the `showtitles`
 option; this requires an additional API call per file. If you are reading the file IDs from a
 CSV file that also includes the file name, you can use the `addtitle` option to supply the file name.
 
