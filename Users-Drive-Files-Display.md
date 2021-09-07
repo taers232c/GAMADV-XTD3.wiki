@@ -972,7 +972,7 @@ testuser@domain.com,Bottom Sheet 11,1,My Drive/Top Folder/Middle Folder 1/Bottom
 
 ## Handle empty file lists
 When you execute a `gam print filelist` command with a query or permission match, there may be no files output;
-in this case, there is only a header row: `Owner'. Subsequent gam commands to process the file will fail.
+in this case, there is only a header row: `Owner`. Subsequent gam commands to process the file will fail.
 ```
 $ gam redirect csv ./Files.csv user user@domain.com print filelist query "name contains 'abcd'" fields id,name 
 Getting all Drive Files/Folders that match query ('me' in owners and name contains 'abcd') for user@domain.com
