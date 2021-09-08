@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.07.23
+
+Update Google API libraries, remove unused libraries.
+
 ### 6.07.22
 
 Updated `gam info domain` to generate an error when the `customer_id` and `oauth2_txt` values are not consistent.

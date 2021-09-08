@@ -11,6 +11,7 @@
 
 ## API documentation
 * https://developers.google.com/people/api/rest/v1/people/get
+* https://developers.google.com/people/contacts-api-migration
 
 ## Notes
 To use these commands you must add the `People API` to your project and authorize the appropriate scopes:
