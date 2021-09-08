@@ -2,8 +2,8 @@
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
 - [Special quoting for course aliases](#special-quoting-for-course-aliases)
-- [Manage membership for a single course](#manage-membership-for-a-single-course)
-- [Manage membership for multiple courses](#manage-membership-for-multiple-courses)
+- [Manage membership for courses](#manage-membership-for-courses)
+- [Legacy manage membership](#legacy-manage-membership)
 - [Bulk membership changes](#bulk-membership-changes)
 - [Display course membership](#display-course-membership)
 
@@ -45,21 +45,7 @@ For multiple aliases you must enter: `gam info courses "'d:Math Class','d:Scienc
 
 See: [Lists and Collections](Lists-and-Collections)
 
-## Manage membership for a single course
-
-These commands are for backward compatibility; only one course can be processed and `add` and `delete` can only process a single student/teacher.
-```
-gam course <CourseID> add [makefirstteacherowner] teachers <UserItem>
-gam course <CourseID> add students <UserItem>
-gam course <CourseID> delete|remove teachers|students <UserItem>
-gam course <CourseID> clear teachers|students
-gam course <CourseID> sync teachers [addonly|removeonly] [makefirstteacherowner] <UserTypeEntity>
-gam course <CourseID> sync students [addonly|removeonly] <UserTypeEntity>
-```
-When `makefirstteacherowner` is specified, the only/first user in `<UserItem>` or `<UserTypeEntity>` will be updated to be the
-owner of the Course.
-
-## Manage membership for multiple courses
+## Manage membership for courses
 
 These commands can process multiple courses and `add` and `delete` can process multiple students/teachers.
 ```
@@ -101,6 +87,20 @@ The following command will synchronize the membership for all courses.
 gam redirect stdout ./CourseUpdates.txt redirect stderr stdout courses csvkmd CourseStudents.csv keyfield courseId datafield email sync students csvdata email
 ```
 You can also do `add` and `delete` in this manner.
+
+## Legacy manage membership
+
+These commands are for backward compatibility; only one course can be processed and `add` and `delete` can only process a single student/teacher.
+```
+gam course <CourseID> add [makefirstteacherowner] teachers <UserItem>
+gam course <CourseID> add students <UserItem>
+gam course <CourseID> delete|remove teachers|students <UserItem>
+gam course <CourseID> clear teachers|students
+gam course <CourseID> sync teachers [addonly|removeonly] [makefirstteacherowner] <UserTypeEntity>
+gam course <CourseID> sync students [addonly|removeonly] <UserTypeEntity>
+```
+When `makefirstteacherowner` is specified, the only/first user in `<UserItem>` or `<UserTypeEntity>` will be updated to be the
+owner of the Course.
 
 ## Display course membership
 ```
