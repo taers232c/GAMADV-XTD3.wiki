@@ -35,46 +35,46 @@
 | Cloud Identity Free | 1010010001 | cloudidentity |
 | Cloud Identity Premium | 1010050001 | cloudidentitypremium |
 | Cloud Search | 1010350001 | cloudsearch |
-| G Suite Basic | Google-Apps-For-Business | gsuitebasic |
-| G Suite Business Archived | 1010340002 | gsuitebusinessarchived |
-| G Suite Business | Google-Apps-Unlimited | gsuitebusiness |
-| G Suite Enterprise Plus Archived | 1010340001 | gsuiteenterprisearchived |
-| G Suite Free/Standard | Google-Apps | standard |
-| G Suite Government | Google-Apps-For-Government | gsuitegov |
-| G Suite Lite | Google-Apps-Lite | gsuitelite |
-| G Suite Message Security | Google-Apps-For-Postini | postini |
+| Google Apps Message Security | Google-Apps-For-Postini | postini |
 | Google Chrome Device Management | Google-Chrome-Device-Management | cdm |
-| Google Drive Storage 20GB | Google-Drive-storage-20GB | 20gb |
-| Google Drive Storage 50GB | Google-Drive-storage-50GB | 50gb |
-| Google Drive Storage 200GB | Google-Drive-storage-200GB | 200gb |
-| Google Drive Storage 400GB | Google-Drive-storage-400GB | 400gb |
-| Google Drive Storage 1TB | Google-Drive-storage-1TB | 1tb |
-| Google Drive Storage 2TB | Google-Drive-storage-2TB | 2tb |
-| Google Drive Storage 4TB | Google-Drive-storage-4TB | 4tb |
-| Google Drive Storage 8TB | Google-Drive-storage-8TB | 8tb |
 | Google Drive Storage 16TB | Google-Drive-storage-16TB | 16tb |
+| Google Drive Storage 1TB | Google-Drive-storage-1TB | 1tb |
+| Google Drive Storage 200GB | Google-Drive-storage-200GB | 200gb |
+| Google Drive Storage 20GB | Google-Drive-storage-20GB | 20gb |
+| Google Drive Storage 2TB | Google-Drive-storage-2TB | 2tb |
+| Google Drive Storage 400GB | Google-Drive-storage-400GB | 400gb |
+| Google Drive Storage 4TB | Google-Drive-storage-4TB | 4tb |
+| Google Drive Storage 50GB | Google-Drive-storage-50GB | 50gb |
+| Google Drive Storage 8TB | Google-Drive-storage-8TB | 8tb |
 | Google Vault Former Employee | Google-Vault-Former-Employee | vfe |
 | Google Vault | Google-Vault | vault |
 | Google Voice Premier | 1010330002 | voicepremier |
 | Google Voice Standard | 1010330004 | voicestandard |
 | Google Voice Starter | 1010330003 | voicestarter |
+| Google Workspace Basic | Google-Apps-For-Business | gsuitebasic |
+| Google Workspace Business Archived | 1010340002 | gsuitebusinessarchived |
 | Google Workspace Business Plus | 1010020025 | wsbizplus |
 | Google Workspace Business Standard | 1010020028 | wsbizstan |
 | Google Workspace Business Starter | 1010020027 | wsbizstart |
+| Google Workspace Business | Google-Apps-Unlimited | gsuitebusiness |
 | Google Workspace Enterprise Essentials | 1010060003 | wsentess |
+| Google Workspace Enterprise Plus Archived | 1010340001 | gsuiteenterprisearchived |
 | Google Workspace Enterprise Plus | 1010020020 | wsentplus |
 | Google Workspace Enterprise Standard | 1010020026 | wsentstan |
 | Google Workspace Essentials | 1010060001 | wsess |
-| Google Workspace for Education Plus - Legacy | 1010310002 | gsuiteenterpriseeducation |
-| Google Workspace for Education Plus - Legacy (Student) | 1010310003 | gsuiteenterpriseeducationstudent |
-| Google Workspace for Education Plus | 1010310008 | gwep |
-| Google Workspace for Education Plus (Staff) | 1010310009 | gwepstaff |
-| Google Workspace for Education Plus (Extra Student) | 1010310010 | gwepstudent |
-| Google Workspace for Education Standard | 1010310005 | gwes |
-| Google Workspace for Education Standard (Staff) | 1010310006 | gwesstaff |
-| Google Workspace for Education Standard (Extra Student) | 1010310007 | gwesstudent |
-| Google Workspace for Edutation: Teaching and Learning Upgrade | 1010370001 | gwetlu |
+| Google Workspace Free/Standard | Google-Apps | standard |
 | Google Workspace Frontline | 1010020030 | workspacefrontline | workspacefrontlineworker |
+| Google Workspace Government | Google-Apps-For-Government | gsuitegov |
+| Google Workspace Lite | Google-Apps-Lite | gsuitelite |
+| Google Workspace for Education Plus (Extra Student) | 1010310010 | gwepstudent |
+| Google Workspace for Education Plus (Staff) | 1010310009 | gwepstaff |
+| Google Workspace for Education Plus - Legacy (Student) | 1010310003 | gsuiteenterpriseeducationstudent |
+| Google Workspace for Education Plus - Legacy | 1010310002 | gsuiteenterpriseeducation |
+| Google Workspace for Education Plus | 1010310008 | gwep |
+| Google Workspace for Education Standard (Extra Student) | 1010310007 | gwesstudent |
+| Google Workspace for Education Standard (Staff) | 1010310006 | gwesstaff |
+| Google Workspace for Education Standard | 1010310005 | gwes |
+| Google Workspace for Edutation: Teaching and Learning Upgrade | 1010370001 | gwetlu |
 
 ## Definitions
 ```
