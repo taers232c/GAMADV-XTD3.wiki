@@ -575,7 +575,7 @@ Members that have met the above qualifications to be displayed can be further qu
 * `memberemaildisplaypattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will be displayed; others will not be displayed
 * `memberemailskippattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will not be displayed; others will be displayed
 
-By default, the ID, role, email address, type and status of each member is displayed along with the group email address;
+By default, the ID, role, email address, type, status and delivery_settings of each member are displayed along with the group email address;
 these options specify which fields to display:
 * `membernames` - Display members full name; an additional API call per member is required
 * `<MembersFieldName>*` - Individual field names

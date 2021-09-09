@@ -7,6 +7,12 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.07.24
+
+Added option `defaultsender self|group` to `<GroupSettingsAttribute>`.
+
+Added `delivery_settings` to the default list of fields in `gam print group-members`.
+
 ### 6.07.23
 
 Update Google API libraries, remove unused libraries.
