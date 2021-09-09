@@ -21,7 +21,7 @@
 | Cloud Identity Free | 101001 |
 | Cloud Identity Premium | 101005 |
 | Cloud Search | 101035 |
-| G Suite Archived | 101034 |
+| Google Workspace Archived User | 101034 |
 | Google Workspace for Education | 101031 |
 | Google Workspace for Education | 101037 |
 | Google Chrome Device Management | Google-Chrome-Device-Management |
