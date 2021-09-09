@@ -35,6 +35,9 @@
 | Cloud Identity Free | 1010010001 | cloudidentity |
 | Cloud Identity Premium | 1010050001 | cloudidentitypremium |
 | Cloud Search | 1010350001 | cloudsearch |
+| G Suite Basic | Google-Apps-For-Business | gsuitebasic |
+| G Suite Business | Google-Apps-Unlimited | gsuitebusiness |
+| G Suite Lite | Google-Apps-Lite | gsuitelite |
 | Google Apps Message Security | Google-Apps-For-Postini | postini |
 | Google Chrome Device Management | Google-Chrome-Device-Management | cdm |
 | Google Drive Storage 16TB | Google-Drive-storage-16TB | 16tb |
@@ -51,21 +54,20 @@
 | Google Voice Premier | 1010330002 | voicepremier |
 | Google Voice Standard | 1010330004 | voicestandard |
 | Google Voice Starter | 1010330003 | voicestarter |
-| Google Workspace Basic | Google-Apps-For-Business | gsuitebasic |
-| Google Workspace Business Archived | 1010340002 | gsuitebusinessarchived |
+| Google Workspace Business - Archived User | 1010340002 | gsuitebusinessarchived |
+| Google Workspace Business Plus - Archived User | 1010340003 | wsbizplusarchived |
 | Google Workspace Business Plus | 1010020025 | wsbizplus |
 | Google Workspace Business Standard | 1010020028 | wsbizstan |
 | Google Workspace Business Starter | 1010020027 | wsbizstart |
-| Google Workspace Business | Google-Apps-Unlimited | gsuitebusiness |
 | Google Workspace Enterprise Essentials | 1010060003 | wsentess |
-| Google Workspace Enterprise Plus Archived | 1010340001 | gsuiteenterprisearchived |
+| Google Workspace Enterprise Plus - Archived User | 1010340001 | gsuiteenterprisearchived |
 | Google Workspace Enterprise Plus | 1010020020 | wsentplus |
+| Google Workspace Enterprise Standard - Archived User | 1010340004 | wsentstanarchived |
 | Google Workspace Enterprise Standard | 1010020026 | wsentstan |
 | Google Workspace Essentials | 1010060001 | wsess |
 | Google Workspace Free/Standard | Google-Apps | standard |
 | Google Workspace Frontline | 1010020030 | workspacefrontline | workspacefrontlineworker |
 | Google Workspace Government | Google-Apps-For-Government | gsuitegov |
-| Google Workspace Lite | Google-Apps-Lite | gsuitelite |
 | Google Workspace for Education Plus (Extra Student) | 1010310010 | gwepstudent |
 | Google Workspace for Education Plus (Staff) | 1010310009 | gwepstaff |
 | Google Workspace for Education Plus - Legacy (Student) | 1010310003 | gsuiteenterpriseeducationstudent |
@@ -106,6 +108,7 @@
         cdm | chrome | googlechromedevicemanagement | Google-Chrome-Device-Management |
         cloudidentity | identity | 1010010001 |
         cloudidentitypremium | identitypremium | 1010050001 |
+        cloudsearch | 1010350001 |
         gsuitebasic | gafb | gafw | basic | Google-Apps-For-Business |
         gsuitebusiness | gau | gsb | unlimited | Google-Apps-Unlimited |
         gsuitebusinessarchived | gsbau | businessarchived | 1010340002 |
@@ -125,16 +128,18 @@
         standard | free | Google-Apps |
         vault | googlevault | Google-Vault |
         vfe | googlevaultformeremployee | Google-Vault-Former-Employee |
-        workspacefrontline | workspacefrontlineworker | 1010020030 |
         voicepremier | gvpremier | googlevoicepremier | 1010330002 |
         voicestandard | gvstandard | googlevoicestandard | 1010330004 |
         voicestarter | gvstarter | googlevoicestarter | 1010330003 |
+        workspacefrontline | workspacefrontlineworker | 1010020030 |
         wsbizplus | workspacebusinessplus | 1010020025 |
+        wsbizplusarchived | workspacebusinessplusarchived | 1010340003 |
         wsbizstan | workspacebusinessstandard | 1010020028 |
         wsbizstart | workspacebusinessstarter | 1010020027 |
         wsentess | workspaceenterpriseessentials | 1010060003 |
         wsentplus | workspaceenterpriseplus | gae | gse | enterprise | gsuiteenterprise | 1010020020 |
         wsentstan | workspaceenterprisestandard | 1010020026 |
+        wsentstanarchived | workspaceenterprisestandardarchived | 1010340004 |
         wsess | workspaceesentials | gsuiteessentials | essentials | d4e | driveenterprise | drive4enterprise | 1010060001
 <SKUIDList> ="<SKUID>(,<SKUID>)*"
 ```
