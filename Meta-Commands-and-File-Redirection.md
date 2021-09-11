@@ -1,10 +1,16 @@
 # Meta Commands and File Redirection
 
-* [GAM Configuration](gam.cfg)
-* [Todrive](Todrive)
-* [Introduction](#introduction)
-* [Meta Commands](#meta-commands)
-* [File Redirection](#file-redirection)
+- [GAM Configuration](gam.cfg)
+- [Todrive](Todrive)
+- [Introduction](#introduction)
+- [Meta Commands](#meta-commands)
+  - [Select section](#select-section)
+  - [Display sections](#display-sections)
+  - [Select output filter section](#select-output-filter-section)
+  - [Select input filter section](#select-input-filter-section)
+  - [Set configuration variables](#set-configuration-variables)
+  - [Specify multiprocessing termination return code](#specify-multiprocessing-termination-return-code)
+- [File Redirection](#file-redirection)
 
 ## Introduction
 
@@ -12,12 +18,13 @@ Meta commands are used to configure GAM operation. File redirection is used to i
 
 The meta commands and file redirection must come before all other arguments and in this order,  ... indicates that additional GAM arguments may appear.
 ```
-gam [<Select>] [showsections] [<SelectOutputFilter>|<SelectInputFilter>] [<Config>] [<Redirect>] ...
+gam [<Select>] [showsections] [<SelectOutputFilter>|<SelectInputFilter>] [<Config>] [<MultiprocessExit>] [<Redirect>] ...
 ```
 
 ## Meta Commands
 
-### Select a section from gam.cfg and process a GAM command using values from that section.
+### Select section
+Select a section from gam.cfg and process a GAM command using values from that section.
 ```
 <Select> ::=
         select <Section> [save] [verify]
@@ -28,10 +35,14 @@ gam [<Select>] [showsections] [<SelectOutputFilter>|<SelectInputFilter>] [<Confi
   - Print the variable values for the selected section
   - Values are determined in this order: Selected section, DEFAULT section, Program default
 
-### Display all of the sections in gam.cfg and mark the currently selected section with a *.
+### Display sections
+Display all of the sections in gam.cfg and mark the currently selected section with a *.
+```
 showsections
+```
 
-### Select an output filter section from gam.cfg and process a GAM command using values from that section
+### Select output filter section
+Select an output filter section from gam.cfg and process a GAM command using values from that section.
 ```
 <SelectOutputFilter> ::=
         selectfilter|selectoutputfilter <Section>
@@ -42,7 +53,8 @@ The only `<VariableNames>` recognized in this `<Section>` are:
 * `csv_output_row_filter`
 * `csv_output_row_drop_filter`
 
-### Select an input filter section from gam.cfg and process a GAM command using values from that section
+### Select input filter section
+Select an input filter section from gam.cfg and process a GAM command using values from that section.
 ```
 <SelectInputFilter> ::=
         selectinputfilter <Section>
@@ -51,7 +63,8 @@ The only `<VariableNames>` recognized in this `<Section>` are:
 * `csv_input_row_filter`
 * `csv_input_row_drop_filter`
 
-### Set variables in gam.cfg.
+### Set configuration variables
+Set variables in gam.cfg.
 
 ```
 <Config> ::=
@@ -66,6 +79,25 @@ The only `<VariableNames>` recognized in this `<Section>` are:
 - `verify`
   - Print the variable values for the current section
   - Values are determined in this order: Current section, DEFAULT section, Program default
+
+You can prefix `<Config>` with `<Select>` to set a variable in a particular section.
+* `select default <Config>` - Set a variable in the `DEFAULT` section
+* `select xyz <Config>` - Set a variable in the `xyz` section
+
+### Specify multiprocessing termination return code
+Terminate processing of a CSV or batch file when one of the subprocesses returns a matching return code.
+```
+<Operator> ::= <|<=|>=|>|=|!=
+
+<ReturnCodeSelection> ::=
+        rc<Operator><Number>|
+        rcrange=<Number>/<Number>|
+        rcrange!=<Number>/<Number>
+```
+
+<MultiProcessExit> :=
+        multiprocessexit <ReturnCodeSelection>
+```
 
 ## File Redirection
 You can redirect CSV file output and stdout/stderr output to files. By using redirect, you have more control over the output from GAM.
