@@ -93,7 +93,6 @@ Terminate processing of a CSV or batch file when one of the subprocesses returns
         rc<Operator><Number>|
         rcrange=<Number>/<Number>|
         rcrange!=<Number>/<Number>
-```
 
 <MultiProcessExit> :=
         multiprocessexit <ReturnCodeSelection>
