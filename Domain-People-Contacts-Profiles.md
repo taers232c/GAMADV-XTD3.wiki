@@ -1,4 +1,4 @@
-# People
+# Domain People - Contacts & Profiles
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Notes](#notes)
