@@ -27,6 +27,7 @@ gam user user@domain.com check serviceaccount
 ```
 
 ## Definitions
+```
 <PeopleResourceName> ::= people/<String>
 <PeopleResourceNameList> ::= "<PeopleResourceName>(,<PeopleResourceName>)*"
 <PeopleResourceNameEntity> ::=
