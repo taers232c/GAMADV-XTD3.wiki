@@ -4,7 +4,6 @@
 - [Notes](#notes)
 - [Definitions](#definitions)
 - [Display Domain Contacts](#display-domain-contacts)
-- [Delete Domain Contacts](#delete-domain-contacts)
 - [Display Domain Profiles](#display-domain-profiles)
 
 ## API documentation
@@ -72,10 +71,6 @@ gam user user@domain.com check serviceaccount
         userdefined
 <PeopleFieldNameList> ::= "<PeopleFieldName>(,<PeopleFieldName>)*"
 ```
-## Delete Domain Contacts
-```
-gam delete domaincontacts <PeopleResourceNameEntity>
-```
 
 ## Display Domain Contacts
 ### Display as an indented list of keys and values.
@@ -91,13 +86,6 @@ By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam show domaincontacts
-        [query <String>]
-        [mergesources <PeopleMergeSourceName>]
-        [allfields|(fields <PeopleFieldNameList>)]
-        [formatjson]
-
-gam show people
-        source contacts
         [query <String>]
         [mergesources <PeopleMergeSourceName>]
         [allfields|(fields <PeopleFieldNameList>)]
@@ -118,13 +106,6 @@ By default, Gam displays the information as an indented list of keys and values.
 ### Display as a CSV file.
 ```
 gam print domaincontacts [todrive <ToDriveAttribute>*]
-        [query <String>]
-        [mergesources <PeopleMergeSourceName>]
-        [allfields|(fields <PeopleFieldNameList>)]
-        [formatjson [quotechar <Character>]]
-
-gam print people [todrive <ToDriveAttribute>*]
-        source contacts
         [query <String>]
         [mergesources <PeopleMergeSourceName>]
         [allfields|(fields <PeopleFieldNameList>)]
@@ -151,7 +132,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Display Domain Profiles
 ### Display as an indented list of keys and values.
 ```
-gam info domainprofiles <PeopleResourceNameEntity>
+gam info people|domainprofiles <PeopleResourceNameEntity>
         [allfields|(fields <PeopleFieldNameList>)]
         [formatjson]
 ```
@@ -161,14 +142,7 @@ By default, Gam displays the fields `names,emailaddresses`.
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam show domainprofiles
-        [query <String>]
-        [mergesources <PeopleMergeSourceName>]
-        [allfields|(fields <PeopleFieldNameList>)]
-        [formatjson]
-
-gam show people
-        source profiles
+gam show people|domainprofiles
         [query <String>]
         [mergesources <PeopleMergeSourceName>]
         [allfields|(fields <PeopleFieldNameList>)]
@@ -188,14 +162,7 @@ By default, Gam displays the information as an indented list of keys and values.
 
 ### Display as a CSV file.
 ```
-gam print domainprofiles [todrive <ToDriveAttribute>*]
-        [query <String>]
-        [mergesources <PeopleMergeSourceName>]
-        [allfields|(fields <PeopleFieldNameList>)]
-        [formatjson [quotechar <Character>]]
-
-gam print people [todrive <ToDriveAttribute>*]
-        source profiles
+gam print people|domainprofiles [todrive <ToDriveAttribute>*]
         [query <String>]
         [mergesources <PeopleMergeSourceName>]
         [allfields|(fields <PeopleFieldNameList>)]
