@@ -78,7 +78,7 @@ gam user user@domain.com check serviceaccount
         urls|
         userdefined
 <PeopleFieldNameList> ::= "<PeopleFieldName>(,<PeopleFieldName>)*"
-
+```
 ## Display User People Profile
 ### Display as an indented list of keys and values.
 ```
