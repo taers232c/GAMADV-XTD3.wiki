@@ -81,7 +81,7 @@
 <DeviceUserFieldName> ::=
         compromisedstate|
         createtime|
-        firstsyncime|
+        firstsynctime|
         languagecode|
         lastsynctime|
         managementstate|
