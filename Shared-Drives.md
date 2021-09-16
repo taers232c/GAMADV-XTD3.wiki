@@ -407,7 +407,7 @@ gam <UserTypeEntity> delete drivefileacl <SharedDriveEntityAdmin> <DriveFilePerm
 By default, when an ACL is added/updated, GAM outputs details of the ACL. The `nodetails` option
 suppresses this output.
 
-By default, the file ID is displayed in the output; to see the file name, use the 'showtitles`
+By default, the file ID is displayed in the output; to see the file name, use the `showtitles`
 option; this requires an additional API call per file.
 
 ### Process multiple ACLs.
