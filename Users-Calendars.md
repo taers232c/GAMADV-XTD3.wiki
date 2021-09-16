@@ -179,9 +179,10 @@ gam user advisor@domain.com add calendars courses_with_student student@domain.co
 ## Display calendar lists
 ### Display as an indented list of keys and values.
 ```
-gam <UserTypeEntity> show calendars [permissions]
-         [primary] <CalendarSelectProperty>* [noprimary]
-         [nogroups] [noresources] [nosystem] [nousers]
+gam <UserTypeEntity> show calendars
+         [primary] <CalendarSelectProperty>*
+         [noprimary] [nogroups] [noresources] [nosystem] [nousers]
+         [permissions]
          [formatjson]
 ```
 By default, information for all visible, non-deleted calendars is shown.
@@ -203,9 +204,10 @@ By default, Gam displays the information as an indented list of keys and values.
 
 ### Display as a CSV file.
 ```
-gam <UserTypeEntity> print calendars [todrive <ToDriveAttribute>*] [permissions]
+gam <UserTypeEntity> print calendars [todrive <ToDriveAttribute>*]
          [primary] <CalendarSelectProperty>*
          [noprimary] [nogroups] [noresources] [nosystem] [nousers]
+         [permissions]
          [formatjson] [delimiter <Character>] [quotechar <Character>]
 ```
 By default, information for all visible, non-deleted calendars is shown.
