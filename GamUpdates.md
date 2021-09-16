@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.07.28
+
+Fixed bug in `gam user user@domain.com remove calendars courses_with_teacher user@domain.com` that caused a trap.
+
 ### 6.07.27
 
 Updated from `Cloud Identity Groups API` version v1beta1 to version v1.
