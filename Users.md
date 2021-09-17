@@ -136,7 +136,6 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
 ```
 ```
 <UserBasicAttribute> ::=
-        (agreed2terms|agreedtoterms <Boolean>)|
         (archived <Boolean>)|
         (changepassword|changepasswordatnextlogin <Boolean>)|
         (base64-md5|base64-sha1|crypt|sha|sha1|sha-1|md5|nohash)|
