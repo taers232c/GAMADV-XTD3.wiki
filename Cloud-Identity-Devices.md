@@ -161,8 +161,8 @@ gam sync devices
         (devicetype_column <String>)|(static_devicetype <DeviceType>)
         (serialnumber_column <String>)
         [assettag_column <String>]
-        [unassigned_missing_action delete|wipe|donothing]
-        [assigned_missing_action delete|wipe|donothing]
+        [unassigned_missing_action delete|wipe|none]
+        [assigned_missing_action delete|wipe|none]
         [preview]
 ```
 

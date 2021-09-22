@@ -1,19 +1,35 @@
-# Users - People
+# Users - People - Contacts & Profiles
 - [API documentation](#api-documentation)
 - [Notes](#notes)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
-- [Display User People Profile](#display-user-people-profile)
-- [Delete User People Contacts](#delete-user-people-contacts)
-- [Display User People Contacts](#display-user-people-contacts)
+- [Select User Contacts](#select-user-contacts)
+- [Create User Contacts](#create-user-contacts)
+- [Update User Contacts](#update-user-contacts)
+- [Delete User Contacts](#delete-user-contacts)
+- [Clear Old Email Addresses From Contacts](#clear-old-email-addresses-from-contacts)
+- [Delete Duplicate Email Addresses From Contacts](#delete-duplicate-email-addresses-from-contacts)
+- [Manage User Contact Photos](#manage-user-contact-photos)
+- [Display User Contacts](#display-user-contacts)
 - [Display User Other Contacts](#display-user-other-contacts)
+- [Copy User Other Contacts to My Contacts](#copy-user-other-contacts-to-my-contacts)
+- [Manage User Contact Groups](#manage-user-contact-groups)
 - [Display User Contact Groups](#display-user-contact-groups)
+- [Display User People Profile](#display-user-people-profile)
 
 ## API documentation
 * https://developers.google.com/people/api/rest/v1/people/get
 * https://developers.google.com/people/contacts-api-migration
 
 ## Notes
+As of version `6.28.00`, GAM uses the People API to manage user contacts rather than the Contacts API.
+
+Most commands will work unchanged but Google has completely changed how the data is presented. If you
+have scripts that process the output from `print contacts` for example, they will have to be changed.
+
+You might want to keep an older version of GAM available so you can compare the output from the two
+versions and make adjustments as necessary.
+
 To use these commands you must add the `People API` to your project and authorize the appropriate scopes:
 * `Client Access` - `People Directory API - read only`.
 * `Service Account Access`
@@ -33,19 +49,56 @@ gam user user@domain.com check serviceaccount
 <PeopleResourceNameEntity> ::=
         <PeopleResourceNameNameList> | <FileSelector> | <CSVFileSelector> | <CSVDataSelector>
 
-<OtherContactFieldName> ::=
-        emailaddresses|
-        phonenumbers|
-        names
-<OtherContactFieldNameList> ::= "<OtherContactFieldName>(,<OtherContactFieldName>)*"
+<PeopleContactGroupName> ::= <String>
+<PeopleContactGroupResourceName> ::= (contactgroup/<String>)|<String>
+<PeopleContactGroupItem> ::= <PeopleContactGroupResourceName>|<PeopleContactGroupName>
+<PeopleContactGroupList> ::= "<PeopleContactGroupItem>(,<PeopleContactGroupItem>)*"
+<PeopleContactGroupEntity> ::=
+        <PeopleContactGroupList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 
-<PeopleContactGroupFieldName> ::=
-        clientdata|
-        grouptype|
-        membercount|
-        metadata|
-        name
-<PeopleContactGroupFieldNameList> ::= "<PeopleContactGroupFieldName>(,<PeopleContactGroupFieldName>)*"
+<PeopleContactAttribute> ::=
+        (additionalname|middlename <String>)|
+        (address clear|(work|home|other|<String> ((formatted|unstructured <String>)|(streetaddress <String>)|(pobox <String>)|
+            (neighborhood <String>)|(locality <String>)|(region <String>)|(postalcode <String>)|(country <String>))* notprimary|primary))|
+        (billinginfo <String>)|
+        (biography|biographies <String>|(file <FileName> [charset <Charset>])|(gdoc <UserGoogleDoc>))|
+        (birthday <Date>)|
+        (calendar clear|(work|home|free-busy|<String> <URL> notprimary|primary))|
+        (clientdata <String> <String>)|
+        (directoryserver <String>)|
+        (email clear|(work|home|other|<String> <EmailAddress> notprimary|primary))|
+        (event clear|(anniversary|other|<String> <Date>))|
+        (externalid clear|(account|customer|network|organization|<String> <String>))|
+        (familyname|lastname <String>)|
+        (fileas <String>)|
+        (gender female|male)|
+        (givenname|firstname <String>)|
+        (im clear|(work|home|other|<String> aim|gtalk|icq|jabber|msn|net_meeting|qq|skype|yahoo <String> notprimary|primary))|
+        (interests clear|<String>)|
+        (initials <String>)|
+        (jot clear|(work|home|other|keywords|user> <String>))|
+        (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])|
+        (language <Language>)|
+        (locale clear|<Language>)|
+        (location clear|<String>)|
+        (maidenname <String>)|
+        (mileage <String>)|
+        (name <String>)|
+        (nickname <String>)|
+        (note <String>|(file <FileName> [charset <Charset>])|(gdoc <UserGoogleDoc>))|
+        (occupation clear|<String>)|
+        (organization clear|(work|other|<String> <String> ((location <String>)|(department <String>)|(title <String>)|(jobdescription <String>)|(symbol <String>))* notprimary|primary))|
+        (phone clear|(work|home|other|fax|work_fax|home_fax|other_fax|main|company_main|assistant|mobile|work_mobile|pager|work_pager|car|radio|callback|isdn|telex|tty_tdd|<String> <String> notprimary|primary))|
+        (prefix <String>)|
+        (priority low|normal|high)
+        (relation clear|(spouse|child|mother|father|parent|brother|sister|friend|relative|domestic_partner|manager|assistant|referred_by|partner|<String> <String>))|
+        (sensitivity confidential|normal|personal|private)
+        (shortname <String>)|
+        (skills clear|<String>)|
+        (subject <String>)|
+        (suffix <String>)|
+        (userdefinedfield clear|(<String> <String>))|
+        (website clear|(app_install_page|blog|ftp|home|home_page|other|profile|reservations|work|<String> <URL> notprimary|primary))
 
 <PeopleFieldName> ::=
         addresses|
@@ -76,14 +129,156 @@ gam user user@domain.com check serviceaccount
         sipaddresses|
         skills|
         urls|
+        updated|updatetime|
         userdefined
 <PeopleFieldNameList> ::= "<PeopleFieldName>(,<PeopleFieldName>)*"
+
+<PeopleOtherContactFieldName> ::=
+        emailaddresses|
+        phonenumbers|
+        names
+<PeopleOtherContactFieldNameList> ::= "<PeopleOtherContactFieldName>(,<PeopleOtherContactFieldName>)*"
+
+<PeopleContactGroupAttribute> ::=
+        (clientdata <String> <String>)|
+        (json [charset <Charset>] <JSONData>) | (json file <FileName> [charset <Charset>])|
+        name <String>
+
+<PeopleContactGroupFieldName> ::=
+        clientdata|
+        grouptype|
+        membercount|
+        metadata|
+        name
+<PeopleContactGroupFieldNameList> ::= "<PeopleContactGroupFieldName>(,<PeopleContactGroupFieldName>)*"
+
 ```
-## Display User People Profile
+## Select User Contacts
+You specify contacts by ID or by selection qualifiers.
+### For commands other than `print|show'
+```
+<PeopleUserContactSelection> ::=
+        [query <QueryContact>]
+        [selectcontactgroup <PeopleContactGroupItem>]
+        [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
+```
+Selection qualifiers may be combined.
+* `query <QueryContact>` - Fulltext query on contacts data fields. See: https://developers.google.com/contacts/v3/reference#contacts-query-parameters-reference
+* `selectcontactgroup <PeopleContactGroupItem>` - Specify a specific contact group
+* `emailmatchpattern <RegularExpression>` - Select contacts that have an email address matching `<RegularExpression>`
+* `emailmatchpattern <RegularExpression> emailmatchtype work|home|other|<String>` - Select contacts that have an email address matching `<RegularExpression>` and a specific type
+* `emailmatchpattern ".*" emailmatchtype work|home|other|<String>` - Select contacts that have any email address with a specific type
+
+```
+### For `print|show' commands
+<PeopleUserContactSelection> ::=
+        [query <QueryContact>]
+        [(selectcontactgroup <PeopleContactGroupItem>)|selectothercontacts]]
+        [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
+```
+Selection qualifiers may be combined.
+* `query <QueryContact>` - Fulltext query on contacts data fields. See: https://developers.google.com/contacts/v3/reference#contacts-query-parameters-reference
+* `selectcontactgroup <PeopleContactGroupItem>` - Specify a specific contact group
+* `selectothercontacts` - Specify the "Other Contacts" group
+* `emailmatchpattern <RegularExpression>` - Select contacts that have an email address matching `<RegularExpression>`
+* `emailmatchpattern <RegularExpression> emailmatchtype work|home|other|<String>` - Select contacts that have an email address matching `<RegularExpression>` and a specific type
+* `emailmatchpattern ".*" emailmatchtype work|home|other|<String>` - Select contacts that have any email address with a specific type
+
+## Create User Contacts
+```
+gam <UserTypeEntity> create contact <PeopleContactAttribute>+
+        (contactgroup <PeopleContactGroupItem>)*
+```
+You may specify zero or more contact groups with `(contactgroup <PeopleContactGroupItem>)*`;
+these contact groups define the complete contact group list for the contact.
+
+## Update User Contacts
+```
+gam <UserTypeEntity> update contacts <PeopleResourceNameEntity>|(<PeopleUserContactSelection> endquery) <PeopleContactAttribute>+
+        (contactgroup <PeopleContactGroupItem>)*|((addcontactgroup <PeopleContactGroupItem>)* (removecontactgroup <PeopleContactGroupItem>)*)
+```
+User contacts may be assigned to Contact Groups or may be unassigned and appear under Other Contacts. The Contacts API
+allows selection of contacts by Contact Group; in Gam you specify `selectcontactgroup <PeopleContactGroupItem>`. However, the API
+does not allow selection of contacts from the Other Contacts section. If you specify `selectothercontacts`, then GAM will select only the contacts from "Other Contacts".
+
+You may specify zero or more contact groups with `(contactgroup <PeopleContactGroupItem>)*`;
+these contact groups define the complete contact group list for the contact.
+
+You may specify zero or more contact groups with `(addcontactgroup <PeopleContactGroupItem>)*`;
+these contact groups will be added to the current contact group list for the contact.
+
+You may specify zero or more contact groups with `(removecontactgroup <PeopleContactGroupItem>)*`;
+these contact groups will be removed from the current contact group list for the contact.
+
+When `contactgroup` is specified, `addcontactgroup` and `removecontactgroup` are ignored.
+
+You can clear all contact groups from a contact with `contactgroup clear`.
+
+## Delete User Contacts
+
+```
+gam <UserTypeEntity> delete contacts <PeopleResourceNameEntity>|<PeopleUserContactSelection>
+```
+User contacts may be assigned to Contact Groups or may be unassigned and appear under Other Contacts. The Contacts API
+allows selection of contacts by Contact Group; in Gam you specify `selectcontactgroup <PeopleContactGroupItem>`. However, the API
+does not allow selection of contacts from the Other Contacts section. If you specify `selectothercontacts`, then GAM will select only the contacts from "Other Contacts".
+
+## Clear Old Email Addresses From Contacts
+```
+gam <UserTypeEntity> clear contacts <PeopleResourceNameEntity>|<PeopleUserContactSelection>
+        [emailclearpattern <RegularExpression>] [emailcleartype work|home|other|<String>]
+        [delete_cleared_contacts_with_no_emails]
+```
+Typically, you would select contacts by `emailmatchpattern <RegularExpression>` (and optionally `emailmatchtype work|home|other|<String>`),
+then the matching email addresses will be cleared from the user's contact's email list. The contact itself is updated, not deleted.
+Email addresses that don't match will be unaffected. If you want to clear all email addresses of a particular type,
+use `emailmatchpattern ".*" emailmatchtype work|home|other|<String>`.
+
+You can specify `emailclearpattern <RegularExpression>` (and optionally `emailcleartype work|home|other|<String>`) if you want to
+clear email addresses other than the ones used to match the contacts or if you specify `<PeopleResourceNameEntity>`.
+
+A contact may contain no email addresses after matching email addresses are cleared. If you do not want to keep contacts with no
+email addresses after clearing, use the `delete_cleared_contacts_with_no_emails` option and they will be deleted.
+Contacts with no email addresses before clearing will not be affected.
+
+### Example
+For example, you want to eliminate any contact email addresses that use your company's old domain name.
+First, do `show contacts emailmatchpattern "<RegularExpression>"` to verify that you're getting the right contacts.
+Then do `clear contacts emailmatchpattern "<RegularExpression>"` to clear the email addresses.
+```
+gam user user@domain.com show contacts emailmatchpattern ".*@olddomain.com" fields email
+gam user user@domain.com clear contacts emailmatchpattern ".*@olddomain.com"
+```
+
+## Delete Duplicate Email Addresses From Contacts
+If the same email address appears multiple times within a contact, all but the first will be deleted.
+```
+gam <UserTypeEntity> dedup contacts <PeopleResourceNameEntity>|<PeopleUserContactSelection> [matchType [<Boolean>]]
+```
+If neither `<PeopleResourceNameEntity>` or `<PeopleUserContactSelection>` is specified, all contacts are checked for duplicates.
+
+By default, the email type `work|home|other|<String>` is ignored, all duplicates, regardless of type,
+will be deleted. If `matchtype` is true, only duplicate email addresses with the same type will be deleted.
+
+## Manage User Contact Photos
+```
+gam <UserTypeEntity> update contactphotos <PeopleResourceNameEntity>|<PeopleUserContactSelection>
+        [drivedir|(sourcefolder <FilePath>)] [filename <FileNamePattern>]
+gam <UserTypeEntity> get contactphotos <PeopleResourceNameEntity>|<PeopleUserContactSelection>
+        [drivedir|(targetfolder <FilePath>)] [filename <FileNamePattern>]
+gam <UserTypeEntity> delete contactphotos <PeopleResourceNameEntity>|<PeopleUserContactSelection>
+
+```
+The default directory is the current working directory, `drivedir` specifies the value of drive_dir from gam.cfg and
+`sourcefolder/targetfolder <FilePath>` specifies a user-chosen path.
+`<FileNamePattern>` can contain the strings `#email#` and `#contactid#` which will be replaced by the the contact's primary emailaddress or the contact ID.
+If not specified, `<FileNamePattern>` defaults to `#contactid#.jpg`.
+
+## Display User Contacts
 ### Display as an indented list of keys and values.
 ```
-gam <UserTypeEntity> show peopleprofile
-        [allfields|(fields <PeopleFieldNameList>])
+gam <UserTypeEntity> info contacts <PeopleResourceNameEntity>
+        [allfields|(fields <PeopleFieldNameList>)] [showgroups] [showmetadata]
         [formatjson]
 ```
 By default, Gam displays the fields `names,emailaddresses`.
@@ -91,47 +286,10 @@ By default, Gam displays the fields `names,emailaddresses`.
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
-
-### Display as a CSV file.
 ```
-gam <UserTypeEntity> print peopleprofile [todrive <ToDriveAttribute>*]
-        [allfields|(fields <PeopleFieldNameList>)]
-        [formatjson [quotechar <Character>]]
-```
-By default, Gam displays the fields `names,emailaddresses`.
-* `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
-
-By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
-* `formatjson` - Display the fields in JSON format.
-
-By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
-the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
-When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
-The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
-`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
-
-## Delete User People Contacts
-```
-gam <UserTypeEntity> delete peoplecontacts <PeopleResourceNameEntity>
-```
-
-## Display User People Contacts
-### Display as an indented list of keys and values.
-```
-gam <UserTypeEntity> info peoplecontacts <PeopleResourceNameEntity>
-        [allfields|(fields <PeopleFieldNameList>)]
-        [formatjson]
-```
-By default, Gam displays the fields `names,emailaddresses`.
-* `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
-
-By default, Gam displays the information as an indented list of keys and values.
-* `formatjson` - Display the fields in JSON format.
-```
-gam <UserTypeEntity> show peoplecontacts
-        [query <String>]
+gam <UserTypeEntity> show contacts <PeopleUserContactSelection>
         [orderby firstname|lastname|(lastmodified ascending)|(lastnodified descending)
-        [allfields|(fields <PeopleFieldNameList>)]
+        [countsonly|allfields|(fields <PeopleFieldNameList>)] [showgroups] [showmetadata]
         [formatjson]
 ```
 By default, Gam displays all of a user's people contacts.
@@ -146,10 +304,9 @@ By default, Gam displays the information as an indented list of keys and values.
 
 ### Display as a CSV file.
 ```
-gam <UserTypeEntity> print peoplecontacts [todrive <ToDriveAttribute>*]
-        [query <String>]
+gam <UserTypeEntity> print contacts [todrive <ToDriveAttribute>*] <PeopleUserContactSelection>
         [orderby firstname|lastname|(lastmodified ascending)|(lastnodified descending)
-        [allfields|(fields <PeopleFieldNameList>)]
+        [countsonly|allfields|(fields <PeopleFieldNameList>)] [showgroups] [showmetadata]
         [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays all of a user's people contacts.
@@ -173,7 +330,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ```
 gam <UserTypeEntity> show othercontacts
         [query <String>]
-        [allfields|(fields <OtherContactFieldNameList>)]
+        [countsonly|allfields|(fields <PeopleOtherContactFieldNameList>)] [showmetadata]
         [formatjson]
 ```
 By default, Gam displays all of a user's other contacts.
@@ -190,7 +347,7 @@ By default, Gam displays the information as an indented list of keys and values.
 ```
 gam <UserTypeEntity> print othercontacts [todrive <ToDriveAttribute>*]
         [query <String>]
-        [allfields|(fields <OtherContactFieldNameList>)]
+        [countsonly|allfields|(fields <PeopleOtherContactFieldNameList>)] [showmetadata]
         [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays all of a user's other contacts.
@@ -209,11 +366,25 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
+## Copy User Other Contacts to My Contacts
+```
+gam <UserTypeEntity> copy othercontacts <PeopleResourceNameEntity>|<PeopleUserContactSelection>
+```
+## Manage User Contact Groups
+```
+gam <UserTypeEntity> create contactgroup <PeopleContactGroupAttribute>+
+gam <UserTypeEntity> update contactgroup <PeopleContactGroupItem> <PeopleContactGroupAttribute>+
+gam <UserTypeEntity> delete contactgroups <PeopleContactGroupEntity>
+```
+
 ## Display User Contact Groups
 ### Display as an indented list of keys and values.
 ```
-gam <UserTypeEntity> show peoplecontactgroups
-        [allfields|(fields <PeopleContactGroupFieldNameList>)]
+gam <UserTypeEntity> info contactgroups <PeopleContactGroupEntity>
+        [allfields|(fields <PeopleContactGroupFieldList>)] [showmetadata]
+        [formatjson]
+gam <UserTypeEntity> show ontactgroups
+        [allfields|(fields <PeopleContactGroupFieldNameList>)] [showmetadata]
         [formatjson]
 ```
 By default, Gam displays the fields `name,metadata,grouptype,membercount`.
@@ -224,8 +395,8 @@ By default, Gam displays the information as an indented list of keys and values.
 
 ### Display as a CSV file.
 ```
-gam <UserTypeEntity> print peoplecontactgroups [todrive <ToDriveAttribute>*]
-        [allfields|(fields <PeopleContactGroupFieldNameList>)]
+gam <UserTypeEntity> print contactgroups [todrive <ToDriveAttribute>*]
+        [allfields|(fields <PeopleContactGroupFieldNameList>)] [showmetadata]
         [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays the fields `name,metadata,grouptype,membercount`.
@@ -239,3 +410,35 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
+## Display User People Profile
+### Display as an indented list of keys and values.
+```
+gam <UserTypeEntity> show peopleprofile
+        [allfields|(fields <PeopleFieldNameList>]) [showmetadata]
+        [formatjson]
+```
+By default, Gam displays the fields `names,emailaddresses`.
+* `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
+
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+
+### Display as a CSV file.
+```
+gam <UserTypeEntity> print peopleprofile [todrive <ToDriveAttribute>*]
+        [allfields|(fields <PeopleFieldNameList>)] [showmetadata]
+        [formatjson [quotechar <Character>]]
+```
+By default, Gam displays the fields `names,emailaddresses`.
+* `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
+
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
+* `formatjson` - Display the fields in JSON format.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
