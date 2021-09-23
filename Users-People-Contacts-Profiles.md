@@ -31,11 +31,14 @@ You might want to keep an older version of GAM available so you can compare the 
 versions and make adjustments as necessary.
 
 To use these commands you must add the `People API` to your project and authorize the appropriate scopes:
-* `Client Access` - `People Directory API - read only`.
+* `Client Access`
+  * `People API (supports readonly)`
+  * `People Directory API - read only`.
 * `Service Account Access`
+  * `OAuth2 API`: https://www.googleapis.com/auth/userinfo.profile
+  * `People API (supports readonly)`: https://www.googleapis.com/auth/contacts
   * `People API - Other Contacts - read only`: https://www.googleapis.com/auth/contacts.other.readonly
   * `People Directory API - read only`: https://www.googleapis.com/auth/directory.readonly
-  * `OAuth2 API`: https://www.googleapis.com/auth/userinfo.profile
 ```
 gam update project
 gam oauth create
