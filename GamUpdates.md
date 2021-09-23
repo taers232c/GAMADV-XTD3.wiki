@@ -7,6 +7,16 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.07.31
+
+Fixed bugs in `gam sync devices` that rendered it useless.
+
+Deleted most local copies of Google and non-standard Python libraries.
+If you are using the source verson of GAMADV-XTD3, do the following command to update your Python libraries.
+```
+pip install --upgrade -r src/requirements.txt
+```
+
 ### 6.07.30
 
 Update Google API libraries.
