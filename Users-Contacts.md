@@ -1,4 +1,5 @@
 # User Contacts
+- [Notes](#notes)
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
@@ -15,6 +16,17 @@
 - [Display user contacts](#display-user-contacts)
 - [Manage user contact groups](#manage-user-contact-groups)
 - [Display user contact groups](#display-user-contact-groups)
+
+## Notes
+As of version `6.28.00`, GAM uses the People API to manage user contacts rather than the Contacts API.
+
+Most commands will work unchanged but Google has completely changed how the data is presented. If you
+have scripts that process the output from `print contacts` for example, they will have to be changed.
+
+You might want to keep an older version of GAM available so you can compare the output from the two
+versions and make adjustments as necessary.
+
+[Users - People - Contacts & Profiles](Users-People-Contacts-Profiles)
 
 ## API documentation
 * https://developers.google.com/admin-sdk/domain-shared-contacts/

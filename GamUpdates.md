@@ -7,6 +7,19 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.08.00
+
+GAM now uses the People API to manage user contacts rather than the Contacts API.
+
+Most commands will work unchanged but Google has completely changed how the data is presented. If you
+have scripts that process the output from `print contacts` for example, they will have to be changed.
+
+You might want to keep an older version of GAM available so you can compare the output from the two
+versions and make adjustments as necessary.
+
+This is work in progress, report issues/problems.
+* https://github.com/taers232c/GAMADV-XTD3/wiki/Users-People-Contacts-Profiles
+
 ### 6.07.31
 
 Fixed bugs in `gam sync devices` that rendered it useless.

@@ -1,6 +1,6 @@
 # Users - People - Contacts & Profiles
-- [API documentation](#api-documentation)
 - [Notes](#notes)
+- [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Select User Contacts](#select-user-contacts)
@@ -16,10 +16,6 @@
 - [Manage User Contact Groups](#manage-user-contact-groups)
 - [Display User Contact Groups](#display-user-contact-groups)
 - [Display User People Profile](#display-user-people-profile)
-
-## API documentation
-* https://developers.google.com/people/api/rest/v1/people/get
-* https://developers.google.com/people/contacts-api-migration
 
 ## Notes
 As of version `6.28.00`, GAM uses the People API to manage user contacts rather than the Contacts API.
@@ -44,6 +40,10 @@ gam update project
 gam oauth create
 gam user user@domain.com check serviceaccount
 ```
+
+## API documentation
+* https://developers.google.com/people/api/rest/v1/people/get
+* https://developers.google.com/people/contacts-api-migration
 
 ## Definitions
 ```
