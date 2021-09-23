@@ -16,6 +16,15 @@ If you are using the source verson of GAMADV-XTD3, do the following command to u
 ```
 pip install --upgrade -r src/requirements.txt
 ```
+You should delete the following files from `src/gam`:
+```
+distro.py,filelock.py
+```
+You should delete the following directories from `src/gam`:
+```
+dateutil,google,google_auth_httplib2,googleapiclient,
+httplib2,oauthlib,passlib,requests,requests_oauthlib
+```
 
 ### 6.07.30
 
