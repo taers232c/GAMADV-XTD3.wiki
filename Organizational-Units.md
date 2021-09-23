@@ -134,7 +134,7 @@ Suppose you have a CSV file cros.csv with a two columns: deviceId,OU
 
 All OUs will be updated with their associated devices.
 ```
-gam update ou csvkmd cros.csv keyfield OU datafield deviceId add csvdata deviceId
+gam update ou csvkmd cros.csv keyfield OU datafield deviceId add csvdata deviceId quickcrosmove
 ```
 
 ## Synchronize ChromeOS devices with an organizational unit
