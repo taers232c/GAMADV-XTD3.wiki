@@ -1,6 +1,6 @@
 # GAM Return Codes
 
-These are the return codes used by GAMADV-X.
+These are the return codes used by GAMADV-XTD3.
 
 ```
 SUCCESS_RC = 0
