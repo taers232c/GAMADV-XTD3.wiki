@@ -623,14 +623,14 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         [stripcrsfromname]
         [formatjson [quotechar <Character>]]
 ```
-By default, print filelist displays all files owned by the specified `<UserTypeEntity>`.
+By default, `print filelist` displays all files owned by the specified `<UserTypeEntity>`.
 
 See [Select files for Display file counts, list, tree](#select-files-for-Display-file-counts-list-tree)
 
 ## File selection by name and entity shortcuts for Display file list
 Select a subset of files by pre-defined queries.
 
-These options define a complete query, eliminating the initial "'me' in owners".
+These options define a complete query, eliminating the initial "`me` in owners".
 The `<DriveFileEntityShortcut>` option was added in version 5.04.00.
 ```
 <DriveFileEntityShortcut> ::=
