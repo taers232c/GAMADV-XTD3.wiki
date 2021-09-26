@@ -7,6 +7,14 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.08.03
+
+Use Python library pathvalidate to clean up filenames in `gam get drivefile|document`.
+If you are using the source verson of GAMADV-XTD3, do the following command to update your Python libraries.
+```
+pip install --upgrade -r src/requirements.txt
+```
+
 ### 6.08.02
 
 Updated `gam sync devices` to include the `assetTag` field, if specified, as part of the device
