@@ -184,6 +184,15 @@ use the following.
 ```
 gam <UserTypeEntity> update drivefile <DriveFileEntity> <DriveFileParentAttribute>
 ```
+
+Now, moving content is actually possible to a completely other drive, even in a completely other Workspace account, but there are some very specific requirements.
+
+1. In [Drive Sharing settings](https://admin.google.com/ac/appsettings/55656082996/sharing?hl=en) of the source domain in the root OU you must allow [Anyone to move files/folders outside of a Shared Drive](https://support.google.com/a/answer/60781?hl=en#zippy=%2Ccontrol-files-stored-on-shared-drives) (#5). That's because the root OU holds the settings for all SDs.
+
+2. The destination user must be a Manager of both the source (external) SD and the destination SD.
+
+3. The destination user must be allowed to move folders to SDs in the destination domain. That's accomplished by assigning a delegated admin role with that right in the destination domain.
+
 ## Complex moves
 ```
 gam <UserTypeEntity> move drivefile <DriveFileEntity> [newfilename <DriveFileName>]
