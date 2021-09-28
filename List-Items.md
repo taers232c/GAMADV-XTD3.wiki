@@ -1,6 +1,6 @@
 ## List Items
 - [Lists of basic items](#lists-of-basic-items)
-- [Quoting rules](#quoting-rules)
+- [List quoting rules](#list-quoting-rules)
 - [Basic Items](Basic-Items)
 
 ## Lists of basic items
@@ -86,7 +86,7 @@
 <TimeList> ::= "<Time>(,<Time>)*"
 <UserList> ::= "<UserItem>(,<UserItem>)*"
 ```
-## Quoting rules
+## List quoting rules
 Items in a list can be separated by commas or spaces; if an item itself contains a comma, a space or a single quote, special quoting must be used.
 Typically, you will enclose the entire list in double quotes and quote each item in the list as detailed below.
 

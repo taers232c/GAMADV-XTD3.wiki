@@ -24,6 +24,7 @@ Notes and Information
 * [BNF Syntax](BNF-Syntax)
 * [GAM Return Codes](GAM-Return-Codes)
 * [Python Regular Expressions](Python-Regular-Expressions)
+* [Command Line Parsing](Command-Line-Parsing)
 * [Rclone](Rclone)
 
 Definitions
