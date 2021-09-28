@@ -24,7 +24,6 @@ Notes and Information
 * [BNF Syntax](BNF-Syntax)
 * [GAM Return Codes](GAM-Return-Codes)
 * [Python Regular Expressions](Python-Regular-Expressions)
-* [Command Line Parsing](Command-Line-Parsing)
 * [Rclone](Rclone)
 
 Definitions
@@ -34,6 +33,7 @@ Definitions
 
 Command Processing
 * [Bulk Processing](Bulk-Processing)
+* [Command Line Parsing](Command-Line-Parsing)
 * [Command Logging and Progress](Command-Logging-Progress)
 * [Command data from Google Docs and Sheets](Command-Data-From-Google-Docs-And-Sheets)
 * [CSV Input Filtering](CSV-Input-Filtering)
