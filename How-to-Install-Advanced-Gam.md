@@ -1,4 +1,4 @@
-# Installation - Installing Advanced GAMADV-XTD3
+# Installing GAMADV-XTD3
 Use these steps if you have never used any version of GAM in your domain. They will create your GAM project
 and all necessary authentications.
 
@@ -38,7 +38,7 @@ to one of these files based on your shell:
 
 ### Set a working directory
 
-You should extablish a GAM working directory; you will store your GAM related
+You should establish a GAM working directory; you will store your GAM related
 data in this folder and execute GAM commands from this folder. You should not use
 /Users/admin/bin/gamadv-xtd3 or /Users/admin/GAMConfig for this purpose.
 This example assumes that the GAM working directory will be /Users/admin/GAMWork; If you've chosen
@@ -361,7 +361,7 @@ If not, make sure that you are logged in as a domain admin, then re-enter the li
 
 ### Verify GAMADV-XTD3 service account access.
 
-Wait a moment and then perform the following command; it it still fails, wait a bit longer, it can sometimes take serveral minutes
+Wait a moment and then perform the following command; it it still fails, wait a bit longer, it can sometimes take several minutes
 for the authorization to complete.
 ```
 admin@server:/Users/admin/bin/gamadv-xtd3$ gam user user@domain.com check serviceaccount
