@@ -17,7 +17,7 @@ In PowerShell, if you want an empty string argument, you must enter: ``` `"`" ``
 
 Command Prompt and PowerShell do not recognize smart or curly quotes, `“` and `”`, they can not be used to enclose arguments.
 
-Command Prompt and PowerShell do not recognize single quotes, `'', they can not be used to enclose arguments.
+Command Prompt and PowerShell do not recognize single quotes, `'`, they can not be used to enclose arguments.
 
 ## List quoting rules
 Items in a list can be separated by commas or spaces; if an item itself contains a comma, a space or a single quote, special quoting must be used.
