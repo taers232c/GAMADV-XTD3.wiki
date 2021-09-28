@@ -26,7 +26,7 @@ To embed a `'` in a string enclosed in `"`, enter `'`; `name "Test'Group"`.
 
 To embed a `"` in a string enclosed in `"`, enter `\"`; `name "Test\"Group"`.
 
-## Windows
+## Windows PowerShell
 
 In PowerShell, if you want an empty string argument, you must enter: ``` `"`" ```
 
