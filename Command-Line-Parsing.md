@@ -34,7 +34,7 @@ PowerShell does not recognize smart or curly quotes, `“` and `”`, they can n
 
 To embed a `'` in a string enclosed in `"`, enter `'`; `name "Test'Group"`.
 
-To embed a `"` in a string enclosed in `"`, enter ``` `" ```; `name "Test\"Group"`.
+To embed a `"` in a string enclosed in `"`, enter ``` `" ```; `name "Test`"Group"`.
 
 To embed a `'` in a string enclosed in `'`, enter `''`; `name "Test'Group"`.
 
