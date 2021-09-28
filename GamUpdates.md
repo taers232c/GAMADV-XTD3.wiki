@@ -7,6 +7,15 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.08.04
+
+Handle the following error in `gam move drivefile`:
+```
+ERROR: 400: crossDomainMoveRestriction - Bad Request. User message: "crossDomainMoveRestriction"
+```
+
+Improved error messages when an unknown contact ID is used in a command.
+
 ### 6.08.03
 
 Use Python library pathvalidate to clean up filenames in `gam get drivefile|document`.
