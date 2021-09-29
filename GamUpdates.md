@@ -7,6 +7,16 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.08.06
+
+Added `formatjson` to `gam info|show resoldsubscriptions` and `formatjson [quotechar <Character>]`
+to `gam print resoldsubscriptions`.
+
+Handle the following error as retryable when managing user's contacts:
+```
+ERROR: API access Denied
+```
+
 ### 6.08.05
 
 Added option `addcsvdata <FieldName> <String>` to `gam create drivefile ... csv`. This adds

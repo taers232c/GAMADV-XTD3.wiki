@@ -103,10 +103,22 @@ gam delete resoldsubscription <CustomerID> <SKUID> cancel|downgrade|transfer_to_
 ## Display Resold Subscriptions
 ```
 gam info resoldsubscription <CustomerID> <SKUID>
+        [formatjson]
 gam show resoldsubscriptions
         [customerid <CustomerID>] [customer_auth_token <String>] [customer_prefix <String>]
         [maxresults <Number>]
+        [formatjson]
+```
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+```
 gam print resoldsubscriptions [todrive <ToDriveAttribute>*]
         [customerid <CustomerID>] [customer_auth_token <String>] [customer_prefix <String>]
         [maxresults <Number>]
+        [formatjson [quotechar <Character>]]
 ```
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
