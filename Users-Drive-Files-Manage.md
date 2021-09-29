@@ -260,7 +260,7 @@ This will create a three column CSV file SharedDriveNamesIDs.csv with columns: U
 You are building student folders on a Shared Drive as an admin and want to add ACLs to the folders
 allowing the student write accessand you want a shortcut on the student's My Drive pointing to the folder.
 By adding the student's primary email address to the CSV output, it can be used in subsequent commands.
-Sustitute for admin@domain.com and <TeamDriveID>.
+Sustitute for admin@domain.com and `<TeamDriveID>`.
 ```
 Students.csv
 primaryEmail,Name

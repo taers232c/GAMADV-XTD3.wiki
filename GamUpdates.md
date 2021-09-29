@@ -14,7 +14,7 @@ additional columns of data to the CSV file output. For example, you are building
 on a Shared Drive as an admin and want to add ACLs to the folders allowing the student write access
 and you want a shortcut on the student's My Drive pointing to the folder. By adding the student's
 primary email address to the CSV output, it can be used in subsequent commands.
-Sustitute for admin@domain.com and <TeamDriveID>.
+Sustitute for admin@domain.com and `<TeamDriveID>`.
 ```
 Students.csv
 primaryEmail,Name
