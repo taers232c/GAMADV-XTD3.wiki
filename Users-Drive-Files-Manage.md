@@ -8,6 +8,7 @@
 - [Create files](#create-files)
   - [Create folders](#create-folders)
   - [Bulk Create Files and Folders](#bulk-create-files-and-folders)
+  - [Bulk Create Student Folders on a Shared Drive](#bulk-create-student-folders-on-a-shared-drive)
 - [Update files](#update-files)
 - [Download files](#download-files)
 - [Trash files](#trash-files)
@@ -165,6 +166,7 @@ gam <UserTypeEntity> create|add drivefile
         [localfile <FileName>|-] [drivefilename <DriveFileName>] [stripnameprefix <String>]
         <DriveFileCreateAttribute>* [enforcesingleparent <Boolean>]
         [csv [todrive <ToDriveAttribute>*]] [returnidonly|returnlinkonly|returneditlinkonly|showdetails]
+        (addcsvdata <FieldName> <String>)*
 ```
 By default, an empty file is created.
 
@@ -204,6 +206,7 @@ If `stripnameprefix <String>` is specified, `<String>` will be stripped from the
 
 By default, the user, file name and id values are displayed on stdout.
 * `csv [todrive <ToDriveAttribute>*]` - Write user, file name and id values to a CSV file.
+  * `addcsvdata <FieldName> <String>` - Add additional columns of data from the command lineto the output
 * `returnidonly` - Display just the file ID of the created file as output
 * `returnlinkonly` - Display just the file webViewLink of the created file as output
 * `returneditlinkonly` - Display just the file editLink of the created file as output
@@ -239,19 +242,39 @@ user Fred@yourdomain.com create drivefile drivefilename FooFolder mimetype gfold
 ```
 
 ## Bulk Create Files and Folders
-Make a CSV file FileNames.csv with at least two columns, User and name.
+Make a CSV file FileNames.csv with at least two columns, primaryEmail and Name.
 ```
 Files
-gam redirect csv ./FileNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv FileNames.csv gam user "~User" create drivefile drivefilename "~name" csv [other options as desired]
+gam redirect csv ./FileNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv FileNames.csv gam user "~primaryEmail" create drivefile drivefilename "~Name" csv [other options as desired]
 
 Folders
-gam redirect csv ./FileNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv FileNames.csv gam user "~User" create drivefile drivefilename "~name" csv mimetype gfolder [other options as desired]
+gam redirect csv ./FileNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv FileNames.csv gam user "~primaryEmail" create drivefile drivefilename "~Name" csv mimetype gfolder [other options as desired]
 
 Add a column mimetype to create files and folders
-gam redirect csv ./FileNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv FileNames.csv gam user "~User" create drivefile drivefilename "~name" csv mimetype "~mimetype" [other options as desired]
+gam redirect csv ./FileNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv FileNames.csv gam user "~primaryEmail" create drivefile drivefilename "~Name" csv mimetype "~mimetype" [other options as desired]
 ```
 This will create a three column CSV file SharedDriveNamesIDs.csv with columns: User,name,id
 * There will be a row for each file/folder.
+
+## Bulk Create Student Folders on a Shared Drive
+You are building student folders on a Shared Drive as an admin and want to add ACLs to the folders
+allowing the student write accessand you want a shortcut on the student's My Drive pointing to the folder.
+By adding the student's primary email address to the CSV output, it can be used in subsequent commands.
+Sustitute for admin@domain.com and <TeamDriveID>.
+```
+Students.csv
+primaryEmail,Name
+bob@domain.com,Bob Jones
+mary@domain.com, Mary Smith
+...
+
+# Create the student folders on the Shared Drive
+gam redirect csv ./StudentFolders.csv multiprocess csv Students.csv gam user admin@domain.com create drivefile mimetype gfolder drivefilename "~~Name~~ Digital Portfolio" parentid <TeamDriveID> csv addcsvdata primaryEmail "~primaryEmail"
+# Add ACLs granting the students write access to their folders; ~User refers to admin@domain.com
+gam csv StudentFolders.csv gam user "~User" add drivefileacl "~id" user "~primaryEmail" role writer
+# Add a shortcut to the folder on the student's My Drive
+gam csv StudentFolders.csv gam user "~primaryEmail" create drivefileshortcut "~id" parentid root
+```
 
 ## Update files
 ```
