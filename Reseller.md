@@ -105,7 +105,7 @@ gam delete resoldsubscription <CustomerID> <SKUID> cancel|downgrade|transfer_to_
 gam info resoldsubscription <CustomerID> <SKUID>
         [formatjson]
 gam show resoldsubscriptions
-        [customerid <CustomerID>] [customer_auth_token <String>] [customer_prefix <String>]
+        [customerid <CustomerID> [customer_auth_token <String>]]  [customer_prefix <String>]
         [maxresults <Number>]
         [formatjson]
 ```
@@ -113,7 +113,7 @@ By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam print resoldsubscriptions [todrive <ToDriveAttribute>*]
-        [customerid <CustomerID>] [customer_auth_token <String>] [customer_prefix <String>]
+        [customerid <CustomerID> [customer_auth_token <String>]] [customer_prefix <String>]
         [maxresults <Number>]
         [formatjson [quotechar <Character>]]
 ```
