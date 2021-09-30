@@ -8,7 +8,9 @@
 
 When entering `gam csv` commands, you should enclose references to CSV file headers in `"`; e.g., `name "~name"`.
 
-If an argument contains a `|`, `>`, or `<`, you must enclose the argument in `"`; e.g., `name "Test|Group"`.
+In bash, if an argument contains a `~`, `|`, `>`, or `<`, you must enclose the argument in `"`; e.g., `name "Test|Group"`.
+
+In zsh, if an argument contains a `~`, `|`, `!`, `>`, or `<`, you must enclose the argument in `'`; e.g., `name 'Test|Group'`.
 
 To embed a `'` in a string enclosed in `"`, enter `'`; `name "Test'Group"`.
 
