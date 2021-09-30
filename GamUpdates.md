@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.08.07
+
+Fixed bug in `gam <UserTypeEntity> create|update contact json <JSONData>` that failed to delete
+the read-only field `updateTime` field which caused the command to fail.
+
 ### 6.08.06
 
 Added `formatjson` to `gam info|show resoldsubscriptions` and `formatjson [quotechar <Character>]`
