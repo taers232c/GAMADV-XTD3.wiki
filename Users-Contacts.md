@@ -26,6 +26,9 @@ have scripts that process the output from `print contacts` for example, they wil
 You might want to keep an older version of GAM available so you can compare the output from the two
 versions and make adjustments as necessary.
 
+If you manage contacts in the contact group "Other Contacts", you will need to use an older version,
+as the People API has very little support for this.
+
 [Users - People - Contacts & Profiles](Users-People-Contacts-Profiles)
 
 ## API documentation

@@ -27,6 +27,9 @@ have scripts that process the output from `print contacts` for example, they wil
 You might want to keep an older version of GAM available so you can compare the output from the two
 versions and make adjustments as necessary.
 
+If you manage contacts in the contact group "Other Contacts", you will need to use an older version,
+as the People API has very little support for this.
+
 To use these commands you must add the `People API` to your project and authorize the appropriate scopes:
 * `Client Access`
   * `People API (supports readonly)`
@@ -59,6 +62,10 @@ gam user user@domain.com check serviceaccount
 <PeopleContactGroupList> ::= "<PeopleContactGroupItem>(,<PeopleContactGroupItem>)*"
 <PeopleContactGroupEntity> ::=
         <PeopleContactGroupList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+<PeopleUserContactSelection> ::=
+        [query <QueryContact>]
+        [selectcontactgroup <PeopleContactGroupItem>]
+        [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
 
 <PeopleContactAttribute> ::=
         (additionalname|middlename <String>)|
