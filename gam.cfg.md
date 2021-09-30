@@ -194,6 +194,9 @@ csv_output_row_filter
         A list of expressions used to select specific rows based on column values
         for inclusion in the CSV file written by a gam print command
         Default: ''
+csv_output_timestamp_column
+        Name of column in the CSV output file to contain a timestamp
+        Default: ''
 csv_output_users_audit
         Gam print commands that print objects belonging to users
         don't print rows for users that don't have any of the objects.
@@ -467,6 +470,7 @@ Section: DEFAULT
   csv_output_quote_char = '"'
   csv_output_row_drop_filter = ''
   csv_output_row_filter = ''
+  csv_output_timestamp_column = ''
   csv_output_users_audit = false
   customer_id = my_customer
   debug_level = 0
@@ -631,6 +635,7 @@ csv_output_line_terminator = lf
 csv_output_quote_char = '"'
 csv_output_row_drop_filter = 
 csv_output_row_filter = ''
+csv_output_timestamp_column = ''
 csv_output_users_audit = false
 customer_id = my_customer
 debug_level = 0

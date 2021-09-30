@@ -108,6 +108,7 @@ Section: DEFAULT
   csv_output_quote_char = '"'
   csv_output_row_drop_filter = ''
   csv_output_row_filter = ''
+  csv_output_timestamp_column = ''
   csv_output_users_audit = false
   customer_id = my_customer
   debug_level = 0
@@ -258,7 +259,7 @@ You will be given instructions on how to get the authorization on another comput
 admin@server:/Users/admin/bin/gamadv-xtd3$ rm -f /Users/admin/GAMConfig/oauth2.txt
 admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam version
 WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/GAMConfig/oauth2.txt, Not Found
-GAMADV-XTD3 6.08.06 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAMADV-XTD3 6.08.07 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.9.7 64-bit final
 MacOS High Sierra 10.13.6 x86_64
@@ -458,6 +459,7 @@ Section: DEFAULT
   csv_output_quote_char = '"'
   csv_output_row_drop_filter = ''
   csv_output_row_filter = ''
+  csv_output_timestamp_column = ''
   csv_output_users_audit = false
   customer_id = C01234567
   debug_level = 0
@@ -630,6 +632,7 @@ Section: DEFAULT
   csv_output_quote_char = '"'
   csv_output_row_drop_filter = ''
   csv_output_row_filter = ''
+  csv_output_timestamp_column = ''
   csv_output_users_audit = false
   customer_id = my_customer
   debug_level = 0
@@ -815,7 +818,7 @@ back to your Command Prompt/PowerShell window.
 C:\GAMADV-XTD3>del C:\GAMConfig\oauth2.txt
 C:\GAMADV-XTD3>gam version
 WARNING: Config File: C:\GAMConfig\gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: C:\GAMConfig\oauth2.txt, Not Found
-GAMADV-XTD3 6.08.06 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAMADV-XTD3 6.08.07 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.9.7 64-bit final
 Windows-10-10.0.17134 AMD64
@@ -1014,6 +1017,7 @@ Section: DEFAULT
   csv_output_quote_char = '"'
   csv_output_row_drop_filter = ''
   csv_output_row_filter = ''
+  csv_output_timestamp_column = ''
   csv_output_users_audit = false
   customer_id = C01234567
   debug_level = 0
