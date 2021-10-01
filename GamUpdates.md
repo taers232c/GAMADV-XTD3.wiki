@@ -10,7 +10,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 ### 6.08.07
 
 Fixed bug in `gam <UserTypeEntity> create|update contact json <JSONData>` that failed to delete
-the read-only field `updateTime` field which caused the command to fail.
+the read-only field `updateTime` which caused the command to fail.
 
 Added the following keyword to `gam.cfg` that causes GAM to add a timestamp column
 to the CSV output file; the value in each row is time at which the command started.
