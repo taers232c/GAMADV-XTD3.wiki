@@ -459,7 +459,7 @@ By default, no Service Account key information is displayed, use the following o
 
 ## Manage Service Account keys
 The `oauth2service.json` file contains a private key that is used to authenticate Service Account access.
-This private key will be referred to as the `current` privte key.
+This private key will be referred to as the `current` private key.
 
 Each Service Account in a project typically has one private key but it can have multiple keys; this might be the
 case if you have several users with Gam access where they will all access the same Service Account but with different keys.
