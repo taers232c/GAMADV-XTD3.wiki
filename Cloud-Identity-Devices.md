@@ -24,6 +24,7 @@
 * https://cloud.google.com/identity/docs/reference/rest/v1/devices.deviceUsers.clientStates
 
 ## Query documentation
+* https://developers.google.com/admin-sdk/directory/v1/search-operators
 * https://support.google.com/a/answer/7549103
 
 ## Definitions
