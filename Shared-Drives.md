@@ -152,7 +152,7 @@ owned by their organization, regardless of the admin's membership in any given S
 
 Two forms of the commands are available:
 * administrator named in oauth2.txt - domain administrator access implied
-* administrator specified on the command line - use the `adminaccess` option to choose domain adminstrator access as opposed to member access
+* administrator specified on the command line - use the `adminaccess` option to choose domain administrator access as opposed to member access
 
 ## Display Shared Drive themes
 ```
