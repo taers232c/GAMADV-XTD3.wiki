@@ -162,11 +162,11 @@ The first `<String>` is a Product and the second `<String>` is a SKU.
 ```
 gam show licenses [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)|allskus|gsuite]
 ```
-By default, license counts are displayed for all Google products; use these options to select which producte/SKU license counts to display:
+By default, license counts are displayed for all Google products; use these options to select which products/SKU license counts to display:
 * `products|product <ProductIDList>` - Select specific products
 * `skus|sku <SKUIDList>` - Select specific SKUs
 * `allskus` - Select all Google product SKUs
-* `gsuite` - Select GSuite products: Google-Apps and 101031
+* `gsuite` - Select Google Workspace products: Google-Apps and 101031
 
 ## Display licenses
 ```
@@ -174,11 +174,11 @@ gam print licenses [todrive <ToDriveAttributes>*]
         [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)|allskus|gsuite]
         [countsonly]
 ```
-By default, licenses are displayed for all Google products; use these options to select which producte/SKU licenses to display:
+By default, licenses are displayed for all Google products; use these options to select which products/SKU licenses to display:
 * `products|product <ProductIDList>` - Select specific products
 * `skus|sku <SKUIDList>` - Select specific SKUs
 * `allskus` - Select all Google product SKUs
-* `gsuite` - Select GSuite products: Google-Apps and 101031
+* `gsuite` - Select Google Workspace products: Google-Apps and 101031
 
 By default, users and their licenses are displayed; use the `countsonly` option to only display total license counts.
 
