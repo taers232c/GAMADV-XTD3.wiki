@@ -72,6 +72,7 @@ and Cloud Identity Premium accounts. Unfortunately, even if you have the require
         expiretime|
         memberkey|
         name|
+        preferredmemberkey|
         role|
         type|
         updatetime|
