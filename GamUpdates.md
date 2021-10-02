@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.08.08
+
+Updated all commands that reference Cloud Identity Group members to use the field `preferredMemberKey`
+rather than the deprecated field `memberKey` which would cause traps.
+
 ### 6.08.07
 
 Fixed bug in `gam <UserTypeEntity> create|update contact json <JSONData>` that failed to delete
