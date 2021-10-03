@@ -37,6 +37,7 @@
 | Cloud Search | 1010350001 | cloudsearch |
 | G Suite Basic | Google-Apps-For-Business | gsuitebasic |
 | G Suite Business | Google-Apps-Unlimited | gsuitebusiness |
+| G Suite Legacy | Google-Apps | standard |
 | G Suite Lite | Google-Apps-Lite | gsuitelite |
 | Google Apps Message Security | Google-Apps-For-Postini | postini |
 | Google Chrome Device Management | Google-Chrome-Device-Management | cdm |
@@ -65,7 +66,6 @@
 | Google Workspace Enterprise Standard - Archived User | 1010340004 | wsentstanarchived |
 | Google Workspace Enterprise Standard | 1010020026 | wsentstan |
 | Google Workspace Essentials | 1010060001 | wsess |
-| Google Workspace Free/Standard | Google-Apps | standard |
 | Google Workspace Frontline | 1010020030 | workspacefrontline | workspacefrontlineworker |
 | Google Workspace Government | Google-Apps-For-Government | gsuitegov |
 | Google Workspace for Education Plus (Extra Student) | 1010310010 | gwepstudent |
