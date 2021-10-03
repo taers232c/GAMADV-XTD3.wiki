@@ -73,7 +73,7 @@ Limit the time period.
 Apply API filters.
 * `filter|filters <String>` - `<String>` is a comma separated list of filter expressions.
 
-Use the `filtertime.* <Time>` option to allow times, usually relative, to be substituted into the `filter <Sring>` option.
+Use the `filtertime.* <Time>` option to allow times, usually relative, to be substituted into the `filter <String>` option.
 The characters following `filtertime` can be any combination of lowercase letters and numbers.
 
 You can use `config csv_output_row_filter` to filter the events if the API filter can't produce the results you want.
@@ -188,10 +188,10 @@ If no report is available for the specified date, can an earlier date be used?
 * `nodatechange` - Do not report on an earlier date if no report is available for the specified date.
 
 If only partial report data is available for the specified date and applications, can an earlier date be used?
-* `fulldatarequired all` - Back up to an earler date to get complete data until all applications have full report data
-* `fulldatarequired <UserServiceNameList>` - Back up to an earler date to get complete data until all applications in `<UserServiceNameList>` have full report data
+* `fulldatarequired all` - Back up to an earlier date to get complete data until all applications have full report data
+* `fulldatarequired <UserServiceNameList>` - Back up to an earlier date to get complete data until all applications in `<UserServiceNameList>` have full report data
 
-By default, all porameters for all services are displayed, you select to display fewer parameters.
+By default, all parameters for all services are displayed, you select to display fewer parameters.
 * `fields|parameters <String>` - A list of service parameters separated by commas
 * `services <CustomerServiceNameList>` - All parameters for a list of services
 * `noauthorizedapps` - Do not display the `authorized_apps` parameter for the `accounts` service
@@ -289,13 +289,13 @@ If no report is available for the specified date, can an earlier date be used?
 * `nodatechange` - Do not report on an earlier date if no report is available for the specified date.
 
 If only partial report data is available for the specified date and applications, can an earlier date be used?
-* `fulldatarequired all` - Back up to an earler date to get complete data until all applications have full report data
-* `fulldatarequired <UserServiceNameList>` - Back up to an earler date to get complete data until all applications in `<UserServiceNameList>` have full report data
+* `fulldatarequired all` - Back up to an earlier date to get complete data until all applications have full report data
+* `fulldatarequired <UserServiceNameList>` - Back up to an earlier date to get complete data until all applications in `<UserServiceNameList>` have full report data
 
 Apply filters.
 * `filter|filters <String>` - `<String>` is a comma separated list of filter expressions.
 
-Use the `filtertime.* <Time>` option to allow times, usually relative, to be substituted into the `filter <Sring>` option.
+Use the `filtertime.* <Time>` option to allow times, usually relative, to be substituted into the `filter <String>` option.
 The characters following `filtertime` can be any combination of lowercase letters and numbers.
 
 Select the fields/parameters to display.
