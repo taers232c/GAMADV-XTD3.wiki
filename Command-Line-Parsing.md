@@ -54,3 +54,5 @@ Typically, you will enclose the entire list in double quotes and quote each item
    * ```"'it em','it,em',\"it'em\""```
 - Items, separated by spaces, with spaces, commas or single quotes in the items themselves
    * ```"'it em' 'it,em' \"it'em\""```
+
+Typical places where these rules apply are lists of OUs and Contact Groups.
