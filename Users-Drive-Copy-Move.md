@@ -66,6 +66,7 @@ gam <UserTypeEntity> copy drivefile <DriveFileEntity>
         [copysubfileparents none] [copysubfolderparents none]
         [copyfilepermissions [<Boolean>]]
         [copytopfolderpermissions [<Boolean>]] [copysubfolderpermissions [<Boolean>]]
+        [copysheetprotectedranges [<Boolean>]]
 ```
 The files/folders specified by `<DriveFileEntity>` are referred to as `source`, `target` refers to where those files are being copied.
 The files/folders specified by `<DriveFileEntity>` are referred to as `top`; when a folder is being copied recursively, the files/folders that it contains are referred as `sub`.
@@ -160,6 +161,12 @@ When copied, a target folder inherits the permissions of its parent folder; thes
 * `copysubfolderpermissions true` - The permissions of the source sub folders are copied to the target file; this is the default action.
 * `copysubfolderpermissions false` -  The permissions of the source sub folders are not not copied to the target file.
 
+### Google Sheet protected ranges
+When the Drive API copies a Google Sheet, the protected ranges within the sheet are not copied.
+* `copysheetprotectedranges false` - The protected ranges of the source file are not copied to the target file; this is the default action.
+* `copysheetprotectedranges true` - The permissions and protected ranges of the source file are copied to the target file.
+
+### Summary
 Use the `summary` option to get a two-line summary of the actions performed.
 
 By default, the user, file name, copied file name and id values are displayed on stdout.
