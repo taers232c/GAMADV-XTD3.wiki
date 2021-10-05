@@ -30,9 +30,9 @@ gam oauth create
 <PrinterAttribute> ::=
         (description <String>)|
         (displayname <String>)|
+        (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])|
         (makeandmodel <String>)|
         (ou|org|orgunit <OrgUnitItem>)|
-        (ownerid <EmailAddress>)|
         (uri <String>)|
         (driverless [<Boolean>])
 
