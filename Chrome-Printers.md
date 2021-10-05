@@ -6,12 +6,17 @@
 - [Manage printers](#manage-printers)
 - [Display printers](#display-printers)
 - [Display printer models](#display-printer-models)
+- [Bulk printer updates](#bulk-printer-updates)
 
 ## API documentation
 * https://developers.google.com/admin-sdk/chrome-printer/reference/rest
 
 ## Notes
 To use these features you must authorize the appropriate scope: `Directory API - Printers (supports readonly)`.
+
+As of 2021-10-05, `gam update printer` does not work due to some API problem. To update a printer,
+you'll have to delete it and create it.
+
 ```
 gam oauth create
 ```
@@ -129,3 +134,26 @@ gam print printermodels [todrive <ToDriveAttribute>*]
 ```
 If `filter <String>` isn't specified, all printer models are displayed.
 You can filter by manufacturer: `filter "manufacturer:XYX"`
+
+## Bulk printer updates
+Suppose you have replaced one model of printer with another and have to update the make and model.
+
+As of 2021-10-05, you'll have to delete and create the updated printer as `gam update printer` does not work due to some API problem.
+
+Get the list of printers.
+```
+gam redirect csv ./StudentPrinters.csv print printers formatjson quotechar "'" ou /Students
+```
+Edit StudentPrinters.csv and add a new column labelled `action`; it does not matter where you place the column.
+In each row's JSON data there will be an entry like this: `"makeAndModel": "vendor1 xy abcd"`; replace `vendor1 xy abcd`
+with `vendor2 ab wxyz` for the rows of interest and put an `x` in the `action` column.
+
+Delete the marked printers.
+```
+gam config csv_input_row_filter "action:regex:x" redirect stdout ./DeletePrinters.csv multiprocess redirect stderr stdout csv ./StudentPrinters.csv quptechar "'" gam delete printer "~id"
+```
+
+Recreate the marked printers with the updated `makeAndModel`.
+```
+gam config csv_input_row_filter "action:regex:x" redirect stdout ./CreatetePrinters.csv multiprocess redirect stderr stdout csv ./StudentPrinters.csv quotechar "'" gam create printer json "~JSON"
+```
