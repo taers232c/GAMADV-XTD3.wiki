@@ -16,6 +16,7 @@ Updated `gam update cigroups <GroupEntity> update [<GroupRole>] expires <Time> <
 to handle the following error:
 ```
 ERROR: 403: permissionDenied - Error(3005): Non-premium customers do not have access to certain premium features.
+```
 
 ### 6.08.10
 
