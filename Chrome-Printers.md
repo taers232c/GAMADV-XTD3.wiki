@@ -150,10 +150,10 @@ with `vendor2 ab wxyz` for the rows of interest and put an `x` in the `action` c
 
 Delete the marked printers.
 ```
-gam config csv_input_row_filter "action:regex:x" redirect stdout ./DeletePrinters.csv multiprocess redirect stderr stdout csv ./StudentPrinters.csv quptechar "'" gam delete printer "~id"
+gam config csv_input_row_filter "action:regex:x" redirect stdout ./DeletePrinters.txt multiprocess redirect stderr stdout csv ./StudentPrinters.csv quotechar "'" gam delete printer "~id"
 ```
 
 Recreate the marked printers with the updated `makeAndModel`.
 ```
-gam config csv_input_row_filter "action:regex:x" redirect stdout ./CreatetePrinters.csv multiprocess redirect stderr stdout csv ./StudentPrinters.csv quotechar "'" gam create printer json "~JSON"
+gam config csv_input_row_filter "action:regex:x" redirect stdout ./CreatetePrinters.txt multiprocess redirect stderr stdout csv ./StudentPrinters.csv quotechar "'" gam create printer json "~JSON"
 ```
