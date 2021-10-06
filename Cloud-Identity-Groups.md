@@ -15,9 +15,11 @@
 * https://developers.google.com/admin-sdk/groups-settings/v1/reference/groups
 * https://cloud.google.com/identity/docs/groups
 * https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups
+* https://support.google.com/a/answer/11192679
 
 ## Query documentation
 * https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups#dynamicgroupquery
+* https://cloud.google.com/identity/docs/reference/rest/v1beta1/SecuritySettings#MemberRestriction
 
 ## Cloud Identity Group Documentation
 * https://gsuiteupdates.googleblog.com/2020/08/new-api-cloud-identity-groups-google.html
@@ -62,6 +64,8 @@ and Cloud Identity Premium accounts. Unfortunately, even if you have the require
 <CIGroupTypeList> ::= "<CIGroupType>(,<CIGroupType>)*"
 <QueryDynamicGroup> ::= <String>
         See: https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups#dynamicgroupquery
+<QueryMemberRestrictions> ::= <String>
+        See: https://cloud.google.com/identity/docs/reference/rest/v1beta1/SecuritySettings#MemberRestriction
 
 <GroupSettingsAttribute> ::=
         (allowexternalmembers <Boolean>)|
@@ -227,6 +231,7 @@ gam create cigroup <EmailAddress> [copyfrom <GroupItem>] <GroupAttribute>
         [alias|aliases <EmailAddressList>] [dynamic <QueryDynamicGroup>]
 gam update cigroup <GroupEntity> [copyfrom <GroupItem>] <GroupAttribute>
         [makesecuritygroup|security] [dynamic <QueryDynamicGroup>]
+        [memberrestrictions <QueryMemberRestrictions>]
 gam delete cigroups <GroupEntity>
 ```
 The `copyfrom <GroupItem>` allows copying of group attributes from one group to another.
@@ -236,6 +241,9 @@ Any `<GroupAttribute>` specified will override the copied attributes.
 You can update a group to a security group with the `makesecuritygroup` option.
 * Warning: A Security Group cannot be changed back to a Google Group.
 
+You can update a group to restrict its membership with the `memberrestrictions <QueryMemberRestrictions>`option.
+* https://cloud.google.com/identity/docs/reference/rest/v1beta1/SecuritySettings#MemberRestriction
+
 The `makeowner` option makes the administrator in `oauth2.txt` the initial owner of the group.
 
 ## Display information about individual groups
@@ -243,6 +251,7 @@ This command displays information as an indented list of keys and values.
 ```
 gam info cigroups <GroupEntity>
         [nousers|membertree] [quick] [noaliases]
+        [nosecurity|nosecuritysettings]
         [allfields|<CIGroupFieldName>*|(fields <CIGroupFieldNameList>)]
         [roles <GroupRoleList>] [members] [managers] [owners]
         [types <CIGroupTypeList>]
@@ -267,7 +276,9 @@ Members that have met the above qualifications to be displayed can be further qu
 By default, all group aliases are displayed, these options modify that behavior:
 * `noaliases` or `quick` - Do not display group aliases
 
-These options specify what group fields to display:
+By default, GAM makes an additional API call to get the `SecuritySettings` for the group.
+* `nosecuritysettings` - Do not make API and display `SecuritySettings`
+
 * `allfields` - All Cloud Identity Group fields
 * `<CIGroupFieldName>*` - Individual fields to display
 * `fields <CIGroupFieldNameList>` - A comma separated list of fields to display
@@ -284,7 +295,7 @@ gam print cigroups [todrive <ToDriveAttribute>*]
         [emailmatchpattern [not] <RegularExpression>] [namematchpattern [not] <RegularExpression>]
         [descriptionmatchpattern [not] <RegularExpression>]
         [allfields|(<CIGroupFieldName>* [fields <CIGroupFieldNameList>])]
-        [roles <GroupRoleList>]
+        [roles <GroupRoleList>] [memberrestrictions]
         [members|memberscount] [managers|managerscount] [owners|ownerscount] [totalcount] [countsonly]
         [types <CIGroupTypeList>]
         [memberemaildisplaypattern|memberemailskippattern <RegularExpression>]
@@ -303,6 +314,9 @@ These options further limit the list of groups selected above:
 * `namematchpattern not <RegularExpression>` - Limit display to groups whose name does not match `<RegularExpression>`
 * `descriptionmatchpattern <RegularExpression>` - Limit display to groups whose description matches `<RegularExpression>`
 * `descriptionmatchpattern not <RegularExpression>` - Limit display to groups whose description does not match `<RegularExpression>`
+
+By default, GAM does not make an additional API call todisplay the member restrictions from `SecuritySettings`.
+* `memberrestrictions` - Make an additional API call and display the member restrictions from `SecuritySettings`
 
 When retrieving lists of Google Groups from API, how many should be retrieved in each API call.
 * `maxresults <Number>` - How many groups to retrieve in each API call; default is 500.
