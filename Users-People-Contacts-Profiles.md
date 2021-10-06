@@ -163,6 +163,9 @@ gam user user@domain.com check serviceaccount
         name
 <PeopleContactGroupFieldNameList> ::= "<PeopleContactGroupFieldName>(,<PeopleContactGroupFieldName>)*"
 
+<PeopleUserOtherContactSelection> ::=
+        [query <QueryContact>]
+        [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
 ```
 ## Special quoting for contact groups
 As contact group names can contain spaces, some care must be used when entering `<ContactGroupList>` and `<ContactEntity>`.
@@ -392,8 +395,29 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 
 ## Copy User Other Contacts to My Contacts
 ```
-gam <UserTypeEntity> copy othercontacts <PeopleResourceNameEntity>|<PeopleUserContactSelection>
+gam <UserTypeEntity> copy othercontacts <PeopleResourceNameEntity>|<PeopleUserOtherContactSelection>
 ```
+
+### Examples
+Copy a single other contact.
+```
+gam user user@domain.com copy othercontacts otherContacts/c5977555358312178721
+User: user@domain.com, Copy maximum of 1 Other Contact
+  User: user@domain.com, Other Contact: otherContacts/c5977555358312178721, Copied to: My Contacts
+```
+Copy a selection of othe contacts.
+```
+gam user user@domain.com copy othercontacts emailmatchpattern "test.*"
+Getting all Other Contacts for user@domain.com
+Got 15 Other Contacts...
+User: user@domain.com, Copy maximum of 15 Other Contacts
+  User: user@domain.com, Other Contact: otherContacts/c2813750813749807666, Copied to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c7887232007947329156, Copied to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c523029179688316095, Copied to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c4889739431064427541, Copied to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c6318452176100245073, Copied to: My Contacts
+```
+
 ## Manage User Contact Groups
 ```
 gam <UserTypeEntity> create contactgroup <PeopleContactGroupAttribute>+
