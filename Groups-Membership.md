@@ -511,6 +511,7 @@ gam info member|group-members <UserTypeEntity> <GroupEntity>
 ```
 
 ## Display group membership in CSV format
+By default, delivery information is not displayed.
 ```
 gam print group-members [todrive <ToDriveAttribute>*]
         [([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|
@@ -520,11 +521,13 @@ gam print group-members [todrive <ToDriveAttribute>*]
         [emailmatchpattern [not] <RegularExpression>] [namematchpattern [not] <RegularExpression>]
         [descriptionmatchpattern [not] <RegularExpression>]
         [admincreatedmatch <Boolean>]
-        [roles <GroupRoleList>] [members] [managers] [owners] [membernames] <MembersFieldName>*
+        [roles <GroupRoleList>] [members] [managers] [owners]
+        [membernames] [showdeliverysettings]
+        <MembersFieldName>* [fields <MembersFieldNameList>]
         [notsuspended|suspended] [notarchived|archived]
         [types <GroupTypeList>]
         [memberemaildisplaypattern|memberemailskippattern <RegularExpression>]
-        [fields <MembersFieldNameList>] [userfields <UserFieldNameList>]
+        [userfields <UserFieldNameList>]
         [recursive [noduplicates]] [nogroupemail]
         [peoplelookup|(peoplelookupuser <EmailAddress>)]
         [includederivedmembership]
@@ -575,9 +578,10 @@ Members that have met the above qualifications to be displayed can be further qu
 * `memberemaildisplaypattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will be displayed; others will not be displayed
 * `memberemailskippattern <RegularExpression>` - Members with email addresses that match `<RegularExpression>` will not be displayed; others will be displayed
 
-By default, the ID, role, email address, type, status and delivery_settings of each member are displayed along with the group email address;
+By default, the ID, role, email address, type and status of each member are displayed along with the group email address;
 these options specify which fields to display:
 * `membernames` - Display members full name; an additional API call per member is required
+* `showdeliverysettings` - Display delivery settings; an additional API call per member is required
 * `<MembersFieldName>*` - Individual field names
 * `fields <MembersFieldNameList>` - A comma separated list of field names
     * `delivery|deliverysettings` - Specify this field to get delivery information; an additional API call per member is required
