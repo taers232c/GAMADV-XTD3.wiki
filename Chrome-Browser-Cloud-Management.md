@@ -145,7 +145,7 @@ gam move browsers ou|org|orgunit <OrgUnitPath>
 Batches of devices are processed to minimize the number of API calls; `batch_size` controls the number of deviceIds handled in each batch
 `batch_size` defaults to the value from `gam.cfg`, its maximum value is 600.
 
-Google performs  error checking of the browser  deviceIDs, if any deviceID in a batch is invalid, nove of the browsers in the batch are mved.
+Google performs  error checking of the browser  deviceIDs, if any deviceID in a batch is invalid, none of the browsers in the batch are moved.
 
 ### Example: Move Chrome browsers from one OU to another
 
