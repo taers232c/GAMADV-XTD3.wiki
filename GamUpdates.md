@@ -9,8 +9,6 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.08.17
 
-* Upgraded to Python 3.10.0
-
 Fixed bug in `gam show cigroup-members` where the deprecated field `memberKey` was still being used;
 it was replaced with `preferredMemberKey`.
 
