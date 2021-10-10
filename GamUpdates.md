@@ -20,7 +20,7 @@ it was replaced with `preferredMemberKey`.
 ### 6.08.16
 
 Fixed bug in metacommand `multiprocessexit` where GAM would not terminate when the condition was met
-by one process while multiple other processes termintated simultaneously with the condition not met.
+by one process while multiple other processes terminated simultaneously with the condition not met.
 
 ### 6.08.15
 
@@ -137,7 +137,7 @@ additional columns of data to the CSV file output. For example, you are building
 on a Shared Drive as an admin and want to add ACLs to the folders allowing the student write access
 and you want a shortcut on the student's My Drive pointing to the folder. By adding the student's
 primary email address to the CSV output, it can be used in subsequent commands.
-Sustitute for admin@domain.com and `<TeamDriveID>`.
+Substitute for admin@domain.com and `<TeamDriveID>`.
 ```
 Students.csv
 primaryEmail,Name
