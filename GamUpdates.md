@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.08.18
+
+Updated code to work around issue in Cloud Identity Groups API where a group member of
+type `CUSTOMER` is not properly marked as that type; this caused a trap.
+
 ### 6.08.17
 
 Fixed bug in `gam show cigroup-members` where the deprecated field `memberKey` was still being used;
