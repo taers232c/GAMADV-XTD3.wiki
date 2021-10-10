@@ -64,7 +64,7 @@ and Cloud Identity Premium accounts. Unfortunately, even if you have the require
 <GroupEntity> ::= <GroupList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 <GroupRole> ::= owner|manager|member
 <GroupRoleList> ::= "<GroupRole>(,<GroupRole>)*"
-<CIGroupType> ::= customer|group|serviceaccount|user
+<CIGroupType> ::= customer|group|other|serviceaccount|user
 <CIGroupTypeList> ::= "<CIGroupType>(,<CIGroupType>)*"
 
 <CIGroupMembersFieldName> ::=
