@@ -224,9 +224,9 @@ these contact groups define the complete contact group list for the contact.
 gam <UserTypeEntity> update contacts <PeopleResourceNameEntity>|(<PeopleUserContactSelection> endquery) <PeopleContactAttribute>+
         (contactgroup <PeopleContactGroupItem>)*|((addcontactgroup <PeopleContactGroupItem>)* (removecontactgroup <PeopleContactGroupItem>)*)
 ```
-User contacts may be assigned to Contact Groups or may be unassigned and appear under Other Contacts. The Contacts API
+User contacts may be assigned to Contact Groups or may be unassigned and appear under My Contacts. The People API
 allows selection of contacts by Contact Group; in Gam you specify `selectcontactgroup <PeopleContactGroupItem>`. However, the API
-does not allow selection of contacts from the Other Contacts section. If you specify `selectothercontacts`, then GAM will select only the contacts from "Other Contacts".
+does not allow selection of contacts from the Other Contacts section. 
 
 You may specify zero or more contact groups with `(contactgroup <PeopleContactGroupItem>)*`;
 these contact groups define the complete contact group list for the contact.
@@ -246,9 +246,9 @@ You can clear all contact groups from a contact with `contactgroup clear`.
 ```
 gam <UserTypeEntity> delete contacts <PeopleResourceNameEntity>|<PeopleUserContactSelection>
 ```
-User contacts may be assigned to Contact Groups or may be unassigned and appear under Other Contacts. The Contacts API
+User contacts may be assigned to Contact Groups or may be unassigned and appear under My Contacts. The People API
 allows selection of contacts by Contact Group; in Gam you specify `selectcontactgroup <PeopleContactGroupItem>`. However, the API
-does not allow selection of contacts from the Other Contacts section. If you specify `selectothercontacts`, then GAM will select only the contacts from "Other Contacts".
+does not allow selection of contacts from the Other Contacts section.
 
 ## Clear Old Email Addresses From Contacts
 ```
