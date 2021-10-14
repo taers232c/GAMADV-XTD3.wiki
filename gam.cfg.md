@@ -728,11 +728,12 @@ You have a new client: foo.
 Make a sub-directory foo the same folder/directory as gam.cfg.
 
 Edit gam.cfg to include:
+```
 [foo]
 domain = foo.com
 customer_id = my_customer
 config_dir = foo
-
+```
 Perform the following commands for client foo.
 ```
 gam select foo save
