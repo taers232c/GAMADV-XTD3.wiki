@@ -406,8 +406,8 @@ This option is not available for `print|show filetree`.
 ```
 ((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>) (querytime<String> <Time>)*
 ```
-* `query "xxx"` - " and xxx" is appended to the current query; you can repeat the query argument to build up a longer query.
-* `fullquery "xxx"` - The query is set to "xxx" eliminating the initial "'me' in owners".
+* `query "xxx"` - ` and xxx` is appended to the current query; you can repeat the query argument to build up a longer query.
+* `fullquery "xxx"` - The query is set to `xxx` eliminating the initial `'me' in owners`.
 * `<DriveFileQueryShortcut>` - Predefined queries
 
 Use the `querytime<String> <Time>` option to allow times, usually relative, to be substituted into the `query <QueryDriveFile>` option.
@@ -415,7 +415,7 @@ The `querytime<String> <Time>` value replaces the string `#querytime<String>#` i
 The characters following `querytime` can be any combination of lowercase letters and numbers. This is most useful in scripts
 where you can specify a relative date without having to change the script.
 
-For example, query for files last modified mre than 5 years ago:
+For example, query for files last modified me than 5 years ago:
 ```
 querytime5years -5y query "modifiedTime<'#querytime5years#'"
 ```
