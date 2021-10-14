@@ -9,6 +9,7 @@ Installation
 * [How to Upgrade from GAMADV-X or GAMADV-XTD](How-to-Upgrade-from-GAMADV-X-or-GAMADV-XTD)
 * [GAMADV-XTD3 on Chrome OS Devices](GAMADV-XTD3-on-Chrome-OS-Devices)
 * [GAMADV-XTD3 on Android Devices](GAMADV-XTD3-on-Android-Devices)
+* [Google Network Addresses](Google-Network-Addresses)
 * [HTTPS Proxy](HTTPS-Proxy)
 * [SSL Root CA Certificates](SSL-Root-CA-Certificates)
 
