@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.08.21
+
+Fixed bug `gam <UserTypeEntity> print contactdelegates` that caused a trap.
+
 ### 6.08.20
 
 Updated `gam print|show ownership` to display the event name of the most recent
