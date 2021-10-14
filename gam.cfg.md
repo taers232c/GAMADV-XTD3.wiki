@@ -724,7 +724,14 @@ gam config customer_id <CustomerID> save
 
 ### New clients
 You have a new client: foo.
-Make sub-directory foo the same folder/directory as gam.cfg.
+
+Make a sub-directory foo the same folder/directory as gam.cfg.
+
+Edit gam.cfg to include:
+[foo]
+domain = foo.com
+customer_id = my_customer
+config_dir = foo
 
 Perform the following commands for client foo.
 ```
