@@ -495,6 +495,8 @@ gam <UserTypeEntity> update users [ignorenullpassword] <UserAttribute>* [noactio
 
 No action is performed if `<UserItem>` or `<UserTypeEntity>` specifies an alias rather than a primary email address.
 
+**Note that when `changepassword true` is specified, the user is immediately logged out.**
+
 The `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>` option only applies if `createifnotfound` is specified and the user has to be created; see below.
 
 The  `alias|aliases <EmailAddressList>` only applies if `createifnotfound` is specified and the user has to be created; see below.
