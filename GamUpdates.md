@@ -9,9 +9,8 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.08.23
 
-Updated code to handle Google timestamps with fractional seconds, e.g., `2021-10-13T13:35:42.590124Z`.
-The fraction is removed and if it is .5 or greater, the seconds are incremented. This timestamp format
-is not common, but it is used with Cloud Identity group members.
+Updated code to format Google timestamps with fractional seconds, e.g., `2021-10-13T13:35:42.590124Z`
+and `timezone = utc` in gam.cfg.
 
 ### 6.08.22
 
