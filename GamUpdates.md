@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.08.24
+
+Fixed bug in `gam <UserTypeEntity> print|show contacts fields ...` that caused an error
+when retrieving other contacts.
+
 ### 6.08.23
 
 Updated code to format Google timestamps with fractional seconds, e.g., `2021-10-13T13:35:42.590124Z`

@@ -146,8 +146,10 @@ gam user user@domain.com check serviceaccount
 
 <PeopleOtherContactFieldName> ::=
         emailaddresses|
+        metadata|
+        names|
         phonenumbers|
-        names
+        photos
 <PeopleOtherContactFieldNameList> ::= "<PeopleOtherContactFieldName>(,<PeopleOtherContactFieldName>)*"
 
 <PeopleContactGroupAttribute> ::=
