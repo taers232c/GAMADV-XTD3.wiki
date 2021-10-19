@@ -1,5 +1,4 @@
-Overview/Update History
-* [GAMADV-XTD3](../wiki)
+Update History
 * [GAM Updates](GamUpdates)
 
 Installation
