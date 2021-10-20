@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.08.25
+
+Updated `gam create|use project` to handle the following spurious Google error:
+```
+ERROR: 500: Failed to convert server response to JSON - 500
+```
+
 ### 6.08.24
 
 Fixed bug in `gam <UserTypeEntity> print|show contacts fields ...` that caused an error
