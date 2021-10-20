@@ -64,7 +64,7 @@ Paul shall send emails from the marketing email address with the name Paul from 
 ``` gam user paul add sendas marketing@example.com "Paul from Example" replyto paul```
 
 ## Display sendas
-###Display the information as an indented list of keys and values.
+### Display the information as an indented list of keys and values.
 ```
 gam <UserTypeEntity> info sendas <EmailAddressEntity> [compact|format|html]
 gam <UserTypeEntity> show sendas [compact|format|html]
