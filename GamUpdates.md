@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.08.26
+
+Improved error message when a Service Account scope is not authorized so it
+can be distinguished from a user with the service disabled.
+
 ### 6.08.25
 
 Updated `gam create|use project` to handle the following spurious Google error:
