@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.08.27
+
+Update 6.08.26 broke `gam transfer drive` where trying to access files owned by a user outside of your domain
+gave a Service Account scope is not authorized error rather than skipping the file.
+
 ### 6.08.26
 
 Improved the error message dislayed when a Service Account scope is not authorized so it
