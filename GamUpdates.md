@@ -9,7 +9,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.08.26
 
-Improved error message when a Service Account scope is not authorized so it
+Improved the error message dislayed when a Service Account scope is not authorized so it
 can be distinguished from a user with the service disabled.
 
 ### 6.08.25
