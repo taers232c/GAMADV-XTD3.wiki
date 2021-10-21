@@ -36,7 +36,7 @@ gam create|add datatransfer|transfer <OldOwnerID> <DataTransferServiceList> <New
         [private|shared|all] [release_resources]
         (<ParameterKey> <ParameterValue>)*
 ```
-Foe `google data studio` and `drive and docs`, there are options to control the privacy level of the files to be transferred.
+For`google data studio` and `drive and docs`, there are options to control the privacy level of the files to be transferred.
 * `private` or `privacy_level private` - Transfer files that are not shared with anyone
 * `shared` or `privacy_level shared` - Transfer files shared with at least one other user
 * `all` or `privacy_level private,shared` - Transfer all files
