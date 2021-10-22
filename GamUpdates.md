@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.09.00
+
+Updated to Python 3.10.0
+
 ### 6.08.27
 
 Reverted update 6.08.26 as it couldn't accurately distinguish between the following cases in all instances:
