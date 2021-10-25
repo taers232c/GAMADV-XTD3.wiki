@@ -485,6 +485,9 @@ gam calendar <CalendarEntity> show events [<EventSelectEntity>] <EventDisplayPro
 ```
 In `<EventEntity>`, any `<EventSelectProperty>` options must precede all other options.
 
+By default, only the base event of a recurring event is displayed. Use the `<EventSelectProperty>`
+option `singleevents` to display all instances of a recurring event.
+
 `<EventDisplayProperty> orderby starttime` is only valid with `<EventSelectProperty> singleevents`.
 
 `showdayofweek` displays `dayOfWeek` when event start and end times are displayed.
@@ -500,6 +503,9 @@ gam calendar <CalendarEntity> print events [<EventSelectEntity>] <EventDisplayPr
          [countsonly] [formatjson [quotechar <Character>]] [todrive <ToDriveAttribute>*]
 ```
 In `<EventEntity>`, any `<EventSelectProperty>` options must precede all other options.
+
+By default, only the base event of a recurring event is displayed. Use the `<EventSelectProperty>`
+option `singleevents` to display all instances of a recurring event.
 
 `<EventDisplayProperty> orderby starttime` is only valid with `<EventSelectProperty> singleevents`.
 
