@@ -62,7 +62,7 @@ By default, the CSV output has three columns: `Alias,Target,TargetType`; if a ta
 has multiple aliases, there will be multiple rows, one per alias.
 
 Use `shownoneditable` to list non-editable alias email addresses; these are typically outside of the account's primary domain or subdomains.
-This adds the column `NonEditableAlias`
+This adds the column `NonEditableAlias`.
 
 Specifying `onerowpertarget` changes the three columns to: `Target,TargetType,Aliases`; all aliases for the target are space-separated in the
 `Aliases` column. If `shownoneditable` is specified, there will be a fourth column `NonEditableAliases` with space-separated non-editable aliases.
@@ -70,7 +70,7 @@ Specifying `onerowpertarget` changes the three columns to: `Target,TargetType,Al
 Specifying both `onerowpertarget` and `suppressnoaliasrows` causes GAM to not display any targets that have no aliases.
 
 ## Bulk delete aliases
-You can bulk delete aliases as follows; use `(query <QueryUser>)|(queries <QueryUserList>) and
+You can bulk delete aliases as follows; use `(query <QueryUser>)|(queries <QueryUserList>)` and
 `aliasmatchpattern <RegularExpression>` as desired.
 ```
 gam redirect csv ./OldDomainAliases.csv print aliases aliasmatchpattern ".*@olddomain.com" onerowpertarget suppressnoaliasrows
