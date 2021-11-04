@@ -614,7 +614,7 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
         [excludetrashed]
         [maxfiles <Integer>] [nodataheaders <String>]
-        [countsonly [summary none|only|plus] [showsource]] [countsrowfilter]
+        [countsonly [summary none|only|plus] [showsource] [showsize]] [countsrowfilter]
         [filepath|fullpath [addpathstojson] [showdepth]] [buildtree]
         [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
         [showdrivename] [showparentsidsaslist] [showpermissionslast]
@@ -745,6 +745,8 @@ The `countsonly` suboption `summary none|only|plus` specifies display of a summa
 * `plus` - The summary is displayed in addition to the individual user file counts
 
 The `countsonly` suboption `showsource` adds an additional column `Source` that indicates the top level folder ID from which the counts are derived.
+
+The `countsonly` suboption `showsize` adds an additional column `Size` that indicates the total size (in bytes) of the files represented on the row.
 
 By default, when `countsonly` is specified, GAM applies `config csv_output_row_filter` to the file details to select which files are counted.
 Use the `countsrowfilter` option to have GAM to apply `config csv_output_row_filter` to the file counts rather than the file details.
