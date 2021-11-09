@@ -194,6 +194,10 @@ csv_output_row_filter
         A list of expressions used to select specific rows based on column values
         for inclusion in the CSV file written by a gam print command
         Default: ''
+csv_output_subfield_delimiter
+        Character used to delimit fields and subfields in headers when writing CSV files;
+        this must be a single character
+        Default: '.'
 csv_output_timestamp_column
         Name of column in the CSV output file to contain a timestamp
         Default: ''
@@ -318,6 +322,11 @@ oauth2service_json
         Path to oauth2service.json
         Default: GamConfigDir/oauth2service.json
         Environment variable: OAUTHSERVICEFILE
+people_max_results
+        When retrieving lists of People from API,
+        how many should be retrieved in each API call
+        Default: 100
+        Range: 1 - 1000
 quick_info_user
         Enable/disable display of information requiring additional API calls with "gam info user"
         Default: False
@@ -470,6 +479,7 @@ Section: DEFAULT
   csv_output_quote_char = '"'
   csv_output_row_drop_filter = ''
   csv_output_row_filter = ''
+  csv_output_subfield_delimiter = '.'
   csv_output_timestamp_column = ''
   csv_output_users_audit = false
   customer_id = my_customer
@@ -498,6 +508,7 @@ Section: DEFAULT
   num_threads = 5
   oauth2_txt = oauth2.txt ; /Users/admin/.gam/oauth2.txt
   oauth2service_json = oauth2service.json ; /Users/admin/.gam/oauth2service.json
+  people_max_results = 100
   quick_info_user = False
   section =
   show_api_calls_retry_data = false
@@ -635,6 +646,7 @@ csv_output_line_terminator = lf
 csv_output_quote_char = '"'
 csv_output_row_drop_filter = 
 csv_output_row_filter = ''
+csv_output_subfield_delimiter = '.'
 csv_output_timestamp_column = ''
 csv_output_users_audit = false
 customer_id = my_customer
@@ -663,6 +675,7 @@ num_tbatch_threads = 2
 num_threads = 5
 oauth2_txt = oauth2.txt
 oauth2service_json = oauth2service.json
+people_max_results = 100
 quick_info_user = False
 section =
 show_api_calls_retry_data = false
