@@ -248,14 +248,14 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 These commands must be issued by a user with Shared Drive permission role organizer.
 ### Process single ACLs.
 ```
-gam <UserTypeEntity> add drivefileacl <DriveFileEntity>
+gam <UserTypeEntity> add drivefileacl <SharedDriveFileEntity>
         anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>)
 	(role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])]
         [expires|expiration <Time>] [sendemail] [emailmessage <String>] [showtitles]
-gam <UserTypeEntity> update drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
+gam <UserTypeEntity> update drivefileacl <SharedDriveFileEntity> <DriveFilePermissionIDorEmail>
 	(role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])]
         [expires|expiration <Time>] [removeexpiration [<Boolean>]] [showtitles]
-gam <UserTypeEntity> delete drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
+gam <UserTypeEntity> delete drivefileacl <SharedDriveFileEntity> <DriveFilePermissionIDorEmail>
         [showtitles]
 ```
 By default, when an ACL is added/updated, GAM outputs details of the ACL. The `nodetails` option
