@@ -18,7 +18,7 @@
 - [Display user contact groups](#display-user-contact-groups)
 
 ## Notes
-As of version `6.28.00`, GAM uses the People API to manage user contacts rather than the Contacts API.
+As of version `6.08.00`, GAM uses the People API to manage user contacts rather than the Contacts API.
 
 Most commands will work unchanged but Google has completely changed how the data is presented. If you
 have scripts that process the output from `print contacts` for example, they will have to be changed.
