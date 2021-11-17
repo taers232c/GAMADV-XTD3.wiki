@@ -135,9 +135,6 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         (teamdriveparentid <DriveFolderID>)|
         (teamdriveparent <SharedDriveName>)|
         (teamdriveparentid <SharedDriveID> teamdriveparentname <DriveFolderName>)|
-        (teamdriveparent <SharedDriveName> teamdriveparentname <DriveFolderName>))|
-        (teamdriveparentid <DriveFolderID>)|(teamdriveparent <SharedDriveName>)|
-        (teamdriveparentid <SharedDriveID> teamdriveparentname <DriveFolderName>)|
         (teamdriveparent <SharedDriveName> teamdriveparentname <DriveFolderName>)
 
 <DriveFileCreateAttribute> ::=
