@@ -93,7 +93,7 @@ The `depth <Number>` argument controls which files or folders within the top fol
 
 ### Specify a new name for the file/folder
 * `newfilename <DriveFileName>` - The copied file/folder will be named `<DriveFileName>`
-  * If `stripnameprefix <String>` is specified, `<String>` will be stripped from the front of `<DriveFileName>
+  * If `stripnameprefix <String>` is specified, `<String>` will be stripped from the front of `<DriveFileName>`
 * If you don't specify a new name, the copy will be named "Copy of `<ExistingName>`" if you're copying the file/folder into the source folder, otherwise the file/folder will retain its current name.
 
 
