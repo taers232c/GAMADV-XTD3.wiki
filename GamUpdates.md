@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.10.02
+
+Following Jay's lead, fixed obscure problem when creating a project in timezones ahead of GMT.
+
 ### 6.10.01
 
 Updated `gam create domainalias|aliasdomain <DomainAlias> <DomainName>` to handle error when
