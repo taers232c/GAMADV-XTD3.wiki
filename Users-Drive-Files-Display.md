@@ -67,6 +67,7 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         gsheet|gspreadsheet
 <MimeTypeName> ::= application|audio|font|image|message|model|multipart|text|video
 <MimeType> ::= <MimeTypeShortcut>|(<MimeTypeName>/<String>)
+<MimeTypeList> ::= "<MimeType>(,<MimeType>)*"
 ```
 ```
 <DriveCapabilitiesSubfieldName> ::=
