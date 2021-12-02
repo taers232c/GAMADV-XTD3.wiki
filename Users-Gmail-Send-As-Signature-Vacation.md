@@ -54,7 +54,7 @@ gam <UserTypeEntity> delete sendas <EmailAddressEntity>
 With `create|add`, the `<String>` following `<EmailAddress>` is the display name
 of the sendas address.
 
-The `default` option sets `<EmailAddress` as the default sendas address for the user.
+The `default` option sets `<EmailAddress>` as the default sendas address for the user.
 
 You can allow users to send mail through an external SMTP server when configuring a sendas address hosted outside your email domains. You must enable
 this capability in Admin Console/Apps/Google Workspace/Gmail/Advanced settings/End User Access/Allow per-user outbound gateways.
@@ -107,10 +107,14 @@ gam <UserTypeEntity> signature|sig
         [name <String>]
         [primary]
 ```
-The `default` option sets `<EmailAddress` as the default sendas address for the user.
+The `default` option sets `<EmailAddress>` as the default sendas address for the user.
 
 When `<UserTypeEntity>` specifies an alias, the `primary` option causes the primary
 email address signature rather than the alias signature to be set.
+
+`[name <String>]` sets the display name for non-primary sendas addresses, not the name of the signature, as that isn't possible via the API. 
+
+If you have a current default signature, the API will update that, but if you delete it, it seems that the API will not over-write any of the other signatures, but instead add a new signature called `My signature`. If you rename that signature, the API will keep on updating that same signature, and not touch the other signatures.
 
 ## Display signature
 ### Display the information as an indented list of keys and values.
