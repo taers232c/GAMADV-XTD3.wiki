@@ -35,11 +35,12 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         expirationtime|
         id|
         name|
+        pendingowner|
         permissiondetails|
         photolink|
         role|
-        teamdrivepermissiondetails|
         type|
+        view|
         withlink
 <DrivePermissionsFieldNameList> ::= "<DrivePermissionsFieldName>(,<DrivePermissionsFieldName>)*"
 
@@ -115,11 +116,12 @@ specify `basicpermissions` and additional permission fields, e.g., `permissions.
 ## Manage file permissions/sharing
 ### Process single ACLs.
 ```
-gam <UserTypeEntity> add drivefileacl <DriveFileEntity>
+gam <UserTypeEntity> create|add drivefileacl <DriveFileEntity>
         anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>)
         (role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])]
         [enforcesingleparent <Boolean>] [movetonewownersroot <Boolean>]
-        [expiration <Time>] [sendemail] [emailmessage <String>] [showtitles] [nodetails]
+        [expiration <Time>] [sendemail] [emailmessage <String>]
+        [showtitles] [nodetails|(csv [todrive <ToDriveAttribute>*] [formatjson [quotechar <Character>]])]
 ```
 From the Google Drive API documentation.
 * `enforcesingleparent` - This parameter only takes effect if the item is not in a shared drive.
@@ -133,20 +135,31 @@ From the Google Drive API documentation.
     * `enforceSingleParent=false` - The item is moved to the new owner's My Drive root folder and all prior parents removed.
     * `enforceSingleParent=true` - The item is moved to the new owner's My Drive root folder and all prior parents removed.
 
+By default, the file ID is displayed in the output; to see the file name, use the `showtitles`
+option; this requires an additional API call per file.
+
+By default, when an ACL is created, GAM outputs details of the ACL as indented keywords and values.
+* `nodetails` - Suppress the details output.
+* `csv [todrive <ToDriveAttribute>*] [formatjson [quotechar <Character>]]` - Output the details in CSV format.
 ```
 gam <UserTypeEntity> update drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
         (role <DriveFileACLRole>) [expiration <Time>] [removeexpiration [<Boolean>]]
-        [showtitles] [nodetails]
+        [showtitles] [nodetails|(csv [todrive <ToDriveAttribute>*] [formatjson [quotechar <Character>]])]
 ```
 There is no change of parents when a new user is updated to be a file's owner.
 
-By default, when an ACL is added/updated, GAM outputs details of the ACL. The `nodetails` option
-suppresses this output.
+By default, the file ID is displayed in the output; to see the file name, use the `showtitles`
+option; this requires an additional API call per file.
+
+By default, when an ACL is updated, GAM outputs details of the ACL as indented keywords and values.
+* `nodetails` - Suppress the details output.
+* `csv [todrive <ToDriveAttribute>*] [formatjson [quotechar <Character>]]` - Output the details in CSV format.
+
 ```
 gam <UserTypeEntity> delete|del drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
         [showtitles]
 ```
-By default, the file ID is displayed in the output for all ACL commands; to see the file name, use the `showtitles`
+By default, the file ID is displayed in the output; to see the file name, use the `showtitles`
 option; this requires an additional API call per file.
 
 ### Process multiple ACLs.
