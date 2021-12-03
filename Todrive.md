@@ -241,10 +241,9 @@ If `tdfileid <DriveFileID>` is not specified, a new file is created.
 
 ## Update an existing sheet within an existing file
 * `tdupdatesheet` - In conjunction with `tdfileid` and `tdsheet`, an existing sheet in an existing/writeable file is updated.
-* `tdsheet <String>` - An existing sheet of the same name will be updated and retain its sheet ID. All other sheets are unaffected.
-* `tdsheet (id:<Number>)|<String>` - An existing sheet ID/name will be updated. All other sheets are unaffected.
+* `tdsheet (id:<Number>)|<String>` - An existing sheet with ID `<Number>` or name `<String>` will be updated. All other sheets are unaffected.
 * `tdbackupsheet (id:<Number>)|<String>` - An existing sheet will be updated with the contents of `tdsheet (id:<Number>)|<String>)` before that sheet is updated.
-* `tdcopysheet (id:<Number>|<String>` -  An existing sheet will be updated with the contents of `tdsheet (id:<Number>)|<String>)` after that sheet is updated.
+* `tdcopysheet (id:<Number>|<String>` - An existing sheet will be updated with the contents of `tdsheet (id:<Number>)|<String>)` after that sheet is updated.
 * `tdclearfilter [<Boolean>]` - Should the spreadsheet basic filter be cleared; if not specified, the `todrive_clearfilter` value from gam.cfg is used, that value defaults to False. When False, the current/default behavior, the data suppressed by an existing filter is not replaced by the uploaded data. This might be desirable if you wanted to compare the previous and current data, but in general you probably want a value of True so that the uploaded data completely replaces the existing data.
 
 ## Handle CSV files with no data rows
