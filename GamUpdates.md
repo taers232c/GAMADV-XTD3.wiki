@@ -7,6 +7,16 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.10.04
+
+Fixed bug introduced in 6.10.03 that broke `gam <UserTypeEntity> update drivefileacl <DriveFileEntity>`.
+
+Updated `gam whatis <EmailItem>` to give a better message if `<EmailItem>` is not a group/user email address
+or alias and Service Account scope `Cloud Identity User Invitations API` is not enabled.
+
+Renamed client access scope `Directory API Printers` to `Chrome Printer Management API`; there is
+no change in functionality.
+
 ### 6.10.03
 
 Updated `gam <UserTypeEntity> copy|move drivefile <DriveFileEntity> <DriveFileParentAttribute>`
