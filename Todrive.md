@@ -236,12 +236,13 @@ If `tdfileid <DriveFileID>` is not specified, a new file is created.
 
 ## Add a new sheet to an existing file
 * `tdfileid` - An existing/writable file for the uploaded file.
-* `tdaddsheet` - In conjunction with `tdfileid`, a new sheet will be added to an existing/writeable file. All other sheets are unaffected.
 * `tdsheet <String>` - The title of the new sheet; if not specified, this will be the same value as `tdtitle`.
+* `tdaddsheet` - In conjunction with `tdfileid` and `tdsheet`, a new sheet will be added to an existing/writeable file. All other sheets are unaffected.
 
 ## Update an existing sheet within an existing file
-* `tdupdatesheet` - In conjunction with `tdfileid` and `tdsheet`, an existing sheet in an existing/writeable file is updated.
+* `tdfileid` - An existing/writable file for the uploaded file.
 * `tdsheet (id:<Number>)|<String>` - An existing sheet with ID `<Number>` or name `<String>` will be updated. All other sheets are unaffected.
+* `tdupdatesheet` - In conjunction with `tdfileid` and `tdsheet`, an existing sheet in an existing/writeable file is updated.
 * `tdbackupsheet (id:<Number>)|<String>` - An existing sheet will be updated with the contents of `tdsheet (id:<Number>)|<String>)` before that sheet is updated.
 * `tdcopysheet (id:<Number>|<String>` - An existing sheet will be updated with the contents of `tdsheet (id:<Number>)|<String>)` after that sheet is updated.
 * `tdclearfilter [<Boolean>]` - Should the spreadsheet basic filter be cleared; if not specified, the `todrive_clearfilter` value from gam.cfg is used, that value defaults to False. When False, the current/default behavior, the data suppressed by an existing filter is not replaced by the uploaded data. This might be desirable if you wanted to compare the previous and current data, but in general you probably want a value of True so that the uploaded data completely replaces the existing data.
