@@ -264,6 +264,7 @@ gam create|add course [id|alias <CourseAlias>] <CourseAttribute>*
                 [mapsharemodestudentcopy edit|none|view]
             [copymaterialsfiles [<Boolean>]]
             [copytopics [<Boolean>]]
+            [markdraftaspublished [<Boolean>]]
             [markpublishedasdraft [<Boolean>]]
             [members none|all|students|teachers]]
             [logdrivefileids [<Boolean>>]]
@@ -277,6 +278,7 @@ gam update course <CourseID> <CourseAttribute>+
                 [mapsharemodestudentcopy edit|none|view]
             [copymaterialsfiles [<Boolean>]]
             [copytopics [<Boolean>]]
+            [markdraftaspublished [<Boolean>]]
             [markpublishedasdraft [<Boolean>]]
             [members none|all|students|teachers]]
             [logdrivefileids [<Boolean>>]]
@@ -289,6 +291,7 @@ gam update courses <CourseEntity> <CourseAttribute>+
                 [mapsharemodestudentcopy edit|none|view]
             [copymaterialsfiles [<Boolean>]]
             [copytopics [<Boolean>]]
+            [markdraftaspublished [<Boolean>]]
             [markpublishedasdraft [<Boolean>]]
             [members none|all|students|teachers]]
             [logdrivefileids [<Boolean>>]]
@@ -311,6 +314,8 @@ gam update courses <CourseEntity> <CourseAttribute>+
     * `copytopics false` - No course topics are copies
     * `copytopics|copytopics true` - Copy topics
 * Published Material and Work - By default, published material and work is not relabeled
+    * `markdraftaspublished false` - Do not relabel draft material/work as published; this is the default
+    * `markdraftaspublished|markpublishedasdraft true` - Relabel draft material/work as published
     * `markpublishedasdraft false` - Do not relabel published material/work as draft; this is the default
     * `markpublishedasdraft|markpublishedasdraft true` - Relabel published material/work as draft
 * Members - By default, no course members are copied

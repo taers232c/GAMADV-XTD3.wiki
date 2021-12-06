@@ -231,18 +231,19 @@ If `tdfileid <DriveFileID>` is not specified, a new file is created.
 * `tdlocalcopy` - Should a local copy of the CSV file be saved in addition to the file uploaded to Google Drive; if not specified, the `todrive_localcopy` value from gam.cfg is used.
 
 ## Update existing file with a new sheet
-* `tdfileid` - An existing/writable file for the uploaded file.
+* `tdfileid <DriveFileID>` - An existing/writable file for the uploaded file.
 * `tdsheet <String>` - A new sheet with name `<String>` will be created and assigned a new sheet ID. All other sheets will be deleted.
 
 ## Add a new sheet to an existing file
-* `tdfileid` - An existing/writable file for the uploaded file.
+* `tdfileid <DriveFileID>` - An existing/writable file for the uploaded file.
 * `tdsheet <String>` - The title of the new sheet; if not specified, this will be the same value as `tdtitle`.
-* `tdaddsheet` - In conjunction with `tdfileid` and `tdsheet`, a new sheet will be added to an existing/writeable file. All other sheets are unaffected.
+* `tdaddsheet` - In conjunction with `tdfileid <DriveFileID>` and `tdsheet <String>`, a new sheet will be added to an existing/writeable file. All other sheets are unaffected.
 
 ## Update an existing sheet within an existing file
-* `tdfileid` - An existing/writable file for the uploaded file.
+* `tdfileid <DriveFileID>` - An existing/writable file for the uploaded file.
 * `tdsheet (id:<Number>)|<String>` - An existing sheet with ID `<Number>` or name `<String>` will be updated. All other sheets are unaffected.
-* `tdupdatesheet` - In conjunction with `tdfileid` and `tdsheet`, an existing sheet in an existing/writeable file is updated.
+* `tdupdatesheet` - In conjunction with `tdfileid <DriveFileID>` and `tdsheet id:<Number>`, an existing sheet in an existing/writeable file is updated.
+* `tdupdatesheet` - In conjunction with `tdfileid <DriveFileID>` and `tdsheet <String>`, an existing sheet in an existing/writeable file is updated; it will be created if necessary.
 * `tdbackupsheet (id:<Number>)|<String>` - An existing sheet will be updated with the contents of `tdsheet (id:<Number>)|<String>)` before that sheet is updated.
 * `tdcopysheet (id:<Number>|<String>` - An existing sheet will be updated with the contents of `tdsheet (id:<Number>)|<String>)` after that sheet is updated.
 * `tdclearfilter [<Boolean>]` - Should the spreadsheet basic filter be cleared; if not specified, the `todrive_clearfilter` value from gam.cfg is used, that value defaults to False. When False, the current/default behavior, the data suppressed by an existing filter is not replaced by the uploaded data. This might be desirable if you wanted to compare the previous and current data, but in general you probably want a value of True so that the uploaded data completely replaces the existing data.
