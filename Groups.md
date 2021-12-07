@@ -339,6 +339,8 @@ By default, all groups in the account are displayed, these options allow selecti
 
 When using `query <QueryGroup>` with the `name:{PREFIX}*` query, `PREFIX` must contain at least three characters.
 
+You can identify groups with the `All users in the organization` member with `query "memberKey=<CustomerID>"`.
+
 These options further limit the list of groups selected above:
 * `emailmatchpattern <RegularExpression>` - Limit display to groups whose email address matches `<RegularExpression>`
 * `emailmatchpattern not <RegularExpression>` - Limit display to groups whose email address does not match `<RegularExpression>`
