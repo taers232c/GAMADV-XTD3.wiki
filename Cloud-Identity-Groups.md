@@ -290,8 +290,7 @@ By default, Gam displays the information as an indented list of keys and values.
 This command displays information in CSV format.
 ```
 gam print cigroups [todrive <ToDriveAttribute>*]
-        [(cimember <UserItem>)|(select <GroupEntity>)]
-        [showownedby <UserItem>]
+        [(cimember|showownedby <UserItem>)|(select <GroupEntity>)]
         [emailmatchpattern [not] <RegularExpression>] [namematchpattern [not] <RegularExpression>]
         [descriptionmatchpattern [not] <RegularExpression>]
         [allfields|(<CIGroupFieldName>* [fields <CIGroupFieldNameList>])]
@@ -304,8 +303,8 @@ gam print cigroups [todrive <ToDriveAttribute>*]
 ```
 By default, all groups in the account are displayed, these options allow selection of subsets of groups:
 * `cimember <UserItem>` - Limit display to groups that contain `<UserItem>` as a member
-* `select <GroupEntity>` - Limit display to the groups specified in `<GroupEntity>`
 * `showownedby <UserItem>` - Limit display to groups owned by `<UserItem>`
+* `select <GroupEntity>` - Limit display to the groups specified in `<GroupEntity>`
 
 These options further limit the list of groups selected above:
 * `emailmatchpattern <RegularExpression>` - Limit display to groups whose email address matches `<RegularExpression>`

@@ -264,7 +264,7 @@
 <ServiceAccountName> ::= <String>
         Must match this Python Regular Expression: [a-z][a-z0-9-]{4,28}[a-z0-9]
 <SiteName> ::= [a-z,0-9,-]+
-<UniqueID> ::= uid:<String>
+<UniqueID> ::= id:<String>|uid:<String>
 ```
 ## Named items
 ```

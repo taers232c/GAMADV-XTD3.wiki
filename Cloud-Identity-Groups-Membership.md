@@ -339,10 +339,9 @@ gam info cimember <UserTypeEntity> <GroupEntity>
 ## Display group membership in CSV format
 ```
 gam print cigroup-members [todrive <ToDriveAttribute>*]
-        [(cimember <UserItem>)|(cigroup <GroupItem>)|(select <GroupEntity>)]
+        [(cimember|showownedby <UserItem>)|(cigroup <GroupItem>)|(select <GroupEntity>)]
         [emailmatchpattern [not] <RegularExpression>] [namematchpattern [not] <RegularExpression>]
         [descriptionmatchpattern [not] <RegularExpression>]
-        [showownedby <UserItem>]
         [roles <GroupRoleList>] [members] [managers] [owners]
         [types <CIGroupTypeList>]
         <CIGroupMembersFieldName>* [fields <CIGroupMembersFieldNameList>]
@@ -351,9 +350,9 @@ gam print cigroup-members [todrive <ToDriveAttribute>*]
 ```
 By default, the group membership of all groups in the account are displayed, these options allow selection of subsets of groups:
 * `cimember <UserItem>` - Limit display to groups that contain `<UserItem>` as a member
+* `showownedby <UserItem>` - Limit display to groups owned by `<UserItem>`
 * `cigroup <GroupItem>` - Limit display to the single group `<GroupItem>`
 * `select <GroupEntity>` - Limit display to the groups specified in `<GroupEntity>`
-* `showownedby <UserItem>` - Limit display to groups owned by `<UserItem>`
 
 These options further limit the list of groups selected above:
 * `emailmatchpattern <RegularExpression>` - Limit display to groups whose email address matches `<RegularExpression>`
@@ -399,19 +398,18 @@ Displaying membership of multiple groups or recursive expansion may result in mu
 ## Display group membership in hierarchical format
 ```
 gam show cigroup-members
-        [(cimember <UserItem>)|(cigroup <GroupItem>)|(select <GroupEntity>)]
+        [(cimember|showownedby <UserItem>)|(cigroup <GroupItem>)|(select <GroupEntity>)]
         [emailmatchpattern [not] <RegularExpression>] [namematchpattern [not] <RegularExpression>]
         [descriptionmatchpattern [not] <RegularExpression>]
-        [showownedby <UserItem>]
         [roles <GroupRoleList>] [members] [managers] [owners] [depth <Number>]
         [types <CIGroupTypeList>]
         [memberemaildisplaypattern|memberemailskippattern <RegularExpression>]
 ```
 By default, the group membership of all groups in the account are displayed, these options allow selection of subsets of groups:
 * `cimember <UserItem>` - Limit display to groups that contain `<UserItem>` as a member
+* `showownedby <UserItem>` - Limit display to groups owned by `<UserItem>`
 * `cigroup <GroupItem>` - Limit display to the single group `<GroupItem>`
 * `select <GroupEntity>` - Limit display to the groups specified in `<GroupEntity>`
-* `showownedby <UserItem>` - Limit display to groups owned by `<UserItem>`
 
 These options further limit the list of groups selected above:
 * `emailmatchpattern <RegularExpression>` - Limit display to groups whose email address matches `<RegularExpression>`

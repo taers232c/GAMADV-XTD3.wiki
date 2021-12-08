@@ -45,6 +45,7 @@
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
 <UniqueID> ::= uid:<String>
+<EmailItem> ::= <EmailAddress>|<UniqueID>|<String>
 <GroupItem> ::= <EmailAddress>|<UniqueID>|<String>
 <GroupList> ::= "<GroupItem>(,<GroupItem>)*"
 <GroupEntity> ::= <GroupList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
@@ -311,9 +312,8 @@ By default, Gam displays the information as an indented list of keys and values.
 This command displays information in CSV format.
 ```
 gam print groups [todrive <ToDriveAttribute>*]
-        [([domain <DomainName>] ([member <UserItem>]|[query <QueryGroup>]))|
+        [([domain <DomainName>] ([member|showownedby <EmailItem>]|[query <QueryGroup>]))|
          (select <GroupEntity>)]
-        [showownedby <UserItem>]
         [emailmatchpattern [not] <RegularExpression>] [namematchpattern [not] <RegularExpression>]
         [descriptionmatchpattern [not] <RegularExpression>] (matchsetting [not] <GroupAttribute>)*
         [admincreatedmatch <Boolean>]
@@ -332,14 +332,17 @@ gam print groups [todrive <ToDriveAttribute>*]
 ```
 By default, all groups in the account are displayed, these options allow selection of subsets of groups:
 * `domain <DomainName>` - Limit display to groups in the domain `<DomainName>`
-* `member <UserItem>` - Limit display to groups that contain `<UserItem>` as a member; mutually exclusive with `query <QueryGroup>`
+* `member <EmailItem>` - Limit display to groups that contain `<EmailItem>` as a member; mutually exclusive with `query <QueryGroup>`
+* `showownedby <EmailItem>` - Limit display to groups that contain `<EmailItem>` as an owner; mutually exclusive with `query <QueryGroup>`
 * `query <QueryGroup>` - Limit display to groups that match <QueryGroup>, matching is done at Google; mutually exclusive with `member <UserItem>`
 * `select <GroupEntity>` - Limit display to the groups specified in `<GroupEntity>`
 * `showownedby <UserItem>` - Limit display to groups owned by `<UserItem>`
 
 When using `query <QueryGroup>` with the `name:{PREFIX}*` query, `PREFIX` must contain at least three characters.
 
-You can identify groups with the `All users in the organization` member with `query "memberKey=<CustomerID>"`.
+You can identify groups with the `All users in the organization` member with:
+* `query "memberKey=<CustomerID>"` - All versiona
+* `member id:<CustomerID>` - Version 6.10.06 or later
 
 These options further limit the list of groups selected above:
 * `emailmatchpattern <RegularExpression>` - Limit display to groups whose email address matches `<RegularExpression>`
