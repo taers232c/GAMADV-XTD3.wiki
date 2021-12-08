@@ -129,8 +129,8 @@ For `<CrOSTypeEntity>`, see: [Collections of ChromeOS Devices](Collections-of-Ch
 ## Manage ChromeOS devices
 
 ```
-gam update cros <CrOSEntity> <CrOSAttribute>+ [quickcrosmove [<Boolean>]]
-gam <CrOSTypeEntity> update <CrOSAttribute>+ [quickcrosmove [<Boolean>]]
+gam update cros <CrOSEntity> <CrOSAttribute>+ [quickcrosmove [<Boolean>]] [nobatchupdate]
+gam <CrOSTypeEntity> update <CrOSAttribute>+ [quickcrosmove [<Boolean>]] [nobatchupdate]
 ```
 
 Google has introduced a new, faster method for moving CrOS devices to a new OU. The `quickcrosmove` option controls which method Gam uses.
@@ -147,6 +147,7 @@ to update the OU and the individual method is used to update the other `<CrOSAtt
 
 With either the individual or new method, batches of devices are processed to minimize the number of API calls.
 The `batch_size` value from gam.cfg controls the number of deviceIds handled in each batch by either method.
+Use the `nobatchupdate` option to suppress batch processing.
 
 In the new method, Google doesn't seem to do any error checking of the CrOS deviceIds, there is no error message
 given if invalid CrOS deviceIds are specified.

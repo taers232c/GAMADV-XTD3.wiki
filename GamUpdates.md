@@ -7,6 +7,12 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.11.02
+
+Added option `nobatchupdate` to `gam <CrOSTypeEntity> update ou <OrgUnitPath>` and
+`gam update cros <CrOSEntity> ou <OrgUnitPath>` that prevents GAM from using batch mode
+to update the devices; this allows handling the `rateLimitExceeded` error described below.
+
 ### 6.11.01
 
 Updated code to to handle the following error as retryable:
