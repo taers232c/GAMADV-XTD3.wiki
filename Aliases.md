@@ -79,7 +79,7 @@ gam csv ./OldDomainAliases.csv gam remove aliases "~Target" "~TargetType" "~Alia
 
 ## Determine if an address is a user, user alias, group or group alias
 ```
-gam whatis <EmailItem> [noinfo]
+gam whatis <EmailItem> [noinfo] [noinvitablecheck]
 ```
 The first line of output is: `<TypeOfEmailItem>: <EmailItem>`
 
@@ -88,13 +88,18 @@ There is additional output based on `<TypeOfEmailItem>`:
 * Group - `gam info group <EmailItem>`
 * User Alias - `gam info alias <EmailItem>`
 * Group Alias - `gam info alias <EmailItem>`
+* User Invitation - `gam info userinvitation <EmailItem>`
 
 The `noinfo` argument suppresses the additional output.
+
+The `noinvitablecheck` argument suppresses the user invitation check
+to avoid exceeding quota limits when checking a large number of addresses.
 
 The return code is set based on `<TypeOfEmailItem>`:
 * User - 20
 * User Alias - 21
 * Group - 22
 * Group Alias - 23
+* User Invitation - 24
 * Unknown - 59
 
