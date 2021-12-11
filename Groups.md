@@ -18,14 +18,14 @@
 * https://developers.google.com/admin-sdk/directory/reference/rest/v1/groups
 * https://developers.google.com/admin-sdk/groups-settings/v1/reference/groups
 * https://cloud.google.com/identity/docs/groups
-* https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups
+* https://cloud.google.com/identity/docs/reference/rest/v1/groups
 
 ## Name guidelines
 * https://support.google.com/a/answer/9193374?hl=en
 
 ## Query documentation
 * https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
-* https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups#dynamicgroupquery
+* https://cloud.google.com/identity/docs/reference/rest/v1/groups#dynamicgroupquery
 
 ## Cloud Identity Groups
 * https://gsuiteupdates.googleblog.com/2020/08/new-api-cloud-identity-groups-google.html
@@ -56,7 +56,7 @@
 <QueryGroup> ::= <String>
         See: https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
 <QueryDynamicGroup> ::= <String>
-        See: https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups#dynamicgroupquery
+        See: https://cloud.google.com/identity/docs/reference/rest/v1/groups#dynamicgroupquery
 
 <GroupSettingsAttribute> ::=
         (allowexternalmembers <Boolean>)|

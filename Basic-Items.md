@@ -425,7 +425,7 @@
 <QueryDriveFile> ::= <String>
         See: https://developers.google.com/drive/api/v3/search-files
 <QueryDynamicGroup> ::= <String>
-        See: https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups#dynamicgroupquery
+        See: https://cloud.google.com/identity/docs/reference/rest/v1/groups#dynamicgroupquery
 <QueryGmail> ::= <String>
         See: https://support.google.com/mail/answer/7190
 <QueryGroup> ::= <String>

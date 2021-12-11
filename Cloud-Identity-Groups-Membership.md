@@ -19,11 +19,11 @@
 
 ## API documentation
 * https://cloud.google.com/identity/docs/groups
-* https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups
-* https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups.memberships
+* https://cloud.google.com/identity/docs/reference/rest/v1/groups
+* https://cloud.google.com/identity/docs/reference/rest/v1/groups.memberships
 
 ## Query documentation
-* https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups#dynamicgroupquery
+* https://cloud.google.com/identity/docs/reference/rest/v1/groups#dynamicgroupquery
 
 ## Cloud Identity Group Documentation
 * https://gsuiteupdates.googleblog.com/2020/08/new-api-cloud-identity-groups-google.html
@@ -52,7 +52,7 @@ Dynamic Groups require Cloud Identity Premium accounts.
 The `cimember <UserItem>` option of `gam print|show cigroup-members` requires a Google Workspace Enterprise Standard, Enterprise Plus, and Enterprise for Education;
 and Cloud Identity Premium accounts. Unfortunately, even if you have the required account, the API call that supports the query doesn't work.
 
-* https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups.memberships/searchTransitiveGroups
+* https://cloud.google.com/identity/docs/reference/rest/v1/groups.memberships/searchTransitiveGroups
 
 ## Definitions
 ```

@@ -14,12 +14,12 @@
 * https://developers.google.com/admin-sdk/directory/reference/rest/v1/groups
 * https://developers.google.com/admin-sdk/groups-settings/v1/reference/groups
 * https://cloud.google.com/identity/docs/groups
-* https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups
+* https://cloud.google.com/identity/docs/reference/rest/v1/groups
 * https://support.google.com/a/answer/11192679
 
 ## Query documentation
-* https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups#dynamicgroupquery
-* https://cloud.google.com/identity/docs/reference/rest/v1beta1/SecuritySettings#MemberRestriction
+* https://cloud.google.com/identity/docs/reference/rest/v1/groups#dynamicgroupquery
+* https://cloud.google.com/identity/docs/reference/rest/v1/SecuritySettings#MemberRestriction
 
 ## Cloud Identity Group Documentation
 * https://gsuiteupdates.googleblog.com/2020/08/new-api-cloud-identity-groups-google.html
@@ -48,7 +48,7 @@ Dynamic Groups require Cloud Identity Premium accounts.
 The `cimember <UserItem>` option of `gam print cigroups` requires a Google Workspace Enterprise Standard, Enterprise Plus, and Enterprise for Education;
 and Cloud Identity Premium accounts. Unfortunately, even if you have the required account, the API call that supports the query doesn't work.
 
-* https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups.memberships/searchTransitiveGroups
+* https://cloud.google.com/identity/docs/reference/rest/v1/groups.memberships/searchTransitiveGroups
 
 ## Definitions
 ```
@@ -63,9 +63,9 @@ and Cloud Identity Premium accounts. Unfortunately, even if you have the require
 <CIGroupType> ::= customer|group|other|serviceaccount|user
 <CIGroupTypeList> ::= "<CIGroupType>(,<CIGroupType>)*"
 <QueryDynamicGroup> ::= <String>
-        See: https://cloud.google.com/identity/docs/reference/rest/v1beta1/groups#dynamicgroupquery
+        See: https://cloud.google.com/identity/docs/reference/rest/v1/groups#dynamicgroupquery
 <QueryMemberRestrictions> ::= <String>
-        See: https://cloud.google.com/identity/docs/reference/rest/v1beta1/SecuritySettings#MemberRestriction
+        See: https://cloud.google.com/identity/docs/reference/rest/v1/SecuritySettings#MemberRestriction
 
 <GroupSettingsAttribute> ::=
         (allowexternalmembers <Boolean>)|
@@ -242,7 +242,7 @@ You can update a group to a security group with the `makesecuritygroup` option.
 * Warning: A Security Group cannot be changed back to a Google Group.
 
 You can update a group to restrict its membership with the `memberrestrictions <QueryMemberRestrictions>`option.
-* https://cloud.google.com/identity/docs/reference/rest/v1beta1/SecuritySettings#MemberRestriction
+* https://cloud.google.com/identity/docs/reference/rest/v1/SecuritySettings#MemberRestriction
 
 The `makeowner` option makes the administrator in `oauth2.txt` the initial owner of the group.
 
