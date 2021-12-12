@@ -345,7 +345,7 @@ gam print cigroup-members [todrive <ToDriveAttribute>*]
         [roles <GroupRoleList>] [members] [managers] [owners]
         [types <CIGroupTypeList>]
         <CIGroupMembersFieldName>* [fields <CIGroupMembersFieldNameList>]
-        [recursive [noduplicates]] [nogroupeemail]
+        [(recursive [noduplicates])||includederivedmembership] [nogroupeemail]
         [memberemaildisplaypattern|memberemailskippattern <RegularExpression>]
 ```
 By default, the group membership of all groups in the account are displayed, these options allow selection of subsets of groups:
@@ -395,6 +395,13 @@ The `recursive` option adds two columns, level and subgroup, to the output:
 Displaying membership of multiple groups or recursive expansion may result in multiple instances of the same user being displayed; these multiple instances can be reduced to one entry.
 * `noduplicates` - Reduce multiple instances of the same user to the first instance
 
+The `includederivedmembership` option is an alternative to `recursive`; it causes the API to expand type GROUP
+members to display their constituent members. The role displayed for a user is the highest role it
+has in any constituent group, it is not necessarily its role in the top group.
+
+The options `recursive noduplicates` and `includederivedmembership types user` return the same list of users.
+The `includederivedmembership` option makes less API calls but doesn't show level and subgroup information.
+
 ## Display group membership in hierarchical format
 ```
 gam show cigroup-members
@@ -404,6 +411,7 @@ gam show cigroup-members
         [roles <GroupRoleList>] [members] [managers] [owners] [depth <Number>]
         [types <CIGroupTypeList>]
         [memberemaildisplaypattern|memberemailskippattern <RegularExpression>]
+        [includederivedmembership]
 ```
 By default, the group membership of all groups in the account are displayed, these options allow selection of subsets of groups:
 * `cimember <UserItem>` - Limit display to groups that contain `<UserItem>` as a member
@@ -437,6 +445,13 @@ type CUSTOMER are not expanded.) The `depth <Number>` argument controls the dept
 * `depth -1` - all groups in the selected group and below are displayed; this is the default.
 * `depth 0` - the groups within a selected group are displayed, no descendants are displayed.
 * `depth N` - the groups within the selected group and those groups N levels below the selected group are displayed.
+
+The `includederivedmembership` option causes the API to expand type GROUP
+members to display their constituent members. The role displayed for a user is the highest role it
+has in any constituent group, it is not necessarily its role in the top group.
+
+The options `types user` and `includederivedmembership types user` return the same list of users.
+The `includederivedmembership` option makes less API calls but doesn't show hierarchy.
 
 ### Display group structure
 To see a group's structure of nested groups use the `type group` option.
