@@ -434,6 +434,11 @@ todrive_upload_nodata
 todrive_user
         Email address of user to receive CSV files when todrive is specified
         Default: '' which becomes admin user in admin_email or address from oauth2.txt
+update_cros_ou_with_id
+	Update the OU of a Chromebook with the OU ID rather than the OU path.
+	Set to true if you are getting the following error:
+        `400: invalidInput - Invalid Input: Inconsistent Orgunit id and path in request`
+        Default: False
 user_max_results
         When retrieving lists of Users from API,
         how many should be retrieved in each API call
@@ -540,6 +545,7 @@ Section: DEFAULT
   todrive_timezone = ''
   todrive_upload_nodata = true
   todrive_user = ''
+  update_cros_ou_with_id = false
   user_max_results = 500
   user_service_account_access_only = false
 ```
@@ -706,6 +712,7 @@ todrive_timestamp = false
 todrive_timezone = ''
 todrive_upload_nodata = true
 todrive_user = ''
+update_cros_ou_with_id = false
 user_max_results = 500
 user_service_account_access_only = false
 

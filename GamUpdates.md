@@ -7,6 +7,15 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.11.05
+
+Added `update_cros_ou_with_id` variable to `gam.cfg` that causes GAM to update
+the OU of a Chromebook with the OU ID rather than the OU path.
+Set this value to true if you are getting the following error:
+```
+400: invalidInput - Invalid Input: Inconsistent Orgunit id and path in request
+```
+
 ### 6.11.04
 
 When specifying `<UserAttribute> languages`, it is an error to specify a custom language with a preference suffix `+-`.
