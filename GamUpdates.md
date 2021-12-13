@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+## 6.11.06
+
+Fixed bug in 6.11.05 for updating Chromebook OU by ID.
+
 ### 6.11.05
 
 Added `update_cros_ou_with_id` variable to `gam.cfg` that causes GAM to update
