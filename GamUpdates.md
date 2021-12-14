@@ -7,7 +7,12 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
-## 6.11.06
+### 6.11.07
+
+Added command `gam <UserTypeEntity> delete labelid <LabelID>` that is used to 
+delete Gmail labels by ID rather than by name.
+
+### 6.11.06
 
 Fixed bug in 6.11.05 for updating Chromebook OU by ID.
 

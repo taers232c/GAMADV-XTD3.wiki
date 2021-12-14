@@ -31,6 +31,7 @@
 * https://developers.google.com/admin-sdk/directory/reference/rest/v1/chromeosdevices
 
 ## Query documentation
+* https://developers.google.com/admin-sdk/directory/v1/list-query-operators
 * https://support.google.com/chrome/a/answer/1698333
 
 ## Definitions
