@@ -55,7 +55,7 @@
 <GroupRoleList> ::= "<GroupRole>(,<GroupRole>)*"
 <GroupTypeList> ::= "<GroupType>(,<GroupType>)*"
 <LabelNameList> ::= "<LabelName>(,<LabelName)*"
-<LanguageList> ::= "<Language>[+|-](,<Language>[+|-])*"
+<LanguageList> ::= "<Language>(,<Language>)*"
 <MatterItemList> ::= "<MatterItem>(,<MatterItem>)*"
 <MatterStateList> ::= "<MatterState>(,<MatterState>)*"
 <MessageIDList> ::= "<MessageID>(,<MessageID>)*"

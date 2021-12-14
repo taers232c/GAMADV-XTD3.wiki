@@ -138,7 +138,7 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
         familyname|lastname|givenname|firstname|email
 ```
 ```
-<Language> ::=
+<LanguageCode> ::=
         ach|af|ag|ak|am|ar|az|be|bem|bg|bn|br|bs|ca|chr|ckb|co|crs|cs|cy|da|de|
         ee|el|en|en-gb|en-us|eo|es|es-419|et|eu|fa|fi|fil|fo|fr|fr-ca|fy|
         ga|gaa|gd|gl|gn|gu|ha|haw|he|hi|hr|ht|hu|hy|ia|id|ig|in|is|it|iw|ja|jw|
@@ -148,7 +148,10 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
         sd|sh|si|sk|sl|sn|so|sq|sr|sr-me|st|su|sv|sw|
         ta|te|tg|th|ti|tk|tl|tn|to|tr|tt|tum|tw|
         ug|uk|ur|uz|vi|wo|xh|yi|yo|zh-cn|zh-hk|zh-tw|zu
-<LanguageList> ::= "<Language>[+|-](,<Language>[+|-])*"
+<Language> ::=
+        <Language>[+|-]|
+        <String>
+<LanguageList> ::= "<Language>(,<Language>)*"
 ```
 ```
 <UserBasicAttribute> ::=
@@ -430,6 +433,12 @@ The user will be added to the groups specified by `groups [<GroupRole>] [[delive
 
 The user aliases in `alias|aliases <EmailAddressList>` will be created.
 
+In version 6.11.03 and later, you can specify preferred languages that will be reflected
+in the user's profile. In `languages <LanguageList>`, append a `+` to `<Language>` to indicate
+that is it `preferred` and a `-` to set `non_preferred`. No suffix indiates that there is no preference.
+A `<Language>` in `<LanguageList>` that is not a `<LanguageCode>` is a custom language and can not have
+a preference suffix. In the user's profile, only `preferred` languages are displayed.
+
 When creating a user, you can send a message with the account details to an email address; this might be the user's secondary email address.
 
 If you create a user with `random password`, the `lograndompassword <FileName>` option causes GAM
@@ -516,6 +525,12 @@ No action is performed if `<UserItem>` or `<UserTypeEntity>` specifies an alias 
 The `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>` option only applies if `createifnotfound` is specified and the user has to be created; see below.
 
 The  `alias|aliases <EmailAddressList>` only applies if `createifnotfound` is specified and the user has to be created; see below.
+
+In version 6.11.03 and later, you can specify preferred languages that will be reflected
+in the user's profile. In `languages <LanguageList>`, append a `+` to `<Language>` to indicate
+that is it `preferred` and a `-` to set `non_preferred`. No suffix indiates that there is no preference.
+A `<Language>` in `<LanguageList>` that is not a `<LanguageCode>` is a custom language and can not have
+a preference suffix. In the user's profile, only `preferred` languages are displayed.
 
 ## Special case processing for update user
 
