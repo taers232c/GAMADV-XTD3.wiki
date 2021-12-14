@@ -387,7 +387,7 @@
 <iCalUID> ::= <String>
 <JSONData> ::= <String>
 <Key> ::= <String>
-<LabelID> ::= <String>
+<LabelID> ::= Label_<String>
 <LabelName> ::= <String>
 <LabelReplacement> ::= <String>
 <Marker> ::= <String>

@@ -23,7 +23,7 @@
         #d5ae49|#e07798|#e4d7f5|#e66550|#eaa041|#efa093|#efefef|#f2c960|
         #f3f3f3|#f691b3|#f6c5be|#f7a7c0|#fad165|#fb4c2f|#fbc8d9|#fcda83|
         #fcdee8|#fce8b3|#fef1d1|#ffad47|#ffbc6b|#ffd6a2|#ffe6c7|#ffffff
-<LabelID> ::= <String>
+<LabelID> ::= Label_<String>
 <LabelName> ::= <String>
 ```
 ## Add a label
