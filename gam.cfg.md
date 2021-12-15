@@ -241,7 +241,7 @@ drive_v3_native_names
         in all gam print/show commands related to Google Drive
         Default: True
 email_batch_size
-        When processing Gmail items in batches,
+        When archiving, printing, showing, trashing, untrashing, marking as spam Gmail messages.
         how many should be processed in each batch
         Default: 100
         Range: 1 - 100
