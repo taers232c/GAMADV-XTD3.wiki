@@ -1,6 +1,7 @@
 # Sites
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
+- [Special quoting](#special-quoting)
 - [Manage classic sites](#manage-classic-sites)
 - [Display classic sites](#display-classic-sites)
 - [Manage classic sites access](#manage-classic-sites-access)
@@ -45,6 +46,17 @@
 <SiteACLScopeEntity> ::=
         <SiteACLScopeList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
 ```
+## Special quoting
+As site paths can contain spaces, some care must be used when entering `<SiteList>`.
+
+Suppose you enter the command: `gam info sites "Foo Bar"`
+
+The shell strips the `"` leaving a single argument `Foo Bar`; gam splits the argument on space leaving two items and then tries to process `Foo` and `Bar`, not what you want.
+
+You must enter: `gam info sites "'Foo Bar'"`
+
+The shell strips the `"` leaving a single argument `'Foo Bar'`; gam splits the argument on space while honoring the `'` leaving one item `Foo Bar` and correctly processes the item.
+
 ## Manage classic sites
 ```
 gam [<UserTypeEntity>] create site <SiteItem> <SiteAttribute>*
