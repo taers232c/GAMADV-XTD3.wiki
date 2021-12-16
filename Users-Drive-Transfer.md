@@ -11,6 +11,7 @@
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
 * https://developers.google.com/admin-sdk/data-transfer/v1/reference/transfers
+* https://developers.google.com/drive/api/v3/ref-single-parent
 
 ## Query documentation
 * https://developers.google.com/drive/api/v3/search-files
@@ -105,6 +106,12 @@ In `<DriveFolderName>`, the following substitutions will be made:
 
 Use the `preview` option to output a CSV file showing the files to be transferred without actually performing the transfer.
 The column headers are: `OldOwner, NewOwner, type, id, title`.
+
+### Caution
+As of September 30th, 2020, Google changed how Drive API behaves where multi-parenting of a file is no longer allowed. When moving a file which has inherited permissions, it's important to review permissions before attempting an ownership transfer.
+
+> When transferring ownership of a file, the requester can control whether the transferred file is moved to the new owner’s My Drive or kept in its current location. If the requester chooses to move the file, any access inherited from the previous parent is lost. However, the access that had been directly added to the file is preserved. The previous owner maintains editor access on the file, just as they had prior to these changes.
+
 
 ### Examples
 
