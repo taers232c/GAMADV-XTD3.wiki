@@ -646,7 +646,7 @@ The `<DriveFileEntityShortcut>` option was added in version 5.04.00.
         ownedby_others |
         root|mydrive |
         rootwithorphans|mydrivewithorphans |
-        sharedwithme_all |
+        sharedwithme |
         sharedwithme_mydrive |
         sharedwithme_notmydrive
 ```
