@@ -13,12 +13,13 @@
     - [Example: Add ChromeOS devices to multiple OUs](#example-add-chromeos-devices-to-multiple-ous)
   - [Action ChromeOS devices](#action-chromeos-devices)
   - [Send remote commands to ChromeOS devices](#send-remote-commands-to-chromeos-devices)
+    - [Action Examples](#action-examples)
   - [Display information about ChromeOS devices](#display-information-about-chromeos-devices)
   - [Print ChromeOS devices](#print-chromeos-devices)
     - [Print no header row and deviceId for specified CrOS devices](#print-no-header-row-and-deviceid-for-specified-cros-devices)
     - [Print a header row and fields for selected CrOS devices](#print-a-header-row-and-fields-for-selected-cros-devices)
     - [Print a header row and fields for specified CrOS devices](#print-a-header-row-and-fields-for-specified-cros-devices)
-    - [Examples](#examples)
+    - [Display Examples](#display-examples)
   - [Print ChromeOS device activity](#print-chromeos-device-activity)
     - [Print a header row and activity for selected CrOS devices](#print-a-header-row-and-activity-for-selected-cros-devices)
     - [Print a header row and activity for specified CrOS devices](#print-a-header-row-and-activity-for-specified-cros-devices)
@@ -262,7 +263,7 @@ gam getcommand cros <CrOSEntity> commandid <CommandID> [times_to_check_status <I
 gam cros <CrOSTypeEntity> getcommand commandid <CommandID> [times_to_check_status <Integer>]
 ```
 
-### Examples
+### Action Examples
 Remove user profile data from the device; the device will remain enrolled and connected.
 User data not synced to the Cloud including Downloads, Android app data and Crostini Linux VMs will be permanently lost.
 Commands with issuecommand directly after gam will work with standard GAM & GAMADV-XTD3, whereas commands where the issuecommand is after the cros <CrOSTypeEntity> will work only with GAMADV-XTD3. 
@@ -420,7 +421,17 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
-### Examples
+### Display Examples
+
+Print CrOS devices with limited free space:
+```
+gam config csv_output_row_filter "diskVolumeReports.volumeInfo.0.storageFreePercentage:countrange=1/30" redirect csv ./crosdiskusage.csv print cros fields serialnumber,ou,diskvolumereports showdvrsfp
+```
+Use `countrange=1/15` instead of `count<15` as the latter will display ChromeOS devices with no
+diskVolumeReports; a blank entry is treated as a zero. Sustitue for `15` as desired.
+
+ChromeOS devices can have multiple diskVolumeReports; some experimentation may be required to
+get the desired results.
 
 Print information about CrOS devices synced more than 30 days ago:
 
