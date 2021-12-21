@@ -95,7 +95,7 @@ Typically, you would use the option that involes typing the fewest column names 
 When both options are used, `csv_output_header_drop_filter` is processed first, then `csv_output_header_filter`.
 
 Field names are specified by regular expressions; at its simplest, you specify a complete field name.
-Field names are matched in a case insenitive manner.
+Field names are matched in a case insensitive manner.
 ```
 gam config csv_output_header_filter <ColumnFieldNameFilterList> ...
 gam config csv_output_drop_header_filter <ColumnFieldNameFilterList> ...
@@ -133,7 +133,7 @@ Row filtering includes/excludes rows based on column values.
 
 ### Field names
 Field names are specified by regular expressions; at its simplest, you specify a complete field name.
-Field names are matched in a case insenitive manner.
+Field names are matched in a case insensitive manner.
 
 If the field name doesn't contain any of the following regular expression characters `^$*+|$[{(`,
 it will be surrounded with `^$` so that it doesn't match any subfields that begin with the field name as a prefix.

@@ -85,7 +85,7 @@ Row filtering includes/excludes rows based on column values.
 
 ### Field names
 Field names are specified by regular expressions; at its simplest, you specify a complete field name.
-Field names are matched in a case insenitive manner.
+Field names are matched in a case insensitive manner.
 
 If the field name doesn't contain any of the following regular expression characters `^$*+|$[{(`,
 it will be surrounded with `^$` so that it doesn't match any subfields that begin with the field name as a prefix.
