@@ -5,6 +5,7 @@
   - [Query documentation](#query-documentation)
   - [Collections of ChromeOS Devices](Collections-of-ChromeOS-Devices)
   - [Definitions](#definitions)
+  - [CrOS Query Searchable Fields](#cros-query-searchable-fields)
   - [Manage ChromeOS devices](#manage-chromeos-devices)
     - [Example: Move CrOS devices from one OU to another](#example-move-cros-devices-from-one-ou-to-another)
     - [Example: Add a new note to existing notes](#example-add-a-new-note-to-existing-notes)
@@ -23,7 +24,6 @@
   - [Print ChromeOS device activity](#print-chromeos-device-activity)
     - [Print a header row and activity for selected CrOS devices](#print-a-header-row-and-activity-for-selected-cros-devices)
     - [Print a header row and activity for specified CrOS devices](#print-a-header-row-and-activity-for-specified-cros-devices)
-  - [CrOS Query Searchable Fields](#cros-query-searchable-fields)
   - [Download a ChromeOS device file](#download-a-chromeos-device-file)
     - [Example](#example)
 
@@ -127,6 +127,80 @@ For `<OrgUnitEntity>`, see: [Collections of Items](Collections-of-Items)
 For `<UserTypeEntity>`, see: [Collections of Users](Collections-Of-Users)
 
 For `<CrOSTypeEntity>`, see: [Collections of ChromeOS Devices](Collections-of-ChromeOS-Devices)
+
+## CrOS Query Searchable Fields
+
+To search within a specific field only (for example, to search for a specific user), you can enter an operator followed by an argument -- for example, `user:jsmith`. You can use single words or quoted lists of words as an argument when running an operator query.
+
+To run an operator query, follow these guidelines for each field:
+
+### Serial Number
+Enter `id:` as the operator. For example, if you are searching for the serial number 12345abcdefg, enter the following:
+
+`gam print cros query "id:12345abcdefg"`
+
+Partial serial number searches are supported, as long as you enter at least three characters in the serial number.
+
+### Status
+To view all provisioned or deprovisioned devices, select the status from the left drop-down, and all of the devices that fit this criterion will appear in the view. Alternatively, you can do the following searches from the All devices view:
+
+`gam print cros query "status:[provisioned|disable|deprovisioned]"`
+
+### User
+Enter user: as the operator. For example, to match the name Joe, but not Joey, enter the following:
+
+`gam print cros query "user:joe"`
+
+To match the name Tom Sawyer or A. Tom Sawyer, but not Tom A. Sawyer, enter with quotation marks:
+
+`gam print cros query "user:'tom sawyer'"`
+
+### Location
+Enter location: as the operator. For example, to match Seattle, enter the following:
+
+`gam print cros query "location:seattle"`
+
+Notes
+Enter note: as the operator. For example, to match loaned from John, enter the following with quotation marks:
+
+`gam print cros query "note:'loaned from john'"`
+
+### Register
+This field is not displayed on the Chrome OS settings page. However, you can search for devices that were registered on a given date, or within a given time range.
+
+Enter register: as the operator, and enter a date and time (or time range) as the argument. For example, to search for all devices registered on April 15, 2020, enter the following:
+
+`gam print cros query "register:2020-04-15"`
+
+For additional examples using dates, times, and ranges, see "Format for date searches" below.
+
+### Last Sync
+Enter sync: as the operator and a date or time range as the argument. For example, to search for all devices that were last synced with policy settings on April 15, 2020, enter the following:
+
+`gam print cros query "sync:2020-04-15"`
+
+For additional examples using dates, times, and ranges, see "Format for date searches" below.
+
+### Format for date searches
+* `YYYY-MM-DD` - A single date
+* `YYYY-MM-DD..YYYY-MM-DD` - A date range
+* `..YYYY-MM-DD` - All dates on or before a date
+* `YYYY-MM-DD..` - All dates on or after a date
+
+### Asset ID
+Enter asset_id: as the operator. For example, to match the partial Asset ID 1234, enter the following:
+
+`gam print cros query "asset_id:1234"`
+
+### WiFi MAC Address
+Enter wifi_mac: as the operator. Address should be entered without spaces or colons. Partial address matching is not supported. Be aware that multiple devices may report the same address to the Admin console, and more than one result may be returned. For example, to search for the device(s) with WiFi MAC 6C:29:95:72:4C:50, enter the following:
+
+`gam print cros query "wifi_mac:6c2995724c50"`
+
+### Ethernet MAC Address
+Enter ethernet_mac: as the operator. Address should be entered without spaces or colons. Partial address matching is not supported. Be aware that multiple devices may report the same address to the Admin console, and more than one result may be returned. For example, to search for the device(s) with ethernet MAC E8:EA:6A:15:79:81, enter the following:
+
+`gam print cros query "ethernet_mac:e8ea6a157981"`
 
 ## Manage ChromeOS devices
 
@@ -534,80 +608,6 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
-
-## CrOS Query Searchable Fields
-
-To search within a specific field only (for example, to search for a specific user), you can enter an operator followed by an argument -- for example, `user:jsmith`. You can use single words or quoted lists of words as an argument when running an operator query.
-
-To run an operator query, follow these guidelines for each field:
-
-### Serial Number
-Enter `id:` as the operator. For example, if you are searching for the serial number 12345abcdefg, enter the following:
-
-`gam print cros query "id:12345abcdefg"`
-
-Partial serial number searches are supported, as long as you enter at least three characters in the serial number.
-
-### Status
-To view all provisioned or deprovisioned devices, select the status from the left drop-down, and all of the devices that fit this criterion will appear in the view. Alternatively, you can do the following searches from the All devices view:
-
-`gam print cros query "status:[provisioned|disable|deprovisioned]"`
-
-### User
-Enter user: as the operator. For example, to match the name Joe, but not Joey, enter the following:
-
-`gam print cros query "user:joe"`
-
-To match the name Tom Sawyer or A. Tom Sawyer, but not Tom A. Sawyer, enter with quotation marks:
-
-`gam print cros query "user:'tom sawyer'"`
-
-### Location
-Enter location: as the operator. For example, to match Seattle, enter the following:
-
-`gam print cros query "location:seattle"`
-
-Notes
-Enter note: as the operator. For example, to match loaned from John, enter the following with quotation marks:
-
-`gam print cros query "note:'loaned from john'"`
-
-### Register
-This field is not displayed on the Chrome OS settings page. However, you can search for devices that were registered on a given date, or within a given time range.
-
-Enter register: as the operator, and enter a date and time (or time range) as the argument. For example, to search for all devices registered on April 15, 2020, enter the following:
-
-`gam print cros query "register:2020-04-15"`
-
-For additional examples using dates, times, and ranges, see "Format for date searches" below.
-
-### Last Sync
-Enter sync: as the operator and a date or time range as the argument. For example, to search for all devices that were last synced with policy settings on April 15, 2020, enter the following:
-
-`gam print cros query "sync:2020-04-15"`
-
-For additional examples using dates, times, and ranges, see "Format for date searches" below.
-
-### Format for date searches
-* `YYYY-MM-DD` - A single date
-* `YYYY-MM-DD..YYYY-MM-DD` - A date range
-* `..YYYY-MM-DD` - All dates on or before a date
-* `YYYY-MM-DD..` - All dates on or after a date
-
-### Asset ID
-Enter asset_id: as the operator. For example, to match the partial Asset ID 1234, enter the following:
-
-`gam print cros query "asset_id:1234"`
-
-### WiFi MAC Address
-Enter wifi_mac: as the operator. Address should be entered without spaces or colons. Partial address matching is not supported. Be aware that multiple devices may report the same address to the Admin console, and more than one result may be returned. For example, to search for the device(s) with WiFi MAC 6C:29:95:72:4C:50, enter the following:
-
-`gam print cros query "wifi_mac:6c2995724c50"`
-
-### Ethernet MAC Address
-Enter ethernet_mac: as the operator. Address should be entered without spaces or colons. Partial address matching is not supported. Be aware that multiple devices may report the same address to the Admin console, and more than one result may be returned. For example, to search for the device(s) with ethernet MAC E8:EA:6A:15:79:81, enter the following:
-
-`gam print cros query "ethernet_mac:e8ea6a157981"`
 
 ## Download a ChromeOS device file
 
