@@ -294,18 +294,19 @@ gam cros_ou /StudentCarts issuecommand command remote_powerwash times_to_check_s
 ```
 gam info cros <CrOSEntity> [nolists] [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
-        [timerangeorder ascending|descending]
+        [timerangeorder ascending|descendin] [showdvrsfp]
         [downloadfile latest|<Time>] [targetfolder <FilePath>] [formatjson]
 
 gam <CrOSTypeEntity> info [nolists] [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
-        [timerangeorder ascending|descending]
+        [timerangeorder ascending|descending] [showdvrsfp]
         [downloadfile latest|<Time>] [targetfolder <FilePath>] [formatjson]
 ```
 
 By default, Gam displays the information as an indented list of keys and values:
 
 - `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
+- `showdvrsfp` = Display a field `diskVolumeReports.volumeInfo.storageFreePercentage` which is calculated as: `(diskVolumeReports.volumeInfo.storageFree/diskVolumeReports.volumeInfo.storageTotal)*100`
 
 - `formatjson` - Display the fields in JSON format.
 
@@ -328,7 +329,7 @@ gam print cros [todrive <ToDriveAttribute>*]
         [start <Date>] [end <Date>]
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [nolists|(<CrOSListFieldName>* [onerow])] [listlimit <Number>]
-        [timerangeorder ascending|descending]
+        [timerangeorder ascending|descending] [showdvrsfp]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
         [sortheaders] [formatjson [quotechar <Character>]]
 ```
@@ -364,6 +365,7 @@ otherwise, the remaining field names will appear in the order specified.
 - `listlimit <Number>` - Limits the number of repetitions to `<Number>`; if not specified or `<Number>` equals zero, there is no limit.
 - `start <Date>` and `end <Date>` - Constrain activeTimeRanges, cpuStatusReports, deviceFiles and systemRamFreeReports to fall within the specified `<Dates>`. If a `<Date>` isn't specified, there is no filtering in that range.
 - `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
+- `showdvrsfp` = Display a field `diskVolumeReports.volumeInfo.storageFreePercentage` which is calculated as: `(diskVolumeReports.volumeInfo.storageFree/diskVolumeReports.volumeInfo.storageTotal)*100`
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format:
 
@@ -375,8 +377,6 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
-- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
-
 ### Print a header row and fields for specified CrOS devices
 
 Use [Print a header row and fields for selected CrOS devices](#print-a-header-row-and-fields-for-selected-cros-devices) if
@@ -386,14 +386,14 @@ gam print cros [todrive <ToDriveAttribute>*] select <CrOSTypeEntity>
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [nolists|(<CrOSListFieldName>* [onerow]) [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
-        [timerangeorder ascending|descending]
+        [timerangeorder ascending|descending] [showdvrsfp]
         [sortheaders] [formatjson [quotechar <Character>]]
 
 gam <CrOSTypeEntity> print cros [todrive <ToDriveAttribute>*]
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [nolists|(<CrOSListFieldName>* [onerow])] [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
-        [timerangeorder ascending|descending]
+        [timerangeorder ascending|descending] [showdvrsfp]
         [sortheaders] [formatjson [quotechar <Character>]]
 ```
 
@@ -408,6 +408,7 @@ otherwise, the remaining field names will appear in the order specified.
 - `listlimit <Number>` - Limits the number of repetitions to `<Number>`; if not specified or `<Number>` equals zero, there is no limit.
 - `start <Date>` and `end <Date>` - Constrain activeTimeRanges, cpuStatusReports, deviceFiles and systemRamFreeReports to fall within the specified `<Dates>`. If a `<Date>` isn't specified, there is no filtering in that range.
 - `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
+- `showdvrsfp` = Display a field `diskVolumeReports.volumeInfo.storageFreePercentage` which is calculated as: `(diskVolumeReports.volumeInfo.storageFree/diskVolumeReports.volumeInfo.storageTotal)*100`
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format:
 
