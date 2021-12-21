@@ -11,6 +11,9 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 Updated `gam info|print cros showdvrsfp formatjson` to include `diskVolumeReports.volumeInfo.storageFreePercentage`.
 
+Improved error messages for `gam create resource` when options `capacity <Number>` and `floor <String>`
+are required but not provided.
+
 ### 6.12.04
 
 Added option `showdvrsfp` to `gam info|print cros` that causes GAM to display a field
