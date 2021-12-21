@@ -25,7 +25,7 @@
     - [Print a header row and activity for selected CrOS devices](#print-a-header-row-and-activity-for-selected-cros-devices)
     - [Print a header row and activity for specified CrOS devices](#print-a-header-row-and-activity-for-specified-cros-devices)
   - [Download a ChromeOS device file](#download-a-chromeos-device-file)
-    - [Example](#example)
+    - [Download Examples](#download-examples)
 
 ## API documentation
 
@@ -625,18 +625,12 @@ By default, when getting a device file, it is downloaded to the directory specif
 
 - `targetfolder <FilePath>` - Specify an alternate location for the downloaded file.
 
-### Example
+### Download Examples
 
 Suppose that you have an OU "/Kiosk Chromebooks" that contains ChromeOS devices running in kiosk mode and you want to download their device files.
 
 Get the list of device files.
 
-GAM versions 5.35.04 and earlier
-```
-gam redirect csv ./CrOSDeviceFiles.csv cros_ou "/Kiosk ChromeBooks" print cros fields deviceId,devicefiles
-```
-
-GAM versions 5.35.05 and later
 ```
 gam redirect csv ./CrOSDeviceFiles.csv print cros cros_ou "/Kiosk ChromeBooks" fields deviceId,devicefiles
 ```
