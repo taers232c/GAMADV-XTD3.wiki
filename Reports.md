@@ -321,7 +321,7 @@ gam report users parameters accounts:last_login_time filters "accounts:last_logi
 ```
 Report on users Google Drive usage.
 ```
-gam report users parameters accounts:used_quota_in_mb
+gam report users parameters accounts:used_quota_in_mb,accounts:total_quota_in_mb,accounts:used_quota_in_percentage
 ```
 Report on email activity for individual users.
 ```
