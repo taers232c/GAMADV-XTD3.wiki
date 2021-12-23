@@ -22,6 +22,7 @@
   - [Update a user's attributes with JSON data](#update-a-users-attributes-with-JSON-data)
   - [Update a user's OU based on group membership](#update-a-users-OU-based-on-group-membership)
 - [Delete or suspend users](#delete-or-suspend-users)
+- [Undelete or unsuspend users](#undelete-or-unsuspend-users)
 - [Display information about users](#display-information-about-users)
   - [Display information about a single user](#display-information-about-a-single-user)
   - [Display information about multiple users](#display-information-about-multiple-users)
@@ -676,24 +677,39 @@ gam update user user@domain.com updateoufromgroup GroupOrgUnitMap.csv
 These commands operate on a single user.
 ```
 gam delete user <UserItem> [noactionifalias]
-gam undelete user <UserItem> [ou|org|orgunit <OrgUnitPath>]
 gam suspend user <UserItem> [noactionifalias]
-gam unsuspend user <UserItem> [noactionifalias]
 ```
 These commands operate on multiple users.
 ```
 gam delete users <UserTypeEntity> [noactionifalias]
-gam undelete users <UserEntity> [ou|org|orgunit <OrgUnitPath>]
 gam suspend users <UserTypeEntity> [noactionifalias]
-gam unsuspend users <UserTypeEntity> [noactionifalias]
 
 gam <UserTypeEntity> delete users [noactionifalias]
-gam <UserEntity> undelete users [ou|org|orgunit <OrgUnitPath>]
 gam <UserTypeEntity> suspend users [noactionifalias]
+```
+
+No action is performed if `<UserItem>`, `<UserEntity>` or `<UserTypeEntity>` specifies an alias rather than a primary email address
+and `noactionifalias` is specified.
+
+## Unelete or unsuspend users
+These commands operate on a single user.
+```
+gam undelete user <UserItem> [ou|org|orgunit <OrgUnitPath>]
+gam unsuspend user <UserItem> [noactionifalias]
+```
+These commands operate on multiple users.
+```
+gam undelete users <UserEntity> [ou|org|orgunit <OrgUnitPath>]
+gam unsuspend users <UserTypeEntity> [noactionifalias]
+
+gam <UserEntity> undelete users [ou|org|orgunit <OrgUnitPath>]
 gam <UserTypeEntity> unsuspend users [noactionifalias]
 ```
 
-No action is performed if `<UserItem>`, `<UserEntity>` or `<UserTypeEntity>` specifies an alias rather than a primary email address.
+An undeleted user will be returned to their original OU, use `ou|org|orgunit <OrgUnitPath>` to specify a different OU.
+
+No action is performed if `<UserItem>`, `<UserEntity>` or `<UserTypeEntity>` specifies an alias rather than a primary email address
+and `noactionifalias` is specified.
 
 ## Display information about users
 ### Display information about a single user
