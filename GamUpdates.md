@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.13.00
+
+Fixed bug in `gam <UserTypeEntity> copy drivefile` where `contentManager|fileOrganizer` ACLs
+were not copied from a source shared drive folder to a target shared drive folder.
+
 ### 6.12.06
 
 Fixed bug where `redirect csv - multiprocess todrive redirect stdout - multiprocess` would disable
