@@ -37,17 +37,17 @@
 You specify a single label name with `label <LabelName>` and a list of labels with `labellist <LabelNameList>`.
 As label names can contain spaces, some care must be used when entering `<LabelName>` and `<LabelNametList>`.
 
-Suppose you have an organizational unit `/Foo Bar`. To get information about it you enter the command: `gam info org "/Foo Bar"`
+Suppose you have a label `Foo Bar`. To delete it you enter the command: `gam user user@domain.com delete label "Foo Bar"`
 
-The shell strips the `"` leaving a single argument `/Foo Bar`; gam correctly processes the argument.
+The shell strips the `"` leaving a single argument `Foo Bar`; gam correctly processes the argument.
 
-Suppose you enter the command: `gam info orgs "/Foo Bar"`
+Suppose you enter the command: `gam user user@domain.com delete labellist "Foo Bar"`
 
-The shell strips the `"` leaving a single argument `/Foo Bar`; gam splits the argument on space leaving two items and then tries to process `/Foo` and `Bar`, not what you want.
+The shell strips the `"` leaving a single argument `Foo Bar`; gam splits the argument on space leaving two items and then tries to process `Foo` and `Bar`, not what you want.
 
-You must enter: `gam info orgs "'/Foo Bar'"`
+You must enter: `gam user user@domain.com delete labellist "'Foo Bar'"`
 
-The shell strips the `"` leaving a single argument `'/Foo Bar'`; gam splits the argument on space while honoring the `'` leaving one item `/Foo Bar` and correctly processes the item.
+The shell strips the `"` leaving a single argument `'Foo Bar'`; gam splits the argument on space while honoring the `'` leaving one item `Foo Bar` and correctly processes the item.
 
 See: [List Items](List-Items)
 
