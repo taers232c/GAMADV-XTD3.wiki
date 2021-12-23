@@ -3,6 +3,7 @@
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
+- [Special quoting](#special-quoting)
 - [Add a label](#add-a-label)
 - [Update a label's settings](#update-a-labels-settings)
 - [Change label names](#change-label-names)
@@ -25,13 +26,41 @@
         #fcdee8|#fce8b3|#fef1d1|#ffad47|#ffbc6b|#ffd6a2|#ffe6c7|#ffffff
 <LabelID> ::= Label_<String>
 <LabelName> ::= <String>
+<LabelIDList> ::= "<LabelID>(,<LabelID)*"
+<LabelNameList> ::= "<LabelName>(,<LabelName)*"
+<LabelIDEntity> ::=
+        <LabelIDList> | <FileSelector> | <CSVFileSelector> | <CSVDataSelector>
+<LabelNameEntity> ::=
+        <LabelNameList> | <FileSelector> | <CSVFileSelector> | <CSVDataSelector>
 ```
+## Special quoting
+You specify a single label name with `label <LabelName>` and a list of labels with `labellist <LabelNameList>`.
+As label names can contain spaces, some care must be used when entering `<LabelName>` and `<LabelNametList>`.
+
+Suppose you have an organizational unit `/Foo Bar`. To get information about it you enter the command: `gam info org "/Foo Bar"`
+
+The shell strips the `"` leaving a single argument `/Foo Bar`; gam correctly processes the argument.
+
+Suppose you enter the command: `gam info orgs "/Foo Bar"`
+
+The shell strips the `"` leaving a single argument `/Foo Bar`; gam splits the argument on space leaving two items and then tries to process `/Foo` and `Bar`, not what you want.
+
+You must enter: `gam info orgs "'/Foo Bar'"`
+
+The shell strips the `"` leaving a single argument `'/Foo Bar'`; gam splits the argument on space while honoring the `'` leaving one item `/Foo Bar` and correctly processes the item.
+
+See: [List Items](List-Items)
+
 ## Add a label
 ```
 gam <UserTypeEntity> [add] label|labels <LabelName>
         [messagelistvisibility hide|show] [labellistvisibility hide|show|showifunread]
         [backgroundcolor "<LabelColorHex>"] [textcolor "<LabelColorHex>"]
         [buildpath [<Boolean>]] 
+gam <UserTypeEntity> create labellist <LabelNameEntity>
+        [messagelistvisibility hide|show] [labellistvisibility hide|show|showifunread] [buildpath [<Boolean>]]
+        [backgroundcolor "<LabelColorHex>"] [textcolor "<LabelColorHex>"]
+        [buildpath [<Boolean>]]
 ```
 `<LabelColorHex>` values should be enclosed in " to keep the command shell on MacOS and Linux from mis-interpreting them.
 
@@ -79,6 +108,8 @@ gam user user@domain.com update label search "^INBOX/(.*)$" replace "O365/\1"
 ```
 gam <UserTypeEntity> delete|del label|labels <LabelName>|regex:<RegularExpression>|--ALL_LABELS--
 gam <UserTypeEntity> delete labelid <LabelID>
+gam <UserTypeEntity> delete labellist <LabelNameEntity>
+gam <UserTypeEntity> delete labelidlist <LabelIDEntity>
 ```
 ## Display labels
 ```
