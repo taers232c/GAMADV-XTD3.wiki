@@ -285,7 +285,7 @@ you can specify `permissions` to get all of the fields, enumerate the specific f
 specify `basicpermissions` and additional permission fields, e.g., `permissions.displayName`.
 
 ```
-<DriveOrderByFieldName> ::=
+<<DriveOrderByFieldName> ::=
         createddate|createdtime|
         folder|
         modifiedbyme|modifiedbymedate|modifiedbymetime|modifiedbyuser|
@@ -304,13 +304,20 @@ specify `basicpermissions` and additional permission fields, e.g., `permissions.
 Display file details in indented keyword: value format.
 ```
 gam <UserTypeEntity> show fileinfo <DriveFileEntity>
-        [filepath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)] [formatjson]
-        (orderby <DriveFileOrderByFieldName> [ascending|descending])* [showparentsidsaslist]
+        [filepath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+        [showparentsidsaslist] [showshareddrivepermissions]
+        [showdrivename|showshareddrivename|showteamdrivename]
         [stripcrsfromname]
+        [formatjson]
 ```
 When `allfields` is specified (or no fields are specified), use `showdrivename` to display Shared(Team) Drive names.
 An additional API call is required to get each Shared(Team) Drive name; the names are cached so there is only one additional
 API call per Shared(Team) Drive.
+
+When `allfields` is specified (or no fields are specified), use `showshareddrivepermissions` to display permissions
+for `<DriveFileEntity>` when it is a shared drive file/folder. In this case, the Drive API returns the permission IDs
+but not the permissions themselves so GAM makes an additional API call to get the permissions.
 
 By default, when file parents are displayed, they are displayed in this form:
 ```
@@ -618,13 +625,16 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         [countsonly [summary none|only|plus] [showsource] [showsize]] [countsrowfilter]
         [filepath|fullpath [addpathstojson] [showdepth]] [buildtree]
         [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
-        [showdrivename] [showparentsidsaslist] [showpermissionslast]
-        [stripcrsfromname]
+        [showdrivename] [showparentsidsaslist] [showpermissionslast] [showshareddrivepermissions]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>]
         [stripcrsfromname]
         [formatjson [quotechar <Character>]]
 ```
 By default, `print filelist` displays all files owned by the specified `<UserTypeEntity>`.
+
+When `allfields` is specified (or no fields are specified), use `showshareddrivepermissions` to display permissions
+when shared drives are queried/selected. In this case, the Drive API returns the permission IDs
+but not the permissions themselves so GAM makes an additional API call per file to get the permissions.
 
 See [Select files for Display file counts, list, tree](#select-files-for-Display-file-counts-list-tree)
 
