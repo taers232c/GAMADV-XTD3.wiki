@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.13.02
+
+Updated error handling in `gam <UserTypeEntity> copy drivefile` when copying files to a shared drive folder.
+
 ### 6.13.01
 
 Added option `summaryuser <String>` to `gam <UserTypeEntity> print filecounts` and
