@@ -498,7 +498,7 @@ gam <UserTypeEntity> print filecounts [todrive <ToDriveAttribute>*]
         [filenamematchpattern <RegularExpression>]
         <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
         [excludetrashed]
-        [summary none|only|plus]
+        [summary none|only|plus] [summaryuser <String>]
 gam <UserTypeEntity> show filecounts
         [((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>)
             (querytime<String> <Time>)*]
@@ -509,7 +509,7 @@ gam <UserTypeEntity> show filecounts
         [filenamematchpattern <RegularExpression>]
         <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
         [excludetrashed]
-        [summary none|only|plus]
+        [summary none|only|plus] [summaryuser <String>]
 ```
 
 By default, print filecounts displays counts of all files owned by the specified `<UserTypeEntity>`.
@@ -529,6 +529,8 @@ that can display a summarization of file counts across all users specified in th
 * `none` - No summary is displayed; this is the default
 * `only` - Only the summary is displayed, no individual user file counts are displayed
 * `plus` - The summary is displayed in addition to the individual user file counts
+
+The `summaryuser <String>` option  replaces the default summary user `Summary` with `<String>`.
 
 ## Display file tree
 Display a list of file/folder names indented to show structure.
@@ -622,7 +624,7 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
         [excludetrashed]
         [maxfiles <Integer>] [nodataheaders <String>]
-        [countsonly [summary none|only|plus] [showsource] [showsize]] [countsrowfilter]
+        [countsonly [summary none|only|plus] [summaryuser <String>] [showsource] [showsize]] [countsrowfilter]
         [filepath|fullpath [addpathstojson] [showdepth]] [buildtree]
         [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
         [showdrivename] [showparentsidsaslist] [showpermissionslast] [showshareddrivepermissions]
@@ -754,6 +756,8 @@ The `countsonly` suboption `summary none|only|plus` specifies display of a summa
 * `none` - No summary is displayed; this is the default
 * `only` - Only the summary is displayed, no individual user file counts are displayed
 * `plus` - The summary is displayed in addition to the individual user file counts
+
+The `summaryuser <String>` option  replaces the default summary user `Summary` with `<String>`.
 
 The `countsonly` suboption `showsource` adds an additional column `Source` that indicates the top level folder ID from which the counts are derived.
 
