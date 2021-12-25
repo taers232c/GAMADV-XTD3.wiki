@@ -11,7 +11,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 Added options `parentselector <OrgUnitSelector>` and `childselector <OrgUnitSelector>` to
 `gam print orgs|ous` that add an additional column `orgUnitSelector` to the output. This column
-value can be used in subsequent `gam csv` commands to appropriatley select members without duplication.
+value can be used in subsequent `gam csv` commands to appropriateley select members without duplication.
 ```
 <OrgUnitSelector> ::=
         cros_ou | cros_ou_and_children|
