@@ -532,6 +532,13 @@ that can display a summarization of file counts across all users specified in th
 
 The `summaryuser <String>` option  replaces the default summary user `Summary` with `<String>`.
 
+### Example
+Get file count summaries by OU; top level selector is ou, sub level selectors are ou_and_children
+```
+gam redirect csv ./TopLevelOUs.csv print ous showparent toplevelonly parentselector ou childselector ou_and_children fields orgunitpath
+gam redirect csv ./FileCounts.csv multiprocess csv ./TopLevelOUs.csv gam "~orgUnitSelector" "~orgUnitPath" print filecounts excludetrashed summary only summaryuser "~orgUnitPath"
+```
+
 ## Display file tree
 Display a list of file/folder names indented to show structure.
 ```

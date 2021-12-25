@@ -34,6 +34,12 @@
         parent|parentorgunitpath|
         path|orgunitpath
 <OrgUnitFieldNameList> ::= "<OrgUnitFieldName>(,<OrgUnitFieldName>)*"
+
+<OrgUnitSelector> ::=
+        cros_ou | cros_ou_and_children|
+        ou | ou_ns | ou_susp|
+        ou_and_children | ou_and_children_ns | ou_and_children_susp
+
 ```
 For `<OrgUnitEntity>`, see: [Collections of Items](Collections-of-Items)
 
@@ -177,7 +183,8 @@ By default, all users of the org units are displayed:
 This command displays information in CSV format.
 ```
 gam print orgs|ous [todrive <ToDriveAttribute>*]
-        [showparent] [toplevelonly] [fromparent <OrgUnitItem>]
+        [fromparent <OrgUnitItem>] [showparent] [toplevelonly]
+        [parentselector <OrgUnitSelector> childselector <OrgUnitSelector>]
         [allfields|<OrgUnitFieldName>*|(fields <OrgUnitFieldNameList>)]
         [convertcrnl] [batchsuborgs [<Boolean>]]
         [mincroscount <Number>] [maxcroscount <Number>]
@@ -188,6 +195,9 @@ By default, Gam prints all child org units of /.
 * `showparent` - Print the parent org unit, either / or `fromparent <OrgUnitItem>`.
 * `toplevelonly` - Do not print any sub org units.
 * `convertcrnl` - In the description field, convert carriage return to \r and new line to \n.
+
+Options `parentselector <OrgUnitSelector>` and `childselector <OrgUnitSelector>`  add an additional column `orgUnitSelector` to the output.
+This column value can be used in subsequent `gam csv` commands to appropriatley select members without duplication.
 
 By default, all OUs are displayed. You can limit the display of OUs to those where the number
 of ChromeOS devices/users falls within a range. Gathering this data requires additional API calls
@@ -208,6 +218,11 @@ gam print orgs minusercount 1
 Show all OUs with no users.
 ```
 gam print orgs maxusercount 0
+```
+Get file count summaries by OU; top level selector is ou, sub level selectors are ou_and_children
+```
+gam redirect csv ./TopLevelOUs.csv print ous showparent toplevelonly parentselector ou childselector ou_and_children fields orgunitpath
+gam redirect csv ./FileCounts.csv multiprocess csv ./TopLevelOUs.csv gam "~orgUnitSelector" "~orgUnitPath" print filecounts excludetrashed summary only summaryuser "~orgUnitPath"
 ```
 ## Display indented organizational unit tree
 ```
