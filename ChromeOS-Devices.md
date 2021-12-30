@@ -41,7 +41,7 @@
 ## Notes
 
 The `crostelemetry` commands were added in 6.13.04; to use them you must authorize an additional scope:
-* `Client Access` - `Chrome Management API - Telemetry read only`
+* `Chrome Management API - Telemetry read only`
 ```
 gam oauth create
 ```
