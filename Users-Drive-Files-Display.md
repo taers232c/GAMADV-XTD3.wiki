@@ -498,7 +498,7 @@ gam <UserTypeEntity> print filecounts [todrive <ToDriveAttribute>*]
         [filenamematchpattern <RegularExpression>]
         <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
         [excludetrashed]
-        [summary none|only|plus] [summaryuser <String>]
+        [summary none|only|plus] [summaryuser <String>] [showsize]
 gam <UserTypeEntity> show filecounts
         [((query <QueryDriveFile>) | (fullquery <QueryDriveFile>) | <DriveFileQueryShortcut>)
             (querytime<String> <Time>)*]
@@ -509,10 +509,12 @@ gam <UserTypeEntity> show filecounts
         [filenamematchpattern <RegularExpression>]
         <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
         [excludetrashed]
-        [summary none|only|plus] [summaryuser <String>]
+        [summary none|only|plus] [summaryuser <String>] [showsize]
 ```
 
 By default, print filecounts displays counts of all files owned by the specified `<UserTypeEntity>`.
+
+The `showsize` option displays the total size (in bytes) of the files counted.
 
 See [Select files for Display file counts, list, tree](#select-files-for-Display-file-counts-list-tree)
 
