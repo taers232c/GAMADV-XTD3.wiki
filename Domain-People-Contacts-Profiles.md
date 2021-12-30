@@ -15,7 +15,7 @@
 
 ## Notes
 To use these features you must add the `People API` to your project and authorize the appropriate scopes:
-* `Client Access` - `People Directory API - read only`.
+* `Client Access` - `People Directory API - read only`
 * `Service Account Access`
   * `People Directory API - read only`: https://www.googleapis.com/auth/directory.readonly
   * `OAuth2 API`: https://www.googleapis.com/auth/userinfo.profile
