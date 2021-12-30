@@ -14,6 +14,7 @@ size (in bytes) of the files counted.
 
 Following Jay's lead, added commands to display ChromeOS device telemetry data.
 * See: https://github.com/taers232c/GAMADV-XTD3/wiki/ChromeOS-Devices#display-chromeos-telemetry-data
+
 To use these commands  you must authorize an additional scope:
 * `Chrome Management API - Telemetry read only`
 ```
