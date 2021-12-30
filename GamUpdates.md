@@ -28,7 +28,7 @@ this makes it easy to get the `N` most recent values with `listlimit N reverseli
 
 Added options `parentselector <OrgUnitSelector>` and `childselector <OrgUnitSelector>` to
 `gam print orgs|ous` that add an additional column `orgUnitSelector` to the output. This column
-value can be used in subsequent `gam csv` commands to appropriateley select members without duplication.
+value can be used in subsequent `gam csv` commands to appropriately select members without duplication.
 ```
 <OrgUnitSelector> ::=
         cros_ou | cros_ou_and_children|
