@@ -3,6 +3,7 @@
 - [ChromeOS Devices](#chromeos-devices)
   - [API documentation](#api-documentation)
   - [Query documentation](#query-documentation)
+  - [Notes](#notes)
   - [Collections of ChromeOS Devices](Collections-of-ChromeOS-Devices)
   - [Definitions](#definitions)
   - [CrOS Query Searchable Fields](#cros-query-searchable-fields)
@@ -26,14 +27,24 @@
     - [Print a header row and activity for specified CrOS devices](#print-a-header-row-and-activity-for-specified-cros-devices)
   - [Download a ChromeOS device file](#download-a-chromeos-device-file)
     - [Download Examples](#download-examples)
+  - [Display ChromeOS telemetry data](#display-chromeos-telemetry-data)
 
 ## API documentation
 
 * https://developers.google.com/admin-sdk/directory/reference/rest/v1/chromeosdevices
+* https://developers.google.com/chrome/management/reference/rest/v1/customers.telemetry.devices
 
 ## Query documentation
 * https://developers.google.com/admin-sdk/directory/v1/list-query-operators
 * https://support.google.com/chrome/a/answer/1698333
+
+## Notes
+
+The `crostelemetry` commands were added in 6.13.04; to use them you must authorize an additional scope:
+* `Client Access` - `Chrome Management API - Telemetry read only`
+```
+gam oauth create
+```
 
 ## Definitions
 
@@ -105,7 +116,8 @@
 
 <CrOSOrderByFieldName> ::=
         lastsync|location|notes|serialnumber|status|supportenddate|user
-
+```
+```
 <CrOSAction> ::=
         deprovision_different_model_replace|
         deprovision_retiring_device|
@@ -120,6 +132,42 @@
         set_volume <0-100>|
         wipe_users|
         take_a_screenshot
+```
+```
+<CrOSActivityListFieldName> ::=
+        activetimeranges|timeranges|
+        devicefiles|
+        recentusers
+<CrOSActivityListFieldNameList> ::= "<CrOSActivityListFieldName>(,<CrOSActivityListFieldName>)*"
+
+<CrOSTelemetryFieldName> ::=
+        batteryinfo|
+        batterystatusreport|
+        cpuinfo|
+        cpustatusreport|
+        customer|
+        deviceid|
+        graphicsinfo|
+        graphicsstatusreport|
+        memoryinfo|
+        memorystatusreport|
+        name|
+        networkstatusreport|
+        orgunitid|
+        osupdatestatus|
+        serialnumber|
+        storageinfo|
+        storagestatusreport
+<CrOSTelemetryFieldNameList> ::= "<CrOSTelemetryFieldName>(,<CrOSTelemetryFieldName>)*"
+
+CrOSTelemetryListFieldName> ::=
+        batterystatusreport|
+        cpustatusreport|
+        graphicsstatusreport|
+        memorystatusreport|
+        networkstatusreport|
+        storagestatusreport
+<CrOSTelemetryListFieldNameList> ::= "<CrOSTelemetryListFieldName>(,<CrOSTelemetryLIstFieldName>)*"
 ```
 
 For `<OrgUnitEntity>`, see: [Collections of Items](Collections-of-Items)
@@ -367,20 +415,29 @@ gam cros_ou /StudentCarts issuecommand command remote_powerwash times_to_check_s
 ## Display information about ChromeOS devices
 
 ```
-gam info cros <CrOSEntity> [nolists] [listlimit <Number>] [start <Date>] [end <Date>]
+gam info cros <CrOSEntity>
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
-        [timerangeorder ascending|descendin] [showdvrsfp]
-        [downloadfile latest|<Time>] [targetfolder <FilePath>] [formatjson]
-
-gam <CrOSTypeEntity> info [nolists] [listlimit <Number>] [start <Date>] [end <Date>]
-        [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
+        [nolists]
+        [start <Date>] [end <Date>] [listlimit <Number>]
+        [reverselists <CrOSListFieldNameList>]
         [timerangeorder ascending|descending] [showdvrsfp]
-        [downloadfile latest|<Time>] [targetfolder <FilePath>] [formatjson]
+        [downloadfile latest|<Time>] [targetfolder <FilePath>]
+        [formatjson]
+
+gam <CrOSTypeEntity> info
+        [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
+        [nolists]
+        [start <Date>] [end <Date>] [listlimit <Number>]
+        [reverselists <CrOSListFieldNameList>]
+        [timerangeorder ascending|descending] [showdvrsfp]
+        [downloadfile latest|<Time>] [targetfolder <FilePath>]
+        [formatjson]
 ```
 
 By default, Gam displays the information as an indented list of keys and values:
 
-- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
+- `reverselists <CrOSListFieldNameList>` - For each list, change order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `listlimit N reverselists timeranges`
+- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`
 - `showdvrsfp` - Display a field `diskVolumeReports.volumeInfo.storageFreePercentage` which is calculated as: `(diskVolumeReports.volumeInfo.storageFree/diskVolumeReports.volumeInfo.storageTotal)*100`
 
 - `formatjson` - Display the fields in JSON format.
@@ -401,12 +458,14 @@ gam print cros [todrive <ToDriveAttribute>*]
         [(query <QueryCrOS>)|(queries <QueryCrOSList>) [querytime.* <Time>]
          [(limittoou|cros_ou <OrgUnitItem>)|(cros_ou_and_children <OrgUnitItem>)|
           (cros_ous <OrgUnitList>)|(cros_ous_and_children <OrgUnitList>)]]
-        [start <Date>] [end <Date>]
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
-        [nolists|(<CrOSListFieldName>* [onerow])] [listlimit <Number>]
-        [timerangeorder ascending|descending] [showdvrsfp]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
-        [sortheaders] [formatjson [quotechar <Character>]]
+        [nolists|(<CrOSListFieldName>* [onerow])]
+        [start <Date>] [end <Date>] [listlimit <Number>]
+        [reverselists <CrOSListFieldNameList>]
+        [timerangeorder ascending|descending] [showdvrsfp]
+        [sortheaders]
+        [formatjson [quotechar <Character>]]
 ```
 
 Use these options to select CrOS devices; if none are chosen, all CrOS devices in the account are selected.
@@ -439,6 +498,7 @@ otherwise, the remaining field names will appear in the order specified.
 - `onerow` - Output all of the `<CrOSListFieldName>` on a single row
 - `listlimit <Number>` - Limits the number of repetitions to `<Number>`; if not specified or `<Number>` equals zero, there is no limit.
 - `start <Date>` and `end <Date>` - Constrain activeTimeRanges, cpuStatusReports, deviceFiles and systemRamFreeReports to fall within the specified `<Dates>`. If a `<Date>` isn't specified, there is no filtering in that range.
+- `reverselists <CrOSListFieldNameList>` - For each list, change order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `listlimit N reverselists timeranges`
 - `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
 - `showdvrsfp` - Display a field `diskVolumeReports.volumeInfo.storageFreePercentage` which is calculated as: `(diskVolumeReports.volumeInfo.storageFree/diskVolumeReports.volumeInfo.storageTotal)*100`
 
@@ -459,17 +519,23 @@ you are specifying devices by OU; it will be much faster.
 ```
 gam print cros [todrive <ToDriveAttribute>*] select <CrOSTypeEntity>
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
-        [nolists|(<CrOSListFieldName>* [onerow]) [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
+        [nolists|(<CrOSListFieldName>* [onerow])
+        [start <Date>] [end <Date>] [listlimit <Number>]
+        [reverselists <CrOSListFieldNameList>]
         [timerangeorder ascending|descending] [showdvrsfp]
-        [sortheaders] [formatjson [quotechar <Character>]]
+        [sortheaders]
+        [formatjson [quotechar <Character>]]
 
 gam <CrOSTypeEntity> print cros [todrive <ToDriveAttribute>*]
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
-        [nolists|(<CrOSListFieldName>* [onerow])] [listlimit <Number>] [start <Date>] [end <Date>]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
+        [nolists|(<CrOSListFieldName>* [onerow])]
+        [start <Date>] [end <Date>] [listlimit <Number>]
+        [reverselists <CrOSListFieldNameList>]
         [timerangeorder ascending|descending] [showdvrsfp]
-        [sortheaders] [formatjson [quotechar <Character>]]
+        [sortheaders]
+        [formatjson [quotechar <Character>]]
 ```
 
 The first column will always be deviceId; the remaining field names will be sorted if `allfields`, `basic`, `full` or `sortheders` is specified;
@@ -482,6 +548,7 @@ otherwise, the remaining field names will appear in the order specified.
 - `onerow` - Output all of the `<CrOSListFieldName>` on a single row
 - `listlimit <Number>` - Limits the number of repetitions to `<Number>`; if not specified or `<Number>` equals zero, there is no limit.
 - `start <Date>` and `end <Date>` - Constrain activeTimeRanges, cpuStatusReports, deviceFiles and systemRamFreeReports to fall within the specified `<Dates>`. If a `<Date>` isn't specified, there is no filtering in that range.
+- `reverselists <CrOSListFieldNameList>` - For each list, change order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `listlimit N reverselists timeranges`
 - `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
 - `showdvrsfp` - Display a field `diskVolumeReports.volumeInfo.storageFreePercentage` which is calculated as: `(diskVolumeReports.volumeInfo.storageFree/diskVolumeReports.volumeInfo.storageTotal)*100`
 
@@ -534,11 +601,13 @@ gam print crosactivity [todrive <ToDriveAttribute>*]
         [(query <QueryCrOS>)|(queries <QueryCrOSList>) [querytime.* <Time>]
          [(limittoou|cros_ou <OrgUnitItem>)|(cros_ou_and_children <OrgUnitItem>)|
           (cros_ous <OrgUnitList>)|(cros_ous_and_children <OrgUnitList>)]]
-        [start <Date>] [end <Date>]
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [recentusers] [timeranges] [both] [devicefiles] [all] [oneuserperrow]
-        [listlimit <Number>] [timerangeorder ascending|descending]
-        [delimiter <Character>] [formatjson [quotechar <Character>]]
+        [start <Date>] [end <Date>] [listlimit <Number>]
+        [reverselists <CrOSActivityListFieldNameList>]
+        [timerangeorder ascending|descending]
+        [delimiter <Character>]
+        [formatjson [quotechar <Character>]]
 ```
 
 Use these options to select CrOS devices; if none are chosen, all CrOS devices in the account are selected.
@@ -560,7 +629,7 @@ For example, query for CrOS devices last synced more than a year ago:
 ```
 querytime1year -1y query "sync:..#querytime1year#"
 ```
-
+- `reverselists <CrOSListFieldNameList>` - For each list, change order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `listlimit N reverselists timeranges`
 - `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
 
 ### Print a header row and activity for specified CrOS devices
@@ -568,19 +637,23 @@ querytime1year -1y query "sync:..#querytime1year#"
 Use [Print a header row and activity for selected CrOS devices](#print-a-header-row-and-activity-for-selected-cros-devices)
 you are specifying devices by OU; it will be much faster.
 ```
-gam print crosactivity [todrive <ToDriveAttribute>*] select <CroSTypeEntity>
-        [start <Date>] [end <Date>]
+gam print crosactivity [todrive <ToDriveAttribute>*] select <CrOSTypeEntity>
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [recentusers] [timeranges] [both] [devicefiles] [all] [oneuserperrow]
-        [listlimit <Number>] [timerangeorder ascending|descending]
-        [delimiter <Character>] [formatjson [quotechar <Character>]]
+        [start <Date>] [end <Date>] [listlimit <Number>]
+        [reverselists <CrOSActivityListFieldNameList>]
+        [timerangeorder ascending|descending]
+        [delimiter <Character>]
+        [formatjson [quotechar <Character>]]
 
 gam <CrOSTypeEntity> print crosactivity [todrive <ToDriveAttribute>*]
-        [start <Date>] [end <Date>]
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [recentusers] [timeranges] [both] [devicefiles] [all] [oneuserperrow]
-        [listlimit <Number>] [timerangeorder ascending|descending]
-        [delimiter <Character>] [formatjson [quotechar <Character>]]
+        [start <Date>] [end <Date>] [listlimit <Number>]
+        [reverselists <CrOSActivityListFieldNameList>]
+        [timerangeorder ascending|descending]
+        [delimiter <Character>]
+        [formatjson [quotechar <Character>]]
 ```
 
 - The basic column headers are: deviceId,annotatedAssetId,annotatedLocation,serialNumber,orgUnitPath.
@@ -596,7 +669,7 @@ gam <CrOSTypeEntity> print crosactivity [todrive <ToDriveAttribute>*]
 
 - `listlimit <Number>` - Limits the number of repetitions to `<Number>`; if not specified or `<Number>` equals zero, there is no limit.
 - `start <Date>` and `end <Date>` - Filter the time ranges and device files to fall with in the specified `<Dates>`. If a `<Date>` isn't specified, there is no filtering in that range.
-
+- `reverselists <CrOSListFieldNameList>` - For each list, change order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `listlimit N reverselists timeranges`
 - `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format:
@@ -660,4 +733,70 @@ Download the device files in parallel
 ```
 gam config auto_batch_min 1 redirect stdout ./CrOSDeviceFiles.out multiprocess redirect stderr stdout cros_ou "/Kiosk ChromeBooks" get devicefile select last 1
 ```
+## Display ChromeOS telemetry data
+### Display data about a specific device.
+```
+gam info crostelemetry <SerialNumber>
+        <CrOSTelemetryFieldName>* [fields <CrOSTelemetryFieldNameList>]
+        [start <Date>] [end <Date>] [listlimit <Number>]
+        [reverselists <CrOSTelemetryListFieldNameList>]
+        [formatjson]
+```
+### Display data about all or selected devices.
+```
+gam show crostelemetry
+        [(ou|org|orgunit <OrgUnitItem>)|(cros_sn <SerialNumber>)|(filter <String>)]
+        <CrOSTelemetryFieldName>* [fields <CrOSTelemetryFieldNameList>]
+        [start <Date>] [end <Date>] [listlimit <Number>]
+        [reverselists <CrOSTelemetryListFieldNameList>]
+        [formatjson]
+```
+Use these options to select CrOS devices; if none are chosen, all CrOS devices in the account are selected.
+
+- `ou|org|orgunit <OrgUnitItem>` - Select CrOS devices directly in the OU `<OrgUnitItem>`
+- `cros_sn <SerialNumber>` - Select the CrOS device with serial number `<SerialNumber>`.
+- `filter <String>` - Select the CrOS device with a filter.
+- `listlimit <Number>` - Limits the number of repetitions to `<Number>`; if not specified or `<Number>` equals zero, there is no limit.
+- `start <Date>` and `end <Date>` - Constrain list `reportTime` to fall within the specified `<Dates>`. If a `<Date>` isn't specified, there is no filtering in that range.
+- `reverselists <CrOSTelemetryListFieldNameList>` - For each list, change order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `listlimit N reverselists cpustatusreport,memorystatusreport`
+
+By default, all telemetry data is displayed, use the following to select specific fields:
+- `<CrOSTelemetryFieldName>*` - Specify fields individually
+- `fields <CrOSTelemetryFieldNameList>` - Specify a list of fields
+
+By default, Gam displays the information as an indented list of keys and values:
+
+- `formatjson` - Display the fields in JSON format.
+
+### Print data about all or selected devices.
+```
+gam print crostelemetry [todrive <ToDriveAttribute>*]
+        [(ou|org|orgunit <OrgUnitItem>)|(cros_sn <SerialNumber>)|(filter <String>)]
+        <CrOSTelemetryFieldName>* [fields <CrOSTelemetryFieldNameList>]
+        [reverselists <CrOSTelemetryListFieldNameList>]
+        [start <Date>] [end <Date>] [listlimit <Number>]
+        [formatjson [quotechar <Character>]]
+```
+Use these options to select CrOS devices; if none are chosen, all CrOS devices in the account are selected.
+
+- `ou|org|orgunit <OrgUnitItem>` - Select CrOS devices directly in the OU `<OrgUnitItem>`
+- `cros_sn <SerialNumber>` - Select the CrOS device with serial number `<SerialNumber>`.
+- `filter <String>` - Select the CrOS device with a filter.
+- `listlimit <Number>` - Limits the number of repetitions to `<Number>`; if not specified or `<Number>` equals zero, there is no limit.
+- `start <Date>` and `end <Date>` - Constrain list `reportTime` to fall within the specified `<Dates>`. If a `<Date>` isn't specified, there is no filtering in that range.
+- `reverselists <CrOSTelemetryListFieldNameList>` - For each list, change order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `listlimit N reverselists cpustatusreport,memorystatusreport`
+
+By default, all telemetry data is displayed, use the following to select specific fields:
+- `<CrOSTelemetryFieldName>*` - Specify fields individually
+- `fields <CrOSTelemetryFieldNameList>` - Specify a list of fields
+
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format:
+
+- `formatjson` - Display the fields in JSON format.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
