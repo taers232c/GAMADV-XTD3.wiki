@@ -16,6 +16,7 @@
   - [Action ChromeOS devices](#action-chromeos-devices)
   - [Send remote commands to ChromeOS devices](#send-remote-commands-to-chromeos-devices)
     - [Action Examples](#action-examples)
+  - [ChromeOS device lists](#chromeos-device-lists)
   - [Display information about ChromeOS devices](#display-information-about-chromeos-devices)
   - [Print ChromeOS devices](#print-chromeos-devices)
     - [Print no header row and deviceId for specified CrOS devices](#print-no-header-row-and-deviceid-for-specified-cros-devices)
@@ -113,6 +114,7 @@ gam oauth create
         lastknownnetwork|
         recentusers|users|
         systemramfreereports
+<CrOSListFieldNameList> ::= "<CrOSListFieldName>(,<CrOSListFieldName>)*"
 
 <CrOSOrderByFieldName> ::=
         lastsync|location|notes|serialnumber|status|supportenddate|user
@@ -160,7 +162,7 @@ gam oauth create
         storagestatusreport
 <CrOSTelemetryFieldNameList> ::= "<CrOSTelemetryFieldName>(,<CrOSTelemetryFieldName>)*"
 
-CrOSTelemetryListFieldName> ::=
+<CrOSTelemetryListFieldName> ::=
         batterystatusreport|
         cpustatusreport|
         graphicsstatusreport|
@@ -412,6 +414,22 @@ Use `wipe_users` if that's going to create too much work for you.
 gam issuecommand cros "query:orgunitpath:/StudentCarts" command remote_powerwash times_to_check_status 0 doit
 gam cros_ou /StudentCarts issuecommand command remote_powerwash times_to_check_status 0 doit
 ```
+## ChromeOS device lists
+ChromeOS devices have lists of data: `<CrOSListFieldName>`, `<CrOSActivityListFieldName>`, `<CrOSTelemetryListFieldName>`.
+All lists except `recentusers` are in ascending order (oldest to newest). As these lists can contain many entries,
+you can use the `listlimit <Number>` option to limit the amount of data, but you'll get the oldest `<Number>` entries
+(except for `recentusers`) which may not be what you want. The `reverselists` option changes the order to descending (newest to oldest);
+the `listlimit <Number>` now gets the newest `<Number>` entries.
+
+The `activetimeranges` and `recentusers` lists are independent, they are not aligned. The only alignment that
+you can achieve is `activetimeranges recentusers reverselists activetimeranges listlimit 1`; this yields the
+most recent user's activity time.
+
+List field name synonyms:
+- `activetimeranges` - `timeranges` and `times`
+- `devicefiles` - `files`
+- `recentusers` - `users`
+
 ## Display information about ChromeOS devices
 
 ```
@@ -436,8 +454,8 @@ gam <CrOSTypeEntity> info
 
 By default, Gam displays the information as an indented list of keys and values:
 
-- `reverselists <CrOSListFieldNameList>` - For each list, change order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `listlimit N reverselists timeranges`
-- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`
+- `reverselists <CrOSListFieldNameList>` - For each list, change order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `listlimit N reverselists activetimeranges`
+- `timerangeorder descending` - Change the `activetimeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`
 - `showdvrsfp` - Display a field `diskVolumeReports.volumeInfo.storageFreePercentage` which is calculated as: `(diskVolumeReports.volumeInfo.storageFree/diskVolumeReports.volumeInfo.storageTotal)*100`
 
 - `formatjson` - Display the fields in JSON format.
@@ -499,7 +517,7 @@ otherwise, the remaining field names will appear in the order specified.
 - `listlimit <Number>` - Limits the number of repetitions to `<Number>`; if not specified or `<Number>` equals zero, there is no limit.
 - `start <Date>` and `end <Date>` - Constrain activeTimeRanges, cpuStatusReports, deviceFiles and systemRamFreeReports to fall within the specified `<Dates>`. If a `<Date>` isn't specified, there is no filtering in that range.
 - `reverselists <CrOSListFieldNameList>` - For each list, change order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `listlimit N reverselists timeranges`
-- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
+- `timerangeorder descending` - Change the `activetimeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
 - `showdvrsfp` - Display a field `diskVolumeReports.volumeInfo.storageFreePercentage` which is calculated as: `(diskVolumeReports.volumeInfo.storageFree/diskVolumeReports.volumeInfo.storageTotal)*100`
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format:
@@ -549,7 +567,7 @@ otherwise, the remaining field names will appear in the order specified.
 - `listlimit <Number>` - Limits the number of repetitions to `<Number>`; if not specified or `<Number>` equals zero, there is no limit.
 - `start <Date>` and `end <Date>` - Constrain activeTimeRanges, cpuStatusReports, deviceFiles and systemRamFreeReports to fall within the specified `<Dates>`. If a `<Date>` isn't specified, there is no filtering in that range.
 - `reverselists <CrOSListFieldNameList>` - For each list, change order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `listlimit N reverselists timeranges`
-- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
+- `timerangeorder descending` - Change the `activetimeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
 - `showdvrsfp` - Display a field `diskVolumeReports.volumeInfo.storageFreePercentage` which is calculated as: `(diskVolumeReports.volumeInfo.storageFree/diskVolumeReports.volumeInfo.storageTotal)*100`
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format:
@@ -630,7 +648,7 @@ For example, query for CrOS devices last synced more than a year ago:
 querytime1year -1y query "sync:..#querytime1year#"
 ```
 - `reverselists <CrOSListFieldNameList>` - For each list, change order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `listlimit N reverselists timeranges`
-- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
+- `timerangeorder descending` - Change the `activetimeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
 
 ### Print a header row and activity for specified CrOS devices
 
@@ -660,17 +678,17 @@ gam <CrOSTypeEntity> print crosactivity [todrive <ToDriveAttribute>*]
 - `recentusers` - All of the recent users email addresses, separated by the delimiter `<Character>`, with header recentUsers.email, are output with the basic headers.
   - The delimiter defaults to `gam.cfg/csv_output_field_delimiter`.
   - If `oneuserperrow` is specified, each recent user is output on a separate row with header recentUsers.email and the basic headers.
-- `timeranges` - For each time range entry, activeTimeRanges.date, activeTimeRanges.duration and activeTimeRanges.minutes are output on a separate row with the basic headers.
+- `activetimeranges` - For each time range entry, activeTimeRanges.date, activeTimeRanges.duration and activeTimeRanges.minutes are output on a separate row with the basic headers.
 - `devicefiles` - For each device file, the columns deviceFiles.type and deviceFiles.createTime are output on a separate row with the basic headers.
 
-- `both` - Specifies `recentusers` and `timeranges`.
-- `all` - Specifies `recentusers`, `timeranges` and `devicefiles`.
-- The default is to include both `recentusers` and `timeranges`.
+- `both` - Specifies `recentusers` and `activetimeranges`.
+- `all` - Specifies `recentusers`, `activetimeranges` and `devicefiles`.
+- The default is to include both `recentusers` and `activetimeranges`.
 
 - `listlimit <Number>` - Limits the number of repetitions to `<Number>`; if not specified or `<Number>` equals zero, there is no limit.
 - `start <Date>` and `end <Date>` - Filter the time ranges and device files to fall with in the specified `<Dates>`. If a `<Date>` isn't specified, there is no filtering in that range.
 - `reverselists <CrOSListFieldNameList>` - For each list, change order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `listlimit N reverselists timeranges`
-- `timerangeorder descending` - Change the `timeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
+- `timerangeorder descending` - Change the `activetimeranges` order from ascending (oldest to newest) to descending (newest to oldest); this makes it easy to get the `N` most recent values with `timeranges listlimit N timerangeorder descending`.
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format:
 
