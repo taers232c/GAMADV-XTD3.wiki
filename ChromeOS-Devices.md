@@ -106,12 +106,12 @@ gam oauth create
 <CrOSFieldNameList> ::= "<CrOSFieldName>(,<CrOSFieldName>)*"
 
 <CrOSListFieldName> ::=
-        activetimeranges|timeranges|
+        activetimeranges|timeranges|times|
         cpustatusreports|
-        devicefiles|
+        devicefiles|files|
         diskvolumereports|
         lastknownnetwork|
-        recentusers|
+        recentusers|users|
         systemramfreereports
 
 <CrOSOrderByFieldName> ::=
@@ -135,9 +135,9 @@ gam oauth create
 ```
 ```
 <CrOSActivityListFieldName> ::=
-        activetimeranges|timeranges|
-        devicefiles|
-        recentusers
+        activetimeranges|timeranges|times|
+        devicefiles|files|
+        recentusers|users
 <CrOSActivityListFieldNameList> ::= "<CrOSActivityListFieldName>(,<CrOSActivityListFieldName>)*"
 
 <CrOSTelemetryFieldName> ::=
