@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.13.05
+
+Handle the following error in `gam <UserTypeEntity> signout`:
+```
+ERROR: 400: invalidInput - Invalid Input
+```
+
 ### 6.13.04
 
 Added option `showsize` to `gam <UserTypeEntity> print|show filecounts` that displays the
