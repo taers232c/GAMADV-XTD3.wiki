@@ -13,6 +13,7 @@ Handle the following error in `gam <UserTypeEntity> signout`:
 ```
 ERROR: 400: invalidInput - Invalid Input
 ```
+This can be caused by applying the command to a suspended user.
 
 ### 6.13.04
 
