@@ -82,18 +82,25 @@ gam <UserTypeEntity> delete filters <FilterIDEntity>
 ```
 
 ## Display information about individual filters
-This command displays filters as an indented list of keys and values.
+When you get a filter from Google, all labels mentioned in the filter are specified with their internal Id, not the label name the user sees.
+Gam has to make an extra API call to get the labels so it can map from id to name so the output reflects the label names that are familiar to the user.
+If you don't need to see the label names, you can eliminate the extra API call by specifying `labelidsonly`.
 ```
-gam <UserTypeEntity> info filters <FilterIDEntity>
+gam <UserTypeEntity> info filters <FilterIDEntity> [labelidsonly] [formatjson]
 ```
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+
 ## Display information about multiple filters
 When you get a filter from Google, all labels mentioned in the filter are specified with their internal Id, not the label name the user sees.
 Gam has to make an extra API call to get the labels so it can map from id to name so the output reflects the label names that are familiar to the user.
 If you don't need to see the label names, you can eliminate the extra API call by specifying `labelidsonly`.
 ```
-gam <UserTypeEntity> show filters [labelidsonly]
+gam <UserTypeEntity> show filters [labelidsonly] [formatjson]
 ```
-This command displays filters as an indented list of keys and values.
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+
 ```
 gam <UserTypeEntity> print filters [labelidsonly] [todrive <ToDriveAttribute>*]
         [formatjson [quotechar <Character>]]

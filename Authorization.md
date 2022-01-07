@@ -92,6 +92,7 @@ gam oauth update
 ```
 
 ## API documentation
+* https://cloud.google.com/resource-manager/docs/creating-managing-organization#adding_an_organization_administrator
 * https://cloud.google.com/service-usage/docs/reference/rest
 * https://cloud.google.com/resource-manager/reference/rest/v3/projects/create
 * https://cloud.google.com/resource-manager/reference/rest/v3/projects/list
@@ -99,7 +100,6 @@ gam oauth update
 * https://cloud.google.com/iam/docs/understanding-service-accounts
 * https://developers.google.com/identity/protocols/googlescopes
 * https://developers.google.com/admin-sdk/directory/v1/guides/delegation
-
 ## Definitions
 ```
 <APIScopeURL> ::= <String>
