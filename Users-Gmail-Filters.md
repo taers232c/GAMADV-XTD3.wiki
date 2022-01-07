@@ -147,17 +147,13 @@ gam tbatch CopyFilters.bat
 ```
 
 ### Copy a specific filter from one user to another
-Find the id from all the source user's filters to use in the next command after id:regex:
+Find the desired Filder ID from all the source user's filters to use in the next command.
 ```
-gam user sourceuser@domain.com show filters
-```
-Generate a CSV file of the source user's filter, formatted as JSON.
-```
-gam config csv_output_row_filter "'id:regex:ANe1Bmg8MK0x0ntepu'" redirect csv filterid.csv user sourceuser@domain.com print filters
+gam redirect stdout ./filter.json user sourceuser@domain.com info filter <FilterID> formatjson
 ```
 Create the filter for the target user.
 ```
-gam csv filterid.csv quotechar "'" gam user targetuser@domain.com create filter json "~JSON"
+gam user targetuser@domain.com create filter json file ./filter.json
 ```
 
 ### Copy selected filters from one user to another
