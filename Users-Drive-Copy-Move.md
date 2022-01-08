@@ -54,7 +54,8 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 ```
 gam <UserTypeEntity> copy drivefile <DriveFileEntity>
         [newfilename <DriveFileName>] [stripnameprefix <String>]
-        [summary [<Boolean>]] [excludetrashed] [returnidonly|returnlinkonly]
+        [excludetrashed] [returnidonly|returnlinkonly]
+        [summary [<Boolean>]] [showpermissionsmessages [<Boolean>]]
         <DriveFileParentAttribute> [mergewithparent [<Boolean>]] [recursive [depth <Number>]]
         <DriveFileCopyAttribute>*
         [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
@@ -64,6 +65,7 @@ gam <UserTypeEntity> copy drivefile <DriveFileEntity>
         [copyfilepermissions [<Boolean>]]
         [copytopfolderpermissions [<Boolean>]] [copysubfolderpermissions [<Boolean>]]
         [copysheetprotectedranges [<Boolean>]]
+        [sendemailifrequired [<Boolean>]]
 ```
 The files/folders specified by `<DriveFileEntity>` are referred to as `source`, `target` refers to where those files are being copied.
 The files/folders specified by `<DriveFileEntity>` are referred to as `top`; when a folder is being copied recursively, the files/folders that it contains are referred as `sub`.
@@ -148,6 +150,11 @@ These options control the action Gam takes when a source sub file/folder has mul
 * `copysubfolderparents all` - Copy all of the existing parents.
 
 ### Permissions
+In versions before 6.03.17, when attempting to copy ACLs, GAM would report any errors; some errors were generated when an attempt
+was made to inappropriately copy an ACL. Now, GAM will not attempt to copy ACLs unless they are appropriate.
+When `showpermissionmessages` is specified GAM will display messages about ACLs not copied, ACLs that were copied
+and any remaining copy errors.
+
 When copied, a target file inherits the permissions of its parent folder; these options control whether Gam copies the existing source file permissions:
 * `copyfilepermissions false` - The permissions of the source top/sub file are not copied to the target file; this is the default action.
 * `copyfilepermissions true` - The permissions of the source top/sub file are copied to the target file
@@ -157,6 +164,9 @@ When copied, a target folder inherits the permissions of its parent folder; thes
 * `copytopfolderpermissions false` - The permissions of the source top folder are not not copied to the target file.
 * `copysubfolderpermissions true` - The permissions of the source sub folders are copied to the target file; this is the default action.
 * `copysubfolderpermissions false` -  The permissions of the source sub folders are not not copied to the target file.
+
+When copying an ACL that references a non Google account, an error is generated unless an email is sent to the account;
+by default, no email notifications are sent. The `sendemailifrequired` options instructs GAM to send an email notification in this case.
 
 ### Google Sheet protected ranges
 When the Drive API copies a Google Sheet, the protected ranges within the sheet are not copied.
@@ -200,12 +210,13 @@ Now, moving content by just changing the parent is also possible to a completely
 ## Complex moves
 ```
 gam <UserTypeEntity> move drivefile <DriveFileEntity> [newfilename <DriveFileName>]
-        [summary [<Boolean>]]
+        [summary [<Boolean>]] [showpermissionsmessages [<Boolean>]]
         [<DriveFileParentAttribute>] [mergewithparent|mergewithparentretain [<Boolean>]]
         [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
         [duplicatefolders merge|duplicatename|uniquename|skip]
         [copysubfileparents nonpath|none|all] [copysubfolderparents nonpath|none|all]
         [retainsourcefolders [<Boolean>]]
+        [sendemailifrequired [<Boolean>]]
 ```
 The files/folders specified by `<DriveFileEntity>` are referred to as `source`, `target` refers to where those files are being moved.
 The files/folders specified by `<DriveFileEntity>` are referred to as `top`; when a folder is being moved, the files/folders that it contains are referred as `sub`.
@@ -263,6 +274,15 @@ These options control the action Gam takes when a source sub file/folder has mul
 * `copysubfolderparents nonpath` - Copy all of the existing parents except the parent on the path from the top folder; this is the default action.
 * `copysubfolderparents none` - Copy none of the existing parents.
 * `copysubfolderparents all` - Copy all of the existing parents.
+
+### Permissions
+In versions before 6.03.17, when attempting to copy ACLs, GAM would report any errors; some errors were generated when an attempt
+was made to inappropriately copy an ACL. Now, GAM will not attempt to copy ACLs unless they are appropriate.
+When `showpermissionmessages` is specified GAM will display messages about ACLs not copied, ACLs that were copied
+and any remaining copy errors.
+
+When copying an ACL that references a non Google account, an error is generated unless an email is sent to the account;
+by default, no email notifications are sent. The `sendemailifrequired` options instructs GAM to send an email notification in this case.
 
 When moving a folder you can use the `retainsourcefolders` option to cause Gam to retain the top folder and its sub folders while moving the sub files to the target folder; this is typically used with `duplicatefolders merge` 
 
