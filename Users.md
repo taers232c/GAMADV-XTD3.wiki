@@ -691,7 +691,7 @@ gam <UserTypeEntity> suspend users [noactionifalias]
 No action is performed if `<UserItem>`, `<UserEntity>` or `<UserTypeEntity>` specifies an alias rather than a primary email address
 and `noactionifalias` is specified.
 
-## Unelete or unsuspend users
+## Undelete or unsuspend users
 These commands operate on a single user.
 ```
 gam undelete user <UserItem> [ou|org|orgunit <OrgUnitPath>]
