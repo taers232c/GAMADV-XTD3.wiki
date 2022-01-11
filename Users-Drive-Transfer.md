@@ -145,6 +145,8 @@ The transferred files are placed into a subfolder of the root folder of the targ
 
 A `<TransferID>` is returned which can be used to monitor the progress of the transfer.
 
+Check [Google Data Transfers](https://github.com/taers232c/GAMADV-XTD3/wiki/Google-Data-Transfers) for other transfer apps (Calendar, Data Studio...)
+
 ## Display data transfers
 ```
 gam info datatransfer|transfer <TransferID>
