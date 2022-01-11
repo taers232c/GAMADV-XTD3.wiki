@@ -132,7 +132,6 @@ See https://support.google.com/a/answer/1247799 for google's documentation about
 ```
 gam create datatransfer|transfer <OldOwnerID> drive <NewOwnerID>
         [private|shared|all] [privacy_level private|shared|private,shared]
-        [release_resources]
 ```
 There are two methods for specifying which files are to be transferred; they are equivalent. If neither method is specified, `shared` is the default.
 * `private` - Files that are not shared with anyone.
