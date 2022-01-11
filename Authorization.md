@@ -232,6 +232,11 @@ Use these options to select projects.
 * `filter <String>` - A filter to select projects accessible by the administrator; see the API documentation
 
 ## Display projects
+Display the current Project ID.
+```
+gam info currentprojectid
+```
+
 Display Google API projects as an indented list of keys and values.
 ```
 gam show projects [[admin] <EmailAddress>] [all|<ProjectIDEntity>]

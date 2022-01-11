@@ -11,6 +11,8 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 * Updated to OpenSSL 1.1.1m
 
+Added command `gam info currentprojectid` that displays the current Project ID.
+
 ### 6.13.07
 
 Added options `showpermissionmessages` and `sendemailifrequired` to `gam <UserTypeEntity> copy|move drivefile <DriveFileEntity>`.
