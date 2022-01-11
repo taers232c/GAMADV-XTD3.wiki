@@ -144,8 +144,6 @@ There are two methods for specifying which files are to be transferred; they are
 
 The transferred files are placed into a subfolder of the root folder of the target (new) user; the subfolder name is the email address of the source (old) user.
 
-If `release_resources` is specified, then resources used in future calendar events are released. If not specified, resources will not be released.
-
 A `<TransferID>` is returned which can be used to monitor the progress of the transfer.
 
 ## Display data transfers
