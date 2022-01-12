@@ -117,7 +117,7 @@ gam oauth update
 <ServiceAccountDisplayName> ::= <String>
         Maximum of 100 characters
 <ServiceAccountDescrition> ::= <String>
-        Maximum of 256 chcracters
+        Maximum of 256 characters
 <ServiceAccountEmail> ::= <ServiceAccountName>@<ProjectID>.iam.gserviceaccount.com
 <ServiceAccountUniqueID> ::= <Number>
 <ServiceAccountKey> ::= <String>
@@ -127,7 +127,7 @@ In all of the project commands, the Google Workspace admin/GCP project manager `
 You must enter a full address, i.e., user@domain.com; you will be required to enter the password.
 
 For `print|show projects`, you can eliminate the password requirement by enabling the following scope in `gam update serviceaccount`;
-GAM will then user Service Account access to display projects.
+GAM will then use Service Account access to display projects.
 ```
 [*]  8)  Cloud Resource Manager API v3
 ```
@@ -388,7 +388,7 @@ In all of the service account commands, the Google Workspace admin/GCP project m
 You must enter a full address, i.e., user@domain.com; you will be required to enter the password.
 
 For `print|show svcaccts`, you can eliminate the password requirement by enabling the following scope in `gam update serviceaccount`;
-GAM will then user Service Account access to display Service Accounts.
+GAM will then use Service Account access to display Service Accounts.
 ```
 [*]  8)  Cloud Resource Manager API v1
 ```
@@ -396,7 +396,7 @@ GAM will then user Service Account access to display Service Accounts.
 ## Add Service Accounts to projects
 You can add additional service accounts to a project and assign it specific access APIs. This command
 creates a new `oauth2service.json` file; it will not overwrite an existing file so you must rename the existing
-file or define a new section in `gam.cfg` that refrences a different `oauth2service_json` or `config_dir`.
+file or define a new section in `gam.cfg` that references a different `oauth2service_json` or `config_dir`.
 
 ### Default values
 * `<ServiceAccountName>` - "gam-svcacct-abc-def-jki" where "abc-def-ghi" are randomly generated
