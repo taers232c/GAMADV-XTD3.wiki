@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.13.09
+
+Fixed bug in `gam <UserTypeEntity> update chromepolicy` that caused a trap.
+
+Fixed bug in `gam print|show datatransfers oldowner|newowner <UserItem>` that did not
+properly handle `<UserItem>` of form `uid:<String>`.
+
 ### 6.13.08
 
 * Updated to OpenSSL 1.1.1m
