@@ -91,7 +91,7 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
          <CSVkmdSelector> |
          <CSVDataSelector>
 
-<SharedDriveACLRole> ::= commenter|contentmanager|fileorganizer|organizer|reader|writer
+<SharedDriveACLRole> ::= commenter|contentmanager|fileorganizer|manager|organizer|reader|writer
 <SharedDriveACLRoleList> ::= "<SharedDriveACLRole>(,<SharedDriveACLRole>)*"
 <SharedDriveID> ::= <String>
 <SharedDriveName> ::= <String>
