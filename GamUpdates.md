@@ -7,6 +7,23 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.14.00
+
+Added the following options to `gam <UserTypeEntity> copy|move drivefile <DriveFileEntity>`
+that provide more flexibility in managing permissions when copying/moving folders.
+```
+copyfileinheritedpermissions (copy only)
+copytopfolderinheritedpermissions
+copysubfolderinheritedpermissions
+copymergewithparentfolderpermissions
+copymergedtopfolderpermissions
+copymergedsubfolderpermissions
+synctopfoldernoninheritedpermissions
+syncsubfoldernoninheritedpermissions
+```
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Drive-Copy-Move#copy-permissions
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Drive-Copy-Move#move-permissions
+
 ### 6.13.09
 
 Fixed bug in `gam <UserTypeEntity> update chromepolicy` that caused a trap.

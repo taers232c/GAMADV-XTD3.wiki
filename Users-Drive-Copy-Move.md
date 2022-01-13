@@ -4,9 +4,11 @@
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Copy files and folders](#copy-files-and-folders)
+  - [Copy Permissions](#copy-permissions)
   - [Copy content of shared drive to other shared drive](#example-copy-the-content-of-one-shared-drive-into-another-shared-drive)
 - [Move files and folders](#move-files-and-folders)
   - [Simple moves by changing parents](#simple-moves-by-changing-parents)
+  - [Move Permissions](#move-permissions)
   - [Complex moves](#complex-moves)
 
 ## API documentation
@@ -62,8 +64,12 @@ gam <UserTypeEntity> copy drivefile <DriveFileEntity>
         [duplicatefolders merge|duplicatename|uniquename|skip]
         [copytopfileparents none] [copytopfolderparents none]
         [copysubfileparents none] [copysubfolderparents none]
-        [copyfilepermissions [<Boolean>]]
+        [copyfilepermissions [<Boolean>]] [copyfileinheritedpermissions [<Boolean>]
+        [copymergewithparentfolderpermissions [<Boolean>]]
+        [copymergedtopfolderpermissions [<Boolean>]] [copymergedsubfolderpermissions [<Boolean>]]
         [copytopfolderpermissions [<Boolean>]] [copysubfolderpermissions [<Boolean>]]
+        [copytopfolderiheritedpermissions [<Boolean>]] [copysubfolderinheritedpermissions [<Boolean>]]
+        [synctopfoldernoniheritedpermissions [<Boolean>]] [syncsubfoldernoninheritedpermissions [<Boolean>]]
         [copysheetprotectedranges [<Boolean>]]
         [sendemailifrequired [<Boolean>]]
 ```
@@ -98,7 +104,6 @@ The `depth <Number>` argument controls which files or folders within the top fol
   * If `stripnameprefix <String>` is specified, `<String>` will be stripped from the front of `<DriveFileName>`
 * If you don't specify a new name, the copy will be named "Copy of `<ExistingName>`" if you're copying the file/folder into the source folder, otherwise the file/folder will retain its current name.
 
-
 ### Specify the target(parent) folder
 * `parentid <DriveFolderID>` - The target folder is identified by `<DriveFolderID>` which must be writable by `<UserTypeEntity>`.
 * `parentname <DriveFolderName>` - A search is performed for a folder named `<DriveFolderName>` owned by `<UserTypeEntity>`.
@@ -109,16 +114,8 @@ The `depth <Number>` argument controls which files or folders within the top fol
 * `teamdriveparent <SharedDriveName> teamdriveparentname <DriveFolderName>` - A Shared Drive name and a folder name on that Shared Drive.
 * If none of the parent options are specified, the copied file/folder will be located in the source folder.
 
-### Example: Copy the content of one shared drive into another shared drive
-Suppose you have a source Shared Drive called 0AC_1AB with multiple files and folders, and want to copy all of its content to the target Shared Drive 0AE_9ZX .
-
-The following command will copy the content, files and folders inside the source drive recursively, and put them in the target drive.
-```
-gam user user@domain.com copy drivefile teamdriveid 0AC_1AB teamdriveparentid 0AE_9ZX mergewithparent recursive
-```
-
 ### Duplicate files
-When copying files, these options control the action Gam takes when a target file has the same name and MIME type as the source file:
+When copying files, these options control the action GAM takes when a target file has the same name and MIME type as the source file:
 * `duplicatefiles overwriteolder` - If the target file has an older `modifiedDate` than the source file, it will be deleted and replaced by the source file; otherwise no copy will be made; this is the default action.
 * `duplicatefiles overwriteall` - The target file will be deleted and replaced by the source file.
 * `duplicatefiles duplicatename` - The source file will be copied to a duplicate named target file.
@@ -126,47 +123,88 @@ When copying files, these options control the action Gam takes when a target fil
 * `duplicatefiles skip` - No copy will be made.
 
 ### Duplicate folders
-When copying folders, these options control the action Gam takes when a target folder has the same name as the source folder:
+When copying folders, these options control the action GAM takes when a target folder has the same name as the source folder:
 * `duplicatefolders merge` - The contents of the source folder will be merged with the contents of the target folder; this is the default action.
 * `duplicatefolders duplicatename` - The source folder will be copied to a duplicate named target folder.
 * `duplicatefolders uniquename` - The source file will be copied to the target file after adding `(N)` to the base of the file name.
 * `duplicatefolders skip` - No copy will be made.
 
 ### Multiple parents
-Generally, files and folders have one parent folder; these options control the action Gam takes when a source file/folder has multiple parents.
+Generally, files and folders have one parent folder; these options control the action GAM takes when a source file/folder has multiple parents.
 
 No existing parents are copied for source top/sub files/folders.
 
 The following options will generate an error.
 
-These options control the action Gam takes when a source top file/folder has multiple parents.
+These options control the action GAM takes when a source top file/folder has multiple parents.
 * `copytopfileparents all` - Copy all of the existing parents.
 * `copytopfolderparents all` - Copy all of the existing parents.
 
-These options control the action Gam takes when a source sub file/folder has multiple parents.
+These options control the action GAM takes when a source sub file/folder has multiple parents.
 * `copysubfileparents nonpath` - Copy all of the existing parents except the parent on the path from the top folder; this is the default action.
 * `copysubfileparents all` - Copy all of the existing parents.
 * `copysubfolderparents nonpath` - Copy all of the existing parents except the parent on the path from the top folder; this is the default action.
 * `copysubfolderparents all` - Copy all of the existing parents.
 
-### Permissions
+### Copy Permissions
+When a file/folder is copied, its permissions are not copied; these options control copying permissions for files/folders. The options
+are of the form `option [<Boolean>]`; if `<Boolean>` is omitted, `true` is assumed.
+
+When copied, a target file inherits the permissions of its parent folder; this option controls whether GAM copies the existing source file permissions:
+* `copyfilepermissions false` - The permissions of the source top/sub file are not copied to the target file; this is the default action.
+* `copyfilepermissions true` - The permissions of the source top/sub file are copied to the target file
+
+When `copyfilepermissions` is `true`, this option controls whether GAM copies inherited source file permissions; this only applies to source files
+on a Shared Drive.
+* `copyfileinheritedpermissions false` - The inherited permissions of the source file are not copied to the target file
+* `copyfileinheritedpermissions true` - The inherited permissions of the source file are copied to the target file; this is the default action.
+
+When copied, a target folder inherits the permissions of its parent folder; these options control whether/how GAM copies the existing source folder permissions;
+The default values of options introduced in version 6.14.00 are set to match the behavior of earlier versions.
+
+When `mergewithparent` is `true`:
+* `copymergewithparentpermissions false` - The permissions of the source top folder are not not copied to the target folder; this is the default action.
+* `copymergewithparentpermissions true` - The permissions of the source top folder are copied to the target folder.
+
+When `mergewithparent` is `false', `duplicatefolders` is `merge` and the top folder is a duplicate:
+* `copymergdtopfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
+* `copymergedtopfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
+
+When `duplicatefolders` is `merge` and a sub folder is a duplicate:
+* `copymergedsubfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
+* `copymergedsubfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
+
+When `duplicatefolders` is `duplicatename` or `uniquename`` and a top/sub folder is not a duplicate:
+* `copytopfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
+* `copytopfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
+* `copysubfolderpermissions true` - The permissions of the source sub folders are copied to the target folder; this is the default action.
+* `copysubfolderpermissions false` -  The permissions of the source sub folders are not not copied to the target folder.
+
+When copying folder permissions, this option controls whether GAM copies inherited source folder permissions; this only applies to source folders
+on a Shared Drive.
+* `copytopfolderinheritedpermissions false` - The inherited permissions of the source top folder are not copied to the target folder.
+* `copytopfolderinheritedpermissions true` - The inherited permissions of the source top folder are copied to the target folder; this is the default action.
+* `copysubfolderinheritedpermissions false` - The inherited permissions of the source sub folder are not copied to the target folder.
+* `copysubfolderinheritedpermissions true` - The inherited permissions of the source sub folder are copied to the target folder; this is the default action.
+
+When copying folder permissions on a merged top/source folder, this option controls whether GAM syncs noninherited source folder permissions.
+* `synctopfolderinheritedpermissions false` - The noninherited permissions of the source top folder are not synced with the target folder; this is the default action.
+* `synctopfolderinheritedpermissions true` - The noninherited permissions of the source top folder are synced with the target folder.
+* `syncsubfolderinheritedpermissions false` - The noninherited permissions of the source sub folder are not synced with the target folder; this is the default action.
+* `syncsubfolderinheritedpermissions true` - The noninherited permissions of the source sub folder are synced with the target folder.
+
+This option controls the following cases:
+* A permission on the source folder has been removed since the last copy; it will be removed from the target folder.
+* A permission role on the source folder has been changed since the last copy; it will be updated on the target folder.
+* A permission expiration time on the source folder has been added/changed/removed since the last copy; it will be added/changed/removed on the target folder.
+
+When copying an ACL that references a non Google account, an error is generated unless an email is sent to the account;
+by default, no email notifications are sent. The `sendemailifrequired` options instructs GAM to send an email notification in this case.
+
 In versions before 6.03.17, when attempting to copy ACLs, GAM would report any errors; some errors were generated when an attempt
 was made to inappropriately copy an ACL. Now, GAM will not attempt to copy ACLs unless they are appropriate.
 When `showpermissionmessages` is specified GAM will display messages about ACLs not copied, ACLs that were copied
 and any remaining copy errors.
-
-When copied, a target file inherits the permissions of its parent folder; these options control whether Gam copies the existing source file permissions:
-* `copyfilepermissions false` - The permissions of the source top/sub file are not copied to the target file; this is the default action.
-* `copyfilepermissions true` - The permissions of the source top/sub file are copied to the target file
-
-When copied, a target folder inherits the permissions of its parent folder; these options control whether Gam copies the existing source folder permissions:
-* `copytopfolderpermissions true` - The permissions of the source top folder are copied to the target file; this is the default action.
-* `copytopfolderpermissions false` - The permissions of the source top folder are not not copied to the target file.
-* `copysubfolderpermissions true` - The permissions of the source sub folders are copied to the target file; this is the default action.
-* `copysubfolderpermissions false` -  The permissions of the source sub folders are not not copied to the target file.
-
-When copying an ACL that references a non Google account, an error is generated unless an email is sent to the account;
-by default, no email notifications are sent. The `sendemailifrequired` options instructs GAM to send an email notification in this case.
 
 ### Google Sheet protected ranges
 When the Drive API copies a Google Sheet, the protected ranges within the sheet are not copied.
@@ -191,13 +229,27 @@ $fileId = & gam user user@domain.com copy drivefile <DriveFileEntity> ... return
 ```
 The file ID will only be valid when the return code of the command is 0; program accordingly.
 
+### Example: Copy the content of one shared drive into another shared drive
+Suppose you have a source Shared Drive called 0AC_1AB with multiple files and folders, and want to copy all of its content to the target Shared Drive 0AE_9ZX .
+
+The following command will copy the content, files and folders inside the source drive recursively, and put them in the target drive.
+```
+gam user user@domain.com copy drivefile teamdriveid 0AC_1AB teamdriveparentid 0AE_9ZX mergewithparent recursive
+```
+
 ## Move files and folders
 ## Simple moves by changing parents
-If you are simply trying to move a file or folder from one location to another on the same drive,
-use the following.
+Use this command in the following cases:
+* Move a file or folder from one location to another on My Drive
+* Move a file or folder from one location to another on a Shared Drive
+* Move a file or folder from a Shared Drive to My Drive
+* Move a file or folder from a location on a Shared Drive to a location on a different Shared Drive (see notes below)
+
 ```
 gam <UserTypeEntity> update drivefile <DriveFileEntity> <DriveFileParentAttribute>
 ```
+
+All file/folder IDs are preserved, there is no processing of permissions.
 
 Now, moving content by just changing the parent is also possible to a completely other drive, even in another Workspace account, but there are some very specific requirements.
 
@@ -208,6 +260,8 @@ Now, moving content by just changing the parent is also possible to a completely
 3. The destination user must be allowed to move folders to SDs in the destination domain. That's accomplished by assigning a delegated admin role with that right in the destination domain.
 
 ## Complex moves
+You must use this command when moving between My Drive and Shared Drives. When moving folders, the folder structure on the source drive
+is recreated on the target drive; this results in new folder IDs.
 ```
 gam <UserTypeEntity> move drivefile <DriveFileEntity> [newfilename <DriveFileName>]
         [summary [<Boolean>]] [showpermissionsmessages [<Boolean>]]
@@ -215,6 +269,11 @@ gam <UserTypeEntity> move drivefile <DriveFileEntity> [newfilename <DriveFileNam
         [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
         [duplicatefolders merge|duplicatename|uniquename|skip]
         [copysubfileparents nonpath|none|all] [copysubfolderparents nonpath|none|all]
+        [copymergewithparentfolderpermissions [<Boolean>]]
+        [copymergedtopfolderpermissions [<Boolean>]] [copymergedsubfolderpermissions [<Boolean>]]
+        [copytopfolderpermissions [<Boolean>]] [copysubfolderpermissions [<Boolean>]]
+        [copytopfolderiheritedpermissions [<Boolean>]] [copysubfolderinheritedpermissions [<Boolean>]]
+        [synctopfoldernoniheritedpermissions [<Boolean>]] [syncsubfoldernoninheritedpermissions [<Boolean>]]
         [retainsourcefolders [<Boolean>]]
         [sendemailifrequired [<Boolean>]]
 ```
@@ -247,7 +306,7 @@ This is the default mode.
 * If none of the parent options are specified, the moved file/folder will be located in the source folder.
 
 ### Duplicate files
-When moving files, these options control the action Gam takes when a target file has the same name and MIME type as the source file:
+When moving files, these options control the action GAM takes when a target file has the same name and MIME type as the source file:
 * `duplicatefiles overwriteolder` - If the target file has an older `modifiedDate` than the source file, it will be deleted and replaced by the source file; otherwise no move will be made; this is the default action.
 * `duplicatefiles overwriteall` - The target file will be deleted and replaced by the source file.
 * `duplicatefiles duplicatename` - The source file will be moved to a duplicate named target file.
@@ -255,25 +314,76 @@ When moving files, these options control the action Gam takes when a target file
 * `duplicatefiles skip` - No move will be made.
 
 ### Duplicate folders
-When moving folders, these options control the action Gam takes when a target folder has the same name as the source folder:
+When moving folders, these options control the action GAM takes when a target folder has the same name as the source folder:
 * `duplicatefolders merge` - The contents of the source folder will be merged with the contents of the target folder; this is the default action.
 * `duplicatefolders duplicatename` - The source folder will be moved to a duplicate named target folder.
 * `duplicatefolders uniquename` - The source file will be moved to the target folder after adding `(N)` to the base of the file name.
 * `duplicatefolders skip` - No move will be made.
 
 ### Multiple parents
-Generally, files and folders have one parent folder; these options control the action Gam takes when a source file/folder has multiple parents.
+Generally, files and folders have one parent folder; these options control the action GAM takes when a source file/folder has multiple parents.
 
-These options control the action Gam takes when a source top file/folder has multiple parents.
+These options control the action GAM takes when a source top file/folder has multiple parents.
 * Copy none of the existing parents.
 
-These options control the action Gam takes when a source sub file/folder has multiple parents.
+These options control the action GAM takes when a source sub file/folder has multiple parents.
 * `copysubfileparents nonpath` - Copy all of the existing parents except the parent on the path from the top folder; this is the default action.
 * `copysubfileparents none` - Copy none of the existing parents.
 * `copysubfileparents all` - Copy all of the existing parents.
 * `copysubfolderparents nonpath` - Copy all of the existing parents except the parent on the path from the top folder; this is the default action.
 * `copysubfolderparents none` - Copy none of the existing parents.
 * `copysubfolderparents all` - Copy all of the existing parents.
+
+### Move Permissions
+When a folder is moved by recreating it, its permissions are not copied; these options control copying permissions for folders. The options
+are of the form `option [<Boolean>]`; if `<Boolean>` is omitted, `true` is assumed.
+
+When recreated, a target folder inherits the permissions of its parent folder; these options control whether/how GAM copies the existing source folder permissions;
+The default values of options introduced in version 6.14.00 are set to match the behavior of earlier versions.
+
+When `mergewithparent` is `true`:
+* `copymergewithparentpermissions false` - The permissions of the source top folder are not not copied to the target folder; this is the default action.
+* `copymergewithparentpermissions true` - The permissions of the source top folder are copied to the target folder.
+
+When `mergewithparent` is `false', `duplicatefolders` is `merge` and the top folder is a duplicate:
+* `copymergdtopfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder; this is the default action.
+* `copymergedtopfolderpermissions true` - The permissions of the source top folder are copied to the target folder.
+
+When `duplicatefolders` is `merge` and a sub folder is a duplicate:
+* `copymergedsubfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
+* `copymergedsubfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
+
+When `duplicatefolders` is `duplicatename` or `uniquename`` and a top/sub folder is not a duplicate:
+* `copytopfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
+* `copytopfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
+* `copysubfolderpermissions true` - The permissions of the source sub folders are copied to the target folder; this is the default action.
+* `copysubfolderpermissions false` -  The permissions of the source sub folders are not not copied to the target folder.
+
+When copying folder permissions, this option controls whether GAM copies inherited source folder permissions; this only applies to source folders
+on a Shared Drive.
+* `copytopfolderinheritedpermissions false` - The inherited permissions of the source top folder are not copied to the target folder.
+* `copytopfolderinheritedpermissions true` - The inherited permissions of the source top folder are copied to the target folder; this is the default action.
+* `copysubfolderinheritedpermissions false` - The inherited permissions of the source sub folder are not copied to the target folder.
+* `copysubfolderinheritedpermissions true` - The inherited permissions of the source sub folder are copied to the target folder; this is the default action.
+
+When copying folder permissions on a merged top/source folder, this option controls whether GAM syncs noninherited source folder permissions.
+* `synctopfolderinheritedpermissions false` - The noninherited permissions of the source top folder are not synced with the target folder; this is the default action.
+* `synctopfolderinheritedpermissions true` - The noninherited permissions of the source top folder are synced with the target folder.
+* `syncsubfolderinheritedpermissions false` - The noninherited permissions of the source sub folder are not synced with the target folder; this is the default action.
+* `syncsubfolderinheritedpermissions true` - The noninherited permissions of the source sub folder are synced with the target folder.
+
+This option controls the following cases:
+* A permission on the source folder has been removed since the last copy; it will be removed from the target folder.
+* A permission role on the source folder has been changed since the last copy; it will be updated on the target folder.
+* A permission expiration time on the source folder has been added/changed/removed since the last copy; it will be added/changed/removed on the target folder.
+
+When copying an ACL that references a non Google account, an error is generated unless an email is sent to the account;
+by default, no email notifications are sent. The `sendemailifrequired` options instructs GAM to send an email notification in this case.
+
+In versions before 6.03.17, when attempting to copy ACLs, GAM would report any errors; some errors were generated when an attempt
+was made to inappropriately copy an ACL. Now, GAM will not attempt to copy ACLs unless they are appropriate.
+When `showpermissionmessages` is specified GAM will display messages about ACLs not copied, ACLs that were copied
+and any remaining copy errors.
 
 ### Permissions
 In versions before 6.03.17, when attempting to copy ACLs, GAM would report any errors; some errors were generated when an attempt
@@ -284,9 +394,9 @@ and any remaining copy errors.
 When copying an ACL that references a non Google account, an error is generated unless an email is sent to the account;
 by default, no email notifications are sent. The `sendemailifrequired` options instructs GAM to send an email notification in this case.
 
-When moving a folder you can use the `retainsourcefolders` option to cause Gam to retain the top folder and its sub folders while moving the sub files to the target folder; this is typically used with `duplicatefolders merge` 
+When moving a folder you can use the `retainsourcefolders` option to cause GAM to retain the top folder and its sub folders while moving the sub files to the target folder; this is typically used with `duplicatefolders merge` 
 
 Use the `summary` option to get a two-line summary of the actions performed.
 
-Moving a Drive folder to a Shared Drive is not directly supported by the API; Gam has to make a copy of the folder on the Shared Drive and
+Moving a Drive folder to a Shared Drive is not directly supported by the API; GAM has to make a copy of the folder on the Shared Drive and
 recursively adjust the files/folders within it to point to the new parent folder. Once the original folder is emptied, it is deleted unless `retainsourcefolders` is specified.
