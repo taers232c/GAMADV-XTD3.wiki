@@ -188,8 +188,8 @@ When `mergewithparent` is `false`, `duplicatefolders` is `merge` and the top fol
 * `copymergedtopfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
 
 When `duplicatefolders` is `merge` and a sub folder is a duplicate:
-* `copymergedsubfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
-* `copymergedsubfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
+* `copymergedsubfolderpermissions false` - The permissions of the source sub folder are not not copied to the target folder.
+* `copymergedsubfolderpermissions true` - The permissions of the source subfolder are copied to the target folder; this is the default action.
 
 When `duplicatefolders` is `duplicatename` or `uniquename` and a top/sub folder is not a duplicate:
 * `copytopfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
@@ -377,8 +377,8 @@ When `mergewithparent` is `false`, `duplicatefolders` is `merge` and the top fol
 * `copymergedtopfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
 
 When `duplicatefolders` is `merge` and a sub folder is a duplicate:
-* `copymergedsubfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
-* `copymergedsubfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
+* `copymergedsubfolderpermissions false` - The permissions of the source sub folder are not not copied to the target folder.
+* `copymergedsubfolderpermissions true` - The permissions of the source sub folder are copied to the target folder; this is the default action.
 
 When `duplicatefolders` is `duplicatename` or `uniquename` and a top/sub folder is not a duplicate:
 * `copytopfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
