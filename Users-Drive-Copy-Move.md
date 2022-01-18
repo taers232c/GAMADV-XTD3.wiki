@@ -214,7 +214,7 @@ When copying folder permissions on a merged top/source folder, these options con
 * `copysubfoldernoninheritedpermissions syncallfolders` - The non-inherited permissions of the source sub folder are synced with the target folder. This requires additional API calls.
 * `copysubfoldernoninheritedpermissions syncupdatedfolders` - The non-inherited permissions of the source sub folder are synced with the target folder if the modifiedTime of the source folder is greater than the modifiedtime of the target folder. This requires additional API calls.
 
-When `syncallfolders` or `syncupdatedfoders is specifid:
+When `syncallfolders` or `syncupdatedfoders` is specifid:
 * A permission on the source folder has been removed since the last copy; it will be removed from the target folder.
 * A permission role on the source folder has been changed since the last copy; it will be updated on the target folder.
 * A permission expiration time on the source folder has been added/changed/removed since the last copy; it will be added/changed/removed on the target folder.
@@ -403,7 +403,7 @@ When copying folder permissions on a merged top/source folder, these options con
 * `copysubfoldernoninheritedpermissions syncallfolders` - The non-inherited permissions of the source sub folder are synced with the target folder. This requires additional API calls.
 * `copysubfoldernoninheritedpermissions syncupdatedfolders` - The non-inherited permissions of the source sub folder are synced with the target folder if the modifiedTime of the source folder is greater than the modifiedtime of the target folder. This requires additional API calls.
 
-When `syncallfolders` or `syncupdatedfoders is specifid:
+When `syncallfolders` or `syncupdatedfoders` is specifid:
 * A permission on the source folder has been removed since the last copy; it will be removed from the target folder.
 * A permission role on the source folder has been changed since the last copy; it will be updated on the target folder.
 * A permission expiration time on the source folder has been added/changed/removed since the last copy; it will be added/changed/removed on the target folder.
