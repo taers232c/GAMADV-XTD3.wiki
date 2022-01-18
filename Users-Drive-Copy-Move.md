@@ -251,11 +251,47 @@ $fileId = & gam user user@domain.com copy drivefile <DriveFileEntity> ... return
 The file ID will only be valid when the return code of the command is 0; program accordingly.
 
 ### Example: Copy the content of one shared drive into another shared drive
-Suppose you have a source Shared Drive called 0AC_1AB with multiple files and folders, and want to copy all of its content to the target Shared Drive 0AE_9ZX .
+Suppose you have a source Shared Drive called 0AC_1AB with multiple files and folders, and want to copy all of its content to the target Shared Drive 0AE_9ZX.
 
 The following command will copy the content, files and folders inside the source drive recursively, and put them in the target drive.
+
+The example is assuming that the target drive is empty.
+
+* Inherited folder permssions are not copied as they will be automatically generated.
+* Inherited file permssions are not copied as they will be automatically generated.
+* Non-inherited top folder (the source drive) permissions are copied.
+* Non-inherited sub folder permissions are copied.
+* Non-inherited file permissions are copied.
 ```
 gam user user@domain.com copy drivefile teamdriveid 0AC_1AB teamdriveparentid 0AE_9ZX mergewithparent recursive
+        copymergewithparentpermissions true
+        copytopfolderinheritedpermissions false
+        copytopfoldernoninheritedpermissions always
+        copysubfolderinheritedpermissions false
+        copysubfoldernoninheritedpermissions always
+        copyfilepermissions true
+        copyfileinheritedpermissions false
+        copyfilenoninheritedpermissions true
+```
+
+Suppose that the source drive has been updated and you want to refresh the target drive.
+
+* Inherited folder permssions are not copied as they will be automatically generated.
+* Inherited file permssions are not copied as they will be automatically generated.
+* Non-inherited top folder (the source drive) permissions are copied
+* Non-inherited sub folder permissions are copied if the source folder has a later modifiedTime that the target folder
+* Non-inherited file permissions are copied.
+* Files and folders that have been deleted from the source drive will remain on the target drive
+```
+gam user user@domain.com copy drivefile teamdriveid 0AC_1AB teamdriveparentid 0AE_9ZX mergewithparent recursive
+        copymergewithparentpermissions true
+        copytopfolderinheritedpermissions false
+        copytopfoldernoninheritedpermissions syncallfolders
+        copysubfolderinheritedpermissions false
+        copysubfoldernoninheritedpermissions syncupdatedfolders
+        copyfilepermissions true
+        copyfileinheritedpermissions false
+        copyfilenoninheritedpermissions true
 ```
 
 ## Move files and folders
