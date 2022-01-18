@@ -167,10 +167,10 @@ on a Shared Drive.
 * `copyfileinheritedpermissions false` - The inherited permissions of the source file are not copied to the target file
 * `copyfileinheritedpermissions true` - The inherited permissions of the source file are copied to the target file; this is the default action.
 
-When `copyfilepermissions` is `true`, this option controls whether GAM copies inherited source file permissions; this only applies to source files
+When `copyfilepermissions` is `true`, this option controls whether GAM copies non-inherited source file permissions; this only applies to source files
 on a Shared Drive.
-* `copyfilenoninheritedpermissions false` - The noninherited permissions of the source file are not copied to the target file
-* `copyfilenoninheritedpermissions true` - The noninherited permissions of the source file are copied to the target file; this is the default action.
+* `copyfilenoninheritedpermissions false` - The non-inherited permissions of the source file are not copied to the target file
+* `copyfilenoninheritedpermissions true` - The non-inherited permissions of the source file are copied to the target file; this is the default action.
 
 ### Folders
 When a folder is copied, its permissions are not copied; these options control copying permissions for folders. For options
@@ -183,7 +183,7 @@ When `mergewithparent` is `true`:
 * `copymergewithparentpermissions false` - The permissions of the source top folder are not not copied to the target folder; this is the default action.
 * `copymergewithparentpermissions true` - The permissions of the source top folder are copied to the target folder.
 
-When `mergewithparent` is `false', `duplicatefolders` is `merge` and the top folder is a duplicate:
+When `mergewithparent` is `false`, `duplicatefolders` is `merge` and the top folder is a duplicate:
 * `copymergdtopfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
 * `copymergedtopfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
 
@@ -191,7 +191,7 @@ When `duplicatefolders` is `merge` and a sub folder is a duplicate:
 * `copymergedsubfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
 * `copymergedsubfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
 
-When `duplicatefolders` is `duplicatename` or `uniquename`` and a top/sub folder is not a duplicate:
+When `duplicatefolders` is `duplicatename` or `uniquename` and a top/sub folder is not a duplicate:
 * `copytopfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
 * `copytopfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
 * `copysubfolderpermissions true` - The permissions of the source sub folders are copied to the target folder; this is the default action.
@@ -372,7 +372,7 @@ When `mergewithparent` is `true`:
 * `copymergewithparentpermissions false` - The permissions of the source top folder are not not copied to the target folder; this is the default action.
 * `copymergewithparentpermissions true` - The permissions of the source top folder are copied to the target folder.
 
-When `mergewithparent` is `false', `duplicatefolders` is `merge` and the top folder is a duplicate:
+When `mergewithparent` is `false`, `duplicatefolders` is `merge` and the top folder is a duplicate:
 * `copymergdtopfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
 * `copymergedtopfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
 
@@ -380,7 +380,7 @@ When `duplicatefolders` is `merge` and a sub folder is a duplicate:
 * `copymergedsubfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
 * `copymergedsubfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
 
-When `duplicatefolders` is `duplicatename` or `uniquename`` and a top/sub folder is not a duplicate:
+When `duplicatefolders` is `duplicatename` or `uniquename` and a top/sub folder is not a duplicate:
 * `copytopfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
 * `copytopfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
 * `copysubfolderpermissions true` - The permissions of the source sub folders are copied to the target folder; this is the default action.
