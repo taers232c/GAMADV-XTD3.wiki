@@ -189,7 +189,7 @@ When `mergewithparent` is `false`, `duplicatefolders` is `merge` and the top fol
 
 When `duplicatefolders` is `merge` and a sub folder is a duplicate:
 * `copymergedsubfolderpermissions false` - The permissions of the source sub folder are not not copied to the target folder.
-* `copymergedsubfolderpermissions true` - The permissions of the source subfolder are copied to the target folder; this is the default action.
+* `copymergedsubfolderpermissions true` - The permissions of the source sub folder are copied to the target folder; this is the default action.
 
 When `duplicatefolders` is `duplicatename` or `uniquename` and a top/sub folder is not a duplicate:
 * `copytopfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
@@ -204,15 +204,15 @@ on a Shared Drive.
 * `copysubfolderinheritedpermissions false` - The inherited permissions of the source sub folder are not copied to the target folder.
 * `copysubfolderinheritedpermissions true` - The inherited permissions of the source sub folder are copied to the target folder; this is the default action.
 
-When copying folder permissions on a merged top/source folder, these options control whether GAM copies noninherited source folder permissions.
-* `copytopfoldernoninheritedpermissions never` - The noninherited permissions of the source top folder are not copied to the target folder.
-* `copytopfoldernoninheritedpermissions always` - The noninherited permissions of the source top folder are copied to the target folder; this is the default action.
-* `copytopfoldernoninheritedpermissions syncallfolders` - The noninherited permissions of the source top folder are synced with the target folder.
-* `copytopfoldernoninheritedpermissions syncupdatedfolders` - The noninherited permissions of the source top folder are synced with the target folder if the modifiedTome of the source folder is greater than the modifiedtime of the target folder..
-* `copysubfoldernoninheritedpermissions never` - The noninherited permissions of the source sub folder are not copied to the target folder.
-* `copysubfoldernoninheritedpermissions always` - The noninherited permissions of the source sub folder are copied to the target folder; this is the default action.
-* `copysubfoldernoninheritedpermissions syncallfolders` - The noninherited permissions of the source sub folder are synced with the target folder.
-* `copysubfoldernoninheritedpermissions syncupdatedfolders` - The noninherited permissions of the source sub folder are synced with the target folder if the modifiedTome of the source folder is greater than the modifiedtime of the target folder..
+When copying folder permissions on a merged top/source folder, these options control whether GAM copies non-inherited source folder permissions.
+* `copytopfoldernoninheritedpermissions never` - The non-inherited permissions of the source top folder are not copied to the target folder.
+* `copytopfoldernoninheritedpermissions always` - The non-inherited permissions of the source top folder are copied to the target folder; this is the default action.
+* `copytopfoldernoninheritedpermissions syncallfolders` - The non-inherited permissions of the source top folder are synced with the target folder. This requires additional API calls.
+* `copytopfoldernoninheritedpermissions syncupdatedfolders` - The non-inherited permissions of the source top folder are synced with the target folder if the modifiedTime of the source folder is greater than the modifiedtime of the target folder. This requires additional API calls.
+* `copysubfoldernoninheritedpermissions never` - The non-inherited permissions of the source sub folder are not copied to the target folder.
+* `copysubfoldernoninheritedpermissions always` - The non-inherited permissions of the source sub folder are copied to the target folder; this is the default action.
+* `copysubfoldernoninheritedpermissions syncallfolders` - The non-inherited permissions of the source sub folder are synced with the target folder. This requires additional API calls.
+* `copysubfoldernoninheritedpermissions syncupdatedfolders` - The non-inherited permissions of the source sub folder are synced with the target folder if the modifiedTime of the source folder is greater than the modifiedtime of the target folder. This requires additional API calls.
 
 When `syncallfolders` or `syncupdatedfoders is specifid:
 * A permission on the source folder has been removed since the last copy; it will be removed from the target folder.
@@ -393,15 +393,15 @@ on a Shared Drive.
 * `copysubfolderinheritedpermissions false` - The inherited permissions of the source sub folder are not copied to the target folder.
 * `copysubfolderinheritedpermissions true` - The inherited permissions of the source sub folder are copied to the target folder; this is the default action.
 
-When copying folder permissions on a merged top/source folder, these options control whether GAM copies noninherited source folder permissions.
-* `copytopfoldernoninheritedpermissions never` - The noninherited permissions of the source top folder are not copied to the target folder.
-* `copytopfoldernoninheritedpermissions always` - The noninherited permissions of the source top folder are copied to the target folder; this is the default action.
-* `copytopfoldernoninheritedpermissions syncallfolders` - The noninherited permissions of the source top folder are synced with the target folder.
-* `copytopfoldernoninheritedpermissions syncupdatedfolders` - The noninherited permissions of the source top folder are synced with the target folder if the modifiedTome of the source folder is greater than the modifiedtime of the target folder..
-* `copysubfoldernoninheritedpermissions never` - The noninherited permissions of the source sub folder are not copied to the target folder.
-* `copysubfoldernoninheritedpermissions always` - The noninherited permissions of the source sub folder are copied to the target folder; this is the default action.
-* `copysubfoldernoninheritedpermissions syncallfolders` - The noninherited permissions of the source sub folder are synced with the target folder.
-* `copysubfoldernoninheritedpermissions syncupdatedfolders` - The noninherited permissions of the source sub folder are synced with the target folder if the modifiedTome of the source folder is greater than the modifiedtime of the target folder..
+When copying folder permissions on a merged top/source folder, these options control whether GAM copies non-inherited source folder permissions.
+* `copytopfoldernoninheritedpermissions never` - The non-inherited permissions of the source top folder are not copied to the target folder.
+* `copytopfoldernoninheritedpermissions always` - The non-inherited permissions of the source top folder are copied to the target folder; this is the default action.
+* `copytopfoldernoninheritedpermissions syncallfolders` - The non-inherited permissions of the source top folder are synced with the target folder. This requires additional API calls.
+* `copytopfoldernoninheritedpermissions syncupdatedfolders` - The non-inherited permissions of the source top folder are synced with the target folder if the modifiedTime of the source folder is greater than the modifiedtime of the target folder. This requires additional API calls.
+* `copysubfoldernoninheritedpermissions never` - The non-inherited permissions of the source sub folder are not copied to the target folder.
+* `copysubfoldernoninheritedpermissions always` - The non-inherited permissions of the source sub folder are copied to the target folder; this is the default action.
+* `copysubfoldernoninheritedpermissions syncallfolders` - The non-inherited permissions of the source sub folder are synced with the target folder. This requires additional API calls.
+* `copysubfoldernoninheritedpermissions syncupdatedfolders` - The non-inherited permissions of the source sub folder are synced with the target folder if the modifiedTime of the source folder is greater than the modifiedtime of the target folder. This requires additional API calls.
 
 When `syncallfolders` or `syncupdatedfoders is specifid:
 * A permission on the source folder has been removed since the last copy; it will be removed from the target folder.
