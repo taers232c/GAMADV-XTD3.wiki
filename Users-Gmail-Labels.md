@@ -64,9 +64,10 @@ gam <UserTypeEntity> create labellist <LabelNameEntity>
 ```
 `<LabelColorHex>` values should be enclosed in " to keep the command shell on MacOS and Linux from mis-interpreting them.
 
-* If `buildpath` is omitted or `<Boolean>` is set to False, all parent labels in a multi-level label must be present for the add to succeed.
-* If `buildpath` is present and `<Boolean>` is omitted or set to True, all parent labels in a multi-level label are created
-as necessary for the add to succeed.
+In Gmail, you can have a multi-level label like `Top/Middle/Bottom`; you can also have a single-level label like `Top/Middle/Bottom`,
+* If `buildpath` is omitted or `<Boolean>` is set to False, labels containing `/` will be created as single-level.
+* If `buildpath` is present and `<Boolean>` is omitted or set to True, labels containing `/` will be created as multi-level;
+all parent labels are created as necessary.
 
 Example: `gam user user@domain.com add label "Top/Middle/Bottom" buildpath`
 

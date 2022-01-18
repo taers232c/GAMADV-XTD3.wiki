@@ -58,18 +58,25 @@ gam <UserTypeEntity> copy drivefile <DriveFileEntity>
         [newfilename <DriveFileName>] [stripnameprefix <String>]
         [excludetrashed] [returnidonly|returnlinkonly]
         [summary [<Boolean>]] [showpermissionsmessages [<Boolean>]]
-        <DriveFileParentAttribute> [mergewithparent [<Boolean>]] [recursive [depth <Number>]]
+        [<DriveFileParentAttribute>]
+        [mergewithparent [<Boolean>]] [recursive [depth <Number>]]
         <DriveFileCopyAttribute>*
         [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
         [duplicatefolders merge|duplicatename|uniquename|skip]
         [copytopfileparents none] [copytopfolderparents none]
         [copysubfileparents none] [copysubfolderparents none]
-        [copyfilepermissions [<Boolean>]] [copyfileinheritedpermissions [<Boolean>]
+        [copyfilepermissions [<Boolean>]]
+        [copyfileinheritedpermissions [<Boolean>]
+        [copyfilenoninheritedpermissions [<Boolean>]
         [copymergewithparentfolderpermissions [<Boolean>]]
-        [copymergedtopfolderpermissions [<Boolean>]] [copymergedsubfolderpermissions [<Boolean>]]
-        [copytopfolderpermissions [<Boolean>]] [copysubfolderpermissions [<Boolean>]]
-        [copytopfolderiheritedpermissions [<Boolean>]] [copysubfolderinheritedpermissions [<Boolean>]]
-        [synctopfoldernoniheritedpermissions [<Boolean>]] [syncsubfoldernoninheritedpermissions [<Boolean>]]
+        [copymergedtopfolderpermissions [<Boolean>]]
+        [copytopfolderpermissions [<Boolean>]]
+        [copytopfolderiheritedpermissions [<Boolean>]]
+        [copytopfoldernoniheritedpermissions never|always|syncallfolders|syncupdatedfolders]
+        [copymergedsubfolderpermissions [<Boolean>]]
+        [copysubfolderpermissions [<Boolean>]]
+        [copysubfolderinheritedpermissions [<Boolean>]]
+        [copysubfoldernoniheritedpermissions never|always|syncallfolders|syncupdatedfolders]
         [copysheetprotectedranges [<Boolean>]]
         [sendemailifrequired [<Boolean>]]
 ```
@@ -147,8 +154,9 @@ These options control the action GAM takes when a source sub file/folder has mul
 * `copysubfolderparents all` - Copy all of the existing parents.
 
 ### Copy Permissions
-When a file/folder is copied, its permissions are not copied; these options control copying permissions for files/folders. The options
-are of the form `option [<Boolean>]`; if `<Boolean>` is omitted, `true` is assumed.
+### Files
+When a file is copied, its permissions are not copied; these options control copying permissions for files. For options
+of the form `option [<Boolean>]`; if `<Boolean>` is omitted, `true` is assumed.
 
 When copied, a target file inherits the permissions of its parent folder; this option controls whether GAM copies the existing source file permissions:
 * `copyfilepermissions false` - The permissions of the source top/sub file are not copied to the target file; this is the default action.
@@ -158,6 +166,15 @@ When `copyfilepermissions` is `true`, this option controls whether GAM copies in
 on a Shared Drive.
 * `copyfileinheritedpermissions false` - The inherited permissions of the source file are not copied to the target file
 * `copyfileinheritedpermissions true` - The inherited permissions of the source file are copied to the target file; this is the default action.
+
+When `copyfilepermissions` is `true`, this option controls whether GAM copies inherited source file permissions; this only applies to source files
+on a Shared Drive.
+* `copyfilenoninheritedpermissions false` - The noninherited permissions of the source file are not copied to the target file
+* `copyfilenoninheritedpermissions true` - The noninherited permissions of the source file are copied to the target file; this is the default action.
+
+### Folders
+When a folder is copied, its permissions are not copied; these options control copying permissions for folders. For options
+of the form `option [<Boolean>]`; if `<Boolean>` is omitted, `true` is assumed.
 
 When copied, a target folder inherits the permissions of its parent folder; these options control whether/how GAM copies the existing source folder permissions;
 The default values of options introduced in version 6.14.00 are set to match the behavior of earlier versions.
@@ -187,13 +204,17 @@ on a Shared Drive.
 * `copysubfolderinheritedpermissions false` - The inherited permissions of the source sub folder are not copied to the target folder.
 * `copysubfolderinheritedpermissions true` - The inherited permissions of the source sub folder are copied to the target folder; this is the default action.
 
-When copying folder permissions on a merged top/source folder, this option controls whether GAM syncs noninherited source folder permissions.
-* `synctopfolderinheritedpermissions false` - The noninherited permissions of the source top folder are not synced with the target folder; this is the default action.
-* `synctopfolderinheritedpermissions true` - The noninherited permissions of the source top folder are synced with the target folder.
-* `syncsubfolderinheritedpermissions false` - The noninherited permissions of the source sub folder are not synced with the target folder; this is the default action.
-* `syncsubfolderinheritedpermissions true` - The noninherited permissions of the source sub folder are synced with the target folder.
+When copying folder permissions on a merged top/source folder, these options control whether GAM copies noninherited source folder permissions.
+* `copytopfoldernoninheritedpermissions never` - The noninherited permissions of the source top folder are not copied to the target folder.
+* `copytopfoldernoninheritedpermissions always` - The noninherited permissions of the source top folder are copied to the target folder; this is the default action.
+* `copytopfoldernoninheritedpermissions syncallfolders` - The noninherited permissions of the source top folder are synced with the target folder.
+* `copytopfoldernoninheritedpermissions syncupdatedfolders` - The noninherited permissions of the source top folder are synced with the target folder if the modifiedTome of the source folder is greater than the modifiedtime of the target folder..
+* `copysubfoldernoninheritedpermissions never` - The noninherited permissions of the source sub folder are not copied to the target folder.
+* `copysubfoldernoninheritedpermissions always` - The noninherited permissions of the source sub folder are copied to the target folder; this is the default action.
+* `copysubfoldernoninheritedpermissions syncallfolders` - The noninherited permissions of the source sub folder are synced with the target folder.
+* `copysubfoldernoninheritedpermissions syncupdatedfolders` - The noninherited permissions of the source sub folder are synced with the target folder if the modifiedTome of the source folder is greater than the modifiedtime of the target folder..
 
-This option controls the following cases:
+When `syncallfolders` or `syncupdatedfoders is specifid:
 * A permission on the source folder has been removed since the last copy; it will be removed from the target folder.
 * A permission role on the source folder has been changed since the last copy; it will be updated on the target folder.
 * A permission expiration time on the source folder has been added/changed/removed since the last copy; it will be added/changed/removed on the target folder.
@@ -265,15 +286,20 @@ is recreated on the target drive; this results in new folder IDs.
 ```
 gam <UserTypeEntity> move drivefile <DriveFileEntity> [newfilename <DriveFileName>]
         [summary [<Boolean>]] [showpermissionsmessages [<Boolean>]]
-        [<DriveFileParentAttribute>] [mergewithparent|mergewithparentretain [<Boolean>]]
+        [<DriveFileParentAttribute>]
+        [mergewithparent|mergewithparentretain [<Boolean>]]
         [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
         [duplicatefolders merge|duplicatename|uniquename|skip]
         [copysubfileparents nonpath|none|all] [copysubfolderparents nonpath|none|all]
         [copymergewithparentfolderpermissions [<Boolean>]]
-        [copymergedtopfolderpermissions [<Boolean>]] [copymergedsubfolderpermissions [<Boolean>]]
-        [copytopfolderpermissions [<Boolean>]] [copysubfolderpermissions [<Boolean>]]
-        [copytopfolderiheritedpermissions [<Boolean>]] [copysubfolderinheritedpermissions [<Boolean>]]
-        [synctopfoldernoniheritedpermissions [<Boolean>]] [syncsubfoldernoninheritedpermissions [<Boolean>]]
+        [copymergedtopfolderpermissions [<Boolean>]]
+        [copytopfolderpermissions [<Boolean>]]
+        [copytopfolderiheritedpermissions [<Boolean>]]
+        [copytopfoldernoniheritedpermissions never|always|syncallfolders|syncupdatedfolders]
+        [copymergedsubfolderpermissions [<Boolean>]]
+        [copysubfolderpermissions [<Boolean>]]
+        [copysubfolderinheritedpermissions [<Boolean>]]
+        [copysubfoldernoniheritedpermissions never|always|syncallfolders|syncupdatedfolders]
         [retainsourcefolders [<Boolean>]]
         [sendemailifrequired [<Boolean>]]
 ```
@@ -335,8 +361,9 @@ These options control the action GAM takes when a source sub file/folder has mul
 * `copysubfolderparents all` - Copy all of the existing parents.
 
 ### Move Permissions
-When a folder is moved by recreating it, its permissions are not copied; these options control copying permissions for folders. The options
-are of the form `option [<Boolean>]`; if `<Boolean>` is omitted, `true` is assumed.
+### Folders
+When a folder is moved by recreating it, its permissions are not copied; these options control copying permissions for folders. For options
+of the form `option [<Boolean>]`; if `<Boolean>` is omitted, `true` is assumed.
 
 When recreated, a target folder inherits the permissions of its parent folder; these options control whether/how GAM copies the existing source folder permissions;
 The default values of options introduced in version 6.14.00 are set to match the behavior of earlier versions.
@@ -346,8 +373,8 @@ When `mergewithparent` is `true`:
 * `copymergewithparentpermissions true` - The permissions of the source top folder are copied to the target folder.
 
 When `mergewithparent` is `false', `duplicatefolders` is `merge` and the top folder is a duplicate:
-* `copymergdtopfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder; this is the default action.
-* `copymergedtopfolderpermissions true` - The permissions of the source top folder are copied to the target folder.
+* `copymergdtopfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
+* `copymergedtopfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
 
 When `duplicatefolders` is `merge` and a sub folder is a duplicate:
 * `copymergedsubfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
@@ -366,13 +393,17 @@ on a Shared Drive.
 * `copysubfolderinheritedpermissions false` - The inherited permissions of the source sub folder are not copied to the target folder.
 * `copysubfolderinheritedpermissions true` - The inherited permissions of the source sub folder are copied to the target folder; this is the default action.
 
-When copying folder permissions on a merged top/source folder, this option controls whether GAM syncs noninherited source folder permissions.
-* `synctopfolderinheritedpermissions false` - The noninherited permissions of the source top folder are not synced with the target folder; this is the default action.
-* `synctopfolderinheritedpermissions true` - The noninherited permissions of the source top folder are synced with the target folder.
-* `syncsubfolderinheritedpermissions false` - The noninherited permissions of the source sub folder are not synced with the target folder; this is the default action.
-* `syncsubfolderinheritedpermissions true` - The noninherited permissions of the source sub folder are synced with the target folder.
+When copying folder permissions on a merged top/source folder, these options control whether GAM copies noninherited source folder permissions.
+* `copytopfoldernoninheritedpermissions never` - The noninherited permissions of the source top folder are not copied to the target folder.
+* `copytopfoldernoninheritedpermissions always` - The noninherited permissions of the source top folder are copied to the target folder; this is the default action.
+* `copytopfoldernoninheritedpermissions syncallfolders` - The noninherited permissions of the source top folder are synced with the target folder.
+* `copytopfoldernoninheritedpermissions syncupdatedfolders` - The noninherited permissions of the source top folder are synced with the target folder if the modifiedTome of the source folder is greater than the modifiedtime of the target folder..
+* `copysubfoldernoninheritedpermissions never` - The noninherited permissions of the source sub folder are not copied to the target folder.
+* `copysubfoldernoninheritedpermissions always` - The noninherited permissions of the source sub folder are copied to the target folder; this is the default action.
+* `copysubfoldernoninheritedpermissions syncallfolders` - The noninherited permissions of the source sub folder are synced with the target folder.
+* `copysubfoldernoninheritedpermissions syncupdatedfolders` - The noninherited permissions of the source sub folder are synced with the target folder if the modifiedTome of the source folder is greater than the modifiedtime of the target folder..
 
-This option controls the following cases:
+When `syncallfolders` or `syncupdatedfoders is specifid:
 * A permission on the source folder has been removed since the last copy; it will be removed from the target folder.
 * A permission role on the source folder has been changed since the last copy; it will be updated on the target folder.
 * A permission expiration time on the source folder has been added/changed/removed since the last copy; it will be added/changed/removed on the target folder.

@@ -58,6 +58,7 @@ gam <UserTypeEntity> [create|add] filter
         (<FilterCriteria>+ <FilterAction>+) |
         ((json [charset <Charset>] <String>) |
          (json file <FileName> [charset <Charset>]))
+        [buildpath [<Boolean>]]
 ```
 You specify criteria by selecting individual `<FilterCriteria>` or by selecting JSON data created by
 `gam <UserTypeEntity> print filters formatjson`.
@@ -75,6 +76,11 @@ All `<FilterAction>s` except `forward <EmailAddress>` involve adding/removing la
 * `star` - Add the label STARRED
 * `trash` - Add the label TRASH
 * `label <LabelName>` - Add the user label `<LabelName>`; only one user label can be specified. It will be created if necessary.
+
+In Gmail, you can have a multi-level label like `Top/Middle/Bottom`; you can also have a single-level label like `Top/Middle/Bottom`,
+* If `buildpath` is omitted or `<Boolean>` is set to False, a <labelName>` containing `/` will be created as single-level.
+* If `buildpath` is present and `<Boolean>` is omitted or set to True, a <labelName>` containing `/` will be created as multi-level;
+all parent labels are created as necessary.
 
 ## Delete filters
 ```

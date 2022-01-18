@@ -58,11 +58,11 @@ or authentications because new features have been included.
 * Updates: [GAM Updates](GAM-Updates)
 * Download: [Downloads](Downloads)
 
-You can install multiple versions of GAM, GAMADV-X, GAMADV-XTD and GAMADV-XTD3 in different parallel directories.
+You can install multiple versions of GAM and GAMADV-XTD3 in different parallel directories.
 
-[GAM]: https://github.com/jay0lee/GAM
+[GAM]: https://github.com/GAM-team/GAM
 [GitHub Releases]: https://github.com/taers232c/GAMADV-XTD3/releases
 [GitHub]: https://github.com/taers232c/GAMADV-XTD3/tree/master
-[GitHub Wiki]: https://github.com/jay0lee/GAM/wiki/
+[GitHub Wiki]: https://github.com/GAM-team/GAM/wiki/
 [GitHub GAMADV-XTD3 Wiki]: https://github.com/taers232c/GAMADV-XTD3/wiki/
 [Google Groups]: https://groups.google.com/group/google-apps-manager
