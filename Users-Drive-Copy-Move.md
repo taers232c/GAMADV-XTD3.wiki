@@ -57,7 +57,7 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 gam <UserTypeEntity> copy drivefile <DriveFileEntity>
         [newfilename <DriveFileName>] [stripnameprefix <String>]
         [excludetrashed] [returnidonly|returnlinkonly]
-        [summary [<Boolean>]] [showpermissionsmessages [<Boolean>]]
+        [summary [<Boolean>]] [showpermissionmessages [<Boolean>]]
         [<DriveFileParentAttribute>]
         [mergewithparent [<Boolean>]] [recursive [depth <Number>]]
         <DriveFileCopyAttribute>*
@@ -321,7 +321,7 @@ You must use this command when moving between My Drive and Shared Drives. When m
 is recreated on the target drive; this results in new folder IDs.
 ```
 gam <UserTypeEntity> move drivefile <DriveFileEntity> [newfilename <DriveFileName>]
-        [summary [<Boolean>]] [showpermissionsmessages [<Boolean>]]
+        [summary [<Boolean>]] [showpermissionmessages [<Boolean>]]
         [<DriveFileParentAttribute>]
         [mergewithparent|mergewithparentretain [<Boolean>]]
         [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
