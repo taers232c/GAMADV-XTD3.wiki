@@ -82,6 +82,8 @@ In Gmail, you can have a multi-level label like `Top/Middle/Bottom`; you can als
 * If `buildpath` is present and `<Boolean>` is omitted or set to True, a <labelName>` containing `/` will be created as multi-level;
 all parent labels are created as necessary.
 
+If `forward <EmailAddress>` is specified, the filter creation will fail if the user has not defined `<EmailAddress>` as a forwarding address.
+
 ## Delete filters
 ```
 gam <UserTypeEntity> delete filters <FilterIDEntity>
@@ -124,6 +126,10 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 
 ## Examples
 
+### Multi-level labels
+When copying filters from one user to another user, you will typically use the `buildpath` option so that
+labels like `Top/Middle/Bottom` get created as multi-level.
+
 ### Copy all filters from one user to another
 Generate a CSV file of the source user's Gmail filters; include JSON data, only save the JSON column.
 ```
@@ -132,7 +138,7 @@ gam config csv_output_header_filter JSON redirect csv filterjson.csv user source
 Create those filters for the target user.
 Use a single thread as Google has issues occasionally when multiple filters are being created simultaneously.
 ```
-gam config num_threads 1 csv filterjson.csv quotechar "'" gam user targetuser@domain.com create filter json "~JSON"
+gam config num_threads 1 csv filterjson.csv quotechar "'" gam user targetuser@domain.com create filter json "~JSON" buildpath
 ```
 
 ### Copy all filters from one user to multiple other users
@@ -144,7 +150,7 @@ Create those filters for the target users.
 Make a file CopyFilters.bat containing a line like the following for each user.
 Use a single thread as Google has issues occasionally when multiple filters are being created simultaneously.
 ```
-gam config num_threads 1 csv filterjson.csv quotechar "'" gam user targetuser@domain.com create filter json "~JSON"
+gam config num_threads 1 csv filterjson.csv quotechar "'" gam user targetuser@domain.com create filter json "~JSON" buildpath
 ```
 
 Execute the batch.
@@ -159,7 +165,7 @@ gam redirect stdout ./filter.json user sourceuser@domain.com info filter <Filter
 ```
 Create the filter for the target user.
 ```
-gam user targetuser@domain.com create filter json file ./filter.json
+gam user targetuser@domain.com create filter json file ./filter.json buildpath
 ```
 
 ### Copy selected filters from one user to another
