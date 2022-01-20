@@ -11,7 +11,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 Added the option `excludepermissionsfromdomains <DomainNameList>` to `gam <UserTypeEntity> copy|move drivefile <DriveFileEntity>`
 that excludes permissions that reference any domain in `<DomainNameList>` from being copied.
-* Thanks to Kevin Sanghvi for suggesting this enhancements.
+* Thanks to Kevin Sanghvi for suggesting this enhancement.
 
 Fixed bug `gam <UserTypeEntity> copy|move drivefile <DriveFileEntity>` where option `copymergewithparentfolderpermissions`
 was not recognized.
