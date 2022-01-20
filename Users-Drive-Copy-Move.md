@@ -180,8 +180,8 @@ When copied, a target folder inherits the permissions of its parent folder; thes
 The default values of options introduced in version 6.14.00 are set to match the behavior of earlier versions.
 
 When `mergewithparent` is `true`:
-* `copymergewithparentpermissions false` - The permissions of the source top folder are not not copied to the target folder; this is the default action.
-* `copymergewithparentpermissions true` - The permissions of the source top folder are copied to the target folder.
+* `copymergewithparentfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder; this is the default action.
+* `copymergewithparentfolderpermissions true` - The permissions of the source top folder are copied to the target folder.
 
 When `mergewithparent` is `false`, `duplicatefolders` is `merge` and the top folder is a duplicate:
 * `copymergdtopfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
@@ -264,7 +264,7 @@ The example is assuming that the target drive is empty.
 * Non-inherited file permissions are copied.
 ```
 gam user user@domain.com copy drivefile teamdriveid 0AC_1AB teamdriveparentid 0AE_9ZX mergewithparent recursive
-        copymergewithparentpermissions true
+        copymergewithparentfolderpermissions true
         copytopfolderinheritedpermissions false
         copytopfoldernoninheritedpermissions always
         copysubfolderinheritedpermissions false
@@ -284,7 +284,7 @@ Suppose that the source drive has been updated and you want to refresh the targe
 * Files and folders that have been deleted from the source drive will remain on the target drive
 ```
 gam user user@domain.com copy drivefile teamdriveid 0AC_1AB teamdriveparentid 0AE_9ZX mergewithparent recursive
-        copymergewithparentpermissions true
+        copymergewithparentfolderpermissions true
         copytopfolderinheritedpermissions false
         copytopfoldernoninheritedpermissions syncallfolders
         copysubfolderinheritedpermissions false
@@ -405,8 +405,8 @@ When recreated, a target folder inherits the permissions of its parent folder; t
 The default values of options introduced in version 6.14.00 are set to match the behavior of earlier versions.
 
 When `mergewithparent` is `true`:
-* `copymergewithparentpermissions false` - The permissions of the source top folder are not not copied to the target folder; this is the default action.
-* `copymergewithparentpermissions true` - The permissions of the source top folder are copied to the target folder.
+* `copymergewithparentfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder; this is the default action.
+* `copymergewithparentfolderpermissions true` - The permissions of the source top folder are copied to the target folder.
 
 When `mergewithparent` is `false`, `duplicatefolders` is `merge` and the top folder is a duplicate:
 * `copymergdtopfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
