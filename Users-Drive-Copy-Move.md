@@ -22,6 +22,7 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 ```
 <CorporaAttribute> ::= allteamdrives|domain|onlyteamdrives|user
 <DomainName> ::= <String>(.<String>)+
+<DomainNameList> ::= "<DomainName>(,<DomainName>)*"
 <EmailAddress> ::= <String>@<DomainName>
 <UniqueID> ::= uid:<String>
 <UserItem> ::= <EmailAddress>|<UniqueID>|<String>
@@ -78,6 +79,7 @@ gam <UserTypeEntity> copy drivefile <DriveFileEntity>
         [copysubfolderinheritedpermissions [<Boolean>]]
         [copysubfoldernoniheritedpermissions never|always|syncallfolders|syncupdatedfolders]
         [copysheetprotectedranges [<Boolean>]]
+        [excludepermissionsfromdomains <DomainNameList>]
         [sendemailifrequired [<Boolean>]]
 ```
 The files/folders specified by `<DriveFileEntity>` are referred to as `source`, `target` refers to where those files are being copied.
@@ -219,6 +221,8 @@ When `syncallfolders` or `syncupdatedfoders` is specifid:
 * A permission role on the source folder has been changed since the last copy; it will be updated on the target folder.
 * A permission expiration time on the source folder has been added/changed/removed since the last copy; it will be added/changed/removed on the target folder.
 
+When `excludepermissionsfromdomains <DomainNameList>` is specified, any ACL that references a domain in `<DomainNameList>` will not be copied.
+
 When copying an ACL that references a non Google account, an error is generated unless an email is sent to the account;
 by default, no email notifications are sent. The `sendemailifrequired` options instructs GAM to send an email notification in this case.
 
@@ -336,6 +340,7 @@ gam <UserTypeEntity> move drivefile <DriveFileEntity> [newfilename <DriveFileNam
         [copysubfolderpermissions [<Boolean>]]
         [copysubfolderinheritedpermissions [<Boolean>]]
         [copysubfoldernoniheritedpermissions never|always|syncallfolders|syncupdatedfolders]
+        [excludepermissionsfromdomains <DomainNameList>]
         [retainsourcefolders [<Boolean>]]
         [sendemailifrequired [<Boolean>]]
 ```
@@ -443,6 +448,8 @@ When `syncallfolders` or `syncupdatedfoders` is specifid:
 * A permission on the source folder has been removed since the last copy; it will be removed from the target folder.
 * A permission role on the source folder has been changed since the last copy; it will be updated on the target folder.
 * A permission expiration time on the source folder has been added/changed/removed since the last copy; it will be added/changed/removed on the target folder.
+
+When `excludepermissionsfromdomains <DomainNameList>` is specified, any ACL that references a domain in `<DomainNameList>` will not be copied.
 
 When copying an ACL that references a non Google account, an error is generated unless an email is sent to the account;
 by default, no email notifications are sent. The `sendemailifrequired` options instructs GAM to send an email notification in this case.
