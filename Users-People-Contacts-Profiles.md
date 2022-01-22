@@ -364,9 +364,11 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
 ## Copy User Other Contacts to My Contacts
+Copy Other Contacts to My Contacts; now you have two coipies.
 ```
 gam <UserTypeEntity> copy othercontacts <OtherContactsResourceNameEntity>|<OtherContactsSelection>
 ```
+To move Other Contacts to My Contacts, see [Update User Other Contacts](#update-user-other-contacts).
 
 ### Examples
 Copy a single other contact.
@@ -389,12 +391,17 @@ User: user@domain.com, Copy maximum of 15 Other Contacts
 ```
 
 ## Update User Other Contacts
+Other contacts are updated and moved to My Contacts and other contact groups if specified.
 ```
 gam <UserTypeEntity> update othercontacts <OtherContactsResourceNameEntity>|<OtherContactsSelection>
         <PeopleContactAttribute>+
         (contactgroup <ContactGroupItem>)*
 ```
+To simply move an Other Contact to My Contacts, don't specify `<PeopleContactAttribute>+`
+or `contactgroup <ContactGroupItem>`.
+
 ## Delete User Other Contacts
+Other contacts are deleted by moving them to My Contacts and deleting them from there.
 ```
 gam <UserTypeEntity> delete othercontacts <OtherContactsResourceNameEntity>|<OtherContactsSelection>
 ```
