@@ -415,8 +415,8 @@ gam <UserTypeEntity> show othercontacts
         [countsonly|allfields|(fields <OtherContactsFieldNameList>)] [showmetadata]
         [formatjson]
 ```
-By default, Gam displays all of a user's other contacts.
-* `query <String>` - Display contacts based on the data in their fields
+By default, Gam displays all of a user's Other Contacts; use
+`<OtherContactsSelection>` to display a selection of Other Contacts.
 
 By default, Gam displays the fields `names,emailaddresses,phonenumbers`.
 * `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
@@ -431,8 +431,8 @@ gam <UserTypeEntity> print othercontacts [todrive <ToDriveAttribute>*]
         [countsonly|allfields|(fields <OtherContactsFieldNameList>)] [showmetadata]
         [formatjson [quotechar <Character>]]
 ```
-By default, Gam displays all of a user's other contacts.
-* `query <String>` - Display contacts based on the data in their fields
+By default, Gam displays all of a user's Other Contacts; use
+`<OtherContactsSelection>` to display a selection of Other Contacts.
 
 By default, Gam displays the fields `names,emailaddresses,phonenumbers`.
 * `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
