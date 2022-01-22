@@ -371,26 +371,6 @@ gam <UserTypeEntity> copy othercontacts <OtherContactsResourceNameEntity>|<Other
 ```
 To move Other Contacts to My Contacts, see [Update User Other Contacts](#update-user-other-contacts).
 
-### Examples
-Copy a single other contact.
-```
-gam user user@domain.com copy othercontacts otherContacts/c5977555358312178721
-User: user@domain.com, Copy maximum of 1 Other Contact
-  User: user@domain.com, Other Contact: otherContacts/c5977555358312178721, Copied to: My Contacts
-```
-Copy a selection of other contacts.
-```
-gam user user@domain.com copy othercontacts emailmatchpattern "test.*"
-Getting all Other Contacts for user@domain.com
-Got 15 Other Contacts...
-User: user@domain.com, Copy maximum of 15 Other Contacts
-  User: user@domain.com, Other Contact: otherContacts/c2813750813749807666, Copied to: My Contacts
-  User: user@domain.com, Other Contact: otherContacts/c7887232007947329156, Copied to: My Contacts
-  User: user@domain.com, Other Contact: otherContacts/c523029179688316095, Copied to: My Contacts
-  User: user@domain.com, Other Contact: otherContacts/c4889739431064427541, Copied to: My Contacts
-  User: user@domain.com, Other Contact: otherContacts/c6318452176100245073, Copied to: My Contacts
-```
-
 ## Update User Other Contacts
 Other contacts are updated and moved to My Contacts and other contact groups if specified.
 ```
@@ -400,6 +380,26 @@ gam <UserTypeEntity> update othercontacts <OtherContactsResourceNameEntity>|<Oth
 ```
 To simply move an Other Contact to My Contacts, don't specify `<PeopleContactAttribute>+`
 or `contactgroup <ContactGroupItem>`.
+
+### Examples
+Update a single Other Contact and move to My Contacts.
+```
+gam user user@domain.com copy othercontacts otherContacts/c5977555358312178721
+User: user@domain.com, Copy maximum of 1 Other Contact
+  User: user@domain.com, Other Contact: otherContacts/c5977555358312178721, Updated to: My Contacts
+```
+Update a selection of Other Contacts and move to My Contacts.
+```
+gam user user@domain.com copy othercontacts emailmatchpattern "test.*"
+Getting all Other Contacts for user@domain.com
+Got 15 Other Contacts...
+User: user@domain.com, Copy maximum of 15 Other Contacts
+  User: user@domain.com, Other Contact: otherContacts/c2813750813749807666, Updated to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c7887232007947329156, Updated to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c523029179688316095, Updated to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c4889739431064427541, Updated to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c6318452176100245073, Updated to: My Contacts
+```
 
 ## Delete User Other Contacts
 Other contacts are deleted by moving them to My Contacts and deleting them from there.
