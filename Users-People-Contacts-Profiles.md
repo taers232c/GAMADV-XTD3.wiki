@@ -12,8 +12,10 @@
 - [Delete Duplicate Email Addresses From Contacts](#delete-duplicate-email-addresses-from-contacts)
 - [Manage User Contact Photos](#manage-user-contact-photos)
 - [Display User Contacts](#display-user-contacts)
-- [Display User Other Contacts](#display-user-other-contacts)
 - [Copy User Other Contacts to My Contacts](#copy-user-other-contacts-to-my-contacts)
+- [Update User Other Contacts](#update-user-other-contacts)
+- [Delete User Other Contacts](#delete-user-other-contacts)
+- [Display User Other Contacts](#display-user-other-contacts)
 - [Manage User Contact Groups](#manage-user-contact-groups)
 - [Display User Contact Groups](#display-user-contact-groups)
 - [Display User People Profile](#display-user-people-profile)
@@ -143,15 +145,8 @@ gam user user@domain.com check serviceaccount
         updated|updatetime|
         userdefined
 <PeopleFieldNameList> ::= "<PeopleFieldName>(,<PeopleFieldName>)*"
-
-<PeopleOtherContactFieldName> ::=
-        emailaddresses|
-        metadata|
-        names|
-        phonenumbers|
-        photos
-<PeopleOtherContactFieldNameList> ::= "<PeopleOtherContactFieldName>(,<PeopleOtherContactFieldName>)*"
-
+```
+```
 <PeopleContactGroupAttribute> ::=
         (clientdata <String> <String>)|
         (json [charset <Charset>] <JSONData>) | (json file <FileName> [charset <Charset>])|
@@ -164,11 +159,27 @@ gam user user@domain.com check serviceaccount
         metadata|
         name
 <PeopleContactGroupFieldNameList> ::= "<PeopleContactGroupFieldName>(,<PeopleContactGroupFieldName>)*"
+```
+```
+<OtherContactResourceName> ::= otherContacts/<String>
+<OtherContactResourceNameList> ::= "<OtherContactResourceName>(,<OtherContactResourceName>)*"
+<OtherContactResourceNameEntity> ::=
+        <OtherContactResourceNameNameList> | <FileSelector> | <CSVFileSelector> | <CSVDataSelector>
 
-<PeopleUserOtherContactSelection> ::=
+
+<OtherContactSelection> ::=
         [query <QueryContact>]
         [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
+
+<OtherContactFieldName> ::=
+        emailaddresses|
+        metadata|
+        names|
+        phonenumbers|
+        photos
+<OtherContactFieldNameList> ::= "<OtherContactFieldName>(,<OtherContactFieldName>)*"
 ```
+
 ## Special quoting for contact groups
 As contact group names can contain spaces, some care must be used when entering `<ContactGroupList>` and `<ContactEntity>`.
 
@@ -223,7 +234,8 @@ these contact groups define the complete contact group list for the contact.
 
 ## Update User Contacts
 ```
-gam <UserTypeEntity> update contacts <PeopleResourceNameEntity>|(<PeopleUserContactSelection> endquery) <PeopleContactAttribute>+
+gam <UserTypeEntity> update contacts <PeopleResourceNameEntity>|(<PeopleUserContactSelection> endquery)
+        <PeopleContactAttribute>+
         (contactgroup <PeopleContactGroupItem>)*|((addcontactgroup <PeopleContactGroupItem>)* (removecontactgroup <PeopleContactGroupItem>)*)
 ```
 User contacts may be assigned to Contact Groups or may be unassigned and appear under My Contacts. The People API
@@ -354,17 +366,37 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
+## Copy User Other Contacts to My Contacts
+This command copies an Other Contact to My Contacts; now you have two copies of the contact.
+```
+gam <UserTypeEntity> copy othercontacts <OtherContactResourceNameEntity>|<OtherContactSelection>
+```
+You can move an Other Contact to My Contacts with [Update User Other Contacts](#update-user-other-contacts),
+
+## Update User Other Contacts
+The Other Contacts are updated and moved to My Contacts.
+```
+gam <UserTypeEntity> update othercontacts <OtherContactResourceNameEntity>|<OtherContactSelection>
+        <PeopleContactAttribute>+
+        (contactgroup <ContactGroupItem>)*
+```
+The contact is always moved to My Contacts; you can specifiy additional contact groups with `(contactgroup <PeopleContactGroupItem>)*`.
+
+## Delete User Other Contacts
+
+```
+gam <UserTypeEntity> delete othercontacts <OtherContactResourceNameEntity>|<oPeopleUserOtherContactSelection>
+```
+
 ## Display User Other Contacts
 ### Display as an indented list of keys and values.
 ```
-gam <UserTypeEntity> show othercontacts
-        [query <String>]
-        [countsonly|allfields|(fields <PeopleOtherContactFieldNameList>)] [showmetadata]
+gam <UserTypeEntity> show othercontacts <OtherContactSelection>
+        [countsonly|allfields|(fields <OtherContactFieldNameList>)] [showmetadata]
         [formatjson]
 ```
 By default, Gam displays all of a user's other contacts.
 * `query <String>` - Display contacts based on the data in their fields
-A maximum of 10 contacts will be returned. `orderBy` is not used with `query`.
 
 By default, Gam displays the fields `names,emailaddresses,phonenumbers`.
 * `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
@@ -374,14 +406,12 @@ By default, Gam displays the information as an indented list of keys and values.
 
 ### Display as a CSV file.
 ```
-gam <UserTypeEntity> print othercontacts [todrive <ToDriveAttribute>*]
-        [query <String>]
-        [countsonly|allfields|(fields <PeopleOtherContactFieldNameList>)] [showmetadata]
+gam <UserTypeEntity> print othercontacts [todrive <ToDriveAttribute>*] <OtherContactSelection>
+        [countsonly|allfields|(fields <OtherContactFieldNameList>)] [showmetadata]
         [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays all of a user's other contacts.
 * `query <String>` - Display contacts based on the data in their fields
-A maximum of 10 contacts will be returned. `orderBy` is not used with `query`.
 
 By default, Gam displays the fields `names,emailaddresses,phonenumbers`.
 * `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
@@ -394,11 +424,6 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
-
-## Copy User Other Contacts to My Contacts
-```
-gam <UserTypeEntity> copy othercontacts <PeopleResourceNameEntity>|<PeopleUserOtherContactSelection>
-```
 
 ### Examples
 Copy a single other contact.

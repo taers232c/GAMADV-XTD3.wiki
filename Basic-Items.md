@@ -404,6 +404,7 @@
 <ParameterKey> ::= <String>
 <ParameterValue> ::= <String>
 <Password> ::= <String>
+<OtherContactResourceName> ::= otherContacts/<String>
 <PeopleResourceName> ::= people/<String>
 <PrinterID> ::= <String>
 <ProjectID> ::= <String>
