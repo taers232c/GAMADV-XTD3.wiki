@@ -11,9 +11,11 @@
 - [Clear Old Email Addresses From Contacts](#clear-old-email-addresses-from-contacts)
 - [Delete Duplicate Email Addresses From Contacts](#delete-duplicate-email-addresses-from-contacts)
 - [Manage User Contact Photos](#manage-user-contact-photos)
+- [Copy User Other Contacts to My Contacts](#copy-user-other-contacts-to-my-contacts)
+- [Update User Other Contacts](#update-user-other-contacts)
+- [Delete User Other Contacts](#delete-user-other-contacts)
 - [Display User Contacts](#display-user-contacts)
 - [Display User Other Contacts](#display-user-other-contacts)
-- [Copy User Other Contacts to My Contacts](#copy-user-other-contacts-to-my-contacts)
 - [Manage User Contact Groups](#manage-user-contact-groups)
 - [Display User Contact Groups](#display-user-contact-groups)
 - [Display User People Profile](#display-user-people-profile)
@@ -143,15 +145,8 @@ gam user user@domain.com check serviceaccount
         updated|updatetime|
         userdefined
 <PeopleFieldNameList> ::= "<PeopleFieldName>(,<PeopleFieldName>)*"
-
-<PeopleOtherContactFieldName> ::=
-        emailaddresses|
-        metadata|
-        names|
-        phonenumbers|
-        photos
-<PeopleOtherContactFieldNameList> ::= "<PeopleOtherContactFieldName>(,<PeopleOtherContactFieldName>)*"
-
+```
+```
 <PeopleContactGroupAttribute> ::=
         (clientdata <String> <String>)|
         (json [charset <Charset>] <JSONData>) | (json file <FileName> [charset <Charset>])|
@@ -164,11 +159,25 @@ gam user user@domain.com check serviceaccount
         metadata|
         name
 <PeopleContactGroupFieldNameList> ::= "<PeopleContactGroupFieldName>(,<PeopleContactGroupFieldName>)*"
-
-<PeopleUserOtherContactSelection> ::=
+```
+```
+<OtherContactsSelection> ::=
         [query <QueryContact>]
         [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
+<OtherContactsResourceName> ::= ootherContacts/<String>
+<OtherContactsResourceNameList> ::= "<OtherContactsResourceName>(,<OtherContactsResourceName>)*"
+<OtherContactsResourceNameEntity> ::=
+        <OtherContactsResourceNameList> | <FileSelector> | <CSVFileSelector> | <CSVDataSelector>
+
+<OtherContactsFieldName> ::=
+        emailaddresses|
+        metadata|
+        names|
+        phonenumbers|
+        photos
+<OtherContactsFieldNameList> ::= "<OtherContactsFieldName>(,<OtherContactsFieldName>)*"
 ```
+
 ## Special quoting for contact groups
 As contact group names can contain spaces, some care must be used when entering `<ContactGroupList>` and `<ContactEntity>`.
 
@@ -354,12 +363,48 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
+## Copy User Other Contacts to My Contacts
+```
+gam <UserTypeEntity> copy othercontacts <OtherContactsResourceNameEntity>|<OtherContactsSelection>
+```
+
+### Examples
+Copy a single other contact.
+```
+gam user user@domain.com copy othercontacts otherContacts/c5977555358312178721
+User: user@domain.com, Copy maximum of 1 Other Contact
+  User: user@domain.com, Other Contact: otherContacts/c5977555358312178721, Copied to: My Contacts
+```
+Copy a selection of other contacts.
+```
+gam user user@domain.com copy othercontacts emailmatchpattern "test.*"
+Getting all Other Contacts for user@domain.com
+Got 15 Other Contacts...
+User: user@domain.com, Copy maximum of 15 Other Contacts
+  User: user@domain.com, Other Contact: otherContacts/c2813750813749807666, Copied to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c7887232007947329156, Copied to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c523029179688316095, Copied to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c4889739431064427541, Copied to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c6318452176100245073, Copied to: My Contacts
+```
+
+## Update User Other Contacts
+```
+gam <UserTypeEntity> update othercontacts <OtherContactsResourceNameEntity>|<OtherContactsSelection>
+        <PeopleContactAttribute>+
+        (contactgroup <ContactGroupItem>)*
+```
+## Delete User Other Contacts
+```
+gam <UserTypeEntity> delete othercontacts <OtherContactsResourceNameEntity>|<OtherContactsSelection>
+```
+
 ## Display User Other Contacts
 ### Display as an indented list of keys and values.
 ```
 gam <UserTypeEntity> show othercontacts
         [query <String>]
-        [countsonly|allfields|(fields <PeopleOtherContactFieldNameList>)] [showmetadata]
+        [countsonly|allfields|(fields <OtherContactsFieldNameList>)] [showmetadata]
         [formatjson]
 ```
 By default, Gam displays all of a user's other contacts.
@@ -376,7 +421,7 @@ By default, Gam displays the information as an indented list of keys and values.
 ```
 gam <UserTypeEntity> print othercontacts [todrive <ToDriveAttribute>*]
         [query <String>]
-        [countsonly|allfields|(fields <PeopleOtherContactFieldNameList>)] [showmetadata]
+        [countsonly|allfields|(fields <OtherContactsFieldNameList>)] [showmetadata]
         [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays all of a user's other contacts.
@@ -394,31 +439,6 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
-
-## Copy User Other Contacts to My Contacts
-```
-gam <UserTypeEntity> copy othercontacts <PeopleResourceNameEntity>|<PeopleUserOtherContactSelection>
-```
-
-### Examples
-Copy a single other contact.
-```
-gam user user@domain.com copy othercontacts otherContacts/c5977555358312178721
-User: user@domain.com, Copy maximum of 1 Other Contact
-  User: user@domain.com, Other Contact: otherContacts/c5977555358312178721, Copied to: My Contacts
-```
-Copy a selection of othe contacts.
-```
-gam user user@domain.com copy othercontacts emailmatchpattern "test.*"
-Getting all Other Contacts for user@domain.com
-Got 15 Other Contacts...
-User: user@domain.com, Copy maximum of 15 Other Contacts
-  User: user@domain.com, Other Contact: otherContacts/c2813750813749807666, Copied to: My Contacts
-  User: user@domain.com, Other Contact: otherContacts/c7887232007947329156, Copied to: My Contacts
-  User: user@domain.com, Other Contact: otherContacts/c523029179688316095, Copied to: My Contacts
-  User: user@domain.com, Other Contact: otherContacts/c4889739431064427541, Copied to: My Contacts
-  User: user@domain.com, Other Contact: otherContacts/c6318452176100245073, Copied to: My Contacts
-```
 
 ## Manage User Contact Groups
 ```
