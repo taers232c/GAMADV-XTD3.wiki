@@ -161,13 +161,14 @@ gam user user@domain.com check serviceaccount
 <PeopleContactGroupFieldNameList> ::= "<PeopleContactGroupFieldName>(,<PeopleContactGroupFieldName>)*"
 ```
 ```
-<OtherContactsSelection> ::=
-        [query <QueryContact>]
-        [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
 <OtherContactsResourceName> ::= ootherContacts/<String>
 <OtherContactsResourceNameList> ::= "<OtherContactsResourceName>(,<OtherContactsResourceName>)*"
 <OtherContactsResourceNameEntity> ::=
         <OtherContactsResourceNameList> | <FileSelector> | <CSVFileSelector> | <CSVDataSelector>
+
+<OtherContactsSelection> ::=
+        [query <QueryContact>]
+        [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
 
 <OtherContactsFieldName> ::=
         emailaddresses|
@@ -410,13 +411,12 @@ gam <UserTypeEntity> delete othercontacts <OtherContactsResourceNameEntity>|<Oth
 ### Display as an indented list of keys and values.
 ```
 gam <UserTypeEntity> show othercontacts
-        [query <String>]
+        [<OtherContactsSelection>]
         [countsonly|allfields|(fields <OtherContactsFieldNameList>)] [showmetadata]
         [formatjson]
 ```
 By default, Gam displays all of a user's other contacts.
 * `query <String>` - Display contacts based on the data in their fields
-A maximum of 10 contacts will be returned. `orderBy` is not used with `query`.
 
 By default, Gam displays the fields `names,emailaddresses,phonenumbers`.
 * `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
@@ -427,13 +427,12 @@ By default, Gam displays the information as an indented list of keys and values.
 ### Display as a CSV file.
 ```
 gam <UserTypeEntity> print othercontacts [todrive <ToDriveAttribute>*]
-        [query <String>]
+        [<OtherContactsSelection>]
         [countsonly|allfields|(fields <OtherContactsFieldNameList>)] [showmetadata]
         [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays all of a user's other contacts.
 * `query <String>` - Display contacts based on the data in their fields
-A maximum of 10 contacts will be returned. `orderBy` is not used with `query`.
 
 By default, Gam displays the fields `names,emailaddresses,phonenumbers`.
 * `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
