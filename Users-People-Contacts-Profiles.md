@@ -395,7 +395,7 @@ User: user@domain.com, Copy maximum of 15 Other Contacts
 Other contacts are updated and moved to My Contacts and other contact groups if specified.
 ```
 gam <UserTypeEntity> update othercontacts <OtherContactsResourceNameEntity>|<OtherContactsSelection>
-        <PeopleContactAttribute>+
+        [<PeopleContactAttribute>+]
         (contactgroup <ContactGroupItem>)*
 ```
 To simply move an Other Contact to My Contacts, don't specify `<PeopleContactAttribute>+`
