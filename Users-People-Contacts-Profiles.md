@@ -10,11 +10,11 @@
 - [Delete User Contacts](#delete-user-contacts)
 - [Clear Old Email Addresses From Contacts](#clear-old-email-addresses-from-contacts)
 - [Delete Duplicate Email Addresses From Contacts](#delete-duplicate-email-addresses-from-contacts)
+- [Display User Contacts](#display-user-contacts)
 - [Manage User Contact Photos](#manage-user-contact-photos)
 - [Copy User Other Contacts to My Contacts](#copy-user-other-contacts-to-my-contacts)
 - [Update User Other Contacts](#update-user-other-contacts)
 - [Delete User Other Contacts](#delete-user-other-contacts)
-- [Display User Contacts](#display-user-contacts)
 - [Display User Other Contacts](#display-user-other-contacts)
 - [Manage User Contact Groups](#manage-user-contact-groups)
 - [Display User Contact Groups](#display-user-contact-groups)
@@ -298,20 +298,6 @@ If neither `<PeopleResourceNameEntity>` or `<PeopleUserContactSelection>` is spe
 By default, the email type `work|home|other|<String>` is ignored, all duplicates, regardless of type,
 will be deleted. If `matchtype` is true, only duplicate email addresses with the same type will be deleted.
 
-## Manage User Contact Photos
-```
-gam <UserTypeEntity> update contactphotos <PeopleResourceNameEntity>|<PeopleUserContactSelection>
-        [drivedir|(sourcefolder <FilePath>)] [filename <FileNamePattern>]
-gam <UserTypeEntity> get contactphotos <PeopleResourceNameEntity>|<PeopleUserContactSelection>
-        [drivedir|(targetfolder <FilePath>)] [filename <FileNamePattern>]
-gam <UserTypeEntity> delete contactphotos <PeopleResourceNameEntity>|<PeopleUserContactSelection>
-
-```
-The default directory is the current working directory, `drivedir` specifies the value of drive_dir from gam.cfg and
-`sourcefolder/targetfolder <FilePath>` specifies a user-chosen path.
-`<FileNamePattern>` can contain the strings `#email#` and `#contactid#` which will be replaced by the the contact's primary emailaddress or the contact ID.
-If not specified, `<FileNamePattern>` defaults to `#contactid#.jpg`.
-
 ## Display User Contacts
 ### Display as an indented list of keys and values.
 ```
@@ -362,6 +348,20 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
+## Manage User Contact Photos
+```
+gam <UserTypeEntity> update contactphotos <PeopleResourceNameEntity>|<PeopleUserContactSelection>
+        [drivedir|(sourcefolder <FilePath>)] [filename <FileNamePattern>]
+gam <UserTypeEntity> get contactphotos <PeopleResourceNameEntity>|<PeopleUserContactSelection>
+        [drivedir|(targetfolder <FilePath>)] [filename <FileNamePattern>]
+gam <UserTypeEntity> delete contactphotos <PeopleResourceNameEntity>|<PeopleUserContactSelection>
+
+```
+The default directory is the current working directory, `drivedir` specifies the value of drive_dir from gam.cfg and
+`sourcefolder/targetfolder <FilePath>` specifies a user-chosen path.
+`<FileNamePattern>` can contain the strings `#email#` and `#contactid#` which will be replaced by the the contact's primary emailaddress or the contact ID.
+If not specified, `<FileNamePattern>` defaults to `#contactid#.jpg`.
 
 ## Copy User Other Contacts to My Contacts
 Copy Other Contacts to My Contacts; now you have two coipies.
