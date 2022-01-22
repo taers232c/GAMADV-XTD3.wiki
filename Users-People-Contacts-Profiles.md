@@ -365,7 +365,7 @@ The default directory is the current working directory, `drivedir` specifies the
 If not specified, `<FileNamePattern>` defaults to `#contactid#.jpg`.
 
 ## Copy User Other Contacts to My Contacts
-Copy Other Contacts to My Contacts; now you have two coipies.
+Copy Other Contacts to My Contacts; now you have two copies, one in each place.
 ```
 gam <UserTypeEntity> copy othercontacts <OtherContactsResourceNameEntity>|<OtherContactsSelection>
 ```
