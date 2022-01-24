@@ -29,6 +29,8 @@ versions and make adjustments as necessary.
 If you manage contacts in the contact group "Other Contacts", you will need to use an older version,
 as the People API has very little support for this.
 
+As of version `6.14.04`, There is now support for managing "Other Contacts".
+
 [Users - People - Contacts & Profiles](Users-People-Contacts-Profiles)
 
 ## API documentation
