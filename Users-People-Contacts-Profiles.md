@@ -13,6 +13,7 @@
 - [Display User Contacts](#display-user-contacts)
 - [Manage User Contact Photos](#manage-user-contact-photos)
 - [Copy User Other Contacts to My Contacts](#copy-user-other-contacts-to-my-contacts)
+- [Move User Other Contacts to My Contacts](#move-user-other-contacts-to-my-contacts)
 - [Update User Other Contacts](#update-user-other-contacts)
 - [Delete User Other Contacts](#delete-user-other-contacts)
 - [Display User Other Contacts](#display-user-other-contacts)
@@ -48,7 +49,7 @@ gam user user@domain.com check serviceaccount
 ```
 
 ## API documentation
-* https://developers.google.com/people/api/rest/v1/people/get
+* https://developers.google.com/people/api/rest
 * https://developers.google.com/people/contacts-api-migration
 
 ## Definitions
@@ -225,7 +226,8 @@ Selection qualifiers may be combined.
 
 ## Create User Contacts
 ```
-gam <UserTypeEntity> create contact <PeopleContactAttribute>+
+gam <UserTypeEntity> create contact
+        [<PeopleContactAttribute>+]
         (contactgroup <PeopleContactGroupItem>)*
 ```
 You may specify zero or more contact groups with `(contactgroup <PeopleContactGroupItem>)*`;
@@ -233,7 +235,9 @@ these contact groups define the complete contact group list for the contact.
 
 ## Update User Contacts
 ```
-gam <UserTypeEntity> update contacts <PeopleResourceNameEntity>|(<PeopleUserContactSelection> endquery) <PeopleContactAttribute>+
+gam <UserTypeEntity> update contacts
+        <PeopleResourceNameEntity>|(<PeopleUserContactSelection> endquery)
+        [<PeopleContactAttribute>+]
         (contactgroup <PeopleContactGroupItem>)*|((addcontactgroup <PeopleContactGroupItem>)* (removecontactgroup <PeopleContactGroupItem>)*)
 ```
 User contacts may be assigned to Contact Groups or may be unassigned and appear under My Contacts. The People API
@@ -256,7 +260,8 @@ You can clear all contact groups from a contact with `contactgroup clear`.
 ## Delete User Contacts
 
 ```
-gam <UserTypeEntity> delete contacts <PeopleResourceNameEntity>|<PeopleUserContactSelection>
+gam <UserTypeEntity> delete contacts
+        <PeopleResourceNameEntity>|<PeopleUserContactSelection>
 ```
 User contacts may be assigned to Contact Groups or may be unassigned and appear under My Contacts. The People API
 allows selection of contacts by Contact Group; in Gam you specify `selectcontactgroup <PeopleContactGroupItem>`. However, the API
@@ -264,7 +269,8 @@ does not allow selection of contacts from the Other Contacts section.
 
 ## Clear Old Email Addresses From Contacts
 ```
-gam <UserTypeEntity> clear contacts <PeopleResourceNameEntity>|<PeopleUserContactSelection>
+gam <UserTypeEntity> clear contacts
+        <PeopleResourceNameEntity>|<PeopleUserContactSelection>
         [emailclearpattern <RegularExpression>] [emailcleartype work|home|other|<String>]
         [delete_cleared_contacts_with_no_emails]
 ```
@@ -292,7 +298,9 @@ gam user user@domain.com clear contacts emailmatchpattern ".*@olddomain.com"
 ## Delete Duplicate Email Addresses From Contacts
 If the same email address appears multiple times within a contact, all but the first will be deleted.
 ```
-gam <UserTypeEntity> dedup contacts <PeopleResourceNameEntity>|<PeopleUserContactSelection> [matchType [<Boolean>]]
+gam <UserTypeEntity> dedup contacts
+        <PeopleResourceNameEntity>|<PeopleUserContactSelection>
+        [matchType [<Boolean>]]
 ```
 If neither `<PeopleResourceNameEntity>` or `<PeopleUserContactSelection>` is specified, all contacts are checked for duplicates.
 
@@ -302,7 +310,9 @@ will be deleted. If `matchtype` is true, only duplicate email addresses with the
 ## Display User Contacts
 ### Display as an indented list of keys and values.
 ```
-gam <UserTypeEntity> info contacts <PeopleResourceNameEntity>
+gam <UserTypeEntity> info contacts
+        
+gam<PeopleResourceNameEntity>
         [allfields|(fields <PeopleFieldNameList>)] [showgroups] [showmetadata]
         [formatjson]
 ```
@@ -312,7 +322,8 @@ By default, Gam displays the fields `names,emailaddresses`.
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam <UserTypeEntity> show contacts <PeopleUserContactSelection>
+gam <UserTypeEntity> show contacts
+        <PeopleUserContactSelection>
         [orderby firstname|lastname|(lastmodified ascending)|(lastnodified descending)
         [countsonly|allfields|(fields <PeopleFieldNameList>)] [showgroups] [showmetadata]
         [formatjson]
@@ -329,7 +340,8 @@ By default, Gam displays the information as an indented list of keys and values.
 
 ### Display as a CSV file.
 ```
-gam <UserTypeEntity> print contacts [todrive <ToDriveAttribute>*] <PeopleUserContactSelection>
+gam <UserTypeEntity> print contacts [todrive <ToDriveAttribute>*]
+        <PeopleUserContactSelection>
         [orderby firstname|lastname|(lastmodified ascending)|(lastnodified descending)
         [countsonly|allfields|(fields <PeopleFieldNameList>)] [showgroups] [showmetadata]
         [formatjson [quotechar <Character>]]
@@ -352,11 +364,14 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 
 ## Manage User Contact Photos
 ```
-gam <UserTypeEntity> update contactphotos <PeopleResourceNameEntity>|<PeopleUserContactSelection>
+gam <UserTypeEntity> update contactphotos
+        <PeopleResourceNameEntity>|<PeopleUserContactSelection>
         [drivedir|(sourcefolder <FilePath>)] [filename <FileNamePattern>]
-gam <UserTypeEntity> get contactphotos <PeopleResourceNameEntity>|<PeopleUserContactSelection>
+gam <UserTypeEntity> get contactphotos
+        <PeopleResourceNameEntity>|<PeopleUserContactSelection>
         [drivedir|(targetfolder <FilePath>)] [filename <FileNamePattern>]
-gam <UserTypeEntity> delete contactphotos <PeopleResourceNameEntity>|<PeopleUserContactSelection>
+gam <UserTypeEntity> delete contactphotos
+        <PeopleResourceNameEntity>|<PeopleUserContactSelection>
 
 ```
 The default directory is the current working directory, `drivedir` specifies the value of drive_dir from gam.cfg and
@@ -365,46 +380,93 @@ The default directory is the current working directory, `drivedir` specifies the
 If not specified, `<FileNamePattern>` defaults to `#contactid#.jpg`.
 
 ## Copy User Other Contacts to My Contacts
-Copy Other Contacts to My Contacts; now you have two copies, one in each place.
+Copy Other Contacts to My Contacts; now you have the same contact in two places.
 ```
-gam <UserTypeEntity> copy othercontacts <OtherContactsResourceNameEntity>|<OtherContactsSelection>
+gam <UserTypeEntity> copy othercontacts
+        <OtherContactsResourceNameEntity>|<OtherContactsSelection>
 ```
-To move Other Contacts to My Contacts, see [Update User Other Contacts](#update-user-other-contacts).
+
+## Move User Other Contacts to My Contacts
+Move Other Contacts to My Contacts; there is no duplication.
+```
+gam <UserTypeEntity> move othercontacts
+        <OtherContactsResourceNameEntity>|<OtherContactsSelection>
+```
+
+### Examples
+Move a single Other Contact to My Contacts.
+```
+gam user user@domain.com move othercontacts otherContacts/c5977555358312178721
+User: user@domain.com, Move maximum of 1 Other Contact
+  User: user@domain.com, Other Contact: otherContacts/c5977555358312178721, Moved to: My Contacts
+```
+Move a selection of Other Contacts to My Contacts.
+```
+gam user user@domain.com move othercontacts emailmatchpattern "test.*"
+Getting all Other Contacts for user@domain.com
+Got 15 Other Contacts...
+User: user@domain.com, Move maximum of 15 Other Contacts
+  User: user@domain.com, Other Contact: otherContacts/c2813750813749807666, Moved to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c7887232007947329156, Moved to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c523029179688316095, Moved to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c4889739431064427541, Moved to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c6318452176100245073, Moved to: My Contacts
+```
 
 ## Update User Other Contacts
 Other contacts are updated and moved to My Contacts and other contact groups if specified.
 ```
-gam <UserTypeEntity> update othercontacts <OtherContactsResourceNameEntity>|<OtherContactsSelection>
+gam <UserTypeEntity> update othercontacts
+        <OtherContactsResourceNameEntity>|<OtherContactsSelection>
         [<PeopleContactAttribute>+]
         (contactgroup <ContactGroupItem>)*
 ```
-To simply move an Other Contact to My Contacts, don't specify `<PeopleContactAttribute>+`
-or `contactgroup <ContactGroupItem>`.
 
 ### Examples
-Update a single Other Contact and move to My Contacts.
+Update a single Other Contact and move to My Contacts and contact group "Test".
 ```
-gam user user@domain.com copy othercontacts otherContacts/c5977555358312178721
+gam user user@domain.com copy othercontacts otherContacts/c5977555358312178721 contactgroup Test
 User: user@domain.com, Copy maximum of 1 Other Contact
-  User: user@domain.com, Other Contact: otherContacts/c5977555358312178721, Updated to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c5977555358312178721, Updated/Moved to: My Contacts,Test
 ```
-Update a selection of Other Contacts and move to My Contacts.
+Update a selection of Other Contacts and move to My Contacts and contact group "Test".
 ```
-gam user user@domain.com copy othercontacts emailmatchpattern "test.*"
+gam user user@domain.com copy othercontacts emailmatchpattern "test.*" contactgroup Test
 Getting all Other Contacts for user@domain.com
 Got 15 Other Contacts...
 User: user@domain.com, Copy maximum of 15 Other Contacts
-  User: user@domain.com, Other Contact: otherContacts/c2813750813749807666, Updated to: My Contacts
-  User: user@domain.com, Other Contact: otherContacts/c7887232007947329156, Updated to: My Contacts
-  User: user@domain.com, Other Contact: otherContacts/c523029179688316095, Updated to: My Contacts
-  User: user@domain.com, Other Contact: otherContacts/c4889739431064427541, Updated to: My Contacts
-  User: user@domain.com, Other Contact: otherContacts/c6318452176100245073, Updated to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c2813750813749807666, Updates/Moved to: My Contacts,Test
+  User: user@domain.com, Other Contact: otherContacts/c7887232007947329156, Updates/Moved to: My Contacts,Test
+  User: user@domain.com, Other Contact: otherContacts/c523029179688316095, Updates/Moved to: My Contacts,Test
+  User: user@domain.com, Other Contact: otherContacts/c4889739431064427541, Updates/Moved to: My Contacts,Test
+  User: user@domain.com, Other Contact: otherContacts/c6318452176100245073, Updates/Moved to: My Contacts,Test
 ```
 
 ## Delete User Other Contacts
 Other contacts are deleted by moving them to My Contacts and deleting them from there.
 ```
-gam <UserTypeEntity> delete othercontacts <OtherContactsResourceNameEntity>|<OtherContactsSelection>
+gam <UserTypeEntity> delete othercontacts
+        <OtherContactsResourceNameEntity>|<OtherContactsSelection>
+```
+
+### Examples
+Delete a single Other Contact.
+```
+gam user user@domain.com delete othercontacts otherContacts/c5977555358312178721
+User: user@domain.com, Delete maximum of 1 Other Contact
+  User: user@domain.com, Other Contact: otherContacts/c5977555358312178721, Deleted
+```
+Delete a selection of Other Contacts.
+```
+gam user user@domain.com delete othercontacts emailmatchpattern "test.*" contactgroup Test
+Getting all Other Contacts for user@domain.com
+Got 15 Other Contacts...
+User: user@domain.com, Delete maximum of 15 Other Contacts
+  User: user@domain.com, Other Contact: otherContacts/c2813750813749807666, Deleted
+  User: user@domain.com, Other Contact: otherContacts/c7887232007947329156, Deleted
+  User: user@domain.com, Other Contact: otherContacts/c523029179688316095, Deleted
+  User: user@domain.com, Other Contact: otherContacts/c4889739431064427541, Deleted
+  User: user@domain.com, Other Contact: otherContacts/c6318452176100245073, Deleted
 ```
 
 ## Display User Other Contacts

@@ -401,10 +401,10 @@
 <OrgUnitID> ::= id:<String>
 <OrgUnitPath> ::= /|(/<String>)+
 <OrgUnitItem> ::= <OrgUnitID>|<OrgUnitPath>
-<OtherContactsResourceName> ::= ootherContacts/<String>
 <ParameterKey> ::= <String>
 <ParameterValue> ::= <String>
 <Password> ::= <String>
+<OtherContactResourceName> ::= otherContacts/<String>
 <PeopleResourceName> ::= people/<String>
 <PrinterID> ::= <String>
 <ProjectID> ::= <String>

@@ -7,20 +7,30 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.14.04
+
+Added a command to move Other Contacts to My Contacts.
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-People-Contacts-Profiles#move-user-other-contacts
+```
+gam <UserTypeEntity> move othercontacts <OtherContactResourceNameEntity>|<OtherContactSelection>
+```
+
+Improved action performed messages in `gam <UserTypeEntity> update othercontacts`.
+
 ### 6.14.03
 
 Added a command to delete Other Contacts.
 * Thanks to Kim Nilsson for finding a Stack Overflow page that showed the way to do this.
 * See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-People-Contacts-Profiles#delete-user-other-contacts
 ```
-gam <UserTypeEntity> delete othercontacts <OtherContactResourceNameEntity>|<OtherContactSelection>
+gam <UserTypeEntity> delete othercontacts <PeopleResourceNameEntity>|<PeopleUserOtherContactSelection>
 ```
 
 Added a command to update Other Contacts and move them to My Contacts.
 * Thanks to Kim Nilsson for finding a Stack Overflow page that showed the way to do this.
 * See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-People-Contacts-Profiles#update-user-other-contacts
 ```
-gam <UserTypeEntity> update othercontacts <OtherContactResourceNameEntity>|<OtherContactSelection>
+gam <UserTypeEntity> update othercontacts <PeopleResourceNameEntity>|<PeopleUserOtherContactSelection>
         <PeopleContactAttribute>+
         (contactgroup <ContactGroupItem>)*
 ```
