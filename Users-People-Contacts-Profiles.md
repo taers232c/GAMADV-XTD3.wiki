@@ -10,10 +10,12 @@
 - [Delete User Contacts](#delete-user-contacts)
 - [Clear Old Email Addresses From Contacts](#clear-old-email-addresses-from-contacts)
 - [Delete Duplicate Email Addresses From Contacts](#delete-duplicate-email-addresses-from-contacts)
-- [Manage User Contact Photos](#manage-user-contact-photos)
 - [Display User Contacts](#display-user-contacts)
-- [Display User Other Contacts](#display-user-other-contacts)
+- [Manage User Contact Photos](#manage-user-contact-photos)
 - [Copy User Other Contacts to My Contacts](#copy-user-other-contacts-to-my-contacts)
+- [Update User Other Contacts](#update-user-other-contacts)
+- [Delete User Other Contacts](#delete-user-other-contacts)
+- [Display User Other Contacts](#display-user-other-contacts)
 - [Manage User Contact Groups](#manage-user-contact-groups)
 - [Display User Contact Groups](#display-user-contact-groups)
 - [Display User People Profile](#display-user-people-profile)
@@ -143,15 +145,8 @@ gam user user@domain.com check serviceaccount
         updated|updatetime|
         userdefined
 <PeopleFieldNameList> ::= "<PeopleFieldName>(,<PeopleFieldName>)*"
-
-<PeopleOtherContactFieldName> ::=
-        emailaddresses|
-        metadata|
-        names|
-        phonenumbers|
-        photos
-<PeopleOtherContactFieldNameList> ::= "<PeopleOtherContactFieldName>(,<PeopleOtherContactFieldName>)*"
-
+```
+```
 <PeopleContactGroupAttribute> ::=
         (clientdata <String> <String>)|
         (json [charset <Charset>] <JSONData>) | (json file <FileName> [charset <Charset>])|
@@ -164,11 +159,26 @@ gam user user@domain.com check serviceaccount
         metadata|
         name
 <PeopleContactGroupFieldNameList> ::= "<PeopleContactGroupFieldName>(,<PeopleContactGroupFieldName>)*"
+```
+```
+<OtherContactsResourceName> ::= ootherContacts/<String>
+<OtherContactsResourceNameList> ::= "<OtherContactsResourceName>(,<OtherContactsResourceName>)*"
+<OtherContactsResourceNameEntity> ::=
+        <OtherContactsResourceNameList> | <FileSelector> | <CSVFileSelector> | <CSVDataSelector>
 
-<PeopleUserOtherContactSelection> ::=
+<OtherContactsSelection> ::=
         [query <QueryContact>]
         [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
+
+<OtherContactsFieldName> ::=
+        emailaddresses|
+        metadata|
+        names|
+        phonenumbers|
+        photos
+<OtherContactsFieldNameList> ::= "<OtherContactsFieldName>(,<OtherContactsFieldName>)*"
 ```
+
 ## Special quoting for contact groups
 As contact group names can contain spaces, some care must be used when entering `<ContactGroupList>` and `<ContactEntity>`.
 
@@ -289,20 +299,6 @@ If neither `<PeopleResourceNameEntity>` or `<PeopleUserContactSelection>` is spe
 By default, the email type `work|home|other|<String>` is ignored, all duplicates, regardless of type,
 will be deleted. If `matchtype` is true, only duplicate email addresses with the same type will be deleted.
 
-## Manage User Contact Photos
-```
-gam <UserTypeEntity> update contactphotos <PeopleResourceNameEntity>|<PeopleUserContactSelection>
-        [drivedir|(sourcefolder <FilePath>)] [filename <FileNamePattern>]
-gam <UserTypeEntity> get contactphotos <PeopleResourceNameEntity>|<PeopleUserContactSelection>
-        [drivedir|(targetfolder <FilePath>)] [filename <FileNamePattern>]
-gam <UserTypeEntity> delete contactphotos <PeopleResourceNameEntity>|<PeopleUserContactSelection>
-
-```
-The default directory is the current working directory, `drivedir` specifies the value of drive_dir from gam.cfg and
-`sourcefolder/targetfolder <FilePath>` specifies a user-chosen path.
-`<FileNamePattern>` can contain the strings `#email#` and `#contactid#` which will be replaced by the the contact's primary emailaddress or the contact ID.
-If not specified, `<FileNamePattern>` defaults to `#contactid#.jpg`.
-
 ## Display User Contacts
 ### Display as an indented list of keys and values.
 ```
@@ -354,17 +350,73 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
+## Manage User Contact Photos
+```
+gam <UserTypeEntity> update contactphotos <PeopleResourceNameEntity>|<PeopleUserContactSelection>
+        [drivedir|(sourcefolder <FilePath>)] [filename <FileNamePattern>]
+gam <UserTypeEntity> get contactphotos <PeopleResourceNameEntity>|<PeopleUserContactSelection>
+        [drivedir|(targetfolder <FilePath>)] [filename <FileNamePattern>]
+gam <UserTypeEntity> delete contactphotos <PeopleResourceNameEntity>|<PeopleUserContactSelection>
+
+```
+The default directory is the current working directory, `drivedir` specifies the value of drive_dir from gam.cfg and
+`sourcefolder/targetfolder <FilePath>` specifies a user-chosen path.
+`<FileNamePattern>` can contain the strings `#email#` and `#contactid#` which will be replaced by the the contact's primary emailaddress or the contact ID.
+If not specified, `<FileNamePattern>` defaults to `#contactid#.jpg`.
+
+## Copy User Other Contacts to My Contacts
+Copy Other Contacts to My Contacts; now you have two copies, one in each place.
+```
+gam <UserTypeEntity> copy othercontacts <OtherContactsResourceNameEntity>|<OtherContactsSelection>
+```
+To move Other Contacts to My Contacts, see [Update User Other Contacts](#update-user-other-contacts).
+
+## Update User Other Contacts
+Other contacts are updated and moved to My Contacts and other contact groups if specified.
+```
+gam <UserTypeEntity> update othercontacts <OtherContactsResourceNameEntity>|<OtherContactsSelection>
+        [<PeopleContactAttribute>+]
+        (contactgroup <ContactGroupItem>)*
+```
+To simply move an Other Contact to My Contacts, don't specify `<PeopleContactAttribute>+`
+or `contactgroup <ContactGroupItem>`.
+
+### Examples
+Update a single Other Contact and move to My Contacts.
+```
+gam user user@domain.com copy othercontacts otherContacts/c5977555358312178721
+User: user@domain.com, Copy maximum of 1 Other Contact
+  User: user@domain.com, Other Contact: otherContacts/c5977555358312178721, Updated to: My Contacts
+```
+Update a selection of Other Contacts and move to My Contacts.
+```
+gam user user@domain.com copy othercontacts emailmatchpattern "test.*"
+Getting all Other Contacts for user@domain.com
+Got 15 Other Contacts...
+User: user@domain.com, Copy maximum of 15 Other Contacts
+  User: user@domain.com, Other Contact: otherContacts/c2813750813749807666, Updated to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c7887232007947329156, Updated to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c523029179688316095, Updated to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c4889739431064427541, Updated to: My Contacts
+  User: user@domain.com, Other Contact: otherContacts/c6318452176100245073, Updated to: My Contacts
+```
+
+## Delete User Other Contacts
+Other contacts are deleted by moving them to My Contacts and deleting them from there.
+```
+gam <UserTypeEntity> delete othercontacts <OtherContactsResourceNameEntity>|<OtherContactsSelection>
+```
+
 ## Display User Other Contacts
 ### Display as an indented list of keys and values.
 ```
 gam <UserTypeEntity> show othercontacts
-        [query <String>]
-        [countsonly|allfields|(fields <PeopleOtherContactFieldNameList>)] [showmetadata]
+        [<OtherContactsSelection>]
+        [countsonly|allfields|(fields <OtherContactsFieldNameList>)] [showmetadata]
         [formatjson]
 ```
-By default, Gam displays all of a user's other contacts.
-* `query <String>` - Display contacts based on the data in their fields
-A maximum of 10 contacts will be returned. `orderBy` is not used with `query`.
+By default, Gam displays all of a user's Other Contacts; use
+`<OtherContactsSelection>` to display a selection of Other Contacts.
 
 By default, Gam displays the fields `names,emailaddresses,phonenumbers`.
 * `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
@@ -375,13 +427,12 @@ By default, Gam displays the information as an indented list of keys and values.
 ### Display as a CSV file.
 ```
 gam <UserTypeEntity> print othercontacts [todrive <ToDriveAttribute>*]
-        [query <String>]
-        [countsonly|allfields|(fields <PeopleOtherContactFieldNameList>)] [showmetadata]
+        [<OtherContactsSelection>]
+        [countsonly|allfields|(fields <OtherContactsFieldNameList>)] [showmetadata]
         [formatjson [quotechar <Character>]]
 ```
-By default, Gam displays all of a user's other contacts.
-* `query <String>` - Display contacts based on the data in their fields
-A maximum of 10 contacts will be returned. `orderBy` is not used with `query`.
+By default, Gam displays all of a user's Other Contacts; use
+`<OtherContactsSelection>` to display a selection of Other Contacts.
 
 By default, Gam displays the fields `names,emailaddresses,phonenumbers`.
 * `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
@@ -394,31 +445,6 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
-
-## Copy User Other Contacts to My Contacts
-```
-gam <UserTypeEntity> copy othercontacts <PeopleResourceNameEntity>|<PeopleUserOtherContactSelection>
-```
-
-### Examples
-Copy a single other contact.
-```
-gam user user@domain.com copy othercontacts otherContacts/c5977555358312178721
-User: user@domain.com, Copy maximum of 1 Other Contact
-  User: user@domain.com, Other Contact: otherContacts/c5977555358312178721, Copied to: My Contacts
-```
-Copy a selection of othe contacts.
-```
-gam user user@domain.com copy othercontacts emailmatchpattern "test.*"
-Getting all Other Contacts for user@domain.com
-Got 15 Other Contacts...
-User: user@domain.com, Copy maximum of 15 Other Contacts
-  User: user@domain.com, Other Contact: otherContacts/c2813750813749807666, Copied to: My Contacts
-  User: user@domain.com, Other Contact: otherContacts/c7887232007947329156, Copied to: My Contacts
-  User: user@domain.com, Other Contact: otherContacts/c523029179688316095, Copied to: My Contacts
-  User: user@domain.com, Other Contact: otherContacts/c4889739431064427541, Copied to: My Contacts
-  User: user@domain.com, Other Contact: otherContacts/c6318452176100245073, Copied to: My Contacts
-```
 
 ## Manage User Contact Groups
 ```
