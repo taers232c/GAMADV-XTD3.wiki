@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.14.05
+
+Upgraded the `countsonly` suboption `showsource` in `gam <UserTypeEntity> print filelist` to display
+the name of the source drive/folder (Name column) in addition to its ID (Source Column).
+
 ### 6.14.04
 
 Added a command to move Other Contacts to My Contacts.

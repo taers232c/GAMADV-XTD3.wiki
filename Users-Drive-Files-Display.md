@@ -761,6 +761,7 @@ when `formatjson` is specified.
 
 The `countsonly` option doesn't display any indididual file data, it lists the total number of files that the use can access
 and the mumber of files by MIME type.
+
 The `countsonly` suboption `summary none|only|plus` specifies display of a summarization of file counts across all users specified in the command.
 * `none` - No summary is displayed; this is the default
 * `only` - Only the summary is displayed, no individual user file counts are displayed
@@ -768,7 +769,7 @@ The `countsonly` suboption `summary none|only|plus` specifies display of a summa
 
 The `summaryuser <String>` option  replaces the default summary user `Summary` with `<String>`.
 
-The `countsonly` suboption `showsource` adds an additional column `Source` that indicates the top level folder ID from which the counts are derived.
+The `countsonly` suboption `showsource` adds additional columns `Source` and `Name` that identify the top level folder ID and Name from which the counts are derived.
 
 The `countsonly` suboption `showsize` adds an additional column `Size` that indicates the total size (in bytes) of the files represented on the row.
 
