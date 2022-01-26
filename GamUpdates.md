@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.14.06
+
+Fixed bug in `gam sync devices` where option `serialnumber_column` was not recognized.
+
 ### 6.14.05
 
 Upgraded the `countsonly` suboption `showsource` in `gam <UserTypeEntity> print filelist` to display
