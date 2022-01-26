@@ -228,9 +228,7 @@ Display files and folders with specified MIME types
 ```
 showmimetype <MimeTypeList>
 ```
-Adds `(mimeType = '<MimeType>` or mimeType = '<MimeType>' ...)` to the query,
-* `showmimetype <MimeTypeList>` - 
-* `showmimetype not <MimeTypeList>` - Display files and folders with MIME types other than those specified
+Adds `(mimeType = '<MimeType>' or mimeType = '<MimeType>' ...)` to the query,
 
 Display files and folders with MIME types other than those specified
 ```
