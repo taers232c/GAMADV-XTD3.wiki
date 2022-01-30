@@ -48,7 +48,7 @@ controls whether Shared Drives with no permissions are displayed.
 * `only` - Display only Shared Drives with no permissions
 
 Added the option `mappermissionsdomain <DomainName1> <DomainName2>` to `gam <UserTypeEntity> copy|move drivefile <DriveFileEntity>`
-that maps `<DomainName1>` to `<DomainName2>` in any non-inherited permissions that are copied. The option can be specfied multiple times
+that maps `<DomainName1>` to `<DomainName2>` in any non-inherited permissions that are copied. The option can be specified multiple times
 to provide different mappings.
 * Thanks to Kevin Sanghvi for suggesting this enhancement.
 
