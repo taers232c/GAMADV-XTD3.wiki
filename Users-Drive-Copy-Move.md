@@ -79,6 +79,8 @@ gam <UserTypeEntity> copy drivefile <DriveFileEntity>
         [copysubfolderinheritedpermissions [<Boolean>]]
         [copysubfoldernoniheritedpermissions never|always|syncallfolders|syncupdatedfolders]
         [copysheetprotectedranges [<Boolean>]]
+        [copysheetprotectedrangesinheritedpermissions [<Boolean>]]
+        [copysheetprotectedrangesnoninheritedpermissions [<Boolean>]]
         [excludepermissionsfromdomains <DomainNameList>]
         (mappermissionsdomain <DomainName> <DomainName>)*
         [sendemailifrequired [<Boolean>]]
@@ -236,9 +238,14 @@ When `showpermissionmessages` is specified GAM will display messages about ACLs 
 and any remaining copy errors.
 
 ### Google Sheet protected ranges
-When the Drive API copies a Google Sheet, the protected ranges within the sheet are not copied.
+When the Drive API copies a Google Sheet, the protected ranges within the sheet are not copied. If any of the following
+options are true, the protected ranges of the source file are copied to the target file. 
 * `copysheetprotectedranges false` - The protected ranges of the source file are not copied to the target file; this is the default action.
-* `copysheetprotectedranges true` - The permissions and protected ranges of the source file are copied to the target file.
+* `copysheetprotectedranges true` - The protected ranges and all permissions of the source file are copied to the target file.
+* `copysheetprotectedrangesinheritedpermissions false` - The inheried permissions of the source file are not copied to the target file.
+* `copysheetprotectedrangesinheritedpermissions true` - The protected ranges and inheried permissions of the source file are copied to the target file.
+* `copysheetprotectedrangesnoninheritedpermissions false` - The non-inheried permissions of the source file are not copied to the target file.
+* `copysheetprotectedrangesnoninheritedpermissions true` - The protected ranges and non-inheried permissions of the source file are copied to the target file.
 
 ### Summary
 Use the `summary` option to get a two-line summary of the actions performed.
