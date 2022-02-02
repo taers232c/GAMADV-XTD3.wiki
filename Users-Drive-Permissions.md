@@ -115,6 +115,7 @@ specify `basicpermissions` and additional permission fields, e.g., `permissions.
 ```
 ## Manage file permissions/sharing
 ### Process single ACLs.
+### Create
 ```
 gam <UserTypeEntity> create|add drivefileacl <DriveFileEntity>
         anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>)
@@ -141,6 +142,8 @@ option; this requires an additional API call per file.
 By default, when an ACL is created, GAM outputs details of the ACL as indented keywords and values.
 * `nodetails` - Suppress the details output.
 * `csv [todrive <ToDriveAttribute>*] [formatjson [quotechar <Character>]]` - Output the details in CSV format.
+
+### Update
 ```
 gam <UserTypeEntity> update drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
         (role <DriveFileACLRole>) [expiration <Time>] [removeexpiration [<Boolean>]]
@@ -155,6 +158,7 @@ By default, when an ACL is updated, GAM outputs details of the ACL as indented k
 * `nodetails` - Suppress the details output.
 * `csv [todrive <ToDriveAttribute>*] [formatjson [quotechar <Character>]]` - Output the details in CSV format.
 
+### Delete
 ```
 gam <UserTypeEntity> delete|del drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
         [showtitles]
@@ -163,6 +167,7 @@ By default, the file ID is displayed in the output; to see the file name, use th
 option; this requires an additional API call per file.
 
 ### Process multiple ACLs.
+### Create
 ```
 gam <UserTypeEntity> create|add permissions <DriveFileEntity> <DriveFilePermissionEntity>
         [expiration <Time>] [sendemail] [emailmessage <String>]
@@ -189,6 +194,7 @@ If you want to process all permissions, enter `pm em` to clear the default match
 
 When adding permissions from JSON data, permissions with `deleted` true are never processed.
 
+### Delete
 ```
 gam <UserTypeEntity> delete permissions <DriveFileEntity> <DriveFilePermissionIDEntity>
         <PermissionMatch>* [<PermissionMatchAction>]
