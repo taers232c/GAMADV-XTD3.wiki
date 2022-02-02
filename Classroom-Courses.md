@@ -86,7 +86,7 @@ gam user user@domain.com check|update serviceaccount
 
 <CourseAttribute> ::=
         (description <String>)|
-        (heading <String>)|
+        (descriptionheading|heading <String>)|
         (name <String>)|
         (room <String>)|
         (section <string>)|
@@ -100,7 +100,7 @@ gam user user@domain.com check|update serviceaccount
         coursestate|
         creationtime|
         description|
-        descriptionheading|
+        descriptionheading|heading|
         enrollmentcode|
         guardiansenabled|
         id|
