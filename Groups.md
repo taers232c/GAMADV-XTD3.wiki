@@ -435,7 +435,6 @@ gam print group-members <GroupEntity>
 ```
 #### Print a CSV containing all managers emails
 ```
-
 gam print group-members <GroupEntity> role manager fields email
 ```
 #### Print a CSV output of all members and their emails only
