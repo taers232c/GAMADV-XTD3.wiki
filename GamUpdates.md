@@ -9,9 +9,9 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.15.05
 
-Added option `dateheaderformat <String>` to gam <UserTypeEntity> print|show messages|threads` that allows
+Added option `dateheaderformat <String>` to `gam <UserTypeEntity> print|show messages|threads` that allows
 reformatting of the message `Date` header from RFC2822 format to the format specified by `<String>`.
-If `<String>` is 'iso`, then ISO 8601 format is used, otherwise see: https://docs.python.org/3/library/datetime.html#strftime-strptime-behavior
+If `<String>` is `iso`, then ISO 8601 format is used, otherwise see: https://docs.python.org/3/library/datetime.html#strftime-strptime-behavior
 If the `Date` header can't be parsed as RFC2822, it is left unchanged.
 
 ### 6.15.04
