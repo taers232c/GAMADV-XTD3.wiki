@@ -7,6 +7,17 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.15.06
+
+Added option `dateheaderconverttimezone [<Boolean>]>` to `gam <UserTypeEntity> print|show messages|threads` that allows
+converting `<SMTPDateHeader>` values to the `gam.cfg timezone`.
+
+Updated option `dateheaderformat iso|rfc2822|<String>` to `gam <UserTypeEntity> print|show messages|threads` that allows
+reformatting of the message `Date` header value from RFC2822 format to the the following:
+* `iso` - Format is `%Y-%m-%dT%H:%M:%S%z`
+* `rfc2822` - Format is `%a, %d %b %Y %H:%M:%S %z`
+* `<String>` - Format according to: https://docs.python.org/3/library/datetime.html#strftime-strptime-behavior
+
 ### 6.15.05
 
 Added option `dateheaderformat <String>` to `gam <UserTypeEntity> print|show messages|threads` that allows
