@@ -258,7 +258,7 @@ Group: testgroup4@domain.com, Updated
 ## Display information about individual groups
 This command displays information as an indented list of keys and values.
 ```
-gam info group|groups <GroupEntity>
+gam info|print group|groups <GroupEntity>
         [nousers] [quick] [noaliases] [groups]
         [basic] <GroupFieldName>* [fields <GroupFieldNameList>] [nodeprecated]
         [ciallfields|(cifields <CIGroupFieldNameList>)]
