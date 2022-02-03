@@ -284,7 +284,7 @@ gam <UserTypeEntity> show messages|threads
          [quick|notquick] [max_to_show <Number>] [includespamtrash])|(ids <MessageIDEntity>)
 	[labelmatchpattern <RegularExpression>] [sendermatchpattern <RegularExpression>]
         [countsonly|positivecountsonly] [useronly]
-        [headers all|<SMTPHeaderList>]
+        [headers all|<SMTPHeaderList>] [dateheaderformat <String>]
         [showlabels] [showbody] [showsize] [showsnippet]
         [showattachments [attachmentnamepattern <RegularExpression>]]
         [saveattachments [attachmentnamepattern <RegularExpression>]]
@@ -294,7 +294,7 @@ gam <UserTypeEntity> print messages|threads [todrive <ToDriveAttribute>*]
          [quick|notquick] [max_to_print <Number>] [includespamtrash])|(ids <MessageIDEntity>)
 	[labelmatchpattern <RegularExpression>] [sendermatchpattern <RegularExpression>]
         [countsonly|positivecountsonly] [useronly]
-        [headers all|<SMTPHeaderList>]
+        [headers all|<SMTPHeaderList>] [dateheaderformat <String>]
         [showlabels] [showbody] [showsize] [showsnippet]
         [showattachments [attachmentnamepattern <RegularExpression>]]
         [convertcrnl] [delimiter <Character>]
@@ -323,6 +323,11 @@ To see how many messages actually match, specify `notquick` and all matching mes
 ## Choose information to display
 By default, the Message ID and these SMTP headers are displayed: `Date, Subject, From, Reply-To, To, Delivered-To, Content-Type, Message-ID`.
 Use these options to customize the display.
+
+By default, the `Date` header value is displayed in RFC2822 format; the `dateheaderformat <String>` option allows
+reformatting it to the format specified by `<String>`. If `<String>` is 'iso`, then ISO 8601 format is used,
+otherwise see: https://docs.python.org/3/library/datetime.html#strftime-strptime-behavior
+If the `Date` header value can't be parsed as RFC2822, it is left unchanged.
 
 ### Display message content
 * `headers all` - Display all SMTP headers
