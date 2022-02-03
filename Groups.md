@@ -428,7 +428,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ```
 gam print groups
 ```
-### Print a CSV of all members of a group regardless of role, all fields
+#### Print a CSV of all members of a group regardless of role, all fields
 ```
 
 gam print group-members <GroupEntity>
