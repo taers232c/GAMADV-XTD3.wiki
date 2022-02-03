@@ -14,7 +14,7 @@ Batch and CSV file processing can improve performance by executing Gam commands 
 The variables `num_threads`, `num_tbatch_threads` and `auto_batch_min` in `gam.cfg` control parallelism.
 
 ## Definitions
-[Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
+[Command data from Google Docs and Sheets](Command-Data-From-Google-Docs-And-Sheets)
 `gdoc <UserGoogleDoc>` and `gsheet <UserGoogleSheet>`
 
 ## Batch files
