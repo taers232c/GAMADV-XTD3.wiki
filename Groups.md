@@ -13,6 +13,7 @@
 - [Display information about individual groups](#display-information-about-individual-groups)
 - [Display information about multiple groups](#display-information-about-multiple-groups)
 - [Display a group and its parents](#Display-a-group-and-its-parents)
+- [Examples](#Examples)
 
 ## API documentation
 * https://developers.google.com/admin-sdk/directory/reference/rest/v1/groups
@@ -422,8 +423,8 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
 ## Examples
-### Some simple use cases
-### Print a list of all your groups
+### Some simple use cases.  Output can be either redirected to a file on the command line using ">file.ouput", or the csv redirect gam option
+#### Print a list of all your groups
 ```
 gam print groups
 ```
@@ -432,13 +433,18 @@ gam print groups
 
 gam print group-members <GroupEntity>
 ```
-### Print a CSV containing all managers emails
+#### Print a CSV containing all managers emails
 ```
 
 gam print group-members <GroupEntity> role manager fields email
 ```
+#### Print a CSV output of all members and their emails only
+```
 
-### Display groups with no members.
+gam print group-members <GroupEntity> role member fields email
+```
+
+#### Display groups with no members.
 ```
 gam config csv_output_row_filter "directMembersCount:count=0" print groups directmemberscount
 ```
