@@ -423,14 +423,14 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
 ## Examples
-### Some simple use cases.  Output can be either redirected to a file on the command line using ">file.ouput", or the csv redirect gam option
+### Some simple use cases.
+#### Output can be either redirected to a file on the command line using ">file.ouput", or the csv redirect gam option
 #### Print a list of all your groups
 ```
 gam print groups
 ```
 #### Print a CSV of all members of a group regardless of role, all fields
 ```
-
 gam print group-members <GroupEntity>
 ```
 #### Print a CSV containing all managers emails
@@ -440,7 +440,6 @@ gam print group-members <GroupEntity> role manager fields email
 ```
 #### Print a CSV output of all members and their emails only
 ```
-
 gam print group-members <GroupEntity> role member fields email
 ```
 
@@ -448,7 +447,6 @@ gam print group-members <GroupEntity> role member fields email
 ```
 gam config csv_output_row_filter "directMembersCount:count=0" print groups directmemberscount
 ```
-
 ### Display a group and its parents
 Display a group and its parents in CSV format.
 ```
