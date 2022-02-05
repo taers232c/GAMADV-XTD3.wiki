@@ -56,9 +56,14 @@ gam show adminroles|roles [todrive <ToDriveAttribute>*]
 ## Create an administrator
 ```
 gam create admin <UserItem> <RoleItem> customer|(org_unit <OrgUnitItem>)
+        [condition securitygroup|nonsecuritygroup]
 ```
 * `customer` - The administrator can manage all organization units
 * `org_unit <OrgUnitItem>` - The administrator can manage the specified organization unit
+
+The option `condition` limits the conditions for delegate admin access. This currently only works with the _GROUPS_EDITOR_ROLE and _GROUPS_READER_ROLE roles.
+* `condition securitygroup` - limit the delegated admin to managing security groups
+* `Condition nonsecuritygroup` - limit the delegated admin to managing non-security groups
 
 ## Delete an administrator
 ```
@@ -66,13 +71,15 @@ gam delete admin <RoleAssignmentId>
 ```
 ## Display administrators
 ```
-gam print admins [todrive <ToDriveAttribute>*] [user <UserItem>] [role <RoleItem>]
-gam show admins [user <UserItem>] [role <RoleItem>]
+gam print admins [todrive <ToDriveAttribute>*] [user <UserItem>] [role <RoleItem>] [condition]
+gam show admins [user <UserItem>] [role <RoleItem>] [condition]
 ```
 By default, all administrators and roles are displayed; choose from the following
 options to limit the display:
 * `user <UserItem>` -  Display only this administrator
 * `role <RoleItem>` - Display only administrators with this role
+
+Use `condition` to display any conditions associated with a role assignment.
 
 In versions prior to 6.07.01, specification of both `user <UserItem>`
 and `role <RoleItem>` generated no output due to an undocumented API rule that disallows both.
