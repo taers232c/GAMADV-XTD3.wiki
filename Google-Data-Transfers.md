@@ -1,13 +1,14 @@
 # Google Data Transfers
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
-- [Special quoting](#special-quoting)
 - [Display transfer apps](#display-transfer-apps)
 - [Create transfers](#create-transfers)
 - [Display transfers](#display-transfers)
 
 ## API documentation
 * https://developers.google.com/admin-sdk/data-transfer/v1/reference/transfers
+* https://support.google.com/a/answer/1247799
+    * Explains how background drive transfers work, including orphaned files, trashed file behaviour (not transfered), etc.
 
 ## Definitions
 ```
@@ -15,7 +16,7 @@
         calendar|
         currents|
         datastudio|"google data studio"|
-        googledrive|gdrive|drive|"drive and docs"
+        drive|gdrive|googledrive|"drive and docs"
 <DataTransferServiceList> ::= "<DataTransferService>(,<DataTransferService>)*"
 
 <UniqueID> ::= uid:<String>
@@ -33,21 +34,25 @@ gam print|show transferapps
 ## Create transfers
 ```
 gam create|add datatransfer|transfer <OldOwnerID> <DataTransferServiceList> <NewOwnerID>
-        [private|shared|all] [release_resources]
+        [private|shared|all] [privacy_level private|shared|private,shared]
+	[releaseresources [<Boolean>]]
         (<ParameterKey> <ParameterValue>)*
 ```
-For`google data studio` and `drive and docs`, there are options to control the privacy level of the files to be transferred.
+For`datastudio` and `drive`, there are options to control the privacy level of the files to be transferred.
 * `private` or `privacy_level private` - Transfer files that are not shared with anyone
-* `shared` or `privacy_level shared` - Transfer files shared with at least one other user
+* `shared` or `privacy_level shared` - Transfer files shared with at least one other user; this is the default
 * `all` or `privacy_level private,shared` - Transfer all files
 
-For calendars, there is an option to indicate whether to release resources for future events; if the option is not specified, resources will not be released.
-* `release_resources` or `release_resources true` - Release resources for future events
+For calendars, there is an option to indicate whether to release resources for future events.
+* ``releaseresources false` - Do not release resources for future events; this is the default.
+* `releaseresources` or `releaseresources true` - Release resources for future events
 
 A `<TransferID>` is returned which can be used to monitor the progress of the transfer.
 
 NOTE: For calendars, the behaviour is not sufficiently defined in the API documentation.
 As of 2020-06-10, background transfers only transfer future non-private events with at least one guest/resource.
+
+The option `<ParameterKey> <ParameterValue>` is for future expansion.
 
 ## Display transfers
 ```
@@ -63,3 +68,7 @@ By default, all data transfer operations are printed, use these options to selec
 * `olduser|oldowner <UserItem>`
 * `newuser|newowner <UserItem>`
 * `status completed|failed|inprogress|pending`
+
+By default, the entries in lists of items are separated by the `csv_output_field_delimiter` from `gam.cfg`.
+* `delimiter <Character>` - Separate list items with `<Character>`
+

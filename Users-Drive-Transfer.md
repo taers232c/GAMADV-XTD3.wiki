@@ -4,21 +4,15 @@
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Introduction](#introduction)
-- [Gam direct transfers](#gam-direct-transfers)
-- [Google background transfers](#google-background-transfers)
-- [Display data transfers](#display-data-transfers)
+- [Google Data Transfers](Google-Data-Transfers)
+- [GAM Data Transfers](#gam-data-transfers)
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
-* https://developers.google.com/admin-sdk/data-transfer/v1/reference/transfers
 * https://developers.google.com/drive/api/v3/ref-single-parent
 
 ## Query documentation
 * https://developers.google.com/drive/api/v3/search-files
-
-## Google Drive Transfer Documentation
-* https://support.google.com/a/answer/1247799
-    * Explains how background transfers work, including orphaned files, trashed file behaviour (not transfered), etc.
 
 ## Definitions
 See [Drive File Selection](Drive-File-Selection) for symbols not listed here, such as `<DriveFileEntity>`
@@ -27,16 +21,8 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 <EmailAddress> ::= <String>@<DomainName>
 <UniqueID> ::= uid:<String>
 <UserItem> ::= <EmailAddress>|<UniqueID>|<String>
-<OldOwnerID> ::= <UserItem>
-<NewOwnerID> ::= <UserItem>
-<TransferID> ::= <String>
 ```
-## Introduction
-There are two methods for transferring files from one user to another:
-* Gam directly transfers the files.
-* Gam instructs Google to transfer the files in the background.
-
-## Gam direct transfers
+## GAM Data Transfers
 ```
 gam <UserTypeEntity> transfer drive <UserItem> [select <DriveFileEntity>]
         [(targetfolderid <DriveFolderID>)|(targetfoldername <DriveFolderName>)]
@@ -125,39 +111,3 @@ Transfer several users files to subfolders named "#username#'s Files" under the 
 ```
 gam users olduser1,olduser2,olduser3 transfer drive newuser@domain.com targetfoldername "Transferred Files" targetuserfoldername "#username#'s Files" targetuserorphansfoldername" "#username#'s Orphaned Files"
 ```
-## Google background transfers
-
-See https://support.google.com/a/answer/1247799 for google's documentation about behaviours.
-
-```
-gam create datatransfer|transfer <OldOwnerID> drive <NewOwnerID>
-        [private|shared|all] [privacy_level private|shared|private,shared]
-```
-There are two methods for specifying which files are to be transferred; they are equivalent. If neither method is specified, `shared` is the default.
-* `private` - Files that are not shared with anyone.
-* `shared` - Files shared with at least one other user.
-* `all` - All files.
-* `privacy_level private` - Files that are not shared with anyone.
-* `privacy_level shared` - Files shared with at least one other user.
-* `privacy_level private,shared` - All files.
-
-The transferred files are placed into a subfolder of the root folder of the target (new) user; the subfolder name is the email address of the source (old) user.
-
-A `<TransferID>` is returned which can be used to monitor the progress of the transfer.
-
-Check [Google Data Transfers](https://github.com/taers232c/GAMADV-XTD3/wiki/Google-Data-Transfers) for other transfer apps (Calendar, Data Studio...)
-
-## Display data transfers
-```
-gam info datatransfer|transfer <TransferID>
-gam show datatransfers|transfers
-        [olduser|oldowner <UserItem>] [newuser|newowner <UserItem>]
-        [status completed|failed|inprogress] [delimiter <Character>]
-gam print datatransfers|transfers [todrive <ToDriveAttribute>*]
-        [olduser|oldowner <UserItem>] [newuser|newowner <UserItem>]
-        [status <completed|failed|inprogress>] [delimiter <Character>]
-```
-By default, all data transfer operations are printed, use these options to select specific transfers.
-* `olduser|oldowner <UserItem>`
-* `newuser|newowner <UserItem>`
-* `status completed|failed|inprogress`
