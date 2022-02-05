@@ -10,8 +10,8 @@
 - [Definitions](#definitions)
 - [Manage groups](#manage-groups)
 - [Update a group's settings with JSON data](#update-a-groups-settings-with-JSON-data)
-- [Display information about individual groups](#display-information-about-individual-groups)
-- [Display information about multiple groups](#display-information-about-multiple-groups)
+- [Display information about specific groups](#display-information-about-specific-groups)
+- [Display information about selected groups](#display-information-about-selected-groups)
 - [Display a group and its parents](#Display-a-group-and-its-parents)
 - [Examples](#Examples)
 
@@ -256,11 +256,10 @@ Group: testgroup3@domain.com, Updated
 Group: testgroup4@domain.com, Updated
 ```
 
-## Display information about individual groups
+## Display information about specific groups
 The info command displays information as an indented list of keys and values.
-The print command produces a CSV type output.
 ```
-gam info|print group|groups <GroupEntity>
+gam info group|groups <GroupEntity>
         [nousers] [quick] [noaliases] [groups]
         [basic] <GroupFieldName>* [fields <GroupFieldNameList>] [nodeprecated]
         [ciallfields|(cifields <CIGroupFieldNameList>)]
@@ -310,7 +309,7 @@ These options specify what group fields to display:
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the output in JSON notation
 
-## Display information about multiple groups
+## Display information about selected groups
 This command displays information in CSV format.
 ```
 gam print groups [todrive <ToDriveAttribute>*]
