@@ -44,7 +44,7 @@ For`datastudio` and `drive`, there are options to control the privacy level of t
 * `all` or `privacy_level private,shared` - Transfer all files
 
 For calendars, there is an option to indicate whether to release resources for future events.
-* ``releaseresources false` - Do not release resources for future events; this is the default.
+* `releaseresources false` - Do not release resources for future events; this is the default.
 * `releaseresources` or `releaseresources true` - Release resources for future events
 
 A `<TransferID>` is returned which can be used to monitor the progress of the transfer.
