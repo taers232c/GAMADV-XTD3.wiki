@@ -9,7 +9,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.15.09
 
-Updated option `corpus` in `gam print vaultcounts` to only allow `mail` and 'groups` as
+Updated option `corpus` in `gam print vaultcounts` to only allow `mail` and `groups` as
 required by the API.
 
 ### 6.15.08
