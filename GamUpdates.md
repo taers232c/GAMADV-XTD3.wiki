@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.15.09
+
+Updated option `corpus` in `gam print vaultcounts` to only allow `mail` and 'groups` as
+required by the API.
+
 ### 6.15.08
 
 Following Jay's lead, added option `condition securitygroup|nonsecuritygroup` to `gam create admin`
