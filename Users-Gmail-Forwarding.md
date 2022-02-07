@@ -42,6 +42,11 @@ gam <UserTypeEntity> print forwardingaddress|forwardingaddresses [todrive <ToDri
 gam <UserTypeEntity> forward <FalseValues>
 gam <UserTypeEntity> forward <TrueValues> keep|leaveininbox|archive|delete|trash|markread <EmailAddress>
 ```
+* `keep|leaveininbox` - Leave the message in the INBOX.
+* `archive` - Archive the message.
+* `delete|trash` - Move the message to the TRASH.
+* `markread` - Leave the message in the INBOX and mark it as read.
+
 ## Display forwarding
 ```
 gam <UserTypeEntity> show forward|forwards
