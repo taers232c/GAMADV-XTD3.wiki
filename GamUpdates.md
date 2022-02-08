@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.15.13
+
+Updated error messages in `gam <UserTypeEntity> update user createifnotfound`.
+
 ### 6.15.12
 
 Added option `notifyonupdate [<Boolean>]` to `gam <UserTypeEntity> update user` that can be used
@@ -16,7 +20,7 @@ and is simply updated.
 
 ### 6.15.11
 
-Upgraded `gam create cigroup` to handle the following error:
+Updated `gam create cigroup` to handle the following error:
 ```
 ERROR: 403: permissionDenied - Error(3006): This feature (Dynamic Groups) requires a premium SKU.
 ```
