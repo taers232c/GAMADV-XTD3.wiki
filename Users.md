@@ -319,6 +319,7 @@ notify <EmailAddressList>
 [message|htmlmessage <String>|(file|htmlfile <FileName> [charset <CharSet>])|(gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
 (replace <Tag> <UserReplacement>)*
 [notifypassword <String>]
+[notifyonupdate [<Boolean>]]
 ```
 * `notify <EmailAddressList>` - Specify recipients
 
@@ -354,6 +355,9 @@ When you specify a hash method, the `<Password>` string is not interpretable by 
 * `notifiypassword <String>` - `<String>`, which should be the plain text version of `<Password>`, is sent in the notification
 
 If `<Password>` is hashed and you don't set `notifiypassword <String>`, `Contact administrator for password` is sent in the notification.
+
+By default, when options `notify <EmailAddressList> notifypassword <String>` are specified, an email notification
+is sent when the user is updated or created. Use `notifyonupdate false` to suppress the notification on an update.
 
 The email is sent from the admin user identified in oauth2.txt, `gam oauth info` will show the value.
 Gam gets no indication as to the status of the message delivery; the admin user user will get a non-delivery receipt if the message could not be sent to the `notify <EmailAddressList>`.
@@ -487,6 +491,7 @@ gam update user <UserItem> [ignorenullpassword] <UserAttribute>* [noactionifalia
         [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
+        [notifyonupdate [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
         [lograndompassword <FileName>]
 gam update users <UserTypeEntity> [ignorenullpassword] <UserAttribute>* [noactionifalias]
@@ -501,6 +506,7 @@ gam update users <UserTypeEntity> [ignorenullpassword] <UserAttribute>* [noactio
         [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
+        [notifyonupdate [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
         [lograndompassword <FileName>]
 gam <UserTypeEntity> update users [ignorenullpassword] <UserAttribute>* [noactionifalias]
@@ -515,6 +521,7 @@ gam <UserTypeEntity> update users [ignorenullpassword] <UserAttribute>* [noactio
         [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
+        [notifyonupdate [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
         [lograndompassword <FileName>]
 ```
