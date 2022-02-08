@@ -11,7 +11,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 Added option `notifyonupdate [<Boolean>]` to `gam <UserTypeEntity> update user` that can be used
 to suppress the email notificaton when options `notify <EmailAddressList> notifypassword <String>`
-are specified for use in the case when the user must be created but the user does exist
+are specified for use in the case when the user must be created but not used when the user does exist
 and is simply updated.
 
 ### 6.15.11
