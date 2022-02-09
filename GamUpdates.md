@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.15.14
+
+Added option `setchangepasswordoncreate [<Boolean>]` to `gam <UserTypeEntity> update user` that can be used
+to force created (as opposed to updated) users to change their password at their next login.
+
 ### 6.15.13
 
 Updated error messages in `gam <UserTypeEntity> update user createifnotfound`.

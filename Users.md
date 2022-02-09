@@ -491,7 +491,7 @@ gam update user <UserItem> [ignorenullpassword] <UserAttribute>* [noactionifalia
         [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
-        [notifyonupdate [<Boolean>]]
+        [notifyonupdate [<Boolean>]] [setchangepasswordoncreate [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
         [lograndompassword <FileName>]
 gam update users <UserTypeEntity> [ignorenullpassword] <UserAttribute>* [noactionifalias]
@@ -506,7 +506,7 @@ gam update users <UserTypeEntity> [ignorenullpassword] <UserAttribute>* [noactio
         [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
-        [notifyonupdate [<Boolean>]]
+        [notifyonupdate [<Boolean>]] [setchangepasswordoncreate [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
         [lograndompassword <FileName>]
 gam <UserTypeEntity> update users [ignorenullpassword] <UserAttribute>* [noactionifalias]
@@ -521,12 +521,12 @@ gam <UserTypeEntity> update users [ignorenullpassword] <UserAttribute>* [noactio
         [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
-        [notifyonupdate [<Boolean>]]
+        [notifyonupdate [<Boolean>]] [setchangepasswordoncreate [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
         [lograndompassword <FileName>]
 ```
 
-No action is performed if `<UserItem>` or `<UserTypeEntity>` specifies an alias rather than a primary email address.
+When `noactionifalias` is specified, no action is performed if `<UserItem>` or `<UserTypeEntity>` specifies an alias rather than a primary email address.
 
 **Note that when `changepassword true` is specified, the user is immediately logged out.**
 
@@ -695,8 +695,7 @@ gam <UserTypeEntity> delete users [noactionifalias]
 gam <UserTypeEntity> suspend users [noactionifalias]
 ```
 
-No action is performed if `<UserItem>`, `<UserEntity>` or `<UserTypeEntity>` specifies an alias rather than a primary email address
-and `noactionifalias` is specified.
+When `noactionifalias` is specified, no action is performed if `<UserItem>`, `<UserEntity>` or `<UserTypeEntity>` specifies an alias rather than a primary email address.
 
 ## Undelete or unsuspend users
 These commands operate on a single user.
@@ -715,8 +714,7 @@ gam <UserTypeEntity> unsuspend users [noactionifalias]
 
 An undeleted user will be returned to their original OU, use `ou|org|orgunit <OrgUnitPath>` to specify a different OU.
 
-No action is performed if `<UserItem>`, `<UserEntity>` or `<UserTypeEntity>` specifies an alias rather than a primary email address
-and `noactionifalias` is specified.
+When `noactionifalias` is specified, no action is performed if `<UserItem>`, `<UserEntity>` or `<UserTypeEntity>` specifies an alias rather than a primary email address.
 
 ## Display information about users
 ### Display information about a single user
