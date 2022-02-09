@@ -560,6 +560,11 @@ gam csv Users.csv gam update user ~email firstname ~firstname lastname ~lastname
 ```
 The existing users (but not their passwords) will be updated and the new users will be created; if `notify` is specified, a notification email message is sent as in (#create-a-user).
 
+If you don't want to force a password change of the existing users but do want newly created users to change their password, use the `setchangepasswordoncreate` option.
+```
+gam csv Users.csv gam update user ~email firstname ~firstname lastname ~lastname notfoundpassword ~password ou ~ou createifnotfound notify ~altemail setchangepasswordoncreate true
+```
+
 ## Update a user's name
 When updating a user's name, always update both the `firstname/givenname` and the `lastname/familyname` fields. If you only update one of the fields, the other will be cleared.
 
