@@ -12,6 +12,11 @@
 gam <UserTypeEntity> update backupcodes|verificationcodes
 gam <UserTypeEntity> delete|del backupcodes|verificationcodes
 ```
+You will get the following error message for any user that is suspended:
+```
+User: user@domain.com, Backup Verification Codes Update Failed: Invalid Input
+User: user@domain.com, Backup Verification Codes Delete Failed: Invalid Input
+```
 ## Display backup verification codes
 ```
 gam <UserTypeEntity> show backupcodes|backupcode|verificationcodes

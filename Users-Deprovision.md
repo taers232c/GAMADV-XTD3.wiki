@@ -16,3 +16,7 @@ You can optionally disable POP and IMAP access for the user, sign them out and a
 ```
 gam <UserTypeEntity> deprovision|deprov [popimap] [signout] [turnoff2sv]
 ```
+You will get the following error message for any user that is suspended:
+```
+User: user@domain.com, Backup Verification Codes Delete Failed: Invalid Input
+```
