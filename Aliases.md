@@ -1,9 +1,12 @@
-# Aliases
+'# Aliases
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Definitions](#definitions)
-- [Manage aliases](#manage-aliases)
+- [Create an alias for a target](#create-an-alias-for-a-target)
+- [Update an alias to point to a new target](#update-an-alias-to-point-to-a-new-target)
+- [Delete an alias regardless of the target](#delete-an-alias-regardless-of-the-target)
+- [Remove aliases from a specified target](#remove-aliases-from-a-specified-target)
 - [Delete all of a user's aliases](#delete-all-of-a-users-aliases)
 - [Display aliases](#display-aliases)
 - [Bulk delete aliases](#bulk-delete-aliases)
@@ -24,13 +27,18 @@
 <EmailAddressEntity> ::= <EmailAddressList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <UniqueID> ::= uid:<String>
 ```
-## Manage aliases
+## Create an alias for a target
 ```
 gam create alias|aliases <EmailAddressEntity> user|group|target <UniqueID>|<EmailAddress>
-gam update alias|aliases <EmailAddressEntity> user|group|target <UniqueID>|<EmailAddress>
-gam delete alias|aliases [user|group|target] <EmailAddressEntity>
-gam remove alias|aliases <EmailAddress> user|group <EmailAddressEntity>
+        [verifynotinvitable] [verifytarget]
 ```
+
+The `verifynotinvitable` option causes GAM to verify that the alias email address being created is not that of an unmanaged account;
+if it is, the command is not performed.
+
+The `verifytarget` option causes GAM to verify that the target email address exists before creating the alias;
+if it doesn't, the command is not performed.
+
 ### Example
 
 To allow Robert to also receive mail as Bob:
@@ -39,10 +47,33 @@ To allow Robert to also receive mail as Bob:
 gam create alias bob[@yourdomain.com] user robert[@yourdomain.com]
 ```
 
+### Update an alias to point to a new target
+The existing alias is deleted and a new alias is created.
+
+```
+gam update alias|aliases <EmailAddressEntity> user|group|target <UniqueID>|<EmailAddress>
+        [verifynotinvitable] [verifytarget]
+```
+
+The `verifynotinvitable` optioncauses GAM to verify that the alias email address being updated is not that of an unmanaged account;
+if it is, the command is not performed.
+
+The `verifytarget` option causes GAM to verify that the target email address exists before updating the alias;
+if it doesn't, the command is not performed.
+
+### Delete an alias regardless of the target
+```
+gam delete alias|aliases [user|group|target] <EmailAddressEntity>
+```
+### Remove aliases from a specified target
+```
+gam remove alias|aliases <EmailAddress> user|group <EmailAddressEntity>
+```
 ## Delete all of a user's aliases
 ```
 gam <UserTypeEntity> delete aliases
 ```
+
 ## Display aliases
 ```
 gam info alias|aliases <EmailAddressEntity>
