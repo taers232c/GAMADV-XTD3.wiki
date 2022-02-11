@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.15.16
+
+Updated `gam <UserTypeEntity> deprovision` and `gam <UserTypeEntity> delete|update backupcodes`
+to give a more informative error message when a user is suspended and backup codes can't be deleted|updated.
+
 ### 6.15.15
 
 Fixed bug in `gam print crosactivity recentusers oneuserperrow` that caused a trap.

@@ -18,5 +18,5 @@ gam <UserTypeEntity> deprovision|deprov [popimap] [signout] [turnoff2sv]
 ```
 You will get the following error message for any user that is suspended:
 ```
-User: user@domain.com, Backup Verification Codes Delete Failed: Invalid Input
+User: user@domain.com, Backup Verification Codes Not Deprovisioned: User is suspended. You must unsuspend to process backupcodes
 ```
