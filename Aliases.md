@@ -30,14 +30,11 @@
 ## Create an alias for a target
 ```
 gam create alias|aliases <EmailAddressEntity> user|group|target <UniqueID>|<EmailAddress>
-        [verifynotinvitable] [notargetverify]
+        [verifynotinvitable]
 ```
 
 The `verifynotinvitable` option causes GAM to verify that the alias email address being created is not that of an unmanaged account;
 if it is, the command is not performed.
-
-By default, GAM makes additional API calls to verify that the target email address exists before updating the alias;
-if you know that the target exists, you can suppress the verification with `notargetverify.
 
 ### Example
 
@@ -52,11 +49,8 @@ The existing alias is deleted and a new alias is created.
 
 ```
 gam update alias|aliases <EmailAddressEntity> user|group|target <UniqueID>|<EmailAddress>
-        [verifynotinvitable] [notargetverify]
+        [notargetverify]
 ```
-
-The `verifynotinvitable` optioncauses GAM to verify that the alias email address being updated is not that of an unmanaged account;
-if it is, the command is not performed.
 
 By default, GAM makes additional API calls to verify that the target email address exists before updating the alias;
 if you know that the target exists, you can suppress the verification with `notargetverify.
@@ -65,10 +59,12 @@ if you know that the target exists, you can suppress the verification with `nota
 ```
 gam delete alias|aliases [user|group|target] <EmailAddressEntity>
 ```
+
 ### Remove aliases from a specified target
 ```
 gam remove alias|aliases <EmailAddress> user|group <EmailAddressEntity>
 ```
+
 ## Delete all of a user's aliases
 ```
 gam <UserTypeEntity> delete aliases
