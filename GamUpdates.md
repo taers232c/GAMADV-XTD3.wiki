@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.15.20
+
+Fixed bug in `gam <UserTypeEntity> print datastudiopermissions` where `todrive` was not recognized.
+
 ### 6.15.19
 
 Further cleanup of `gam create|update alias`.
