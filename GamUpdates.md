@@ -7,7 +7,9 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
-### Added email audit monitor commands that were deleted in 5.34.00.
+### 6.15.21
+
+Added email audit monitor commands that were deleted in 5.34.00.
 ```
 gam audit monitor create <EmailAddress> <DestEmailAddress> [begin <DateTime>] [end <DateTime>]
         [incoming_headers] [outgoing_headers] [nochats] [nodrafts] [chat_headers] [draft_headers]
