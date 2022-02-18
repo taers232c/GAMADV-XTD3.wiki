@@ -77,6 +77,7 @@ Client Access
 * [Domains - Verification](Domains-Verification)
 * [Domain People - Contacts & Profiles](Domain-People-Contacts-Profiles)
 * [Domain Shared Contacts - Global Address List](Domain-SharedContacts-GAL)
+* [Email Audit Monitor](Email-Audit-Monitor)
 * [Find File Owner](Find-File-Owner)
 * [Google Data Transfers](Google-Data-Transfers)
 * [Groups](Groups)

@@ -258,47 +258,49 @@ Append an 'r' to grant read-only access or an 'a' to grant action-only access.
 
 [*]  0)  Calendar API (supports readonly)
 [*]  1)  Chrome Browser Cloud Management API (supports readonly)
-[*]  2)  Chrome Management API - read only
-[*]  3)  Chrome Policy API (supports readonly)
-[*]  4)  Chrome Printer Management API (supports readonly)
-[*]  5)  Chrome Version History API
-[*]  6)  Classroom API - Course Announcements (supports readonly)
-[*]  7)  Classroom API - Course Topics (supports readonly)
-[*]  8)  Classroom API - Course Work/Materials (supports readonly)
-[*]  9)  Classroom API - Course Work/Submissions (supports readonly)
-[*] 10)  Classroom API - Courses (supports readonly)
-[*] 11)  Classroom API - Profile Emails
-[*] 12)  Classroom API - Profile Photos
-[*] 13)  Classroom API - Rosters (supports readonly)
-[*] 14)  Classroom API - Student Guardians (supports readonly)
-[*] 15)  Cloud Identity Groups API (supports readonly)
-[*] 16)  Cloud Storage (Vault Export - read only)
-[*] 17)  Contact Delegation API (supports readonly)
-[*] 18)  Contacts API - Domain Shared and Users and GAL
-[*] 19)  Data Transfer API (supports readonly)
-[*] 20)  Directory API - Chrome OS Devices (supports readonly)
-[*] 21)  Directory API - Customers (supports readonly)
-[*] 22)  Directory API - Domains (supports readonly)
-[*] 23)  Directory API - Groups (supports readonly)
-[*] 24)  Directory API - Mobile Devices Directory (supports readonly and action)
-[*] 25)  Directory API - Organizational Units (supports readonly)
-[*] 26)  Directory API - Resource Calendars (supports readonly)
-[*] 27)  Directory API - Roles (supports readonly)
-[*] 28)  Directory API - User Schemas (supports readonly)
-[*] 29)  Directory API - User Security
-[*] 30)  Directory API - Users (supports readonly)
-[*] 31)  Groups Migration API
-[*] 32)  Groups Settings API
-[*] 33)  License Manager API
-[*] 34)  People API (supports readonly)
-[*] 35)  People Directory API - read only
-[ ] 36)  Pub / Sub API
-[*] 37)  Reports API - Audit Reports
-[*] 38)  Reports API - Usage Reports
-[ ] 39)  Reseller API
-[*] 40)  Site Verification API
-[*] 41)  Sites API
-[*] 42)  Vault API (supports readonly)
+[*]  2)  Chrome Management API - Telemetry read only
+[*]  3)  Chrome Management API - read only
+[*]  4)  Chrome Policy API (supports readonly)
+[*]  5)  Chrome Printer Management API (supports readonly)
+[*]  6)  Chrome Version History API
+[*]  7)  Classroom API - Course Announcements (supports readonly)
+[*]  8)  Classroom API - Course Topics (supports readonly)
+[*]  9)  Classroom API - Course Work/Materials (supports readonly)
+[*] 10)  Classroom API - Course Work/Submissions (supports readonly)
+[*] 11)  Classroom API - Courses (supports readonly)
+[*] 12)  Classroom API - Profile Emails
+[*] 13)  Classroom API - Profile Photos
+[*] 14)  Classroom API - Rosters (supports readonly)
+[*] 15)  Classroom API - Student Guardians (supports readonly)
+[*] 16)  Cloud Identity Groups API (supports readonly)
+[*] 17)  Cloud Storage (Vault Export - read only)
+[*] 18)  Contact Delegation API (supports readonly)
+[*] 19)  Contacts API - Domain Shared and Users and GAL
+[*] 20)  Data Transfer API (supports readonly)
+[*] 21)  Directory API - Chrome OS Devices (supports readonly)
+[*] 22)  Directory API - Customers (supports readonly)
+[*] 23)  Directory API - Domains (supports readonly)
+[*] 24)  Directory API - Groups (supports readonly)
+[*] 25)  Directory API - Mobile Devices Directory (supports readonly and action)
+[*] 26)  Directory API - Organizational Units (supports readonly)
+[*] 27)  Directory API - Resource Calendars (supports readonly)
+[*] 28)  Directory API - Roles (supports readonly)
+[*] 29)  Directory API - User Schemas (supports readonly)
+[*] 30)  Directory API - User Security
+[*] 31)  Directory API - Users (supports readonly)
+[*] 32)  Email Audit API
+[*] 33)  Groups Migration API
+[*] 34)  Groups Settings API
+[*] 35)  License Manager API
+[*] 36)  People API (supports readonly)
+[*] 37)  People Directory API - read only
+[ ] 38)  Pub / Sub API
+[*] 39)  Reports API - Audit Reports
+[*] 40)  Reports API - Usage Reports
+[ ] 41)  Reseller API
+[*] 42)  Site Verification API
+[*] 43)  Sites API
+[*] 44)  Vault API (supports readonly)
 
      s)  Select all scopes
      u)  Unselect all scopes
@@ -765,47 +767,49 @@ Append an 'r' to grant read-only access or an 'a' to grant action-only access.
 
 [*]  0)  Calendar API (supports readonly)
 [*]  1)  Chrome Browser Cloud Management API (supports readonly)
-[*]  2)  Chrome Management API - read only
-[*]  3)  Chrome Policy API (supports readonly)
-[*]  4)  Chrome Printer Management API (supports readonly)
-[*]  5)  Chrome Version History API
-[*]  6)  Classroom API - Course Announcements (supports readonly)
-[*]  7)  Classroom API - Course Topics (supports readonly)
-[*]  8)  Classroom API - Course Work/Materials (supports readonly)
-[*]  9)  Classroom API - Course Work/Submissions (supports readonly)
-[*] 10)  Classroom API - Courses (supports readonly)
-[*] 11)  Classroom API - Profile Emails
-[*] 12)  Classroom API - Profile Photos
-[*] 13)  Classroom API - Rosters (supports readonly)
-[*] 14)  Classroom API - Student Guardians (supports readonly)
-[*] 15)  Cloud Identity Groups API (supports readonly)
-[*] 16)  Cloud Storage (Vault Export - read only)
-[*] 17)  Contact Delegation API (supports readonly)
-[*] 18)  Contacts API - Domain Shared and Users and GAL
-[*] 19)  Data Transfer API (supports readonly)
-[*] 20)  Directory API - Chrome OS Devices (supports readonly)
-[*] 21)  Directory API - Customers (supports readonly)
-[*] 22)  Directory API - Domains (supports readonly)
-[*] 23)  Directory API - Groups (supports readonly)
-[*] 24)  Directory API - Mobile Devices Directory (supports readonly and action)
-[*] 25)  Directory API - Organizational Units (supports readonly)
-[*] 26)  Directory API - Resource Calendars (supports readonly)
-[*] 27)  Directory API - Roles (supports readonly)
-[*] 28)  Directory API - User Schemas (supports readonly)
-[*] 29)  Directory API - User Security
-[*] 30)  Directory API - Users (supports readonly)
-[*] 31)  Groups Migration API
-[*] 32)  Groups Settings API
-[*] 33)  License Manager API
-[*] 34)  People API (supports readonly)
-[*] 35)  People Directory API - read only
-[ ] 36)  Pub / Sub API
-[*] 37)  Reports API - Audit Reports
-[*] 38)  Reports API - Usage Reports
-[ ] 39)  Reseller API
-[*] 40)  Site Verification API
-[*] 41)  Sites API
-[*] 42)  Vault API (supports readonly)
+[*]  2)  Chrome Management API - Telemetry read only
+[*]  3)  Chrome Management API - read only
+[*]  4)  Chrome Policy API (supports readonly)
+[*]  5)  Chrome Printer Management API (supports readonly)
+[*]  6)  Chrome Version History API
+[*]  7)  Classroom API - Course Announcements (supports readonly)
+[*]  8)  Classroom API - Course Topics (supports readonly)
+[*]  9)  Classroom API - Course Work/Materials (supports readonly)
+[*] 10)  Classroom API - Course Work/Submissions (supports readonly)
+[*] 11)  Classroom API - Courses (supports readonly)
+[*] 12)  Classroom API - Profile Emails
+[*] 13)  Classroom API - Profile Photos
+[*] 14)  Classroom API - Rosters (supports readonly)
+[*] 15)  Classroom API - Student Guardians (supports readonly)
+[*] 16)  Cloud Identity Groups API (supports readonly)
+[*] 17)  Cloud Storage (Vault Export - read only)
+[*] 18)  Contact Delegation API (supports readonly)
+[*] 19)  Contacts API - Domain Shared and Users and GAL
+[*] 20)  Data Transfer API (supports readonly)
+[*] 21)  Directory API - Chrome OS Devices (supports readonly)
+[*] 22)  Directory API - Customers (supports readonly)
+[*] 23)  Directory API - Domains (supports readonly)
+[*] 24)  Directory API - Groups (supports readonly)
+[*] 25)  Directory API - Mobile Devices Directory (supports readonly and action)
+[*] 26)  Directory API - Organizational Units (supports readonly)
+[*] 27)  Directory API - Resource Calendars (supports readonly)
+[*] 28)  Directory API - Roles (supports readonly)
+[*] 29)  Directory API - User Schemas (supports readonly)
+[*] 30)  Directory API - User Security
+[*] 31)  Directory API - Users (supports readonly)
+[*] 32)  Email Audit API
+[*] 33)  Groups Migration API
+[*] 34)  Groups Settings API
+[*] 35)  License Manager API
+[*] 36)  People API (supports readonly)
+[*] 37)  People Directory API - read only
+[ ] 38)  Pub / Sub API
+[*] 39)  Reports API - Audit Reports
+[*] 40)  Reports API - Usage Reports
+[ ] 41)  Reseller API
+[*] 42)  Site Verification API
+[*] 43)  Sites API
+[*] 44)  Vault API (supports readonly)
 
      s)  Select all scopes
      u)  Unselect all scopes
