@@ -1,6 +1,7 @@
 # Users - Drive Files Copy/Move
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
+- [Python Regular Expressions](Python-Regular-Expressions) Sub function
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Copy files and folders](#copy-files-and-folders)
@@ -56,6 +57,8 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 ## Copy files and folders
 ```
 gam <UserTypeEntity> copy drivefile <DriveFileEntity>
+        [newfilename <DriveFileName>] (replacefilename <RegularExpression> <String>)*
+        [stripnameprefix <String>]
         [newfilename <DriveFileName>] [stripnameprefix <String>]
         [excludetrashed] [returnidonly|returnlinkonly]
         [summary [<Boolean>]] [showpermissionmessages [<Boolean>]]
@@ -115,6 +118,14 @@ The `depth <Number>` argument controls which files or folders within the top fol
 * `newfilename <DriveFileName>` - The copied file/folder will be named `<DriveFileName>`
   * If `stripnameprefix <String>` is specified, `<String>` will be stripped from the front of `<DriveFileName>`
 * If you don't specify a new name, the copy will be named "Copy of `<ExistingName>`" if you're copying the file/folder into the source folder, otherwise the file/folder will retain its current name.
+
+### Update file/folder names when copying a folder structure
+Wnen copying a folder structure, use `replacefilename <RegularExpression> <String>` to update file/folder names within the structure; this might
+be used when copying a template folder structure and the file/folder names are updated to reflect some characteristic of the target.
+You can use multiple `replacefilename <RegularExpression> <String>` options for complex name mapping.
+* `copy drivefile name "Top Folder" parentid root recursive newfilename "NewCustomer Folder" replacefilename Template NewCustomer` - "Top Folder" is copied as "NewCustomer Folder"
+and "Template" is replaced by "NewCustomer" in all copied sub files and folders
+* `copy drivefile name "Template Folder" parentid root recursive replacefilename Template NewCustomer` - "Template" is replaced by "NewCustomer" in the copied top folder and in all copied sub files and folders
 
 ### Specify the target(parent) folder
 * `parentid <DriveFolderID>` - The target folder is identified by `<DriveFolderID>` which must be writable by `<UserTypeEntity>`.

@@ -37,6 +37,7 @@ When substituting, Gam uses the sub function which looks for a match anywhere in
 ```
 * `keypattern <RegularExpression> keyvalue <String>`
 * `updateprimaryemail <RegularExpression> <EmailReplacement>`
+* `replacefilename <RegularExpression> <String>`
 * `search <RegularExpression> replace <LabelReplacement>`
 ```
 
