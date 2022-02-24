@@ -327,7 +327,7 @@ For more complex renaming, use `replacefilename <RegularExpression> <String>`:
 * `update drivefile drivefilename "GoogleFile.csv" replacefilename "Google" "Boggle"` - Google Drive file "GoogleFile.csv" is renamed "BoggleFile.csv"
 * `update drivefile drivefilename "GoogleFile.csv" replacefilename "^(.+)$" "New\1"` - Google Drive file "GoogleFile.csv" is renamed "NewGoogleFile.csv"
 
-If 'retainname' is not specified and `stripnameprefix <String>` is specified, `<String>` will be stripped from the front of the Google Drive file name if present.
+If `retainname` is not specified and `stripnameprefix <String>` is specified, `<String>` will be stripped from the front of the Google Drive file name if present.
 
 You can update a specific sheet within a Google spreadsheet or add a new sheet to the spreadsheet
 * `gsheet|csvsheet <String>` - Specify a sheet by name in a Google Sheets file to be updated
