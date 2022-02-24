@@ -4,6 +4,8 @@
 - [Definitions](#definitions)
 - [Manage IMAP/POP](#manage-imappop)
 - [Display IMAP/POP](#display-imappop)
+- [Report IMAP/POP Gmail access](#report-imappop-gmail-access)
+- [Report all Gmail access](#report-all-gmail-access)
 - [Manage Language](#manage-language)
 - [Display Language](#display-language)
 
@@ -38,6 +40,16 @@ gam <UserTypeEntity> show imap|imap4
 
 gam <UserTypeEntity> print pop|pop3 [todrive <ToDriveAttribute>*]
 gam <UserTypeEntity> show pop|pop3
+```
+
+## Report IMAP/POP Gmail access
+```
+gam redirect csv ./ImapPopUsage.csv report user parameters gmail:timestamp_last_imap,gmail:timestamp_last_pop
+```
+
+## Report all Gmail access
+```
+gam redirect csv ./GmailUsage.csv report user parameters gmail:timestamp_last_access,gmail:timestamp_last_imap,gmail:timestamp_last_interaction,gmail:timestamp_last_pop,gmail:timestamp_last_webmail
 ```
 
 ## Manage Language
