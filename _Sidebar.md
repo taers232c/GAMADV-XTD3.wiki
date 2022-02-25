@@ -109,7 +109,7 @@ Service Account Access
 * [Users - Calendars - Events](Users-Calendars-Events)
 * [Users - Classroom - Profile](Users-Classroom-Profile)
 * [Users - Deprovision](Users-Deprovision)
-* [Users - Contacts](Users-Contacts)
+* [Users - Contacts](Users-People-Contacts-Profiles)
 * [Users - Contacts - Delegates](Users-Contacts-Delegates)
 * [Users - Data Studio](Users-DataStudio)
 * [Users - Drive - File Selection](Drive-File-Selection)

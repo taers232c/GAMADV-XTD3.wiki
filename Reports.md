@@ -191,7 +191,7 @@ If only partial report data is available for the specified date and applications
 * `fulldatarequired all` - Back up to an earlier date to get complete data until all applications have full report data
 * `fulldatarequired <UserServiceNameList>` - Back up to an earlier date to get complete data until all applications in `<UserServiceNameList>` have full report data
 
-By default, all parameters for all services are displayed, you select to display fewer parameters.
+By default, all parameters for all services are displayed, you can select to display fewer parameters.
 * `fields|parameters <String>` - A list of service parameters separated by commas
 * `services <CustomerServiceNameList>` - All parameters for a list of services
 * `noauthorizedapps` - Do not display the `authorized_apps` parameter for the `accounts` service
@@ -263,6 +263,7 @@ User reports are generally available up to four days before the current date.
 
 gam report users|user [todrive <ToDriveAttributes>*]
         [(user all|<UserItem>)|(orgunit|org|ou <OrgUnitPath> [showorgunit])|(select <UserTypeEntity>)]
+        [allverifyuser <UserItem>]
         [(date <Date>)|(range <Date> <Date>)|
          yesterday|thismonth|(previousmonths <Integer>)]
         [nodatechange|(fulldatarequired all|<UserServiceNameList>)]

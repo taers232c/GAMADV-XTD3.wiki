@@ -9,7 +9,7 @@
 - [Update User Contacts](#update-user-contacts)
 - [Delete User Contacts](#delete-user-contacts)
 - [Clear Old Email Addresses From Contacts](#clear-old-email-addresses-from-contacts)
-- [Delete Duplicate Email Addresses From Contacts](#delete-duplicate-email-addresses-from-contacts)
+- [Delete Duplicate Email Addresses Within Contacts](#delete-duplicate-email-addresses-within-contacts)
 - [Display User Contacts](#display-user-contacts)
 - [Manage User Contact Photos](#manage-user-contact-photos)
 - [Copy User Other Contacts to My Contacts](#copy-user-other-contacts-to-my-contacts)
@@ -68,6 +68,10 @@ gam user user@domain.com check serviceaccount
 <PeopleUserContactSelection> ::=
         [query <QueryContact>]
         [selectcontactgroup <PeopleContactGroupItem>]
+        [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
+<PeoplePrintShowUserContactSelection> ::=
+        [query <QueryContact>]
+        [(selectcontactgroup <PeopleContactGroupItem>)|selectothercontacts]
         [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
 
 <PeopleContactAttribute> ::=
@@ -295,11 +299,11 @@ gam user user@domain.com show contacts emailmatchpattern ".*@olddomain.com" fiel
 gam user user@domain.com clear contacts emailmatchpattern ".*@olddomain.com"
 ```
 
-## Delete Duplicate Email Addresses From Contacts
+## Delete Duplicate Email Addresses Within Contacts
 If the same email address appears multiple times within a contact, all but the first will be deleted.
 ```
 gam <UserTypeEntity> dedup contacts
-        <PeopleResourceNameEntity>|<PeopleUserContactSelection>
+        [<PeopleResourceNameEntity>|<PeopleUserContactSelection>]
         [matchType [<Boolean>]]
 ```
 If neither `<PeopleResourceNameEntity>` or `<PeopleUserContactSelection>` is specified, all contacts are checked for duplicates.
@@ -311,8 +315,7 @@ will be deleted. If `matchtype` is true, only duplicate email addresses with the
 ### Display as an indented list of keys and values.
 ```
 gam <UserTypeEntity> info contacts
-        
-gam<PeopleResourceNameEntity>
+        <PeopleResourceNameEntity>
         [allfields|(fields <PeopleFieldNameList>)] [showgroups] [showmetadata]
         [formatjson]
 ```
