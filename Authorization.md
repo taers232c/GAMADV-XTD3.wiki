@@ -1,5 +1,6 @@
 # Authorization
 - [Introduction](#introduction)
+- [Headless computers and Cloud Shells](#headless-computers-and-cloud-shells)
 - [Version 5 Update](#version-5-update)
 - [API documentation](#api-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
@@ -71,6 +72,12 @@ Verify that Classroom API is enabled.
 * Expand "Data access"
 * Check "Users can authorize apps to access their Google Classroom data."
 * Click "SAVE"
+
+## Headless computers and Cloud Shells
+With many thanks to Jay, `gam oauth create` now uses a new client access authentication flow
+as required by Google for headless computers/cloud shells; this is required as of February 28, 2022.
+* See: https://developers.googleblog.com/2022/02/making-oauth-flows-safer.html
+  * OAuth out-of-band (oob) flow will be deprecated
 
 ## Version 5 Update
 GAM version `5.00.00` replaced the deprecated `oauth2client` library with the `google-auth` library.
@@ -290,10 +297,12 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 
 ## Manage Client credentials
 
+As of Febr=uary 28, 2022
+
 ## Create Client credentials
 ```
-gam oauth|oauth2 create|request [<EmailAddress>]
-gam oauth|oauth2 create|request [admin <EmailAddress>] [scopes <APIScopeURLList>]
+gam oauth|oauth2 create|request [oldflow] [<EmailAddress>]
+gam oauth|oauth2 create|request [oldflow] [admin <EmailAddress>] [scopes <APIScopeURLList>]
 ```
 * `<EmailAddress>` - A Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
 * `scopes <APIScopeURLList>` - A set of specific scopes rather than the; if omitted, you will be prompted to select your desired scopes.
@@ -307,18 +316,18 @@ If you get the following error message, re-run the command as shown below with `
 ERROR: The authentication flow failed (invalid verification code entered?): [Errno 48] Address already in use
 ```
 
-If the computer on which you are running GAM does not have access to a browser or if you are on a PC and
+If the computer on which you are running GAM is headless, is a cloud shell, does not have access to a browser or if you are on a PC and
 your default browser is Internet Explorer or Edge, add `config no_browser` to the command.
 ```
 gam config no_browser true oauth create [<EmailAddress>]
 gam config no_browser true oauth create [admin <EmailAddress>] [scopes <APIScopeURLList>]
 ```
 You will be given instructions on how to get the authorization on another computer and apply it locally.
-Or, if you're on a PC and have Firefox or Chrome, you can perform the steps locally.
 
 ## Update Client credentials
 ```
-gam oauth update [[admin] <EmailAddress>]
+gam oauth update [oldflow] [<EmailAddress>]
+gam oauth update [oldflow] [admin <EmailAddress>]
 ```
 * `<EmailAddress>` - A Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
 
@@ -332,8 +341,8 @@ gam select aaa oauth update
 gam select bbb oauth update
 ...
 ```
-If the computer on which you are running GAM does not have access to a browser or if you are on a PC and
-your default browser is Internet Explorer or Edge, issue this command:
+If the computer on which you are running GAM is headless, is a cloud shell, does not have access to a browser or if you are on a PC and
+your default browser is Internet Explorer or Edge, add `config no_browser` to the command.
 ```
 gam select aaa config no_browser true oauth update [<EmailAddress>]
 gam select bbb config no_browser true oauth update [<EmailAddress>]
