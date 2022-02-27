@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.16.01
+
+Updated `gam oauth create` to allow retries when `no_browser` is true and the user
+enters an invalid authentication code.
+
 ### 6.16.00
 
 With many thanks to Jay, updated `gam oauth create` to use a new client access authentication flow
