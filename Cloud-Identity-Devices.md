@@ -122,16 +122,24 @@ If `<DeviceEntity>` uses a query, the `doit` option must be used to enable execu
 Wiping a device performs a factory reset, all device data is removed.
 ```
 gam cancelwipe device <DeviceEntity> [doit]
-gam wipe device <DeviceEntity> [doit]
+gam wipe device <DeviceEntity> [removeresetlock] [doit]
 ```
 If `<DeviceEntity>` uses a query, the `doit` option must be used to enable execution.
+
+Specifying `removeresetlock` will remove the account lock on the Android or iOS device.
+This lock is enabled by default and requires the existing device user to log in after the wipe in order to unlock the device.
+* See: https://support.google.com/android/answer/9459346
 
 ## Perform device actions
 This is an alternative form of the above commands
 ```
-gam update device <DeviceEntity> action <DeviceAction> [doit]
+gam update device <DeviceEntity> action <DeviceAction> [removeresetlock] [doit]
 ```
 If `<DeviceEntity>` uses a query, the `doit` option must be used to enable execution.
+
+Specifying `removeresetlock` when `<DeviceAction>` is `wipe` will remove the account lock on the Android or iOS device.
+This lock is enabled by default and requires the existing device user to log in after the wipe in order to unlock the device.
+* See: https://support.google.com/android/answer/9459346
 
 ## Synchronize devices
 This command generates a list of your current company devices, either a complete list

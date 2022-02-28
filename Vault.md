@@ -22,6 +22,7 @@
 * https://developers.google.com/vault/reference/rest/
 * https://developers.google.com/vault/reference/rest/v1/matters.holds#CorpusQuery
 * https://support.google.com/vault/answer/6099459#metadata
+* https://support.google.com/vault/answer/4388708#new_gmail_export&zippy=%2Cfebruary-new-gmail-export-system-available
 
 ## Query documentation
 * https://support.google.com/vault/answer/2474474
@@ -176,7 +177,8 @@ gam create vaultexport|export matter <MatterItem> [name <String>] corpus drive|m
         (shareddrives|teamdrives <SharedDriveIDList>) | (rooms <RoomList>)
         [scope <all_data|held_data|unprocessed_data>]
         [terms <String>] [start|starttime <Date>|<Time>] [end|endtime <Date>|<Time>] [timezone <TimeZone>]
-        [excludedrafts <Boolean>] [format mbox|pst] [showconfidentialmodecontent <Boolean>]
+        [excludedrafts <Boolean>] [format mbox|pst]
+        [showconfidentialmodecontent <Boolean>] [usenewexport <Boolean>]
         [includerooms <Boolean>]
         [covereddata calllogs|textmessages|voicemails]
         [includeshareddrives <Boolean>] [driveversiondate <Date>|<Time>] [includeaccessinfo <Boolean>]
@@ -235,6 +237,12 @@ For `corpus mail`, you can specify whether to exclude draft messages:
 For `corpus mail`, you can specify whether to export confidential mode content:
 * `showconfidentialmodecontent false` - Do not export confidential mode content
 * `showconfidentialmodecontent true` - Export confidential mode content
+
+For `corpus mail`, you can specify whether to use the new export system:
+* `usenewexport false` - Do not use the new export system
+* `usenewexport true` - Use the new export system
+
+See: https://support.google.com/vault/answer/4388708#new_gmail_export&zippy=%2Cfebruary-new-gmail-export-system-available
 
 For `corpus mail`, `corpus groups` and `corpus hangouts_chat`, you can specfiy the format of the exported data:
 * `format mbox` - Export in MBOX format, this is the default
