@@ -15,6 +15,8 @@ specific situation; e.g., /home/administrator.
 This example assumes that GAMADV-XTD3 has been installed in /Users/admin/bin/gamadv-xtd3.
 If you've installed GAMADV-XTD3 in another directory, substitute that value in the directions.
 
+### Set a configuration directory
+
 The default GAM configuration directory is /Users/admin/.gam; for more flexibility you
 probably want to select a non-hidden location. This example assumes that the GAM
 configuration directory will be /Users/admin/GAMConfig; If you've chosen another directory,
@@ -24,14 +26,24 @@ Add the following line:
 ```
 export GAMCFGDIR="/Users/admin/GAMConfig"
 ```
-to one of these files if you're running bash or an equivalent file if you're running some other shell:
+to one of these files based on your shell:
 ```
 ~/.bash_profile
 ~/.bashrc
+~/.zshrc
+~/.profile
 ```
+
+Issue the following command replacing `<Filename>` with the name of the file you edited:
+```
+source <Filename>
+```
+
 * Make the /Users/admin/GAMConfig directory before proceeding.
 
-You should extablish a GAM working directory; you will store your GAM related
+### Set a working directory
+
+You should establish a GAM working directory; you will store your GAM related
 data in this folder and execute GAM commands from this folder. You should not use
 /Users/admin/bin/gamadv-xtd3 or /Users/admin/GAMConfig for this purpose.
 This example assumes that the GAM working directory will be /Users/admin/GAMWork; If you've chosen
@@ -45,11 +57,18 @@ Add the following line:
 ```
 alias gam="/Users/admin/bin/gamadv-xtd3/gam"
 ```
-to one of these files if you're running bash or an equivalent file if you're running some other shell:
+to one of these files based on your shell:
 ```
 ~/.bash_aliases
 ~/.bash_profile
 ~/.bashrc
+~/.zshrc
+~/.profile
+```
+
+Issue the following command replacing `<Filename>` with the name of the file you edited:
+```
+source <Filename>
 ```
 
 If you already have a gam alias for standard GAM and want to run it and GAMADV-XTD3, give your new alias a different name:
@@ -72,7 +91,7 @@ admin@server:/Users/admin/bin/gamadv-xtd3$
 ```
 ### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
 ```
-admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam config verify
+admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam config drive_dir /Users/admin/GAMWork verify
 Created: /Users/admin/GAMConfig
 Created: /Users/admin/GAMConfig/gamcache
 Copied: /Users/admin/bin/gam/oauth2service.json, To: /Users/admin/GAMConfig/oauth2service.json
@@ -174,7 +193,7 @@ admin@server:/Users/admin/bin/gamadv-xtd3$
 ```
 ### Verify initialization, this was a successful installation.
 ```
-admin@server:/Users/admin/bin/gamadv-xtd3$ ls -l ~/.gam
+admin@server:/Users/admin/bin/gamadv-xtd3$ ls -l $GAMCFGDIR
 total 48
 -rw-r-----+ 1 admin  staff   553 Mar  3 09:23 client_secrets.json
 -rw-r-----+ 1 admin  staff  1069 Mar  3 09:23 gam.cfg
@@ -187,17 +206,17 @@ admin@server:/Users/admin/bin/gamadv-xtd3$
 ```
 If the verification looks like this, then you'll have to copy client_secrets.json and oauth2service.json manually.
 ```
-admin@server:/Users/admin/bin/gamadv-xtd3$ ls -l ~/.gam
+admin@server:/Users/admin/bin/gamadv-xtd3$ ls -l $GAMCFGDIR
 total 40
 -rw-r-----+  1 admin  admin  1427 Nov  1 11:38 gam.cfg
 drwxr-x---+ 16 admin  admin   544 Nov  2 07:25 gamcache
 -rw-r--r--+  1 admin  admin    10 Nov  2 15:31 lastupdatecheck.txt
 -rw-rw-rw-+  1 admin  admin     0 Sep 19 17:28 oauth2.txt.lock
 
-admin@server:/Users/admin/bin/gamadv-xtd3$ cp -p $OLDGAMPATH/client_secrets.json ~/.gam/
-admin@server:/Users/admin/bin/gamadv-xtd3$ cp -p $OLDGAMPATH/oauth2service.json ~/.gam/
-admin@server:/Users/admin/bin/gamadv-xtd3$ cp -p $OLDGAMPATH/oauth2.txt ~/.gam/
-admin@server:/Users/admin/bin/gamadv-xtd3$ ls -l ~/.gam
+admin@server:/Users/admin/bin/gamadv-xtd3$ cp -p $OLDGAMPATH/client_secrets.json $GAMCFGDIR/
+admin@server:/Users/admin/bin/gamadv-xtd3$ cp -p $OLDGAMPATH/oauth2service.json $GAMCFGDIR/
+admin@server:/Users/admin/bin/gamadv-xtd3$ cp -p $OLDGAMPATH/oauth2.txt $GAMCFGDIR/
+admin@server:/Users/admin/bin/gamadv-xtd3$ ls -l $GAMCFGDIR
 total 40
 -rw-r-----+ 1 admin  staff   553 Mar  3 09:23 client_secrets.json
 -rw-r-----+ 1 admin  staff  1069 Mar  3 09:23 gam.cfg
@@ -207,12 +226,7 @@ drwxr-x---+ 2 admin  staff    68 Mar  3 09:23 gamcache
 -rw-rw-rw-+ 1 admin  staff     0 Mar  3 09:23 oauth2.txt.lock
 -rw-r-----+ 1 admin  staff  2377 Mar  3 09:23 oauth2service.json
 ```
-### Do you have a browser?
-If your computer doesn't support a browser, Google Cloud Shell for instance, execute this command:
-```
-admin@server:/Users/admin/bin/gamadv-xtd3$ gam config no_browser true save
-```
-### Update your project to include the additional APIs that GAMADV-XTD3 uses.
+### Update your project with local browser to include the additional APIs that GAMADV-XTD3 uses.
 ```
 admin@server:/Users/admin/bin/gamadv-xtd3$ gam update project
 
@@ -246,18 +260,47 @@ Enable 3 APIs
 
 admin@server:/Users/admin/bin/gamadv-xtd3$
 ```
-### Enable GAMADV-XTD3 client access.
+### Update your project without local browser (Google Cloud Shell for instance) to include the additional APIs that GAMADV-XTD3 uses
+```
+admin@server:/Users/admin/bin/gamadv-xtd3$ gam config no_browser true save
+admin@server:/Users/admin/bin/gamadv-xtd3$ gam update project
+
+Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) admin@domain.com
+
+Go to the following link in a browser on other computer:
+
+    https://accounts.google.com/o/oauth2/v2/auth?redirect_uri=http%3A%2F%2Flocalhost%3A8080%2F&response_type=code&client_id=...
+
+Enter verification code: abc...xyz
+
+Authentication successful.
+API: admin.googleapis.com, already enabled...
+API: appsactivity.googleapis.com, already enabled...
+API: calendar-json.googleapis.com, already enabled...
+API: classroom.googleapis.com, already enabled...
+API: contacts.googleapis.com, already enabled...
+API: drive.googleapis.com, already enabled...
+API: gmail.googleapis.com, already enabled...
+API: groupssettings.googleapis.com, already enabled...
+API: licensing.googleapis.com, already enabled...
+API: plus.googleapis.com, already enabled...
+API: reseller.googleapis.com, already enabled...
+API: siteverification.googleapis.com, already enabled...
+API: vault.googleapis.com, already enabled...
+Enable 3 APIs
+  API: audit.googleapis.com, Enabled (1/3)
+  API: groupsmigration.googleapis.com, Enabled (2/3)
+  API: sheets.googleapis.com, Enabled (3/3)
+
+admin@server:/Users/admin/bin/gamadv-xtd3$
+```
+### Enable GAMADV-XTD3 client access with local browser
 
 Create oauth2.txt; it must be deleted and recreated because it is in a different format than in basic Gam.
 
 You select a list of scopes, GAM uses a browser to get final authorization from Google for these scopes and
 writes the credentials into the file oauth2.txt.
 
-If the computer on which you are running GAM does not have access to a browser, issue this command:
-```
-gam config no_browser true oauth create
-```
-You will be given instructions on how to get the authorization on another computer and apply it locally.
 ```
 admin@server:/Users/admin/bin/gamadv-xtd3$ rm -f /Users/admin/GAMConfig/oauth2.txt
 admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam version
@@ -326,16 +369,102 @@ Append an 'r' to grant read-only access or an 'a' to grant action-only access.
      c)  Continue to authorization
 Please enter 0-42[a|r] or s|u|e|c: 
 
-Enter your Google Workspace admin email address?admin@domain.com
+Enter your Google Workspace admin email address? admin@domain.com
 
 Your browser has been opened to visit:
 
     https://accounts.google.com/o/oauth2/v2/auth?response_type=code&client_id=CLIENTID&redirect_uri=http%3A%2F%2Flocalhost%3A8080%2F&scope=email+profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.chromebrowsers+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.announcements+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.topics+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.coursework.students+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.courses+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.profile.emails+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.profile.photos+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.rosters+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.guardianlinks.students+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-identity.groups+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fdevstorage.read_only+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.contact.delegation+https%3A%2F%2Fwww.google.com%2Fm8%2Ffeeds+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.datatransfer+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.chromeos+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.customer+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.domain+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.group+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.mobile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.orgunit+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.resource.calendar+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.rolemanagement+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.userschema+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.user.security+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.user+https%3A%2F%2Fapps-apis.google.com%2Fa%2Ffeeds%2Fcompliance%2Faudit%2F+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.groups.migration+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.groups.settings+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.licensing+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcontacts+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.reports.audit.readonly+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.reports.usage.readonly+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fsiteverification+https%3A%2F%2Fsites.google.com%2Ffeeds+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fediscovery&state=nk4zWscZC80pwuwjZSz1bTWGWSLFLm&access_type=offline&login_hint=admin%40domain.com&code_challenge=t3khzEWz9bmHrk0RaU6GiQo9uS9HIehC10ZxQt_5U7E&code_challenge_method=S256
 
-If your browser is on a different machine then press CTRL+C,
-set no_browser = true in gam.cfg and re-run this command.
+The authentication flow has completed.
+Client OAuth2 File: /Users/admin/GAMConfig/oauth2.txt, Created
 
-Authentication successful.
+admin@server:/Users/admin/bin/gamadv-xtd3$
+```
+### Enable GAMADV-XTD3 client access without local browser (Google Cloud Shell for instance)
+
+Create oauth2.txt; it must be deleted and recreated because it is in a different format than in basic Gam.
+
+You select a list of scopes, GAM uses a browser on another computer to get final authorization from Google for these scopes and
+writes the credentials into the file oauth2.txt.
+
+```
+admin@server:/Users/admin/bin/gamadv-xtd3$ rm -f /Users/admin/GAMConfig/oauth2.txt
+admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam version
+WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/GAMConfig/oauth2.txt, Not Found
+GAMADV-XTD3 6.16.02 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+Ross Scroggs <ross.scroggs@gmail.com>
+Python 3.10.2 64-bit final
+MacOS High Sierra 10.13.6 x86_64
+Path: /Users/admin/bin/gamadv-xtd3
+Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, customer_id: my_customer, domain.com
+
+admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam config bo_browser true save
+admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam oauth create
+
+Select the authorized scopes by entering a number.
+Append an 'r' to grant read-only access or an 'a' to grant action-only access.
+
+[*]  0)  Calendar API (supports readonly)
+[*]  1)  Chrome Browser Cloud Management API (supports readonly)
+[*]  2)  Chrome Management API - Telemetry read only
+[*]  3)  Chrome Management API - read only
+[*]  4)  Chrome Policy API (supports readonly)
+[*]  5)  Chrome Printer Management API (supports readonly)
+[*]  6)  Chrome Version History API
+[*]  7)  Classroom API - Course Announcements (supports readonly)
+[*]  8)  Classroom API - Course Topics (supports readonly)
+[*]  9)  Classroom API - Course Work/Materials (supports readonly)
+[*] 10)  Classroom API - Course Work/Submissions (supports readonly)
+[*] 11)  Classroom API - Courses (supports readonly)
+[*] 12)  Classroom API - Profile Emails
+[*] 13)  Classroom API - Profile Photos
+[*] 14)  Classroom API - Rosters (supports readonly)
+[*] 15)  Classroom API - Student Guardians (supports readonly)
+[*] 16)  Cloud Identity Groups API (supports readonly)
+[*] 17)  Cloud Storage (Vault Export - read only)
+[*] 18)  Contact Delegation API (supports readonly)
+[*] 19)  Contacts API - Domain Shared and Users and GAL
+[*] 20)  Data Transfer API (supports readonly)
+[*] 21)  Directory API - Chrome OS Devices (supports readonly)
+[*] 22)  Directory API - Customers (supports readonly)
+[*] 23)  Directory API - Domains (supports readonly)
+[*] 24)  Directory API - Groups (supports readonly)
+[*] 25)  Directory API - Mobile Devices Directory (supports readonly and action)
+[*] 26)  Directory API - Organizational Units (supports readonly)
+[*] 27)  Directory API - Resource Calendars (supports readonly)
+[*] 28)  Directory API - Roles (supports readonly)
+[*] 29)  Directory API - User Schemas (supports readonly)
+[*] 30)  Directory API - User Security
+[*] 31)  Directory API - Users (supports readonly)
+[*] 32)  Email Audit API
+[*] 33)  Groups Migration API
+[*] 34)  Groups Settings API
+[*] 35)  License Manager API
+[*] 36)  People API (supports readonly)
+[*] 37)  People Directory API - read only
+[ ] 38)  Pub / Sub API
+[*] 39)  Reports API - Audit Reports
+[*] 40)  Reports API - Usage Reports
+[ ] 41)  Reseller API
+[*] 42)  Site Verification API
+[*] 43)  Sites API
+[*] 44)  Vault API (supports readonly)
+
+     s)  Select all scopes
+     u)  Unselect all scopes
+     e)  Exit without changes
+     c)  Continue to authorization
+Please enter 0-42[a|r] or s|u|e|c: 
+
+Enter your Google Workspace admin email address? admin@domain.com
+
+Go to the following link in a browser on other computer:
+
+    https://accounts.google.com/o/oauth2/v2/auth?response_type=code&client_id=CLIENTID&redirect_uri=http%3A%2F%2Flocalhost%3A8080%2F&scope=email+profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.chromebrowsers+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.announcements+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.topics+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.coursework.students+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.courses+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.profile.emails+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.profile.photos+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.rosters+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.guardianlinks.students+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-identity.groups+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fdevstorage.read_only+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.contact.delegation+https%3A%2F%2Fwww.google.com%2Fm8%2Ffeeds+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.datatransfer+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.chromeos+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.customer+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.domain+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.group+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.mobile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.orgunit+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.resource.calendar+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.rolemanagement+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.userschema+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.user.security+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.user+https%3A%2F%2Fapps-apis.google.com%2Fa%2Ffeeds%2Fcompliance%2Faudit%2F+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.groups.migration+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.groups.settings+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.licensing+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcontacts+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.reports.audit.readonly+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.reports.usage.readonly+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fsiteverification+https%3A%2F%2Fsites.google.com%2Ffeeds+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fediscovery&state=nk4zWscZC80pwuwjZSz1bTWGWSLFLm&access_type=offline&login_hint=admin%40domain.com&code_challenge=t3khzEWz9bmHrk0RaU6GiQo9uS9HIehC10ZxQt_5U7E&code_challenge_method=S256
+
+Enter data up to &scope from "Unable to connect" URL on other computer: http://127.0.0.1:8080/?state=bqJg3U1zAxwQuLRKlzN8i5nwD0RH18&code=4/0AX4XfWh_nvYxtb2L1JtG7rbrepw7kOVdABiOFqqm_6zS29UVtBoTc8Y9l5DZCCCilpq5Nw
+
+The authentication flow has completed.
 Client OAuth2 File: /Users/admin/GAMConfig/oauth2.txt, Created
 
 admin@server:/Users/admin/bin/gamadv-xtd3$
@@ -770,13 +899,7 @@ C:\GAMADV-XTD3>dir %GAMCFGDIR%
                5 File(s)          4,065 bytes
                3 Dir(s)  110,532,538,368 bytes free
 ```
-### Do you have a compatible browser?
-If the computer on which you are running GAM does not have access to a browser or
-your default browser is Internet Explorer or Edge, issue this command:
-```
-C:\GAMADV-X>gam config no_browser true save
-```
-### Update your project to include the additional APIs that GAMADV-XTD3 uses.
+### Update your project with local browser to include the additional APIs that GAMADV-XTD3 uses.
 ```
 C:\GAMADV-XTD3>gam update project
 
@@ -785,9 +908,6 @@ Enter your Google Workspace admin or GCP project manager email address authorize
 Your browser has been opened to visit:
 
     https://accounts.google.com/o/oauth2/v2/auth?redirect_uri=http%3A%2F%2Flocalhost%3A8080%2F&response_type=code&client_id=...
-
-If your browser is on a different machine then press CTRL+C,
-set no_browser = true in gam.cfg and re-run this command.
 
 Authentication successful.
 API: admin.googleapis.com, already enabled...
@@ -810,26 +930,46 @@ Enable 3 APIs
 
 C:\GAMADV-XTD3>
 ```
-### Enable GAMADV-XTD3 client access.
+### Update your project without local browser (headless server for instance) to include the additional APIs that GAMADV-XTD3 uses
+```
+C:\GAMADV-XTD3>gam config no_browser true save
+C:\GAMADV-XTD3>gam update project
+
+Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) admin@domain.com
+
+Go to the following link in a browser on other computer:
+
+    https://accounts.google.com/o/oauth2/v2/auth?redirect_uri=http%3A%2F%2Flocalhost%3A8080%2F&response_type=code&client_id=...
+
+Enter verification code: abc...xyz
+
+Authentication successful.
+API: admin.googleapis.com, already enabled...
+API: appsactivity.googleapis.com, already enabled...
+API: calendar-json.googleapis.com, already enabled...
+API: classroom.googleapis.com, already enabled...
+API: contacts.googleapis.com, already enabled...
+API: drive.googleapis.com, already enabled...
+API: gmail.googleapis.com, already enabled...
+API: groupssettings.googleapis.com, already enabled...
+API: licensing.googleapis.com, already enabled...
+API: plus.googleapis.com, already enabled...
+API: reseller.googleapis.com, already enabled...
+API: siteverification.googleapis.com, already enabled...
+API: vault.googleapis.com, already enabled...
+Enable 3 APIs
+  API: audit.googleapis.com, Enabled (1/3)
+  API: groupsmigration.googleapis.com, Enabled (2/3)
+  API: sheets.googleapis.com, Enabled (3/3)
+
+C:\GAMADV-XTD3>
+```
+### Enable GAMADV-XTD3 client access. with local browser
 
 Create oauth2.txt; it must be deleted and recreated because it is in a different format than in basic Gam.
 
-Typically, you will now run this command:
-```
-gam oauth create
-```
-
-If the PC on which you are running GAM does not have access to a browser or if
-your default browser is Internet Explorer or Edge, issue this command:
-```
-gam config no_browser true oauth create
-```
-You will be given instructions on how to get the authorization; this involves a long URL that must be copied/pasted.
-Older versions of Command Prompt and PowerShell (Windows 7/8, Server 2008) can't properly copy/paste multi line strings;
-GAM writes the long URL into the file `gamoauthurl.txt` in the folder with the GAM executable.
-You can open the file with Notepad/Wordpad, do a control-A to select the text, control-C to copy the text,
-start a browser and paste the URL (control-V) into the address bar. Authenticate and copy the Verification code
-back to your Command Prompt/PowerShell window.
+You select a list of scopes, GAM uses a browser to get final authorization from Google for these scopes and
+writes the credentials into the file oauth2.txt.
 ```
 C:\GAMADV-XTD3>del C:\GAMConfig\oauth2.txt
 C:\GAMADV-XTD3>gam version
@@ -904,10 +1044,95 @@ Your browser has been opened to visit:
 
     https://accounts.google.com/o/oauth2/v2/auth?response_type=code&client_id=CLIENTID&redirect_uri=http%3A%2F%2Flocalhost%3A8080%2F&scope=email+profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.chromebrowsers+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.announcements+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.topics+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.coursework.students+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.courses+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.profile.emails+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.profile.photos+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.rosters+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.guardianlinks.students+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-identity.groups+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fdevstorage.read_only+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.contact.delegation+https%3A%2F%2Fwww.google.com%2Fm8%2Ffeeds+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.datatransfer+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.chromeos+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.customer+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.domain+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.group+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.mobile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.orgunit+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.resource.calendar+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.rolemanagement+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.userschema+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.user.security+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.user+https%3A%2F%2Fapps-apis.google.com%2Fa%2Ffeeds%2Fcompliance%2Faudit%2F+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.groups.migration+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.groups.settings+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.licensing+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcontacts+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.reports.audit.readonly+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.reports.usage.readonly+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fsiteverification+https%3A%2F%2Fsites.google.com%2Ffeeds+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fediscovery&state=nk4zWscZC80pwuwjZSz1bTWGWSLFLm&access_type=offline&login_hint=admin%40domain.com&code_challenge=t3khzEWz9bmHrk0RaU6GiQo9uS9HIehC10ZxQt_5U7E&code_challenge_method=S256
 
-If your browser is on a different machine then press CTRL+C,
-set no_browser = true in gam.cfg and re-run this command.
+The authentication flow has completed.
+Client OAuth2 File: C:\GAMConfig\oauth2.txt, Created
 
-Authentication successful.
+C:\GAMADV-XTD3>
+```
+### Enable GAMADV-XTD3 client access without local browser (headless server for instance)
+
+Create oauth2.txt; it must be deleted and recreated because it is in a different format than in basic Gam.
+
+You select a list of scopes, GAM uses a browser on another computer to get final authorization from Google for these scopes and
+writes the credentials into the file oauth2.txt.
+```
+C:\GAMADV-XTD3>del C:\GAMConfig\oauth2.txt
+C:\GAMADV-XTD3>gam version
+WARNING: Config File: C:\GAMConfig\gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: C:\GAMConfig\oauth2.txt, Not Found
+GAMADV-XTD3 6.16.02 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+Ross Scroggs <ross.scroggs@gmail.com>
+Python 3.10.2 64-bit final
+Windows-10-10.0.17134 AMD64
+Path: C:\GAMADV-XTD3
+Config File: C:\GAMConfig\gam.cfg, Section: DEFAULT, customer_id: my_customer, domain.com
+
+C:\GAMADV-XTD3>gam config no_browser true save
+C:\GAMADV-XTD3>gam oauth create
+
+Select the authorized scopes by entering a number.
+Append an 'r' to grant read-only access or an 'a' to grant action-only access.
+
+[*]  0)  Calendar API (supports readonly)
+[*]  1)  Chrome Browser Cloud Management API (supports readonly)
+[*]  2)  Chrome Management API - Telemetry read only
+[*]  3)  Chrome Management API - read only
+[*]  4)  Chrome Policy API (supports readonly)
+[*]  5)  Chrome Printer Management API (supports readonly)
+[*]  6)  Chrome Version History API
+[*]  7)  Classroom API - Course Announcements (supports readonly)
+[*]  8)  Classroom API - Course Topics (supports readonly)
+[*]  9)  Classroom API - Course Work/Materials (supports readonly)
+[*] 10)  Classroom API - Course Work/Submissions (supports readonly)
+[*] 11)  Classroom API - Courses (supports readonly)
+[*] 12)  Classroom API - Profile Emails
+[*] 13)  Classroom API - Profile Photos
+[*] 14)  Classroom API - Rosters (supports readonly)
+[*] 15)  Classroom API - Student Guardians (supports readonly)
+[*] 16)  Cloud Identity Groups API (supports readonly)
+[*] 17)  Cloud Storage (Vault Export - read only)
+[*] 18)  Contact Delegation API (supports readonly)
+[*] 19)  Contacts API - Domain Shared and Users and GAL
+[*] 20)  Data Transfer API (supports readonly)
+[*] 21)  Directory API - Chrome OS Devices (supports readonly)
+[*] 22)  Directory API - Customers (supports readonly)
+[*] 23)  Directory API - Domains (supports readonly)
+[*] 24)  Directory API - Groups (supports readonly)
+[*] 25)  Directory API - Mobile Devices Directory (supports readonly and action)
+[*] 26)  Directory API - Organizational Units (supports readonly)
+[*] 27)  Directory API - Resource Calendars (supports readonly)
+[*] 28)  Directory API - Roles (supports readonly)
+[*] 29)  Directory API - User Schemas (supports readonly)
+[*] 30)  Directory API - User Security
+[*] 31)  Directory API - Users (supports readonly)
+[*] 32)  Email Audit API
+[*] 33)  Groups Migration API
+[*] 34)  Groups Settings API
+[*] 35)  License Manager API
+[*] 36)  People API (supports readonly)
+[*] 37)  People Directory API - read only
+[ ] 38)  Pub / Sub API
+[*] 39)  Reports API - Audit Reports
+[*] 40)  Reports API - Usage Reports
+[ ] 41)  Reseller API
+[*] 42)  Site Verification API
+[*] 43)  Sites API
+[*] 44)  Vault API (supports readonly)
+
+     s)  Select all scopes
+     u)  Unselect all scopes
+     e)  Exit without changes
+     c)  Continue to authorization
+Please enter 0-42[a|r] or s|u|e|c: 
+
+Enter your Google Workspace admin email address? admin@domain.com
+
+Go to the following link in a browser on other computer:
+
+    https://accounts.google.com/o/oauth2/v2/auth?response_type=code&client_id=CLIENTID&redirect_uri=http%3A%2F%2Flocalhost%3A8080%2F&scope=email+profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.chromebrowsers+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.announcements+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.topics+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.coursework.students+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.courses+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.profile.emails+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.profile.photos+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.rosters+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.guardianlinks.students+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-identity.groups+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fdevstorage.read_only+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.contact.delegation+https%3A%2F%2Fwww.google.com%2Fm8%2Ffeeds+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.datatransfer+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.chromeos+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.customer+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.domain+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.group+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.mobile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.orgunit+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.resource.calendar+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.rolemanagement+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.userschema+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.user.security+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.user+https%3A%2F%2Fapps-apis.google.com%2Fa%2Ffeeds%2Fcompliance%2Faudit%2F+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.groups.migration+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.groups.settings+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.licensing+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcontacts+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.reports.audit.readonly+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.reports.usage.readonly+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fsiteverification+https%3A%2F%2Fsites.google.com%2Ffeeds+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fediscovery&state=nk4zWscZC80pwuwjZSz1bTWGWSLFLm&access_type=offline&login_hint=admin%40domain.com&code_challenge=t3khzEWz9bmHrk0RaU6GiQo9uS9HIehC10ZxQt_5U7E&code_challenge_method=S256
+
+Enter data up to &scope from "Unable to connect" URL on other computer: http://127.0.0.1:8080/?state=bqJg3U1zAxwQuLRKlzN8i5nwD0RH18&code=4/0AX4XfWh_nvYxtb2L1JtG7rbrepw7kOVdABiOFqqm_6zS29UVtBoTc8Y9l5DZCCCilpq5Nw
+
+The authentication flow has completed.
 Client OAuth2 File: C:\GAMConfig\oauth2.txt, Created
 
 C:\GAMADV-XTD3>

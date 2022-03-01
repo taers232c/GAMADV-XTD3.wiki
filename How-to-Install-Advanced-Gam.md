@@ -34,6 +34,11 @@ to one of these files based on your shell:
 ~/.profile
 ```
 
+Issue the following command replacing `<Filename>` with the name of the file you edited:
+```
+source <Filename>
+```
+
 * Make the /Users/admin/GAMConfig directory before proceeding.
 
 ### Set a working directory
@@ -59,6 +64,11 @@ to one of these files based on your shell:
 ~/.bashrc
 ~/.zshrc
 ~/.profile
+```
+
+Issue the following command replacing `<Filename>` with the name of the file you edited:
+```
+source <Filename>
 ```
 
 ### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
@@ -97,6 +107,8 @@ Section: DEFAULT
   csv_output_quote_char = '"'
   csv_output_row_drop_filter = ''
   csv_output_row_filter = ''
+  csv_output_subfield_delimiter = '.'
+  csv_output_timestamp_column = ''
   csv_output_users_audit = false
   customer_id = my_customer
   debug_level = 0
@@ -121,6 +133,7 @@ Section: DEFAULT
   num_threads = 5
   oauth2_txt = oauth2.txt ; /Users/admin/GAMConfig/oauth2.txt
   oauth2service_json = oauth2service.json ; /Users/admin/GAMConfig/oauth2service.json
+  people_max_results = 100
   quick_info_user = False
   section = ''
   show_api_calls_retry_data = false
@@ -160,19 +173,14 @@ admin@server:/Users/admin/bin/gamadv-xtd3$
 ```
 ### Verify initialization, this was a successful installation.
 ```
-admin@server:/Users/admin/bin/gamadv-xtd3$ ls -l ~/.gam
+admin@server:/Users/admin/bin/gamadv-xtd3$ ls -l $GAMCFGDIR
 total 48
 -rw-r-----+ 1 admin  staff  1069 Mar  3 09:23 gam.cfg
 drwxr-x---+ 2 admin  staff    68 Mar  3 09:23 gamcache
 -rw-rw-rw-+ 1 admin  staff     0 Mar  3 09:23 oauth2.txt.lock
 admin@server:/Users/admin/bin/gamadv-xtd3$ 
 ```
-### Do you have a browser?
-If your computer doesn't support a browser, Google Cloud Shell for instance, execute this command:
-```
-admin@server:/Users/admin/bin/gamadv-xtd3$ gam config no_browser true save
-```
-### Create your project.
+### Create your project with local browser
 ```
 admin@server:/Users/admin/bin/gamadv-xtd3$ gam create project
 WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Item: client_secrets_json, Value: /Users/admin/GAMConfig/client_secrets.json, Not Found
@@ -240,18 +248,81 @@ That's it! Your GAM Project is created and ready to use.
 
 admin@server:/Users/admin/bin/gamadv-xtd3$ 
 ```
-### Enable GAMADV-XTD3 client access.
+### Create your project without local browser (Google Cloud Shell for instance)
+```
+admin@server:/Users/admin/bin/gamadv-xtd3$ gam config no_browser true save
+admin@server:/Users/admin/bin/gamadv-xtd3$ gam create project
+WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Item: client_secrets_json, Value: /Users/admin/GAMConfig/client_secrets.json, Not Found
+WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Item: oauth2service_json, Value: /Users/admin/GAMConfig/oauth2service.json, Not Found
+
+Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) admin@domain.com
+
+Go to the following link in a browser on other computer:
+
+    https://accounts.google.com/o/oauth2/v2/auth?response_type=code&client_id=297408095146-fug707qsjv4ikron0hugpevbrjhkmsk7.apps.googleusercontent.com&redirect_uri=urn%3Aietf%3Awg%3Aoauth%3A2.0%3Aoob&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform&state=TPEFpVgakTP5O7eBQuS4Y3PG33Gojz&code_challenge=agNDL2O1uD0lfvhU134bRFeOr7SgNGfnsh8wtX8utlA&code_challenge_method=S256&access_type=online&login_hint=admin%40domain.com&prompt=consent
+
+Enter verification code: abc...xyz
+
+Authentication successful.
+Creating project "GAM Project"...
+Checking project status...
+Project: gam-project-abc-def-ghi, Enable 23 APIs
+  API: admin.googleapis.com, Enabled (1/23)
+  API: alertcenter.googleapis.com, Enabled (2/23)
+  API: appsactivity.googleapis.com, Enabled (3/23)
+  API: audit.googleapis.com, Enabled (4/23)
+  API: calendar-json.googleapis.com, Enabled (5/23)
+  API: chat.googleapis.com, Enabled (6/23)
+  API: classroom.googleapis.com, Enabled (7/23)
+  API: contacts.googleapis.com, Enabled (8/23)
+  API: drive.googleapis.com, Enabled (9/23)
+  API: driveactivity.googleapis.com, Enabled (10/23)
+  API: gmail.googleapis.com, Enabled (11/23)
+  API: groupsmigration.googleapis.com, Enabled (12/23)
+  API: groupssettings.googleapis.com, Enabled (13/23)
+  API: iam.googleapis.com, Enabled (14/23)
+  API: iap.googleapis.com, Enabled (15/23)
+  API: licensing.googleapis.com, Enabled (16/23)
+  API: people.googleapis.com, Enabled (17/23)
+  API: pubsub.googleapis.com, Enabled (18/23)
+  API: reseller.googleapis.com, Enabled (19/23)
+  API: sheets.googleapis.com, Enabled (20/23)
+  API: siteverification.googleapis.com, Enabled (21/23)
+  API: storage-api.googleapis.com, Enabled (22/23)
+  API: vault.googleapis.com, Enabled (23/23)
+Setting GAM project consent screen...
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Enabled
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Generating new private key
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Extracting public certificate
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Done generating private key and public certificate
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Service Account Key: SVCACCTKEY, Uploaded
+Service Account OAuth2 File: /Users/admin/GAMConfig/oauth2service.json, Service Account Key: SVCACCTKEY, Updated
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Has rights to rotate own private key
+Please go to:
+
+https://console.cloud.google.com/apis/credentials/oauthclient?project=gam-project-abc-def-ghi
+
+1. Choose "Desktop App" or "Other" for "Application type".
+2. Enter "GAM" or another desired value for "Name".
+3. Click the blue "Create" button.
+4. Copy your "client ID" value that shows on the next page.
+
+Enter your Client ID: CLIENTID
+
+5. Go back to your browser and copy your "client secret" value.
+Enter your Client Secret: CLIENTSECRET
+6. Go back to your browser and click OK to close the "OAuth client" popup if it's still open.
+That's it! Your GAM Project is created and ready to use.
+
+admin@server:/Users/admin/bin/gamadv-xtd3$ 
+```
+### Enable GAMADV-XTD3 client access with local browser
 
 You select a list of scopes, GAM uses a browser to get final authorization from Google for these scopes and
 writes the credentials into the file oauth2.txt.
 
-If the computer on which you are running GAM does not have access to a browser, issue this command:
 ```
-gam config no_browser true oauth request
-```
-You will be given instructions on how to get the authorization on another computer and apply it locally.
-```
-admin@server:/Users/admin/bin/gamadv-xtd3$ gam oauth create
+admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam oauth create
 
 Select the authorized scopes by entering a number.
 Append an 'r' to grant read-only access or an 'a' to grant action-only access.
@@ -314,10 +385,83 @@ Your browser has been opened to visit:
 
     https://accounts.google.com/o/oauth2/v2/auth?response_type=code&client_id=CLIENTID&redirect_uri=http%3A%2F%2Flocalhost%3A8080%2F&scope=email+profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.chromebrowsers+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.announcements+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.topics+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.coursework.students+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.courses+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.profile.emails+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.profile.photos+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.rosters+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.guardianlinks.students+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-identity.groups+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fdevstorage.read_only+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.contact.delegation+https%3A%2F%2Fwww.google.com%2Fm8%2Ffeeds+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.datatransfer+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.chromeos+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.customer+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.domain+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.group+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.mobile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.orgunit+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.resource.calendar+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.rolemanagement+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.userschema+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.user.security+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.user+https%3A%2F%2Fapps-apis.google.com%2Fa%2Ffeeds%2Fcompliance%2Faudit%2F+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.groups.migration+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.groups.settings+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.licensing+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcontacts+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.reports.audit.readonly+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.reports.usage.readonly+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fsiteverification+https%3A%2F%2Fsites.google.com%2Ffeeds+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fediscovery&state=nk4zWscZC80pwuwjZSz1bTWGWSLFLm&access_type=offline&login_hint=admin%40domain.com&code_challenge=t3khzEWz9bmHrk0RaU6GiQo9uS9HIehC10ZxQt_5U7E&code_challenge_method=S256
 
-If your browser is on a different machine then press CTRL+C,
-set no_browser = true in gam.cfg and re-run this command.
+The authentication flow has completed.
+Client OAuth2 File: /Users/admin/GAMConfig/oauth2.txt, Created
 
-Authentication successful.
+admin@server:/Users/admin/bin/gamadv-xtd3$ 
+```
+### Enable GAMADV-XTD3 client access without local browser (Google Cloud Shell for instance)
+
+You select a list of scopes, GAM uses a browser on another computer to get final authorization from Google for these scopes and
+writes the credentials into the file oauth2.txt.
+```
+admin@server:/Users/admin/bin/gamadv-xtd3$ gam config no_browser true save
+admin@server:/Users/admin/bin/gamadv-xtd3$ gam oauth create
+
+Select the authorized scopes by entering a number.
+Append an 'r' to grant read-only access or an 'a' to grant action-only access.
+
+[*]  0)  Calendar API (supports readonly)
+[*]  1)  Chrome Browser Cloud Management API (supports readonly)
+[*]  2)  Chrome Management API - Telemetry read only
+[*]  3)  Chrome Management API - read only
+[*]  4)  Chrome Policy API (supports readonly)
+[*]  5)  Chrome Printer Management API (supports readonly)
+[*]  6)  Chrome Version History API
+[*]  7)  Classroom API - Course Announcements (supports readonly)
+[*]  8)  Classroom API - Course Topics (supports readonly)
+[*]  9)  Classroom API - Course Work/Materials (supports readonly)
+[*] 10)  Classroom API - Course Work/Submissions (supports readonly)
+[*] 11)  Classroom API - Courses (supports readonly)
+[*] 12)  Classroom API - Profile Emails
+[*] 13)  Classroom API - Profile Photos
+[*] 14)  Classroom API - Rosters (supports readonly)
+[*] 15)  Classroom API - Student Guardians (supports readonly)
+[*] 16)  Cloud Identity Groups API (supports readonly)
+[*] 17)  Cloud Storage (Vault Export - read only)
+[*] 18)  Contact Delegation API (supports readonly)
+[*] 19)  Contacts API - Domain Shared and Users and GAL
+[*] 20)  Data Transfer API (supports readonly)
+[*] 21)  Directory API - Chrome OS Devices (supports readonly)
+[*] 22)  Directory API - Customers (supports readonly)
+[*] 23)  Directory API - Domains (supports readonly)
+[*] 24)  Directory API - Groups (supports readonly)
+[*] 25)  Directory API - Mobile Devices Directory (supports readonly and action)
+[*] 26)  Directory API - Organizational Units (supports readonly)
+[*] 27)  Directory API - Resource Calendars (supports readonly)
+[*] 28)  Directory API - Roles (supports readonly)
+[*] 29)  Directory API - User Schemas (supports readonly)
+[*] 30)  Directory API - User Security
+[*] 31)  Directory API - Users (supports readonly)
+[*] 32)  Email Audit API
+[*] 33)  Groups Migration API
+[*] 34)  Groups Settings API
+[*] 35)  License Manager API
+[*] 36)  People API (supports readonly)
+[*] 37)  People Directory API - read only
+[ ] 38)  Pub / Sub API
+[*] 39)  Reports API - Audit Reports
+[*] 40)  Reports API - Usage Reports
+[ ] 41)  Reseller API
+[*] 42)  Site Verification API
+[*] 43)  Sites API
+[*] 44)  Vault API (supports readonly)
+
+     s)  Select all scopes
+     u)  Unselect all scopes
+     e)  Exit without changes
+     c)  Continue to authorization
+Please enter 0-42[a|r] or s|u|e|c: 
+
+Enter your Google Workspace admin email address? admin@domain.com
+
+Go to the following link in a browser on other computer:
+
+    https://accounts.google.com/o/oauth2/v2/auth?response_type=code&client_id=393763879679-q5g10meb4rg9qbfn3r6euno591oa7v2p&redirect_uri=http%3A%2F%2F127.0.0.1%3A8080%2F&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.chromebrowsers+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fchrome.management.telemetry.readonly+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fchrome.management.reports.readonly+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fchrome.management.policy+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.chrome.printers++https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.announcements+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.topics+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.courseworkmaterials+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.coursework.students+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.courses+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.profile.emails+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.profile.photos+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.rosters+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.guardianlinks.students+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-identity.groups+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fdevstorage.read_only+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.contact.delegation+https%3A%2F%2Fwww.google.com%2Fm8%2Ffeeds+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.datatransfer+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.chromeos+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.customer+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.domain+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.group+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.mobile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.orgunit+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.resource.calendar+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.rolemanagement+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.userschema+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.user.security+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.user+https%3A%2F%2Fapps-apis.google.com%2Fa%2Ffeeds%2Fcompliance%2Faudit%2F+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.groups.migration+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.groups.settings+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.licensing+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcontacts+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fdirectory.readonly+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.reports.audit.readonly+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.reports.usage.readonly+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fsiteverification+https%3A%2F%2Fsites.google.com%2Ffeeds+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fediscovery&state=bqJg3U1zAxwQuLRKlzN8i5nwD0RH18&code_challenge=FFfFGghXZNm9_49qcIc-4x62-IqsgnW0milVsvwkUtM&code_challenge_method=S256&access_type=offline&login_hint=admin%40domain.com
+
+Enter data up to &scope from "Unable to connect" URL on other computer: http://127.0.0.1:8080/?state=bqJg3U1zAxwQuLRKlzN8i5nwD0RH18&code=4/0AX4XfWh_nvYxtb2L1JtG7rbrepw7kOVdABiOFqqm_6zS29UVtBoTc8Y9l5DZCCCilpq5Nw
+
+The authentication flow has completed.
 Client OAuth2 File: /Users/admin/GAMConfig/oauth2.txt, Created
 
 admin@server:/Users/admin/bin/gamadv-xtd3$ 
@@ -448,6 +592,8 @@ Section: DEFAULT
   csv_output_quote_char = '"'
   csv_output_row_drop_filter = ''
   csv_output_row_filter = ''
+  csv_output_subfield_delimiter = '.'
+  csv_output_timestamp_column = ''
   csv_output_users_audit = false
   customer_id = C01234567
   debug_level = 0
@@ -472,6 +618,7 @@ Section: DEFAULT
   num_threads = 5
   oauth2_txt = oauth2.txt ; /Users/admin/GAMConfig/oauth2.txt
   oauth2service_json = oauth2service.json ; /Users/admin/GAMConfig/oauth2service.json
+  people_max_results = 100
   quick_info_user = False
   section = ''
   show_api_calls_retry_data = false
@@ -594,6 +741,8 @@ Section: DEFAULT
   csv_output_quote_char = '"'
   csv_output_row_drop_filter = ''
   csv_output_row_filter = ''
+  csv_output_subfield_delimiter = '.'
+  csv_output_timestamp_column = ''
   csv_output_users_audit = false
   customer_id = my_customer
   debug_level = 0
@@ -618,6 +767,7 @@ Section: DEFAULT
   num_threads = 5
   oauth2_txt = oauth2.txt ; C:\GAMConfig\oauth2.txt
   oauth2service_json = oauth2service.json ; C:\GAMConfig\oauth2service.json
+  people_max_results = 100
   quick_info_user = False
   section = ''
   show_api_calls_retry_data = false
@@ -672,13 +822,8 @@ C:\GAMADV-XTD3>dir %GAMCFGDIR%
                3 Dir(s)  110,532,562,944 bytes free
 C:\GAMADV-XTD3>
 ```
-### Do you have a compatible  browser?
-If the computer on which you are running GAM does not have access to a browser or
-your default browser is Internet Explorer or Edge, issue this command:
-```
-C:\GAMADV-XTD3>gam config no_browser true save
-```
-### Create your project.
+
+### Create your project with local browser
 ```
 C:\GAMADV-XTD3>gam create project
 WARNING: Config File: C:\GAMConfig\gam.cfg, Item: client_secrets_json, Value: C:\GAMConfig\client_secrets.json, Not Found
@@ -746,7 +891,75 @@ That's it! Your GAM Project is created and ready to use.
 
 C:\GAMADV-XTD3>
 ```
-### Enable GAMADV-XTD3 client access.
+### Create your project without local browser (headless server for instance)
+```
+C:\GAMADV-XTD3>gam config no_browser true save
+C:\GAMADV-XTD3>gam create project
+WARNING: Config File: C:\GAMConfig\gam.cfg, Item: client_secrets_json, Value: C:\GAMConfig\client_secrets.json, Not Found
+WARNING: Config File: C:\GAMConfig\gam.cfg, Item: oauth2service_json, Value: C:\GAMConfig\oauth2service.json, Not Found
+
+Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) admin@domain.com
+
+Go to the following link in a browser on other computer:
+
+    https://accounts.google.com/o/oauth2/v2/auth?redirect_uri=http%3A%2F%2Flocalhost%3A8080%2F&response_type=code&client_id=...
+
+Enter verification code: abc...xyz
+
+Authentication successful.
+Creating project "GAM Project"...
+Checking project status...
+Project: gam-project-abc-def-ghi, Enable 23 APIs
+  API: admin.googleapis.com, Enabled (1/23)
+  API: alertcenter.googleapis.com, Enabled (2/23)
+  API: appsactivity.googleapis.com, Enabled (3/23)
+  API: audit.googleapis.com, Enabled (4/23)
+  API: calendar-json.googleapis.com, Enabled (5/23)
+  API: chat.googleapis.com, Enabled (6/23)
+  API: classroom.googleapis.com, Enabled (7/23)
+  API: contacts.googleapis.com, Enabled (8/23)
+  API: drive.googleapis.com, Enabled (9/23)
+  API: driveactivity.googleapis.com, Enabled (10/23)
+  API: gmail.googleapis.com, Enabled (11/23)
+  API: groupsmigration.googleapis.com, Enabled (12/23)
+  API: groupssettings.googleapis.com, Enabled (13/23)
+  API: iam.googleapis.com, Enabled (14/23)
+  API: iap.googleapis.com, Enabled (15/23)
+  API: licensing.googleapis.com, Enabled (16/23)
+  API: people.googleapis.com, Enabled (17/23)
+  API: pubsub.googleapis.com, Enabled (18/23)
+  API: reseller.googleapis.com, Enabled (19/23)
+  API: sheets.googleapis.com, Enabled (20/23)
+  API: siteverification.googleapis.com, Enabled (21/23)
+  API: storage-api.googleapis.com, Enabled (22/23)
+  API: vault.googleapis.com, Enabled (23/23)
+Setting GAM project consent screen...
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Enabled
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Generating new private key
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Extracting public certificate
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Done generating private key and public certificate
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Service Account Key: SVCACCTKEY, Uploaded
+Service Account OAuth2 File: C:\GAMConfig\oauth2service.json, Service Account Key: SVCACCTKEY, Updated
+Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Has rights to rotate own private key
+Please go to:
+
+https://console.cloud.google.com/apis/credentials/oauthclient?project=gam-project-abc-def-ghi
+
+1. Choose "Desktop App" or "Other" for "Application type".
+2. Enter "GAM" or another desired value for "Name".
+3. Click the blue "Create" button.
+4. Copy your "client ID" value that shows on the next page.
+
+Enter your Client ID: CLIENTID
+
+5. Go back to your browser and copy your "client secret" value.
+Enter your Client Secret: CLIENTSECRET
+6. Go back to your browser and click OK to close the "OAuth client" popup if it's still open.
+That's it! Your GAM Project is created and ready to use.
+
+C:\GAMADV-XTD3>
+```
+### Enable GAMADV-XTD3 client access with local browser
 
 If the PC on which you are running GAM does not have access to a browser or if
 your default browser is Internet Explorer or Edge, issue this command:
@@ -827,6 +1040,81 @@ If your browser is on a different machine then press CTRL+C,
 set no_browser = true in gam.cfg and re-run this command.
 
 Authentication successful.
+Client OAuth2 File: C:\GAMConfig\oauth2.txt, Created
+
+C:\GAMADV-XTD3>
+```
+### Enable GAMADV-XTD3 client access without local browser (headless server for instance)
+You select a list of scopes, GAM uses a browser on another computer to get final authorization from Google for these scopes and
+writes the credentials into the file oauth2.txt.
+```
+C:\GAMADV-XTD3>gam config no_browser true save
+C:\GAMADV-XTD3>gam oauth create
+
+Select the authorized scopes by entering a number.
+Append an 'r' to grant read-only access or an 'a' to grant action-only access.
+
+[*]  0)  Calendar API (supports readonly)
+[*]  1)  Chrome Browser Cloud Management API (supports readonly)
+[*]  2)  Chrome Management API - Telemetry read only
+[*]  3)  Chrome Management API - read only
+[*]  4)  Chrome Policy API (supports readonly)
+[*]  5)  Chrome Printer Management API (supports readonly)
+[*]  6)  Chrome Version History API
+[*]  7)  Classroom API - Course Announcements (supports readonly)
+[*]  8)  Classroom API - Course Topics (supports readonly)
+[*]  9)  Classroom API - Course Work/Materials (supports readonly)
+[*] 10)  Classroom API - Course Work/Submissions (supports readonly)
+[*] 11)  Classroom API - Courses (supports readonly)
+[*] 12)  Classroom API - Profile Emails
+[*] 13)  Classroom API - Profile Photos
+[*] 14)  Classroom API - Rosters (supports readonly)
+[*] 15)  Classroom API - Student Guardians (supports readonly)
+[*] 16)  Cloud Identity Groups API (supports readonly)
+[*] 17)  Cloud Storage (Vault Export - read only)
+[*] 18)  Contact Delegation API (supports readonly)
+[*] 19)  Contacts API - Domain Shared and Users and GAL
+[*] 20)  Data Transfer API (supports readonly)
+[*] 21)  Directory API - Chrome OS Devices (supports readonly)
+[*] 22)  Directory API - Customers (supports readonly)
+[*] 23)  Directory API - Domains (supports readonly)
+[*] 24)  Directory API - Groups (supports readonly)
+[*] 25)  Directory API - Mobile Devices Directory (supports readonly and action)
+[*] 26)  Directory API - Organizational Units (supports readonly)
+[*] 27)  Directory API - Resource Calendars (supports readonly)
+[*] 28)  Directory API - Roles (supports readonly)
+[*] 29)  Directory API - User Schemas (supports readonly)
+[*] 30)  Directory API - User Security
+[*] 31)  Directory API - Users (supports readonly)
+[*] 32)  Email Audit API
+[*] 33)  Groups Migration API
+[*] 34)  Groups Settings API
+[*] 35)  License Manager API
+[*] 36)  People API (supports readonly)
+[*] 37)  People Directory API - read only
+[ ] 38)  Pub / Sub API
+[*] 39)  Reports API - Audit Reports
+[*] 40)  Reports API - Usage Reports
+[ ] 41)  Reseller API
+[*] 42)  Site Verification API
+[*] 43)  Sites API
+[*] 44)  Vault API (supports readonly)
+
+     s)  Select all scopes
+     u)  Unselect all scopes
+     e)  Exit without changes
+     c)  Continue to authorization
+Please enter 0-42[a|r] or s|u|e|c: 
+
+Enter your Google Workspace admin email address? admin@domain.com
+
+Go to the following link in a browser on other computer:
+
+    https://accounts.google.com/o/oauth2/v2/auth?response_type=code&client_id=393763879679-q5g10meb4rg9qbfn3r6euno591oa7v2p&redirect_uri=http%3A%2F%2F127.0.0.1%3A8080%2F&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.chromebrowsers+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fchrome.management.telemetry.readonly+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fchrome.management.reports.readonly+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fchrome.management.policy+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.chrome.printers++https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.announcements+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.topics+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.courseworkmaterials+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.coursework.students+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.courses+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.profile.emails+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.profile.photos+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.rosters+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fclassroom.guardianlinks.students+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-identity.groups+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fdevstorage.read_only+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.contact.delegation+https%3A%2F%2Fwww.google.com%2Fm8%2Ffeeds+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.datatransfer+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.chromeos+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.customer+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.domain+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.group+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.device.mobile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.orgunit+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.resource.calendar+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.rolemanagement+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.userschema+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.user.security+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.directory.user+https%3A%2F%2Fapps-apis.google.com%2Fa%2Ffeeds%2Fcompliance%2Faudit%2F+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.groups.migration+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.groups.settings+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fapps.licensing+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcontacts+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fdirectory.readonly+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.reports.audit.readonly+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fadmin.reports.usage.readonly+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fsiteverification+https%3A%2F%2Fsites.google.com%2Ffeeds+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fediscovery&state=bqJg3U1zAxwQuLRKlzN8i5nwD0RH18&code_challenge=FFfFGghXZNm9_49qcIc-4x62-IqsgnW0milVsvwkUtM&code_challenge_method=S256&access_type=offline&login_hint=admin%40domain.com
+
+Enter data up to &scope from "Unable to connect" URL on other computer: http://127.0.0.1:8080/?state=bqJg3U1zAxwQuLRKlzN8i5nwD0RH18&code=4/0AX4XfWh_nvYxtb2L1JtG7rbrepw7kOVdABiOFqqm_6zS29UVtBoTc8Y9l5DZCCCilpq5Nw
+
+The authentication flow has completed.
 Client OAuth2 File: C:\GAMConfig\oauth2.txt, Created
 
 C:\GAMADV-XTD3>
@@ -957,6 +1245,8 @@ Section: DEFAULT
   csv_output_quote_char = '"'
   csv_output_row_drop_filter = ''
   csv_output_row_filter = ''
+  csv_output_subfield_delimiter = '.'
+  csv_output_timestamp_column = ''
   csv_output_users_audit = false
   customer_id = C01234567
   debug_level = 0
@@ -981,6 +1271,7 @@ Section: DEFAULT
   num_threads = 5
   oauth2_txt = oauth2.txt ; C:\GAMConfig\oauth2.txt
   oauth2service_json = oauth2service.json ; C:\GAMConfig\oauth2service.json
+  people_max_results = 100
   quick_info_user = False
   section = ''
   show_api_calls_retry_data = false
