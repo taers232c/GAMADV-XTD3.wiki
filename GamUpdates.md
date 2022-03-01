@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.16.04
+
+Fixed bug in `gam <UserTypeEntity> get drivefile` that caused a trap when the target file couldn't be written.
+
 ### 6.16.03
 
 Fixed bug that broke `vault` commands.
