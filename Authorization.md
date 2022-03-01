@@ -383,8 +383,8 @@ Client OAuth2 File: /Users/admin/GAMConfig/oauth2.txt, Created
 
 ## Update Client credentials
 ```
-gam oauth update [oldflow] [<EmailAddress>]
-gam oauth update [oldflow] [admin <EmailAddress>]
+gam oauth update [<EmailAddress>]
+gam oauth update [admin <EmailAddress>]
 ```
 * `<EmailAddress>` - A Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
 
@@ -392,7 +392,7 @@ Read API scopes from any version of `oauth2.txt` and select a list of APIs; GAM 
 writes the credentials into the file `oauth2.txt`.
 
 ```
-gam oauth create
+gam oauth update
 
 Select the authorized scopes by entering a number.
 Append an 'r' to grant read-only access or an 'a' to grant action-only access.
