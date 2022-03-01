@@ -297,32 +297,89 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 
 ## Manage Client credentials
 
-As of Febr=uary 28, 2022
-
 ## Create Client credentials
 ```
-gam oauth|oauth2 create|request [oldflow] [<EmailAddress>]
-gam oauth|oauth2 create|request [oldflow] [admin <EmailAddress>] [scopes <APIScopeURLList>]
+gam oauth|oauth2 create|request [<EmailAddress>]
+gam oauth|oauth2 create|request [admin <EmailAddress>] [scopes <APIScopeURLList>]
 ```
 * `<EmailAddress>` - A Google Workspace admin/GCP project manager; if omitted, you will be prompted for the address
 * `scopes <APIScopeURLList>` - A set of specific scopes rather than the; if omitted, you will be prompted to select your desired scopes.
+```
+You select a list of scopes, GAM uses a browser to get final authorization from Google for these scopes and
+writes the credentials into the file oauth2.txt.
 
-GAM uses a browser to get final authorization from Google for these APIs and
-writes the credentials into the file `oauth2.txt`.
-Make sure that the logged in user in the browser matches the specified `<EmailAddress>`.
+```
+gam oauth create
 
-If you get the following error message, re-run the command as shown below with `config no_browser true`:
-```
-ERROR: The authentication flow failed (invalid verification code entered?): [Errno 48] Address already in use
-```
+Select the authorized scopes by entering a number.
+Append an 'r' to grant read-only access or an 'a' to grant action-only access.
 
-If the computer on which you are running GAM is headless, is a cloud shell, does not have access to a browser or if you are on a PC and
-your default browser is Internet Explorer or Edge, add `config no_browser` to the command.
+[*]  0)  Calendar API (supports readonly)
+[*]  1)  Chrome Browser Cloud Management API (supports readonly)
+[*]  2)  Chrome Management API - Telemetry read only
+[*]  3)  Chrome Management API - read only
+[*]  4)  Chrome Policy API (supports readonly)
+[*]  5)  Chrome Printer Management API (supports readonly)
+[*]  6)  Chrome Version History API
+[*]  7)  Classroom API - Course Announcements (supports readonly)
+[*]  8)  Classroom API - Course Topics (supports readonly)
+[*]  9)  Classroom API - Course Work/Materials (supports readonly)
+[*] 10)  Classroom API - Course Work/Submissions (supports readonly)
+[*] 11)  Classroom API - Courses (supports readonly)
+[*] 12)  Classroom API - Profile Emails
+[*] 13)  Classroom API - Profile Photos
+[*] 14)  Classroom API - Rosters (supports readonly)
+[*] 15)  Classroom API - Student Guardians (supports readonly)
+[*] 16)  Cloud Identity Groups API (supports readonly)
+[*] 17)  Cloud Storage (Vault Export - read only)
+[*] 18)  Contact Delegation API (supports readonly)
+[*] 19)  Contacts API - Domain Shared and Users and GAL
+[*] 20)  Data Transfer API (supports readonly)
+[*] 21)  Directory API - Chrome OS Devices (supports readonly)
+[*] 22)  Directory API - Customers (supports readonly)
+[*] 23)  Directory API - Domains (supports readonly)
+[*] 24)  Directory API - Groups (supports readonly)
+[*] 25)  Directory API - Mobile Devices Directory (supports readonly and action)
+[*] 26)  Directory API - Organizational Units (supports readonly)
+[*] 27)  Directory API - Resource Calendars (supports readonly)
+[*] 28)  Directory API - Roles (supports readonly)
+[*] 29)  Directory API - User Schemas (supports readonly)
+[*] 30)  Directory API - User Security
+[*] 31)  Directory API - Users (supports readonly)
+[*] 32)  Email Audit API
+[*] 33)  Groups Migration API
+[*] 34)  Groups Settings API
+[*] 35)  License Manager API
+[*] 36)  People API (supports readonly)
+[*] 37)  People Directory API - read only
+[ ] 38)  Pub / Sub API
+[*] 39)  Reports API - Audit Reports
+[*] 40)  Reports API - Usage Reports
+[ ] 41)  Reseller API
+[*] 42)  Site Verification API
+[*] 43)  Sites API
+[*] 44)  Vault API (supports readonly)
+
+     s)  Select all scopes
+     u)  Unselect all scopes
+     e)  Exit without changes
+     c)  Continue to authorization
+Please enter 0-42[a|r] or s|u|e|c: 
+
+Enter your Google Workspace admin email address? admin@domain.com
+
+Go to the following link in a browser on this computer or on another computer:
+
+    https://accounts.google.com/o/oauth2/v2/auth?response_type=code&client_id=423565144751-10lsdt2lgnsch9jmdhl35uq4617u1ifp&redirect_uri=http%3A%2F%2F127.0.0.1%3A8080%2F&scope=...
+
+If you use a browser on another computer, you will get a browser error that the site can't be reached AFTER you
+click the Allow button, paste "Unable to connect" URL from other computer (only URL data up to &scope required):
+
+Enter verification code or paste "Unable to connect" URL from other computer (only URL data up to &scope required):
+
+The authentication flow has completed.
+Client OAuth2 File: /Users/admin/GAMConfig/oauth2.txt, Created
 ```
-gam config no_browser true oauth create [<EmailAddress>]
-gam config no_browser true oauth create [admin <EmailAddress>] [scopes <APIScopeURLList>]
-```
-You will be given instructions on how to get the authorization on another computer and apply it locally.
 
 ## Update Client credentials
 ```
@@ -333,7 +390,79 @@ gam oauth update [oldflow] [admin <EmailAddress>]
 
 Read API scopes from any version of `oauth2.txt` and select a list of APIs; GAM uses a browser to get final authorization from Google for these APIs and
 writes the credentials into the file `oauth2.txt`.
-Make sure that the logged in user in the browser matches the specified `<EmailAddress>`.
+
+```
+gam oauth create
+
+Select the authorized scopes by entering a number.
+Append an 'r' to grant read-only access or an 'a' to grant action-only access.
+
+[*]  0)  Calendar API (supports readonly)
+[*]  1)  Chrome Browser Cloud Management API (supports readonly)
+[*]  2)  Chrome Management API - Telemetry read only
+[*]  3)  Chrome Management API - read only
+[*]  4)  Chrome Policy API (supports readonly)
+[*]  5)  Chrome Printer Management API (supports readonly)
+[*]  6)  Chrome Version History API
+[*]  7)  Classroom API - Course Announcements (supports readonly)
+[*]  8)  Classroom API - Course Topics (supports readonly)
+[*]  9)  Classroom API - Course Work/Materials (supports readonly)
+[*] 10)  Classroom API - Course Work/Submissions (supports readonly)
+[*] 11)  Classroom API - Courses (supports readonly)
+[*] 12)  Classroom API - Profile Emails
+[*] 13)  Classroom API - Profile Photos
+[*] 14)  Classroom API - Rosters (supports readonly)
+[*] 15)  Classroom API - Student Guardians (supports readonly)
+[*] 16)  Cloud Identity Groups API (supports readonly)
+[*] 17)  Cloud Storage (Vault Export - read only)
+[*] 18)  Contact Delegation API (supports readonly)
+[*] 19)  Contacts API - Domain Shared and Users and GAL
+[*] 20)  Data Transfer API (supports readonly)
+[*] 21)  Directory API - Chrome OS Devices (supports readonly)
+[*] 22)  Directory API - Customers (supports readonly)
+[*] 23)  Directory API - Domains (supports readonly)
+[*] 24)  Directory API - Groups (supports readonly)
+[*] 25)  Directory API - Mobile Devices Directory (supports readonly and action)
+[*] 26)  Directory API - Organizational Units (supports readonly)
+[*] 27)  Directory API - Resource Calendars (supports readonly)
+[*] 28)  Directory API - Roles (supports readonly)
+[*] 29)  Directory API - User Schemas (supports readonly)
+[*] 30)  Directory API - User Security
+[*] 31)  Directory API - Users (supports readonly)
+[*] 32)  Email Audit API
+[*] 33)  Groups Migration API
+[*] 34)  Groups Settings API
+[*] 35)  License Manager API
+[*] 36)  People API (supports readonly)
+[*] 37)  People Directory API - read only
+[ ] 38)  Pub / Sub API
+[*] 39)  Reports API - Audit Reports
+[*] 40)  Reports API - Usage Reports
+[ ] 41)  Reseller API
+[*] 42)  Site Verification API
+[*] 43)  Sites API
+[*] 44)  Vault API (supports readonly)
+
+     s)  Select all scopes
+     u)  Unselect all scopes
+     e)  Exit without changes
+     c)  Continue to authorization
+Please enter 0-42[a|r] or s|u|e|c: 
+
+Enter your Google Workspace admin email address? admin@domain.com
+
+Go to the following link in a browser on this computer or on another computer:
+
+    https://accounts.google.com/o/oauth2/v2/auth?response_type=code&client_id=423565144751-10lsdt2lgnsch9jmdhl35uq4617u1ifp&redirect_uri=http%3A%2F%2F127.0.0.1%3A8080%2F&scope=...
+
+If you use a browser on another computer, you will get a browser error that the site can't be reached AFTER you
+click the Allow button, paste "Unable to connect" URL from other computer (only URL data up to &scope required):
+
+Enter verification code or paste "Unable to connect" URL from other computer (only URL data up to &scope required):
+
+The authentication flow has completed.
+Client OAuth2 File: /Users/admin/GAMConfig/oauth2.txt, Created
+```
 
 If you have multiple sections in `gam.cfg` that reference different `oauth2.txt` files, perform an update on each section:
 ```
@@ -341,14 +470,6 @@ gam select aaa oauth update
 gam select bbb oauth update
 ...
 ```
-If the computer on which you are running GAM is headless, is a cloud shell, does not have access to a browser or if you are on a PC and
-your default browser is Internet Explorer or Edge, add `config no_browser` to the command.
-```
-gam select aaa config no_browser true oauth update [<EmailAddress>]
-gam select bbb config no_browser true oauth update [<EmailAddress>]
-```
-You will be given instructions on how to get the authorization on another computer and apply it locally.
-Or, if you're on a PC and have Firefox or Chrome, you can perform the steps locally.
 
 ## Refresh Client credentials
 If necessary, update `oauth2.txt` from versions of GAM before `5.00.00`.
