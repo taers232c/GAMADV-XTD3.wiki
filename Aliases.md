@@ -74,16 +74,17 @@ gam <UserTypeEntity> delete aliases
 ```
 gam info alias|aliases <EmailAddressEntity>
 gam print aliases [todrive <ToDriveAttribute>*]
-        [(query <QueryUser>)|(queries <QueryUserList>)]
+        [domain <DomainName>] [(query <QueryUser>)|(queries <QueryUserList>)]
         [aliasmatchpattern <RegularExpression>]
         [shownoneditable] [nogroups] [nousers]
         [onerowpertarget] [suppressnoaliasrows]
 ```
-By default, all group and user aliases are printed.
-* `nogroups` - Print only user aliases
-* `nousers` - Print only group aliases
+By default, group and user aliases in all domains in the account are selected; these options allow selection of subsets of aliases:
+* `domain <DomainName>` - Limit aliases to those in `<DomainName>`
 * `(query <QueryUser>)|(queries <QueryUserList>)` - Print aliases for selected users
 * `aliasmatchpattern <RegularExpression>` - Print aliases that match a pattern
+* `nogroups` - Print only user aliases
+* `nousers` - Print only group aliases
 
 By default, the CSV output has three columns: `Alias,Target,TargetType`; if a target
 has multiple aliases, there will be multiple rows, one per alias.
