@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.16.06
+
+Updated code to remove Python 3.9 dependency introduced in 6.15.05.
+
 ### 6.16.05
 
 Added option `domain <DomainName>` to `gam print aliases` to simplify printing aliases from a secondary domain.
