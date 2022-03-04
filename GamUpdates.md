@@ -21,7 +21,7 @@ gam <UserTypeEntity> print filelist
 
 ### 6.16.06
 
-Updated code to remove Python 3.9 dependency introduced in 6.15.05.
+Updated code to remove Python 3.9 dependency introduced in 6.16.05.
 
 ### 6.16.05
 
