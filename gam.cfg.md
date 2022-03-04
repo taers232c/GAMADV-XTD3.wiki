@@ -308,11 +308,11 @@ no_verify_ssl
 num_tbatch_threads
         Number of threads for gam tbatch
         Default: 2
-        Range: 1 - 100
+        Range: 1 - 1000
 num_threads
         Number of processes for gam batch/csv
         Default: 5
-        Range: 1 - 100
+        Range: 1 - 1000
         Environment variable: GAM_THREADS
 oauth2_txt
         Path to oauth2.txt
