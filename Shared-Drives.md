@@ -395,7 +395,7 @@ gam [<UserTypeEntity>] print teamdriveacls [todrive <ToDriveAttribute>*]
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         [shownopermissionsdrives false|true|only]
         [formatjson [quotechar <Character>]]
-        [adminaccess|asadmin] [oneitemperrow]
+        [adminaccess|asadmin]
 ```
 By default, all Shared Drives are displayed; use the following options to select a subset of Shared Drives:
 * `teamdriveadminquery|query <QueryTeamDrive>` - Use a query to select Shared Drives
