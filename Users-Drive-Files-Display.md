@@ -334,7 +334,7 @@ The `showparentsidsaslist` option changes the output to this form:
 ```
 There is no `isRoot` information displayed.
 
-The `stripcrsfromname` option strips carriage returns from drive file names.
+The `stripcrsfromname` option strips nulls, carriage returns and linefeeds from drive file names.
 This option is special purpose and will not generally be used.
 
 By default, Gam displays the information as an indented list of keys and values.
@@ -605,7 +605,7 @@ For fields `explicitlytrashed` and `trashed`, only True values are shown with `s
 
 For `print filetree`, use the `noindent` option to eliminate the indentation in front of the file name.
 
-The `stripcrsfromname` option strips carriage returns from drive file names.
+The `stripcrsfromname` option strips nulls, carriage returns and linefeeds from drive file names.
 This option is special purpose and will not generally be used.
 
 ### Examples
@@ -776,7 +776,7 @@ The `countsonly` suboption `showsize` adds an additional column `Size` that indi
 By default, when `countsonly` is specified, GAM applies `config csv_output_row_filter` to the file details to select which files are counted.
 Use the `countsrowfilter` option to have GAM to apply `config csv_output_row_filter` to the file counts rather than the file details.
 
-The `stripcrsfromname` option strips carriage returns from drive file names.
+The `stripcrsfromname` option strips nulls, carriage returns and linefeeds from drive file names.
 This option is special purpose and will not generally be used.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain

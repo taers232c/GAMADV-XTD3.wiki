@@ -123,5 +123,5 @@ that the last remaining revision can not be deleted.
 With `print filerevisions`, by default the revisions selected for display are all output on one line as a repeating item with the matching file id.
 When `oneitemperrow` is specified, each revision is output on a separate row with the matching file id. This simplifies processing the CSV file with subsequent Gam commands.
 
-The `stripcrsfromname` option strips carriage returns from drive file names.
+The `stripcrsfromname` option strips nulls, carriage returns and linefeeds from drive file names.
 This option is special purpose and will not generally be used.
