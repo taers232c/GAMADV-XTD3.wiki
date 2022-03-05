@@ -12,9 +12,9 @@
   - [Update Chrome policy](#update-chrome-policy)
   - [Delete Chrome policy](#delete-chrome-policy)
   - [Display Chrome policies](#display-chrome-policies)
-  
   - [Copy policies set directly in one OU to another OU](#copy-policies-set-directly-in-one-ou-to-another-ou)
   - [Chrome Policy Schema Table](#chrome-policy-schema-table)
+
 ## API documentation
 
 * https://developers.google.com/chrome/policy/guides/policy-api
