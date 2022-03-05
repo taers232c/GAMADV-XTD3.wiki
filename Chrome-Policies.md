@@ -8,9 +8,11 @@
   - [Display a specific Chrome policy schema](#display-a-specific-chrome-policy-schema)
   - [Display all or filtered Chrome policy schemas](#display-all-or-filtered-chrome-policy-schemas)
   - [Display Chrome policy schemas in same format as Standard GAM](#display-chrome-policy-schemas-in-same-format-as-standard-gam)
+  - [Create a Chrome policy image](#create-a-chrome-policy-image)
   - [Update Chrome policy](#update-chrome-policy)
   - [Delete Chrome policy](#delete-chrome-policy)
   - [Display Chrome policies](#display-chrome-policies)
+  
   - [Copy policies set directly in one OU to another OU](#copy-policies-set-directly-in-one-ou-to-another-ou)
   - [Chrome Policy Schema Table](#chrome-policy-schema-table)
 ## API documentation
@@ -125,6 +127,22 @@ SchemaName: description
     description
   Field: TYPE_LIST
     description
+```
+
+## Create a Chrome policy image
+You must upload an image file in order to use it in Chrome policies.
+* The file must be MIME type image/jpeg and the file size cannot exceed 16384kb bytes.
+
+The data returned by the command can be used in subsequent `gam update chromepolicy` commands.
+```
+<ChromePolicyImageSchemaName> ::=
+        chrome.devices.managedguest.avatar |
+        chrome.devices.managedguest.wallpaper |
+        chrome.devices.signinwallpaperimage |
+        chrome.users.avatar |
+        chrome.users.wallpaper
+
+gam create chromepolicyimage <ChromePolicyImageSchemaName> <FileName>
 ```
 
 ## Update Chrome policy
