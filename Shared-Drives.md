@@ -363,7 +363,7 @@ gam [<UserTypeEntity>] print drivefileacls <SharedDriveEntityAdmin> [todrive <To
         [formatjson [quotechar <Character>]]
         [adminaccess|asadmin]
 ```
-###Examples:
+### Examples:
 Find all the organizers and file organizers on the Golgafrincham shared drive in CSV form.
 ```
  gam print drivefileacls teamdrive "Golgafrincham" pm role organizer em pm role fileorganizer em oneitemperrow
@@ -403,7 +403,7 @@ gam [<UserTypeEntity>] print teamdriveacls [todrive <ToDriveAttribute>*]
         [formatjson [quotechar <Character>]]
         [adminaccess|asadmin]
 ```
-###Examples:
+### Examples:
 Find all organizers and viewers on the shared drive Heart of Gold in CSV form.
 ```
  gam print teamdriveacls matchname "Heart of Gold" role organizer,reader oneitemperrow
