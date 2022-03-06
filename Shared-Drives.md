@@ -350,13 +350,13 @@ These commands are used to display the ACLs on Shared Drives themselves, not the
 gam [<UserTypeEntity>] info drivefileacl <SharedDriveEntityAdmin> <DriveFilePermissionIDorEmail>
         [showtitles] [formatjson]
         [adminaccess|asadmin]
-gam [<UserTypeEntity>] show drivefileacls <SharedDriveEntity>
+gam [<UserTypeEntity>] show drivefileacls <SharedDriveEntityAdmin>
         <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson]
         [adminaccess|asadmin]
-gam [<UserTypeEntity>] print drivefileacls <SharedDriveEntity> [todrive <ToDriveAttribute>*]
+gam [<UserTypeEntity>] print drivefileacls <SharedDriveEntityAdmin> [todrive <ToDriveAttribute>*]
         <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         [oneitemperrow] [showtitles] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
