@@ -82,9 +82,13 @@ specify `basicpermissions` and additional permission fields, e.g., `permissions.
         title|
         title_natural|
         viewedbymedate|viewedbymetime
-
 <DriveFileACLRole> ::=
-        commenter|contentmanager|editor|fileorganizer|organizer|owner|reader|writer
+        commenter|
+        contentmanager|fileorganizer|
+        contributor|editor|writer|
+        manager|organizer|owner|
+        reader|viewer
+<DriveFileACLRoleList> ::= "<DriveFileACLRole>(,<DriveFileACLRole>)*"
 <DriveFileACLType> ::= anyone|domain|group|user
 <DriveFilePermission> ::=
         anyone|anyonewithlink|
@@ -206,6 +210,7 @@ When deleting permissions from JSON data, permissions with role `owner` true are
 gam <UserTypeEntity> info drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
         [showtitles] [formatjson]
 gam <UserTypeEntity> show drivefileacls <DriveFileEntity>
+        (role|roles <DriveFileACLRoleList>)*
         <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         [includepermissionsforview published]
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
@@ -213,6 +218,7 @@ gam <UserTypeEntity> show drivefileacls <DriveFileEntity>
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [formatjson]
 gam <UserTypeEntity> print drivefileacls <DriveFileEntity> [todrive <ToDriveAttributes>*]
+        (role|roles <DriveFileACLRoleList>)*
         <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         [includepermissionsforview published]
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
@@ -228,7 +234,9 @@ By default, all files specified are displayed; use the following option to selec
 * `<PermissionMatch>* [<PermissionMatchAction>] pmselect` - Use permission matching to select files
 
 By default, all ACLS are displayed; use the following option to select a subset of the ACLS to display.
+* `role|roles <DriveFileACLRoleList>` - Display ACLs for the specified roles only.
 * `<PermissionMatch>* [<PermissionMatchAction>]` - Use permission matching to display a subset of the ACLs for each file; this only applies when `pmselect` is not specified
+
 
 With `print drivefileacls` or `show drivefileacls formatjson`, the ACLs selected for display are all output on one row/line as a repeating item with the matching file id.
 When `oneitemperrow` is specified, each ACL is output on a separate row/line with the matching file id. This simplifies processing the CSV file with subsequent Gam commands.

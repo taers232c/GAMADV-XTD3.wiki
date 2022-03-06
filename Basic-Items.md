@@ -226,11 +226,13 @@
         voicestarter | gvstarter | googlevoicestarter | 1010330003 |
         workspacefrontline | workspacefrontlineworker | 1010020030 |
         wsbizplus | workspacebusinessplus | 1010020025 |
+        wsbizplusarchived | workspacebusinessplusarchived | 1010340003 |
         wsbizstan | workspacebusinessstandard | 1010020028 |
         wsbizstart | workspacebusinessstarter | 1010020027 |
         wsentess | workspaceenterpriseessentials | 1010060003 |
         wsentplus | workspaceenterpriseplus | gae | gse | enterprise | gsuiteenterprise | 1010020020 |
         wsentstan | workspaceenterprisestandard | 1010020026 |
+        wsentstanarchived | workspaceenterprisestandardarchived | 1010340004 |
         wsess | workspaceesentials | gsuiteessentials | essentials | d4e | driveenterprise | drive4enterprise | 1010060001
 ```
 ## Items built from primitives
@@ -261,7 +263,7 @@
         never|
         now|today
 <RegularExpression> ::= <String>
-        See: https://docs.python.org/3.9/library/re.html
+        See: https://docs.python.org/3/library/re.html
 <ProjectID> ::= <String>
         Must match this Python Regular Expression: [a-z][a-z0-9-]{4,28}[a-z0-9]
 <ServiceAccountName> ::= <String>
@@ -285,7 +287,7 @@
 <CalendarItem> ::= <EmailAddress>|<String>
 <GIGroupAlias> ::= <EmailAddress>|<String>
 <GIGroupItem> ::= <EmailAddress>|<UniqueID>|groups/<String>
-<CIGroupType> ::= customer|group|serviceaccount|user
+<CIGroupType> ::= customer|group|other|serviceaccount|user
 <ChatMember> ::= spaces/<String>/members/<String>
 <ChatMessage> ::= spaces/<String>/messages/<String>
 <ChatSpace> ::= spaces/<String> | <String>
@@ -401,10 +403,10 @@
 <OrgUnitID> ::= id:<String>
 <OrgUnitPath> ::= /|(/<String>)+
 <OrgUnitItem> ::= <OrgUnitID>|<OrgUnitPath>
+<OtherContactsResourceName> ::= otherContacts/<String>
 <ParameterKey> ::= <String>
 <ParameterValue> ::= <String>
 <Password> ::= <String>
-<OtherContactResourceName> ::= otherContacts/<String>
 <PeopleResourceName> ::= people/<String>
 <PrinterID> ::= <String>
 <ProjectID> ::= <String>
@@ -434,6 +436,8 @@
         See: https://support.google.com/mail/answer/7190
 <QueryGroup> ::= <String>
         See: https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
+<QueryMemberRestrictions> ::= <String>
+        See: https://cloud.google.com/identity/docs/reference/rest/v1beta1/SecuritySettings#MemberRestriction
 <QueryMobile> ::= <String>
         See: https://support.google.com/a/answer/7549103
 <QueryTeamDrive> ::= <String>
@@ -465,7 +469,12 @@
 <SMTPHostName> ::= <String>
 <StudentItem> ::= <EmailAddress>|<UniqueID>|<String>
 <Tag> ::= <String>
-<SharedDriveACLRole> ::= commenter|contentmanager|fileorganizer|manager|organizer|reader|writer
+<SharedDriveACLRole> ::=
+        commenter|
+        contentmanager|fileorganizer|
+        contributor|editor|writer|
+        manager|organizer|owner|
+        reader|viewer
 <SharedDriveID> ::= <String>
 <SharedDriveName> ::= <String>
 <ThreadID> ::= <String>
