@@ -366,7 +366,6 @@ gam [<UserTypeEntity>] print drivefileacls <SharedDriveEntityAdmin> [todrive <To
 ```
 Example:  Find all the organizers and file organizers on the Golgafrincham shared drive in CSV form.
 > gam print drivefileacls teamdrive "Golgafrincham" pm role organizer em pm role fileorganizer em oneitemperrow
-
 ```
 
 By default, all Shared Drives specified are displayed; use the following option to select a subset of those Shared Drives.
@@ -406,7 +405,6 @@ gam [<UserTypeEntity>] print teamdriveacls [todrive <ToDriveAttribute>*]
 
 ```
 Example: Find all organizers and viewers on the shared drive Heart of Gold in CSV form.
-
 >gam print teamdriveacls matchname "Heart of Gold" role organizer,reader oneitemperrow
 ```
 
