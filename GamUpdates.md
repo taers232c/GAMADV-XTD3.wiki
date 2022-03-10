@@ -7,6 +7,14 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.16.10
+
+Fixed bug in `gam <UserTypeEntity> print notes ... formatjson` where carriage returns and line feeds
+were not properly displayed.
+
+Fixed bug in `gam <UserTypeEntity> create note ... json` where carriage returns and line feeds
+were not properly input.
+
 ### 6.16.09
 
 Added option `role|roles <DriveFileACLRoleList>` to `gam <UserTypeEntity> print|show drivefileacls`
