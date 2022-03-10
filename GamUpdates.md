@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.16.11
+
+Fixed bug in `gam <UserTypeEntity> show notes` that caused a trap when a note has no text
+or a check box has no text.
+
 ### 6.16.10
 
 Fixed bug in `gam <UserTypeEntity> print notes ... formatjson` where carriage returns and line feeds
