@@ -29,6 +29,7 @@
         contextawareaccess|
         currents|gplus|google+|
         datastudio|
+        domain|
         drive|doc|docs|
         gcp|
         groups|group|
