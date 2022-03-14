@@ -7,6 +7,19 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.16.14
+
+Added command to replace domain names in contact email addresses; this can be useful
+when merging/renaming domains.
+```
+gam <UserTypeEntity> replacedomain contacts
+        [<PeopleResourceNameEntity>|<PeopleUserContactSelection>]
+        [matchType [<Boolean>]]
+        (domain <OldDomainName> <NewDomainName>)+
+```
+
+Fixed sorting of permissions in `gam <UserTypeEntity> print drivefileacls`.
+
 ### 6.16.13
 
 Fixed the fix in 6.16.12.
