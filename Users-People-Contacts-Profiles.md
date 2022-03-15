@@ -319,13 +319,13 @@ options can be specified.
 ```
 gam <UserTypeEntity> replacedomain contacts
         [<PeopleResourceNameEntity>|<PeopleUserContactSelection>]
-        [matchType [<Boolean>]]
         (domain <OldDomainName> <NewDomainName>)+
 ```
-If neither `<PeopleResourceNameEntity>` or `<PeopleUserContactSelection>` is specified, all contact email addresses are updated..
+If neither `<PeopleResourceNameEntity>` or `<PeopleUserContactSelection>` is specified, all contact email addresses are updated
+as applicable.
 
-By default, the email type `work|home|other|<String>` is ignored, all email aaddresses, regardless of type,
-will be updated. If `matchtype` is true, only  email addresses with the same type will be updated.
+If `<PeopleUserContactSelection>` specifies `emailmatchpattern <RegularExpression>`, only email addresses within the contact that match `<RegularExpression>`
+are updated.
 
 ## Display User Contacts
 ### Display as an indented list of keys and values.
