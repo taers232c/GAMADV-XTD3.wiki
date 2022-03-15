@@ -10,7 +10,7 @@
 - [Delete User Contacts](#delete-user-contacts)
 - [Clear Old Email Addresses From Contacts](#clear-old-email-addresses-from-contacts)
 - [Delete Duplicate Email Addresses Within Contacts](#delete-duplicate-email-addresses-within-contacts)
-- [Replace Domain Names in Contact Email Addresses](#replace-domain-names-in-contact-email-addresses])
+- [Replace Domain Names in Contact Email Addresses](#replace-domain-names-in-contact-email-addresses)
 - [Display User Contacts](#display-user-contacts)
 - [Manage User Contact Photos](#manage-user-contact-photos)
 - [Copy User Other Contacts to My Contacts](#copy-user-other-contacts-to-my-contacts)
