@@ -19,11 +19,11 @@ gam <UserTypeEntity> delete|del token|tokens clientid <ClientID>
 ## Display a user's tokens
 ```
 gam <UserTypeEntity> print tokens|token [todrive <ToDriveAttributes>*] [clientid <ClientID>]
-        [orderby clientid|displaytext] [delimiter <Character>]
+        [aggregateusersby|orderby clientid|id|appname|displaytext] [delimiter <Character>]
 gam <UserTypeEntity> show tokens|token|3lo|oauth [clientid <ClientID>]
-        [orderby clientid|displaytext]
+        [aggregateusersby|orderby clientid|id|appname|displaytext]
 gam print tokens|token [todrive <ToDriveAttributes>*] [clientid <ClientID>]
-        [orderby clientid|displaytext] [delimiter <Character>]
+        [aggregateusersby|orderby clientid|id|appname|displaytext] [delimiter <Character>]
         [<UserTypeEntity>]
 ```
 By default, all client tokens for a user are displayed, use `clientid <ClientID>` to display a specific client token.
