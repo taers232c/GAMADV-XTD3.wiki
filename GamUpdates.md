@@ -32,7 +32,6 @@ when merging/renaming domains.
 ```
 gam <UserTypeEntity> replacedomain contacts
         [<PeopleResourceNameEntity>|<PeopleUserContactSelection>]
-        [matchType [<Boolean>]]
         (domain <OldDomainName> <NewDomainName>)+
 ```
 
