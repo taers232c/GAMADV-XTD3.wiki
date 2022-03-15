@@ -200,7 +200,7 @@ For multiple names you must enter: `gam info contactgroup "'Sales Contacts','Tec
 
 ## Select User Contacts
 You specify contacts by ID or by selection qualifiers.
-### For commands other than `print|show'
+### For commands other than `print|show`
 ```
 <PeopleUserContactSelection> ::=
         [query <QueryContact>]
