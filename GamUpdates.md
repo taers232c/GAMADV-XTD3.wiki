@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.16.15
+
+Updated to allow new 10 million cell limit in Google Sheets.
+* See: https://workspaceupdates.googleblog.com/2022/03/ten-million-cells-google-sheets.html
+
 ### 6.16.14
 
 Added command to replace domain names in contact email addresses; this can be useful
