@@ -10,6 +10,7 @@
 - [Delete User Contacts](#delete-user-contacts)
 - [Clear Old Email Addresses From Contacts](#clear-old-email-addresses-from-contacts)
 - [Delete Duplicate Email Addresses Within Contacts](#delete-duplicate-email-addresses-within-contacts)
+- [Replace Domain Names in Contact Email Addresses](#replace-domain-names-in-contact-email-addresses])
 - [Display User Contacts](#display-user-contacts)
 - [Manage User Contact Photos](#manage-user-contact-photos)
 - [Copy User Other Contacts to My Contacts](#copy-user-other-contacts-to-my-contacts)
@@ -310,6 +311,21 @@ If neither `<PeopleResourceNameEntity>` or `<PeopleUserContactSelection>` is spe
 
 By default, the email type `work|home|other|<String>` is ignored, all duplicates, regardless of type,
 will be deleted. If `matchtype` is true, only duplicate email addresses with the same type will be deleted.
+
+## Replace Domain Names in Contact Email Addresses
+This command replaces domain names in contact email addresses; this can be useful
+when merging/renaming domains; multiple `domain <OldDomainName> <NewDomainName>`
+options can be specified.
+```
+gam <UserTypeEntity> replacedomain contacts
+        [<PeopleResourceNameEntity>|<PeopleUserContactSelection>]
+        [matchType [<Boolean>]]
+        (domain <OldDomainName> <NewDomainName>)+
+```
+If neither `<PeopleResourceNameEntity>` or `<PeopleUserContactSelection>` is specified, all contact email addresses are updated..
+
+By default, the email type `work|home|other|<String>` is ignored, all email aaddresses, regardless of type,
+will be updated. If `matchtype` is true, only  email addresses with the same type will be updated.
 
 ## Display User Contacts
 ### Display as an indented list of keys and values.
