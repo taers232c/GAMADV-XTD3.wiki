@@ -7,6 +7,12 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.16.18
+
+Fixed bug in `gam update contactphotos` and `gam <UserTypeEntity> update contactphotos` where
+option `drivedir|(sourcefolder <FilePath>)` was not properly processed. Unfortunately, the
+Domain Shared Contacts API seems to be broken when trying to manage contact photos.
+
 ### 6.16.17
 
 Updated `gam <UserTypeEntity> replacedomain contacts emailmatchpattern <RegularExpression> domain <OldDomainName> <NewDomainName>`
