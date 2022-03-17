@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.16.19
+
+Fixed bug in `gam print vaultcounts matter <MatterItem> corpus mail accounts <EmailAddressEntity>` where
+extraneous lines `emails,0,` appeared in the output.
+
 ### 6.16.18
 
 Fixed bug in `gam update contactphotos` and `gam <UserTypeEntity> update contactphotos` where
