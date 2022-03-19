@@ -6,7 +6,6 @@
 - [Create a Form](#create-a-form)
 - [Display Forms](#display-forms)
 - [Display Form Responses](#display-form-responses)
-- [Examples](#examples)
 
 ## API documentation
 * https://developers.google.com/forms/api/reference/rest
@@ -99,13 +98,13 @@ By default, GAM displays all form responses, you can filter by response time:
 * `timestamp >= <Time>` - Display all form responses submitted at or after `<Time>`
 
 For example, to get the form responses submitted since the beginning of the year:
-`filter timestamp >= 2022-01-01T00:00:00Z'
+* `filter timestamp >= 2022-01-01T00:00:00Z`
 
 Use the `filtertime.* <Time>` option to allow times, usually relative, to be substituted into the `filter <String>` option.
 The characters following `filtertime` can be any combination of lowercase letters and numbers.
 
 For example, to get the responses subnitted in the last four hours:
-`filtertime4h -4h filter "timestamp >= #filtertime4h#`
+* `filtertime4h -4h filter "timestamp >= #filtertime4h#`
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the form response in JSON format
@@ -120,13 +119,13 @@ By default, GAM displays all form responses, you can filter by response time:
 * `timestamp >= <Time>` - Display all form responses submitted at or after `<Time>`
 
 For example, to get the form responses submitted since the beginning of the year:
-`filter timestamp >= 2022-01-01T00:00:00Z'
+* `filter timestamp >= 2022-01-01T00:00:00Z`
 
 Use the `filtertime.* <Time>` option to allow times, usually relative, to be substituted into the `filter <String>` option.
 The characters following `filtertime` can be any combination of lowercase letters and numbers.
 
 For example, to get the responses subnitted in the last four hours:
-`filtertime4h -4h filter "timestamp >= #filtertime4h#`
+* `filtertime4h -4h filter "timestamp >= #filtertime4h#`
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
