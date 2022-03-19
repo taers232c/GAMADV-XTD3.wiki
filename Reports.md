@@ -17,6 +17,11 @@
 ## Definitions
 ```
 <DayOfWeek> ::= mon|tue|wed|thu|fri|sat|sun
+<Time> ::=
+        <Year>-<Month>-<Day>(<Space>|T)<Hour>:<Minute>:<Second>[.<MilliSeconds>](Z|(+|-(<Hour>:<Minute>))) |
+        (+|-)<Number>(m|h|d|w|y) |
+        never|
+        now|today
 ```
 ## Activity reports
 ```

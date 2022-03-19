@@ -203,7 +203,7 @@ If `stripnameprefix <String>` is specified, `<String>` will be stripped from the
 
 By default, the user, file name and id values are displayed on stdout.
 * `csv [todrive <ToDriveAttribute>*]` - Write user, file name and id values to a CSV file.
-  * `addcsvdata <FieldName> <String>` - Add additional columns of data from the command lineto the output
+  * `addcsvdata <FieldName> <String>` - Add additional columns of data from the command line to the output
 * `returnidonly` - Display just the file ID of the created file as output
 * `returnlinkonly` - Display just the file webViewLink of the created file as output
 * `returneditlinkonly` - Display just the file editLink of the created file as output
