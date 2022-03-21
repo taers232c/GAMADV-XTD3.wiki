@@ -24,6 +24,9 @@ Create an S/MIME configuration for a sendas address of a user.
 gam <UserTypeEntity> create|add smime file <FileName> [password <Password>]
         [sendas|sendasemail <EmailAddress>] [default]
 ```
+`<FileName>` is in PKCS#12 format and contains a single private/public key pair and certificate chain. 
+If the PKCS#12 data is encrypted, `password <Password>`  should be set appropriately.
+
 If `sendas|sendasemail <EmailAddress>` is not specified, the user's primary email address is used as the sendas address.
 
 Use `default` to indicate that this configuration is the default for the sendas address.
