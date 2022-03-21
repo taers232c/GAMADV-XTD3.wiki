@@ -16,7 +16,7 @@ To use these commands you must add the 'Forms API' to your project and update yo
 Forms are identified by their <DriveFileID>.
 ```
 gam update project
-gam user user@domain.com check serviceaccount
+gam user user@domain.com update serviceaccount
 ```
 
 ## Definitions

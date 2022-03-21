@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.17.01
+
+Fixed bug in `gam <UserTypeEntity> print forms` that caused a trap when a form has no title.
+
 ### 6.17.00
 
 Added initial support for the Forms API.
