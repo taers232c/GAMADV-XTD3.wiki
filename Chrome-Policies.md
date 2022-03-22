@@ -288,6 +288,7 @@ gam config csv_input_row_filter "direct:boolean:true" csv ChromePolicies.csv gam
 ```
 
 ## Chrome Policy Schema Table
+```
 chrome.devices.AdvancedBatteryChargeMode: Advanced Charge battery mode.
   advancedBatteryChargeModeEnabled: TYPE_BOOL
     true: None
@@ -341,6 +342,11 @@ chrome.devices.DeviceDebugPacketCaptureAllowed: Debug network packet captures.
     true: Allow user to perform network packet captures.
     false: Do not allow user to perform network packet captures.
 
+chrome.devices.DeviceInternationalizationShortcutsEnabled: International keyboard shortcuts mapping.
+  deviceInternationalizationShortcutsEnabled: TYPE_BOOL
+    true: International keyboard shortcuts are mapped to the location of the keys in the keyboard instead of the glyph of the key.
+    false: International keyboard shortcuts are mapped to the glyph of the keys instead of key location on the keyboard.
+
 chrome.devices.DeviceLoginScreenAutocompleteDomainGroup: Autocomplete domain.
   loginScreenDomainAutoComplete: TYPE_BOOL
     true: Use the domain name set in the field 'loginScreenDomainAutoCompletePrefix' for autocomplete at sign-in.
@@ -379,6 +385,29 @@ chrome.devices.DevicePowerwashAllowed: Powerwash.
   devicePowerwashAllowed: TYPE_BOOL
     true: Allow powerwash to be triggered.
     false: Do not allow powerwash to be triggered.
+
+chrome.devices.DeviceScheduledReboot: Scheduled reboot.
+  deviceScheduledRebootEnabled: TYPE_BOOL
+    true: None
+    false: None
+  deviceScheduledRebootFrequency: TYPE_ENUM
+    DAILY:
+    WEEKLY:
+    MONTHLY:
+  deviceScheduledRebootDayOfWeek: TYPE_ENUM
+    MONDAY:
+    TUESDAY:
+    WEDNESDAY:
+    THURSDAY:
+    FRIDAY:
+    SATURDAY:
+    SUNDAY:
+  deviceScheduledRebootDayOfMonth: TYPE_INT64
+    N/A
+  hours: TYPE_INT32
+  minutes: TYPE_INT32
+  seconds: TYPE_INT32
+  nanos: TYPE_INT32
 
 chrome.devices.DeviceScreenSettings: Screen settings.
   allowUserDisplayChanges: TYPE_BOOL
@@ -1088,9 +1117,9 @@ chrome.devices.managedguest.ExternalStorage: External storage devices.
 
 chrome.devices.managedguest.FastPairEnabled: Fast Pair (fast Bluetooth pairing).
   fastPairEnabled: TYPE_ENUM
-    UNSET: Allow the user to decide.
+    UNSET: Disable Fast Pair (fast Bluetooth pairing) by default.
     FALSE: Force Fast Pair (fast Bluetooth pairing) to be disabled.
-    TRUE: Force Fast Pair (fast Bluetooth pairing) to be enabled.
+    TRUE: Allow Fast Pair (fast Bluetooth pairing) to be enabled by the user.
 
 chrome.devices.managedguest.FileSystemRead: File system read access.
   defaultFileSystemReadGuardSetting: TYPE_ENUM
@@ -1635,6 +1664,8 @@ chrome.devices.managedguest.StartupBrowserLaunch: Browser launch on startup.
 chrome.devices.managedguest.StartupPages: Pages to load on startup.
   restoreOnStartupUrls: TYPE_LIST
     Startup pages. Example: https://example.com.
+  restoreOnStartup: TYPE_ENUM
+    : Open a list of URLs.
 
 chrome.devices.managedguest.StickyKeysEnabled: Sticky keys.
   stickyKeysEnabled: TYPE_ENUM
@@ -1702,6 +1733,12 @@ chrome.devices.managedguest.UserAgentClientHintsEnabled: User-Agent client hints
   userAgentClientHintsEnabled: TYPE_BOOL
     true: Allow User-Agent client hints.
     false: Disable User-Agent client hints.
+
+chrome.devices.managedguest.UserAgentReduction: User-Agent Reduction.
+  userAgentReduction: TYPE_ENUM
+    DEFAULT: Allow reduction controlled via Field-Trials and Origin-Trials.
+    FORCE_DISABLED: Disable reduction for all origins.
+    FORCE_ENABLED: Enable reduction for all origins.
 
 chrome.devices.managedguest.UserFeedbackAllowed: Allow user feedback.
   userFeedbackAllowed: TYPE_BOOL
@@ -1884,11 +1921,11 @@ chrome.devices.ThrottleDeviceBandwidth: Throttle device bandwidth.
 
 chrome.devices.Timezone: Timezone.
   timezoneDetectionType: TYPE_ENUM
-    USERS_DECIDE:
-    DISABLED:
-    IP_ONLY:
-    SEND_WIFI_ACCESS_POINTS:
-    SEND_ALL_LOCATION_INFO:
+    USERS_DECIDE: Let users decide.
+    DISABLED: Never auto-detect timezone.
+    IP_ONLY: Always use coarse timezone detection.
+    SEND_WIFI_ACCESS_POINTS: Always send wifi access points to server while resolving timezone.
+    SEND_ALL_LOCATION_INFO: Send all location information.
   value: TYPE_STRING
 
 chrome.devices.TpmFirmwareUpdate: TPM firmware update.
@@ -1955,6 +1992,15 @@ chrome.printers.AllowForManagedGuest: Allows a printer for Managed Guest in a gi
   allowForManagedGuest: TYPE_BOOL
 
 chrome.printers.AllowForUsers: Allows a printer for users in a given organization.
+  allowForUsers: TYPE_BOOL
+
+chrome.printservers.AllowForDevices: Allows a print server for devices in a given organization.
+  allowForDevices: TYPE_BOOL
+
+chrome.printservers.AllowForManagedGuest: Allows a print server for Managed Guest in a given organization.
+  allowForManagedGuest: TYPE_BOOL
+
+chrome.printservers.AllowForUsers: Allows a print server for users in a given organization.
   allowForUsers: TYPE_BOOL
 
 chrome.users.AbusiveExperienceInterventionEnforce: Abusive Experience Intervention.
@@ -2072,8 +2118,8 @@ chrome.users.AndroidBackupRestoreServiceEnabled: Control Android backup and rest
 
 chrome.users.AndroidGoogleLocationServicesEnabled: Google location services.
   arcGoogleLocationServicesEnabled: TYPE_ENUM
-    DISABLED: Disable location services for Android apps in Chrome OS.
-    UNDER_USER_CONTROL: Allow the user to decide whether an Android app in Chrome OS can use location services.
+    DISABLED: Disable location services during initial setup for Android apps on Chrome OS.
+    UNDER_USER_CONTROL: Allow the user to decide whether to use location services for Android apps on Chrome OS during initial setup.
 
 chrome.users.AppCacheForceEnabled: AppCache.
   appCacheForceEnabled: TYPE_BOOL
@@ -2366,6 +2412,11 @@ chrome.users.BrowserSwitcherKeepLastChromeTab: Keep last Chrome tab.
     true: Keep at least one Chrome tab open.
     false: Close Chrome completely.
 
+chrome.users.BrowserSwitcherParsingMode: Sitelist parsing mode.
+  browserSwitcherParsingMode: TYPE_ENUM
+    DEFAULT: Default.
+    IE_SITE_LIST_MODE: Enterprise Mode IE/Edge compatible.
+
 chrome.users.BrowserSwitcherUrlGreylist: Websites to open in either browser.
   browserSwitcherUrlGreylist: TYPE_LIST
     URLs to websites to open in either browser.
@@ -2497,6 +2548,11 @@ chrome.users.Cookies: Cookies.
     Block Cookies for URL Patterns. Urls to block cookies.
   cookiesSessionOnlyForUrls: TYPE_LIST
     Allow session-only cookies for URL patterns. Urls to allow session-only cookies.
+
+chrome.users.CorsNonWildcardRequestHeadersSupport: CORS non-wildcard request headers support.
+  corsNonWildcardRequestHeadersSupport: TYPE_BOOL
+    true: Support CORS non-wildcard request headers.
+    false: Do not support CORS non-wildcard request headers.
 
 chrome.users.CpuTaskScheduler: CPU task scheduler.
   schedulerConfiguration: TYPE_ENUM
@@ -3221,6 +3277,13 @@ chrome.users.PluginVmRequiredDiskSpace: Required disk space.
   pluginVmRequiredFreeDiskSpace: TYPE_INT64
     Required free disk space (GB).
 
+chrome.users.PolicyPrecedence: Policy precedence.
+  policyPrecedence: TYPE_ENUM
+    DEFAULT: Machine > Machine cloud > OS user > Chrome profile.
+    CLOUD_MACHINE: Machine cloud > Machine > OS user > Chrome profile.
+    CLOUD_USER: Machine > Chrome profile > Machine cloud > OS user.
+    BOTH: Chrome profile > Machine cloud > Machine > OS user.
+
 chrome.users.Popups: Pop-ups.
   defaultPopupsSetting: TYPE_ENUM
     UNSET: Allow the user to decide.
@@ -3326,6 +3389,11 @@ chrome.users.ProfilePickerOnStartupAvailability: Profile picker availability on 
     ENABLED: Allow the user to decide.
     DISABLED: Do not show profile picker at browser startup.
     FORCED: Always show profile picker at browser startup.
+
+chrome.users.ProjectorEnabled: Projector.
+  projectorEnabled: TYPE_BOOL
+    true: Enable Projector.
+    false: Disable Projector.
 
 chrome.users.PromotionalTabsEnabled: Promotional content.
   promotionalTabsEnabled: TYPE_BOOL
@@ -3654,7 +3722,7 @@ chrome.users.SpellcheckEnabled: Spell check.
     FALSE: Disable spell check.
     TRUE: Enable spell check.
   spellcheckLanguage: TYPE_LIST
-    N/A
+    {'value': 'af', 'description': 'Afrikaans.'}
   spellcheckLanguageBlocklist: TYPE_LIST
     N/A
 
@@ -3689,6 +3757,8 @@ chrome.users.SslVersionMin: Minimum SSL version enabled.
 chrome.users.StartupPages: Pages to load on startup.
   restoreOnStartupUrls: TYPE_LIST
     Startup pages. Example: https://example.com.
+  restoreOnStartup: TYPE_ENUM
+    : Open a list of URLs.
 
 chrome.users.StickyKeysEnabled: Sticky keys.
   stickyKeysEnabled: TYPE_ENUM
@@ -3807,6 +3877,17 @@ chrome.users.UserAgentClientHintsEnabled: User-Agent client hints.
   userAgentClientHintsEnabled: TYPE_BOOL
     true: Allow User-Agent client hints.
     false: Disable User-Agent client hints.
+
+chrome.users.UserAgentClientHintsGreaseUpdateEnabled: User-Agent Client Hints GREASE Update.
+  userAgentClientHintsGreaseUpdateEnabled: TYPE_BOOL
+    true: Allow the updated User-Agent GREASE algorithm to be run.
+    false: Force the prior User-Agent GREASE algorithm to be used.
+
+chrome.users.UserAgentReduction: User-Agent Reduction.
+  userAgentReduction: TYPE_ENUM
+    DEFAULT: Allow reduction controlled via Field-Trials and Origin-Trials.
+    FORCE_DISABLED: Disable reduction for all origins.
+    FORCE_ENABLED: Enable reduction for all origins.
 
 chrome.users.UserDataSnapshotRetentionLimit: User data snapshot limits.
   userDataSnapshotRetentionLimit: TYPE_INT64
@@ -3967,5 +4048,4 @@ chrome.users.WpadQuickCheckEnabled: WPAD optimization.
     true: Enable Web Proxy Auto-Discovery (WPAD) optimization.
     false: Disable Web Proxy Auto-Discovery (WPAD) optimization.
 
-```
 ```
