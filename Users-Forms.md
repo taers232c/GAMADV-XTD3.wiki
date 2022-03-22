@@ -4,6 +4,7 @@
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Create a Form](#create-a-form)
+- [Update a Form](#update-a-form)
 - [Display Forms](#display-forms)
 - [Display Form Responses](#display-form-responses)
 
@@ -43,7 +44,8 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 
 ## Create a Form
 ```
-gam <UserTypeEntity> create form title <String> [description <String>]
+gam <UserTypeEntity> create form
+        title <String> [description <String>] [isquiz [Boolean>]
         [drivefilename <DriveFileName>] [<DriveFileParentAttribute>]
         [csv [todrive <ToDriveAttribute>*]] [returnidonly]
 ```
@@ -62,6 +64,15 @@ Windows PowerShell
 $fileId = & gam user user@domain.com create form title "xyz" ... returnidonly
 ```
 The file ID will only be valid when the return code of the command is 0; program accordingly.
+
+## Update a Form
+Select forms with `<DriveFileEntity>`:
+* `<DriveFileID>` - Update a specific form
+* `my_forms` - Update all forms owned by the user
+```
+gam <UserTypeEntity> update form <DriveFileEntity>
+        [title <String>] [description <String>] [isquiz [Boolean>]
+```
 
 ## Display Forms
 Select forms with `<DriveFileEntity>`:
