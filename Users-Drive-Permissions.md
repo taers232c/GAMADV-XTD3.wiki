@@ -140,6 +140,8 @@ From the Google Drive API documentation.
     * `enforceSingleParent=false` - The item is moved to the new owner's My Drive root folder and all prior parents removed.
     * `enforceSingleParent=true` - The item is moved to the new owner's My Drive root folder and all prior parents removed.
 
+The option `expiration <Time>` is only valid for `role commenter|reader|viewer`.
+
 By default, the file ID is displayed in the output; to see the file name, use the `showtitles`
 option; this requires an additional API call per file.
 
@@ -178,6 +180,8 @@ gam <UserTypeEntity> create|add permissions <DriveFileEntity> <DriveFilePermissi
         [enforcesingleparent <Boolean>] [movetonewownersroot <Boolean>]
         <PermissionMatch>* [<PermissionMatchAction>]
 ```
+The option `expiration <Time>` is only valid for `role commenter|reader|viewer`.
+
 From the Google Drive API documentation.
 * `enforcesingleparent` - This parameter only takes effect if the item is not in a shared drive.
   * `false` - Do not opt in to API behavior that aims for all items to have exactly one parent. Default.
