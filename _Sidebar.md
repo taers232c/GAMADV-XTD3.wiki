@@ -69,6 +69,7 @@ Client Access
 * [Classroom - Guardians](Classroom-Guardians)
 * [Classroom - Invitations](Classroom-Invitations)
 * [Classroom - Membership](Classroom-Membership)
+* [Cloud Channel](Cloud-Channel)
 * [Cloud Identity Devices](Cloud-Identity-Devices)
 * [Cloud Identity Groups](Cloud-Identity-Groups)
 * [Cloud Identity Groups - Membership](Cloud-Identity-Groups-Membership)
