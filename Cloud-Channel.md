@@ -1,6 +1,7 @@
 # Cloud Channel
 - [API documentation](#api-documentation)
 - [Products](#products)
+- [Notes](#notes)
 - [Definitions](#definitions)
 - [Display Channel Customers](#display-channel-customers)
 - [Display Channel Customer Entitlements](#display-channel-customer-entitlements)
