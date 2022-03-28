@@ -94,18 +94,28 @@ gam oauth create
 gam show channelcustomers
         [accountid <AccountID>] [filter <String>]
         [fields <ChannelCustomerFieldList>]
-	[maxresults <Integer>]
+	[maxresults <Number>]
         [formatjson]
 ```
+If `accountid <AccountID>` is omitted, the `customer_id` value from `gam.cfg` is used.
+
+When retrieving lists of customers from Cloud Channel API, how many should be retrieved in each API call.
+* `maxresults <Number>` - How many customers to retrieve in each API call; default is 50, the maximum.
+
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam print channelcustomers [todrive <ToDriveAttribute>*]
         [accountid <AccountID>] [filter <String>]
         [fields <ChannelCustomerFieldList>]
-	[maxresults <Integer>]
+	[maxresults <Number>]
         [formatjson [quotechar <Character>]]
 ```
+If `accountid <AccountID>` is omitted, the `customer_id` value from `gam.cfg` is used.
+
+When retrieving lists of customers from Cloud Channel API, how many should be retrieved in each API call.
+* `maxresults <Number>` - How many customers to retrieve in each API call; default is 50, the maximum.
+
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
@@ -117,18 +127,24 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 gam show channelcustomerentitlements
         ([accountid <AccountID>] customerid <CustomerID>)|(name accounts/<AccountID>/customers/<CustomerID>)
         [fields <ChannelCustomerEntitlementsFieldList>]
-	[maxresults <Integer>]
+	[maxresults <Number>]
         [formatjson]
 ```
+When retrieving lists of customer entitlements from Cloud Channel API, how many should be retrieved in each API call.
+* `maxresults <Number>` - How many customer entitlementss to retrieve in each API call; default is 100, the maximum.
+
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam print channelcustomercentitlements [todrive <ToDriveAttribute>*]
         ([accountid <AccountID>] customerid <CustomerID>)|(name accounts/<AccountID>/customers/<CustomerID>)
         [fields <ChannelCustomerEntitlementsFieldList>]
-	[maxresults <Integer>]
+	[maxresults <Number>]
         [formatjson [quotechar <Character>]]
 ```
+When retrieving lists of customer entitlements from Cloud Channel API, how many should be retrieved in each API call.
+* `maxresults <Number>` - How many customer entitlementss to retrieve in each API call; default is 100, the maximum.
+
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
@@ -140,18 +156,28 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 gam show channeloffers
         [accountid <AccountID>] [filter <String>] [language <LanguageCode>]
         [fields <ChannelOfferFieldList>]
-	[maxresults <Integer>]
+	[maxresults <Number>]
         [formatjson]
 ```
+If `accountid <AccountID>` is omitted, the `customer_id` value from `gam.cfg` is used.
+
+When retrieving lists of offers from Cloud Channel API, how many should be retrieved in each API call.
+* `maxresults <Number>` - How many offers to retrieve in each API call; default is 1000, the maximum.
+
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam print channeloffers [todrive <ToDriveAttribute>*]
         [accountid <AccountID>] [filter <String>] [language <LanguageCode>]
         [fields <ChannelOfferFieldList>]
-	[maxresults <Integer>]
+	[maxresults <Number>]
         [formatjson [quotechar <Character>]]
 ```
+If `accountid <AccountID>` is omitted, the `customer_id` value from `gam.cfg` is used.
+
+When retrieving lists of offers from Cloud Channel API, how many should be retrieved in each API call.
+* `maxresults <Number>` - How many offers to retrieve in each API call; default is 1000, the maximum.
+
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
@@ -163,18 +189,28 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 gam show channelproducts
         [accountid <AccountID>] [language <LanguageCode>]
         [fields <ChannelProductFieldList>]
-	[maxresults <Integer>]
+	[maxresults <Number>]
         [formatjson]
 ```
+If `accountid <AccountID>` is omitted, the `customer_id` value from `gam.cfg` is used.
+
+When retrieving lists of products from Cloud Channel API, how many should be retrieved in each API call.
+* `maxresults <Number>` - How many products to retrieve in each API call; default is 1000, the maximum.
+
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam print channelproducts [todrive <ToDriveAttribute>*]
         [accountid <AccountID>] [language <LanguageCode>]
         [fields <ChannelProductFieldList>]
-	[maxresults <Integer>]
+	[maxresults <Number>]
         [formatjson [quotechar <Character>]]
 ```
+If `accountid <AccountID>` is omitted, the `customer_id` value from `gam.cfg` is used.
+
+When retrieving lists of products from Cloud Channel API, how many should be retrieved in each API call.
+* `maxresults <Number>` - How many products to retrieve in each API call; default is 1000, the maximum.
+
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
@@ -186,10 +222,15 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 gam show channelskus
         [accountid <AccountID>] [language <LanguageCode>] [productid <ProductID>]
         [fields <ChannelSKUFieldList>]
-	[maxresults <Integer>]
+	[maxresults <Number>]
         [formatjson]
 ```
+If `accountid <AccountID>` is omitted, the `customer_id` value from `gam.cfg` is used.
+
 If `productid <ProductID>` is omitted, SKUs for all products are displayed.
+
+When retrieving lists of SKUs from Cloud Channel API, how many should be retrieved in each API call.
+* `maxresults <Number>` - How many SKUs to retrieve in each API call; default is 1000, the maximum.
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -197,10 +238,15 @@ By default, Gam displays the information as an indented list of keys and values.
 gam print channelskus [todrive <ToDriveAttribute>*]
         [accountid <AccountID>] [language <LanguageCode>] [productid <ProductID>]
         [fields <ChannelSKUFieldList>]
-	[maxresults <Integer>]
+	[maxresults <Number>]
         [formatjson [quotechar <Character>]]
 ```
+If `accountid <AccountID>` is omitted, the `customer_id` value from `gam.cfg` is used.
+
 If `productid <ProductID>` is omitted, SKUs for all products are displayed.
+
+When retrieving lists of SKUs from Cloud Channel API, how many should be retrieved in each API call.
+* `maxresults <Number>` - How many SKUs to retrieve in each API call; default is 1000, the maximum.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
