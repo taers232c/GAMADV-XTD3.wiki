@@ -274,7 +274,6 @@
 ## Named items
 ```
 <AccessToken> ::= <String>
-<AccountID> ::= <String>
 <AlertID> ::= <String>
 <APIScopeURL> ::= <String>
 <APPID> ::= <String>
@@ -448,6 +447,7 @@
 <QueryVaultCorpus> ::= <String>
         See: https://developers.google.com/vault/reference/rest/v1/matters.holds#CorpusQuery
 <RequestID> ::= <String>
+<ResellerID> ::= <String>
 <ResourceID> ::= <String>
 <SchemaName> ::= <String>
 <Section> ::= <String>

@@ -20,9 +20,9 @@ gam oauth create
 
 ## Definitions
 ```
-<AccountID> ::= <String>
 <CustomerID> ::= <String>
 <ProductID> ::= <String>
+<ResellerID> ::= <String>
 
 <LanguageCode> ::=
         ach|af|ag|ak|am|ar|az|be|bem|bg|bn|br|bs|ca|chr|ckb|co|crs|cs|cy|da|de|
@@ -92,12 +92,12 @@ gam oauth create
 ## Display Channel Customers
 ```
 gam show channelcustomers
-        [accountid <AccountID>] [filter <String>]
+        [resellerid <ResellerID>] [filter <String>]
         [fields <ChannelCustomerFieldList>]
 	[maxresults <Number>]
         [formatjson]
 ```
-If `accountid <AccountID>` is omitted, the `customer_id` value from `gam.cfg` is used.
+If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
 
 When retrieving lists of customers from Cloud Channel API, how many should be retrieved in each API call.
 * `maxresults <Number>` - How many customers to retrieve in each API call; default is 50, the maximum.
@@ -106,12 +106,12 @@ By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam print channelcustomers [todrive <ToDriveAttribute>*]
-        [accountid <AccountID>] [filter <String>]
+        [resellerid <ResellerID>] [filter <String>]
         [fields <ChannelCustomerFieldList>]
 	[maxresults <Number>]
         [formatjson [quotechar <Character>]]
 ```
-If `accountid <AccountID>` is omitted, the `customer_id` value from `gam.cfg` is used.
+If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
 
 When retrieving lists of customers from Cloud Channel API, how many should be retrieved in each API call.
 * `maxresults <Number>` - How many customers to retrieve in each API call; default is 50, the maximum.
@@ -125,11 +125,18 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Display Channel Customer Entitlements
 ```
 gam show channelcustomerentitlements
-        ([accountid <AccountID>] customerid <CustomerID>)|(name accounts/<AccountID>/customers/<CustomerID>)
+        ([resellerid <ResellerID>] customerid <CustomerID>)|(name accounts/<ResellerID>/customers/<CustomerID>)
         [fields <ChannelCustomerEntitlementsFieldList>]
 	[maxresults <Number>]
         [formatjson]
 ```
+If `name accounts/<ResellerID>/customers/<CustomerID>` is specified, `resellerId <ResellerID>` and `customerid <CustomerID>`
+are ignored.
+
+If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
+
+If `customerid <CustomerID>` is omitted, the `customer_id` value from `gam.cfg` is used.
+
 When retrieving lists of customer entitlements from Cloud Channel API, how many should be retrieved in each API call.
 * `maxresults <Number>` - How many customer entitlementss to retrieve in each API call; default is 100, the maximum.
 
@@ -137,11 +144,15 @@ By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam print channelcustomercentitlements [todrive <ToDriveAttribute>*]
-        ([accountid <AccountID>] customerid <CustomerID>)|(name accounts/<AccountID>/customers/<CustomerID>)
+        ([resellerid <ResellerID>] [customerid <CustomerID>])|(name accounts/<ResellerID>/customers/<CustomerID>)
         [fields <ChannelCustomerEntitlementsFieldList>]
 	[maxresults <Number>]
         [formatjson [quotechar <Character>]]
 ```
+If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
+
+If `customerid <CustomerID>` is omitted, the `customer_id` value from `gam.cfg` is used.
+
 When retrieving lists of customer entitlements from Cloud Channel API, how many should be retrieved in each API call.
 * `maxresults <Number>` - How many customer entitlementss to retrieve in each API call; default is 100, the maximum.
 
@@ -154,12 +165,12 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Display Channel Offers
 ```
 gam show channeloffers
-        [accountid <AccountID>] [filter <String>] [language <LanguageCode>]
+        [resellerid <ResellerID>] [filter <String>] [language <LanguageCode>]
         [fields <ChannelOfferFieldList>]
 	[maxresults <Number>]
         [formatjson]
 ```
-If `accountid <AccountID>` is omitted, the `customer_id` value from `gam.cfg` is used.
+If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
 
 When retrieving lists of offers from Cloud Channel API, how many should be retrieved in each API call.
 * `maxresults <Number>` - How many offers to retrieve in each API call; default is 1000, the maximum.
@@ -168,12 +179,12 @@ By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam print channeloffers [todrive <ToDriveAttribute>*]
-        [accountid <AccountID>] [filter <String>] [language <LanguageCode>]
+        [resellerid <ResellerID>] [filter <String>] [language <LanguageCode>]
         [fields <ChannelOfferFieldList>]
 	[maxresults <Number>]
         [formatjson [quotechar <Character>]]
 ```
-If `accountid <AccountID>` is omitted, the `customer_id` value from `gam.cfg` is used.
+If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
 
 When retrieving lists of offers from Cloud Channel API, how many should be retrieved in each API call.
 * `maxresults <Number>` - How many offers to retrieve in each API call; default is 1000, the maximum.
@@ -187,12 +198,12 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Display Channel Products
 ```
 gam show channelproducts
-        [accountid <AccountID>] [language <LanguageCode>]
+        [resellerid <ResellerID>] [language <LanguageCode>]
         [fields <ChannelProductFieldList>]
 	[maxresults <Number>]
         [formatjson]
 ```
-If `accountid <AccountID>` is omitted, the `customer_id` value from `gam.cfg` is used.
+If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
 
 When retrieving lists of products from Cloud Channel API, how many should be retrieved in each API call.
 * `maxresults <Number>` - How many products to retrieve in each API call; default is 1000, the maximum.
@@ -201,12 +212,12 @@ By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam print channelproducts [todrive <ToDriveAttribute>*]
-        [accountid <AccountID>] [language <LanguageCode>]
+        [resellerid <ResellerID>] [language <LanguageCode>]
         [fields <ChannelProductFieldList>]
 	[maxresults <Number>]
         [formatjson [quotechar <Character>]]
 ```
-If `accountid <AccountID>` is omitted, the `customer_id` value from `gam.cfg` is used.
+If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
 
 When retrieving lists of products from Cloud Channel API, how many should be retrieved in each API call.
 * `maxresults <Number>` - How many products to retrieve in each API call; default is 1000, the maximum.
@@ -220,12 +231,12 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Display Channel SKUs
 ```
 gam show channelskus
-        [accountid <AccountID>] [language <LanguageCode>] [productid <ProductID>]
+        [resellerid <ResellerID>] [language <LanguageCode>] [productid <ProductID>]
         [fields <ChannelSKUFieldList>]
 	[maxresults <Number>]
         [formatjson]
 ```
-If `accountid <AccountID>` is omitted, the `customer_id` value from `gam.cfg` is used.
+If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
 
 If `productid <ProductID>` is omitted, SKUs for all products are displayed.
 
@@ -236,12 +247,12 @@ By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam print channelskus [todrive <ToDriveAttribute>*]
-        [accountid <AccountID>] [language <LanguageCode>] [productid <ProductID>]
+        [resellerid <ResellerID>] [language <LanguageCode>] [productid <ProductID>]
         [fields <ChannelSKUFieldList>]
 	[maxresults <Number>]
         [formatjson [quotechar <Character>]]
 ```
-If `accountid <AccountID>` is omitted, the `customer_id` value from `gam.cfg` is used.
+If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
 
 If `productid <ProductID>` is omitted, SKUs for all products are displayed.
 
