@@ -106,12 +106,15 @@ The filters will contain `"`, you must quote `<String>` as follows:
 * Linux and MacOS
   * Surround `<String>` with single quotes `'`
   * Embedded `"` in `<String>` are entered as is
+  * Example: `gam show channelcustomers filter 'cloud_identity_id="someid"'`
 * Windows Command Prompt
   * Surround `<String>` with double quotes `"`
   * Embedded `"` in `<String>` are entered as `\"`
+  * Example: `gam show channelcustomers filter "cloud_identity_id=\"someid\""`
 * Windows PowerShell
   * Surround `<String>` with single quotes `'`
   * Embedded `"` in `<String>` are entered as `\"`
+  * Example: `gam show channelcustomers filter "cloud_identity_id=\"someid\""`
 
 When retrieving lists of customers from Cloud Channel API, how many should be retrieved in each API call.
 * `maxresults <Number>` - How many customers to retrieve in each API call; default is 50, the maximum.
