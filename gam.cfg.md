@@ -330,6 +330,9 @@ people_max_results
 quick_info_user
         Enable/disable display of information requiring additional API calls with "gam info user"
         Default: False
+reseller_id
+        Google Cloud Reseller  ID
+        Default: Blank
 section
         Default section of gam.cfg.
         Default: DEFAULT
@@ -515,6 +518,7 @@ Section: DEFAULT
   oauth2service_json = oauth2service.json ; /Users/admin/.gam/oauth2service.json
   people_max_results = 100
   quick_info_user = False
+  reseller_id = ''
   section =
   show_api_calls_retry_data = false
   show_commands = false
@@ -683,6 +687,7 @@ oauth2_txt = oauth2.txt
 oauth2service_json = oauth2service.json
 people_max_results = 100
 quick_info_user = False
+reseller_id = ''
 section =
 show_api_calls_retry_data = false
 show_commands = false
