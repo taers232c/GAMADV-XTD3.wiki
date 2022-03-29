@@ -125,7 +125,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Display Channel Customer Entitlements
 ```
 gam show channelcustomerentitlements
-        ([resellerid <ResellerID>] customerid <CustomerID>)|(name accounts/<ResellerID>/customers/<CustomerID>)
+        ([resellerid <ResellerID>] [customerid <CustomerID>])|(name accounts/<ResellerID>/customers/<CustomerID>)
         [fields <ChannelCustomerEntitlementsFieldList>]
 	[maxresults <Number>]
         [formatjson]
@@ -149,6 +149,9 @@ gam print channelcustomercentitlements [todrive <ToDriveAttribute>*]
 	[maxresults <Number>]
         [formatjson [quotechar <Character>]]
 ```
+If `name accounts/<ResellerID>/customers/<CustomerID>` is specified, `resellerId <ResellerID>` and `customerid <CustomerID>`
+are ignored.
+
 If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
 
 If `customerid <CustomerID>` is omitted, the `customer_id` value from `gam.cfg` is used.
