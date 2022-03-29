@@ -101,6 +101,7 @@ If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` 
 
 Cloud Channel API documentation for `filter <String>`:
 * https://cloud.google.com/channel/docs/concepts/google-cloud/filter-customers
+
 The filters will contain `"`, you must quote `<String>` as follows:
 * Linux and MacOS
   * Surround `<String>` with single quotes `'`
@@ -128,6 +129,7 @@ If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` 
 
 Cloud Channel API documentation for `filter <String>`:
 * https://cloud.google.com/channel/docs/concepts/google-cloud/filter-customers
+
 The filters will contain `"`, you must quote `<String>` as follows:
 * Linux and MacOS
   * Surround `<String>` with single quotes `'`
