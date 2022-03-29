@@ -99,6 +99,19 @@ gam show channelcustomers
 ```
 If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
 
+Cloud Channel API documentation for `filter <String>`:
+* https://cloud.google.com/channel/docs/concepts/google-cloud/filter-customers
+The filters will contain `"`, you must quote `<String>` as follows:
+* Linux and MacOS
+  * Surround `<String>` with single quotes `'`
+  * Embedded `"` in `<String>` are entered as is
+* Windows Command Prompt
+  * Surround `<String>` with double quotes `"`
+  * Embedded `"` in `<String>` are entered as `\"`
+* Windows PowerShell
+  * Surround `<String>` with single quotes `'`
+  * Embedded `"` in `<String>` are entered as `\"`
+
 When retrieving lists of customers from Cloud Channel API, how many should be retrieved in each API call.
 * `maxresults <Number>` - How many customers to retrieve in each API call; default is 50, the maximum.
 
@@ -112,6 +125,19 @@ gam print channelcustomers [todrive <ToDriveAttribute>*]
         [formatjson [quotechar <Character>]]
 ```
 If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
+
+Cloud Channel API documentation for `filter <String>`:
+* https://cloud.google.com/channel/docs/concepts/google-cloud/filter-customers
+The filters will contain `"`, you must quote `<String>` as follows:
+* Linux and MacOS
+  * Surround `<String>` with single quotes `'`
+  * Embedded `"` in `<String>` are entered as is
+* Windows Command Prompt
+  * Surround `<String>` with double quotes `"`
+  * Embedded `"` in `<String>` are entered as `\"`
+* Windows PowerShell
+  * Surround `<String>` with single quotes `'`
+  * Embedded `"` in `<String>` are entered as `\"`
 
 When retrieving lists of customers from Cloud Channel API, how many should be retrieved in each API call.
 * `maxresults <Number>` - How many customers to retrieve in each API call; default is 50, the maximum.
@@ -136,19 +162,6 @@ are ignored.
 If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
 
 If `customerid <CustomerID>` is omitted, the `customer_id` value from `gam.cfg` is used.
-
-Cloud Channel API documentation for `filter <String>`:
-* https://cloud.google.com/channel/docs/concepts/google-cloud/filter-customers
-The filters will contain `"`, you must quote `<String>` as follows:
-* Linux and MacOS
-  * Surround `<String>` with single quotes `'`
-  * Embedded `"` in `<String>` are entered as is
-* Windows Command Prompt
-  * Surround `<String>` with double quotes `"`
-  * Embedded `"` in `<String>` are entered as `\"`
-* Windows PowerShell
-  * Surround `<String>` with single quotes `'`
-  * Embedded `"` in `<String>` are entered as `\"`
 
 When retrieving lists of customer entitlements from Cloud Channel API, how many should be retrieved in each API call.
 * `maxresults <Number>` - How many customer entitlementss to retrieve in each API call; default is 100, the maximum.
