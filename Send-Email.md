@@ -7,7 +7,7 @@
 - [Google Workspace SMTP relay service](#google-workspace-smtp-relay-service)
 - [Send an email](#send-an-email)
 - [Send an email from a group](#send-an-email-from-a-group)
-- [Send an email to notify a person of their new GSuite account](#send-an-email-to-notify-a-person-of-their-new-gsuite-account)
+- [Send an email to notify a person of their new Google Workspace account](#send-an-email-to-notify-a-person-of-their-new-google-workspace-account)
 - [Send an email from users](#send-an-email-from-users)
 - [Send an email to users](#send-an-email-to-users)
 - [Simple `replace <Tag> <String>` processing](Tag-Replace)
@@ -166,12 +166,12 @@ To convert a plain text string to Base 64 encoded string perform the following c
 
 ## Google Workspace SMTP relay service
 You can have GAM use SMTP in conjunction with the Google Workspace SMTP relay service.
-Configure it at Admin Console/Apps/Google Workspace/Gmail/Advanced settings/Routing/SMTP relay service/ADD ANOTHER
+Configure it at Admin Console/Apps/Google Workspace/Gmail/Routing/SMTP relay service/CONFIGURE
 * Give the service a name, e.g., "GAM SMTP"
-* `1. Allowed senders` - `Only addresses in my domain`
+* `1. Allowed senders` - `Only addresses in my domain(s)`
 * `2. Authentication`
   * Check `Only accept mail from the specified IP addresses`
-  * Click `Add IP Range`
+  * Click `Add`
   * `Description` - Describe the IP address, e.g., "GAM Server IP"
   * `IP address/range` - Enter the public IP address of your GAM server, e.g., 1.2.3.4/32
   * Check `Enabled`
@@ -180,8 +180,10 @@ Configure it at Admin Console/Apps/Google Workspace/Gmail/Advanced settings/Rout
 * `3. Encryption`
   * Check `Require TLS encryption`
 
-* Click `ADD SETTING`
 * Click `SAVE` in the lower right
+
+![image](https://user-images.githubusercontent.com/46608557/160944041-1b3781d4-ad6b-4d86-b7fc-4acb9965a808.png)
+
 
 ## Send an email
 ```
@@ -220,7 +222,7 @@ Use the `mailbox <EmailAddress>` to specify the sender email address used in the
 gam sendemail destination@email.com from "IT Group<group@domain.com>" mailbox user@domain.com subject "test subject" message "text body" ...
 ```
 
-## Send an email to notify a person of their new GSuite account
+## Send an email to notify a person of their new Google Workspace account
 You can send a message with account details to an email address when creating|updating a user; this might be the user's secondary email address.
 You can specify additional recipients, e.g., help desk personnel.
 ```
