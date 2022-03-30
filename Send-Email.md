@@ -283,7 +283,7 @@ Emails will be sent from the users in `<UserTypeEntity>`.
 When using the Gmail API/SMTP, GAM gets no/little indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
 could not be sent to the specified recipients.
 
-By default, messages are sent as plain text, use `htmlmessage', 'htmlfile' or `html true` to indicate that the message is HTML.
+By default, messages are sent as plain text, use `htmlmessage`, `htmlfile` or `html true` to indicate that the message is HTML.
 
 By default, a separate email is sent to each recipient; this isolates the recipient email addresses.
 If any of these options are specified, a single email will be sent to all of the recipients:
@@ -313,7 +313,7 @@ Emails will be sent to the users in `<UserTypeEntity>`.
 When using the Gmail API/SMTP, GAM gets no/little indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
 could not be sent to the specified recipients.
 
-By default, messages are sent as plain text, use `htmlmessage', 'htmlfile' or `html true` to indicate that the message is HTML.
+By default, messages are sent as plain text, use `htmlmessage`, `htmlfile` or `html true` to indicate that the message is HTML.
 
 By default, a separate email is sent to each recipient; this isolates the recipient email addresses.
 If any of these options are specified, a single email will be sent to all of the recipients:
