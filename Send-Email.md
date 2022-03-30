@@ -4,7 +4,7 @@
 - [Definitions](#definitions)
 - [Use Gmail API to send messages](#use-gmail-api-to-send-messages)
 - [Use SMTP to send messages](#use-smtp-to-send-messages)
-- [Google Workspace SMTP relay service](#g-suite-smtp-relay-service)
+- [Google Workspace SMTP relay service](#google-workspace-smtp-relay-service)
 - [Send an email](#send-an-email)
 - [Send an email from a group](#send-an-email-from-a-group)
 - [Send an email to notify a person of their new GSuite account](#send-an-email-to-notify-a-person-of-their-new-gsuite-account)
