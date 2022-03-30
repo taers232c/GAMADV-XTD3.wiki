@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.18.02
+
+Updated `gam create project` to proceed even if one or two APIs fail to be enabled;
+currently, any failure terminates the project creation.
+
 ### 6.18.01
 
 * Upgraded to Python 3.10.4
