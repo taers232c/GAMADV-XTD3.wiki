@@ -5,7 +5,7 @@
 - [Search function](#search-function)
 
 ## Documentation
-* https://docs.python.org/3.9/library/re.html
+* https://docs.python.org/3/library/re.html
 * https://www.regular-expressions.info/python.html
 
 ## Match function

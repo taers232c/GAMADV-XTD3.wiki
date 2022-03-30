@@ -26,7 +26,7 @@ These filters can be used alone or in conjunction with the `matchfield|skipfield
         now|today
 <Operator> ::= <|<=|>=|>|=|!=
 <RegularExpression> ::= <String>
-        See: https://docs.python.org/3.9/library/re.html>
+        See: https://docs.python.org/3/library/re.html>
 
 <FieldNameFilter> :: = <RegularExpression>
 <RowValueFilter> ::=
