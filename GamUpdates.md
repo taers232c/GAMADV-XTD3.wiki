@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.18.01
+
+* Upgraded to Python 3.10.4
+
 ### 6.18.00
 
 Added initial support for the Cloud Channel API; this is used by resellers.
