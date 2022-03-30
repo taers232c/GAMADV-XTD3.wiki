@@ -166,7 +166,7 @@ To convert a plain text string to Base 64 encoded string perform the following c
 
 ## Google Workspace SMTP relay service
 You can have GAM use SMTP in conjunction with the Google Workspace SMTP relay service.
-Configure it at Admin Console/Apps/Google Workspace/Gmail/Routing/SMTP relay service/CONFIGURE
+Configure it at Admin Console > Apps > Google Workspace > Gmail > Routing > SMTP relay service > CONFIGURE
 * Give the service a name, e.g., "GAM SMTP"
 * `1. Allowed senders` - `Only addresses in my domain(s)`
 * `2. Authentication`
