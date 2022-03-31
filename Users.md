@@ -439,7 +439,7 @@ The user will be added to the groups specified by `groups [<GroupRole>] [[delive
 The user aliases in `alias|aliases <EmailAddressList>` will be created.
 
 In version 6.11.03 and later, you can specify preferred languages that will be reflected
-in the user's profile. In `languages <LanguageList>`, append a `+` to `<Language>` to indicate
+in the user's profile. In `language <LanguageList>`, append a `+` to `<Language>` to indicate
 that is it `preferred` and a `-` to set `non_preferred`. No suffix indiates that there is no preference.
 A `<Language>` in `<LanguageList>` that is not a `<LanguageCode>` is a custom language and can not have
 a preference suffix. In the user's profile, only `preferred` languages are displayed.
