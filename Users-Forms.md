@@ -14,7 +14,7 @@
 ## Notes
 To use these commands you must add the 'Forms API' to your project and update your service account authorization.
 
-Forms are identified by their <DriveFileID>.
+Forms are identified by their `<DriveFileID>`.
 ```
 gam update project
 gam user user@domain.com update serviceaccount
