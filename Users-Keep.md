@@ -139,6 +139,10 @@ By default, when getting an attachment, the local name is the same as the Note t
 The strings `#email#`, `#user#` and `#username#` will be replaced by the the user's full emailaddress or just the name portion
 in `targetfolder <FilePath>` and `targetname <FileName>`.
 
+The final attachment local file name will have `-<N>.<extension>` appended to the base name:
+* `<N>` - The index of the attachment
+* `<extension>` - An extension based on the MIME type; `gif, jpg, png, webp`
+
 By default, when getting an attachment, an existing local file will not be overwritten; a numeric prefix is added to the filename.
 * `overwrite` - Overwite an existing file
 * `overwrite true` - Overwite an existing file
