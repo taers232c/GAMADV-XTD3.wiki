@@ -6,6 +6,7 @@
 - [Add Note](#add-note)
 - [Delete Note](#delete-note)
 - [Display Notes](#display-notes)
+- [Download Note Attachments](#download-note-attachments)
 - [Manage Notes permissions](#manage-notes-permissions)
   - [Add Permissions](#add-permissions)
   - [Delete Permissions](#delete-permissions)
@@ -123,6 +124,25 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+
+## Download Note Attachments
+```
+gam <UserTypeEntity> get noteattachments <NotesNameEntity>
+        [targetfolder <FilePath>] [targetname <FileName>] [overwrite [<Boolean>]]
+```
+By default, when getting an attachment, it is downloaded to the directory specified in `gam.cfg/drive_dir`.
+* `targetfolder <FilePath>` - Specify an alternate location for the downloaded file.
+
+By default, when getting an attachment, the local name is the same as the Note title or `attachment` if the Note doesn't have a title..
+* `targetname <FileName>` - Specify an alternate name for the downloaded file.
+
+The strings `#email#`, `#user#` and `#username#` will be replaced by the the user's full emailaddress or just the name portion
+in `targetfolder <FilePath>` and `targetname <FileName>`.
+
+By default, when getting an attachment, an existing local file will not be overwritten; a numeric prefix is added to the filename.
+* `overwrite` - Overwite an existing file
+* `overwrite true` - Overwite an existing file
+* `overwrite false` - Do not overwite an existing file; add a numeric prefix and create a new file
 
 ## Manage Notes permissions
 * The owner of a note can not have it's role changed.
