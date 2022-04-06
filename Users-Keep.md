@@ -46,6 +46,17 @@ The Keep API does not support note labels and colors.
         trashtime|
         updatetime
 <NotesFieldList> ::= "<NotesField>(,<NotesField>)*"
+
+<DriveFolderID> ::= <String>
+<DriveFolderName> ::= <String>
+<DriveFileParentAttribute> ::=
+        (parentid <DriveFolderID>)|
+        (parentname <DriveFolderName>)|
+        (anyownerparentname <DriveFolderName>)|
+        (teamdriveparentid <DriveFolderID>)|
+        (teamdriveparent <SharedDriveName>)|
+        (teamdriveparentid <SharedDriveID> teamdriveparentname <DriveFolderName>)|
+        (teamdriveparent <SharedDriveName> teamdriveparentname <DriveFolderName>)
 ```
 
 Keep notes have an ID that is referred to by Google as its `name`; this is the value
@@ -129,6 +140,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ```
 gam <UserTypeEntity> get noteattachments <NotesNameEntity>
         [targetfolder <FilePath>] [targetname <FileName>] [overwrite [<Boolean>]]
+        [<DriveFileParentAttribute>]
 ```
 By default, when getting an attachment, it is downloaded to the directory specified in `gam.cfg/drive_dir`.
 * `targetfolder <FilePath>` - Specify an alternate location for the downloaded file.
@@ -147,6 +159,8 @@ By default, when getting an attachment, an existing local file will not be overw
 * `overwrite` - Overwite an existing file
 * `overwrite true` - Overwite an existing file
 * `overwrite false` - Do not overwite an existing file; add a numeric prefix and create a new file
+
+If `<DriveFileParentAttribute>` is specified, the dowloaded attachments will be uploaded to Google Drive.
 
 ## Manage Notes permissions
 * The owner of a note can not have it's role changed.

@@ -70,6 +70,8 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
 <DriveFileRevisionID> ::= <String>
+<DriveFolderID> ::= <String>
+<DriveFolderName> ::= <String>
 <SheetEntity> ::= <String>|id:<Number>
 <Time> ::=
         <Year>-<Month>-<Day>(<Space>|T)<Hour>:<Minute>:<Second>[.<MilliSeconds>](Z|(+|-(<Hour>:<Minute>))) |
