@@ -164,8 +164,9 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 gam <UserTypeEntity> create|add drivefile
         [localfile <FileName>|-] [drivefilename <DriveFileName>] [stripnameprefix <String>]
         <DriveFileCreateAttribute>* [enforcesingleparent <Boolean>]
-        [csv [todrive <ToDriveAttribute>*]] [returnidonly|returnlinkonly|returneditlinkonly|showdetails]
-        (addcsvdata <FieldName> <String>)*
+        [(csv [todrive <ToDriveAttribute>*] (addcsvdata <FieldName> currenttime|<String>)*) |
+         (returnidonly|returnlinkonly|returneditlinkonly|showdetails)]
+        
 ```
 By default, an empty file is created.
 
@@ -204,12 +205,14 @@ These are the naming rules:
 If `stripnameprefix <String>` is specified, `<String>` will be stripped from the front of the Google Drive file name if present.
 
 By default, the user, file name and id values are displayed on stdout.
-* `csv [todrive <ToDriveAttribute>*]` - Write user, file name and id values to a CSV file.
-  * `addcsvdata <FieldName> <String>` - Add additional columns of data from the command line to the output
-* `returnidonly` - Display just the file ID of the created file as output
-* `returnlinkonly` - Display just the file webViewLink of the created file as output
-* `returneditlinkonly` - Display just the file editLink of the created file as output
+* `returnidonly` - Display just the file ID of the created file on stdout
+* `returnlinkonly` - Display just the file webViewLink of the created file on stdout
+* `returneditlinkonly` - Display just the file editLink of the created file on stdout
 * `showdetails` - Add the parent folder ID and MIME type to the output
+
+Alternatively, you can direct the output to a CSV file:
+* `csv [todrive <ToDriveAttribute>*]` - Write user, file name and id values to a CSV file.
+  * `addcsvdata <FieldName> currenttime|<String>` - Add additional columns of data from the command line to the output
 
 To retrieve the file ID with `returnidonly`:
 ```
@@ -341,8 +344,8 @@ You can update a specific sheet within a Google spreadsheet or add a new sheet t
 If you want the Google spreadsheet to retain its name, specify: `retainname localfile LocalFile.csv`.
 
 By default, the user, file name, updated file name and id values are displayed on stdout.
-* `returnidonly` - Display just the file ID of the updated file as output
-* `returnlinkonly` - Display just the file webViewLink of the updated file as output
+* `returnidonly` - Display just the file ID of the updated file on stdout
+* `returnlinkonly` - Display just the file webViewLink of the updated file on stdout
 
 To retrieve the file ID with `returnidonly`:
 ```
@@ -486,8 +489,10 @@ A duplicate shortcut is one that is in the same folder as another shortcut of th
 same target file/folder.
 
 By default, the user, shortcut name(ID) and file name(ID) are displayed on stdout.
+* `returnidonly` - Display just the shortcut ID of the created shortcut on stdout
+
+Alternatively, you can direct the output to a CSV file:
 * `csv [todrive <ToDriveAttribute>*]` - Write user, shortcut name, shortcut ID, file name and file ID values to a CSV file.
-* `returnidonly` - Display just the shortcut ID of the created shortcut as output
 
 To retrieve the shortcut ID with `returnidonly`:
 ```
@@ -522,6 +527,8 @@ gam <UserTypeEntity> check drivefileshortcut <DriveFileEntity>
         [csv [todrive <ToDriveAttribute>*]]
 ```
 By default, the user, shortcut name(ID) and file name(ID) and validity  are displayed on stdout.
+
+Alternatively, you can direct the output to a CSV file:
 * `csv [todrive <ToDriveAttribute>*]` - Write user and shortcut/target file details to a CSV file.
   * `User` - User email address
   * `name` - Shortcut file name
