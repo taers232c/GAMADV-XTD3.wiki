@@ -3,7 +3,9 @@
 All GAM calls are made on port 443 (HTTPS) to the following addresses:
 ```
 https://dns.google
+https://accounts.google.com
 
+https://accesscontextmanager.googleapis.com
 https://admin.googleapis.com
 https://alertcenter.googleapis.com
 https://calendar-json.googleapis.com
@@ -35,11 +37,9 @@ https://storage-api.googleapis.com
 https://vault.googleapis.com
 https://versionhistory.googleapis.com
 https://www.googleapis.com
-
-https://accounts.google.com
+```
+Other addresses used to support GAM but not directly accessed by GAM.
 https://admin.google.com
 https://console.cloud.google.com
-https://mail.google.com
-https://sites.google.com
 https://www.google.com
 ```
