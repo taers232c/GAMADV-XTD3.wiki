@@ -226,7 +226,7 @@ gam sendemail destination@email.com from "IT Group<group@domain.com>" mailbox us
 You can send a message with account details to an email address when creating|updating a user; this might be the user's secondary email address.
 You can specify additional recipients, e.g., help desk personnel.
 ```
-gam <UserTypeEntity> sendemail [recipient|to <RecipientEntity>]
+gam sendemail [recipient|to] <RecipientEntity> [from <EmailAddress>]
         [replyto <EmailAddress>]
         [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage]
         [subject <String>]
@@ -238,6 +238,7 @@ gam <UserTypeEntity> sendemail [recipient|to <RecipientEntity>]
 ```
 
 By default, emails will be sent from the admin user named in oauth2.txt, override this with the `from <EmailAddress>` option.
+
 When using the Gmail API, GAM gets no/little indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
 could not be sent to the specified recipients.
 
@@ -268,6 +269,30 @@ are not in `<Time>` format, use the argument `header <SMTPDateHeader> <String>`.
 
 If you have an SMTP header that is not found in `<SMTPDateHeader>` or `<SMTPHeader>`, use `header <String> <String>`.
 
+### Examples
+Send an email to a user's personal address notifying them of their new Google Workspace account;
+use the `newuser` option and default subject and message.
+```
+gam sendemail bob@gmail.com newuser bob@domain.com firstname Bob lastname Smith password xxxxxx
+```
+
+Send an email to a user's personal address notifying them of their new Google Workspace account;
+use custom subject and message.
+```
+gam sendemail bob@gmail.com subject "Your new #domain# account` message 'Bob, your new domain email address is bob@domain.com with password xxxxxx'
+```
+
+You can use a CSV file to do multiple new users.
+```
+Users.csv
+personal,primaryemail,firstname,password
+bob@gmail.com,bob@domain.com,Bob,xxxxxx
+mary@gmail.com,mary@domain.com,Mary,xxxxxx
+...
+
+gam csv Users.csv gam sendemail "~personal" subject "Your new #domain# account` message '~~firstname~~, your new domain email address is ~~primaryemail~~ with password ~~password~~'
+```
+
 ## Send an email from users
 ```
 gam <UserTypeEntity> sendemail recipient|to <RecipientEntity>
@@ -280,7 +305,7 @@ gam <UserTypeEntity> sendemail recipient|to <RecipientEntity>
         [newuser <EmailAddress> firstname|givenname <String> lastname|familyname <string> password <Password>]
         (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
 ```
-Emails will be sent from the users in `<UserTypeEntity>`.
+Emails will be sent from the users in `<UserTypeEntity>` to the recipients in `<RecipientEntity>`.
 
 When using the Gmail API/SMTP, GAM gets no/little indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
 could not be sent to the specified recipients.
@@ -300,7 +325,7 @@ If you have an SMTP header that is not found in `<SMTPDateHeader>` or `<SMTPHead
 
 ## Send an email to users
 ```
-gam <UserTypeEntity> sendemail
+gam <UserTypeEntity> sendemail [from <EmailAddress>]
         [replyto <EmailAddress>]
         [cc <RecipientEntity>] [bcc <RecipientEntity>] [singlemessage]
         [subject <String>]
@@ -311,6 +336,8 @@ gam <UserTypeEntity> sendemail
         (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
 ```
 Emails will be sent to the users in `<UserTypeEntity>`.
+
+By default, emails will be sent from the admin user named in oauth2.txt, override this with the `from <EmailAddress>` option.
 
 When using the Gmail API/SMTP, GAM gets no/little indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message
 could not be sent to the specified recipients.
@@ -343,7 +370,7 @@ user1@comain.com,17677d3e79d5f68a,17677d3e79d5f68a,Test,user2@domain.com,<CAPMj=
 ```
 Send reminder message.
 ```
-$ gam csv UserEmail,csv gam user "~User" sendemail to "~To" subject "~Subject" textmessage "Reminder Message" references "~Message-ID" in-reply-to "~Message-ID"
+$ gam csv UserEmail.csv gam user "~User" sendemail to "~To" subject "~Subject" textmessage "Reminder Message" references "~Message-ID" in-reply-to "~Message-ID"
 User: user1@domain.com, Send Email to 1 Recipient
   Recipient: user2@domain.com, Message: Test, Email Sent: 17677cdfbe1146f4
 ```
