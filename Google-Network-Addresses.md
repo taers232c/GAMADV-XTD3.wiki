@@ -39,6 +39,7 @@ https://versionhistory.googleapis.com
 https://www.googleapis.com
 ```
 Other addresses used to support GAM but not directly accessed by GAM.
+```
 https://admin.google.com
 https://console.cloud.google.com
 https://www.google.com
