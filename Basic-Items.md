@@ -281,6 +281,7 @@
 <AssetTag> ::= <String>
 <BrowserTokenPermanentID> ::= <String>
 <BuildingID> ::= <String>|id:<String>
+<CAALevelName> ::= <String>
 <CalendarACLScope> ::=
         <EmailAddress>|user:<EmailAddress>|group:<EmailAddress>|
         domain:<DomainName>)|domain|default
@@ -422,6 +423,8 @@
 <QueryBrowserToken> ::= <String>
         See: https://support.google.com/chrome/a/answer/9949706?ref_topic=9301744
 <QueryCalendar> ::= <String>
+<QueryCEL> ::= <String>
+        See: https://cloud.google.com/access-context-manager/docs/custom-access-level-spec
 <QueryContact> ::= <String>
         See: https://developers.google.com/google-apps/contacts/v3/reference#contacts-query-parameters-reference
 <QueryCrOS> ::= <String>
