@@ -42,6 +42,7 @@ In order for GAM to manage CAA access levels, you need to grant your service acc
 1. Confirm the role is in place by re-running `gam print caalevels`
 
 ## Definitions
+```
 <QueryCEL> ::= <String>
         See: https://cloud.google.com/access-context-manager/docs/custom-access-level-spec
 
@@ -110,7 +111,7 @@ In order for GAM to manage CAA access levels, you need to grant your service acc
 <CAABasicAttribute> ::+
         (combiningfunction <CAACombiningFunction>) |
         (condition <CAAConditionAttribute>+ endcondition)
-
+```
 
 # Parameters for Basic Levels
 
