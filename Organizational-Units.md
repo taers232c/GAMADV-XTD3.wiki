@@ -5,6 +5,7 @@
 - [Manage organizational units](#manage-organizational-units)
 - [Add users to an organizational unit](#add-users-to-an-organizational-unit)
 - [Synchronize users with an organizational unit](#synchronize-users-with-an-organizational-unit)
+- [ChromeOS device update OU error handling](#chromeos-device-update-ou-error-handling)
 - [Add ChromeOS devices to an organizational unit](#add-chromeos-devices-to-an-organizational-unit)
   - [Example: Move CrOS devices from one OU to another](#example-move-cros-devices-from-one-ou-to-another)
   - [Example: Add ChromeOS devices to a single OU](#example-add-chromeos-devices-to-a-single-ou)
@@ -102,6 +103,16 @@ gam update orgs|ous <OrgUnitEntity> sync <UserTypeEntity> [removetoou <OrgUnitIt
 * Users in the `OU` and in `<UserTypeEntity>` are unaffected
 
 The `batch_size` value from gam.cfg controls the number of users handled in each batch.
+
+## ChromeOS device update OU error handling
+If you get the following error when trying to update the OU of a ChromeOS device:
+```
+400: invalidInput - Invalid Input: Inconsistent Orgunit id and path in request
+```
+issue the following command to work around the Google problem causing the wrror:
+```
+gam select default config update_cros_ou_with_id true save
+```
 
 ## Add ChromeOS devices to an organizational unit
 When adding ChromeOS devices to an OU, Gam uses a batch method to speed up processing. 

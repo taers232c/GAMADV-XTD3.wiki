@@ -7,6 +7,7 @@
   - [Collections of ChromeOS Devices](Collections-of-ChromeOS-Devices)
   - [Definitions](#definitions)
   - [CrOS Query Searchable Fields](#cros-query-searchable-fields)
+  - [ChromeOS device update OU error handling](#chromeos-device-update-ou-error-handling)
   - [Manage ChromeOS devices](#manage-chromeos-devices)
     - [Example: Move CrOS devices from one OU to another](#example-move-cros-devices-from-one-ou-to-another)
     - [Example: Add a new note to existing notes](#example-add-a-new-note-to-existing-notes)
@@ -251,6 +252,16 @@ Enter wifi_mac: as the operator. Address should be entered without spaces or col
 Enter ethernet_mac: as the operator. Address should be entered without spaces or colons. Partial address matching is not supported. Be aware that multiple devices may report the same address to the Admin console, and more than one result may be returned. For example, to search for the device(s) with ethernet MAC E8:EA:6A:15:79:81, enter the following:
 
 `gam print cros query "ethernet_mac:e8ea6a157981"`
+
+## ChromeOS device update OU error handling
+If you get the following error when trying to update the OU of a ChromeOS device:
+```
+400: invalidInput - Invalid Input: Inconsistent Orgunit id and path in request
+```
+issue the following command to work around the Google problem causing the wrror:
+```
+gam select default config update_cros_ou_with_id true save
+```
 
 ## Manage ChromeOS devices
 
