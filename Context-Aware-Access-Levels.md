@@ -28,12 +28,12 @@ gam update project
 In order for GAM to manage CAA access levels, you need to grant your service account a special role for your GCP organization.
 1. Run a GAM command like `gam print caalevels`. This will show you the service account email and role you need to grant it. Copy the service account email.
 1. You can also get the value from oauth2service.json: `"client_email": "gam-project-abc-123-xyz@gam-project-abc-123-xyz.iam.gserviceaccount.com"`
-1. As an organization admin (Workspace Super Admin should work) go to [https://console.cloud.google.com](https://console.cloud.google.com).
+1. As an organization admin (Workspace Super Admin should work) go to [https://console.cloud.google.com/iam-admin/iam](https://console.cloud.google.com/iam-admin/iam).
 1. In the top blue bar, to the right of "Google Cloud Platform" click the selected project.
-1. Select your GCP organization which has a building icon next to it and is named after your primary domain.
-1. In the 3-bar "hamburger" menu at the top left, click IAM & Admin > IAM. The page should show "permissions for organization <primary domain>"
+1. Click the building icon immediately to the left of your primary domain in the Inheritance column.
+1. The page should show "Permissions for organization <primary domain>"
 1. Near the top click "Add".
-1. Enter the service account email address you recorded earlier.
+1. Enter the service account email address you recorded earlier in the New principals box.
 1. Select Roles > Access Context Manager > Access Context Manager Editor.
 1. Click Save. It may take 15 minutes or more for the role permissions to propagate.
 1. Confirm the role is in place by re-running `gam print caalevels`
