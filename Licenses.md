@@ -59,12 +59,13 @@
 | Google Workspace Business Plus - Archived User | 1010340003 | wsbizplusarchived |
 | Google Workspace Business Plus | 1010020025 | wsbizplus |
 | Google Workspace Business Standard | 1010020028 | wsbizstan |
-| Google Workspace Business Starter | 1010020027 | wsbizstart |
+| Google Workspace Business Starter | 1010020027 | wsbizstarter |
 | Google Workspace Enterprise Essentials | 1010060003 | wsentess |
 | Google Workspace Enterprise Plus - Archived User | 1010340001 | gsuiteenterprisearchived |
 | Google Workspace Enterprise Plus | 1010020020 | wsentplus |
 | Google Workspace Enterprise Standard - Archived User | 1010340004 | wsentstanarchived |
 | Google Workspace Enterprise Standard | 1010020026 | wsentstan |
+| Google Workspace Enterprise Starter | 1010020029 | wsentstarter |
 | Google Workspace Essentials | 1010060001 | wsess |
 | Google Workspace Frontline | 1010020030 | workspacefrontline | workspacefrontlineworker |
 | Google Workspace Government | Google-Apps-For-Government | gsuitegov |
@@ -135,11 +136,12 @@
         wsbizplus | workspacebusinessplus | 1010020025 |
         wsbizplusarchived | workspacebusinessplusarchived | 1010340003 |
         wsbizstan | workspacebusinessstandard | 1010020028 |
-        wsbizstart | workspacebusinessstarter | 1010020027 |
+        wsbizstarter | workspacebusinessstarter | 1010020027 | wsbizstart |
         wsentess | workspaceenterpriseessentials | 1010060003 |
         wsentplus | workspaceenterpriseplus | gae | gse | enterprise | gsuiteenterprise | 1010020020 |
         wsentstan | workspaceenterprisestandard | 1010020026 |
         wsentstanarchived | workspaceenterprisestandardarchived | 1010340004 |
+        wsentstarter | workspaceenterprisestarter | 1010020029 | wes |
         wsess | workspaceesentials | gsuiteessentials | essentials | d4e | driveenterprise | drive4enterprise | 1010060001
 <SKUIDList> ="<SKUID>(,<SKUID>)*"
 ```

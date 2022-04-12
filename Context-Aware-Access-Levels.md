@@ -1,4 +1,4 @@
-# Context Aware Access Levels
+# Context-Aware Access Levels
 
 - [Notes](#Notes)
 - [Context-Aware Access documentation](https://support.google.com/a/answer/9275380)
@@ -21,12 +21,8 @@ To use these features you must update your project.
 gam update project
 ```
 
-## Context-Aware Access documentation
-CAA provides contextual security requirements for endpoints accessing Google Workspace Services.
-* https://cloud.google.com/access-context-manager/docs/reference/rest/v1/accessPolicies/list
-
 ## API documentation
-* https://support.google.com/a/answer/9275380
+* https://cloud.google.com/access-context-manager/docs/reference/rest/v1/accessPolicies/list
 
 ## Grant Service Account Rights to Manage CAA
 In order for GAM to manage CAA access levels, you need to grant your service account a special role for your GCP organization.
