@@ -31,10 +31,10 @@ In order for GAM to manage CAA access levels, you need to grant your service acc
 3. As an organization admin (Workspace Super Admin should work) go to [https://console.cloud.google.com/iam-admin/iam](https://console.cloud.google.com/iam-admin/iam).
 4. In the top blue bar, to the right of "Google Cloud Platform" click the selected project.
 5. If the page shows "Permissions for organization `<Primary Domain>`", skip the next step.
-6. If the page shows "Permissions for project `<Project Name>`", click the building icom immediately to the left of your `<Primary Domain>` in the inheritance column.
+6. If the page shows "Permissions for project `<Project Name>`", click the building icon immediately to the left of your `<Primary Domain>` in the inheritance column.
 7. Near the top click "Add".
-8. Enter the service account email address you recorded earlier.
-9. Select Roles > Access Context Manager > Access Context Manager Editor.
+8. Enter the service account email address you recorded earlier into the `New principals*` box.
+9. In the `Select a role*` box, select Access Context Manager > Access Context Manager Editor.
 10. Click Save. It may take 15 minutes or more for the role permissions to propagate.
 11. Confirm the role is in place by re-running `gam print caalevels`
 
