@@ -10,7 +10,7 @@
 - [Update an Access Level](#update-an-access-level)
 - [Delete an Access Level](#delete-an-access-level)
 - [Display all Access Levels](#display-all-access-levels)
-- [CAA Region Codes](#caa-region codes)
+- [CAA Region Codes](#caa-region-codes)
 
 ## Notes
 This Wiki page was built directly from Jay Lee's Wiki page; my sincere thanks for his efforts.
@@ -86,7 +86,7 @@ In order for GAM to manage CAA access levels, you need to grant your service acc
 <CAAOsConstraintList> ::= "<CAAOsConstraint>(,<CAAOsConstraint>)"
 
 <CAARegion> ::=
-        [CAA Region Codes](#caa-region codes)
+        [CAA Region Codes](#caa-region-codes)
 <CAARegionList> ::= "<CAARegion>(,<CAARegion>)"
 
 <CAADevicePolicyAttribute> ::=
