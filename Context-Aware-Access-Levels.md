@@ -86,7 +86,7 @@ In order for GAM to manage CAA access levels, you need to grant your service acc
 <CAAOsConstraintList> ::= "<CAAOsConstraint>(,<CAAOsConstraint>)"
 
 <CAARegion> ::=
-        [CAA Region Codes](#caa-region-codes)
+        <Character><Character>
 <CAARegionList> ::= "<CAARegion>(,<CAARegion>)"
 
 <CAADevicePolicyAttribute> ::=
