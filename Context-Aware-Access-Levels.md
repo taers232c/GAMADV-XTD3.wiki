@@ -30,8 +30,8 @@ In order for GAM to manage CAA access levels, you need to grant your service acc
 2. You can also get the value from oauth2service.json: `"client_email": "gam-project-abc-123-xyz@gam-project-abc-123-xyz.iam.gserviceaccount.com"`
 3. As an organization admin (Workspace Super Admin should work) go to [https://console.cloud.google.com/iam-admin/iam](https://console.cloud.google.com/iam-admin/iam).
 4. In the top blue bar, to the right of "Google Cloud Platform" click the selected project.
-5. If the page shows "Permissions for organization <Primary Domain>", skip the next step.
-6. If the page shows "Permissions for project <Project Name>", click the building icom immediately to the left of your <Primary Domain> in the inheritance column.
+5. If the page shows "Permissions for organization `<Primary Domain>`", skip the next step.
+6. If the page shows "Permissions for project `<Project Name>`", click the building icom immediately to the left of your `<Primary Domain>` in the inheritance column.
 7. Near the top click "Add".
 8. Enter the service account email address you recorded earlier.
 9. Select Roles > Access Context Manager > Access Context Manager Editor.
