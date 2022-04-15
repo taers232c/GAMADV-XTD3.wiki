@@ -230,7 +230,7 @@ gam create cigroup <EmailAddress> [copyfrom <GroupItem>] <GroupAttribute>
         [makeowner]
         [alias|aliases <EmailAddressList>] [dynamic <QueryDynamicGroup>]
 gam update cigroup <GroupEntity> [copyfrom <GroupItem>] <GroupAttribute>
-        [makesecuritygroup|security] [dynamic <QueryDynamicGroup>]
+        [makesecuritygroup|security] [makedynamicsecuritygroup|dynamicsecurity] [dynamic <QueryDynamicGroup>]
         [memberrestrictions <QueryMemberRestrictions>]
 gam delete cigroups <GroupEntity>
 ```
@@ -238,7 +238,7 @@ The `copyfrom <GroupItem>` allows copying of group attributes from one group to 
 The following attributes are not copied: name, description, email, admincreated, aliases, noneditablealiases.
 Any `<GroupAttribute>` specified will override the copied attributes.
 
-You can update a group to a security group with the `makesecuritygroup` option.
+You can update a non-dynamic group to a non-dynamic security group with the `makesecuritygroup` option. To update a dynamic group to a security group, use the `makedynamicsecuritygroup` option instead.
 * Warning: A Security Group cannot be changed back to a Google Group.
 
 You can update a group to restrict its membership with the `memberrestrictions <QueryMemberRestrictions>`option.
