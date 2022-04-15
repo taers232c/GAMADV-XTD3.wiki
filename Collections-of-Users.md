@@ -88,7 +88,7 @@ gdoc <UserGoogleDoc> and gsheet <UserGoogleSheet>
         (user <UserItem>)|
         (users <UserList>)|
         (oauthuser)
-        (domains|domains_ns|domains_susp <DomainNameListList>)|
+        (domains|domains_ns|domains_susp <DomainNameList>)|
         (group|group_ns|group_susp|group_inde <GroupItem>)|
         (groups|groups_ns|groups_susp|groups_inde <GroupList>)|
         (group_inde <GroupItem>)|(groups_inde <GroupList>)|

@@ -54,6 +54,21 @@
 Group membership commands involve specifying collections of users;
 for `<UserTypeEntity>`, see: [Collections of Users](Collections-of-Users)
 
+In particular, to select only suspended or non-suspended users, use the following:
+```
+        (all users_ns|users_susp)|
+        (domains_ns|domains_susp <DomainNameList>)|
+        (group_ns|group_susp <GroupItem>)|
+        (groups_ns|groups_susp <GroupList>)|
+        (group_users_ns|group_users_susp <GroupList>
+                [members] [managers] [owners]
+                [primarydomain] [domains <DomainNameList>] [recursive|includederivedmembership] end)|
+        (ou_ns|ou_susp <OrgUnitItem>)|
+        (ou_and_children_ns|ou_and_children_susp <OrgUnitItem>)|
+        (ous_ns|ous_susp <OrgUnitList>)|
+        (ous_and_children_ns|ous_and_children_susp <OrgUnitList>)|
+```
+
 ## Add members to a group
 ```
 gam update group|groups <GroupEntity> create|add [<GroupRole>]
