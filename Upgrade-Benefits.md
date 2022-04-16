@@ -200,7 +200,7 @@ GAMADV-XTD3 has a more powerful `print group-members` command.
 
 GAMADV-XTD3 has a more powerful ways of specifying changes to group membership.
 
-See: [Group Membership](Group-Membership)
+See: [Groups Membership](Groups-Membership)
 
 ## Keep
 
