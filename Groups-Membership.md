@@ -3,6 +3,8 @@
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Definitions](#definitions)
 - [Collections of Users](#collections-of-users)
+  - [Select users based on suspension state](#select-users-based-on-suspension-state)
+  - [Select users based on archived state](#select-users-based-on-archived-state)
 - [Add members to a group](#add-members-to-a-group)
 - [Delete members from a group](#delete-members-from-a-group)
 - [Synchronize members in a group](#synchronize-members-in-a-group)
@@ -54,7 +56,8 @@
 Group membership commands involve specifying collections of users;
 for `<UserTypeEntity>`, see: [Collections of Users](Collections-of-Users)
 
-In particular, to select only suspended or non-suspended users, use the following:
+### Select users based on suspension state
+When adding, deleting or synchronizing group members, to select only suspended or non-suspended users, use the following`<UserTypwEntity>`:
 ```
         (all users_ns|users_susp)|
         (domains_ns|domains_susp <DomainNameList>)|
@@ -66,7 +69,50 @@ In particular, to select only suspended or non-suspended users, use the followin
         (ou_ns|ou_susp <OrgUnitItem>)|
         (ou_and_children_ns|ou_and_children_susp <OrgUnitItem>)|
         (ous_ns|ous_susp <OrgUnitList>)|
-        (ous_and_children_ns|ous_and_children_susp <OrgUnitList>)|
+        (ous_and_children_ns|ous_and_children_susp <OrgUnitList>)
+```
+
+When adding, deleting or synchronizing group members, the `notsuspended|suspended` option can be used to select
+users in a particular suspension state. This option can be used with the following `<UserTypwEntity>`:
+```
+        (all users)|
+        (domains <DomainNameList>)|
+        (group <GroupItem>)|
+        (groups <GroupList>)|
+        (group_users <GroupList>
+                [members] [managers] [owners]
+                [primarydomain] [domains <DomainNameList>] [recursive|includederivedmembership] end)|
+        (ou <OrgUnitItem>)|
+        (ou_and_children <OrgUnitItem>)|
+        (ous <OrgUnitList>)|
+        (ous_and_children <OrgUnitList>)
+```
+
+### Select users based on archived state
+When adding, deleting or synchronizing group members, the `notarchived|archived` option can be used to select
+users in a particular archived state. This option can be used with the following `<UserTypwEntity>`:
+```
+        (all users|users_ns|users_susp|users_ns_susp)|
+        (domains|domains_ns|domains_susp <DomainNameList>)|
+        (group|group_ns|group_susp <GroupItem>)|
+        (groups|groups_ns|groups_susp <GroupList>)|
+        (group_users|group_users_ns|group_users_susp <GroupList>
+                [members] [managers] [owners]
+                [primarydomain] [domains <DomainNameList>] [recursive|includederivedmembership] end)|
+        (ou|ou_ns|ou_susp <OrgUnitItem>)|
+        (ou_and_children|ou_and_children_ns|ou_and_children_susp <OrgUnitItem>)|
+        (ous|ous_ns|ous_susp <OrgUnitList>)|
+        (ous_and_children|ous_and_children_ns|ous_and_children_susp <OrgUnitList>)|
+        (query <QueryUser>)|
+        (queries <QueryUserList>)
+```
+Prior to bersion `6.20.05`, the `notarchived|archived` option could only be used with the following `<UserTypwEntity>`:
+```
+        (group|group_ns|group_susp <GroupItem>)|
+        (groups|groups_ns|groups_susp <GroupList>)|
+        (group_users|group_users_ns|group_users_susp <GroupList>
+                [members] [managers] [owners]
+                [primarydomain] [domains <DomainNameList>] [recursive|includederivedmembership] end)
 ```
 
 ## Add members to a group
@@ -82,19 +128,9 @@ When `<UserTypeEntity>` specifies a group or groups:
 * `usersonly` - Only the user members from the specified groups are added
 * `groupsonly` - Only the group members from the specified groups are added
 
-By default, when adding members from organization units, all users, whether suspended or not, are included.
-* `notsuspended` - Do not include suspended users, this is common
-* `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+For `notsuspended|suspended`, see: [Select users based on suspension state](#select-users-based-on-suspension-state)
 
-By default, when adding members from groups, all users, whether suspended/archived or not, are included.
-* `notsuspended` - Do not include suspended users, this is common
-* `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
-* `notarchived` - Do not include archived users
-* `archived` - Only include archived users, this is not common but allows creating groups that allow easy identification of archived users
-* `notsuspended notarchived` - Do not include suspended and archived users
-* `suspended archived` - Include only suspended or archived users
-* `notsuspended archived` - Only include archived users, this is not common but allows creating groups that allow easy identification of archived users
-* `suspended notarchived` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+For `notarchived|archived`, see: [Select users based on archived state](#select-users-based-on-archived-state)
 
 You can set the `delivery` option for the new members:
 * `allmail` - All messages, delivered as soon as they arrive
@@ -143,19 +179,9 @@ When `<UserTypeEntity>` specifies a group or groups:
 * `usersonly` - Only the user members from the specified groups are deleted
 * `groupsonly` - Only the group members from the specified groups are deleted
 
-By default, when deleting members from organization units, all users, whether suspended or not, are included.
-* `notsuspended` - Do not include suspended users, this is common
-* `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+For `notsuspended|suspended`, see: [Select users based on suspension state](#select-users-based-on-suspension-state)
 
-By default, when deleting members from groups, all users, whether suspended/archived or not, are included.
-* `notsuspended` - Do not include suspended users, this is common
-* `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
-* `notarchived` - Do not include archived users
-* `archived` - Only include archived users, this is not common but allows creating groups that allow easy identification of archived users
-* `notsuspended notarchived` - Do not include suspended and archived users
-* `suspended archived` - Include only suspended or archived users
-* `notsuspended archived` - Only include archived users, this is not common but allows creating groups that allow easy identification of archived users
-* `suspended notarchived` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+For `notarchived|archived`, see: [Select users based on archived state](#select-users-based-on-archived-state)
 
 If `preview` is specified, the changes will be previewed but not executed.
 
@@ -200,19 +226,9 @@ When `<UserTypeEntity>` specifies a group or groups:
 * `usersonly` - Only the user members from the specified groups are added/deleted
 * `groupsonly` - Only the group members from the specified groups are added/deleted
 
-By default, when synchronizing members from organization units, all users, whether suspended or not, are included.
-* `notsuspended` - Do not include suspended users, this is common
-* `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+For `notsuspended|suspended`, see: [Select users based on suspension state](#select-users-based-on-suspension-state)
 
-By default, when synchronizing members from groups, all users, whether suspended/archived or not, are included.
-* `notsuspended` - Do not include suspended users, this is common
-* `suspended` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
-* `notarchived` - Do not include archived users
-* `archived` - Only include archived users, this is not common but allows creating groups that allow easy identification of archived users
-* `notsuspended notarchived` - Do not include suspended and archived users
-* `suspended archived` - Include only suspended or archived users
-* `notsuspended archived` - Only include archived users, this is not common but allows creating groups that allow easy identification of archived users
-* `suspended notarchived` - Only include suspended users, this is not common but allows creating groups that allow easy identification of suspended users
+For `notarchived|archived`, see: [Select users based on archived state](#select-users-based-on-archived-state)
 
 The `remove_domain_nostatus_members` option is used to remove members from the group that are in your domain but have no status.
 These members were added to the group before the user or group that they represent was created.
