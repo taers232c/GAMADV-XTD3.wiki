@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.20.06
+
+Fixed bug that caused a trap when `config csv_output_timestamp_column` and `formatjson` were used in the same command.
+
 ### 6.20.05
 
 Updated options `notarchived|archived` in `gam update group|groups <GroupEntity> add|remove|sync`
