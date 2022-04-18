@@ -199,7 +199,9 @@ csv_output_subfield_delimiter
         this must be a single character
         Default: '.'
 csv_output_timestamp_column
-        Name of column in the CSV output file to contain a timestamp
+        The name of column to add to CSV output files that will contain a timestamp;
+        the time will be  expressed in the timezome specified in the timezone variable
+        and will be formatted as specified in the todrive_timeformat variable.
         Default: ''
 csv_output_users_audit
         Gam print commands that print objects belonging to users
@@ -375,7 +377,11 @@ smtp_username
         SMTP authentication username
         Default: ''
 timezone
-        Specify time conversion
+        Specify time conversion from Google's standard of UTC. If you are running GAM
+        on a computer at your location, specify "local" to have time values converted
+        to your local timezone. If you are running GAM on a remote computer or on a
+        cloud shell, "local" will mean the time at the remote/cloud shell computer,
+        not your location, Use "+|-hh:mm" to specify the timezone at your location.
         Default: utc
         Range: utc|Z|local|(+|-hh:mm)
 tls_max_version
