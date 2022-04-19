@@ -200,7 +200,7 @@ csv_output_subfield_delimiter
         Default: '.'
 csv_output_timestamp_column
         The name of column to add to CSV output files that will contain a timestamp;
-        the time will be  expressed in the timezome specified in the timezone variable
+        the time will be expressed in the timezome specified in the timezone variable
         and will be formatted as specified in the todrive_timeformat variable.
         Default: ''
 csv_output_users_audit
