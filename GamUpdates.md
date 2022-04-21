@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.20.10
+
+Fixed bug in `gam report customers|users ... date <Date> nodatechange` where no data was returned
+in some cases when `allverifyuser <UserItem>` was not specified.
+
 ### 6.20.09
 
 Added option `aliasmatchpattern <RegularExpression>` to `gam print users` that limits the display of aliases
