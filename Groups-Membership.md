@@ -230,6 +230,9 @@ For `notsuspended|suspended`, see: [Select users based on suspension state](#sel
 
 For `notarchived|archived`, see: [Select users based on archived state](#select-users-based-on-archived-state)
 
+The `notsuspended|suspended` and `notarchived|archived` not only control what users are selected from `<UserTypeEntity>`
+but they also control what users are selected from `<GroupEntity>`.
+
 The `remove_domain_nostatus_members` option is used to remove members from the group that are in your domain but have no status.
 These members were added to the group before the user or group that they represent was created.
 Your domain is defined as the value from `domain` in `gam.cfg` if it is defined, or, if not, the domain of your Google Workspace Admin in oauth2.txt.

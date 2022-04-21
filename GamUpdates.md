@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.20.09
+
+Added option `aliasmatchpattern <RegularExpression>` to `gam print users` that limits the display of aliases
+to those that match `<RegularExpression>`.
+
 ### 6.20.08
 
 Fixed bug in `gam <UserTypeEntity> copy|move drivefile` that caused a trap when a Shared Drive was involved.
