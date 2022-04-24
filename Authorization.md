@@ -3,7 +3,7 @@
 - [Headless computers and Cloud Shells](#headless-computers-and-cloud-shells)
 - [Version 5 Update](#version-5-update)
 - [API documentation](#api-documentation)
-- [Python Regular Expressions](Python-Regular-Expressions) Match function
+- [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
 - [Manage Projects](#manage-projects)
   - [Create a new GCP project folder](#create-a-new-gcp-project-folder)
