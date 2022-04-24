@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.21.00
+
+Added option `allowitemdeletion` to `gam [<UserTypeEntity>] delete shareddrive <SharedDriveEntity>`
+that allows deletion of non-empty Shared Drives. This option requires a Super Admin user.
+
 ### 6.20.10
 
 Fixed bug in `gam report customers|users ... date <Date> nodatechange` where no data was returned

@@ -219,9 +219,11 @@ gam [<UserTypeEntity>] update teamdrive <SharedDriveEntity> [name <Name>]
 
 ## Delete a Shared Drive
 ```
-gam delete teamdrive <SharedDriveEntity>
-gam <UserTypeEntity> delete teamdrive <SharedDriveEntity>
+gam delete teamdrive <SharedDriveEntity> [allowitemdeletion]
+gam <UserTypeEntity> delete teamdrive <SharedDriveEntity> [allowitemdeletion]
 ```
+By default, deleting a Shared Drive that contains any files/folders will fail.
+The `allowitemdeletion` option allows a Super Admin to delete a non-empty Shared Drive.
 
 ## Change Shared Drive visibility
 ```
