@@ -575,6 +575,8 @@ gam redirect stdout ./DeleteSharedDrives.txt multiprocess redirect stderr stdout
 ```
 
 ### Delete the Shared Drives; GAM versions 6.21.00 and later
+The `allowitemdeletion` option allows deletion of non-empty Shared Drives. This option requires a Super Admin user.
+
 This is not reversible, proceed with caution.
 ```
 gam redirect stdout ./DeleteSharedDrives.txt multiprocess redirect stderr stdout csv ./SharedDriveACLsAllExternal.csv gam delete teamdrive "~id" allowitemdeletion
