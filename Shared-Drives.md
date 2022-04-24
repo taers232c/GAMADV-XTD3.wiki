@@ -224,6 +224,7 @@ gam <UserTypeEntity> delete teamdrive <SharedDriveEntity> [allowitemdeletion]
 ```
 By default, deleting a Shared Drive that contains any files/folders will fail.
 The `allowitemdeletion` option allows a Super Admin to delete a non-empty Shared Drive.
+This is not reversible, proceed with caution.
 
 ## Change Shared Drive visibility
 ```
@@ -553,13 +554,13 @@ This will disable all non-domain users access to the Shared Drive.
 gam redirect stdout ./DeleteExternalACLs.txt multiprocess redirect stderr stdout csv ./SharedDriveACLsAllExternalOIPR.csv gam delete drivefileacl teamdriveid "~id" "id:~~permission.id~~"
 ```
 
-### Get all top-level files and folders from the Shared Drives
+### Get all top-level files and folders from the Shared Drives; GAM versions before 6.21.00
 Sustitute an appropriate value for `admin@domain.com`.
 ```
 gam redirect csv ./TopLevelFilesFolders.csv multiprocess csv ./SharedDriveACLsAllExternal.csv gam user admin@domain.com print filelist select teamdriveid "~id" depth 0 fields id,name,driveid
 ```
 
-### Purge all top-level files and folders from the Shared Drives
+### Purge all top-level files and folders from the Shared Drives; GAM versions before 6.21.00
 This is not reversible, proceed with caution.
 
 Sustitute an appropriate value for `admin@domain.com`.
@@ -567,8 +568,14 @@ Sustitute an appropriate value for `admin@domain.com`.
 gam redirect stdout ./DeleteTopLevelFilesFolders.txt multiprocess redirect stderr stdout csv ./TopLevelFilesFolders.csv gam user admin@domain.com purge drivefile "~id"
 ```
 
-### Delete the Shared Drives
+### Delete the Shared Drives; GAM versions before 6.21.00
 This is not reversible, proceed with caution.
 ```
 gam redirect stdout ./DeleteSharedDrives.txt multiprocess redirect stderr stdout csv ./SharedDriveACLsAllExternal.csv gam delete teamdrive "~id"
+```
+
+### Delete the Shared Drives; GAM versions 6.21.00 and later
+This is not reversible, proceed with caution.
+```
+gam redirect stdout ./DeleteSharedDrives.txt multiprocess redirect stderr stdout csv ./SharedDriveACLsAllExternal.csv gam delete teamdrive "~id" allowitemdeletion
 ```
