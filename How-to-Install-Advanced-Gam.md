@@ -94,6 +94,7 @@ Section: DEFAULT
   cmdlog_max_kilo_bytes = 1000
   classroom_max_results = 0
   client_secrets_json = client_secrets.json ; /Users/admin/GAMConfig/client_secrets.json
+  clock_skew_in_seconds = 10
   config_dir = /Users/admin/GAMConfig
   contact_max_results = 100
   csv_input_column_delimiter = ,
@@ -508,6 +509,7 @@ Section: DEFAULT
   cmdlog_max_kilo_bytes = 1000
   classroom_max_results = 0
   client_secrets_json = client_secrets.json ; /Users/admin/GAMConfig/client_secrets.json
+  clock_skew_in_seconds = 10
   config_dir = /Users/admin/GAMConfig
   contact_max_results = 100
   csv_input_column_delimiter = ,
@@ -657,6 +659,7 @@ Section: DEFAULT
   cmdlog_max_kilo_bytes = 1000
   classroom_max_results = 0
   client_secrets_json = client_secrets.json ; C:\GAMConfig\client_secrets.json
+  clock_skew_in_seconds = 10
   config_dir = C:\GAMConfig
   contact_max_results = 100
   csv_input_column_delimiter = ,
@@ -1080,6 +1083,7 @@ Section: DEFAULT
   cmdlog_max_kilo_bytes = 1000
   classroom_max_results = 0
   client_secrets_json = client_secrets.json ; C:\GAMConfig\client_secrets.json
+  clock_skew_in_seconds = 10
   config_dir = C:\GAMConfig
   contact_max_results = 100
   csv_input_column_delimiter = ,

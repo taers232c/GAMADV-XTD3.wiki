@@ -104,6 +104,10 @@ client_secrets_json
         Path to client_secrets.json
         Default: GamConfigDir/client_secrets.json
         Environment variable: CLIENTSECRETS
+clock_skew_in_seconds
+        Number of seconds of clock skew allowed between local time and Google time	
+        Default: 10
+        Range: 10 - 3600
 cmdlog
         Path to GAM Log file; there is no logging if cmdlog is empty
         Default: ''
@@ -478,6 +482,7 @@ Section: DEFAULT
   cmdlog_max_kilo_bytes = 1000
   classroom_max_results = 0
   client_secrets_json = client_secrets.json ; /Users/admin/.gam/client_secrets.json
+  clock_skew_in_seconds = 10
   config_dir = /Users/admin/.gam
   contact_max_results = 100
   csv_input_column_delimiter = ,
@@ -647,6 +652,7 @@ cmdlog_max_backups = 5
 cmdlog_max_kilo_bytes = 1000
 classroom_max_results = 0
 client_secrets_json = client_secrets.json
+clock_skew_in_seconds = 10
 config_dir = /Users/admin/.gam
 contact_max_results = 100
 csv_input_column_delimiter = ,
