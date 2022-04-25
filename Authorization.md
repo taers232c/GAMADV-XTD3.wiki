@@ -3,7 +3,7 @@
 - [Headless computers and Cloud Shells](#headless-computers-and-cloud-shells)
 - [Version 5 Update](#version-5-update)
 - [API documentation](#api-documentation)
-- [Python Regular Expressions](Python-Regular-Expressions) Match function
+- [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
 - [Manage Projects](#manage-projects)
   - [Create a new GCP project folder](#create-a-new-gcp-project-folder)
@@ -790,7 +790,7 @@ Configure for service account access only.
 gam config user_service_account_access_only true save
 ```
 
-Make a `oauth2.txt` file in the 'limited` subdirectory with a single line as follows:
+Make a `oauth2.txt` file in the `limited` subdirectory with a single line as follows:
 ```
 {"file_version": 2, "credentials": {"gam": ""}}
 ```
@@ -832,7 +832,7 @@ Sheets API (supports readonly)
 If it is not possible to allow the limited user any service account access (this is not common),
 perform these steps:
 
-Make a `oauth2service.json` file in the 'limited` subdirectory with a single line as follows:
+Make a `oauth2service.json` file in the `limited` subdirectory with a single line as follows:
 ```
 {}
 ```
@@ -843,7 +843,7 @@ Issue various Gam commands to verify that the limited user has only the desired 
 Repeat previous steps as required. Once testing is complete, perform the following step
 to prevent the limited user from creating/updating `oauth2.txt`.
 
-Edit the `client_secrets.json` file in the 'limited` subdirectory to have a single line as follows:
+Edit the `client_secrets.json` file in the `limited` subdirectory to have a single line as follows:
 ```
 {}
 ```
@@ -869,7 +869,7 @@ Edit `gam.cfg`
 * You may also want to update the GAM downloads directory:
     * drive_dir
 
-Copy `client_secrets.json`, `oauth2.txt` and `oauth2service.json` from the `limited` subdirectory on your computer to the 'limited` subdirectory on the limited user's computer.
+Copy `client_secrets.json`, `oauth2.txt` and `oauth2service.json` from the `limited` subdirectory on your computer to the `limited` subdirectory on the limited user's computer.
 
 ## Test Client and Service Account access on the non-administrator computer
 
