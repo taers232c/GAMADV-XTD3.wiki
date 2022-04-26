@@ -4,13 +4,13 @@ You can download the current GAMADV-XTD3 release from the [GitHub Releases](http
 * Executable Archive, Automatic, Linux/Mac OS/Google Cloud Shell/Raspberry Pi/ChromeOS
   - Start a terminal session and execute one of the following commands:
   - New install, default path `$HOME/bin`
-    - `bash <(curl -s -S -L https://git.io/fhZWP)`
+    - `bash <(curl -s -S -L https://raw.githubusercontent.com/taers232c/GAMADV-XTD3/master/src/gam-install.sh)`
   - New install, specify a path
-    - `bash <(curl -s -S -L https://git.io/fhZWP) -d <Path>`
+    - `bash <(curl -s -S -L https://raw.githubusercontent.com/taers232c/GAMADV-XTD3/master/src/gam-install.sh) -d <Path>`
   - Update to latest version, do not create project or authorizations, default path `$HOME/bin`
-    - `bash <(curl -s -S -L https://git.io/fhZWP) -l`
+    - `bash <(curl -s -S -L https://raw.githubusercontent.com/taers232c/GAMADV-XTD3/master/src/gam-install.sh) -l`
   - Update to latest version, do not create project or authorizations, specify a path
-    - `bash <(curl -s -S -L https://git.io/fhZWP) -l -d <Path>`
+    - `bash <(curl -s -S -L https://raw.githubusercontent.com/taers232c/GAMADV-XTD3/master/src/gam-install.sh) -l -d <Path>`
 
 * Executable Archive, Manual, Linux/Google Cloud Shell
   - `gamadv-xtd3-6.wx.yz-linux-x86_64-glibc2.31.tar.xz`
