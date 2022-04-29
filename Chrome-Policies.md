@@ -12,7 +12,8 @@
   - [Update Chrome policy](#update-chrome-policy)
   - [Delete Chrome policy](#delete-chrome-policy)
   - [Display Chrome policies](#display-chrome-policies)
-  - [Copy policies set directly in one OU to another OU](#copy-policies-set-directly-in-one-ou-to-another-ou)
+  - [Copy simple policies set directly in one OU to another OU](#copy-simple-policies-set-directly-in-one-ou-to-another-ou)
+  - [Copy simple and complex policies set directly in one OU to another OU](#copy-simple-and-complex-policies-set-directly-in-one-ou-to-another-ou)
   - [Chrome Policy Schema Table](#chrome-policy-schema-table)
 
 ## API documentation
@@ -149,9 +150,15 @@ gam create chromepolicyimage <ChromePolicyImageSchemaName> <FileName>
 You can update a policy for all devices/users within an OU or for a specific printer or application within an OU.
 ```
 gam update chromepolicy (<SchemaName> (<Field> <Value>)+)+
+        (<SchemaName>
+          (<Field> <Value>)+ |
+	  (json [charset <Charset>] <JSONData>) |
+          (json file <FileName> [charset <Charset>])
+        )+
         ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
 ```
-You update a schema by specifying its name and one or more fields and values.
+You update a schema by specifying its name and one or more fields and values or by using
+JSON data to specify the field values. 
 
 ### TYPE_ENUM fields
 Here is a schema with an TYPE_ENUM field.
@@ -198,6 +205,14 @@ For managed browsers, specify that users can only sign into managed accounts bel
 ```
 gam update chromepolicy chrome.users.SecondaryGoogleAccountSignin allowedDomainsForApps company.com,company.net orgunit "/Managed Browsers"
 ```
+Set bookmarks for student users; use JSON data.
+```
+bookmarks.json
+{"fields": [{"name": "managedBookmarks", "value": {"bookmarks": [{"link": {"name": "GMAIL", "url": "https://gmail.com"}}, {"link": {"name": "DRIVE", "url": "https://drive.google.com"}}, {"folder": {"entries": [{"link": {"name": "DOMAIN1", "url": "https://domain1.com"}}, {"folder": {"entries": [{"link": {"name": "DOMAIN2", "url": "https://domain2.com"}}], "name": "Sub Folder"}}], "name": "Top Folder"}}]}}]}
+
+gam update chromepolicy chrome.users.ManagedBookmarksSetting  json file bookmarks.json orgunit "/Students/
+```
+
 ## Delete Chrome policy
 You can delete a policy for all devices/users within an OU or for a specific printer or application within an OU.
 ```
@@ -275,7 +290,7 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
-## Copy policies set directly in one OU to another OU
+## Copy simple policies set directly in one OU to another OU
 Display direct policies, update all
 ```
 gam redirect csv ChromePolicies.csv print chromepolicies ou "/Path/To/OU1" show direct
@@ -285,6 +300,19 @@ Display all policies, select direct on update
 ```
 gam redirect csv ChromePolicies.csv print chromepolicies ou "/Path/To/OU1"
 gam config csv_input_row_filter "direct:boolean:true" csv ChromePolicies.csv gam update chromepolicy "~name" "~fields.0.name" "~fields.0.value" "~fields.1.name" "~fields.1.value" ou "/Path/To/OU2"
+```
+## Copy simple and complex policies set directly in one OU to another OU
+Version `6.21.02` is required.
+
+Display direct policies, update all
+```
+gam redirect csv ChromePolicies.csv print chromepolicies ou "/Path/To/OU1" show direct formatjson quotechar "'"
+gam csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON"
+```
+Display all policies, select direct on update
+```
+gam redirect csv ChromePolicies.csv print chromepolicies ou "/Path/To/OU1" formatjson quotechar "'"
+gam config csv_input_row_filter "direct:boolean:true" csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON"
 ```
 
 ## Chrome Policy Schema Table
