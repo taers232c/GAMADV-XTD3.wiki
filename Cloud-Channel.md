@@ -174,7 +174,7 @@ When retrieving lists of customer entitlements from Cloud Channel API, how many 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam print channelcustomercentitlements [todrive <ToDriveAttribute>*]
+gam print channelcustomerentitlements [todrive <ToDriveAttribute>*]
         ([resellerid <ResellerID>] [customerid <CustomerID>])|(name accounts/<ResellerID>/customers/<CustomerID>)
         [fields <ChannelCustomerEntitlementsFieldList>]
 	[maxresults <Number>]
