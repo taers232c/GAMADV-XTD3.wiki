@@ -169,12 +169,12 @@ If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` 
 If `customerid <CustomerID>` is omitted, the `customer_id` value from `gam.cfg` is used.
 
 When retrieving lists of customer entitlements from Cloud Channel API, how many should be retrieved in each API call.
-* `maxresults <Number>` - How many customer entitlementss to retrieve in each API call; default is 100, the maximum.
+* `maxresults <Number>` - How many customer entitlements to retrieve in each API call; default is 100, the maximum.
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam print channelcustomercentitlements [todrive <ToDriveAttribute>*]
+gam print channelcustomerentitlements [todrive <ToDriveAttribute>*]
         ([resellerid <ResellerID>] [customerid <CustomerID>])|(name accounts/<ResellerID>/customers/<CustomerID>)
         [fields <ChannelCustomerEntitlementsFieldList>]
 	[maxresults <Number>]
@@ -188,7 +188,7 @@ If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` 
 If `customerid <CustomerID>` is omitted, the `customer_id` value from `gam.cfg` is used.
 
 When retrieving lists of customer entitlements from Cloud Channel API, how many should be retrieved in each API call.
-* `maxresults <Number>` - How many customer entitlementss to retrieve in each API call; default is 100, the maximum.
+* `maxresults <Number>` - How many customer entitlements to retrieve in each API call; default is 100, the maximum.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
