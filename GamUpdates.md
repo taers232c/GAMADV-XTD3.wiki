@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.21.04
+
+Updated handling of multivalued custom schema fields that are specified without a type;
+the type will be shown as `work` as Google eventually sets the type to `work` itself.
+
 ### 6.21.03
 
 Fixed bug in `gam info|show schema` that caused a trap.
