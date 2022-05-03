@@ -535,7 +535,10 @@ Use the commands in [Display ACLs for Shared Drives with all ACLs outside of you
 to get the Shared Drive ACLs for the scammed Shared Drives.
 
 ```
+One row per Shared Drive, all ACLs on the same row
 gam redirect csv ./SharedDriveACLsAllExternal.csv print teamdriveacls fields id,domain,emailaddress,role,type,deleted pm domain domain.com em pmm or pma skip pmselect
+
+A row per Shared Drive/ACL combination
 gam redirect csv ./SharedDriveACLsAllExternalOIPR.csv print teamdriveacls fields id,domain,emailaddress,role,type,deleted pm domain domain.com em pmm or pma skip pmselect oneitemperrow
 ```
 
