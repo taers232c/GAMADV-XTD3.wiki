@@ -152,6 +152,7 @@
         end|
         endtimeunspecified|
         extendedproperties|
+        eventtype|
         gadget|
         guestscaninviteothers|
         guestscanmodify|

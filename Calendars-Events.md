@@ -122,6 +122,7 @@ Client access works when accessing Resource calendars.
         end|
         endtimeunspecified|
         extendedproperties|
+        eventtype|
         gadget|
         guestscaninviteothers|
         guestscanmodify|

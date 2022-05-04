@@ -7,6 +7,12 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.21.05
+
+Fixed bug in `gam print|show projects|svcaccts` that caused a trap.
+
+Added support for new calendar event read-only field `eventType`.
+
 ### 6.21.04
 
 Updated handling of multivalued custom schema fields that are specified without a type;
