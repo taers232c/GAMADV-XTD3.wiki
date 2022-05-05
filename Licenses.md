@@ -21,13 +21,14 @@
 | Cloud Identity Free | 101001 |
 | Cloud Identity Premium | 101005 |
 | Cloud Search | 101035 |
+| Google Chrome Device Management | Google-Chrome-Device-Management |
+| Google Drive Storage | Google-Drive-storage |
+| Google Meet Global Dialing | 101036 |
+| Google Vault |Google-Vault |
+| Google Voice | 101033 |
 | Google Workspace Archived User | 101034 |
 | Google Workspace for Education | 101031 |
 | Google Workspace for Education | 101037 |
-| Google Chrome Device Management | Google-Chrome-Device-Management |
-| Google Drive Storage | Google-Drive-storage |
-| Google Vault |Google-Vault |
-| Google Voice | 101033 |
 | Google Workspace | Google-Apps |
 
 | License Name | License SKU | Abbreviation  |
@@ -50,6 +51,7 @@
 | Google Drive Storage 4TB | Google-Drive-storage-4TB | 4tb |
 | Google Drive Storage 50GB | Google-Drive-storage-50GB | 50gb |
 | Google Drive Storage 8TB | Google-Drive-storage-8TB | 8tb |
+| Google Meet Global Dialing | 1010360001 | meetdialing | googlemeetglobaldialing |
 | Google Vault Former Employee | Google-Vault-Former-Employee | vfe |
 | Google Vault | Google-Vault | vault |
 | Google Voice Premier | 1010330002 | voicepremier |
