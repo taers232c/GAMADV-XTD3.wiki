@@ -82,8 +82,11 @@ gam update resoldcustomer <CustomerID> [customer_auth_token <String>]
 ```
 ## Display Resold Customers
 ```
-gam info resoldcustomer <CustomerID>
+gam info resoldcustomer <CustomerID> [formatjson]
 ```
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+
 ## Manage Resold Subscriptions
 ```
 gam create resoldsubscription <CustomerID> (sku <SKUID>)
