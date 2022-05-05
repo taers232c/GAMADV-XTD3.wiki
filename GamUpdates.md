@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.21.06
+
+Fixed bug in `gam update|use project` that caused the command to fail on Windows.
+
 ### 6.21.05
 
 Fixed bug in `gam print|show projects|svcaccts` that caused a trap.
