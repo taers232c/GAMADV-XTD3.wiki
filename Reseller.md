@@ -113,6 +113,7 @@ gam show resoldsubscriptions
         [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
+* `maxresults` - Maximum number of results per page. The default is 100 (maximum).
 * `formatjson` - Display the fields in JSON format.
 ```
 gam print resoldsubscriptions [todrive <ToDriveAttribute>*]
