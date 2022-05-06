@@ -146,7 +146,7 @@
         wsentstanarchived | workspaceenterprisestandardarchived | 1010340004 |
         wsentstarter | workspaceenterprisestarter | 1010020029 | wes |
         wsess | workspaceesentials | gsuiteessentials | essentials | d4e | driveenterprise | drive4enterprise | 1010060001
-<SKUIDList> ::="<SKUID>(,<SKUID>)*"
+<SKUIDList> ::= "<SKUID>(,<SKUID>)*"
 ```
 ## Notes
 GAM maintains a table of Products and SKUs that it uses to validate `<ProductID>` and `<SKUID>`;
