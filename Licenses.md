@@ -79,7 +79,7 @@
 | Google Workspace for Education Standard (Extra Student) | 1010310007 | gwesstudent |
 | Google Workspace for Education Standard (Staff) | 1010310006 | gwesstaff |
 | Google Workspace for Education Standard | 1010310005 | gwes |
-| Google Workspace for Edutation: Teaching and Learning Upgrade | 1010370001 | gwetlu |
+| Google Workspace for Education: Teaching and Learning Upgrade | 1010370001 | gwetlu |
 
 ## Definitions
 ```
