@@ -274,6 +274,8 @@ By default, all members, managers and owners in the group are displayed; these o
 * `managers` - Display managers
 * `owners` - Display owners
 * `nousers` or `quick` - Do not display any members, managers or owners
+* `roles <GroupRoleList>` - Display specified roles
+
 
 By default, when displaying members from a group, all members, whether suspended or not, are included.
 * `notsuspended` - Display only non-suspended members
@@ -387,8 +389,9 @@ By default, no members, managers or owners in the group are displayed; these opt
 * `managers` - Display list of managers
 * `managerscount` - Display count of managers but not individual managers
 * `owners` - Display list of owners
+* `roles <GroupRoleList>` - Display lists of the specified roles
 * `ownerscount` - Display count of owners but not individual owners
-* `countsonly` - Change any `members`, `managers` or `owners` options to `memberscount`, `managerscount` or `ownerscount`
+* `countsonly` - Change any `members`, `managers`, `owners` or `roles` options to `memberscount`, `managerscount` or `ownerscount`
 * `totalcount` - Display sum of counts of members, managers, owners.
 
 The `includederivedmembership` option causes the API to expand type GROUP and type CUSTOMER
