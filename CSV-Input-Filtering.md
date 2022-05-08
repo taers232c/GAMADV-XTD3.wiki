@@ -13,6 +13,13 @@ These filters can be used alone or in conjunction with the `matchfield|skipfield
 * https://github.com/taers232c/GAMADV-XTD3/wiki/Bulk-Processing#csv-files
 
 ## Definitions
+[Data Selectors](Collections-of-items)
+```
+<DataSelector> ::=
+        <ListSelector>|
+        <FileSelector>|
+        <CSVFileSelector>
+```
 ```
 <Date> ::=
         <Year>-<Month>-<Day> |
@@ -43,7 +50,9 @@ These filters can be used alone or in conjunction with the `matchfield|skipfield
         [(any|all):]regex:<RegularExpression>|
         [(any|all):]regexcs:<RegularExpression>|
         [(any|all):]notregex:<RegularExpression>|
-        [(any|all):]notregexcs:<RegularExpression>
+        [(any|all):]notregexcs:<RegularExpression>|
+        [(any|all):]data:<DataSelector>|
+        [(any|all):]notdata:<DataSelector>|
 <RowValueFilterList> ::=
         "'<FieldNameFilter>:<RowValueFilter>'(,'<FieldNameFilter>:<RowValueFilter>')*"
 <RowValueFilterJSONList> ::=
@@ -59,10 +68,12 @@ Name:value form.
 * `<RowValueFilterList>`, even if it has one element, should be enclosed in `"`.
 * Each `<FieldNameFilter>:<RowValueFilter>` pair should be enclosed in `'`.
 * If `<FieldNameFilter>` contains a `:` or a space, it should be enclosed in `\"`.
+* If `<RegularExpression>` or `<DataSelector>` in `<RowValueFilter>` contain a space, it should be enclosed in `\"`.
 
 Example:
 ```
 csv_input_row_filter "'\"accounts:used_quota_in_mb\":count>15000'"
+csv_input_row_filter "'email:data:\"csvfile gsheet:email user@domain.com FileID Sheet1\"'"
 ```
 JSON form.
 ```
@@ -123,11 +134,11 @@ gam config csv_input_row_drop_filter <RowValueFilterJSONList> ...
 
 ### Matches
 A filter matches if the field has the desired value. lf you specify a regular expression for a field name that matches
-several columns, the filter matches if any of the columns has a match. In the case of `notregex|notregexcs`,
+several columns, the filter matches if any of the columns has a match. In the case of `notregex|notregexcs|notdata`,
 the filter matches if none (not any) of the columns has a match.
 
 `<RowValueFilter>` allows specifying that the filter will match only if all of the columns have a match.
-In the case of `notregex|notregexcs`, the filter matches if some (not all) of the columns have a match.
+In the case of `notregex|notregexcs|notdata`, the filter matches if some (not all) of the columns have a match.
 If neither `any` or `all` is explicitly specified, `any` is the default.
 
 These are the row value filter types:
@@ -151,6 +162,8 @@ These are the row value filter types:
 * `regexcs:<RegularExpression>` - Used on fields with text; field value must match `<RegularExpression>`; case sensitive
 * `notregex:<RegularExpression>` - Used on fields with text; field value must not match `<RegularExpression>`; case insensitive
 * `notregexcs:<RegularExpression>` - Used on fields with text; field value must not match `<RegularExpression>`; case sensitive
+* `data:<DataSelector>` - Used on fields with text; field value must match some value in `<DataSelector>`; case sensitive
+* `notdata:<DataSelector>` - Used on fields with text; field value must not match any value in `<DataSelector>`; case sensitive
 
 ### **Change in behavior.**
 In versions prior to `5.12.00`, `regex:<RegularExpression>` and `notregex:<RegularExpression>` were processed in a case sensitive manner;
