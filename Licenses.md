@@ -79,7 +79,7 @@
 | Google Workspace for Education Standard (Extra Student) | 1010310007 | gwesstudent |
 | Google Workspace for Education Standard (Staff) | 1010310006 | gwesstaff |
 | Google Workspace for Education Standard | 1010310005 | gwes |
-| Google Workspace for Edutation: Teaching and Learning Upgrade | 1010370001 | gwetlu |
+| Google Workspace for Education: Teaching and Learning Upgrade | 1010370001 | gwetlu |
 
 ## Definitions
 ```
@@ -127,6 +127,7 @@
         gwesstaff | workspaceeducationstandardstaff | 1010310006 |
         gwesstudent | workspaceeducationstandardstudent | 1010310007 |
         gwetlu | workspaceeducationupgrade | 1010370001 |
+        meetdialing | googlemeetglobaldialing | 1010360001 | 
         postini | gams | gsuitegams | gsuitepostini | gsuitemessagesecurity | Google-Apps-For-Postini |
         standard | free | Google-Apps |
         vault | googlevault | Google-Vault |
@@ -145,7 +146,7 @@
         wsentstanarchived | workspaceenterprisestandardarchived | 1010340004 |
         wsentstarter | workspaceenterprisestarter | 1010020029 | wes |
         wsess | workspaceesentials | gsuiteessentials | essentials | d4e | driveenterprise | drive4enterprise | 1010060001
-<SKUIDList> ="<SKUID>(,<SKUID>)*"
+<SKUIDList> ::= "<SKUID>(,<SKUID>)*"
 ```
 ## Notes
 GAM maintains a table of Products and SKUs that it uses to validate `<ProductID>` and `<SKUID>`;
