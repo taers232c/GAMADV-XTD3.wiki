@@ -94,6 +94,7 @@ gam oauth create
         model|
         notes|
         ordernumber|
+        orgunitid|
         orgunitpath|org|ou|
         osversion|
         platformversion|
