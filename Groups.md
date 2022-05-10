@@ -218,10 +218,12 @@ These commands allow you to create, update and delete groups.
 ```
 gam create group <EmailAddress>
         [copyfrom <GroupItem>] <GroupAttribute>*
+        [verifynotinvitable]
 gam update group|groups <GroupEntity> [email <EmailAddress>]
         [copyfrom <GroupItem>] <GroupAttribute>*
-        [makesecuritygroup|security] [alias|aliases <AliasList>] [dynamic <QueryDynamicGroup>]
+        [makesecuritygroup|security]
         [admincreated <Boolean>]
+        [verifynotinvitable]
 gam delete group|groups <GroupEntity>
 ```
 The `copyfrom <GroupItem>` allows copying of group attributes from one group to another.
