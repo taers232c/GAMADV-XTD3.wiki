@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.22.03
+
+Fixed bug in `gam report customers|users ... date <Date> nodatechange` where previous
+bug fix in 6.20.10 changed the format of the output.
+
 ### 6.22.02
 
 Google has updated the Directory API to explicitly allow updating the OU of a Chromebook
