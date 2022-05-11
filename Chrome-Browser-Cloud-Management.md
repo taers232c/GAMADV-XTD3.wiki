@@ -150,10 +150,10 @@ Google performs  error checking of the browser  deviceIDs, if any deviceID in a 
 ### Example: Move Chrome browsers from one OU to another
 
 ```
-gam move browsers ou /Students/2021 bowserou /Students/2020
+gam move browsers ou /Students/2021 browserou /Students/2020
 ```
 
-	## Delete Chrome browsers
+## Delete Chrome browsers
 Deletes a browser; the browser will be removed from Google's admin console and no longer sync policy or reporting. However, existing policies will still be applied until the device registration and dm tokens are removed.
 ```
 gam delete browser <BrowserDeviceEntity>
