@@ -730,9 +730,10 @@ gam info user [<UserItem>]
         [nobuildingnames|buildingnames]
         [nogroups|groups|grouptree]
         [nolicenses|nolicences|licenses|licences]
+        [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)]
         [noschemas|allschemas|(schemas|custom|customschemas <SchemaNameList>)]
         [userview] <UserFieldName>* [fields <UserFieldNameList>]
-        [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
+        [formatjson]
 ```
 ### Display information about multiple users
 ```
@@ -742,18 +743,20 @@ gam info users <UserTypeEntity>
         [nobuildingnames|buildingnames]
         [nogroups|groups|grouptree]
         [nolicenses|nolicences|licenses|licences]
+        [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)]
         [noschemas|allschemas|(schemas|custom|customschemas <SchemaNameList>)]
         [userview] <UserFieldName>* [fields <UserFieldNameList>]
-        [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
+        [formatjson]
 gam <UserTypeEntity> info users
         [quick]
         [noaliases|aliases]
         [nobuildingnames|buildingnames]
         [nogroups|groups|grouptree]
         [nolicenses|nolicences|licenses|licences]
+        [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)]
         [noschemas|allschemas|(schemas|custom|customschemas <SchemaNameList>)]
         [userview] <UserFieldName>* [fields <UserFieldNameList>]
-        [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)] [formatjson]
+        [formatjson]
 ```
 Unlike all other GAM commands, a `<UserTypeEntity>` value of `all users` is actually `all users_ns_susp` not `all users_ns`.
 This is backwards compatibilty issue.
@@ -779,8 +782,8 @@ Starting in version `5.23.01`, the variable `quick_info_user` was added to `gam.
 * `allschemas` - Display all custom schemas
 
 These existing options enable the display of additional information.
-* `schemas|custom|customschemas <SchemaNameList>` - Display the specified custom schemas
 * `(products|product <ProductIDList>)|(skus|sku <SKUIDList>)` - Display license information for a selected list of products/SKUs.
+* `schemas|custom|customschemas <SchemaNameList>` - Display the specified custom schemas
 
 By default, Gam displays fields that only an adminstrator can view.
 * `userview` - Only display fields that other users in the domain can view.
@@ -832,7 +835,9 @@ By default, users in all domains in the account are selected; these options allo
 ```
 gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
         [orderby <UserOrderByFieldName> [ascending|descending]]
-        [groups|groupsincolumns] [license|licenses|licence|licences]
+        [groups|groupsincolumns]
+        [license|licenses|licence|licences|licensebyuser|licensesbyuser|licencebyuser|licencesbyuser]
+        [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)]
 	[schemas|custom|customschemas all|<SchemaNameList>]
         [emailpart|emailparts|username][schemas|custom all|<SchemaNameList>]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
@@ -841,7 +846,9 @@ gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
         [issuspended <Boolean>] [aliasmatchpattern <RegularExpression>]
 gam <UserTypeEntity> print users [todrive <ToDriveAttribute>*]
         [orderby <UserOrderByFieldName> [ascending|descending]]
-        [groups|groupsincolumns] [license|licenses|licence|licences]
+        [groups|groupsincolumns]
+        [license|licenses|licence|licences|licensebyuser|licensesbyuser|licencebyuser|licencesbyuser]
+        [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)]
 	[schemas|custom|customschemas all|<SchemaNameList>]
         [emailpart|emailparts|username]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
@@ -861,8 +868,10 @@ With `groupsincolumns` there will be multiple columns displayed: `Groups` and `G
 * `Groups` - The number of groups to which the user belongs
 * `Groups.<Number>` - A single group email address
 
-By default, Gam gets no license information for each  user.
-* `license|licenses|licence|licences` - Get license information; an additional API call per user is required
+By default, Gam gets no license information for each user. There are two methods for getting license information.
+* `license|licenses|licence|licences` - Get license information for all users/SKUs; an additional API call is made to download all licenses and the user licenses are derived from that
+# `licensebyuser|licensesbyuser|licencebyuser|licencesbyuser` - Get license information for all SKUs; an additional API call per user is required
+* `(products|product <ProductIDList>)|(skus|sku <SKUIDList>)` - Display license information for a selected list of products/SKUs.
 
 By default, Gam displays the primary email address for each user.
 * `emailpart|emailparts|username` - Output two additional columns, primaryEmailLocal and primaryEmailDomain, with the components of the primary email address.

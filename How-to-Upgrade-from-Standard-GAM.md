@@ -142,6 +142,7 @@ Section: DEFAULT
   event_max_results = 250
   extra_args = ''
   inter_batch_wait = 0
+  license_skus = ''
   member_max_results = 200
   message_batch_size = 50
   message_max_results = 500
@@ -307,7 +308,7 @@ writes the credentials into the file oauth2.txt.
 admin@server:/Users/admin/bin/gamadv-xtd3$ rm -f /Users/admin/GAMConfig/oauth2.txt
 admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam version
 WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/GAMConfig/oauth2.txt, Not Found
-GAMADV-XTD3 6.22.03 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAMADV-XTD3 6.22.04 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.10.4 64-bit final
 MacOS High Sierra 10.13.6 x86_64
@@ -531,6 +532,7 @@ Section: DEFAULT
   event_max_results = 250
   extra_args = ''
   inter_batch_wait = 0
+  license_skus = ''
   member_max_results = 200
   message_batch_size = 50
   message_max_results = 500
@@ -709,6 +711,7 @@ Section: DEFAULT
   event_max_results = 250
   extra_args = ''
   inter_batch_wait = 0
+  license_skus = ''
   member_max_results = 200
   message_batch_size = 50
   message_max_results = 500
@@ -896,7 +899,7 @@ writes the credentials into the file oauth2.txt.
 C:\GAMADV-XTD3>del C:\GAMConfig\oauth2.txt
 C:\GAMADV-XTD3>gam version
 WARNING: Config File: C:\GAMConfig\gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: C:\GAMConfig\oauth2.txt, Not Found
-GAMADV-XTD3 6.22.03 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAMADV-XTD3 6.22.04 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.10.4 64-bit final
 Windows-10-10.0.17134 AMD64
@@ -1120,6 +1123,7 @@ Section: DEFAULT
   event_max_results = 250
   extra_args = ''
   inter_batch_wait = 0
+  license_skus = ''
   member_max_results = 200
   message_batch_size = 50
   message_max_results = 500
