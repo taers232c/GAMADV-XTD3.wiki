@@ -50,7 +50,7 @@ GAM requires authorization to perform tasks on your domain; the tasks break down
 
 You create projects that define these authorizations.
 
-If you are going to create a project from a Google Cloud Platform, verify the following steps:
+Verify the following steps:
 * See https://support.google.com/a/answer/9197205?hl=en
 * Access the admin console and go to Apps -> Additional Google Services 
 * Look for the service "Google Cloud Platform"
