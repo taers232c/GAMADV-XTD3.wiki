@@ -67,6 +67,13 @@ Verify that all scopes are available:
 * Check "Trust internal, domain-owned apps"
 * Click "SAVE"
 
+Verify that the super admin you'll be using is in an OU where "All users are 18 or older"
+* Access the admin console and go to Accounts -> Account settings
+* Expand "Age based access settings"
+* Select the OU containing the super admin
+* Choose "All users are 18 or older"
+* Click "SAVE"
+
 Verify that Classroom API is enabled.
 * Access the admin console and go to Apps -> Google Workspace - Classroom
 * Expand "Data access"
