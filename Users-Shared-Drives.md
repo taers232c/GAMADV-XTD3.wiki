@@ -23,6 +23,7 @@
 ## API documentation
 * https://developers.google.com/drive/v3/reference/files
 * https://developers.google.com/drive/v3/web/manage-teamdrives#managing_team_drives_for_domain_administrators
+* https://support.google.com/a/answer/7374057
 
 ## Query documentation
 * https://developers.google.com/drive/api/v3/search-shareddrives
