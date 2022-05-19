@@ -655,21 +655,33 @@ Select a subset of files by pre-defined queries.
 These options define a complete query, eliminating the initial "`me` in owners".
 The `<DriveFileEntityShortcut>` option was added in version 5.04.00.
 ```
+<DriveFileNameEntity> ::=
+        (anyname <DriveFileName>) | (anyname:<DriveFileName>) |
+        (anydrivefilename <DriveFileName>) | (anydrivefilename:<DriveFileName>) |
+        (name <DriveFileName>) | (name:<DriveFileName>) |
+        (drivefilename <DriveFileName>) | (drivefilename:<DriveFileName>) |
+        (othername <DriveFileName>) | (othername:<DriveFileName>) |
+        (otherdrivefilename <DriveFileName>) | (otherdrivefilename:<DriveFileName>)
+
 <DriveFileEntityShortcut> ::=
         alldrives |
+        mydrive |
         mydrive_any |
         mydrive_me |
         mydrive_others |
+        mydrive_with_orphans |
         onlyteamdrives|onlyshareddrives |
         orphans |
         ownedby_any |
         ownedby_me |
         ownedby_others |
-        root|mydrive |
-        rootwithorphans|mydrivewithorphans |
+        root |
+        root_with_orphans |
         sharedwithme |
         sharedwithme_mydrive |
         sharedwithme_notmydrive
+
+choose <DriveFileNameEntity>|<DriveFileEntityShortcut>
 ```
 Definition of `<DriveFileEntityShortcut>`:
 * `alldrives` - All files accessible by the user; `My Drive` including orphans, `Shared with me`, `Shared drives`
@@ -690,10 +702,6 @@ Definition of `<DriveFileEntityShortcut>`:
 * `sharedwithme_mydrive` - All files in `My Drive` owned by others; `not 'me' in owners`
 * `sharedwithme_notmydrive` - All files in `Shared with me` but not in `My Drive`; `not 'me' in owners`
 
-```
-choose <DriveFileNameEntity>|<DriveFileEntityShortcut>
-```
-
 ## File selection starting point for Display file list
 You can specify a specific folder from which to select files.
 ```
@@ -702,6 +710,7 @@ select <DriveFileEntity> [selectsubquery <QueryDriveFile>]
 ```
 These options can be used instead of the query options to select a specific folder to display.
 * `select <DriveFileEntity>` - All files in the selected folder and below are shown.
+  * To select the root folder of My Drive, use its `<DriveFolderID>` obtained by `gam user <UserItem> show fileinfo root id`
 * `selectsubquery <QueryDriveFile>` - Only the files in the selected folder that match the query are shown.
 
 The `norecursion` and `depth <Number>` arguments control which files or folders within a selected folder are listed.
