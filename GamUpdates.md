@@ -7,6 +7,16 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.22.10
+
+Dropped deprecated argument `enforcesingleparent <Boolean>` from these commands:
+```
+gam <UserTypeEntity> create|add|update drivefile
+gam <UserTypeEntity> create|add drivefileacl
+gam <UserTypeEntity> create|add permissions
+gam <UserTypeEntity> create|add sheet
+```
+
 ### 6.22.09
 
 Fixed bug in `gam print cros ...showdvrsfp` that caused a 'ZeroDivisionError: division by zero' trap.

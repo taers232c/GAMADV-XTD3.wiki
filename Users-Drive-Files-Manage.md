@@ -163,7 +163,7 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 ```
 gam <UserTypeEntity> create|add drivefile
         [localfile <FileName>|-] [drivefilename <DriveFileName>] [stripnameprefix <String>]
-        <DriveFileCreateAttribute>* [enforcesingleparent <Boolean>]
+        <DriveFileCreateAttribute>*
         [(csv [todrive <ToDriveAttribute>*] (addcsvdata <FieldName> currenttime|<String>)*) |
          (returnidonly|returnlinkonly|returneditlinkonly|showdetails)]
         
@@ -183,12 +183,6 @@ You can specify where the new file is to be located:
 * `teamdriveparentid <SharedDriveID> teamdriveparentname <DriveFolderName>` - A Shared Drive ID and a folder name  on that Shared Drive.
 * `teamdriveparent <SharedDriveName> teamdriveparentname <DriveFolderName>` - A Shared Drive name and a folder name on that Shared Drive.
 * If none of the parent options are specified, the parent folder is the root folder.
-
-From the Google Drive API documentation.
-* `enforcesingleparent` - This parameter only takes effect if the item is not in a shared drive.
-  * `false` - Do not opt in to API behavior that aims for all items to have exactly one parent. Default.
-  * `true` - Opt in to API behavior that aims for all items to have exactly one parent.
-    * Requests that specify more than one parent fail.
 
 By default, Google assigns the current time to the attributes `createdTime` and `modifiedTime`; you can assign your own values
 with `createdtime <Time>` and `modifiedtime <Time>`.
@@ -284,7 +278,7 @@ gam <UserTypeEntity> update drivefile <DriveFileEntity> [copy] [returnidonly|ret
         [localfile <FileName>|-]
         [retainname | (newfilename <DriveFileName>) | (replacefilename <RegularExpression> <String>)*]
         [stripnameprefix <String>]
-        <DriveFileUpdateAttribute>* [enforcesingleparent <Boolean>]
+        <DriveFileUpdateAttribute>*
         [(gsheet|csvsheet <SheetEntity> [clearfilter])|(addsheet <String>)]
         [charset <CharSet>] [columndelimiter <Character>]
 ```
@@ -309,11 +303,8 @@ You can add/remove parent folders without affecting other parent folders.
 * `addanyownerparentname|removeanyownerparentname <DriveFolderName>` - Perform the query: `"name='<DriveFolderName>'"` to convert `<DriveFolderName>` to its `<DriveFolderID>`.
 
 From the Google Drive API documentation.
-* `enforcesingleparent` - This parameter only takes effect if the item is not in a shared drive.
-  * `false` - Do not opt in to API behavior that aims for all items to have exactly one parent. Default.
-  * `true` - Opt in to API behavior that aims for all items to have exactly one parent.
-    * If the item's owner makes a request to add a single parent, the item is removed from all current folders and placed in the requested folder.
-    * Other requests that increase the number of parents fail, except when the canAddMyDriveParent file capability is true and a single parent is being added. 
+  * If the item's owner makes a request to add a single parent, the item is removed from all current folders and placed in the requested folder.
+  * Other requests that increase the number of parents fail, except when the canAddMyDriveParent file capability is true and a single parent is being added. 
 
 By default, Google assigns the current time to the attribute `modifiedTime`; you can assign your own value
 with `modifiedtime <Time>`.

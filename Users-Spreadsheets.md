@@ -124,7 +124,7 @@ gam csv Sheet.csv quotechar "'" gam user ~User update sheetranges ~spreadsheetId
 gam <UserTypeEntity> create|add sheet
         ((json [charset <Charset>] <SpreadsheetJSONCreateRequest>) |
          (json file <FileName> [charset <Charset>]))
-        [<DriveFileParentAttribute>] [enforcesingleparent <Boolean>]
+        [<DriveFileParentAttribute>]
         [formatjson] [returnidonly]
 ```
 The JSON data can be read from a command line argument or a file.
@@ -139,12 +139,6 @@ assign the spreadsheet to a different location. If the assignment fails, the spr
 * `teamdriveparentid <SharedDriveID> teamdriveparentname <DriveFolderName>` - A Shared Drive ID and a folder name  on that Shared Drive.
 * `teamdriveparent <SharedDriveName> teamdriveparentname <DriveFolderName>` - A Shared Drive name and a folder name on that Shared Drive.
 * If none of the parent options are specified, the parent folder is the root folder.
-
-From the Google Drive API documentation.
-* `enforcesingleparent` - This parameter only takes effect if the item is not in a shared drive.
-  * `false` - Do not opt in to API behavior that aims for all items to have exactly one parent. Default.
-  * `true` - Opt in to API behavior that aims for all items to have exactly one parent.
-    * Requests that specify more than one parent fail.
 
 The output is formatted for human readability; use the following options to produce JSON output
 * `formatjson` - Display output in JSON format for program parsing.

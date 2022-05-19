@@ -124,21 +124,14 @@ specify `basicpermissions` and additional permission fields, e.g., `permissions.
 gam <UserTypeEntity> create|add drivefileacl <DriveFileEntity>
         anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>)
         (role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])]
-        [enforcesingleparent <Boolean>] [movetonewownersroot <Boolean>]
+        [movetonewownersroot [<Boolean>]]
         [expiration <Time>] [sendemail] [emailmessage <String>]
         [showtitles] [nodetails|(csv [todrive <ToDriveAttribute>*] [formatjson [quotechar <Character>]])]
 ```
 From the Google Drive API documentation.
-* `enforcesingleparent` - This parameter only takes effect if the item is not in a shared drive.
-  * `false` - Do not opt in to API behavior that aims for all items to have exactly one parent. Default.
-  * `true` - Opt in to API behavior that aims for all items to have exactly one parent.
 * `movetonewownersroot` - This parameter only takes effect if the item is not in a shared drive and the request is attempting to transfer the ownership of the item.
-  * `false` - Default
-    * `enforceSingleParent=false` - Existing parents are not changed; however, the file will be added to the new owner's My Drive root folder, unless it is already in the new owner's My Drive.
-    * `enforceSingleParent=true` -  Parents are not changed. The file is an orphan for the new owner.
-  * `true` - Optional
-    * `enforceSingleParent=false` - The item is moved to the new owner's My Drive root folder and all prior parents removed.
-    * `enforceSingleParent=true` - The item is moved to the new owner's My Drive root folder and all prior parents removed.
+  * `false` - Parents are not changed. The file is an orphan for the new owner. This is the default.
+  * `true` - The item is moved to the new owner's My Drive root folder and all prior parents removed. The file is an orphan for the old owner.
 
 The option `expiration <Time>` is only valid for `role commenter|reader|viewer`.
 
@@ -177,22 +170,15 @@ option; this requires an additional API call per file.
 ```
 gam <UserTypeEntity> create|add permissions <DriveFileEntity> <DriveFilePermissionEntity>
         [expiration <Time>] [sendemail] [emailmessage <String>]
-        [enforcesingleparent <Boolean>] [movetonewownersroot <Boolean>]
+        [movetonewownersroot [<Boolean>]]
         <PermissionMatch>* [<PermissionMatchAction>]
 ```
 The option `expiration <Time>` is only valid for `role commenter|reader|viewer`.
 
 From the Google Drive API documentation.
-* `enforcesingleparent` - This parameter only takes effect if the item is not in a shared drive.
-  * `false` - Do not opt in to API behavior that aims for all items to have exactly one parent. Default.
-  * `true` - Opt in to API behavior that aims for all items to have exactly one parent.
 * `movetonewownersroot` - This parameter only takes effect if the item is not in a shared drive and the request is attempting to transfer the ownership of the item.
-  * `false` - Default
-    * `enforceSingleParent=true` -  Parents are not changed. The file is an orphan for the new owner.
-    * `enforceSingleParent=false` - Existing parents are not changed; however, the file will be added to the new owner's My Drive root folder, unless it is already in the new owner's My Drive.
-  * `true` - Optional
-    * `enforceSingleParent=false` - The item is moved to the new owner's My Drive root folder and all prior parents removed.
-    * `enforceSingleParent=true` - The item is moved to the new owner's My Drive root folder and all prior parents removed.
+  * `false` - Parents are not changed. The file is an orphan for the new owner. This is the default.
+  * `true` - The item is moved to the new owner's My Drive root folder and all prior parents removed. The file is an orphan for the old owner.
 
 Permission matching only applies when the `(json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])`
 variant of `<DriveFilePermissionEntity>` and `<DriveFilePermissionIDEntity>` is used.
