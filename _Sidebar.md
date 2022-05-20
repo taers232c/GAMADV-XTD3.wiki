@@ -124,6 +124,7 @@ Service Account Access
 * [Users - Drive - Ownership](Users-Drive-Ownership)
 * [Users - Drive - Permissions](Users-Drive-Permissions)
 * [Users - Drive - Revisions](Users-Drive-Revisions)
+* [Users - Drive - Shortcuts](Users-Drive-Shortcuts)
 * [Users - Drive - Transfer](Users-Drive-Transfer)
 * [Users - Forms](Users-Forms)
 * [Users - Gmail - Delegates](Users-Gmail-Delegates)
