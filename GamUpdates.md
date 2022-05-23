@@ -9,7 +9,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.22.13
 
-Updated code to handle another Google API problem wnen updating the OU of a Chromebook.
+Updated code to handle another Google API problem when updating the OU of a Chromebook.
 
 ### 6.22.12
 
