@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.22.13
+
+Updated code to handle another Google API problem wnen updating the OU of a Chromebook.
+
 ### 6.22.12
 
 Updated code to handle a Google API problem when updating the OU of a Chromebook.
