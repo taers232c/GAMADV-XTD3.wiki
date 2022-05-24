@@ -98,7 +98,8 @@
         <DriveFileNameEntity> |
         <DriveFileQueryEntity> |
         <DriveFileQueryShortcut> |
-        root|mydrive |
+        mydrive | mydriveid |
+        root | rootid |
         <SharedDriveIDEntity> [<SharedDriveFileQueryShortcut>] |
         <SharedDriveNameEntity> [<SharedDriveFileQueryShortcut>] |
         <SharedDriveFileNameEntity> |

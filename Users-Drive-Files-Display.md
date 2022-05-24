@@ -304,7 +304,7 @@ specify `basicpermissions` and additional permission fields, e.g., `permissions.
 Display file details in indented keyword: value format.
 ```
 gam <UserTypeEntity> show fileinfo <DriveFileEntity>
-        [filepath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
+        [filepath|fullpath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [showparentsidsaslist] [showshareddrivepermissions]
         [showdrivename|showshareddrivename|showteamdrivename]
@@ -335,7 +335,7 @@ The `showparentsidsaslist` option changes the output to this form:
 There is no `isRoot` information displayed.
 
 The `stripcrsfromname` option strips nulls, carriage returns and linefeeds from drive file names.
-This option is special purpose and will not generally be used.
+Use this option if you discover filenames containing these special characters; it is not common.
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -344,9 +344,17 @@ By default, Gam displays the information as an indented list of keys and values.
 ```
 gam <UserTypeEntity> show filepath <DriveFileEntity>
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+        [stripcrsfromname] [fullpath]
 gam <UserTypeEntity> print filepath <DriveFileEntity> [todrive <ToDriveAttribute>*]
-        [oneitemperrow] (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+        [stripcrsfromname] [fullpath]
+        [oneitemperrow]
 ```
+The `stripcrsfromname` option strips nulls, carriage returns and linefeeds from drive file names.
+Use this option if you discover filenames containing these special characters; it is not common.
+
+The `fullpath` option adds additional path information indicating that a file is an Orphan or Shared with me.
+
 By default, when printing file paths, all paths for a file are displayed on the same row; use `oneitemperrow` to
 have each file path displayed on a separate row.
 
@@ -711,6 +719,7 @@ select <DriveFileEntity> [selectsubquery <QueryDriveFile>]
 These options can be used instead of the query options to select a specific folder to display.
 * `select <DriveFileEntity>` - All files in the selected folder and below are shown.
   * To select the root folder of My Drive, use its `<DriveFolderID>` obtained by `gam user <UserItem> show fileinfo root id`
+  * Starting in version 6.22.14, you an select the root folder of My Drive with `rootid`.
 * `selectsubquery <QueryDriveFile>` - Only the files in the selected folder that match the query are shown.
 
 The `norecursion` and `depth <Number>` arguments control which files or folders within a selected folder are listed.

@@ -7,6 +7,19 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.22.14
+
+Added option `stripcrsfromname` to `gam <UserTypeEntity> print|show filepath` that causes carriage returns,
+linefeeds and nulls to be stripped from file names.
+
+Added option `fullpath` to `gam <UserTypeEntity> print|show filepath` and `gam <UserTypeEntity> show fileinfo`
+that adds additional path information indicating that a file is an Orphan or Shared with me.
+
+Added keywords `mydriveid` and `rootid` to `<DriveFileEntity>` as synonyms for `mydrive` and `root` in all
+commands except `gam <UserTypeEntity> print filelist|filetree`. In those commands, `select mydrive|root`
+is used to select a class of files; `select mydriveid|rootid` is used to select a folder starting point.
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Drive-Files-Display#display-file-list
+
 ### 6.22.13
 
 Updated code to handle another Google API problem wnen updating the OU of a Chromebook.
