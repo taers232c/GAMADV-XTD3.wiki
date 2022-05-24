@@ -49,7 +49,7 @@ gam <UserTypeEntity> empty drivetrash <SharedDriveEntity>
 ## Delete contents of My Drive
 
 The following commands will delete the contents of a user's My Drive.
-```
+
 ### Show current drive usage.
 ```
 gam redirect stdout ./DrivefileUsage.txt user user@domain.com show drivesettings
