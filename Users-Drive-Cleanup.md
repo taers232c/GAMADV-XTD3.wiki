@@ -49,14 +49,6 @@ gam <UserTypeEntity> empty drivetrash <SharedDriveEntity>
 ## Delete contents of My Drive
 
 The following commands will delete the contents of a user's My Drive.
-
-The second command contains `select rootid` which is only valid in version 6.22.14 and higher.
-For earlier versions execute the following command and substitute the My Drive id `0AENlVEBUkz-hUkWXYZ1 for `rootid`.
-```
-gam user user@domain.com show fileinfo root fields id
-User: testuser2@rdschool.org, Show 1 Drive File/Folder
-  Drive Folder: My Drive (0AENlVEBUkz-hUkWXYZ)
-    id: 0AENlVEBUkz-hUkWXYZ
 ```
 ### Show current drive usage.
 ```
