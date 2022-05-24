@@ -101,8 +101,6 @@ Terminate processing of a CSV or batch file when one of the subprocesses returns
 ## File Redirection
 You can redirect CSV file output and stdout/stderr output to files. By using redirect, you have more control over the output from GAM.
 
-The `multiprocess` subargument allows the multiple processes started by gam csv to write intelligently to a redirected CSV/stdout/stderr file.
-
 You can redirect stdout and stderr to null and stderr can be redirected to stdout.
 ```
 <Redirect> ::=
@@ -115,10 +113,31 @@ You can redirect stdout and stderr to null and stderr can be redirected to stdou
         redirect stderr null [multiprocess] |
         redirect stderr stdout [multiprocess]
 ```
-For `redirect csv`, the optional arguments must appear in the order shown.
+For `redirect`, the optional subarguments must appear in the order shown.
+
+The `multiprocess` subargument allows the multiple subprocesses started by `gam csv` to write intelligently
+to a single redirected CSV/stdout/stderr file. If you don't specify `multiprocess`, each subprocess
+writes `<FileName>` independently; you end up with a single file written by the last subprocess.
+For `redirect csv`, if you don't specify `multiprocess` and do specify `todrive`, each subprocess uploads a separate Google sheet.
+
+The `append` subargument causes GAM to append data to `<FileName>` rather that rewriting the file.
+
+The `noheader` subargument causes GAM to suppress writing a CSV file header. This might be used when you are running
+several GAM commands that output the same CSV columns but want all of the data in a single file; the second and
+subsequent GAM commands specify `append noheader`.
+
+The `charset <Charset>` subargument sets the character set of the CSV file; the default is the value of `charset`
+in `gam.cfg` which defaults to UTF-8.
+
+The `columndelimiter <Character>` sets the intercolumn delimiter of the CSV file; the default value
+is the value of csv_output_column_delimiter` in `gam.cfg` which defaults to comma.
+
+The `quotechar <Character>` subargument sets the character used to quote fields in the CSV file
+that contaim special charactere; the default value is the value of `csv_output_quote_char` in `gam.cfg`
+which defaults to double quote.
 
 If you are doing `redirect csv <FileName> multiprocess`, it is more efficient to specify `todrive <ToDriveAttribute>*` as part of
-the redirect as verification of the `todrive` settings, which can invole several API calls, is done once rather than in each of the subprocesses.
+the redirect as verification of the `todrive` settings, which can involve several API calls, is done once rather than in each of the subprocesses.
 
 By setting `<FileName>` to `-`, you can redirect to stdout/stderr rather than a file; this is typically used when `multiprocess` is specified.
 * `redirect csv - multiprocess` - Send CSV output to stdout; intelligently aggregate data by process
