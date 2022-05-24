@@ -50,11 +50,11 @@ gam <UserTypeEntity> empty drivetrash <SharedDriveEntity>
 
 The following commands will delete the contents of a user's My Drive.
 
-### Show current drive usage.
+Show current drive usage.
 ```
 gam redirect stdout ./DrivefileUsage.txt user user@domain.com show drivesettings
 ```
-### Get list of top level files and folders.
+Get list of top level files and folders.
 
 GAM version `6.22.14` and higher:
 ```
@@ -68,19 +68,19 @@ User: user@domain.com, Show 1 Drive File/Folder
     id: 0AENlVEBUkz-hUkWXYZ
 gam redirect csv ./TopLevelFilesFolders.csv user user@domain.com print filelist select 0AENlVEBUkz-hUkWXYZ fields id,name,mimetype
 ```
-### Purge top level files and folders.
+Purge top level files and folders.
 ```
 gam redirect stdout ./PurgeTopLevelFilesFolders.txt multiprocess redirect stderr stdout csv ./TopLevelFilesFolders.csv gam user "~Owner" purge drivefile "~id"
 ```
-### Get list of remaining files and folders; this list will typically be empty but will list orphans if they exist.
+Get list of remaining files and folders; this list will typically be empty but will list orphans if they exist.
 ```
 gam redirect csv ./OrphanFilesFolders.csv user user@domain.com print filelist fields id,name,mimetype
 ```
-### Purge orphan files and folders; sub files and folders will also be deleted.
+Purge orphan files and folders; sub files and folders will also be deleted.
 ```
 gam redirect stdout ./PurgeOrphanFilesFolders.txt multiprocess redirect stderr stdout csv ./OrphanFilesFolders.csv gam user "~Owner" purge drivefile "~id"
 ```
-### Show updated drive usage.
+Show updated drive usage.
 ```
 gam redirect stdout ./DrivefileUsage.txt append user user@domain.com show drivesettings
 ```
