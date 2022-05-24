@@ -22,7 +22,7 @@ is used to select a class of files; `select mydriveid|rootid` is used to select 
 
 ### 6.22.13
 
-Updated code to handle another Google API problem wnen updating the OU of a Chromebook.
+Updated code to handle another Google API problem when updating the OU of a Chromebook.
 
 ### 6.22.12
 
