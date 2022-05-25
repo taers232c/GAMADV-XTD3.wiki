@@ -167,7 +167,7 @@ gam user user@domain.com check serviceaccount
 <PeopleContactGroupFieldNameList> ::= "<PeopleContactGroupFieldName>(,<PeopleContactGroupFieldName>)*"
 ```
 ```
-<OtherContactsResourceName> ::= ootherContacts/<String>
+<OtherContactsResourceName> ::= otherContacts/<String>
 <OtherContactsResourceNameList> ::= "<OtherContactsResourceName>(,<OtherContactsResourceName>)*"
 <OtherContactsResourceNameEntity> ::=
         <OtherContactsResourceNameList> | <FileSelector> | <CSVFileSelector> | <CSVDataSelector>
