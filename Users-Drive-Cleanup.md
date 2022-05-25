@@ -50,6 +50,10 @@ gam <UserTypeEntity> empty drivetrash <SharedDriveEntity>
 
 The following commands will delete the contents of a user's My Drive.
 
+Preserve an initial list of files.
+```
+gam redirect csv ./InitialFileList.csv user user@domain.com print filelist fields id,name,mimetype,basicpermissions,parents fullpath showdepth
+```
 Show current drive usage.
 ```
 gam redirect stdout ./DrivefileUsage.txt user user@domain.com show drivesettings
