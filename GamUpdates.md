@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.22.15
+
+Updated code to handle the following Oauth2 error:
+```
+ERROR: Authentication Token Error - access_denied: Account restricted
+```
+
 ### 6.22.14
 
 Added option `stripcrsfromname` to `gam <UserTypeEntity> print|show filepath` that causes carriage returns,
