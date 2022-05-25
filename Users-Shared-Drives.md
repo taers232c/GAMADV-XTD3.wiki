@@ -24,6 +24,7 @@
 * https://developers.google.com/drive/v3/reference/files
 * https://developers.google.com/drive/v3/web/manage-teamdrives#managing_team_drives_for_domain_administrators
 * https://support.google.com/a/answer/7374057
+* https://workspaceupdates.googleblog.com/2022/05/shared-drives-in-organizational-units-open-beta.html
 
 ## Query documentation
 * https://developers.google.com/drive/api/v3/search-shareddrives
@@ -191,7 +192,11 @@ gam <UserTypeEntity> update teamdrive <SharedDriveEntity> [adminaccess|asadmin] 
 * `customtheme` - set the backgroundImageFile property described here:  https://developers.google.com/drive/v3/reference/teamdrives
 * `color` - set the Shared Drive color
 * `<SharedDriveRestrictionsSubfieldName> <Boolean>` - Set Shared Drive Restrictions
-* `hide <Boolean>` - Set Shared Drive visibility
+* `hidden <Boolean>` - Set Shared Drive visibility
+
+* `ou|org|orgunit <OrgUnitItem>` - See: https://workspaceupdates.googleblog.com/2022/05/shared-drives-in-organizational-units-open-beta.html
+
+This option is only available when the command is run as an administrator.
 
 ## Delete a Shared Drive
 ```
