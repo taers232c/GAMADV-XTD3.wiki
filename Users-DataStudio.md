@@ -94,6 +94,8 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 * The owner of an asset can not be deleted.
 * A new owner can not be added to an asset.
 
+`<EmailAddress>` in `<DataStudioPermission>` must be complete, GAM will not add a domain name.
+
 A viewer can not manage permissions.
 ### Add permissions
 ```
