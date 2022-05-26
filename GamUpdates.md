@@ -7,6 +7,20 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.22.16
+
+Corrected spelling of `spreadcheetid` to `spreadsheetid' and `spreadcheeturl` to `spreadsheeturl`
+in `<SpreadsheetField>` used by `gam <UserTypeEntity> info|print|show sheet <DriveFileEntity>`.
+```
+<SpreadsheetField> ::=
+        developermetadata|
+        namedranges|
+        properties|
+        sheets|
+        spreadsheetid|
+        spreadsheeturl
+```
+
 ### 6.22.15
 
 Updated code to handle the following Oauth2 error:

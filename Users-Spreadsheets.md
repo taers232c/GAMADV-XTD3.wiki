@@ -62,8 +62,8 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         namedranges|
         properties|
         sheets|
-        spreadcheetid|
-        spreadcheeturl
+        spreadsheetid|
+        spreadsheeturl
 <SpreadsheetFieldList> ::= "<SpreadsheetField>(,<SpreadsheetField>)*"
 <SpreadsheetRange> ::= <String>
 <SpreadsheetRangeList> ::= "'<SpreadsheetRange>'(,'<SpreadsheetRange>')*"
