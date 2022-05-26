@@ -9,7 +9,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.22.16
 
-Corrected spelling of `spreadcheetid` to `spreadsheetid' and `spreadcheeturl` to `spreadsheeturl`
+Corrected spelling of `spreadcheetid` to `spreadsheetid` and `spreadcheeturl` to `spreadsheeturl`
 in `<SpreadsheetField>` used by `gam <UserTypeEntity> info|print|show sheet <DriveFileEntity>`.
 ```
 <SpreadsheetField> ::=
