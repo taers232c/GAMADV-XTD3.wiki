@@ -1,4 +1,4 @@
-'# Vault
+## Vault
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
 - [Definitions](#definitions)
