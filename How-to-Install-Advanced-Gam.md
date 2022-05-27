@@ -136,6 +136,7 @@ Section: DEFAULT
   oauth2_txt = oauth2.txt ; /Users/admin/GAMConfig/oauth2.txt
   oauth2service_json = oauth2service.json ; /Users/admin/GAMConfig/oauth2service.json
   people_max_results = 100
+  quick_cros_move = false
   quick_info_user = False
   section = ''
   show_api_calls_retry_data = false
@@ -168,6 +169,7 @@ Section: DEFAULT
   todrive_upload_nodata = true
   todrive_user = ''
   update_cros_ou_with_id = false
+  use_projectid_as_name = false
   user_max_results = 500
   user_service_account_access_only = false
 
@@ -552,6 +554,7 @@ Section: DEFAULT
   oauth2_txt = oauth2.txt ; /Users/admin/GAMConfig/oauth2.txt
   oauth2service_json = oauth2service.json ; /Users/admin/GAMConfig/oauth2service.json
   people_max_results = 100
+  quick_cros_move = false
   quick_info_user = False
   section = ''
   show_api_calls_retry_data = false
@@ -584,6 +587,7 @@ Section: DEFAULT
   todrive_upload_nodata = true
   todrive_user = ''
   update_cros_ou_with_id = false
+  use_projectid_as_name = false
   user_max_results = 500
   user_service_account_access_only = false
 
@@ -703,6 +707,7 @@ Section: DEFAULT
   oauth2_txt = oauth2.txt ; C:\GAMConfig\oauth2.txt
   oauth2service_json = oauth2service.json ; C:\GAMConfig\oauth2service.json
   people_max_results = 100
+  quick_cros_move = false
   quick_info_user = False
   section = ''
   show_api_calls_retry_data = false
@@ -735,6 +740,7 @@ Section: DEFAULT
   todrive_upload_nodata = true
   todrive_user = ''
   update_cros_ou_with_id = false
+  use_projectid_as_name = false
   user_max_results = 500
   user_service_account_access_only = false
 
@@ -1128,6 +1134,7 @@ Section: DEFAULT
   oauth2_txt = oauth2.txt ; C:\GAMConfig\oauth2.txt
   oauth2service_json = oauth2service.json ; C:\GAMConfig\oauth2service.json
   people_max_results = 100
+  quick_cros_move = false
   quick_info_user = False
   section = ''
   show_api_calls_retry_data = false
@@ -1160,6 +1167,7 @@ Section: DEFAULT
   todrive_upload_nodata = true
   todrive_user = ''
   update_cros_ou_with_id = false
+  use_projectid_as_name = false
   user_max_results = 500
   user_service_account_access_only = false
 

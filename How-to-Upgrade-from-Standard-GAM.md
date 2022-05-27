@@ -156,6 +156,7 @@ Section: DEFAULT
   oauth2_txt = oauth2.txt ; /Users/admin/GAMConfig/oauth2.txt
   oauth2service_json = oauth2service.json ; /Users/admin/GAMConfig/oauth2service.json
   people_max_results = 100
+  quick_cros_move = false
   quick_info_user = False
   reseller_id = ''
   section = ''
@@ -189,6 +190,7 @@ Section: DEFAULT
   todrive_upload_nodata = true
   todrive_user = ''
   update_cros_ou_with_id = false
+  use_projectid_as_name = false
   user_max_results = 500
   user_service_account_access_only = false
 
@@ -308,7 +310,7 @@ writes the credentials into the file oauth2.txt.
 admin@server:/Users/admin/bin/gamadv-xtd3$ rm -f /Users/admin/GAMConfig/oauth2.txt
 admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam version
 WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/GAMConfig/oauth2.txt, Not Found
-GAMADV-XTD3 6.22.16 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAMADV-XTD3 6.22.17 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.10.4 64-bit final
 MacOS High Sierra 10.13.6 x86_64
@@ -546,6 +548,7 @@ Section: DEFAULT
   oauth2_txt = oauth2.txt ; /Users/admin/GAMConfig/oauth2.txt
   oauth2service_json = oauth2service.json ; /Users/admin/GAMConfig/oauth2service.json
   people_max_results = 100
+  quick_cros_move = false
   quick_info_user = False
   reseller_id = ''
   section = ''
@@ -579,6 +582,7 @@ Section: DEFAULT
   todrive_upload_nodata = true
   todrive_user = ''
   update_cros_ou_with_id = false
+  use_projectid_as_name = false
   user_max_results = 500
   user_service_account_access_only = false
 
@@ -725,6 +729,7 @@ Section: DEFAULT
   oauth2_txt = oauth2.txt ; C:\GAMConfig\oauth2.txt
   oauth2service_json = oauth2service.json ; C:\GAMConfig\oauth2service.json
   people_max_results = 100
+  quick_cros_move = false
   quick_info_user = False
   reseller_id = ''
   section = ''
@@ -758,6 +763,7 @@ Section: DEFAULT
   todrive_upload_nodata = true
   todrive_user = ''
   update_cros_ou_with_id = false
+  use_projectid_as_name = false
   user_max_results = 500
   user_service_account_access_only = false
 
@@ -899,7 +905,7 @@ writes the credentials into the file oauth2.txt.
 C:\GAMADV-XTD3>del C:\GAMConfig\oauth2.txt
 C:\GAMADV-XTD3>gam version
 WARNING: Config File: C:\GAMConfig\gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: C:\GAMConfig\oauth2.txt, Not Found
-GAMADV-XTD3 6.22.16- https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAMADV-XTD3 6.22.17- https://github.com/taers232c/GAMADV-XTD3 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.10.4 64-bit final
 Windows-10-10.0.17134 AMD64
@@ -1137,6 +1143,7 @@ Section: DEFAULT
   oauth2_txt = oauth2.txt ; C:\GAMConfig\oauth2.txt
   oauth2service_json = oauth2service.json ; C:\GAMConfig\oauth2service.json
   people_max_results = 100
+  quick_cros_move = false
   quick_info_user = False
   reseller_id = ''
   section = ''
@@ -1170,6 +1177,7 @@ Section: DEFAULT
   todrive_upload_nodata = true
   todrive_user = ''
   update_cros_ou_with_id = false
+  use_projectid_as_name = false
   user_max_results = 500
   user_service_account_access_only = false
 

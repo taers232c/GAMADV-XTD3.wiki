@@ -337,6 +337,9 @@ people_max_results
         how many should be retrieved in each API call
         Default: 100
         Range: 1 - 1000
+quick_cros_move
+        Default value for "quickcrosmove [<Boolean>]" in commands that update Chromebook OUs.
+        Default: False
 quick_info_user
         Enable/disable display of information requiring additional API calls with "gam info user"
         Default: False
@@ -456,6 +459,12 @@ update_cros_ou_with_id
 	Set to true if you are getting the following error:
         `400: invalidInput - Invalid Input: Inconsistent Orgunit id and path in request`
         Default: False
+use_projectid_as_name
+        When False, new projects have a default project name of "GAM Project"
+        and a default app name of "GAM".
+        When True, new projects have a default project name of "<ProjectID>"
+        and a default app name of "<ProjectID>".
+        Default: False
 user_max_results
         When retrieving lists of Users from API,
         how many should be retrieved in each API call
@@ -533,6 +542,7 @@ Section: DEFAULT
   oauth2_txt = oauth2.txt ; /Users/admin/.gam/oauth2.txt
   oauth2service_json = oauth2service.json ; /Users/admin/.gam/oauth2service.json
   people_max_results = 100
+  quick_cros_move = False
   quick_info_user = False
   reseller_id = ''
   section =
@@ -566,6 +576,7 @@ Section: DEFAULT
   todrive_upload_nodata = true
   todrive_user = ''
   update_cros_ou_with_id = false
+  use_projectid_as_name = false
   user_max_results = 500
   user_service_account_access_only = false
 ```
@@ -704,6 +715,7 @@ num_threads = 5
 oauth2_txt = oauth2.txt
 oauth2service_json = oauth2service.json
 people_max_results = 100
+quick_cros_move = False
 quick_info_user = False
 reseller_id = ''
 section =
@@ -736,6 +748,8 @@ todrive_timezone = ''
 todrive_upload_nodata = true
 todrive_user = ''
 update_cros_ou_with_id = false
+use_projectid_as_name = falseb
+
 user_max_results = 500
 user_service_account_access_only = false
 

@@ -272,11 +272,10 @@ gam <CrOSTypeEntity> update <CrOSAttribute>+ [quickcrosmove [<Boolean>]] [nobatc
 ```
 
 Google has introduced a new, faster method for moving CrOS devices to a new OU. The `quickcrosmove` option controls which method Gam uses.
-
-- `quickcrosmove not specified` - use individual method
-- `quickcrosmove False` - use individual method
-- `quickcrosmove True` - use new method
-- `quickcrosmove` - use new method
+* `quickcrosmove not specified` - use value from `quick_cros_move` in `gam.cfg` to select previous/new batch method
+* `quickcrosmove False` - use individual method
+* `quickcrosmove True` - use new method
+* `quickcrosmove` - use new method
 
 If `quickcrosmove` is False or the OU is not being updated, the individual method is used to update all attributes.
 If `quickcrosmove` is True and the OU is the only `<CrOSAttribute>` being updated, the new method is used.
@@ -319,7 +318,7 @@ gam update orgs|ous <OrgUnitEntity> add|move <CrOSTypeEntity>
         [quickcrosmove [<Boolean>]]
 ```
 Google has introduced a new, faster batch method for moving CrOS devices to a new OU. The `quickcrosmove` option controls which method Gam uses.
-* `quickcrosmove not specified` - use previous batch method
+* `quickcrosmove not specified` - use value from `quick_cros_move` in `gam.cfg` to select previous/new batch method
 * `quickcrosmove False` - use previous batch method
 * `quickcrosmove True` - use new batch method
 * `quickcrosmove` - use new batch method
