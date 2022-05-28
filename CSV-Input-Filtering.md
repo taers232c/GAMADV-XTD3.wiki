@@ -81,8 +81,8 @@ JSON form.
         '{"<FieldNameFilter>": "<RowValueFilter>"(,"<FieldNameFilter>": "<RowValueFilter>")*}' |
         "{\"<FieldNameFilter>\": \"<RowValueFilter>\"(,\"<FieldNameFilter>\": \"<RowValueFilter>\")*}"
 ```
-* The first form can be used on Linux and Mac OS; it can not be used on Windows.
-* The second form can be used on Linux, Mac OS and Windows.
+* The first JSON form can be used on Linux and Mac OS; it can not be used on Windows.
+* The second JSON form can be used on Linux, Mac OS and Windows.
 * If `<FieldNameFilter>` contains a `:` or a space, no additional quoting is required
 
 Example:
