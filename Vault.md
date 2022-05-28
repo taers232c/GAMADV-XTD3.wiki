@@ -1,6 +1,7 @@
 ## Vault
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
+- [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Definitions](#definitions)
 - [Vault Matters](#vault-matters)
   - [Create Vault Matters](#create-vault-matters)
@@ -264,11 +265,18 @@ gam delete vaultexport|export <MatterItem> <ExportItem>
 ```
 ## Download Vault Exports
 ```
-gam download vaultexport|export <ExportItem> matter <MatterItem> [targetfolder <FilePath>] [targetname <FileName>] [noverify] [noextract] [ziptostdout]
-gam download vaultexport|export <MatterItem> <ExportItem> [targetfolder <FilePath>] [targetname <FileName>] [noverify] [noextract] [ziptostdout]
+gam download vaultexport|export <ExportItem> matter <MatterItem>
+        [targetfolder <FilePath>] [targetname <FileName>] [noverify] [noextract] [ziptostdout]
+        [bucketmatchpattern <RegularExpression>] [objectmatchpattern <RegularExpression>]
+gam download vaultexport|export <MatterItem> <ExportItem>
+        [targetfolder <FilePath>] [targetname <FileName>] [noverify] [noextract] [ziptostdout]
+        [bucketmatchpattern <RegularExpression>] [objectmatchpattern <RegularExpression>]
 ```
-By default, the export file will be downloaded to the directory specified by `drive_dir` in gam.cfg.
-* `targetfolder <FilePath>` - The export file will be downloaded to `<FilePath>`
+By default, all export files are downloaded; use the `bucketmatchpattern` and
+`objectmatchpattern` options to selectively download files. See example below.
+
+By default, the export files will be downloaded to the directory specified by `drive_dir` in gam.cfg.
+* `targetfolder <FilePath>` - The export files will be downloaded to `<FilePath>`
 
 By default, the export files have long names made up of the matter name, export name and date.
 * `targetname <FileName>` - Specify a name for the top level files: `.zip`, `.xml`, `.csv`.
@@ -295,6 +303,21 @@ gam download vaultexport <MatterItem> <ExportItem> ziptostdout | some program th
 ```
 This will only be successful if there is one main Zip file in the export.
 
+### Process vault export files 
+```
+gam redirect csv ./VaultExportFiles.csv print vaultexports matters <MatterItem> oneitemperrow
+while read ./VaultExportFiles.csv
+do
+    # Download one file
+    gam download vaultexport "id:~~matterId~~" "id:~~id~~" objectmatchpattern "~cloudStorageSink.files.objectName" targetfolder . targetname "#objectname#`" noextract
+    # The local file name is the object name with / replaced by -
+    FILE = "~cloudStorageSink.files.objectName".replace('/', '-')
+    # Upload file to Drive
+    gam user user@domain.com add drivefile localfile $FILE parentname <ParentID>
+    # Delete file
+    rm $FILE
+done
+
 ## Display Vault Exports
 ```
 gam info vaultexport|export <ExportItem> matter <MatterItem>
@@ -304,6 +327,7 @@ gam info vaultexport|export <MatterItem> <ExportItem>
 gam print vaultexports|exports [todrive <ToDriveAttributes>*]
         [matters <MatterItemList>] [exportstatus <ExportStatusList>]
         [fields <VaultExportFieldNameList>] [shownames]
+        [oneitemperrow]
 gam show vaultexports|exports
         [matters <MatterItemList>] [exportstatus <ExportStatusList>]
         [fields <VaultExportFieldNameList>] [shownames]
@@ -311,6 +335,9 @@ gam show vaultexports|exports
 For `show` and `print`, exports for all matters are displayed by default; use `matter|matters <MatterItemList>` to display exports for a specific set of matters.
 
 For `show` and `print`, all exports are displayed by default; use `exportstatus <ExportStatusList>` to display exports filtered by status.
+
+For `print`, by default all cloudStorageSink files are displayed on a single row;
+user `oneitemperrow` to have each file displayed on a separate row.
 
 Select fields to display:
 * By default all fields are displayed
