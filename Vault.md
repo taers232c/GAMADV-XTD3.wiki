@@ -317,6 +317,7 @@ do
     # Delete file
     rm $FILE
 done
+```
 
 ## Display Vault Exports
 ```
