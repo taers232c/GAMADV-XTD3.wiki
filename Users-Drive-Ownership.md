@@ -36,6 +36,12 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         viewedbymedate|viewedbymetime
 ```
 ## Transfer ownership of files that a source user owns to a target user
+This is typically used when a user owns a file/folder within a folder owned by another user
+and ownership is to be transferred to the owner of the containing folder.
+
+There is no change of parents for the claimed files/folders, they remain in their current location.
+
+Use [Users - Drive - Transfer](Users-Drive-Transfer) for more complex ownership transfers.
 ```
 gam <UserTypeEntity> transfer ownership <DriveFileEntity> <UserItem> [includetrashed]
         (orderby <DriveOrderByFieldName> [ascending|descending])*
@@ -60,6 +66,8 @@ relative file path starting from the top level folder being transferred.
 This is typically used in a classroom setting where a teacher has shared a folder to students;
 the students create files in the folder and the teacher claims ownership of the files at some
 point to control the students further access to the files.
+
+There is no change of parents for the claimed files/folders, they remain in their current location.
 ```
 gam <UserTypeEntity> claim ownership <DriveFileEntity> [includetrashed]
         [skipids <DriveFileEntity>] [skipusers <UserTypeEntity>] [subdomains <DomainNameEntity>]
