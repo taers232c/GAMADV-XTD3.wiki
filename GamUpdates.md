@@ -9,7 +9,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.22.21
 
-Fixed bug where redirected stderr output from Gam main process was written
+Fixed bug where redirected stderr output from GAM main process was written
 after GAM sub processes redirected stderr output.
 
 ### 6.22.20
