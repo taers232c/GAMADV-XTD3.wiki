@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.22.21
+
+Fixed bug where redirected stderr output from Gam main process was written
+after GAM sub processes redirected stderr output.
+
 ### 6.22.20
 
 The following update applies to one or two GAM users, if you're not one of them, stop reading.
