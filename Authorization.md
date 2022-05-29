@@ -203,7 +203,8 @@ Use an existing project to create and download two files: `client_secrets.json` 
 * `<ServiceAccountDescription>` - `<ServiceAccountDisplayName>`
 
 ### Basic
-Use an existing project with default values for the service account.
+Use an existing project with default values for the service account. This is typically used when
+the system administrators have created a basic project and you now want to configure it as a GAM project.
 ```
 gam use project [<EmailAddress>] [project <ProjectID>]
 ```
@@ -211,7 +212,9 @@ gam use project [<EmailAddress>] [project <ProjectID>]
 * `<ProjectID>` - An existing Google project ID; if omitted, you will be prompted for the ID
 
 ### Advanced
-Use an existing project with user-specified values for the service account.
+Use an existing project with user-specified values for the service account. If the project is already
+a GAM project you must use `saname <ServiceAccountName>` as the existing service account information
+can not be re-downloaded.
 ```
 gam use project [admin <EmailAddress>] [project <ProjectID>]
         [saname <ServiceAccountName>] [sadisplayname <ServiceAccountDisplayName>]
