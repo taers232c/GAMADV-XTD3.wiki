@@ -52,6 +52,7 @@ another directory, substitute that value in the directions.
 
 ### Set an alias
 You should set an alias to point to /Users/admin/bin/gamadv-xtd3/gam so you can operate from the /Users/admin/GAMWork directory.
+Aliases aren't available in scripts, so you may want to set a symlink instead, see below.
 
 Add the following line:
 ```
@@ -69,6 +70,12 @@ to one of these files based on your shell:
 Issue the following command replacing `<Filename>` with the name of the file you edited:
 ```
 source <Filename>
+```
+
+### Set a symlink
+Set a symlink in `/usr/local/bin` (or some other location on $PATH) to point to GAM. 
+```
+ln -s "/Users/admin/bin/gamadv-xtd3/gam" /usr/local/bin/gam
 ```
 
 ### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
