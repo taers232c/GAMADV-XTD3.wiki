@@ -245,7 +245,7 @@ For `corpus mail`, you can specify whether to use the new export system:
 
 See: https://support.google.com/vault/answer/4388708#new_gmail_export&zippy=%2Cfebruary-new-gmail-export-system-available
 
-For `corpus mail`, `corpus groups` and `corpus hangouts_chat`, you can specfiy the format of the exported data:
+For `corpus mail`, `corpus groups` and `corpus hangouts_chat`, you can specify the format of the exported data:
 * `format mbox` - Export in MBOX format, this is the default
 * `format pst` - Export in PST format
 
@@ -303,21 +303,71 @@ gam download vaultexport <MatterItem> <ExportItem> ziptostdout | some program th
 ```
 This will only be successful if there is one main Zip file in the export.
 
-### Process vault export files 
+### Process vault export files
+Given the following matter, exports and Cloud Storage sink objects (files):
+
 ```
-gam redirect csv ./VaultExportFiles.csv print vaultexports matters <MatterItem> oneitemperrow
-while read ./VaultExportFiles.csv
+Vault
+  +--my_matter
+      +--user1@domain.com-drive_export
+      |   +--drive_object_1.zip (10G)
+      |   +--drive_object_2.zip (10G)
+      |   +--...
+      |   +--drive_object_n.xml (5G)
+      +--user1@domain.com-gmail_export
+      |   +--gmail_object_1.zip (10G)
+      |   +--gmail_object_2.zip (10G)
+      |   +--...
+      |   +--gmail_object_n.xml (3G)
+      +--user1@domain.com-chat_export
+      |   +--chat_object_1.zip (10G)
+      |   +--chat_object_2.zip (10G)
+      |   +--...
+      |   +--chat_object_n.xml (4G)
+      +--user2@domain.com-gmail_export
+          +--gmail_object_1.zip (10G)
+          +--gmail_object_2.zip (10G)
+          +--...
+          +--gmail_object_n.xml (3G)
+```
+The following bash shell script will download and upload one by one all the Cloud Storage objects (files) from all exports for a given user, say **user1@domain.com**:
+```
+#!/bin/bash
+# Obtain just the objects belonging to user1@domain.com and create a file without headers
+gam config csv_output_row_filter cloudStorageSink.files.objectName:regex:user1@domain.com \
+redirect csv ./user1@domain.com-vault-files.csv noheader print vaultexports matters "my_matter" oneitemperrow
+
+# Iterate the file just generated line by line
+while read LINE
 do
-    # Download one file
-    gam download vaultexport "id:~~matterId~~" "id:~~id~~" objectmatchpattern "~cloudStorageSink.files.objectName" targetfolder . targetname "#objectname#`" noextract
-    # The local file name is the object name with / replaced by -
-    FILE = "~cloudStorageSink.files.objectName".replace('/', '-')
-    # Upload file to Drive
-    gam user user@domain.com add drivefile localfile $FILE parentname <ParentID>
-    # Delete file
-    rm $FILE
-done
+    # Extract export name from line, field 4. Eg. user1@domain.com-gmail_export
+    EXPORT=$(echo ${LINE} | cut -d, -f4)
+
+    # Extract object name from line, field 7. Eg. xxxxx/exportly-yyyyy/user1@domain.com-gmail_object_1.zip
+    OBJECT=$(echo ${LINE} | cut -d, -f7)
+
+    # Local filename: replace all "/" by "-" as GAM does to avoid directory issues when saving locally
+    # Eg. xxxxx/exportly-yyyyy/user1@domain.com-gmail_object_1.zip -> xxxxx-exportly-yyyyy-user1@domain.com-gmail_object_1.zip 
+    LOCALFILE=${OBJECT////-}
+
+    # Destination filename: strip Cloud Storage path and keep filename, this will make destination files cleaner in Drive
+    # Eg. xxxxx/exportly-yyyyy/user1@domain.com-gmail_object_1.zip -> user1@domain.com-gmail_object_1.zip 
+    FILENAME=${OBJECT##*/}
+
+    # Download Cloud Storage object (file) and store locally with ugly name (Eg. xxxxx-exportly-yyyyy-user1@domain.com-gmail_object_1.zip)
+    gam download vaultexport ${EXPORT} matter "my_matter" targetfolder . targetname "#objectname#" \
+    noextract objectmatchpattern ${OBJECT}
+
+    # Upload local file to "My Drive" with a clean name (Eg. user1@domain.com-drive_object_1.zip)
+    gam user admin@domain.com add drivefile parentname "My Drive" localfile ${LOCALFILE} drivefilename ${FILENAME}
+
+    # Remove the local file with ugly name
+    rm ${LOCALFILE}
+
+# user1@domain.com-vault-files.csv is the file generated in the first step
+done < user1@domain.com-vault-files.csv
 ```
+Why would you want to download files one by one when GAM can download all Cloud Storage objects in one go? Because all of the files combined **might** take up a lot of space (think Terabytes in case of a Drive export of many years) whereas individually they'll be in a much more manageable ~10 Gigabyte range.
 
 ## Display Vault Exports
 ```
