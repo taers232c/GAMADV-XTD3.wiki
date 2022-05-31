@@ -340,26 +340,32 @@ redirect csv ./user1@domain.com-vault-files.csv noheader print vaultexports matt
 # Iterate the file just generated line by line
 while read LINE
 do
-    # Extract export name from line, field 4. Eg. user1@domain.com-gmail_export
+    # Extract export name from line, field 4. 
+    # Eg. user1@domain.com-gmail_export
     EXPORT=$(echo ${LINE} | cut -d, -f4)
 
-    # Extract object name from line, field 7. Eg. xxxxx/exportly-yyyyy/user1@domain.com-gmail_object_1.zip
+    # Extract object name from line, field 7.
+    # Eg. xxxxx/exportly-yyyyy/user1@domain.com-gmail_object_1.zip
     OBJECT=$(echo ${LINE} | cut -d, -f7)
 
-    # Local filename: replace all "/" by "-" as GAM does to avoid directory issues when saving locally
+    # Local filename: replace all "/" by "-" to avoid directory issues locally
     # Eg. xxxxx/exportly-yyyyy/user1@domain.com-gmail_object_1.zip -> xxxxx-exportly-yyyyy-user1@domain.com-gmail_object_1.zip 
     LOCALFILE=${OBJECT////-}
 
-    # Destination filename: strip Cloud Storage path and keep filename, this will make destination files cleaner in Drive
+    # Destination filename: strip Cloud Storage path and keep filename
     # Eg. xxxxx/exportly-yyyyy/user1@domain.com-gmail_object_1.zip -> user1@domain.com-gmail_object_1.zip 
     FILENAME=${OBJECT##*/}
 
-    # Download Cloud Storage object (file) and store locally with ugly name (Eg. xxxxx-exportly-yyyyy-user1@domain.com-gmail_object_1.zip)
-    gam download vaultexport ${EXPORT} matter "my_matter" targetfolder . targetname "#objectname#" \
+    # Download Cloud Storage object (file) and store locally with ugly name
+    # Eg. xxxxx-exportly-yyyyy-user1@domain.com-gmail_object_1.zip)
+    gam download vaultexport ${EXPORT} matter "my_matter" \ 
+    targetfolder . targetname "#objectname#" \
     noextract objectmatchpattern ${OBJECT}
 
-    # Upload local file to "My Drive" with a clean name (Eg. user1@domain.com-drive_object_1.zip)
-    gam user admin@domain.com add drivefile parentname "My Drive" localfile ${LOCALFILE} drivefilename ${FILENAME}
+    # Upload local file to "My Drive" with a clean name
+    # Eg. user1@domain.com-drive_object_1.zip
+    gam user admin@domain.com add drivefile localfile ${LOCALFILE} \
+    parentname "My Drive" drivefilename ${FILENAME}
 
     # Remove the local file with ugly name
     rm ${LOCALFILE}
