@@ -218,7 +218,7 @@ Specify time limits on the scope of data:
 For `corpus drive`, you can specify advanced search options:
 * `driveversiondate <Date>|<Time>` - Search the versions of the Drive file as of the reference date. These timestamps are in GMT and rounded down to the given date.
 * `includeshareddrives False` - Do not include Shared Drives in the search, this is the default.
-* `includeshareddrives True` - Innclude Shared Drives in the search.
+* `includeshareddrives True` - Include Shared Drives in the search.
 
 For `corpus drive`, you can specify whether to include access information for users with [indirect access](https://support.google.com/vault/answer/6099459#metadata) to the files:
 * `includeaccessinfo False` - Do not include access information for users with indirect access, this is the default
