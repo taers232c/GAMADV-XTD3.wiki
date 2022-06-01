@@ -218,7 +218,7 @@ Specify time limits on the scope of data:
 For `corpus drive`, you can specify advanced search options:
 * `driveversiondate <Date>|<Time>` - Search the versions of the Drive file as of the reference date. These timestamps are in GMT and rounded down to the given date.
 * `includeshareddrives False` - Do not include Shared Drives in the search, this is the default.
-* `includeshareddrives True` - Innclude Shared Drives in the search.
+* `includeshareddrives True` - Include Shared Drives in the search.
 
 For `corpus drive`, you can specify whether to include access information for users with [indirect access](https://support.google.com/vault/answer/6099459#metadata) to the files:
 * `includeaccessinfo False` - Do not include access information for users with indirect access, this is the default
@@ -245,7 +245,7 @@ For `corpus mail`, you can specify whether to use the new export system:
 
 See: https://support.google.com/vault/answer/4388708#new_gmail_export&zippy=%2Cfebruary-new-gmail-export-system-available
 
-For `corpus mail`, `corpus groups` and `corpus hangouts_chat`, you can specfiy the format of the exported data:
+For `corpus mail`, `corpus groups` and `corpus hangouts_chat`, you can specify the format of the exported data:
 * `format mbox` - Export in MBOX format, this is the default
 * `format pst` - Export in PST format
 
@@ -303,21 +303,78 @@ gam download vaultexport <MatterItem> <ExportItem> ziptostdout | some program th
 ```
 This will only be successful if there is one main Zip file in the export.
 
-### Process vault export files 
+### Process vault export files
+Given the following matter, exports and Cloud Storage sink objects (files):
+
 ```
-gam redirect csv ./VaultExportFiles.csv print vaultexports matters <MatterItem> oneitemperrow
-while read ./VaultExportFiles.csv
+Vault
+  +--my_matter
+      +--user1@domain.com-drive_export
+      |   +--drive_object_1.zip (10G)
+      |   +--drive_object_2.zip (10G)
+      |   +--...
+      |   +--drive_object_n.xml (5G)
+      +--user1@domain.com-gmail_export
+      |   +--gmail_object_1.zip (10G)
+      |   +--gmail_object_2.zip (10G)
+      |   +--...
+      |   +--gmail_object_n.xml (3G)
+      +--user1@domain.com-chat_export
+      |   +--chat_object_1.zip (10G)
+      |   +--chat_object_2.zip (10G)
+      |   +--...
+      |   +--chat_object_n.xml (4G)
+      +--user2@domain.com-gmail_export
+          +--gmail_object_1.zip (10G)
+          +--gmail_object_2.zip (10G)
+          +--...
+          +--gmail_object_n.xml (3G)
+```
+The following bash shell script will download and upload one by one all the Cloud Storage objects (files) from all exports for a given user, say **user1@domain.com**:
+```
+#!/bin/bash
+# Obtain just the objects belonging to user1@domain.com and create a file without headers
+gam config csv_output_row_filter cloudStorageSink.files.objectName:regex:user1@domain.com \
+redirect csv ./user1@domain.com-vault-files.csv noheader \
+print vaultexports matters "my_matter" oneitemperrow
+
+# Iterate the CSV file just generated line by line
+while read LINE
 do
-    # Download one file
-    gam download vaultexport "id:~~matterId~~" "id:~~id~~" objectmatchpattern "~cloudStorageSink.files.objectName" targetfolder . targetname "#objectname#`" noextract
-    # The local file name is the object name with / replaced by -
-    FILE = "~cloudStorageSink.files.objectName".replace('/', '-')
-    # Upload file to Drive
-    gam user user@domain.com add drivefile localfile $FILE parentname <ParentID>
-    # Delete file
-    rm $FILE
-done
+    # Extract export name from line, field 4. 
+    # Eg. user1@domain.com-gmail_export
+    EXPORT=$(echo ${LINE} | cut -d, -f4)
+
+    # Extract object name from line, field 7.
+    # Eg. xxxxx/exportly-yyyyy/user1@domain.com-gmail_object_1.zip
+    OBJECT=$(echo ${LINE} | cut -d, -f7)
+
+    # Local filename: replace all "/" by "-" to avoid directory issues locally
+    # Eg. xx/yy/user1@domain.com-gmail_object_1.zip -> xx-yy-user1@domain.com-gmail_object_1.zip 
+    LOCALFILE=${OBJECT////-}
+
+    # Destination filename: strip Cloud Storage path and keep filename
+    # Eg. xx/yy/user1@domain.com-gmail_object_1.zip -> user1@domain.com-gmail_object_1.zip 
+    FILENAME=${OBJECT##*/}
+
+    # Download Cloud Storage object (file) and store locally with long ugly name
+    # Eg. xxxxx-exportly-yyyyy-user1@domain.com-gmail_object_1.zip)
+    gam download vaultexport ${EXPORT} matter "my_matter" \ 
+    targetfolder . targetname "#objectname#" \
+    noextract objectmatchpattern ${OBJECT}
+
+    # Upload ugly named local file to "My Drive" with a clean name
+    # Eg. user1@domain.com-drive_object_1.zip
+    gam user admin@domain.com add drivefile localfile ${LOCALFILE} \
+    parentname "My Drive" drivefilename ${FILENAME}
+
+    # Remove local file with ugly name
+    rm ${LOCALFILE}
+
+# user1@domain.com-vault-files.csv is the file generated in the first step
+done < user1@domain.com-vault-files.csv
 ```
+Why would you want to download files one by one when GAM can download all Cloud Storage objects in one go? Because all of the files combined **might** take up a lot of space (think Terabytes in case of a Drive export of many years) whereas individually, each file will be in a much more manageable ~10 Gigabyte range.
 
 ## Display Vault Exports
 ```
@@ -338,7 +395,7 @@ For `show` and `print`, exports for all matters are displayed by default; use `m
 For `show` and `print`, all exports are displayed by default; use `exportstatus <ExportStatusList>` to display exports filtered by status.
 
 For `print`, by default all cloudStorageSink files are displayed on a single row;
-user `oneitemperrow` to have each file displayed on a separate row.
+use `oneitemperrow` to have each file displayed on a separate row.
 
 Select fields to display:
 * By default all fields are displayed
@@ -362,7 +419,7 @@ Specify the name of the hold:
 * `name <String>` - The hold will be named `<String>`
 * `default` - The hold will be named `GAM <corpus> Hold - <Time>`
 
-Specify the corpus of data, this option is required::
+Specify the corpus of data, this option is required:
 * `drive`
 * `mail`
 * `groups`
