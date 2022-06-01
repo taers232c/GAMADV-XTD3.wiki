@@ -335,9 +335,10 @@ The following bash shell script will download and upload one by one all the Clou
 #!/bin/bash
 # Obtain just the objects belonging to user1@domain.com and create a file without headers
 gam config csv_output_row_filter cloudStorageSink.files.objectName:regex:user1@domain.com \
-redirect csv ./user1@domain.com-vault-files.csv noheader print vaultexports matters "my_matter" oneitemperrow
+redirect csv ./user1@domain.com-vault-files.csv noheader \
+print vaultexports matters "my_matter" oneitemperrow
 
-# Iterate the file just generated line by line
+# Iterate the CSV file just generated line by line
 while read LINE
 do
     # Extract export name from line, field 4. 
@@ -349,31 +350,31 @@ do
     OBJECT=$(echo ${LINE} | cut -d, -f7)
 
     # Local filename: replace all "/" by "-" to avoid directory issues locally
-    # Eg. xxxxx/exportly-yyyyy/user1@domain.com-gmail_object_1.zip -> xxxxx-exportly-yyyyy-user1@domain.com-gmail_object_1.zip 
+    # Eg. xx/yy/user1@domain.com-gmail_object_1.zip -> xx-yy-user1@domain.com-gmail_object_1.zip 
     LOCALFILE=${OBJECT////-}
 
     # Destination filename: strip Cloud Storage path and keep filename
-    # Eg. xxxxx/exportly-yyyyy/user1@domain.com-gmail_object_1.zip -> user1@domain.com-gmail_object_1.zip 
+    # Eg. xx/yy/user1@domain.com-gmail_object_1.zip -> user1@domain.com-gmail_object_1.zip 
     FILENAME=${OBJECT##*/}
 
-    # Download Cloud Storage object (file) and store locally with ugly name
+    # Download Cloud Storage object (file) and store locally with long ugly name
     # Eg. xxxxx-exportly-yyyyy-user1@domain.com-gmail_object_1.zip)
     gam download vaultexport ${EXPORT} matter "my_matter" \ 
     targetfolder . targetname "#objectname#" \
     noextract objectmatchpattern ${OBJECT}
 
-    # Upload local file to "My Drive" with a clean name
+    # Upload ugly named local file to "My Drive" with a clean name
     # Eg. user1@domain.com-drive_object_1.zip
     gam user admin@domain.com add drivefile localfile ${LOCALFILE} \
     parentname "My Drive" drivefilename ${FILENAME}
 
-    # Remove the local file with ugly name
+    # Remove local file with ugly name
     rm ${LOCALFILE}
 
 # user1@domain.com-vault-files.csv is the file generated in the first step
 done < user1@domain.com-vault-files.csv
 ```
-Why would you want to download files one by one when GAM can download all Cloud Storage objects in one go? Because all of the files combined **might** take up a lot of space (think Terabytes in case of a Drive export of many years) whereas individually they'll be in a much more manageable ~10 Gigabyte range.
+Why would you want to download files one by one when GAM can download all Cloud Storage objects in one go? Because all of the files combined **might** take up a lot of space (think Terabytes in case of a Drive export of many years) whereas individually, each file will be in a much more manageable ~10 Gigabyte range.
 
 ## Display Vault Exports
 ```
@@ -394,7 +395,7 @@ For `show` and `print`, exports for all matters are displayed by default; use `m
 For `show` and `print`, all exports are displayed by default; use `exportstatus <ExportStatusList>` to display exports filtered by status.
 
 For `print`, by default all cloudStorageSink files are displayed on a single row;
-user `oneitemperrow` to have each file displayed on a separate row.
+use `oneitemperrow` to have each file displayed on a separate row.
 
 Select fields to display:
 * By default all fields are displayed
@@ -418,7 +419,7 @@ Specify the name of the hold:
 * `name <String>` - The hold will be named `<String>`
 * `default` - The hold will be named `GAM <corpus> Hold - <Time>`
 
-Specify the corpus of data, this option is required::
+Specify the corpus of data, this option is required:
 * `drive`
 * `mail`
 * `groups`
