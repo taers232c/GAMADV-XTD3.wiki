@@ -40,6 +40,21 @@
 * https://developers.google.com/admin-sdk/directory/v1/list-query-operators
 * https://support.google.com/chrome/a/answer/1698333
 
+Undocumented API query terms.
+```
+<QueryDate> ::=
+        YYYY-MM-DD    # Specific date
+        ..YYYY-MM-DD  # Before a date
+	YYYY-MM-DD..  # After a date
+	YYYY-MM-DD..YYYY-MM-DD  # Range of dates
+        
+aue:<QueryDate>
+compliance:compliant|pending_update|not_compliant
+last_user_activity:<QueryDate>
+policy_status:true|false
+public_model_name:<String>
+update_status:default_os_up_to_date|pending_update|os_image_download_not_started|os_image_download_in_progress|os_update_need_reboot
+```
 ## Notes
 
 The `crostelemetry` commands were added in 6.13.04; to use them you must authorize an additional scope:
