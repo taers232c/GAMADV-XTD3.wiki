@@ -516,6 +516,8 @@ gam <UserTypeEntity> info events <UserCalendarEntity> [<EventEntity>] [maxinstan
         [fields <EventFieldNameList>] [showdayofweek]
         [formatjson]
 ```
+In `<EventEntity>`, any `<EventSelectProperty>` options must precede all other options.
+
 * `maxinstances -1` - Default, display base event
 * `maxinstances 0` - Display all instances of a recurring event
 * `maxinstances N` - Display first N instances of a recurring event
@@ -529,7 +531,7 @@ gam <UserTypeEntity> show events <UserCalendarEntity> [<EventSelectEntity>] <Eve
         [fields <EventFieldNameList>] [showdayofweek]
         [countsonly] [formatjson]
 ```
-In `<EventEntity>`, any `<EventSelectProperty>` options must precede all other options.
+In `<EventSelectEntity>`, any `<EventSelectProperty>` options must precede all other options.
 
 By default, only the base event of a recurring event is displayed. Use the `<EventSelectProperty>`
 option `singleevents` to display all instances of a recurring event.
@@ -548,7 +550,7 @@ gam <UserTypeEntity> print events <UserCalendarEntity> [<EventSelectEntity>] <Ev
          [fields <EventFieldNameList>] [showdayofweek]
          [countsonly] [formatjson [quotechar <Character>]] [todrive <ToDriveAttribute>*]
 ```
-In `<EventEntity>`, any `<EventSelectProperty>` options must precede all other options.
+In `<EventSelectEntity>`, any `<EventSelectProperty>` options must precede all other options.
 
 By default, only the base event of a recurring event is displayed. Use the `<EventSelectProperty>`
 option `singleevents` to display all instances of a recurring event.
