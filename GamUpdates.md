@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.22.22
+
+Fixed bug in `gam <UserTypeEntity> create|update contact` where the `relation` property was not properly processed.
+
 ### 6.22.21
 
 Fixed bug where redirected stderr output from GAM main process was written
