@@ -80,6 +80,19 @@ Verify that Classroom API is enabled.
 * Check "Users can authorize apps to access their Google Classroom data."
 * Click "SAVE"
 
+Based on your domain policies, you may have to mark GAM as a trusted app.
+* Access the admin console and go to Security -> Access and data control -> API controls
+* Check Trust internal, domain-owned apps
+* Click Manage third-party app access
+* Click App app and select OAuth App Name or Client ID
+* Paste client_id value from client_secrets.json
+* Click Search
+* Click Select at right end of line referenceing GAM
+* Check box to the left of the line with GAM client ID
+* Click Select
+* Click Trusted: Can access all Google services
+* Click Configure
+
 ## Headless computers and Cloud Shells
 With many thanks to Jay, `gam oauth create` now uses a new client access authentication flow
 as required by Google for headless computers/cloud shells; this is required as of February 28, 2022.
