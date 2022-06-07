@@ -67,8 +67,7 @@ gam <UserTypeEntity> copy drivefile <DriveFileEntity>
         <DriveFileCopyAttribute>*
         [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
         [duplicatefolders merge|duplicatename|uniquename|skip]
-        [copytopfileparents none] [copytopfolderparents none]
-        [copysubfileparents none] [copysubfolderparents none]
+        [copiedshortcutspointtocopiedfiles [<Boolean>]]
         [copyfilepermissions [<Boolean>]]
         [copyfileinheritedpermissions [<Boolean>]
         [copyfilenoninheritedpermissions [<Boolean>]
@@ -153,21 +152,23 @@ When copying folders, these options control the action GAM takes when a target f
 * `duplicatefolders skip` - No copy will be made.
 
 ### Multiple parents
-Generally, files and folders have one parent folder; these options control the action GAM takes when a source file/folder has multiple parents.
-
 No existing parents are copied for source top/sub files/folders.
 
-The following options will generate an error.
+When a file appears more that once in the copy, the first time the file is processed, it is copied.
+If it is processed again (because of multiple parents within the source folder structure), a shortcut is created that points to the first copy.
 
-These options control the action GAM takes when a source top file/folder has multiple parents.
-* `copytopfileparents all` - Copy all of the existing parents.
-* `copytopfolderparents all` - Copy all of the existing parents.
+### Shortcuts
+In previous versions, copying shortcuts caused an error because shortcuts can't be copied, they must be re-created.
 
-These options control the action GAM takes when a source sub file/folder has multiple parents.
-* `copysubfileparents nonpath` - Copy all of the existing parents except the parent on the path from the top folder; this is the default action.
-* `copysubfileparents all` - Copy all of the existing parents.
-* `copysubfolderparents nonpath` - Copy all of the existing parents except the parent on the path from the top folder; this is the default action.
-* `copysubfolderparents all` - Copy all of the existing parents.
+If a shortcut in the source structure points to a file/folder that is not in the source structure:
+ * The shortcut is re-created to point to the original file/folder.
+If a shortcut in the source structure points to a file/folder that is in the source structure:
+* `copiedshortcutspointtocopiedfiles` omitted or `copiedshortcutspointtocopiedfiles true` - The shortcut is re-created to point to the copied file/folder.
+* `copiedshortcutspointtocopiedfiles false` - The shortcut is re-created to point to the original file/folder.
+
+### Removed options
+These options will generate an error; they were removed in 6.23.00:
+* `copytopfileparents`, `copytopfolderparents` `copysubfileparents` and `copysubfolderparents`.
 
 ### Copy Permissions
 ### Files
@@ -350,9 +351,9 @@ gam <UserTypeEntity> move drivefile <DriveFileEntity> [newfilename <DriveFileNam
         [summary [<Boolean>]] [showpermissionmessages [<Boolean>]]
         [<DriveFileParentAttribute>]
         [mergewithparent|mergewithparentretain [<Boolean>]]
+        [createshortcutsfornonmovablefiles [<Boolean>]]
         [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
         [duplicatefolders merge|duplicatename|uniquename|skip]
-        [copysubfileparents nonpath|none|all] [copysubfolderparents nonpath|none|all]
         [copymergewithparentfolderpermissions [<Boolean>]]
         [copymergedtopfolderpermissions [<Boolean>]]
         [copytopfolderpermissions [<Boolean>]]
@@ -410,19 +411,21 @@ When moving folders, these options control the action GAM takes when a target fo
 * `duplicatefolders uniquename` - The source file will be moved to the target folder after adding `(N)` to the base of the file name.
 * `duplicatefolders skip` - No move will be made.
 
+### Non-movable files
+By default, an error message is generated when a non-movable file is encountered.
+A common reason for this is for files owned by users outside of your domain.
+
+The option `createshortcutsfornonmovablefiles [<Boolean>]` controls what happens in this situation:
+* `createshortcutsfornonmovablefiles` omitted or `createshortcutsfornonmovablefiles false` - No shortcuts
+are created and an error message is given explaining why the file can't be moved.
+* `createshortcutsfornonmovablefiles true` - A shortcut is created that points to the non-movable file.
+
 ### Multiple parents
-Generally, files and folders have one parent folder; these options control the action GAM takes when a source file/folder has multiple parents.
+No existing parents are copied for source top/sub files/folders.
 
-These options control the action GAM takes when a source top file/folder has multiple parents.
-* Copy none of the existing parents.
-
-These options control the action GAM takes when a source sub file/folder has multiple parents.
-* `copysubfileparents nonpath` - Copy all of the existing parents except the parent on the path from the top folder; this is the default action.
-* `copysubfileparents none` - Copy none of the existing parents.
-* `copysubfileparents all` - Copy all of the existing parents.
-* `copysubfolderparents nonpath` - Copy all of the existing parents except the parent on the path from the top folder; this is the default action.
-* `copysubfolderparents none` - Copy none of the existing parents.
-* `copysubfolderparents all` - Copy all of the existing parents.
+### Removed options
+The following options will generate an error; they were removed in 6.23.00:
+* `copysubfileparents` and `copysubfolderparents`.
 
 ### Move Permissions
 ### Folders
