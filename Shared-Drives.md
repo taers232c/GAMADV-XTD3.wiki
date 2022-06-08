@@ -450,12 +450,6 @@ gam [<UserTypeEntity>] print teamdriveacls [todrive <ToDriveAttribute>*]
         [formatjson [quotechar <Character>]]
         [adminaccess|asadmin]
 ```
-### Examples:
-Find all organizers and viewers on the shared drive Heart of Gold in CSV form.
-```
- gam print teamdriveacls matchname "Heart of Gold" role organizer,reader oneitemperrow
-```
-
 By default, all Shared Drives are displayed; use the following options to select a subset of Shared Drives:
 * `teamdriveadminquery|query <QueryTeamDrive>` - Use a query to select Shared Drives
 * `matchname <RegularExpression>` - Retrieve Shared Drives with names that match a pattern.
@@ -482,6 +476,11 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`.
 
 ### Examples
+Find all organizers and viewers on the shared drive Heart of Gold in CSV form.
+```
+ gam print teamdriveacls matchname "Heart of Gold" role organizer,reader oneitemperrow
+```
+
 Print ACLs for all Shared Drives in the organization created after November 1, 2017.
 ```
 gam print teamdriveacls teamdriveadminquery "createdTime > '2017-11-01T00:00:00'"
