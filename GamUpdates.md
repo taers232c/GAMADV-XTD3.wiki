@@ -7,6 +7,18 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.23.01
+
+Updated `gam <UserTypeEntity> create|update|show|print form` to handle the following error:
+```
+ERROR: 403: permissionDenied - Google Forms API has not been used in project XXXXXXX before or it is disabled.
+```
+If you get this error do:
+```
+gam update project
+gam user user@domain.com check serviceaccount
+```
+
 ### 6.23.00
 
 Updated `gam <UserTypeEntity> copy|move drivefile` to produce more
