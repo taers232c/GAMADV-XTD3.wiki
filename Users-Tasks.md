@@ -11,7 +11,7 @@
 - [Create Task Lists](#create-task-lists)
 - [Update Task Lists](#update-task-lists)
 - [Delete Task Lists](#delete-task-lists)
-- [Clear Task Lists](#clear-tasklists)
+- [Clear Task Lists](#clear-task-lists)
 - [Display Task Lists](#display-task-lists)
 
 ## API documentation
