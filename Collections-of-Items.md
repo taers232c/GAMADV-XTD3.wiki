@@ -294,9 +294,9 @@ Data fields identified in a `csvkmd` argument.
 <SiteEntity> ::=
         <SiteList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <TasklistIDEntity> ::=
-        <TasklistIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <TasklistIDList> | <FileSelector> | <CSVFileSelector>
 <TasklistIDTaskIDEntity> ::=
-        <TasklistIDTaskIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <TasklistIDTaskIDList> | <FileSelector> | <CSVFileSelector>
 <ThreadIDEntity> ::=
         <ThreadIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <UserEntity> ::=

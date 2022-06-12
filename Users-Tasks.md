@@ -36,9 +36,9 @@ gam user user@domain.com check serviceaccount
 <TasklistIDList> ::= "<TasklistID>(,<TasklistID>)*"
 <TasklistIDTaskIDList> ::= "<TasklistIDTaskID>(,<TasklistIDTaskID>)*"
 <TasklistIDEntity> ::=
-        <TasklistIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <TasklistIDList> | <FileSelector> | <CSVFileSelector>
 <TasklistIDTaskIDEntity> ::=
-        <TasklistIDTaskIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <TasklistIDTaskIDList> | <FileSelector> | <CSVFileSelector>
 
 <TaskAttribute> ::=
         (title <String>)|
