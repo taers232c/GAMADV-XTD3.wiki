@@ -104,7 +104,7 @@ Data fields identified in a `csvkmd` argument.
 ## Named Collections
 ```
 <BrowserEntity> ::=
-        <DeviceIDList> | 
+        <DeviceIDList> |
         (query:<QueryBrowser>)|(query:orgunitpath:<OrgUnitPath>)|(query <QueryBrowser>) |
         (browserou <OrgUnitItem>) | (browserous <OrgUnitList>) |
         <FileSelector> | <CSVFileSelector>
@@ -166,6 +166,7 @@ Data fields identified in a `csvkmd` argument.
 <DriveFileQueryShortcut> ::=
         all_files |
         all_folders |
+        all_forms |
         all_google_files |
         all_non_google_files |
         all_shortcuts |
@@ -173,6 +174,7 @@ Data fields identified in a `csvkmd` argument.
         all_items |
         my_files |
         my_folders |
+        my_forms |
         my_google_files |
         my_non_google_files |
         my_shortcuts |
@@ -180,6 +182,7 @@ Data fields identified in a `csvkmd` argument.
         my_items |
         others_files |
         others_folders |
+        others_forms |
         others_google_files |
         others_non_google_files |
         others_shortcuts |
@@ -206,7 +209,8 @@ Data fields identified in a `csvkmd` argument.
         <DriveFileNameEntity> |
         <DriveFileQueryEntity> |
         <DriveFileQueryShortcut> |
-        root | mydrive |
+        mydrive | mydriveid |
+        root | rootid |
         <SharedDriveIDEntity> [<SharedDriveFileQueryShortcut>] |
         <SharedDriveNameEntity> [<SharedDriveFileQueryShortcut>] |
         <SharedDriveFileNameEntity> |
@@ -250,8 +254,8 @@ Data fields identified in a `csvkmd` argument.
         <NotesNameList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <OrgUnitEntity> ::=
         <OrgUnitList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector>
-<OtherContactResourceNameEntity> ::=
-        <OtherContactResourceNameNameList> | <FileSelector> | <CSVFileSelector> | <CSVDataSelector>
+<OtherContactsResourceNameEntity> ::=
+        <OtherContactsResourceNameNameList> | <FileSelector> | <CSVFileSelector> | <CSVDataSelector>
 <PeopleResourceNameEntity> ::=
         <PeopleResourceNameList> | <FileSelector> | <CSVFileSelector> | <CSVDataSelector>
 <ProjectIDEntity> ::=
@@ -289,6 +293,10 @@ Data fields identified in a `csvkmd` argument.
         <SiteACLScopeList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <SiteEntity> ::=
         <SiteList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+<TasklistIDEntity> ::=
+        <TasklistIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+<TasklistIDTaskIDEntity> ::=
+        <TasklistIDTaskIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <ThreadIDEntity> ::=
         <ThreadIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <UserEntity> ::=

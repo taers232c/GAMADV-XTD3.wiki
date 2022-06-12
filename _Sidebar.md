@@ -143,4 +143,5 @@ Service Account Access
 * [Users - Profile Sharing](Users-Profile-Sharing)
 * [Users - Shared Drives](Users-Shared-Drives)
 * [Users - Spreadsheets](Users-Spreadsheets)
+* [Users - Tasks](Users-Tasks)
 * [Users - Tokens](Users-Tokens)

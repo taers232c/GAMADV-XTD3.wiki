@@ -473,6 +473,9 @@
 <SMTPHostName> ::= <String>
 <StudentItem> ::= <EmailAddress>|<UniqueID>|<String>
 <Tag> ::= <String>
+<TaskID> ::= <String>
+<TaskListID> ::= <String>
+<TasklistIDTaskID> ::= <TasklistID>/<TaskID>
 <SharedDriveACLRole> ::=
         commenter|
         contentmanager|fileorganizer|
