@@ -101,8 +101,14 @@ gam <UserTypeEntity> show tasks [tasklists <TasklistIDEntity>]
         [duemin <Time>] [duemax <Time>]
         [updatedmin <Time>]
         [showcompleted [<Boolean>]] [showdeleted [<Boolean>]] [showhidden [<Boolean>]] [showall]
+        [orderby completed|due|updated]
         [compact|formatjson]
 ```
+By default, tasks are displayed in hierarchical order.
+* `orderby completed` - Display tasks in completed date order within the hierarchy.
+* `orderby due` - Display tasks in due date order within the hierarchy.
+* `orderby updated` - Display tasks in updated date order within the hierarchy.
+
 By default, Gam displays the tasks as an indented list of keys and values; the task notes text is displayed as individual lines.
 * `compact` - Display the task notes text with escaped carriage returns as \r and newlines as \n
 * `formatjson` - Display the task in JSON format
@@ -118,9 +124,14 @@ gam <UserTypeEntity> print tasks [tasklists <TasklistIDEntity>] [todrive <ToDriv
         [duemin <Time>] [duemax <Time>]
         [updatedmin <Time>]
         [showcompleted [<Boolean>]] [showdeleted [<Boolean>]] [showhidden [<Boolean>]] [showall]
-        [formatjson]
+        [orderby completed|due|updated]
         [formatjson [quotechar <Character>]]
 ```
+By default, tasks are displayed in hierarchical order.
+* `orderby completed` - Display tasks in completed date order within the hierarchy.
+* `orderby due` - Display tasks in due date order within the hierarchy.
+* `orderby updated` - Display tasks in updated date order within the hierarchy.
+
 By default, only tasks with status `needsAction` are displayed.
 * `showdeleted` - Add deleted tasks to the display
 * `showhidden` - Add hidden tasls to the display
