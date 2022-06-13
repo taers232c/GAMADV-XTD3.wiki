@@ -105,9 +105,9 @@ gam <UserTypeEntity> show tasks [tasklists <TasklistIDEntity>]
         [compact|formatjson]
 ```
 By default, tasks are displayed in hierarchical order.
-* `orderby completed` - Display tasks in completed date order within the hierarchy.
-* `orderby due` - Display tasks in due date order within the hierarchy.
-* `orderby updated` - Display tasks in updated date order within the hierarchy.
+* `orderby completed` - Display tasks in completed date regardless of the hierarchy.
+* `orderby due` - Display tasks in due date regardless of the hierarchy.
+* `orderby updated` - Display tasks in updated date regardless of the hierarchy.
 
 By default, Gam displays the tasks as an indented list of keys and values; the task notes text is displayed as individual lines.
 * `compact` - Display the task notes text with escaped carriage returns as \r and newlines as \n
@@ -128,9 +128,9 @@ gam <UserTypeEntity> print tasks [tasklists <TasklistIDEntity>] [todrive <ToDriv
         [formatjson [quotechar <Character>]]
 ```
 By default, tasks are displayed in hierarchical order.
-* `orderby completed` - Display tasks in completed date order within the hierarchy.
-* `orderby due` - Display tasks in due date order within the hierarchy.
-* `orderby updated` - Display tasks in updated date order within the hierarchy.
+* `orderby completed` - Display tasks in completed date regardless of the hierarchy.
+* `orderby due` - Display tasks in due date regardless of the hierarchy.
+* `orderby updated` - Display tasks in updated date regardless of the hierarchy.
 
 By default, only tasks with status `needsAction` are displayed.
 * `showdeleted` - Add deleted tasks to the display
