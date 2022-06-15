@@ -7,7 +7,12 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
-### 6.25.05
+### 6.24.06
+
+Improved `gam user user@domain.com print filecounts select teamdriveid "<DriveFileID>" summary only`
+to display the Shared Drive ID and name on the summary line.
+
+### 6.24.05
 
 Updated option `orderby completed|due|updated` to `gam <UserTypeEntity> print|show tasks` to
 display tasks in date order regardless of the hierarchy.
