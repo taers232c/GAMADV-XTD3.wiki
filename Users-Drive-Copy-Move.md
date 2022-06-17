@@ -231,14 +231,14 @@ When copying folder permissions on a merged top/source folder, these options con
 * `copysubfoldernoninheritedpermissions syncallfolders` - The non-inherited permissions of the source sub folder are synced with the target folder. This requires additional API calls.
 * `copysubfoldernoninheritedpermissions syncupdatedfolders` - The non-inherited permissions of the source sub folder are synced with the target folder if the modifiedTime of the source folder is greater than the modifiedtime of the target folder. This requires additional API calls.
 
-When `syncallfolders` or `syncupdatedfoders` is specifid:
+When `syncallfolders` or `syncupdatedfoders` is specified:
 * A permission on the source folder has been removed since the last copy; it will be removed from the target folder.
 * A permission role on the source folder has been changed since the last copy; it will be updated on the target folder.
 * A permission expiration time on the source folder has been added/changed/removed since the last copy; it will be added/changed/removed on the target folder.
 
 When `excludepermissionsfromdomains <DomainNameList>` is specified, any ACL that references a domain in `<DomainNameList>` will not be copied.
 
-When `mappermissionsdomain <DomainName> <DomainName>` is specifed, any ACL that references the first `<DomainName>` will be modified
+When `mappermissionsdomain <DomainName> <DomainName>` is specified, any ACL that references the first `<DomainName>` will be modified
 to reference the second `<DonainName>` when copied; the original ACL is not modified. The option can be repeated if multiple domain names are to me mapped.
 
 When copying an ACL that references a non Google account, an error is generated unless an email is sent to the account;
@@ -254,10 +254,10 @@ When the Drive API copies a Google Sheet, the protected ranges within the sheet 
 options are true, the protected ranges of the source file are copied to the target file. 
 * `copysheetprotectedranges false` - The protected ranges of the source file are not copied to the target file; this is the default action.
 * `copysheetprotectedranges true` - The protected ranges and all permissions of the source file are copied to the target file.
-* `copysheetprotectedrangesinheritedpermissions false` - The inheried permissions of the source file are not copied to the target file.
-* `copysheetprotectedrangesinheritedpermissions true` - The protected ranges and inheried permissions of the source file are copied to the target file.
-* `copysheetprotectedrangesnoninheritedpermissions false` - The non-inheried permissions of the source file are not copied to the target file.
-* `copysheetprotectedrangesnoninheritedpermissions true` - The protected ranges and non-inheried permissions of the source file are copied to the target file.
+* `copysheetprotectedrangesinheritedpermissions false` - The inherited permissions of the source file are not copied to the target file.
+* `copysheetprotectedrangesinheritedpermissions true` - The protected ranges and inherited permissions of the source file are copied to the target file.
+* `copysheetprotectedrangesnoninheritedpermissions false` - The non-inherited permissions of the source file are not copied to the target file.
+* `copysheetprotectedrangesnoninheritedpermissions true` - The protected ranges and non-inherited permissions of the source file are copied to the target file.
 
 ### Summary
 Use the `summary` option to get a two-line summary of the actions performed.
@@ -284,8 +284,8 @@ The following command will copy the content, files and folders inside the source
 
 The example is assuming that the target drive is empty.
 
-* Inherited folder permssions are not copied as they will be automatically generated.
-* Inherited file permssions are not copied as they will be automatically generated.
+* Inherited folder permissions are not copied as they will be automatically generated.
+* Inherited file permissions are not copied as they will be automatically generated.
 * Non-inherited top folder (the source drive) permissions are copied.
 * Non-inherited sub folder permissions are copied.
 * Non-inherited file permissions are copied.
@@ -303,8 +303,8 @@ gam user user@domain.com copy drivefile teamdriveid 0AC_1AB teamdriveparentid 0A
 
 Suppose that the source drive has been updated and you want to refresh the target drive.
 
-* Inherited folder permssions are not copied as they will be automatically generated.
-* Inherited file permssions are not copied as they will be automatically generated.
+* Inherited folder permissions are not copied as they will be automatically generated.
+* Inherited file permissions are not copied as they will be automatically generated.
 * Non-inherited top folder (the source drive) permissions are copied
 * Non-inherited sub folder permissions are copied if the source folder has a later modifiedTime that the target folder
 * Non-inherited file permissions are copied.
@@ -470,14 +470,14 @@ When copying folder permissions on a merged top/source folder, these options con
 * `copysubfoldernoninheritedpermissions syncallfolders` - The non-inherited permissions of the source sub folder are synced with the target folder. This requires additional API calls.
 * `copysubfoldernoninheritedpermissions syncupdatedfolders` - The non-inherited permissions of the source sub folder are synced with the target folder if the modifiedTime of the source folder is greater than the modifiedtime of the target folder. This requires additional API calls.
 
-When `syncallfolders` or `syncupdatedfoders` is specifid:
+When `syncallfolders` or `syncupdatedfoders` is specified:
 * A permission on the source folder has been removed since the last copy; it will be removed from the target folder.
 * A permission role on the source folder has been changed since the last copy; it will be updated on the target folder.
 * A permission expiration time on the source folder has been added/changed/removed since the last copy; it will be added/changed/removed on the target folder.
 
 When `excludepermissionsfromdomains <DomainNameList>` is specified, any ACL that references a domain in `<DomainNameList>` will not be copied.
 
-When `mappermissionsdomain <DomainName> <DomainName>` is specifed, any ACL that references the first `<DomainName>` will be modified
+When `mappermissionsdomain <DomainName> <DomainName>` is specified, any ACL that references the first `<DomainName>` will be modified
 to reference the second `<DonainName>` when copied; the original ACL is not modified. The option can be repeated if multiple domain names are to me mapped.
 
 When copying an ACL that references a non Google account, an error is generated unless an email is sent to the account;
