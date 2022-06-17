@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.24.07
+
+Updated commands that process group settings to handle the following error:
+```
+ERROR: 401: authError - Authorization Failed
+```
+
 ### 6.24.06
 
 Improved `gam user user@domain.com print filecounts select teamdriveid "<DriveFileID>" summary only`
