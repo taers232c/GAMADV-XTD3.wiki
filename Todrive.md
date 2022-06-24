@@ -261,6 +261,9 @@ redirect csv <FileName> [multiprocess] [append] [noheader] [charset <Charset>]
 If you are doing `redirect csv <FileName> multiprocess`, it is more efficient to specify `todrive <ToDriveAttribute>*` as part of
 the redirect as verification of the `todrive` settings, which can invole several API calls, is done once rather than in each of the subprocesses.
 
+`columndelimiter <Character>` and `quotechar <Character>` will not generally be used with `todrive` as
+Google Sheets only recognizes `,` as the column delimiter and `"` as the quote character.
+
 ## Examples
 Generate a list of user IDs and names, title the file "User IDs and Names", upload it to the "GAM Reports" folder of usermgr@domain.com, add a timestamp to the title.
 ```

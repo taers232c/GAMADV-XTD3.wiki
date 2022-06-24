@@ -186,9 +186,13 @@ csv_output_quote_char
         A one-character string used to quote fields containing special characters,
         such as the csv_output_column_delimiter or csv_output_quote_char
         or new-line characters.
+        The redirect csv <FileName> quotechar <Character> argument can
+        override this value.
         This is most useful with gam print commands with formatjson where the
         JSON column contains many double quotes; by setting csv_output_quote_char
-        to a single quote, the output is much cleaner.
+        to a single quote, the output is much cleaner. Google Sheets only recognizes
+        double quote as the quote character so use this option only when writing
+        to a local file.
         Default: '"'
 csv_output_row_drop_filter
         A list of expressions used to select specific rows based on column values
