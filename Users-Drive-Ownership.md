@@ -39,15 +39,17 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 This is typically used when a user owns a file/folder within a folder owned by another user
 and ownership is to be transferred to the owner of the containing folder.
 
-There is no change of parents for the claimed files/folders, they remain in their current location.
-
 Use [Users - Drive - Transfer](Users-Drive-Transfer) for more complex ownership transfers.
 ```
-gam <UserTypeEntity> transfer ownership <DriveFileEntity> <UserItem> [includetrashed]
+gam <UserTypeEntity> transfer ownership <DriveFileEntity> <UserItem>
+        [<DriveFileParentAttribute>] [includetrashed]
         (orderby <DriveOrderByFieldName> [ascending|descending])*
         [preview] [filepath] [buildtree] [todrive <ToDriveAttribute>*]
 ```
-Include files in trash as part of the transfer.
+By default, there is no change of parents for the transferred files/folders, they remain in their current location.
+* `<DriveFileParentAttribute>` - Specify a parent folder in the My Drive of the target user `<UserItem>`.
+
+By default, files in the trash are not transferred.
 * `includetrashed` - Ownership of files in the trash will be transferred.
 
 Specify order of file processing.
@@ -66,17 +68,19 @@ relative file path starting from the top level folder being transferred.
 This is typically used in a classroom setting where a teacher has shared a folder to students;
 the students create files in the folder and the teacher claims ownership of the files at some
 point to control the students further access to the files.
-
-There is no change of parents for the claimed files/folders, they remain in their current location.
 ```
-gam <UserTypeEntity> claim ownership <DriveFileEntity> [includetrashed]
+gam <UserTypeEntity> claim ownership <DriveFileEntity>
+        [<DriveFileParentAttribute>] [includetrashed]
         [skipids <DriveFileEntity>] [skipusers <UserTypeEntity>] [subdomains <DomainNameEntity>]
         [restricted [<Boolean>]] [writerscanshare|writerscantshare [<Boolean>]]
         [keepuser | (retainrole reader|commenter|writer|editor|none)] [noretentionmessages]
         (orderby <DriveOrderByFieldName> [ascending|descending])*
         [preview] [filepath] [buildtree] [todrive <ToDriveAttribute>*]
 ```
-Include files in trash as part of the transfer.
+By default, there is no change of parents for the claimed files/folders, they remain in their current location.
+* `<DriveFileParentAttribute>` - Specify a parent folder in the My Drive of the claiming user `<UserTypeEntity>`.
+
+By default, files in the trash are not transferred.
 * `includetrashed` - Ownership of files in the trash will be transferred.
 
 Specify order of file processing.
