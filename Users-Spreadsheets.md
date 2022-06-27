@@ -198,7 +198,7 @@ By default, when writing CSV files, Gam uses a quote character of double quote `
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
-`quotechar` defaults to `gam.cfg/csv_output_quote_char`.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
 
 ## Clear values in a spreadsheet
 ```
@@ -246,9 +246,11 @@ Specify how date and time values should be rendered in the output; the default i
 With `show`, the values output is formatted for human readability. With `print`, the values output is expanded into multiple columns.
 * `formatjson` - Display values output in JSON format.
 
-When `formatjson` is used with `print`, `"` is used to enclose data items in the values column; with the default `csv_output_quote_char = '"'`, all of the `"` in the data are doubled.
-Use the following option to choose another quote character.
-* `quotechar <Character>` - Use `<Character>` to surround the data in the values column. The default is the value of `gam.cfg/csv_output_quote_char`.
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
 
 The `valuerangesonly` option used in conjunction with `formatjson` limits the display to just the `valueRanges` data.
 This will make it simpler to capture the sheetrange data, modify it, and update the sheet with the modified data.
