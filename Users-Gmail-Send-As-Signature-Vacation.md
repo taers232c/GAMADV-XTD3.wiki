@@ -169,7 +169,7 @@ gam config csv_output_row_filter "signature:boolean:false"
 ## Manage vacation
 ```
 gam <UserTypeEntity> vacation <Boolean> subject <String>
-        [message|htmlmessage <String>|(file|htmlfile <FileName> [charset <CharSet>])|(gdoc|ghtml <UserGoogleDoc>)]
+        [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|(gdoc|ghtml <UserGoogleDoc>)]
         (replace <Tag> <UserReplacement>)*
         [html [<Boolean>]] [contactsonly [<Boolean>]] [domainonly [<Boolean>]]
         [start|startdate <Date>|Started] [end|enddate <Date>|NotSpecified]
