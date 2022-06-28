@@ -7,6 +7,14 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.24.10
+
+Updated `gam print devices` to refresh the access token between listing the devices
+and listing the device users to try to avoid the following error:
+```
+ERROR: 400: invalidArgument - Request contains an invalid argument.
+```
+
 ### 6.24.09
 
 Updated `gam print devices|deviceusers` to handle the following error:
