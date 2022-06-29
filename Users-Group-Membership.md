@@ -37,7 +37,7 @@ If `<GroupRole>` is not specified, `member` is assumed.
 gam <UserTypeEntity> add group|groups ([<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)+
 ```
 
-### Basic Examples
+### Basic Example
 Add a user to several groups with different roles.
 ```
 $ gam user testuser1@domain.com add groups owner testgroup1@domain.com manager testgroup2@domain.com member testgroup3@domain.com,testgroup4@domain.com
@@ -47,11 +47,6 @@ User: testuser1@domain.com, Add to 4 Groups
   Group: testgroup3@domain.com, Member: testuser1@domain.com, Added (3/4)
   Group: testgroup4@domain.com, Member: testuser1@domain.com, Added (4/4)
 
-```
-Delete users from all groups to which they belong. Assume a CSV file NoGroupsUsers.csv with a column labelled primaryEmail
-that lists the users.
-```
-gam csv NoGroupsUsers.csv gam user "~primaryEmail" delete groups
 ```
 
 ### Advanced Example
@@ -112,7 +107,8 @@ If `<GroupEntity>` is not specified, the user will be deleted from all groups of
 ```
 gam <UserTypeEntity> delete|del group|groups [<GroupEntity>]
 ```
-### Basic Example
+### Basic Examples
+Delete a user from all groups to which it belongs.
 ```
 $ gam user testuser1@domain.com delete groups
 User: testuser1@domain.com, Delete from 4 Groups
@@ -121,6 +117,13 @@ User: testuser1@domain.com, Delete from 4 Groups
   Group: testgroup3@domain.com, Member: testuser1@domain.com, Deleted (3/4)
   Group: testgroup4@domain.com, Member: testuser1@domain.com, Deleted (4/4)
 ```
+
+Delete users from all groups to which they belong. Assume a CSV file NoGroupsUsers.csv with a column labelled primaryEmail
+that lists the users.
+```
+gam csv NoGroupsUsers.csv gam user "~primaryEmail" delete groups
+```
+
 ### Advanced Example
 Use a CSV file to specify users and groups.
 ```
