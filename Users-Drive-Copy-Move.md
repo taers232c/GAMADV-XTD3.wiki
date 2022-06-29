@@ -488,18 +488,11 @@ was made to inappropriately copy an ACL. Now, GAM will not attempt to copy ACLs 
 When `showpermissionmessages` is specified GAM will display messages about ACLs not copied, ACLs that were copied
 and any remaining copy errors.
 
-### Permissions
-In versions before 6.03.17, when attempting to copy ACLs, GAM would report any errors; some errors were generated when an attempt
-was made to inappropriately copy an ACL. Now, GAM will not attempt to copy ACLs unless they are appropriate.
-When `showpermissionmessages` is specified GAM will display messages about ACLs not copied, ACLs that were copied
-and any remaining copy errors.
-
-When copying an ACL that references a non Google account, an error is generated unless an email is sent to the account;
-by default, no email notifications are sent. The `sendemailifrequired` options instructs GAM to send an email notification in this case.
-
-When moving a folder you can use the `retainsourcefolders` option to cause GAM to retain the top folder and its sub folders while moving the sub files to the target folder; this is typically used with `duplicatefolders merge` 
-
+### Summary
 Use the `summary` option to get a two-line summary of the actions performed.
+
+### Retain Source Folder Structure
+When moving a folder you can use the `retainsourcefolders` option to cause GAM to retain the top folder and its sub folders while moving the sub files to the target folder; this is typically used with `duplicatefolders merge` 
 
 Moving a Drive folder to a Shared Drive is not directly supported by the API; GAM has to make a copy of the folder on the Shared Drive and
 recursively adjust the files/folders within it to point to the new parent folder. Once the original folder is emptied, it is deleted unless `retainsourcefolders` is specified.
