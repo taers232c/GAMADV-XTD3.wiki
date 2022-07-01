@@ -214,7 +214,7 @@ Selection qualifiers may be combined.
 * `emailmatchpattern <RegularExpression> emailmatchtype work|home|other|<String>` - Select contacts that have an email address matching `<RegularExpression>` and a specific type
 * `emailmatchpattern ".*" emailmatchtype work|home|other|<String>` - Select contacts that have any email address with a specific type
 
-### For `print|show' commands
+### For `print|show` commands
 ```
 <PeopleUserContactSelection> ::=
         [query <QueryContact>]
