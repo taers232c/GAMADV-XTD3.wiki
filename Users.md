@@ -6,6 +6,7 @@
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
+- [User Attributes](#user-attributes)
 - [Admin Console User Info](#admin-console-user-info)
 - [Passwords](#passwords)
 - [Password Notification](#password-notification)
@@ -241,6 +242,17 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
         <UserMultiAttribute>|
         <UserClearAttribute>
 ```
+## User Attributes
+User's have two kinds of attributes:
+* `<UserBasicAttribute>` - There is a single instance of the attribute
+* `<UserMultiAttribute>` - There can be multiple instances of the attribute.
+
+For the `<UserMultiAttribute>s` `address,im,organization,phone,website` there is a keyword `notprimary|primary` that indicates
+whether the instance is the primary instance.
+
+When specifying a `<UserMultiAttribute>` you have to specify all instances; there is no ability to insert or remove a specific instance.
+You can remove all instances of `<UserMultiAttribute>` with `<UserClearAttribute>`.
+
 ## Admin Console User Info
 When defining a user in the admin console, there is a section labelled `Employee information` with the following items:
 * `Employee ID`
