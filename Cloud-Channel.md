@@ -12,15 +12,18 @@
 * https://cloud.google.com/channel/docs/reference/rest
 * https://cloud.google.com/channel/docs/concepts/google-cloud/filter-customers
 
+## Notes
 To use these commands you must add the 'Cloud Channel API' to your project and update your client authorization.
 ```
 gam update project
 gam oauth create
 ```
 
+The Customer ID value that the Cloud Channel API describes is not the Google Workspace Customer ID value; it is unique to the Cloud Channel API.
+
 ## Definitions
 ```
-<CustomerID> ::= <String>
+<ChannelCustomerID> ::= <String>
 <ProductID> ::= <String>
 <ResellerID> ::= <String>
 
@@ -156,17 +159,18 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Display Channel Customer Entitlements
 ```
 gam show channelcustomerentitlements
-        ([resellerid <ResellerID>] [customerid <CustomerID>])|(name accounts/<ResellerID>/customers/<CustomerID>)
+        ([resellerid <ResellerID>] [customerid <ChannelCustomerID>])|
+        (name accounts/<ResellerID>/customers/<ChannelCustomerID>)
         [fields <ChannelCustomerEntitlementsFieldList>]
 	[maxresults <Number>]
         [formatjson]
 ```
-If `name accounts/<ResellerID>/customers/<CustomerID>` is specified, `resellerId <ResellerID>` and `customerid <CustomerID>`
+If `name accounts/<ResellerID>/customers/<ChannelCustomerID>` is specified, `resellerId <ResellerID>` and `customerid <ChannelCustomerID>`
 are ignored.
 
 If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
 
-If `customerid <CustomerID>` is omitted, the `customer_id` value from `gam.cfg` is used.
+If `customerid <ChannelCustomerID>` is omitted, the `channel_customer_id` value from `gam.cfg` is used.
 
 When retrieving lists of customer entitlements from Cloud Channel API, how many should be retrieved in each API call.
 * `maxresults <Number>` - How many customer entitlements to retrieve in each API call; default is 100, the maximum.
@@ -175,17 +179,18 @@ By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam print channelcustomerentitlements [todrive <ToDriveAttribute>*]
-        ([resellerid <ResellerID>] [customerid <CustomerID>])|(name accounts/<ResellerID>/customers/<CustomerID>)
+        ([resellerid <ResellerID>] [customerid <ChannelCustomerID>])|
+        (name accounts/<ResellerID>/customers/<ChannelCustomerID>)
         [fields <ChannelCustomerEntitlementsFieldList>]
 	[maxresults <Number>]
         [formatjson [quotechar <Character>]]
 ```
-If `name accounts/<ResellerID>/customers/<CustomerID>` is specified, `resellerId <ResellerID>` and `customerid <CustomerID>`
+If `name accounts/<ResellerID>/customers/<ChannelCustomerID>` is specified, `resellerId <ResellerID>` and `customerid <ChannelCustomerID>`
 are ignored.
 
 If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
 
-If `customerid <CustomerID>` is omitted, the `customer_id` value from `gam.cfg` is used.
+If `customerid <ChannelCustomerID>` is omitted, the `channel_customer_id` value from `gam.cfg` is used.
 
 When retrieving lists of customer entitlements from Cloud Channel API, how many should be retrieved in each API call.
 * `maxresults <Number>` - How many customer entitlements to retrieve in each API call; default is 100, the maximum.

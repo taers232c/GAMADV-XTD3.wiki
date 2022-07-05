@@ -91,6 +91,9 @@ cache_discovery_only
         the same value without consuming large amounts of disc space as when
         all GAM API calls are cached.
         Signal file: OldGamPath/allcache.txt
+channel_customer_id
+        Cloud Channel Customer ID
+        Default: Blank
 charset
         Character set of gam batch, gam csv, gam loop files.
         Default: utf-8
@@ -493,6 +496,7 @@ Section: DEFAULT
   cacerts_pem = ''
   cache_dir = /Users/admin/.gam/gamcache
   cache_discovery_only = true
+  channel_customer_id = ''
   charset = utf-8
   cmdlog = ''
   cmdlog_max_backups = 5
@@ -666,6 +670,7 @@ batch_size = 50
 cacerts_pem = ''
 cache_dir = /Users/admin/.gam/gamcache
 cache_discovery_only = true
+channel_customer_id = ''
 charset = utf-8
 cmdlog = ''
 cmdlog_max_backups = 5

@@ -108,6 +108,7 @@ Section: DEFAULT
   cacerts_pem = ''
   cache_dir = /Users/admin/GAMConfig/gamcache
   cache_discovery_only = true
+  channel_customer_id = ''
   charset = utf-8
   cmdlog = ''
   cmdlog_max_backups = 5
@@ -310,7 +311,7 @@ writes the credentials into the file oauth2.txt.
 admin@server:/Users/admin/bin/gamadv-xtd3$ rm -f /Users/admin/GAMConfig/oauth2.txt
 admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam version
 WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/GAMConfig/oauth2.txt, Not Found
-GAMADV-XTD3 6.24.10 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAMADV-XTD3 6.24.13 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.10.5 64-bit final
 MacOS High Sierra 10.13.6 x86_64
@@ -512,6 +513,7 @@ Section: DEFAULT
   cacerts_pem = ''
   cache_dir = /Users/admin/GAMConfig/gamcache
   cache_discovery_only = true
+  channel_customer_id = ''
   charset = utf-8
   cmdlog = ''
   cmdlog_max_backups = 5
@@ -693,6 +695,7 @@ Section: DEFAULT
   cacerts_pem = ''
   cache_dir = C:\GAMConfig\gamcache
   cache_discovery_only = true
+  channel_customer_id = ''
   charset = utf-8
   cmdlog = ''
   cmdlog_max_backups = 5
@@ -917,7 +920,7 @@ writes the credentials into the file oauth2.txt.
 C:\GAMADV-XTD3>del C:\GAMConfig\oauth2.txt
 C:\GAMADV-XTD3>gam version
 WARNING: Config File: C:\GAMConfig\gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: C:\GAMConfig\oauth2.txt, Not Found
-GAMADV-XTD3 6.24.10- https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAMADV-XTD3 6.24.13 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.10.5 64-bit final
 Windows-10-10.0.17134 AMD64
@@ -1119,6 +1122,7 @@ Section: DEFAULT
   cacerts_pem = ''
   cache_dir = C:\GAMConfig\gamcache
   cache_discovery_only = true
+  channel_customer_id = ''
   charset = utf-8
   cmdlog = ''
   cmdlog_max_backups = 5
