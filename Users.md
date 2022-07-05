@@ -244,7 +244,7 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
 ```
 ## User Attributes
 User's have two kinds of attributes:
-* `<UserBasicAttribute>` - There is a single instance of the attribute
+* `<UserBasicAttribute>` - There is a single instance of the attribute.
 * `<UserMultiAttribute>` - There can be multiple instances of the attribute.
 
 For the `<UserMultiAttribute>s` `address,im,organization,phone,website` there is a keyword `notprimary|primary` that indicates
