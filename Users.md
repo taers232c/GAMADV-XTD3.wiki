@@ -251,7 +251,8 @@ For the `<UserMultiAttribute>s` `address,im,organization,phone,website` there is
 whether the instance is the primary instance.
 
 When specifying a `<UserMultiAttribute>` you have to specify all instances; there is no ability to insert or remove a specific instance.
-You can remove all instances of `<UserMultiAttribute>` with `<UserClearAttribute>`.
+
+You can remove all instances of a `<UserMultiAttribute>` with `<UserClearAttribute>`.
 
 ## Admin Console User Info
 When defining a user in the admin console, there is a section labelled `Employee information` with the following items:
