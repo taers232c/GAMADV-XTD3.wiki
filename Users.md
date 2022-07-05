@@ -248,7 +248,7 @@ User's have two kinds of attributes:
 * `<UserMultiAttribute>` - There can be multiple instances of the attribute.
 
 For the `<UserMultiAttribute>s` `address,im,organization,phone,website` there is a keyword `notprimary|primary` that indicates
-whether the instance is the primary instance.
+whether the instance is a seconday instance or the primary instance.
 
 When specifying a `<UserMultiAttribute>` you have to specify all instances; there is no ability to insert or remove a specific instance.
 
