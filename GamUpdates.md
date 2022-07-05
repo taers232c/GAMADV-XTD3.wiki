@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.24.15
+
+Added `pre_provisioned_disable` and `pre_provisioned_reenable` to `<CrOSAction>`.
+
+Updated code to take advantage of an update to the directory API that simplifies getting
+ChromeOS devices from an OU and its children.
+
 ### 6.24.14
 
 Fixed bug introduced in 6.24.13 that prevented specifying a contact group by name.
