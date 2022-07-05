@@ -63,7 +63,7 @@ gam create admin <UserItem> <RoleItem> customer|(org_unit <OrgUnitItem>)
 
 The option `condition` limits the conditions for delegate admin access. This currently only works with the _GROUPS_EDITOR_ROLE and _GROUPS_READER_ROLE roles.
 * `condition securitygroup` - limit the delegated admin to managing security groups
-* `Condition nonsecuritygroup` - limit the delegated admin to managing non-security groups
+* `condition nonsecuritygroup` - limit the delegated admin to managing non-security groups
 
 ## Delete an administrator
 ```
