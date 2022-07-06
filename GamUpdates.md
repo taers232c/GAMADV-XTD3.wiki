@@ -7,6 +7,11 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.24.16
+
+Fixed bug in `gam update cros <CrOSEntity> ... updatenotes "#notes#"abc"` that caused a trap
+when the ChromeOS device didn't previously have notes.
+
 ### 6.24.15
 
 Added `pre_provisioned_disable` and `pre_provisioned_reenable` to `<CrOSAction>`.
