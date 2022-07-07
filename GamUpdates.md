@@ -22,6 +22,10 @@ cros_ous_and_children_queries <OrgUnitList> <QueryCrOSList>
 ```
 These allow specifying an OU, or a list of OUs, and a query or a list of queries
 that apply to those OUs.
+
+See: https://github.com/taers232c/GAMADV-XTD3/wiki/Collections-of-ChromeOS-Devices
+
+Example:
 ```
 gam cros_ou_query /StudentChromebooks "sync:..2019-01-01" update ou "/OldChromebooks"
 ```
