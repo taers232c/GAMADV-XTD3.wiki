@@ -1,6 +1,9 @@
 # Collections of ChromeOS Devices
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Definitions](#definitions)
+- [Organization Unit Quoting](#organization-unit-quoting)
+- [Query Quoting](#query-quoting)
+- [Query Notes](#query-notes)
 - [CrOS Type Entity](#cros-type-entity)
   - [All ChromeOS devices](#all-chromeos-devices)
   - [A list of ChromeOS deviceIds](#a-list-of-chromeos-deviceids)
@@ -9,6 +12,14 @@
   - [ChromeOS devices in the Organization Unit `<OrgUnitItem>` and all of its sub Organization Units](#chromeos-devices-in-the-organization-unit-orgunititem-and-all-of-its-sub-organization-units)
   - [ChromeOS devices directly in the Organization Units `<OrgUnitList>`](#chromeos-devices-directly-in-the-organization-units-orgunitlist)
   - [ChromeOS devices in the Organization Units `<OrgUnitList>` and all of their sub Organization Units](#chromeos-devices-in-the-organization-units-orgunitlist-and-all-of-their-sub-organization-units)
+  - [ChromeOS devices directly in the Organization Unit `<OrgUnitItem>` that also match a query](#chromeos-devices-directly-in-the-organization-unit-orgunititem-that-also-match-a-query)
+  - [ChromeOS devices in the Organization Unit `<OrgUnitItem>` and all of its sub Organization Units that also match a query](#chromeos-devices-in-the-organization-unit-orgunititem-and-all-of-its-sub-organization-units-that-also-match-a-query)
+  - [ChromeOS devices directly in the Organization Units `<OrgUnitList>` that also match a query](#chromeos-devices-directly-in-the-organization-units-orgunitlist-that-also-match-a-query)
+  - [ChromeOS devices in the Organization Units `<OrgUnitList>` and all of their sub Organization Units that also match a query](#chromeos-devices-in-the-organization-units-orgunitlist-and-all-of-their-sub-organization-units-that-also-match-a-query)
+  - [ChromeOS devices directly in the Organization Unit `<OrgUnitItem>` that also match any query in a list of queries](#chromeos-devices-directly-in-the-organization-unit-orgunititem-that-also-match-any-query-in-a-list-of-queries)
+  - [ChromeOS devices in the Organization Unit `<OrgUnitItem>` and all of its sub Organization Units that also match any query in a list of queries](#chromeos-devices-in-the-organization-unit-orgunititem-and-all-of-its-sub-organization-units-that-also-match-any-query-in-a-list-of-queries)
+  - [ChromeOS devices directly in the Organization Units `<OrgUnitList>` that also match any query in a list of queries](#chromeos-devices-directly-in-the-organization-units-orgunitlist-that-also-match-any-query-in-a-list-of-queries)
+  - [ChromeOS devices in the Organization Units `<OrgUnitList>` and all of their sub Organization Units that also match any query in a list of queries](#chromeos-devices-in-the-organization-units-orgunitlist-and-all-of-their-sub-organization-units-that-also-match-any-query-in-a-list-of-queries)
   - [ChromeOS devices that match a query](#chromeos-devices-that-match-a-query)
   - [ChromeOS devices that match any query in a list of queries](#chromeos-devices-that-match-any-query-in-a-list-of-queries)
   - [ChromeOS deviceIds in a flat file/Google Doc](#chromeos-deviceids-in-a-flat-filegoogle-doc)
@@ -35,10 +46,18 @@
         (all cros)|
         (cros <CrOSIDList>)|
         (cros_sn <SerialNumberList>)|
-        (cros_ou|cros_org <OrgUnitItem>)|
-        (cros_ou_and_children|cros_org_and_children <OrgUnitItem>)|
-        (cros_ous|cros_orgs <OrgUnitList>)|
-        (cros_ous_and_children|cros_orgs_and_children <OrgUnitList>)|
+        (cros_ou <OrgUnitItem>)|
+        (cros_ou_and_children <OrgUnitItem>)|
+        (cros_ous <OrgUnitList>)|
+        (cros_ous_and_children <OrgUnitList>)|
+        (cros_ou_query <OrgUnitItem> <QueryCrOS>)|
+        (cros_ou_and_children_query <OrgUnitItem> <QueryCrOS>)|
+        (cros_ous_query <OrgUnitList> <QueryCrOS>)|
+        (cros_ous_and_children_query <OrgUnitList> <QueryCrOS>)|
+        (cros_ou_queries <OrgUnitItem> <QueryCrOSList>)|
+        (cros_ou_and_children_queries <OrgUnitItem> <QueryCrOSList>)|
+        (cros_ous_queries <OrgUnitList> <QueryCrOSList>)|
+        (cros_ous_and_children_queries <OrgUnitList> <QueryCrOSList>)|
         (crosquery <QueryCrOS>)|
         (crosqueries <QueryCrOSList>)|
         (crosfile|crosfile_sn
@@ -68,41 +87,23 @@
                 (datafield <FieldName>(:<FieldName)* [delimiter <Character>])*)|
         (croscsvdata <FieldName>(:<FieldName>*))
 ```
-## CrOS Type Entity
-
-Use these options to select Chrome OS devices for GAM commands.
-
-## All ChromeOS devices
-* `all cros`
-
-## A list of ChromeOS deviceIds
-* `cros <CrOSList>`
-
-## A list of ChromeOS device serial numbers
-* `cros_sn <SerialNumberList>`
-
-## ChromeOS devices directly in the Organization Unit `<OrgUnitItem>`
-* `cros_ou|cros_org <OrgUnitItem>`
-
-## ChromeOS devices in the Organization Unit `<OrgUnitItem>` and all of its sub Organization Units
-* `cros_ou_and_children|cros_org_and_children <OrgUnitItem>`
-
-## ChromeOS devices directly in the Organization Units `<OrgUnitList>`
-* `cros_ous|cros_orgs <OrgUnitList>`
-
-`<OrgUnitList>` may require special quoting based on whether the OUs contain spaces, commas or single quotes.
+## Organization Unit Quoting
+* `<OrgUnitItem>` should be enclosed in `"` if it contains a space, comma or single quote.
+* `<OrgUnitList>` may require special quoting based on whether the OUs contain spaces, commas or single quotes.
 
 For quoting rules, see: [List Items](List-Items)
 
-## ChromeOS devices in the Organization Units `<OrgUnitList>` and all of their sub Organization Units
-* `cros_ous_and_children|cros_orgs_and_children <OrgUnitList>`
+## Query Quoting
+`<QueryCrOSList>` may require special quoting based on whether the queries contain spaces, commas or single quotes.
 
-`<OrgUnitList>` may require special quoting based on whether the OUs contain spaces, commas or single quotes.
+* Surround `<QueryCrOSList>` with `" "`
+* Surround each query with `\" \"`, separate the queries with commas.
 
-For quoting rules, see: [List Items](List-Items)
+```
+queries "\"orgUnitPath='/Path/To/OU 1'\",\"orgUnitPath='/Path/To/OU 2'\",\"orgUnitPath='/Path/To/OU 3'\""
+```
 
-## ChromeOS devices that match a query
-* `crosquery <QueryCrOS>`
+## Query Notes
 
 See https://support.google.com/chrome/a/answer/1698333
 
@@ -122,19 +123,61 @@ public_model_name:<String>
 update_status:default_os_up_to_date|pending_update|os_image_download_not_started|os_image_download_in_progress|os_update_need_reboot
 ```
 
+## CrOS Type Entity
+
+Use these options to select Chrome OS devices for GAM commands.
+
+## All ChromeOS devices
+* `all cros`
+
+## A list of ChromeOS deviceIds
+* `cros <CrOSList>`
+
+## A list of ChromeOS device serial numbers
+* `cros_sn <SerialNumberList>`
+
+## ChromeOS devices directly in the Organization Unit `<OrgUnitItem>`
+* `cros_ou <OrgUnitItem>`
+
+## ChromeOS devices in the Organization Unit `<OrgUnitItem>` and all of its sub Organization Units
+* `cros_ou_and_children <OrgUnitItem>`
+
+## ChromeOS devices directly in the Organization Units `<OrgUnitList>`
+* `cros_ous <OrgUnitList>`
+
+## ChromeOS devices in the Organization Units `<OrgUnitList>` and all of their sub Organization Units
+* `cros_ous_and_children <OrgUnitList>`
+
+## ChromeOS devices directly in the Organization Unit `<OrgUnitItem>` that also match a query
+* `cros_ou_query <OrgUnitItem> <QueryCrOS>`
+
+## ChromeOS devices in the Organization Unit `<OrgUnitItem>` and all of its sub Organization Units that also match a query
+* `cros_ou_and_children_query <OrgUnitItem> <QueryCrOS>`
+
+## ChromeOS devices directly in the Organization Units `<OrgUnitList>` that also match a query
+* `cros_ous_query <OrgUnitList> <QueryCrOS>`
+
+## ChromeOS devices in the Organization Units `<OrgUnitList>` and all of their sub Organization Units that also match a query
+* `cros_ous_and_children_query <OrgUnitList> <QueryCrOS>`
+
+## ChromeOS devices directly in the Organization Unit `<OrgUnitItem>` that also match any query in a list of queries
+* `cros_ou_queries <OrgUnitItem> <QueryCrOSList>`
+
+## ChromeOS devices in the Organization Unit `<OrgUnitItem>` and all of its sub Organization Units that also match any query in a list of queries
+* `cros_ou_and_children_queries <OrgUnitItem> <QueryCrOSList>`
+
+## ChromeOS devices directly in the Organization Units `<OrgUnitList>` that also match any query in a list of queries
+* `cros_ous_queries <OrgUnitList> <QueryCrOSList>`
+
+
+## ChromeOS devices in the Organization Units `<OrgUnitList>` and all of their sub Organization Units that also match any query in a list of queries
+* `cros_ous_and_children_queries <OrgUnitList> <QueryCrOSList>`
+
+## ChromeOS devices that match a query
+* `crosquery <QueryCrOS>`
+
 ## ChromeOS devices that match any query in a list of queries
 * `crosqueries <QueryCrOSList>`
-
-See https://support.google.com/chrome/a/answer/1698333
-
-`<QueryCrOSList>` may require special quoting based on whether the queries contain spaces, commas or single quotes.
-
-* Surround `<QueryCrOSList>` with `" "`
-* Surround each query with `\" \"`, separate the queries with commas.
-
-```
-queries "\"orgUnitPath='/Path/To/OU 1'\",\"orgUnitPath='/Path/To/OU 2'\",\"orgUnitPath='/Path/To/OU 3'\""
-```
 
 ## ChromeOS deviceIds in a flat file/Google Doc
 * `crosfile (<FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>])`
