@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.24.19
+
+* Upgraded to OpenSSL 1.1.1q
+
 ### 6.24.18
 
 Added the following items to `<CrOSTypeEntity>`:
