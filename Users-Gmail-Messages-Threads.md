@@ -5,6 +5,7 @@
 - [Definitions](#definitions)
 - [Subject and label queries](#subject-and-label-queries)
 - [Draft Import Insert messages](#draft-import-insert-messages)
+- [Archive messages](#archive-messages)
 - [Manage messages/threads](#manage-messagesthreads)
 - [Delete messages by Message-Id](#delete-messages-by-message-id)
 - [Display messages/threads](#display-messagesthreads)
@@ -27,6 +28,7 @@
 * https://developers.google.com/gmail/api/v1/reference/users/drafts/create
 * https://developers.google.com/gmail/api/v1/reference/users/messages/import
 * https://developers.google.com/gmail/api/v1/reference/users/messages/insert
+* https://developers.google.com/admin-sdk/groups-migration/v1/reference/archive/insert
 
 ## Query documentation
 * https://support.google.com/mail/answer/7190
@@ -210,11 +212,19 @@ Each message can have a text part and/or an HTML part. The message parts can be 
 
 The arguments `deleted`, `nevermarkspam` and `processforcalendar` all default to False.
 
-## Manage messages/threads
+## Archive messages
 ```
 gam <UserTypeEntity> archive messages <GroupItem>
         (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+
          [quick|notquick] [doit] [max_to_archive <Number>])|(ids <MessageIDEntity>)
+```
+
+Messages are archived to the group specified by `<GroupItem>`.
+
+See below for message selection.
+
+## Manage messages/threads
+```
 gam <UserTypeEntity> delete messages|threads
         (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+
          [quick|notquick] [doit] [max_to_delete <Number>])|(ids <MessageIDEntity>)
@@ -274,8 +284,6 @@ Or all users in the EastOffice group, including subgroups:
 ```
 gam config auto_batch_min 1 groups_inde EastOffice delete message query "rfc822msgid:<B1A91373-49E1-4235-8290-3E991E998A76@domain.com>" doit
 ```
-
-
 
 ## Display messages/threads
 ```
