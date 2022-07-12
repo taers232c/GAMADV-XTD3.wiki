@@ -320,6 +320,17 @@ By default, Gam displays all messages.
 By default, Gam fetches only `max_to_process` matching messages from Google and then displays them.
 To see how many messages actually match, specify `notquick` and all matching messages will be fetched; only `max_to_process` of them will be displayed.
 
+### Difference between `From` and `Sender` headers
+The `From` header specifies the author of the message, that is,
+the mailbox of the person or system responsible for the writing of the message.
+The `Sender` header specifies the mailbox of the agent responsible
+for the actual transmission of the message.  For example, if a secretary were to send
+a message for another person, the mailbox of the secretary would appear in the
+`Sender` header and the mailbox of the actual author would appear in the `From` header.
+
+The Gmail API supports querying the `From` header, but not the `Sender` header;
+thus, you must use `sendermatchpattern <RegularExpression>` to query this header.
+
 ## Choose information to display
 By default, the Message ID and these SMTP headers are displayed: `Date, Subject, From, Reply-To, To, Delivered-To, Content-Type, Message-ID`.
 Use these options to customize the display.
