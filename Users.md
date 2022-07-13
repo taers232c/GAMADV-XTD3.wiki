@@ -441,6 +441,7 @@ clearschema <SchemaName>.<FieldName>
 gam create user <EmailAddress> [ignorenullpassword] <UserAttribute>*
         (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
         [alias|aliases <EmailAddressList>]
+        [license <SKUID> [product|productid <ProductID>]]
         [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
@@ -450,6 +451,9 @@ gam create user <EmailAddress> [ignorenullpassword] <UserAttribute>*
 The user will be added to the groups specified by `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>`.
 
 The user aliases in `alias|aliases <EmailAddressList>` will be created.
+
+The user will be assigned the license specified by `license <SKUID> [product|productid <ProductID>]`.
+* See: [Licenses](Licenses)
 
 In version 6.11.03 and later, you can specify preferred languages that will be reflected
 in the user's profile. In `language <LanguageList>`, append a `+` to `<Language>` to indicate
