@@ -7,6 +7,13 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.24.21
+
+Fixed bug in `gam <UserTypeEntity> move drivefile ... createshortcutsfornonmovablefiles` that caused the following error:
+```
+ERROR: 403: shortcutTargetInvalid - The specified file is not an allowed shortcut target type.
+```
+
 ### 6.24.20
 
 Fixed bug in `gam <UserTypeEntity> claim ownership` that caused a trap.
