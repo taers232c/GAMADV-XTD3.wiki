@@ -67,11 +67,10 @@ Many commands come in two forms:
 ```
 gam <CrOSTypeEntity> <Command> ...
 gam <Command> cros <CrOSEntity> ...
-
+```
 The first form allows more powerful selection of devices with `<CrOSTypeEntity>`.
 
 The second form is backwards compatible with Standard GAM and selection with `<CrOSEntity>` is limited.
-```
 
 ## Definitions
 
