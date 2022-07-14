@@ -346,6 +346,8 @@ Now, moving content by just changing the parent is also possible to a completely
 ## Complex moves
 You must use this command when moving between My Drive and Shared Drives. When moving folders, the folder structure on the source drive
 is recreated on the target drive; this results in new folder IDs.
+
+Files in the trash can't be moved between My Drive and Shared Drives; an error message will be generated for these files.
 ```
 gam <UserTypeEntity> move drivefile <DriveFileEntity> [newfilename <DriveFileName>]
         [summary [<Boolean>]] [showpermissionmessages [<Boolean>]]
