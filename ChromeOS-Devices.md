@@ -45,8 +45,8 @@ Undocumented API query terms.
 <QueryDate> ::=
         YYYY-MM-DD    # Specific date
         ..YYYY-MM-DD  # Before a date
-	YYYY-MM-DD..  # After a date
-	YYYY-MM-DD..YYYY-MM-DD  # Range of dates
+        YYYY-MM-DD..  # After a date
+        YYYY-MM-DD..YYYY-MM-DD  # Range of dates
         
 aue:<QueryDate>
 compliance:compliant|pending_update|not_compliant
@@ -61,6 +61,16 @@ The `crostelemetry` commands were added in 6.13.04; to use them you must authori
 * `Chrome Management API - Telemetry read only`
 ```
 gam oauth create
+```
+
+Many commands come in two forms:
+```
+gam <CrOSTypeEntity> <Command> ...
+gam <Command> cros <CrOSEntity> ...
+
+The first form allows more powerful selection of devices with `<CrOSTypeEntity>`.
+
+The second form is backwards compatible with Standard GAM and selection with `<CrOSEntity>` is limited.
 ```
 
 ## Definitions
@@ -284,8 +294,8 @@ gam select default config update_cros_ou_with_id true save
 ## Manage ChromeOS devices
 
 ```
-gam update cros <CrOSEntity> <CrOSAttribute>+ [quickcrosmove [<Boolean>]] [nobatchupdate]
 gam <CrOSTypeEntity> update <CrOSAttribute>+ [quickcrosmove [<Boolean>]] [nobatchupdate]
+gam update cros <CrOSEntity> <CrOSAttribute>+ [quickcrosmove [<Boolean>]] [nobatchupdate]
 ```
 
 Google has introduced a new, faster method for moving CrOS devices to a new OU. The `quickcrosmove` option controls which method Gam uses.
@@ -372,8 +382,8 @@ gam update ou csvkmd cros.csv keyfield OU datafield deviceId add croscsvdata dev
         pre_provisioned_disable|
         pre_provisioned_reenable
 
-gam update cros <CrOSEntity> action <CrOSAction> [acknowledge_device_touch_requirement]
 gam <CrOSTypeEntity> update action <CrOSAction> [acknowledge_device_touch_requirement]
+gam update cros <CrOSEntity> action <CrOSAction> [acknowledge_device_touch_requirement]
 ```
 
 As deprovisioning ChromeOS devices is not reversible, you must enter `acknowledge_device_touch_requirement`
@@ -408,13 +418,13 @@ is configurable from 0 to some large number. If the status reaches `EXPIRED`, `C
         wipe_users|
         take_a_screenshot
 
-gam issuecommand cros <CrOSEntity> command <CrOSCommand> [times_to_check_status <Integer>] [doit]
 gam cros <CrOSTypeEntity> issuecommand command <CrOSCommand> [times_to_check_status <Integer>] [doit]
+gam issuecommand cros <CrOSEntity> command <CrOSCommand> [times_to_check_status <Integer>] [doit]
 ```
 If the final status is not reached before GAM exits, you can issue the following commands to continue checking the status.
 ```
-gam getcommand cros <CrOSEntity> commandid <CommandID> [times_to_check_status <Integer>]
 gam cros <CrOSTypeEntity> getcommand commandid <CommandID> [times_to_check_status <Integer>]
+gam getcommand cros <CrOSEntity> commandid <CommandID> [times_to_check_status <Integer>]
 ```
 
 ### Action Examples
@@ -463,7 +473,7 @@ List field name synonyms:
 ## Display information about ChromeOS devices
 
 ```
-gam info cros <CrOSEntity>
+gam <CrOSTypeEntity> info
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
         [nolists]
         [start <Date>] [end <Date>] [listlimit <Number>]
@@ -472,7 +482,7 @@ gam info cros <CrOSEntity>
         [downloadfile latest|<Time>] [targetfolder <FilePath>]
         [formatjson]
 
-gam <CrOSTypeEntity> info
+gam info cros <CrOSEntity>
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
         [nolists]
         [start <Date>] [end <Date>] [listlimit <Number>]
@@ -565,17 +575,17 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 Use [Print a header row and fields for selected CrOS devices](#print-a-header-row-and-fields-for-selected-cros-devices) if
 you are specifying devices by OU; it will be much faster.
 ```
-gam print cros [todrive <ToDriveAttribute>*] select <CrOSTypeEntity>
+gam <CrOSTypeEntity> print cros [todrive <ToDriveAttribute>*]
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
-        [nolists|(<CrOSListFieldName>* [onerow])
+        [nolists|(<CrOSListFieldName>* [onerow])]
         [start <Date>] [end <Date>] [listlimit <Number>]
         [reverselists <CrOSListFieldNameList>]
         [timerangeorder ascending|descending] [showdvrsfp]
         [sortheaders]
         [formatjson [quotechar <Character>]]
 
-gam <CrOSTypeEntity> print cros [todrive <ToDriveAttribute>*]
+gam print cros [todrive <ToDriveAttribute>*] select <CrOSTypeEntity>
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [basic|full|allfields] <CrOSFieldName>* [fields <CrOSFieldNameList>]
         [nolists|(<CrOSListFieldName>* [onerow])]
@@ -685,7 +695,7 @@ querytime1year -1y query "sync:..#querytime1year#"
 Use [Print a header row and activity for selected CrOS devices](#print-a-header-row-and-activity-for-selected-cros-devices)
 you are specifying devices by OU; it will be much faster.
 ```
-gam print crosactivity [todrive <ToDriveAttribute>*] select <CrOSTypeEntity>
+gam <CrOSTypeEntity> print crosactivity [todrive <ToDriveAttribute>*]
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [recentusers] [timeranges] [both] [devicefiles] [all] [oneuserperrow]
         [start <Date>] [end <Date>] [listlimit <Number>]
@@ -694,7 +704,7 @@ gam print crosactivity [todrive <ToDriveAttribute>*] select <CrOSTypeEntity>
         [delimiter <Character>]
         [formatjson [quotechar <Character>]]
 
-gam <CrOSTypeEntity> print crosactivity [todrive <ToDriveAttribute>*]
+gam print crosactivity [todrive <ToDriveAttribute>*] select <CrOSTypeEntity>
         [orderby <CrOSOrderByFieldName> [ascending|descending]]
         [recentusers] [timeranges] [both] [devicefiles] [all] [oneuserperrow]
         [start <Date>] [end <Date>] [listlimit <Number>]
@@ -733,8 +743,8 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Download a ChromeOS device file
 
 ```
-gam info cros <CrOSEntity> [downloadfile latest|<Time>] [targetfolder <FilePath>]
-gam <CrOSTypeEntity> info [downloadfile latest|<Time>] [targetfolder <FilePath>]
+gam <CrOSTypeEntity> info downloadfile latest|<Time> [targetfolder <FilePath>]
+gam info cros <CrOSEntity> downloadfile latest|<Time> [targetfolder <FilePath>]
 ```
 
 Select the device file to download by its timestamp.
