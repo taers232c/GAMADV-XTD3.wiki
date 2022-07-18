@@ -102,6 +102,7 @@ gam user user@domain.com check|update serviceaccount
         description|
         descriptionheading|heading|
         enrollmentcode|
+        gradebooksettings|
         guardiansenabled|
         id|
         name|
