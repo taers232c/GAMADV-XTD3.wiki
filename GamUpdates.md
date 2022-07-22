@@ -7,6 +7,10 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.24.27
+
+Following Jay's lead, updated Cloud Identity API from v1beta1 to v1 for `userinvitations` commands.
+
 ### 6.24.26
 
 Updated handling of shortcuts in `gam <UserTypeEntity> claim|transfer ownership`.
