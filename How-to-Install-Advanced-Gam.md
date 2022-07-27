@@ -9,6 +9,9 @@ and all necessary authentications.
 
 ## Linux and MacOS and Google Cloud Shell
 
+In these examples, your Google Super admin is shown as admin@domain.com; replace with the
+actual email adddress.
+
 In these examples, the user home folder is shown as /Users/admin; adjust according to your
 specific situation; e.g., /home/administrator.
 
@@ -388,7 +391,7 @@ Append an 'r' to grant read-only access or an 'a' to grant action-only access.
      u)  Unselect all scopes
      e)  Exit without changes
      c)  Continue to authorization
-Please enter 0-42[a|r] or s|u|e|c: 
+Please enter 0-44[a|r] or s|u|e|c: c
 
 Enter your Google Workspace admin email address? admin@domain.com
 
@@ -416,33 +419,35 @@ Service Account Private Key Authentication
   Authentication                                                            PASS
 Service Account Private Key age; Google recommends rotating keys on a routine basis
   Service Account Private Key age: 0 days                                   PASS
-Domain-Wide Delegation authentication:, User: admin@domain.com, Scopes: 26
-  https://mail.google.com/                                                  PASS (1/26)
-  https://sites.google.com/feeds                                            PASS (2/26)
-  https://www.googleapis.com/auth/apps.alerts                               PASS (3/26)
-  https://www.googleapis.com/auth/calendar                                  PASS (4/26)
-  https://www.googleapis.com/auth/classroom.announcements                   PASS (5/26)
-  https://www.googleapis.com/auth/classroom.coursework.students             PASS (6/26)
-  https://www.googleapis.com/auth/classroom.courseworkmaterials             PASS (7/26)
-  https://www.googleapis.com/auth/classroom.profile.emails                  PASS (8/26)
-  https://www.googleapis.com/auth/classroom.rosters                         PASS (9/26)
-  https://www.googleapis.com/auth/classroom.topics                          PASS (10/26)
-  https://www.googleapis.com/auth/cloud-identity                            PASS (11/26)
-  https://www.googleapis.com/auth/cloud-platform                            PASS (12/26)
-  https://www.googleapis.com/auth/contacts                                  PASS (13/26)
-  https://www.googleapis.com/auth/contacts.other.readonly                   PASS (14/26)
-  https://www.googleapis.com/auth/datastudio                                PASS (15/26)
-  https://www.googleapis.com/auth/directory.readonly                        PASS (16/26)
-  https://www.googleapis.com/auth/documents                                 PASS (17/26)
-  https://www.googleapis.com/auth/drive                                     PASS (18/26)
-  https://www.googleapis.com/auth/drive.activity                            PASS (19/26)
-  https://www.googleapis.com/auth/gmail.modify                              PASS (20/26)
-  https://www.googleapis.com/auth/gmail.settings.basic                      PASS (21/26)
-  https://www.googleapis.com/auth/gmail.settings.sharing                    PASS (22/26)
-  https://www.googleapis.com/auth/keep                                      FAIL (23/26)
-  https://www.googleapis.com/auth/spreadsheets                              PASS (24/26)
-  https://www.googleapis.com/auth/tasks                                     FAIL (25/26)
-  https://www.googleapis.com/auth/userinfo.profile                          PASS (26/26)
+Domain-Wide Delegation authentication:, User: admin@domain.com, Scopes: 28
+  https://mail.google.com/                                                  PASS (1/28)
+  https://sites.google.com/feeds                                            PASS (2/28)
+  https://www.googleapis.com/auth/apps.alerts                               PASS (3/28)
+  https://www.googleapis.com/auth/calendar                                  PASS (4/28)
+  https://www.googleapis.com/auth/classroom.announcements                   PASS (5/28)
+  https://www.googleapis.com/auth/classroom.coursework.students             PASS (6/28)
+  https://www.googleapis.com/auth/classroom.courseworkmaterials             PASS (7/28)
+  https://www.googleapis.com/auth/classroom.profile.emails                  PASS (8/28)
+  https://www.googleapis.com/auth/classroom.rosters                         PASS (9/28)
+  https://www.googleapis.com/auth/classroom.topics                          PASS (10/28)
+  https://www.googleapis.com/auth/cloud-identity                            PASS (11/28)
+  https://www.googleapis.com/auth/cloud-platform                            PASS (12/28)
+  https://www.googleapis.com/auth/contacts                                  PASS (13/28)
+  https://www.googleapis.com/auth/contacts.other.readonly                   PASS (14/28)
+  https://www.googleapis.com/auth/datastudio                                PASS (15/28)
+  https://www.googleapis.com/auth/directory.readonly                        PASS (16/28)
+  https://www.googleapis.com/auth/documents                                 PASS (17/28)
+  https://www.googleapis.com/auth/drive                                     PASS (18/28)
+  https://www.googleapis.com/auth/drive.activity                            PASS (19/28)
+  https://www.googleapis.com/auth/drive.admin.labels                        FAIL (20/28)
+  https://www.googleapis.com/auth/drive.labels                              FAIL (21/28)
+  https://www.googleapis.com/auth/gmail.modify                              PASS (22/28)
+  https://www.googleapis.com/auth/gmail.settings.basic                      PASS (23/28)
+  https://www.googleapis.com/auth/gmail.settings.sharing                    PASS (24/28)
+  https://www.googleapis.com/auth/keep                                      PASS (25/28)
+  https://www.googleapis.com/auth/spreadsheets                              PASS (26/28)
+  https://www.googleapis.com/auth/tasks                                     PASS (27/28)
+  https://www.googleapis.com/auth/userinfo.profile                          PASS (28/28)
 Some scopes FAILED!
 To authorize them, please go to:
 
@@ -470,33 +475,35 @@ System time status:
   Your system time differs from www.googleapis.com by less than 1 second    PASS
 Service Account Private Key Authentication:
   Authentication                                                            PASS
-Domain-Wide Delegation authentication:, User: admin@domain.com, Scopes: 26
-  https://mail.google.com/                                                  PASS (1/26)
-  https://sites.google.com/feeds                                            PASS (2/26)
-  https://www.googleapis.com/auth/apps.alerts                               PASS (3/26)
-  https://www.googleapis.com/auth/calendar                                  PASS (4/26)
-  https://www.googleapis.com/auth/classroom.announcements                   PASS (5/26)
-  https://www.googleapis.com/auth/classroom.coursework.students             PASS (6/26)
-  https://www.googleapis.com/auth/classroom.courseworkmaterials             PASS (7/26)
-  https://www.googleapis.com/auth/classroom.profile.emails                  PASS (8/26)
-  https://www.googleapis.com/auth/classroom.rosters                         PASS (9/26)
-  https://www.googleapis.com/auth/classroom.topics                          PASS (10/26)
-  https://www.googleapis.com/auth/cloud-identity                            PASS (11/26)
-  https://www.googleapis.com/auth/cloud-platform                            PASS (12/26)
-  https://www.googleapis.com/auth/contacts                                  PASS (13/26)
-  https://www.googleapis.com/auth/contacts.other.readonly                   PASS (14/26)
-  https://www.googleapis.com/auth/datastudio                                PASS (15/26)
-  https://www.googleapis.com/auth/directory.readonly                        PASS (16/26)
-  https://www.googleapis.com/auth/documents                                 PASS (17/26)
-  https://www.googleapis.com/auth/drive                                     PASS (18/26)
-  https://www.googleapis.com/auth/drive.activity                            PASS (19/26)
-  https://www.googleapis.com/auth/gmail.modify                              PASS (20/26)
-  https://www.googleapis.com/auth/gmail.settings.basic                      PASS (21/26)
-  https://www.googleapis.com/auth/gmail.settings.sharing                    PASS (22/26)
-  https://www.googleapis.com/auth/keep                                      PASS (23/26)
-  https://www.googleapis.com/auth/spreadsheets                              PASS (24/26)
-  https://www.googleapis.com/auth/tasks                                     PASS (25/26)
-  https://www.googleapis.com/auth/userinfo.profile                          PASS (26/26)
+Domain-Wide Delegation authentication:, User: admin@domain.com, Scopes: 28
+  https://mail.google.com/                                                  PASS (1/28)
+  https://sites.google.com/feeds                                            PASS (2/28)
+  https://www.googleapis.com/auth/apps.alerts                               PASS (3/28)
+  https://www.googleapis.com/auth/calendar                                  PASS (4/28)
+  https://www.googleapis.com/auth/classroom.announcements                   PASS (5/28)
+  https://www.googleapis.com/auth/classroom.coursework.students             PASS (6/28)
+  https://www.googleapis.com/auth/classroom.courseworkmaterials             PASS (7/28)
+  https://www.googleapis.com/auth/classroom.profile.emails                  PASS (8/28)
+  https://www.googleapis.com/auth/classroom.rosters                         PASS (9/28)
+  https://www.googleapis.com/auth/classroom.topics                          PASS (10/28)
+  https://www.googleapis.com/auth/cloud-identity                            PASS (11/28)
+  https://www.googleapis.com/auth/cloud-platform                            PASS (12/28)
+  https://www.googleapis.com/auth/contacts                                  PASS (13/28)
+  https://www.googleapis.com/auth/contacts.other.readonly                   PASS (14/28)
+  https://www.googleapis.com/auth/datastudio                                PASS (15/28)
+  https://www.googleapis.com/auth/directory.readonly                        PASS (16/28)
+  https://www.googleapis.com/auth/documents                                 PASS (17/28)
+  https://www.googleapis.com/auth/drive                                     PASS (18/28)
+  https://www.googleapis.com/auth/drive.activity                            PASS (19/28)
+  https://www.googleapis.com/auth/drive.admin.labels                        PASS (20/28)
+  https://www.googleapis.com/auth/drive.labels                              PASS (21/28)
+  https://www.googleapis.com/auth/gmail.modify                              PASS (22/28)
+  https://www.googleapis.com/auth/gmail.settings.basic                      PASS (23/28)
+  https://www.googleapis.com/auth/gmail.settings.sharing                    PASS (24/28)
+  https://www.googleapis.com/auth/keep                                      PASS (25/28)
+  https://www.googleapis.com/auth/spreadsheets                              PASS (26/28)
+  https://www.googleapis.com/auth/tasks                                     PASS (27/28)
+  https://www.googleapis.com/auth/userinfo.profile                          PASS (28/28)
 All scopes PASSED!
 
 Service Account Client name: SVCACCTID is fully authorized.
@@ -617,6 +624,9 @@ admin@server:/Users/admin/bin/gamadv-xtd3$
 ```
 
 ## Windows
+
+In these examples, your Google Super admin is shown as admin@domain.com; replace with the
+actual email adddress.
 
 This example assumes that GAMADV-XTD3 has been installed in C:\GAMADV-XTD3; if you've installed
 GAMADV-XTD3 in another directory, substitute that value in the directions.
@@ -983,7 +993,7 @@ Append an 'r' to grant read-only access or an 'a' to grant action-only access.
      u)  Unselect all scopes
      e)  Exit without changes
      c)  Continue to authorization
-Please enter 0-42[a|r] or s|u|e|c: 
+Please enter 0-44[a|r] or s|u|e|c: c
 
 Enter your Google Workspace admin email address? admin@domain.com
 
@@ -1010,33 +1020,35 @@ Service Account Private Key Authentication
   Authentication                                                            PASS
 Service Account Private Key age; Google recommends rotating keys on a routine basis
   Service Account Private Key age: 0 days                                   PASS
-Domain-Wide Delegation authentication:, User: admin@domain.com, Scopes: 26
-  https://mail.google.com/                                                  PASS (1/26)
-  https://sites.google.com/feeds                                            PASS (2/26)
-  https://www.googleapis.com/auth/apps.alerts                               PASS (3/26)
-  https://www.googleapis.com/auth/calendar                                  PASS (4/26)
-  https://www.googleapis.com/auth/classroom.announcements                   PASS (5/26)
-  https://www.googleapis.com/auth/classroom.coursework.students             PASS (6/26)
-  https://www.googleapis.com/auth/classroom.courseworkmaterials             PASS (7/26)
-  https://www.googleapis.com/auth/classroom.profile.emails                  PASS (8/26)
-  https://www.googleapis.com/auth/classroom.rosters                         PASS (9/26)
-  https://www.googleapis.com/auth/classroom.topics                          PASS (10/26)
-  https://www.googleapis.com/auth/cloud-identity                            PASS (11/26)
-  https://www.googleapis.com/auth/cloud-platform                            PASS (12/26)
-  https://www.googleapis.com/auth/contacts                                  PASS (13/26)
-  https://www.googleapis.com/auth/contacts.other.readonly                   PASS (14/26)
-  https://www.googleapis.com/auth/datastudio                                PASS (15/26)
-  https://www.googleapis.com/auth/directory.readonly                        PASS (16/26)
-  https://www.googleapis.com/auth/documents                                 PASS (17/26)
-  https://www.googleapis.com/auth/drive                                     PASS (18/26)
-  https://www.googleapis.com/auth/drive.activity                            PASS (19/26)
-  https://www.googleapis.com/auth/gmail.modify                              PASS (20/26)
-  https://www.googleapis.com/auth/gmail.settings.basic                      PASS (21/26)
-  https://www.googleapis.com/auth/gmail.settings.sharing                    PASS (22/26)
-  https://www.googleapis.com/auth/keep                                      FAIL (23/26)
-  https://www.googleapis.com/auth/spreadsheets                              PASS (24/26)
-  https://www.googleapis.com/auth/tasks                                     FAIL (25/26)
-  https://www.googleapis.com/auth/userinfo.profile                          PASS (26/26)
+Domain-Wide Delegation authentication:, User: admin@domain.com, Scopes: 28
+  https://mail.google.com/                                                  PASS (1/28)
+  https://sites.google.com/feeds                                            PASS (2/28)
+  https://www.googleapis.com/auth/apps.alerts                               PASS (3/28)
+  https://www.googleapis.com/auth/calendar                                  PASS (4/28)
+  https://www.googleapis.com/auth/classroom.announcements                   PASS (5/28)
+  https://www.googleapis.com/auth/classroom.coursework.students             PASS (6/28)
+  https://www.googleapis.com/auth/classroom.courseworkmaterials             PASS (7/28)
+  https://www.googleapis.com/auth/classroom.profile.emails                  PASS (8/28)
+  https://www.googleapis.com/auth/classroom.rosters                         PASS (9/28)
+  https://www.googleapis.com/auth/classroom.topics                          PASS (10/28)
+  https://www.googleapis.com/auth/cloud-identity                            PASS (11/28)
+  https://www.googleapis.com/auth/cloud-platform                            PASS (12/28)
+  https://www.googleapis.com/auth/contacts                                  PASS (13/28)
+  https://www.googleapis.com/auth/contacts.other.readonly                   PASS (14/28)
+  https://www.googleapis.com/auth/datastudio                                PASS (15/28)
+  https://www.googleapis.com/auth/directory.readonly                        PASS (16/28)
+  https://www.googleapis.com/auth/documents                                 PASS (17/28)
+  https://www.googleapis.com/auth/drive                                     PASS (18/28)
+  https://www.googleapis.com/auth/drive.activity                            PASS (19/28)
+  https://www.googleapis.com/auth/drive.admin.labels                        FAIL (20/28)
+  https://www.googleapis.com/auth/drive.labels                              FAIL (21/28)
+  https://www.googleapis.com/auth/gmail.modify                              PASS (22/28)
+  https://www.googleapis.com/auth/gmail.settings.basic                      PASS (23/28)
+  https://www.googleapis.com/auth/gmail.settings.sharing                    PASS (24/28)
+  https://www.googleapis.com/auth/keep                                      PASS (25/28)
+  https://www.googleapis.com/auth/spreadsheets                              PASS (26/28)
+  https://www.googleapis.com/auth/tasks                                     PASS (27/28)
+  https://www.googleapis.com/auth/userinfo.profile                          PASS (28/28)
 Some scopes FAILED!
 To authorize them, please go to:
 
@@ -1064,33 +1076,35 @@ System time status:
   Your system time differs from www.googleapis.com by less than 1 second    PASS
 Service Account Private Key Authentication:
   Authentication                                                            PASS
-Domain-Wide Delegation authentication:, User: admin@domain.com, Scopes: 2
-  https://mail.google.com/                                                  PASS (1/26)
-  https://sites.google.com/feeds                                            PASS (2/26)
-  https://www.googleapis.com/auth/apps.alerts                               PASS (3/26)
-  https://www.googleapis.com/auth/calendar                                  PASS (4/26)
-  https://www.googleapis.com/auth/classroom.announcements                   PASS (5/26)
-  https://www.googleapis.com/auth/classroom.coursework.students             PASS (6/26)
-  https://www.googleapis.com/auth/classroom.courseworkmaterials             PASS (7/26)
-  https://www.googleapis.com/auth/classroom.profile.emails                  PASS (8/26)
-  https://www.googleapis.com/auth/classroom.rosters                         PASS (9/26)
-  https://www.googleapis.com/auth/classroom.topics                          PASS (10/26)
-  https://www.googleapis.com/auth/cloud-identity                            PASS (11/26)
-  https://www.googleapis.com/auth/cloud-platform                            PASS (12/26)
-  https://www.googleapis.com/auth/contacts                                  PASS (13/26)
-  https://www.googleapis.com/auth/contacts.other.readonly                   PASS (14/26)
-  https://www.googleapis.com/auth/datastudio                                PASS (15/26)
-  https://www.googleapis.com/auth/directory.readonly                        PASS (16/26)
-  https://www.googleapis.com/auth/documents                                 PASS (17/26)
-  https://www.googleapis.com/auth/drive                                     PASS (18/26)
-  https://www.googleapis.com/auth/drive.activity                            PASS (19/26)
-  https://www.googleapis.com/auth/gmail.modify                              PASS (20/26)
-  https://www.googleapis.com/auth/gmail.settings.basic                      PASS (21/26)
-  https://www.googleapis.com/auth/gmail.settings.sharing                    PASS (22/26)
-  https://www.googleapis.com/auth/keep                                      PASS (23/26)
-  https://www.googleapis.com/auth/spreadsheets                              PASS (24/26)
-  https://www.googleapis.com/auth/tasks                                     PASS (25/26)
-  https://www.googleapis.com/auth/userinfo.profile                          PASS (26/26)
+Domain-Wide Delegation authentication:, User: admin@domain.com, Scopes: 28
+  https://mail.google.com/                                                  PASS (1/28)
+  https://sites.google.com/feeds                                            PASS (2/28)
+  https://www.googleapis.com/auth/apps.alerts                               PASS (3/28)
+  https://www.googleapis.com/auth/calendar                                  PASS (4/28)
+  https://www.googleapis.com/auth/classroom.announcements                   PASS (5/28)
+  https://www.googleapis.com/auth/classroom.coursework.students             PASS (6/28)
+  https://www.googleapis.com/auth/classroom.courseworkmaterials             PASS (7/28)
+  https://www.googleapis.com/auth/classroom.profile.emails                  PASS (8/28)
+  https://www.googleapis.com/auth/classroom.rosters                         PASS (9/28)
+  https://www.googleapis.com/auth/classroom.topics                          PASS (10/28)
+  https://www.googleapis.com/auth/cloud-identity                            PASS (11/28)
+  https://www.googleapis.com/auth/cloud-platform                            PASS (12/28)
+  https://www.googleapis.com/auth/contacts                                  PASS (13/28)
+  https://www.googleapis.com/auth/contacts.other.readonly                   PASS (14/28)
+  https://www.googleapis.com/auth/datastudio                                PASS (15/28)
+  https://www.googleapis.com/auth/directory.readonly                        PASS (16/28)
+  https://www.googleapis.com/auth/documents                                 PASS (17/28)
+  https://www.googleapis.com/auth/drive                                     PASS (18/28)
+  https://www.googleapis.com/auth/drive.activity                            PASS (19/28)
+  https://www.googleapis.com/auth/drive.admin.labels                        PASS (20/28)
+  https://www.googleapis.com/auth/drive.labels                              PASS (21/28)
+  https://www.googleapis.com/auth/gmail.modify                              PASS (22/28)
+  https://www.googleapis.com/auth/gmail.settings.basic                      PASS (23/28)
+  https://www.googleapis.com/auth/gmail.settings.sharing                    PASS (24/28)
+  https://www.googleapis.com/auth/keep                                      PASS (25/28)
+  https://www.googleapis.com/auth/spreadsheets                              PASS (26/28)
+  https://www.googleapis.com/auth/tasks                                     PASS (27/28)
+  https://www.googleapis.com/auth/userinfo.profile                          PASS (28/28)
 All scopes PASSED!
 
 Service Account Client name: SVCACCTID is fully authorized.
