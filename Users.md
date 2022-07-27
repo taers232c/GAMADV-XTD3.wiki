@@ -887,7 +887,7 @@ With `groupsincolumns` there will be multiple columns displayed: `Groups` and `G
 
 By default, Gam gets no license information for each user. There are two methods for getting license information.
 * `license|licenses|licence|licences` - Get license information for all users/SKUs; an additional API call is made to download all licenses and the user licenses are derived from that
-# `licensebyuser|licensesbyuser|licencebyuser|licencesbyuser` - Get license information for all SKUs; an additional API call per user is required
+* `licensebyuser|licensesbyuser|licencebyuser|licencesbyuser` - Get license information for all SKUs; an additional API call per user is required
 * `(products|product <ProductIDList>)|(skus|sku <SKUIDList>)` - Display license information for a selected list of products/SKUs.
 
 By default, Gam displays the primary email address for each user.
