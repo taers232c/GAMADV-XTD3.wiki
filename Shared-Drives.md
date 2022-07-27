@@ -157,7 +157,7 @@ owned by their organization, regardless of the admin's membership in any given S
 Three forms of the commands are available:
 * `gam action ...` - The administrator named in oauth2.txt is used, domain administrator access implied
 * `gam <UserTypeEntity> action ... adminaccess` - The user named in `<UserTypeEntty>` is used, adminaccess indicates that the user is a domain administrator
-* `gam <UserTypeEntity> action ...` - The user named in `<UserTypeEntty>` is used, access in limited to drives for which they are an organizer
+* `gam <UserTypeEntity> action ...` - The user named in `<UserTypeEntty>` is used, access is limited to drives for which they are an organizer
 
 ## Display Shared Drive themes
 ```

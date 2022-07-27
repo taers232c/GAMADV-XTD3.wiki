@@ -32,6 +32,7 @@
 ## Query documentation
 * https://developers.google.com/drive/api/v3/search-files
 * https://developers.google.com/drive/api/v3/ref-search-terms
+* https://developers.google.com/drive/labels/guides/search-label
 
 ## Definitions
 See [Drive File Selection](Drive-File-Selection) for symbols not listed here, such as `<DriveFileEntity>`
@@ -301,13 +302,20 @@ specify `basicpermissions` and additional permission fields, e.g., `permissions.
         viewedbymedate|viewedbymetime
 ```
 ## Display file information
-Display file details in indented keyword: value format.
+Display file details in indented keyword: value format. The two forms are equivalent.
 ```
 gam <UserTypeEntity> show fileinfo <DriveFileEntity>
         [filepath|fullpath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
-        [showparentsidsaslist] [showshareddrivepermissions]
-        [showdrivename|showshareddrivename|showteamdrivename]
+        [showdrivename] [showlabels details|ids] [showshareddrivepermissions]
+        [showparentsidsaslist]
+        [stripcrsfromname]
+        [formatjson]
+gam <UserTypeEntity> info drivefile <DriveFileEntity>
+        [filepath|fullpath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
+        (orderby <DriveFileOrderByFieldName> [ascending|descending])*
+        [showdrivename] [showlabels details|ids] [showshareddrivepermissions]
+        [showparentsidsaslist]
         [stripcrsfromname]
         [formatjson]
 ```
@@ -333,6 +341,21 @@ The `showparentsidsaslist` option changes the output to this form:
   parentsIds: <DriveFileID> <DriveFileID> ...
 ```
 There is no `isRoot` information displayed.
+
+By default, no Drive Label information is displayed. Use the following options to display this information;
+an API call per file is required to get the information.
+* `showlabels details`
+```
+  labels:
+    id: <DriveLabelID>
+      revisionId: <Number>
+    id: <DriveLabelID>
+      revisionId: <Number>
+```
+* `showlabels ids`
+```
+  labelsIds: <DriveLabelID> <DriveLabelID> ...
+```
 
 The `stripcrsfromname` option strips nulls, carriage returns and linefeeds from drive file names.
 Use this option if you discover filenames containing these special characters; it is not common.
@@ -644,7 +667,8 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         [countsonly [summary none|only|plus] [summaryuser <String>] [showsource] [showsize]] [countsrowfilter]
         [filepath|fullpath [addpathstojson] [showdepth]] [buildtree]
         [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
-        [showdrivename] [showparentsidsaslist] [showpermissionslast] [showshareddrivepermissions]
+        [showdrivename] [showlabels details|ids] [showshareddrivepermissions]
+        [showparentsidsaslist] [showpermissionslast]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>]
         [stripcrsfromname]
         [formatjson [quotechar <Character>]]
@@ -773,6 +797,22 @@ separated by `delimiter <Character>`; the default value is `csv_output_field_del
 There is no `isRoot` information displayed. This option allows you to reference all of a files parents with
 `addparents <DriveFolderIDList>` or `removeparents <DriveFolderIDList>` wn updating a file.
 
+By default, no Drive Label information is displayed. Use the following options to display this information;
+an API call per file is required to get the information.
+* `showlabels details`
+The columns displayed are:
+```
+...labels,labels.0.id,labels.0.revisionId,labels.1.id,labels.1.revisionId,...
+```
+The `labels` column indicates the number of drive labels a file has and there are discrete entries for each label.
+
+* `showlabels ids`
+```
+...labels,labelsIds,...
+```
+The `labels` column indicates the number of drive labels a file has and the `labelssIds` column is a list of the drive label IDs
+separated by `delimiter <Character>`; the default value is `csv_output_field_delimiter` from `gam.cfg`.
+
 By default, all `permissions` fields are displayed sorted with the other fields, the `showpermissionslast` option
 causes GAM to display all `permissions` fields as the right-most columns in the CSV file. This option does not apply
 when `formatjson` is specified.
@@ -796,6 +836,9 @@ Use the `countsrowfilter` option to have GAM to apply `config csv_output_row_fil
 
 The `stripcrsfromname` option strips nulls, carriage returns and linefeeds from drive file names.
 This option is special purpose and will not generally be used.
+
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
+* `formatjson` - Display the fields in JSON format.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.

@@ -16,6 +16,7 @@
 - [Purge files](#purge-files)
 - [Copy/Move Files](Users-Drive-Copy-Move)
 - [Shortcuts](Users-Drive-Shortcuts)
+- [Drive Labels](Users-Drive-Labels)
 - [Download Google Documents as JSON](#download-google-documents-as-json)
 
 ## API documentation

@@ -22,8 +22,6 @@ gam update project
 gam user user@domain.com check serviceaccount
 ```
 
-The Keep API does not support note labels and colors.
-
 ## Definitions
 * [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
 ```

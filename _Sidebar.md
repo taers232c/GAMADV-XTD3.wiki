@@ -120,6 +120,7 @@ Service Account Access
 * [Users - Drive - Copy/Move](Users-Drive-Copy-Move)
 * [Users - Drive - Files-Display](Users-Drive-Files-Display)
 * [Users - Drive - Files-Manage](Users-Drive-Files-Manage)
+* [Users - Drive - Labels](Users-Drive-Labels)
 * [Users - Drive - Orphans](Users-Drive-Orphans)
 * [Users - Drive - Ownership](Users-Drive-Ownership)
 * [Users - Drive - Permissions](Users-Drive-Permissions)

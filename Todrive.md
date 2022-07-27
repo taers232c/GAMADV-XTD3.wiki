@@ -183,6 +183,7 @@ direct the uploaded file to a particular user and location and add a timestamp t
         (tdparent (id:<DriveFolderID>)|<DriveFolderName>)|
         (tdsheet (id:<Number>)|<String>)|
         (tdsheettimestamp [<Boolean>] [tdsheettimeformat <String>])
+        (tdsheettitle <String>)|
         ([tdsheetdaysoffset <Number>] [tdsheethoursoffset <Number])|
         (tdtimestamp [<Boolean>] [tdtimeformat <String>])|
         ([tddaysoffset <Number>] [tdhoursoffset <Number])|
@@ -243,6 +244,7 @@ If `tdfileid <DriveFileID>` is not specified, a new file is created.
 * `tdfileid <DriveFileID>` - An existing/writable file for the uploaded file.
 * `tdsheet (id:<Number>)|<String>` - An existing sheet with ID `<Number>` or name `<String>` will be updated. All other sheets are unaffected.
 * `tdupdatesheet` - In conjunction with `tdfileid <DriveFileID>` and `tdsheet id:<Number>`, an existing sheet in an existing/writeable file is updated.
+* `tdsheettitle` - In conjunction with `tdfileid <DriveFileID>` and `tdsheet id:<Number>` and `tdupdatesheet`, an existing sheet in an existing/writeable file is updated and renamed.
 * `tdupdatesheet` - In conjunction with `tdfileid <DriveFileID>` and `tdsheet <String>`, an existing sheet in an existing/writeable file is updated; it will be created if necessary.
 * `tdbackupsheet (id:<Number>)|<String>` - An existing sheet will be updated with the contents of `tdsheet (id:<Number>)|<String>)` before that sheet is updated.
 * `tdcopysheet (id:<Number>|<String>` - An existing sheet will be updated with the contents of `tdsheet (id:<Number>)|<String>)` after that sheet is updated.
