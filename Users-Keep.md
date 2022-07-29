@@ -66,17 +66,20 @@ gam <UserTypeEntity> create note [title <String>]
         ((text <String>)|
          (textfile <FileName> [charset <CharSet>])|
          (gdoc <UserGoogleDoc>)|
-         (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>]))
+         (([missingtextvalue <String>] (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>]))))
 	[copyacls [copyowneraswriter]]
         [compact|formatjson|nodetails]
 ```
 Use the `text`, `textfile` and `gdoc` options to specify the note text.
 
-Use the `json` option to specify the title and text.
-The `title <String>` option takes precedence over the json title.
-```
-json {"title": "Note Title", "body": {"text": {"text": "Note Text"}}
-```
+Use the `json` option to specify the title, text and list list options.
+
+Use the `missingtextvalue <String>` option to have GAM supply a value for JSON `list` and `text` items that are missing text fields.
+This option must appear before the `json` option. If not specified and a text field is missing, you'll get the following error:
+`Request contains an invalid argument.`
+
+The `title <String>` option takes precedence over the JSON title.
+
 If you specify options `json` and `copyacls`, the note is created and any ACLs
 from the json data are added to the note. If you also specify `copyowneraswriter`,
 the original note owner is added as a writer to the created note.
