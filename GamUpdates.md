@@ -7,6 +7,12 @@ Automatic update to the latest version on Linux/Mac OS/Google Cloud Shell/Raspbe
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.25.03
+
+Updated `gam print users` to properly display the `languages` attribute based on the output format:
+* `default` - `languages` column has the value `en+`
+* `formatjson` - `JSON` column contains `"languages": [{"languageCode": "en", "preference": "preferred"}]`
+
 ### 6.25.02
 
 Added option `missingtextvalue <String>` to `gam <UserTypeEntity> create note json ...` that causes GAM
