@@ -64,14 +64,16 @@ gam redirect stdout ./NewStudents.out redirect stderr ./NewStudents.err tbatch N
 ```
 ## CSV files
 ```
-gam csv <FileName>|-|(gsheet <UserGoogleSheet>) [charset <Charset>]
+gam csv <FileName>|-|(gsheet <UserGoogleSheet>) [charset <Charset>] [warnifnodata]
         [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
         (matchfield|skipfield <FieldName> <RegularExpression>)* [showcmds [<Boolean>]]
+        [maxrows <Integer>]
         gam <GAMArgumentList>
 
-gam loop <FileName>|-|(gsheet <UserGoogleSheet>) [charset <Charset>]
+gam loop <FileName>|-|(gsheet <UserGoogleSheet>) [charset <Charset>] [warnifnodata]
         [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>]
         (matchfield|skipfield <FieldName> <RegularExpression>)* [showcmds [<Boolean>]]
+        [maxrows <Integer>]
         gam <GAMArgumentList>
 ```
 * `gam csv` - Use parallel processing
@@ -84,6 +86,10 @@ gam loop <FileName>|-|(gsheet <UserGoogleSheet>) [charset <Charset>]
 * `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings.
 * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
 * `showcmds` - Write `timestamp,command number/number of commands,command` to stderr when each command starts; write `timestamp, command number/numberof commands,complete` to stderr when command completes
+* `maxrows <Integer>` - Limit the number of rows read from the CSV file/Google Sheet.
+  * `maxrows -1` - All rows are read, this is the default
+  * `maxrow 0` - No rows are read
+  * `maxrows N` - N rows are read
 
 You can make substitutions in `<GAMArgumentList>` with values from the CSV file.
 - Reference the field xxx with `~xxx` if the argument contains no other text
