@@ -88,7 +88,7 @@ gam loop <FileName>|-|(gsheet <UserGoogleSheet>) [charset <Charset>] [warnifnoda
 * `showcmds` - Write `timestamp,command number/number of commands,command` to stderr when each command starts; write `timestamp, command number/numberof commands,complete` to stderr when command completes
 * `maxrows <Integer>` - Limit the number of rows read from the CSV file/Google Sheet.
   * `maxrows -1` - All rows are read, this is the default
-  * `maxrow 0` - No rows are read
+  * `maxrows 0` - No rows are read
   * `maxrows N` - N rows are read
 
 You can make substitutions in `<GAMArgumentList>` with values from the CSV file.
