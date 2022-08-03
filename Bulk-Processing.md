@@ -86,10 +86,9 @@ gam loop <FileName>|-|(gsheet <UserGoogleSheet>) [charset <Charset>] [warnifnoda
 * `fields <FieldNameList>` - The column headings of a CSV file that does not contain column headings.
 * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
 * `showcmds` - Write `timestamp,command number/number of commands,command` to stderr when each command starts; write `timestamp, command number/numberof commands,complete` to stderr when command completes
-* `maxrows <Integer>` - Limit the number of rows read from the CSV file/Google Sheet.
-  * `maxrows -1` - All rows are read, this is the default
-  * `maxrows 0` - No rows are read
-  * `maxrows N` - N rows are read
+* `maxrows <Integer>` - Limit the number of filtered rows processed from the CSV file/Google Sheet.
+  * `maxrows 0` - All rows are processed, this is the default
+  * `maxrows N` - N filtered rows are processed
 
 You can make substitutions in `<GAMArgumentList>` with values from the CSV file.
 - Reference the field xxx with `~xxx` if the argument contains no other text
