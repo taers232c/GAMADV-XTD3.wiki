@@ -201,7 +201,7 @@ When `mergewithparent` is `true`:
 * `copymergewithparentfolderpermissions true` - The permissions of the source top folder are copied to the target folder.
 
 When `mergewithparent` is `false`, `duplicatefolders` is `merge` and the top folder is a duplicate:
-* `copymergdtopfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
+* `copymergedtopfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
 * `copymergedtopfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
 
 When `duplicatefolders` is `merge` and a sub folder is a duplicate:
@@ -442,7 +442,7 @@ When `mergewithparent` is `true`:
 * `copymergewithparentfolderpermissions true` - The permissions of the source top folder are copied to the target folder.
 
 When `mergewithparent` is `false`, `duplicatefolders` is `merge` and the top folder is a duplicate:
-* `copymergdtopfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
+* `copymergedtopfolderpermissions false` - The permissions of the source top folder are not not copied to the target folder.
 * `copymergedtopfolderpermissions true` - The permissions of the source top folder are copied to the target folder; this is the default action.
 
 When `duplicatefolders` is `merge` and a sub folder is a duplicate:
