@@ -131,7 +131,7 @@ gam <UserTypeEntity> create|add drivefileacl <DriveFileEntity>
 From the Google Drive API documentation.
 * `movetonewownersroot` - This parameter only takes effect if the item is not in a shared drive and the request is attempting to transfer the ownership of the item.
   * `false` - Parents are not changed. The file is an orphan for the new owner. This is the default.
-  * `true` - The item is moved to the new owner's My Drive root folder and all prior parents removed. The file is an orphan for the old owner.
+  * `true` - The item is moved to the new owner's My Drive root folder and all prior parents removed. The file is in `Shared with me` for the old owner.
 
 The option `expiration <Time>` is only valid for `role commenter|reader|viewer`.
 
