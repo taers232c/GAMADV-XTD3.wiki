@@ -34,9 +34,9 @@ Path: /Users/Admin/bin/gamadv-xtd3
 Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, customer_id: my_customer, domain.com
 Your system time differs from admin.googleapis.com by less than 1 second
 OpenSSL 1.1.1p  21 Jun 2022
-cryptography 37.0.2
+cryptography 37.0.4
 filelock 3.7.1
-google-api-python-client 2.51.0
+google-api-python-client 2.55.0
 google-auth 2.8.0
 google-auth-httplib2 0.1.0
 google-auth-oauthlib 0.5.2
