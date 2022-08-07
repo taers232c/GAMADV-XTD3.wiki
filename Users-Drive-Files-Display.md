@@ -657,7 +657,7 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         [choose <DriveFileNameEntity>|<DriveFileEntityShortcut>]
         [corpora <CorporaAttribute>]
         [select <DriveFileEntity> [selectsubquery <QueryDriveFile>]
-            [norecursion|(depth <Number>)] [showparent]]
+            [(norecursion [<Boolean>])|(depth <Number>)] [showparent]]
         [anyowner|(showownedby any|me|others)]
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
         [filenamematchpattern <RegularExpression>]
@@ -747,7 +747,7 @@ These options can be used instead of the query options to select a specific fold
 * `selectsubquery <QueryDriveFile>` - Only the files in the selected folder that match the query are shown.
 
 The `norecursion` and `depth <Number>` arguments control which files or folders within a selected folder are listed.
-* `norecursion` - no files and folders in the selected folder and below are listed
+* `norecursion` or `norecursion true` - no files and folders in the selected folder and below are listed
 * `depth -1` - all files and folders in the selected folder and below are listed; this is the default.
 * `depth 0` - the files or folders within the selected folder are listed, no descendants are listed.
 * `depth N` - the files and folders within the selected folder and those files and folders N levels below the selected folder are listed.

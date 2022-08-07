@@ -42,7 +42,7 @@ and ownership is to be transferred to the owner of the containing folder.
 Use [Users - Drive - Transfer](Users-Drive-Transfer) for more complex ownership transfers.
 ```
 gam <UserTypeEntity> transfer ownership <DriveFileEntity> <UserItem>
-        [<DriveFileParentAttribute>] [includetrashed]
+        [<DriveFileParentAttribute>] [includetrashed] [norecursion [<Boolean>]]
         (orderby <DriveOrderByFieldName> [ascending|descending])*
         [preview] [filepath] [buildtree] [todrive <ToDriveAttribute>*]
 ```
@@ -51,6 +51,9 @@ By default, there is no change of parents for the transferred files/folders, the
 
 By default, files in the trash are not transferred.
 * `includetrashed` - Ownership of files in the trash will be transferred.
+
+By default, ownership transfer of a folder includes all of its sub files and folders.
+* `norecursion` or `norecursion true` - No sub files and folders of the selected folder have their ownership transferred.
 
 Specify order of file processing.
 * `(orderby <DriveOrderByFieldName> [ascending|descending])*`
