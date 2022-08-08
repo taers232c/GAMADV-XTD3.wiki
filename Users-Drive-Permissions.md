@@ -133,6 +133,13 @@ From the Google Drive API documentation.
   * `false` - Parents are not changed. The file is an orphan for the new owner. This is the default.
   * `true` - The item is moved to the new owner's My Drive root folder and all prior parents removed. The file is in `Shared with me` for the old owner.
 
+To transfer ownership of a file/folder and place it in a specific folder on the new owner's My Drive, do:
+```
+gam <UserTypeEntity> transfer ownership <DriveFileEntity> <UserItem> 
+        [<DriveFileParentAttribute>] norecursion
+```
+See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Drive-Ownership#transfer-ownership-of-files-that-a-source-user-owns-to-a-target-user
+
 The option `expiration <Time>` is only valid for `role commenter|reader|viewer`.
 
 By default, the file ID is displayed in the output; to see the file name, use the `showtitles`
