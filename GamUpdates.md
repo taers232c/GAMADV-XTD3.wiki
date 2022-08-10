@@ -10,6 +10,10 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.25.11
+
+Updated error handling for `gam create|delete admin`.
+
 ### 6.25.10
 
 Added option `norecursion [<Boolean>]` to `gam <UserTypeEntity> transfer ownership` to allow
