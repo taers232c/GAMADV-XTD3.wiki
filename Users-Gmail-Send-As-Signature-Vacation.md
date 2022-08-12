@@ -54,6 +54,11 @@ gam <UserTypeEntity> delete sendas <EmailAddressEntity>
 With `create|add`, the `<String>` following `<EmailAddress>` is the display name
 of the sendas address.
 
+There are three ways to specify the signature:
+* `signature|sig|htmlsig <String>` - Use `<String>` as the signature
+* `file|htmlfile <FileName> [charset <CharSet>]` - Read the signature from `<FileName>`
+* `gdoc|ghtml <UserGoogleDoc>` - Read the signature from `<UserGoogleDoc>`
+
 The `default` option sets `<EmailAddress>` as the default sendas address for the user.
 
 You can allow users to send mail through an external SMTP server when configuring a sendas address hosted outside your email domains. You must enable
