@@ -67,12 +67,12 @@ gam user user@domain.com check serviceaccount
 <PeopleContactGroupEntity> ::=
         <PeopleContactGroupList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <PeopleUserContactSelection> ::=
-        [query <QueryContact>]
-        [selectcontactgroup <PeopleContactGroupItem>]
+        [(selectcontactgroup <PeopleContactGroupItem>)|
+            [query <QueryContact>]]
         [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
 <PeoplePrintShowUserContactSelection> ::=
-        [query <QueryContact>]
-        [(selectcontactgroup <PeopleContactGroupItem>)|selectothercontacts]
+        [(selectcontactgroup <PeopleContactGroupItem>)|
+            ([query <QueryContact>] [selectmaincontacts|selectothercontacts])]
         [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
 
 <PeopleContactAttribute> ::=
@@ -200,31 +200,36 @@ For multiple names you must enter: `gam info contactgroup "'Sales Contacts','Tec
 
 ## Select User Contacts
 You specify contacts by ID or by selection qualifiers.
-### For commands other than `print|show`
+### Selections for commands other than `print|show`
 ```
 <PeopleUserContactSelection> ::=
-        [query <QueryContact>]
-        [selectcontactgroup <PeopleContactGroupItem>]
+        [(selectcontactgroup <PeopleContactGroupItem>)|
+            (query <QueryContact>)]
         [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
 ```
-Selection qualifiers may be combined.
-* `query <QueryContact>` - Fulltext query on contacts data fields. See: https://developers.google.com/contacts/v3/reference#contacts-query-parameters-reference
+Selections processed by People API
 * `selectcontactgroup <PeopleContactGroupItem>` - Specify a specific contact group
+* `query <QueryContact>` - Fulltext query on contacts data fields. See: https://developers.google.com/contacts/v3/reference#contacts-query-parameters-reference
+
+Selections processed by GAM 
 * `emailmatchpattern <RegularExpression>` - Select contacts that have an email address matching `<RegularExpression>`
 * `emailmatchpattern <RegularExpression> emailmatchtype work|home|other|<String>` - Select contacts that have an email address matching `<RegularExpression>` and a specific type
 * `emailmatchpattern ".*" emailmatchtype work|home|other|<String>` - Select contacts that have any email address with a specific type
 
 ### For `print|show` commands
 ```
-<PeopleUserContactSelection> ::=
-        [query <QueryContact>]
-        [(selectcontactgroup <PeopleContactGroupItem>)|selectothercontacts]]
+<PeoplePrintShowUserContactSelection> ::=
+        [(selectcontactgroup <PeopleContactGroupItem>)|
+            ([query <QueryContact>] [selectmaincontacts|selectothercontacts])]
         [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
 ```
-Selection qualifiers may be combined.
-* `query <QueryContact>` - Fulltext query on contacts data fields. See: https://developers.google.com/contacts/v3/reference#contacts-query-parameters-reference
+Selections processed by People API
 * `selectcontactgroup <PeopleContactGroupItem>` - Specify a specific contact group
-* `selectothercontacts` - Specify the "Other Contacts" group
+* `query <QueryContact>` - Fulltext query on contacts data fields. See: https://developers.google.com/contacts/v3/reference#contacts-query-parameters-reference
+* `selectmaincontacts` - Specify "Contacts"
+* `selectothercontacts` - Specify "Other Contacts"
+
+Selections processed by GAM 
 * `emailmatchpattern <RegularExpression>` - Select contacts that have an email address matching `<RegularExpression>`
 * `emailmatchpattern <RegularExpression> emailmatchtype work|home|other|<String>` - Select contacts that have an email address matching `<RegularExpression>` and a specific type
 * `emailmatchpattern ".*" emailmatchtype work|home|other|<String>` - Select contacts that have any email address with a specific type
@@ -342,7 +347,7 @@ By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam <UserTypeEntity> show contacts
-        <PeopleUserContactSelection>
+        <PeoplePrintShowUserContactSelection>
         [orderby firstname|lastname|(lastmodified ascending)|(lastnodified descending)
         [countsonly|allfields|(fields <PeopleFieldNameList>)] [showgroups] [showmetadata]
         [formatjson]
@@ -360,7 +365,7 @@ By default, Gam displays the information as an indented list of keys and values.
 ### Display as a CSV file.
 ```
 gam <UserTypeEntity> print contacts [todrive <ToDriveAttribute>*]
-        <PeopleUserContactSelection>
+        <PeoplePrintShowUserContactSelection>
         [orderby firstname|lastname|(lastmodified ascending)|(lastnodified descending)
         [countsonly|allfields|(fields <PeopleFieldNameList>)] [showgroups] [showmetadata]
         [formatjson [quotechar <Character>]]
