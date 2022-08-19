@@ -655,7 +655,7 @@ Expanding a member of type CUSTOMER may produce a large volume of data as it wil
 ## Display group membership in hierarchical format
 ```
 gam show group-members
-        [([domain <DomainName>] ([membe|showownedbyr <EmailItem>]|[query <QueryGroup>]))|
+        [([domain <DomainName>] ([member|showownedby <EmailItem>]|[query <QueryGroup>]))|
          (group|group_ns|group_susp <GroupItem>)|
          (select <GroupEntity>)]
         [emailmatchpattern [not] <RegularExpression>] [namematchpattern [not] <RegularExpression>]
