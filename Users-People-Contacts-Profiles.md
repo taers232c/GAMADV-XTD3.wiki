@@ -482,7 +482,7 @@ User: user@domain.com, Delete maximum of 1 Other Contact
 ```
 Delete a selection of Other Contacts.
 ```
-gam user user@domain.com delete othercontacts emailmatchpattern "test.*" contactgroup Test
+gam user user@domain.com delete othercontacts emailmatchpattern "test.*"
 Getting all Other Contacts for user@domain.com
 Got 15 Other Contacts...
 User: user@domain.com, Delete maximum of 15 Other Contacts
