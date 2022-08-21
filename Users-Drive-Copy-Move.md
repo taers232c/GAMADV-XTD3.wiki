@@ -64,6 +64,9 @@ gam <UserTypeEntity> copy drivefile <DriveFileEntity>
         [summary [<Boolean>]] [showpermissionmessages [<Boolean>]]
         [<DriveFileParentAttribute>]
         [mergewithparent [<Boolean>]] [recursive [depth <Number>]]
+        [copysubfiles [<Boolean>]] [filenamematchpattern <RegularExpression>]
+        [copysubfolders [<Boolean>]] [foldernamematchpattern <RegularExpression>]
+        [copysubshortcuts [<Boolean>]] [shortcutnamematchpattern <RegularExpression>]
         <DriveFileCopyAttribute>*
         [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
         [duplicatefolders merge|duplicatename|uniquename|skip]
@@ -102,16 +105,31 @@ This is the default mode.
 ### Copy the top folder and its sub files/folders
 Use the `recursive` option to enable this mode.
 The `depth <Number>` argument controls which files or folders within the top folder are copied.
-* `depth -1` - all files and folders in the topfolder and below are copied; this is the default.
+* `depth -1` - all files and folders in the top folder and below are copied; this is the default.
 * `depth 0` - the files or folders in the top folder are copied, no descendants of folders are copied.
-* `depth N` - the files and folders within the topfolder and those files and folders N levels below the top folder are copied.
+* `depth N` - the files and folders within the top folder and those files and folders N levels below the top folder are copied.
 
 ### Copy the sub files/folders within the top folder, but not the top folder itself
 Use the `recursive` and `mergewithparent` options to enable this mode.
 The `depth <Number>` argument controls which files or folders within the top folder are copied.
-* `depth -1` - all files and folders in the topfolder and below are copied; this is the default.
+* `depth -1` - all files and folders in the top folder and below are copied; this is the default.
 * `depth 0` - the files or folders in the top folder are copied, no descendants of folders are copied.
 * `depth N` - the files and folders within the top folder and those files and folders N levels below the top folder are copied.
+
+### By default, when recursively copying a top folder, all sub files, folders and shortcuts are copied, subject to the `depth` option.
+You can specify whether sub files, folders and shortcuts are copied. If sub folders are not copied, their contents are not copied.
+* `copysubfiles false` - Sub files are not copied
+* `copysubfiles [true]` - Sub files are copied; this is the default
+* `copysubfolders false` - Sub folders are not copied
+* `copysubfolders [true]` - Sub folders are copied; this is the default
+* `copysubshortcuts false` - Sub shortcuts are not copied
+* `copysubshortcuts [true]` - Sub shortcuts are copied; this is the default
+
+### By default, when copying sub files, folders and shortcuts, all are copied. You can specify `<RegularExpression>` patterns
+that limit the items copied.
+* `filenamematchpattern <RegularExpression>` - Only files whose name matches `<RegularExpression>` are copied
+* `foldernamematchpattern <RegularExpression>` - Only folders whose name matches `<RegularExpression>` are copied
+* `shortcutnamematchpattern <RegularExpression>` - Only shortcuts whose name matches `<RegularExpression>` are copied
 
 ### Specify a new name for the file/folder
 * `newfilename <DriveFileName>` - The copied file/folder will be named `<DriveFileName>`

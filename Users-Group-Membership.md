@@ -34,7 +34,8 @@
 Add each user in `<UserTypeEntity>` to all of the groups specified by `([<GroupRole>] <GroupEntity>)+`.
 If `<GroupRole>` is not specified, `member` is assumed.
 ```
-gam <UserTypeEntity> add group|groups ([<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)+
+gam <UserTypeEntity> add group|groups
+        ([<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)+
 ```
 
 ### Basic Example
@@ -102,11 +103,15 @@ testuser3@domain.com,testgroup2@domain.com,OWNER,ACTIVE,NONE
 ```
 
 ## Delete users from groups
-Delete each user in `<UserTypeEntity>` from all of the groups specified by `<GroupEntity>`.
-If `<GroupEntity>` is not specified, the user will be deleted from all groups of which it is a member.
 ```
-gam <UserTypeEntity> delete|del group|groups [<GroupEntity>]
+gam <UserTypeEntity> delete group|groups
+        [(domain <DomainName>)|(customerid <CustomerID>)|<GroupEntity>]
 ```
+By default, users will be deleted from all groups of which they are a member, these options allow selection of subsets of groups:
+* `domain <DomainName>` - Delete from all groups in the domain `<DomainName>` of which they are a member
+* `customerid <CustomerID>` - For resellers, delete from all groups in a resold workspace of which they are a member
+* `<GroupEntity>` - Delete from a specific list of groups
+
 ### Basic Examples
 Delete a user from all groups to which it belongs.
 ```
@@ -200,8 +205,15 @@ User: 123406166545652215678, Delete from 2 Groups
 ## Update users group roles and delivery settings
 For each user in `<UserTypeEntity>` update their current group role and delivery settings.
 ```
-gam <UserTypeEntity> update groups ([<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)+
+gam <UserTypeEntity> update group|groups
+        [(domain <DomainName>)|(customerid <CustomerID>)]) [<GroupRole>] [[delivery] <DeliverySetting>]
+        ([<GroupRole>] [[delivery] <DeliverySetting>] [<GroupEntity>])*
 ```
+By default, update user roles and delivery settings for all groups of which they are a member, these options allow selection of subsets of groups:
+* `domain <DomainName>` - Update user role and delivery settings for all groups in the domain `<DomainName>` of which they are a member
+* `customerid <CustomerID>` - For resellers, update user role and delivery settings for all groups in a resold workspace of which they are a member
+* `<GroupEntity>` - Update user role and delivery settings for a specific list of groups; you can specify different roles and delivery settings for different group lists
+
 ### Example
 ```
 # Current state
@@ -249,8 +261,14 @@ testuser3@domain.com,testgroup2@domain.com,OWNER,ACTIVE,DIGEST
 For each user in `<UserTypeEntity>` get their current group membership and do adds and deletes as necessary to match `([<GroupRole>] <GroupEntity>)+`.
 If `<GroupRole>` is not specified, `member` is assumed.
 ```
-gam <UserTypeEntity> sync group|groups ([<GroupRole>] <GroupEntity>)+
+gam <UserTypeEntity> sync group|groups
+        [(domain <DomainName>)|(customerid <CustomerID>)]
+        [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
 ```
+By default, users will be synchronized with all groups of which they are a member, these options allow selection of subsets of groups:
+* `domain <DomainName>` - Synchronize with all groups in the domain `<DomainName>` of which they are a member
+* `customerid <CustomerID>` - For resellers, synchronize with all groups in a resold workspace of which they are a member
+
 ### Basic Example
 ```
 # Current state
@@ -364,45 +382,53 @@ It takes one API call to get the list of groups to which a user belongs and one 
 ### Display group details as an indented list
 There is one row per group to which a user belongs showing role, status and delivery information.
 ```
-gam <UserTypeEntity> show groups [roles <GroupRoleList>] [domain <DomainName>]
+gam <UserTypeEntity> show groups
+        [(domain <DomainName>)|(customerid <CustomerID>)]
+        [roles <GroupRoleList>]
 ```
 
 ### Display group details in CSV format
 There is one row per user/group combination displaying role, status and delivery information.
 ```
-gam <UserTypeEntity> print groups [roles <GroupRoleList>] [domain <DomainName>]
-        [todrive <ToDriveAttributes>*]
+gam <UserTypeEntity> print groups [todrive <ToDriveAttribute>*]
+        [(domain <DomainName>)|(customerid <CustomerID>)]
+        [roles <GroupRoleList>]
 ```
 By default, all groups to which a member belongs are displayed, these options allow selection of subsets of groups:
+* `domain <DomainName>` - Limit display to groups in the domain `<DomainName>` of which they are a member
+* `customerid <CustomerID>` - For resellers, display all groups in a resold workspace of which they are a member
 * `roles <GroupRoleList>` - Limit display to those groups for which the user has a specific role
-* `domain <DomainName>` - Limit display to groups in the domain `<DomainName>`
 
 ### Display group counts as an indented list
 There is one row per user displaying the number of groups, by role, to which a user belongs.
 ```
-gam <UserTypeEntity> show groups [roles <GroupRoleList>] [domain <DomainName>]
-        countsonly
+gam <UserTypeEntity> show groups
+        [(domain <DomainName>)|(customerid <CustomerID>)]
+        [roles <GroupRoleList>] countsonly
 ```
 
 ### Display group counts in CSV format
 There is one row per user displaying the number of groups, by role, to which a user belongs.
 ```
-gam <UserTypeEntity> print groups [roles <GroupRoleList>] [domain <DomainName>]
-        countsonly [todrive <ToDriveAttributes>*]
+gam <UserTypeEntity> print groups [todrive <ToDriveAttribute>*]
+        [(domain <DomainName>)|(customerid <CustomerID>)]
+        [roles <GroupRoleList>] countsonly
 ```
 By default, all groups to which a member belongs are displayed, these options allow selection of subsets of groups:
+* `domain <DomainName>` - Limit display to groups in the domain `<DomainName>` of which they are a member
+* `customerid <CustomerID>` - For resellers, display all groups in a resold workspace of which they are a member
 * `roles <GroupRoleList>` - Limit display to those groups for which the user has a specific role
-* `domain <DomainName>` - Limit display to groups in the domain `<DomainName>`
 
 ### Display group addresses in CSV format
 There is one row per user showing the number and list of groups to which a user directly belongs.
 ```
-gam <UserTypeEntity> print groupslist [domain <DomainName>] [todrive <ToDriveAttribute>*]
+gam <UserTypeEntity> print groupslist [todrive <ToDriveAttribute>*]
+        [(domain <DomainName>)|(customerid <CustomerID>)]
         [delimiter <Character>] [quotechar <Character>]
-
 ```
 By default, all groups to which a member belongs are displayed, these options allow selection of subsets of groups:
-* `domain <DomainName>` - Limit display to groups in the domain `<DomainName>`
+* `domain <DomainName>` - Limit display to groups in the domain `<DomainName>` of which they are a member
+* `customerid <CustomerID>` - For resellers, display all groups in a resold workspace of which they are a member
 
 By default, the entries in lists of groups are separated by the `csv_output_field_delimiter' from `gam.cfg`.
 * `delimiter <Character>` - Separate list items with `<Character>`
