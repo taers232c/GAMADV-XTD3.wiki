@@ -176,7 +176,7 @@ the following steps show how to do this.
 Create a test group.
 ```
 $ gam create group testexternal description "Test External Email Addresses"
-Group: testexternal@rdschool.org, Created
+Group: testexternal@domain.com, Created
 ```
 
 Add the external address to that group.
