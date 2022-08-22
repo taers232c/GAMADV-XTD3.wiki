@@ -35,9 +35,9 @@ Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, customer_id: my_c
 Your system time differs from admin.googleapis.com by less than 1 second
 OpenSSL 1.1.1p  21 Jun 2022
 cryptography 37.0.4
-filelock 3.7.1
-google-api-python-client 2.55.0
-google-auth 2.8.0
+filelock 3.8.0
+google-api-python-client 2.57.0
+google-auth 2.11.0
 google-auth-httplib2 0.1.0
 google-auth-oauthlib 0.5.2
 httplib2 0.20.4
