@@ -29,7 +29,7 @@
   - [Users that match a query](#users-that-match-a-query)
   - [Users that match any query in a list of queries](#users-that-match-any-query-in-a-list-of-queries)
   - [Users in a flat file/Google Doc](#users-in-a-flat-filegoogle-doc)
-  - [Selected users in a CSV file/Google Sheet](#selected-users-in-a-csv-filegoogle-sheet)
+  - [Selected users in a CSV file/Google Sheet/Google Doc](#selected-users-in-a-csv-filegoogle-sheetgoogle-doc`)
   - [Users from groups/OUs/courses in a flat file/Google Doc](#users-from-groupsouscourses-in-a-flat-filegoogle-doc)
   - [Users from groups/OUs/courses in a CSV file/Google Sheet](#users-from-groupsouscourses-in-a-csv-filegoogle-sheet)
   - [Users directly in or from groups/OUs/courses in a CSV file/Google Sheet](#users-directly-in-or-from-groupsouscourses-in-a-csv-filegoogle-sheet)
