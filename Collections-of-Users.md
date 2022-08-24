@@ -113,7 +113,7 @@ gdoc <UserGoogleDoc> and gsheet <UserGoogleSheet>
                 (<FileName>|(gdoc <UserGoogleDoc>)
                         [charset <Charset>] [delimiter <Character>]))|
         (csvfile
-                ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)
+                ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)|(gdoc:<FieldName>)+ <UserGoogleDoc>)
                         [charset <Charset>] [warnifnodata] [columndelimiter <Character>] [quotechar <Character>])
                 [endcsv|(fields <FieldNameList>)]
                 (matchfield|skipfield <FieldName> <RegularExpression>)*
@@ -125,7 +125,7 @@ gdoc <UserGoogleDoc> and gsheet <UserGoogleSheet>
         (csvdatafile users|groups|groups_ns|groups_susp|groups_inde|ous|ous_ns|ous_susp|
                 ous_and_children|ous_and_children_ns|ous_and_children_susp|
                 courseparticipants|students|teachers
-                ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)
+                ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)|(gdoc:<FieldName>)+ <UserGoogleDoc>)
                         [charset <Charset>] [warnifnodata] [columndelimiter <Character>] [quotechar <Character>])
                 [endcsv|(fields <FieldNameList>)]
                 (matchfield|skipfield <FieldName> <RegularExpression>)*
@@ -133,7 +133,7 @@ gdoc <UserGoogleDoc> and gsheet <UserGoogleSheet>
         (csvkmd users|groups|groups_ns|groups_susp|groups_inde|ous|ous_ns|ous_susp|
                 ous_and_children|ous_and_children_ns|ous_and_children_susp|
                 courseparticipants|students|teachers
-                (<FileName>|(gsheet <UserGoogleSheet>)
+                (<FileName>|(gsheet <UserGoogleSheet>)|(gdoc <UserGoogleDoc>)
                         [charset <Charset>] [warnifnodata] [columndelimiter <Character>] [quotechar <Character>])
                 [endcsv|(fields <FieldNameList>)]
                 (keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>]
@@ -316,15 +316,16 @@ For quoting rules, see: [List Items](List-Items)
 
 ## Users in a flat file/Google Doc
 * `file <FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>]`
-    * `<FileName>` - A flat file containing a single Userper row
-    * `gdoc <UserGoogleDoc>` - A Google Doc containing a single Userper row
+    * `<FileName>` - A flat file containing a single User per row
+    * `gdoc <UserGoogleDoc>` - A Google Doc containing a single User per row
     * `delimiter <Character>` - There are multiple Users per row separated by `<Character>`; if not specified, there is single user per row
 
-## Selected users in a CSV file/Google Sheet
-* `csvfile ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [endcsv|(fields <FieldNameList>)]
+## Selected users in a CSV file/Google Sheet/Google Doc
+* `csvfile ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)|(gdoc:<FieldName>)+ <UserGoogleDoc>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [endcsv|(fields <FieldNameList>)]
         (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain Users
     * `gsheet(:<FieldName>)+ <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain Users
+    * `gdoc(:<FieldName>)+ <UserGoogleDoc>` - A Google Doc and the one or more columns that contain Users
     * `warnifnodata` - Issue message 'No CSV file data found' and exit with return code 60 if there is no data selected from the file
     * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
     * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
@@ -347,11 +348,12 @@ For quoting rules, see: [List Items](List-Items)
 * `csvdatafile users|groups|groups_ns|groups_susp|groups_inde|ous|ous_ns|ous_susp|
         ous_and_children|ous_and_children_ns|ous_and_children_susp|
         courseparticipants|students|teachers
-        ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [endcsv|(fields <FieldNameList>)]
+        ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)|(gdoc:<FieldName>)+ <UserGoogleDoc>) [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [endcsv|(fields <FieldNameList>)]
         (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
     * `users|groups|groups_ns|groups_susp|groups_inde|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers` - The type of item in the file
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain Users
     * `gsheet(:<FieldName>)+ <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain Users
+    * `gdoc(:<FieldName>)+ <UserGoogleDoc>` - A Google Doc and the one or more columns that contain Users
     * `warnifnodata` - Issue message 'No CSV file data found' and exit with return code 60 if there is no data selected from the file
     * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
     * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
@@ -362,7 +364,7 @@ For quoting rules, see: [List Items](List-Items)
 
 ## Users directly in or from groups/OUs/courses in a CSV file/Google Sheet
 * `csvkmd users|groups|groups_ns_|groups_susp|groups_inde|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers
-        (<FileName>|(gsheet <UserGoogleSheet>) [charset <Charset>]
+        (<FileName>|(gsheet <UserGoogleSheet>)|(gdoc <UserGoogleDoc>) [charset <Charset>]
         [columndelimiter <Character>] [quotechar <Character>]) [endcsv|(fields <FieldNameList>)]
         (keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>])+
         (matchfield|skipfield <FieldName> <RegularExpression>)*
@@ -370,6 +372,7 @@ For quoting rules, see: [List Items](List-Items)
     * `users|groups|groups_ns_|groups_susp|groups_inde|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers` - The type of item in the file
     * `<FileName>` - A CSV file containing rows with columns of the type of item specified
     * `gsheet <UserGoogleSheet>` - A Google Sheet containing rows with columns of the type of item specified
+    * `gdoc <UserGoogleDoc>` - A Google Doc containing rows with columns of the type of item specified
     * `warnifnodata` - Issue message 'No CSV file data found' and exit with return code 60 if there is no data selected from the file
     * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
     * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used

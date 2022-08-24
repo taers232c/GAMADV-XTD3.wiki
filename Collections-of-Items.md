@@ -39,7 +39,7 @@ A flat file containing a single Item per row.
 A CSV file with one or more columns per row that contain Items.
 ```
 <CSVFileSelector> ::=
-        csvfile ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)
+        csvfile ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)|(gdoc:<FieldName>)+ <UserGoogleDoc>)
                         [charset <Charset>] [warnifnodata] [columndelimiter <Character>] [quotechar <Character>])
                 [endcsv|(fields <FieldNameList>)]
                 (matchfield|skipfield <FieldName> <RegularExpression>)*
@@ -47,6 +47,7 @@ A CSV file with one or more columns per row that contain Items.
 ```
 * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain Items
 * `gsheet(:<FieldName>)+ <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain Items
+* `gdoc(:<FieldName>)+ <UserGoogleDoc>` - A Google Doc and the one or more columns that contain Items
 * `warnifnodata` - Issue message 'No CSV file data found' and exit with return code 60 if there is no data selected from the file
 * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
 * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
@@ -59,7 +60,7 @@ A CSV file with one or more columns per row that contain Items.
 A CSV file with a key column that contains an Item and optional subkey and data columns that contain data related to the key Item.
 ```
 <CSVkmdSelector> ::=
-        csvkmd (<FileName>|(gsheet <UserGoogleSheet>)
+        csvkmd (<FileName>|(gsheet <UserGoogleSheet>)|(gdoc <UserGoogleDoc>)
                         [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>])
                 [endcsv|(fields <FieldNameList>)]
                 (keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>]
@@ -71,6 +72,7 @@ A CSV file with a key column that contains an Item and optional subkey and data 
 ```
 * `<FileName>` - A CSV file containing rows with columns of items
 * `gsheet <UserGoogleSheet>` - A Google Sheet containing rows with columns of items
+* `gdoc <UserGoogleDoc>` - A Google Doc containing rows with columns of items
 * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
 * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
 * `endcsv` - Use this option to signal the end of the csvfile parameters in the case that the next argument on the command line is `fields` but is specifying the output field list for the command not column headings
