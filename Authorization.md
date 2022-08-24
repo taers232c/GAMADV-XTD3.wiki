@@ -54,7 +54,12 @@ Verify the following steps:
 * See https://support.google.com/a/answer/9197205?hl=en
 * Access the admin console and go to Apps -> Additional Google Services 
 * Look for the service "Google Cloud Platform"
-* Verify that it is on for the OU containing for the super admin you'll be using
+* Expand "Service status"
+* Select the OU in the left that contains the super admin you'll be using
+* Make sure that "Service status" is ON
+* Collapse "Service status"
+* Expand "Cloud Resource Manager API settings"
+* Make sure that "Allow users to create projects" is checked
 
 Verify that all scopes are available:
 * Access the admin console and go to Apps -> Additional Google Services 
