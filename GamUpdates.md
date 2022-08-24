@@ -10,6 +10,12 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.25.17
+
+Added options `[formatjson [quotechar <Character>]]` to `gam print group-members|cigroup-members`.
+
+Following Jay's lead, improved command `gam checkconnection`.
+
 ### 6.25.16
 
 Added the following option to `gam <UserTypeEntity> copy drivefile ... recursive` to allow more control
