@@ -24,11 +24,11 @@
   - [ChromeOS devices that match any query in a list of queries](#chromeos-devices-that-match-any-query-in-a-list-of-queries)
   - [ChromeOS deviceIds in a flat file/Google Doc](#chromeos-deviceids-in-a-flat-filegoogle-doc)
   - [ChromeOS serial numbers in a flat file/Google Doc](#chromeos-serial-numbers-in-a-flat-filegoogle-doc)
-  - [Selected ChromeOS deviceIds in a CSV file/Google Sheet](#selected-chromeos-deviceids-in-a-csv-filegoogle-sheet)
-  - [Selected ChromeOS serial numbers in a CSV file/Google Sheet](#selected-chromeos-serial-numbers-in-a-csv-filegoogle-sheet)
+  - [Selected ChromeOS deviceIds in a CSV file/Google Sheet/Google Doc](#selected-chromeos-deviceids-in-a-csv-filegoogle-sheetgoogle-doc)
+  - [Selected ChromeOS serial numbers in a CSV file/Google Sheet/Google Doc](#selected-chromeos-serial-numbers-in-a-csv-filegoogle-sheetgoogle-doc)
   - [ChromeOS devices from OUs in a flat file/Google Doc](#chromeos-devices-from-ous-in-a-flat-filegoogle-doc)
-  - [ChromeOS deviceIds from OUs in a CSV file/Google Sheet](#chromeos-deviceids-from-ous-in-a-csv-filegoogle-sheet)
-  - [ChromeOS devices directly in or from OUs in a CSV file/Google Sheet](#chromeos-devices-directly-in-or-from-ous-in-a-csv-filegoogle-sheet)
+  - [ChromeOS deviceIds from OUs in a CSV file/Google Sheet/Google Doc](#chromeos-deviceids-from-ous-in-a-csv-filegoogle-sheetgoogle-doc)
+  - [ChromeOS devices directly in or from OUs in a CSV file/Google Sheet/Google Doc](#chromeos-devices-directly-in-or-from-ous-in-a-csv-filegoogle-sheetgoogle-doc)
   - [ChromeOS deviceIds from data fields identified in a `csvkmd` argument](#chromeos-deviceids-from-data-fields-identified-in-a-csvkmd-argument)
 - [Examples using CSV files](#examples-using-csv-files)
 - [Examples using multiple queries or Org Units](#examples-using-multiple-queries-or-org-units)
@@ -191,7 +191,7 @@ Use these options to select Chrome OS devices for GAM commands.
     * `gdoc <UserGoogleDoc>` - A Google Doc containing a single ChromeOS serial number per row
     * `delimiter <Character>` - There are multiple serial numbers per row separated by `<Character>`; if not specified, there is single serial number per row
 
-## Selected ChromeOS deviceIds in a CSV file/Google Sheet
+## Selected ChromeOS deviceIds in a CSV file/Google Sheet/Google Doc
 * `croscsvfile (<FileName>(:<FieldName>)+ [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [endcsv|(fields <FieldNameList>)] (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain ChromeOS deviceIds
     * `gsheet(:<FieldName>)+ <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain ChromeOS deviceIds
@@ -204,7 +204,7 @@ Use these options to select Chrome OS devices for GAM commands.
     * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
     * `delimiter <Character>` - There are multiple deviceIds per column separated by `<Character>`; if not specified, there is single deviceId per column
 
-## Selected ChromeOS serial numbers in a CSV file/Google Sheet
+## Selected ChromeOS serial numbers in a CSV file/Google Sheet/Google Doc
 * `croscsvfile_sn (<FileName>(:<FieldName>)+ [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [endcsv|(fields <FieldNameList>)] (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain ChromeOS deviceIds
     * `gsheet(:<FieldName>)+ <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain ChromeOS deviceIds
@@ -224,7 +224,7 @@ Use these options to select Chrome OS devices for GAM commands.
     * `gdoc <UserGoogleDoc>` - A Google Doc containing a single item per row
     * `delimiter <Character>` - There are multiple items per row separated by `<Character>`; if not specified, there is single item per row
 
-## ChromeOS deviceIds from OUs in a CSV file/Google Sheet
+## ChromeOS deviceIds from OUs in a CSV file/Google Sheet/Google Doc
 * `csvdatafile cros|cros_ous|cros_ous_and_children (<FileName>(:<FieldName>)+ [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>]) [endcsv|(fields <FieldNameList>)] (matchfield|skipfield <FieldName> <RegularExpression>)* [delimiter <Character>]`
     * `cros|cros_ous|cros_ous_and_children` - The type of item in the file
     * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain ChromeOS deviceIds
@@ -238,7 +238,7 @@ Use these options to select Chrome OS devices for GAM commands.
     * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
     * `delimiter <Character>` - There are multiple deviceIds per column separated by `<Character>`; if not specified, there is single deviceId per column
 
-## ChromeOS devices directly in or from OUs in a CSV file/Google Sheet
+## ChromeOS devices directly in or from OUs in a CSV file/Google Sheet/Google Doc
 * `csvkmd cros|cros_ous|cros_ous_and_children
         (<FileName>|(gsheet <UserGoogleSheet>)|(gdoc <UserGoogleDoc>) [charset <Charset>]
         [columndelimiter <Character>] [quotechar <Character>]) [endcsv|(fields <FieldNameList>)]
