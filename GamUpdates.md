@@ -10,6 +10,10 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.25.19
+
+Updated code to reflect Google change in how Cloud Identity User Invitations API is authenticated.
+
 ### 6.25.18
 
 Updated processing of CSV files to allow a Google Doc to be downloaded as plain text and processed as a CSV file.
