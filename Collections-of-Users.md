@@ -344,7 +344,7 @@ For quoting rules, see: [List Items](List-Items)
     * `gdoc <UserGoogleDoc>` - A Google Doc containing rows of the type of item specified
     * `delimiter <Character>` - There are multiple items per row separated by `<Character>`; if not specified, there is single item per row
 
-## Users from groups/OUs/courses in a CSV file/Google Sheet
+## Users from groups/OUs/courses in a CSV file/Google Sheet/Google Doc
 * `csvdatafile users|groups|groups_ns|groups_susp|groups_inde|ous|ous_ns|ous_susp|
         ous_and_children|ous_and_children_ns|ous_and_children_susp|
         courseparticipants|students|teachers
@@ -362,7 +362,7 @@ For quoting rules, see: [List Items](List-Items)
     * `(matchfield|skipfield <FieldName> <RegularExpression>)*` - The criteria to select rows from the CSV file; can be used multiple times; if not specified, all rows are selected
     * `delimiter <Character>` - There are multiple Users per column separated by `<Character>`; if not specified, there is single user per column
 
-## Users directly in or from groups/OUs/courses in a CSV file/Google Sheet
+## Users directly in or from groups/OUs/courses in a CSV file/Google Sheet/Google Doc
 * `csvkmd users|groups|groups_ns_|groups_susp|groups_inde|ous|ous_ns|ous_susp|ous_and_children|ous_and_children_ns|ous_and_children_susp|courseparticipants|students|teachers
         (<FileName>|(gsheet <UserGoogleSheet>)|(gdoc <UserGoogleDoc>) [charset <Charset>]
         [columndelimiter <Character>] [quotechar <Character>]) [endcsv|(fields <FieldNameList>)]
