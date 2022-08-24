@@ -10,6 +10,13 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.25.20
+
+Updated `gam <UserTypeEntity> print|show shareddrives` to handle spurious Google Drive API error.
+```
+ERROR: 404: fileNotFound - Does not exist
+```
+
 ### 6.25.19
 
 Updated code to reflect Google change in how Cloud Identity User Invitations API is authenticated.
