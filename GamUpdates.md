@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.25.21
+
+Fixed bug in `gam <UserTypeEntity> check drivefileshortcut` that caused a trap when checking
+a shortcut on a Shared Drive.
+
 ### 6.25.20
 
 Updated `gam <UserTypeEntity> print|show shareddrives` to handle spurious Google Drive API error.
