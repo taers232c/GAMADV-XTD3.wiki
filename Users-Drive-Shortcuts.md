@@ -101,7 +101,7 @@ match the MIME type specified in the shortcut. You can check the validity of sho
 gam <UserTypeEntity> check drivefileshortcut <DriveFileEntity>
         [csv [todrive <ToDriveAttribute>*]]
 ```
-By default, the user, shortcut name(ID) and file name(ID) and validity  are displayed on stdout.
+By default, the user, shortcut name(ID) and file name(ID) and validity are displayed on stdout.
 
 Alternatively, you can direct the output to a CSV file:
 * `csv [todrive <ToDriveAttribute>*]` - Write user and shortcut/target file details to a CSV file.
@@ -124,6 +124,8 @@ Alternatively, you can direct the output to a CSV file:
 
 ## Delete broken shortcuts
 You can delete shortcuts that point to files that have been deleted.
+
+`my_shortcuts` is a synonym for `query ('me' in owners and mimeType = 'application/vnd.google-apps.shortcut')`
 ```
 gam redirect csv ./Shortcuts.csv user user@domain.com check drivefileshortcut my_shortcuts csv
 gam csv Shortcuts.csv matchfield code 3 gam user "~owner" delete drivefile "~id"
@@ -131,6 +133,8 @@ gam csv Shortcuts.csv matchfield code 3 gam user "~owner" delete drivefile "~id"
 
 ## Delete stale shortcuts
 You can delete/create shortcuts that point to files whose MIME type has changed; short cuts can't be updated.
+
+`my_shortcuts` is a synonym for `query ('me' in owners and mimeType = 'application/vnd.google-apps.shortcut')`
 ```
 gam redirect csv ./Shortcuts.csv user user@domain.com check drivefileshortcut my_shortcuts csv
 gam csv Shortcuts.csv matchfield code 4 gam user "~owner" delete drivefile "~id"
