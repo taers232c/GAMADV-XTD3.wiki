@@ -57,7 +57,7 @@ Group membership commands involve specifying collections of users;
 for `<UserTypeEntity>`, see: [Collections of Users](Collections-of-Users)
 
 ### Select users based on suspension state
-When adding, deleting or synchronizing group members, to select only suspended or non-suspended users, use the following`<UserTypwEntity>`:
+When adding, deleting or synchronizing group members, to select only suspended or non-suspended users, use the following`<UserTypeEntity>`:
 ```
         (all users_ns|users_susp)|
         (domains_ns|domains_susp <DomainNameList>)|
@@ -73,7 +73,7 @@ When adding, deleting or synchronizing group members, to select only suspended o
 ```
 
 When adding, deleting or synchronizing group members, the `notsuspended|suspended` option can be used to select
-users in a particular suspension state. This option can be used with the following `<UserTypwEntity>`:
+users in a particular suspension state. This option can be used with the following `<UserTypeEntity>`:
 ```
         (all users)|
         (domains <DomainNameList>)|
@@ -90,7 +90,7 @@ users in a particular suspension state. This option can be used with the followi
 
 ### Select users based on archived state
 When adding, deleting or synchronizing group members, the `notarchived|archived` option can be used to select
-users in a particular archived state. This option can be used with the following `<UserTypwEntity>`:
+users in a particular archived state. This option can be used with the following `<UserTypeEntity>`:
 ```
         (all users|users_ns|users_susp|users_ns_susp)|
         (domains|domains_ns|domains_susp <DomainNameList>)|
@@ -106,7 +106,7 @@ users in a particular archived state. This option can be used with the following
         (query <QueryUser>)|
         (queries <QueryUserList>)
 ```
-Prior to bersion `6.20.05`, the `notarchived|archived` option could only be used with the following `<UserTypwEntity>`:
+Prior to bersion `6.20.05`, the `notarchived|archived` option could only be used with the following `<UserTypeEntity>`:
 ```
         (group|group_ns|group_susp <GroupItem>)|
         (groups|groups_ns|groups_susp <GroupList>)|
