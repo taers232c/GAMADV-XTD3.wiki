@@ -140,3 +140,9 @@ gam redirect csv ./Shortcuts.csv user user@domain.com check drivefileshortcut my
 gam csv Shortcuts.csv matchfield code 4 gam user "~owner" delete drivefile "~id"
 gam csv Shortcuts.csv matchfield code 4 gam user "~owner" create drivefileshortcut "~targetId" parentid "~parentId" shortcutname "~name"
 ```
+
+## Check shortcut validity on Shared Drives
+```
+gam redirect csv ./TDShortcuts.csv user organizer@domain.com print filelist select teamdriveid <SharedDriveID> showmimetype gshortcut fields id
+gam redirect csv ./Shortcuts.csv user organizer@domain.com check drivefileshortcut csvfile TDShortcuts.csv:id csv
+```
