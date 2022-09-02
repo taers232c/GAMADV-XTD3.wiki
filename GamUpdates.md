@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.26.02
+
+Added option 'includederivedmembership' to `gam <UserTypeEntity> check groups` to allow 
+checking if a user is a member of a group or one of its sub-groups.
+
 ### 6.26.01
 
 Added option `nodetails` to gam <UserTypeEntity> print|show groups` that simply lists
