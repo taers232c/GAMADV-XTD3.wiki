@@ -10,6 +10,24 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.26.01
+
+Added option `nodetails` to gam <UserTypeEntity> print|show groups` that simply lists
+the user's groups without making the addtional API call per group to get role, status and delivery settings.
+
+Added command that allows checking if a user is a member of specific groups.
+
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Group-Membership#check-users-group-membership
+
+### 6.26.00
+
+Build MacOS universal version.
+
+* Upgraded to OpenSSL 3.0.5 where possible.
+
+Updated code in `gam create course <CourseAttribute>* copyfrom <CourseID>` to avoid a trap
+caused by Google returning unexpected data in the `DueTime` field for course work.
+
 ### 6.25.21
 
 Fixed bug in `gam <UserTypeEntity> check drivefileshortcut` that caused a trap when checking

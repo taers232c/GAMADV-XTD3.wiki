@@ -6,7 +6,10 @@
 - [Delete external user from groups](#delete-external-user-from-groups)
 - [Update users group roles and delivery settings](#update-users-group-roles-and-delivery-settings)
 - [Synchronize users group membership](#synchronize-users-group-membership)
+- [Check users group membership](#check-users-group-membership)
 - [Display users group membership](#display-users-group-membership)
+  - [Display group names as an indented list](#display-group-names-as-an-indented-list)
+  - [Display group names in CSV format](#display-group-names-in-csv-format)
   - [Display group details as an indented list](#display-group-details-as-an-indented-list)
   - [Display group details in CSV format](#display-group-details-in-csv-format)
   - [Display group counts as an indented list](#display-group-counts-as-an-indented-list)
@@ -376,11 +379,43 @@ testuser3@domain.com,testgroup1@domain.com,MEMBER,ACTIVE,ALL_MAIL
 testuser3@domain.com,testgroup2@domain.com,OWNER,ACTIVE,NONE
 
 ```
+## Check users group membership
+For each user in `<UserTypeEntity>` check if they are members of the groups in `<GroupEntity>` with a role
+in `role <GroupsRoleList>`; if not specified, any role is acceptable.
+```
+gam <UserTypeEntity> check group|groups
+        [roles <GroupRoleList>] <GroupEntity>
+```
+A return code of 0 indicates that a user is a member of all of the groups with an acceptable role;
+a return code of 29 indicates that the user is not a member of all of the groups.	 
+
 ## Display users group membership
-It takes one API call to get the list of groups to which a user belongs and one API call per group to get the user's role and delivery settings.
+It takes one API call to get the list of groups to which a user belongs.
+
+### Display group names as an indented list
+There is one row per group to which a user belongs.
+```
+gam <UserTypeEntity> show groups
+        [(domain <DomainName>)|(customerid <CustomerID>)]
+        [roles <GroupRoleList>] nodetails
+```
+
+### Display group names in CSV format
+There is one row per user/group combination.
+```
+gam <UserTypeEntity> print groups [todrive <ToDriveAttribute>*]
+        [(domain <DomainName>)|(customerid <CustomerID>)]
+        [roles <GroupRoleList>] nodetails
+```
+By default, all groups to which a member belongs are displayed, these options allow selection of subsets of groups:
+* `domain <DomainName>` - Limit display to groups in the domain `<DomainName>` of which they are a member
+* `customerid <CustomerID>` - For resellers, display all groups in a resold workspace of which they are a member
+* `roles <GroupRoleList>` - Limit display to those groups for which the user has a specific role
 
 ### Display group details as an indented list
 There is one row per group to which a user belongs showing role, status and delivery information.
+
+There is one API call per user/group to get the user's role and delivery settings.
 ```
 gam <UserTypeEntity> show groups
         [(domain <DomainName>)|(customerid <CustomerID>)]
@@ -389,6 +424,8 @@ gam <UserTypeEntity> show groups
 
 ### Display group details in CSV format
 There is one row per user/group combination displaying role, status and delivery information.
+
+There is one API call per user/group to get the user's role and delivery settings.
 ```
 gam <UserTypeEntity> print groups [todrive <ToDriveAttribute>*]
         [(domain <DomainName>)|(customerid <CustomerID>)]
@@ -401,6 +438,8 @@ By default, all groups to which a member belongs are displayed, these options al
 
 ### Display group counts as an indented list
 There is one row per user displaying the number of groups, by role, to which a user belongs.
+
+There is one API call per user/group to get the user's role.
 ```
 gam <UserTypeEntity> show groups
         [(domain <DomainName>)|(customerid <CustomerID>)]
@@ -409,6 +448,8 @@ gam <UserTypeEntity> show groups
 
 ### Display group counts in CSV format
 There is one row per user displaying the number of groups, by role, to which a user belongs.
+
+There is one API call per user/group to get the user's role.
 ```
 gam <UserTypeEntity> print groups [todrive <ToDriveAttribute>*]
         [(domain <DomainName>)|(customerid <CustomerID>)]
