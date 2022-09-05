@@ -106,20 +106,23 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
         deletiontime|
         email|emails|otheremail|otheremails|
         externalids|externalid|
-        familyname|firstname|fullname|givenname|lastname|name|
+        familyname|lastname|
+        fullname|
         gender|
+        givenname|firstname|
         id|
         ims|im|
         includeinglobaladdresslist|gal|
         ipwhitelisted|
         isdelegatedadmin|admin|isadmin|
-        ismailboxsetup|
         isenforcedin2sv|is2svenforced|
         isenrolledin2sv|is2svenrolled|
+        ismailboxsetup|
         keyword|keywords|
         language|languages|
         lastlogintime|
         locations|location|
+        name|
         noneditablealiases|aliases|nicknames|
         notes|note|
         organizations|organization|
@@ -833,7 +836,7 @@ gam print users [todrive <ToDriveAttribute>*]
          [limittoou <OrgUnitPath>|<OrgUnitID>] [deleted_only|only_deleted])
         [orderby <UserOrderByFieldName> [ascending|descending]]
         [groups|groupsincolumns] [license|licenses|licence|licences]
-	[schemas|custom|customschemas all|<SchemaNameList>]
+        [schemas|custom|customschemas all|<SchemaNameList>]
         [emailpart|emailparts|username]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
         [delimiter <Character>] [sortheaders [<Boolean>]] [scalarsfirst [<Boolean>]]
@@ -855,7 +858,7 @@ gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
         [groups|groupsincolumns]
         [license|licenses|licence|licences|licensebyuser|licensesbyuser|licencebyuser|licencesbyuser]
         [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)]
-	[schemas|custom|customschemas all|<SchemaNameList>]
+        [schemas|custom|customschemas all|<SchemaNameList>]
         [emailpart|emailparts|username][schemas|custom all|<SchemaNameList>]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
         [delimiter <Character>] [sortheaders [<Boolean>]] [scalarsfirst [<Boolean>]]
@@ -866,7 +869,7 @@ gam <UserTypeEntity> print users [todrive <ToDriveAttribute>*]
         [groups|groupsincolumns]
         [license|licenses|licence|licences|licensebyuser|licensesbyuser|licencebyuser|licencesbyuser]
         [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)]
-	[schemas|custom|customschemas all|<SchemaNameList>]
+        [schemas|custom|customschemas all|<SchemaNameList>]
         [emailpart|emailparts|username]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
         [delimiter <Character>] [sortheaders [<Boolean>]] [scalarsfirst [<Boolean>]]
