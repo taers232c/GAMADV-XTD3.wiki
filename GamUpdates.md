@@ -10,6 +10,10 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.26.04
+
+Updated `gam print courses ... aliasesincolumns` to properly align `Aliases` columns.
+
 ### 6.26.03
 
 Updated the following commands to display a usage error (`ERROR: Invalid file selection with adminaccess|asadmin`)
