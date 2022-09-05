@@ -451,6 +451,13 @@ The option `createshortcutsfornonmovablefiles [<Boolean>]` controls what happens
 are created and an error message is given explaining why the file can't be moved.
 * `createshortcutsfornonmovablefiles true` - A shortcut is created that points to the non-movable file.
 
+
+### Identify files owned by users outside of your domain
+Replace `domain.com` with your domain.
+```
+gam config auto_batch_min 1 csv_output_row_filter "owners.0.emailAddress:notregex:@domain.com$" csv_output_header_drop_filter "^owners$,^paths$" redirect csv ./ExternallyOwnedFiles.csv multiprocess redirect stdout - multiprocess redirect stderr stdout all users print filelist select mydrive_with_orphans showownedby others fields id,name,owners.emailaddress filepath
+```
+
 ### Multiple parents
 No existing parents are copied for source top/sub files/folders.
 
