@@ -778,7 +778,7 @@ gam <UserTypeEntity> info users
         [userview] <UserFieldName>* [fields <UserFieldNameList>]
         [formatjson]
 ```
-Unlike all other GAM commands, a `<UserTypeEntity>` value of `all users` is actually `all users_ns_susp` not `all users_ns`.
+For `info users`, unlike all other GAM commands, a `<UserTypeEntity>` value of `all users` is actually `all users_ns_susp` not `all users_ns`.
 This is backwards compatibilty issue.
 
 Starting in version `5.23.01`, the variable `quick_info_user` was added to `gam.cfg` to control how much information requiring additional API calls is displayed.
