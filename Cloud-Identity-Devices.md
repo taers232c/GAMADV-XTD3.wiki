@@ -56,6 +56,7 @@
         devicetype|
         enableddeveloperoptions|
         enabledusbdebugging|
+        endpointverificationspecificattributes|
         encryptionstate|
         imei|
         kernelversion|
@@ -77,7 +78,7 @@
 
 <DeviceAction> ::=
         cancelwipe|
-	wipe
+        wipe
 
 <DeviceUserFieldName> ::=
         compromisedstate|
@@ -99,7 +100,7 @@
         approve|
         block|
         cancelwipe|
-	wipe
+        wipe
 
 ```
 ## Create a company device
