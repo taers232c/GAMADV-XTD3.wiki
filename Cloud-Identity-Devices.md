@@ -22,6 +22,7 @@
 * https://cloud.google.com/identity/docs/reference/rest/v1/devices
 * https://cloud.google.com/identity/docs/reference/rest/v1/devices.deviceUsers
 * https://cloud.google.com/identity/docs/reference/rest/v1/devices.deviceUsers.clientStates
+* https://cloud.google.com/endpoint-verification/docs/overview
 
 ## Query documentation
 * https://developers.google.com/admin-sdk/directory/v1/search-operators
