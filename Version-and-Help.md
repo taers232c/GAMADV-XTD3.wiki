@@ -3,9 +3,9 @@
 Print the current version of Gam with details
 ```
 gam version
-GAMADV-XTD3 6.26.07 - https://github.com/taers232c/GAMADV-XTD3
+GAMADV-XTD3 6.26.08 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
-Python 3.10.6 64-bit final
+Python 3.10.7 64-bit final
 MacOS High Sierra 10.13.6 x86_64
 Path: /Users/Admin/bin/gamadv-xtd3
 Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, customer_id: my_customer, domain.com
@@ -14,9 +14,9 @@ Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, customer_id: my_c
 Print the current version of Gam with details and time offset information
 ```
 gam version timeoffset
-GAMADV-XTD3 6.26.07 - https://github.com/taers232c/GAMADV-XTD3
+GAMADV-XTD3 6.26.08 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
-Python 3.10.6 64-bit final
+Python 3.10.7 64-bit final
 MacOS High Sierra 10.13.6 x86_64
 Path: /Users/Admin/bin/gamadv-xtd3
 Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, customer_id: my_customer, domain.com
@@ -26,9 +26,9 @@ Your system time differs from www.googleapis.com by less than 1 second
 Print the current version of Gam with details and SSL information
 ```
 gam version extended
-GAMADV-XTD3 6.26.07 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAMADV-XTD3 6.26.08 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
-Python 3.10.6 64-bit final
+Python 3.10.7 64-bit final
 MacOS High Sierra 10.13.6 x86_64
 Path: /Users/Admin/bin/gamadv-xtd3
 Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, customer_id: my_customer, domain.com
@@ -36,7 +36,7 @@ Your system time differs from admin.googleapis.com by less than 1 second
 OpenSSL 1.1.1p  21 Jun 2022
 cryptography 37.0.4
 filelock 3.8.0
-google-api-python-client 2.57.0
+google-api-python-client 2.60.0
 google-auth 2.11.0
 google-auth-httplib2 0.1.0
 google-auth-oauthlib 0.5.2
@@ -55,14 +55,14 @@ gam version checkrc
 GAM 5.35.08 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.8.1 64-bit final
-google-api-python-client 1.7.11
+google-api-python-client 2.60.0
 httplib2 0.16.0
 oauth2client 4.1.3
 MacOS High Sierra 10.13.6 x86_64
 Path: /Users/Admin/bin/gamadv-xtd3
 Version Check:
   Current: 5.35.08
-   Latest: 6.26.07
+   Latest: 6.26.08
 echo $?
 1
 ```
@@ -70,7 +70,7 @@ echo $?
 Print the current version number without details
 ```
 gam version simple
-6.26.07
+6.26.08
 ```
 In Linux/MacOS you can do:
 ```
@@ -80,9 +80,9 @@ echo $VER
 Print the current version of Gam and address of this Wiki
 ```
 gam help
-GAM 6.26.07 - https://github.com/taers232c/GAMADV-XTD3
+GAM 6.26.08 - https://github.com/taers232c/GAMADV-XTD3
 Ross Scroggs <ross.scroggs@gmail.com>
-Python 3.10.6 64-bit final
+Python 3.10.7 64-bit final
 MacOS High Sierra 10.13.6 x86_64
 Path: /Users/Admin/bin/gamadv-xtd3
 Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, customer_id: my_customer, domain.com
