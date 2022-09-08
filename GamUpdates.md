@@ -10,7 +10,12 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
-### 6.25.06
+### 6.26.07
+
+Fixed bug in `gam <UserTypeEntity> update photo "https://drive.google.com/thumbnail?sz=w300&id=xxxxxxxxxxxxxxxxx"`
+that generated a `Update Failed: Not Found: xxxxxxxxxxxxxxxxx` error.
+
+### 6.26.06
 
 Added `endpointverificationspecificattributes` to `<DeviceFieldName>` used by `gam info device`
 and `gam print devices`.
