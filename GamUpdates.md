@@ -10,6 +10,13 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.26.09
+
+With many thanks to Jay:
+
+* Added more OpenSSL 3.0.5 support
+* Added support for Linux Ubuntu 22.04 Jammy Jellyfish x86_64
+
 ### 6.26.08
 
 * Upgraded to Python 3.10.7
