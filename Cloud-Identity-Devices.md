@@ -197,10 +197,7 @@ gam print devices [todrive <ToDriveAttribute>*]
         [nodeviceusers]
         [formatjson [quotechar <Character>]]
 ```
-Select the view of devices to display:
-* `all` - Company and personal devices; this is the default
-* `company|nopersonaldevices` - Company devices
-* `personal|nocompanydevices` - Personal devices
+By default, all devices are displayed; use the query options to limit the display.
 
 To AND query terms, put all of your terms in one query:
 ```
@@ -210,6 +207,14 @@ To OR query terms, put the terms im multiple queries:
 ```
 gam print devices queries "'model:iPhone 6','model:samsung'"
 ```
+Select the view of devices to display:
+* `all` - Company and personal devices; this is the default
+* `company|nopersonaldevices` - Company devices
+* `personal|nocompanydevices` - Personal devices
+
+By default, Gam makes additional API calls to display the device users for the devices;
+use `nodeviceuser` to suppress making the additional calls.
+
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
 
@@ -260,11 +265,16 @@ gam info deviceuser <DeviceUserEntity>
 ## Print device users
 ```
 gam print deviceusers [todrive <ToDriveAttribute>*]
+        [select <DeviceID>]
         [(query <QueryDevice>)|(queries <QueryDeviceList>) (querytime.* <Time>)*]
         <DeviceUserFieldName>* [fields <DeviceUserFieldNameList>]
         [orderby <DeviceOrderByFieldName> [ascending|descending]]
         [formatjson [quotechar <Character>]]
 ```
+By default, Gam displays device users for all devices;
+* `select <DeviceID>` - Display users for a specific device
+* `(query <QueryDevice>)|(queries <QueryDeviceList>)` - Display users that match queries.
+
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
 

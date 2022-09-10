@@ -10,6 +10,13 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.26.10
+
+Fixed bug in `gam print deviceusers` where command would never terminate. This would also occur
+in `gam print devices` when `nodeviceusers` was not specified.
+
+Added option `select <DeviceID>` to `gam print deviceusers` that displays device users for a specific device.
+
 ### 6.26.09
 
 With many thanks to Jay:
