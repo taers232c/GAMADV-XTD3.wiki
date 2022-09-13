@@ -47,7 +47,7 @@ When substituting, Gam uses the sub function which looks for a match anywhere in
 * `updateprimaryemail "^(.).*_(.+)@(.+)$" <\1\2@\3>` - replace "first_last@domain.com" with "flast@domain.com"
 
 ## Search function
-CSV input and output row filtering and event matching  use the search function which looks for a match anywhere in a string,
+CSV input and output row filtering use the search function which looks for a match anywhere in a string,
 
 * "^Foo Bar$"` - match the entire string "Foo Bar"
 * "^Foo Bar"` - match a string that starts with "Foo Bar"
@@ -61,7 +61,9 @@ CSV input and output row filtering and event matching  use the search function w
         [(any|all):]regexcs:<RegularExpression>|
         [(any|all):]notregex:<RegularExpression>|
         [(any|all):]notregexcs:<RegularExpression>
-
+```
+Calendar event matchfields use the search function which looks for a match anywhere in a string,
+```
 <EventMatchProperty> ::=
         (matchfield attendees <EmailAddressEntity>)|
         (matchfield attendeespattern <RegularExpression>)|
@@ -78,11 +80,9 @@ CSV input and output row filtering and event matching  use the search function w
         (matchfield visibility <RegularExpression>)
 <EventSelectEntity> ::=
         (<EventSelectProperty>+ <EventMatchProperty>*)
-<EventEntity> ::=
-        <EventIDEntity> | <EventSelectEntity>
-gam calendar|calendars <CalendarEntity> show events <EventSelectEntity>
-gam calendar|calendars <CalendarEntity> print events <EventSelectEntity>
-gam <UserTypeEntity> show events <UserCalendarEntity> <EventSelectEntity>
-gam <UserTypeEntity> print events <UserCalendarEntity> <EventSelectEntity>
-gam <UserTypeEntity> update user <UserAttribute>* updateprimaryemail <RegularExpression> <EmailReplacement>]
+```
+Updating user primary email addresses uses the search function which looks for a match anywhere in a string,
+
+```
+gam <UserTypeEntity> update user <UserAttribute>* updateprimaryemail <RegularExpression> <EmailReplacement>
 ```
