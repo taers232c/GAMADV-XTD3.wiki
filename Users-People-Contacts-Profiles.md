@@ -1,6 +1,7 @@
 # Users - People - Contacts & Profiles
 - [Notes](#notes)
 - [API documentation](#api-documentation)
+- [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Special quoting for contact groups](#special-quoting-for-contact-groups)
@@ -449,21 +450,21 @@ gam <UserTypeEntity> update othercontacts
 ### Examples
 Update a single Other Contact and move to My Contacts and contact group "Test".
 ```
-gam user user@domain.com copy othercontacts otherContacts/c5977555358312178721 contactgroup Test
+gam user user@domain.com update othercontacts otherContacts/c5977555358312178721 contactgroup Test
 User: user@domain.com, Copy maximum of 1 Other Contact
   User: user@domain.com, Other Contact: otherContacts/c5977555358312178721, Updated/Moved to: My Contacts,Test
 ```
 Update a selection of Other Contacts and move to My Contacts and contact group "Test".
 ```
-gam user user@domain.com copy othercontacts emailmatchpattern "test.*" contactgroup Test
+gam user user@domain.com update othercontacts emailmatchpattern "test.*" contactgroup Test
 Getting all Other Contacts for user@domain.com
 Got 15 Other Contacts...
 User: user@domain.com, Copy maximum of 15 Other Contacts
-  User: user@domain.com, Other Contact: otherContacts/c2813750813749807666, Updates/Moved to: My Contacts,Test
-  User: user@domain.com, Other Contact: otherContacts/c7887232007947329156, Updates/Moved to: My Contacts,Test
-  User: user@domain.com, Other Contact: otherContacts/c523029179688316095, Updates/Moved to: My Contacts,Test
-  User: user@domain.com, Other Contact: otherContacts/c4889739431064427541, Updates/Moved to: My Contacts,Test
-  User: user@domain.com, Other Contact: otherContacts/c6318452176100245073, Updates/Moved to: My Contacts,Test
+  User: user@domain.com, Other Contact: otherContacts/c2813750813749807666, Updated/Moved to: My Contacts,Test
+  User: user@domain.com, Other Contact: otherContacts/c7887232007947329156, Updated/Moved to: My Contacts,Test
+  User: user@domain.com, Other Contact: otherContacts/c523029179688316095, Updated/Moved to: My Contacts,Test
+  User: user@domain.com, Other Contact: otherContacts/c4889739431064427541, Updated/Moved to: My Contacts,Test
+  User: user@domain.com, Other Contact: otherContacts/c6318452176100245073, Updated/Moved to: My Contacts,Test
 ```
 
 ## Delete User Other Contacts
