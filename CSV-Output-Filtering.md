@@ -48,6 +48,9 @@ on all platforms.
         [(any|all):]date<Operator><Date>|
         [(any|all):]daterange=<Date>/<Date>|
         [(any|all):]daterange!=<Date>/<Date>|
+        [(any|all):]length<Operator><Number>|
+        [(any|all):]lengthrange=<Number>/<Number>|
+        [(any|all):]lengthrange!=<Number>/<Number>|
         [(any|all):]time<Operator><Time>|
         [(any|all):]timerange=<Time>/<Time>|
         [(any|all):]timerange!=<Time>/<Time>|
@@ -200,6 +203,11 @@ These are the row value filter types:
   * The field value must be `>=` the left `<Date>` and `<=` the right `<Date>`
 * `daterange!=<Date>/<Date>` - Used on fields with dates or times; only the date portion of a time field is compared; a blank field will not match
   * The field value must be `<` the left `<Date>` or `>` the right `<Date>`
+* `length<Operator><Number>` - Used on fields with strings; non string fields will not match
+* `lengthrange=<Number>/<Number>` - Used on fields with strings; non string fields will not match
+  * The field length must be `>=` the left `<Number>` and `<=` the right `<Number>`
+* `lengthrange!=<Number>/<Number>` - Used on fields with strings; non string fields will not match
+  * The field length must be `<` the left `<Number>` or `>` the right `<Number>`
 * `time<Operator><Time>` - Used on fields with times; a blank field will not match
 * `timerange=<Time>/<Time>` - Used on fields with times; a blank field will not match
   * The field value must be `>=` the left `<Time>` and `<=` the right `<Time>`
