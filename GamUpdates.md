@@ -10,6 +10,12 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.26.17
+
+Fixed bug in `gam <UserTypeEntity> print filelist ... showparent` where parent folder was not shown in all cases.
+
+Following Jay's lead, updated `gam info customer|domain` to provide better information when executed by a non super admin.
+
 ### 6.26.16
 
 Updated `gam <UserTypeEntity> collect orphans` to include orphaned folders that were previously
