@@ -861,11 +861,11 @@ gam user testuser print filelist fullquery "starred = true and modifiedTime >= '
 ```
 List the file with the most recent modification date:
 ```
-gam user testuser print filelist orderby modifiedtime descending maxfile 1
+gam user testuser print filelist orderby modifiedtime descending maxfiles 1
 ```
 List the file with the oldest modification date:
 ```
-gam user testuser print filelist orderby modifiedtime ascending maxfile 1
+gam user testuser print filelist orderby modifiedtime ascending maxfiles 1
 ```
 List all files/folders without a parent, owned by anyone, do not show their descendants:
 ```
