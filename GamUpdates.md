@@ -10,6 +10,10 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.27.01
+
+Updated `<ResourceAttribute>` to allow `features ""` for resources.
+
 ### 6.27.00
 
 Updated code to use Python yield functionality when downloading long lists of items from Google APIs.
