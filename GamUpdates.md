@@ -10,6 +10,17 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.27.02
+
+Added options `labelinfo` and `<DriveLabelInfoSubfieldName>` to `<DriveFieldName>` and
+option `includelabels <DriveLabelIDList>` to `gam <UserTypeEntity> show fileinfo` and
+`gam <UserTypeEntity> print filelist` to allow easier access to display drive file labels.
+This options do not require an extra API call like the `showlabels details|ids` option does.
+```
+gam user user@domain,com show fileinfo 1kM4T2K4l0CCdR8lmp0pdXcytghAzXZ2fe5ThQpDwxyz fields id,name,mimetype,labelinfo includelabels "mRoha85IbwCRl490E00xGLvBsSbkwIiuZ6PRNNEbbFcb"
+gam user user@domain.com print filelist query "'labels/mRoha85IbwCRl490E00xGLvBsSbkwIiuZ6PRNNEbbFcb' in labels" fields id,name,mimetype,labelinfo.fields includelabels "mRoha85IbwCRl490E00xGLvBsSbkwIiuZ6PRNNEbbFcb"
+```
+
 ### 6.27.01
 
 Updated `<ResourceAttribute>` to allow `features ""` for resources.

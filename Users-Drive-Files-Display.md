@@ -104,6 +104,11 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         cantrashchildren|
         canuntrash
 
+<DriveLabelInfoSubfieldName> ::=
+        labels.id|              # modifiedByMe
+        labels.revisionid|      # copyRequiresWriterPermission
+        labels.fields           # viewedByMe
+
 <DriveLabelsSubfieldName> ::=
         labels.modified|        # modifiedByMe
         labels.restricted|      # copyRequiresWriterPermission
@@ -187,6 +192,8 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         capabilities|
         <DriveCapabilitiesSubfieldName>|
         contenthints|
+        contentrestrictions|
+        <DriveContentRestrictionsSubfieldName>|
         copyable|
         copyrequireswriterpermission|
         createddate|createdtime|
@@ -207,6 +214,8 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         id|
         imagemediametadata|
         isappauthorized|
+        labelinfo|
+        <DriveLabelInfoSubfieldName>|
         labels|
         <DriveLabelsSubfieldName>|
         lastmodifyinguser|
@@ -307,14 +316,16 @@ Display file details in indented keyword: value format. The two forms are equiva
 gam <UserTypeEntity> show fileinfo <DriveFileEntity>
         [filepath|fullpath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
-        [showdrivename] [showlabels details|ids] [showshareddrivepermissions]
+        [showdrivename] [showshareddrivepermissions]
+        [(showlabels details|ids)|(includelabels <DriveLabelIDList>)]
         [showparentsidsaslist]
         [stripcrsfromname]
         [formatjson]
 gam <UserTypeEntity> info drivefile <DriveFileEntity>
         [filepath|fullpath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
-        [showdrivename] [showlabels details|ids] [showshareddrivepermissions]
+        [showdrivename] [showshareddrivepermissions]
+        [(showlabels details|ids)|(includelabels <DriveLabelIDList>)]
         [showparentsidsaslist]
         [stripcrsfromname]
         [formatjson]
@@ -667,7 +678,8 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         [countsonly [summary none|only|plus] [summaryuser <String>] [showsource] [showsize]] [countsrowfilter]
         [filepath|fullpath [addpathstojson] [showdepth]] [buildtree]
         [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
-        [showdrivename] [showlabels details|ids] [showshareddrivepermissions]
+        [showdrivename] [showshareddrivepermissions]
+        [(showlabels details|ids)|(includelabels <DriveLabelIDList>)]
         [showparentsidsaslist] [showpermissionslast]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>]
         [stripcrsfromname]
