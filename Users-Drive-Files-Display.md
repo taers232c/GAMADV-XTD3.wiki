@@ -368,6 +368,13 @@ an API call per file is required to get the information.
   labelsIds: <DriveLabelID> <DriveLabelID> ...
 ```
 
+Starting in version 6.27.02, you can get Drive label information without an extra API call
+if you know the `<DriveLabelID>`s. Add `labelinfo` to your `fields` list and use `includelabels <DriveLabelIDList>`
+to specify the Drive labels.
+```
+gam user user@domain.com show fileinfo <DriveFileEntity> fields id,name,mimetype,labelinfo includelabels "mRoha85IbwCRl490E00xGLvBsSbkwIiuZ6PRNNEbbFcb"
+```
+
 The `stripcrsfromname` option strips nulls, carriage returns and linefeeds from drive file names.
 Use this option if you discover filenames containing these special characters; it is not common.
 
