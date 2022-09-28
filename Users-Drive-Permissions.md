@@ -140,6 +140,8 @@ gam <UserTypeEntity> transfer ownership <DriveFileEntity> <UserItem>
 ```
 See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Drive-Ownership#transfer-ownership-of-files-that-a-source-user-owns-to-a-target-user
 
+The options `withlink|allowfilediscovery|discoverable` are only valid for ACLs to `anyone` or `domain`.
+
 The option `expiration <Time>` is only valid for `role commenter|reader|viewer`.
 
 By default, the file ID is displayed in the output; to see the file name, use the `showtitles`
