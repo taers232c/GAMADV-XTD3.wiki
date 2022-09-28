@@ -10,6 +10,14 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.27.05
+
+Updated `gam create vaultexport` to handle the following error that occurs when the
+`region` option is specified but is not allowed by your licenses.
+```
+ERROR: 400: invalidArgument - Request contains an invalid argument.
+```
+
 ### 6.27.04
 
 Updated `gam download vaultexport` to replace `:` with `-` in the download filename to avoid
