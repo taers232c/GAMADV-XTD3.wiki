@@ -10,6 +10,13 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.27.06
+
+Fixed bug in `gam print addresses` where no output was generated.
+
+Updated multiprocessing to fix issues on Mac OS where excuting commands from a CSV file would
+hang if the number of threads was 20 or greater.
+
 ### 6.27.05
 
 Updated `gam create vaultexport` to handle the following error that occurs when the
