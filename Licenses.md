@@ -69,7 +69,6 @@
 | Google Workspace Enterprise Standard | 1010020026 | wsentstan |
 | Google Workspace Enterprise Starter | 1010020029 | wsentstarter |
 | Google Workspace Essentials | 1010060001 | wsess |
-| Google Workspace Frontline | 1010020030 | wsflw | workspacefrontline | workspacefrontlineworker |
 | Google Workspace Government | Google-Apps-For-Government | gsuitegov |
 | Google Workspace for Education Plus (Extra Student) | 1010310010 | gwepstudent |
 | Google Workspace for Education Plus (Staff) | 1010310009 | gwepstaff |
@@ -80,6 +79,7 @@
 | Google Workspace for Education Standard (Staff) | 1010310006 | gwesstaff |
 | Google Workspace for Education Standard | 1010310005 | gwes |
 | Google Workspace for Education: Teaching and Learning Upgrade | 1010370001 | gwetlu |
+| Google Workspace Frontline | 1010020030 | wsflw | workspacefrontline | workspacefrontlineworker |
 
 ## Definitions
 ```
@@ -135,7 +135,6 @@
         voicepremier | gvpremier | googlevoicepremier | 1010330002 |
         voicestandard | gvstandard | googlevoicestandard | 1010330004 |
         voicestarter | gvstarter | googlevoicestarter | 1010330003 |
-        workspacefrontline | workspacefrontlineworker | 1010020030 |
         wsbizplus | workspacebusinessplus | 1010020025 |
         wsbizplusarchived | workspacebusinessplusarchived | 1010340003 |
         wsbizstan | workspacebusinessstandard | 1010020028 |
@@ -145,7 +144,8 @@
         wsentstan | workspaceenterprisestandard | 1010020026 |
         wsentstanarchived | workspaceenterprisestandardarchived | 1010340004 |
         wsentstarter | workspaceenterprisestarter | 1010020029 | wes |
-        wsess | workspaceesentials | gsuiteessentials | essentials | d4e | driveenterprise | drive4enterprise | 1010060001
+        wsess | workspaceesentials | gsuiteessentials | essentials | d4e | driveenterprise | drive4enterprise | 1010060001 |
+        wsflw | workspacefrontline | workspacefrontlineworker | 1010020030
 <SKUIDList> ::= "<SKUID>(,<SKUID>)*"
 ```
 ## Notes
