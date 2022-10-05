@@ -69,7 +69,7 @@
 | Google Workspace Enterprise Standard | 1010020026 | wsentstan |
 | Google Workspace Enterprise Starter | 1010020029 | wsentstarter |
 | Google Workspace Essentials | 1010060001 | wsess |
-| Google Workspace Frontline | 1010020030 | workspacefrontline | workspacefrontlineworker |
+| Google Workspace Frontline | 1010020030 | wsflw | workspacefrontline | workspacefrontlineworker |
 | Google Workspace Government | Google-Apps-For-Government | gsuitegov |
 | Google Workspace for Education Plus (Extra Student) | 1010310010 | gwepstudent |
 | Google Workspace for Education Plus (Staff) | 1010310009 | gwepstaff |

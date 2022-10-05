@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.27.07
+
+Fixed bug introduced in 6.27.06 that caused commands that get a list of groups for a specific user to fail;
+e.g., `gam info user user@domain.com`.
+
 ### 6.27.06
 
 Fixed bug in `gam print addresses` where no output was generated.
