@@ -1027,7 +1027,7 @@ Got 12 Users in the Organizational Unit for /Test...
 Got 4 Users directly in the Organizational Unit for /Test
 $ more UsersList.csv 
 title,count,users
-Users,4,'["testuser1@domain.org", "testuser2@domain.org ", "testuser3@domain.org", "testuser4@domain.org"]'
+Users,4,'["testuser1@domain.org", "testuser2@domain.org", "testuser3@domain.org", "testuser4@domain.org"]'
 ```
 JSON output: eliminate `title` and `count` columns.
 ```
@@ -1037,7 +1037,7 @@ Got 12 Users in the Organizational Unit for /Test...
 Got 4 Users directly in the Organizational Unit for /Test
 $ more UsersList.csv 
 users
-'["testuser1@domain.org", "testuser2@domain.org ", "testuser3@domain.org", "testuser4@domain.org"]'
+'["testuser1@domain.org", "testuser2@domain.org", "testuser3@domain.org", "testuser4@domain.org"]'
 ```
 
 JSON output: eliminate `title` and `count` columns, eliminate header row.
