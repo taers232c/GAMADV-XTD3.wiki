@@ -6,6 +6,7 @@
 - [Use SMTP to send messages](#use-smtp-to-send-messages)
 - [Google Workspace SMTP relay service](#google-workspace-smtp-relay-service)
 - [Send an email](#send-an-email)
+- [Send an email from a user sendas](#send-an-email-from-a-user-sendas)
 - [Send an email from a group](#send-an-email-from-a-group)
 - [Send an email to notify a person of their new Google Workspace account](#send-an-email-to-notify-a-person-of-their-new-google-workspace-account)
 - [Send an email from users](#send-an-email-from-users)
@@ -15,7 +16,8 @@
 
 ## Note
 Thanks to @bousquf for the following enhancement. You want to send a message from an authorized group
-but a group email address can't be used in the Gmail API as the sender.
+but a group email address can't be used in the Gmail API as the sender. Alternatively, you want to send
+a message from a user's alternate sendas address.
 
 Added the option `mailbox <EmailAddress>` to `gam sendemail` to allow specifying the sender email address used in the Gmail API as different from `from <EmailAddress>`. 
 
@@ -214,6 +216,13 @@ The `<SMTPDateHeader> <Time>` argument  requires `<Time>` values which will be c
 are not in `<Time>` format, use the argument `header <SMTPDateHeader> <String>`.
 
 If you have an SMTP header that is not found in `<SMTPDateHeader>` or `<SMTPHeader>`, use `header <String> <String>`.
+
+## Send an email from a user sendas
+You want to send an email from a user's sendas address.
+Use the `mailbox <EmailAddress>` to specify the user's primary email address `from <EmailAddress>` to specify the sendas address.
+```
+gam sendemail destination@email.com from "useralias@domain.com" mailbox user@domain.com subject "test subject" message "text body" ...
+```
 
 ## Send an email from a group
 You want to send an email from a group for which you are an authorized sender.
