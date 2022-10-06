@@ -994,29 +994,29 @@ Default output: all columns.
 $ gam redirect csv ./UsersList.csv ou /Test print userlist 
 Getting all Users in the Organizational Unit for /Test, may take some time on a large Organizational Unit...
 Got 12 Users in the Organizational Unit for /Test...
-Got 5 Users directly in the Organizational Unit for /Test
+Got 4 Users directly in the Organizational Unit for /Test
 $ more UsersList.csv 
 title,count,users
-Users,5testadmin@domain.org testuser1@domain.org testuser2@domain.org testuser3@domain.org testuser4@domain.org
+Users,4,testuser1@domain.org testuser2@domain.org testuser3@domain.org testuser4@domain.org
 ```
 Default output: eliminate `title` and `count` columns.
 ```
 $ gam config csv_output_header_filter "users" redirect csv ./UsersList.csv ou /Test print userlist
 Getting all Users in the Organizational Unit for /Test, may take some time on a large Organizational Unit...
 Got 12 Users in the Organizational Unit for /Test...
-Got 5 Users directly in the Organizational Unit for /Test
+Got 4 Users directly in the Organizational Unit for /Test
 $ more UsersList.csv 
 users
-testadmin@domain.org testuser1@domain.org testuser2@domain.org testuser3@domain.org testuser4@domain.org
+testuser1@domain.org testuser2@domain.org testuser3@domain.org testuser4@domain.org
 ```
 Default output: eliminate `title` and `count` columns, eliminate header row.
 ```
 $ gam config csv_output_header_filter "users" redirect csv ./UsersList.csv noheader ou /Test print userlist
 Getting all Users in the Organizational Unit for /Test, may take some time on a large Organizational Unit...
 Got 12 Users in the Organizational Unit for /Test...
-Got 5 Users directly in the Organizational Unit for /Test
+Got 4 Users directly in the Organizational Unit for /Test
 $ more UsersList.csv 
-testadmin@domain.org testuser1@domain.org testuser2@domain.org testuser3@domain.org testuser4@domain.org
+testuser1@domain.org testuser2@domain.org testuser3@domain.org testuser4@domain.org
 ```
 
 JSON output: all columns.
@@ -1024,20 +1024,20 @@ JSON output: all columns.
 $ gam redirect csv ./UsersList.csv ou /Test print userlist formatjson quotechar "'"
 Getting all Users in the Organizational Unit for /Test, may take some time on a large Organizational Unit...
 Got 12 Users in the Organizational Unit for /Test...
-Got 5 Users directly in the Organizational Unit for /Test
+Got 4 Users directly in the Organizational Unit for /Test
 $ more UsersList.csv 
 title,count,users
-Users,5,'["testadmin@domain.org", "testuser1@domain.org", "testuser2@domain.org ", "testuser3@domain.org", "testuser4@domain.org"]'
+Users,4,'["testuser1@domain.org", "testuser2@domain.org ", "testuser3@domain.org", "testuser4@domain.org"]'
 ```
 JSON output: eliminate `title` and `count` columns.
 ```
 $ gam config csv_output_header_filter "users" redirect csv ./UsersList.csv ou /Test print userlist formatjson quotechar "'"
 Getting all Users in the Organizational Unit for /Test, may take some time on a large Organizational Unit...
 Got 12 Users in the Organizational Unit for /Test...
-Got 5 Users directly in the Organizational Unit for /Test
+Got 4 Users directly in the Organizational Unit for /Test
 $ more UsersList.csv 
 users
-'["testadmin@domain.org", "testuser1@domain.org", "testuser2@domain.org ", "testuser3@domain.org", "testuser4@domain.org"]'
+'["testuser1@domain.org", "testuser2@domain.org ", "testuser3@domain.org", "testuser4@domain.org"]'
 ```
 
 JSON output: eliminate `title` and `count` columns, eliminate header row.
@@ -1045,9 +1045,9 @@ JSON output: eliminate `title` and `count` columns, eliminate header row.
 $ gam config csv_output_header_filter "users" redirect csv ./UsersList.csv noheader ou /Test print userlist formatjson quotechar "'"
 Getting all Users in the Organizational Unit for /Test, may take some time on a large Organizational Unit...
 Got 12 Users in the Organizational Unit for /Test...
-Got 5 Users directly in the Organizational Unit for /Test
+Got 4 Users directly in the Organizational Unit for /Test
 $ more UsersList.csv 
-'["testadmin@domain.org", "testuser1@domain.org", "testuser2@domain.org", "testuser3@domain.org", "testuser4@domain.org"]'
+'["testuser1@domain.org", "testuser2@domain.org", "testuser3@domain.org", "testuser4@domain.org"]'
 ```
 
 JSON output: eliminate `title` and `count` columns, eliminate header row, eliminate single quote.
@@ -1055,7 +1055,7 @@ JSON output: eliminate `title` and `count` columns, eliminate header row, elimin
 $ gam config csv_output_header_filter "users" redirect csv ./UsersList.csv noheader ou /Test print userlist formatjson quotechar " "
 Getting all Users in the Organizational Unit for /Test, may take some time on a large Organizational Unit...
 Got 12 Users in the Organizational Unit for /Test...
-Got 5 Users directly in the Organizational Unit for /Test
+Got 4 Users directly in the Organizational Unit for /Test
 $ more UsersList.csv 
- ["testadmin@domain.org",  "testuser1@domain.org",  "testuser2@domain.org",  "testuser3@domain.org",  "testuser4@domain.org"] 
+ ["testuser1@domain.org",  "testuser2@domain.org",  "testuser3@domain.org",  "testuser4@domain.org"] 
 ```
