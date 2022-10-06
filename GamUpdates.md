@@ -14,7 +14,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 Added command `gam <UserTypeEntity> print userlist` to display the list of users in `<UserTypeEntity>` in a single row.
 
-* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users#display-user-list
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users#print-user-list
 
 ### 6.27.07
 
