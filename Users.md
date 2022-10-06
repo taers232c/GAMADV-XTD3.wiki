@@ -36,7 +36,7 @@
 - [Print user domain counts](#print-user-domain-counts)
     - [Print domain counts for users in a specific domain and/or selected by a query](#print-domain-counts-for-users-in-a-specific-domain-and-or-selected-by-a-query)
     - [Print domain counts for users specified by `<UserTypeEntity>`](#print-domain-counts-for-users-specified-by-UserTypeEntity)
-- [Print user list](#print-user-list)
+- [Print user list](#display-user-list)
 
 ## API documentation
 * https://developers.google.com/admin-sdk/directory/reference/rest/v1/users
