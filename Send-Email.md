@@ -221,7 +221,7 @@ If you have an SMTP header that is not found in `<SMTPDateHeader>` or `<SMTPHead
 You want to send an email from a user's sendas address.
 Use the `mailbox <EmailAddress>` to specify the user's primary email address and `from <EmailAddress>` to specify the sendas address.
 ```
-gam sendemail destination@email.com from "useralias@domain.com" mailbox user@domain.com subject "test subject" message "text body" ...
+gam sendemail destination@email.com from useralias@domain.com mailbox user@domain.com subject "test subject" message "text body" ...
 ```
 
 ## Send an email from a group
