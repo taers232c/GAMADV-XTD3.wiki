@@ -558,3 +558,51 @@ By default, all groups to which a member belongs are displayed, these options al
 By default, all of a users's groups are displayed without role information.
 * `roles <GroupRoleList>` - Display groups with role information where the user has one of the specified roles
 
+#### Examples
+```
+$ gam user testuser1 show grouptree
+User: testuser1@domain.com, Show maximum of 4 Group Trees
+  testgroup1@domain.com: Test Group1 (1/4)
+    testgroup@domain.com: Test Group Org
+  testgroup2@domain.com: Test - Group 2 (2/4)
+    testgroup1@domain.com: Test Group1
+      testgroup@domain.com: Test Group Org
+    testgroup@domain.net: Test Group Net
+  testgroup3@domain.com: Test - Group 3 (3/4)
+  testgroup@domain.com: Test Group Org (4/4)
+
+$ gam user testuser1 show grouptree roles member,manager,owner
+User: testuser1@domain.com, Show 4 Group Trees
+  testgroup1@domain.com: Test Group1, Role: MEMBER (1/4)
+    testgroup@domain.com: Test Group Org
+  testgroup2@domain.com: Test - Group 2, Role: MEMBER (2/4)
+    testgroup1@domain.com: Test Group1
+      testgroup@domain.com: Test Group Org
+    testgroup@domain.net: Test Group Net
+  testgroup3@domain.com: Test - Group 3, Role: MANAGER (3/4)
+  testgroup@domain.com: Test Group Org, Role: MEMBER (4/4)
+
+$ gam user testuser1 show grouptree roles manager 
+User: testuser1@domain.com, Show maximum of 4 Group Trees
+  testgroup3@domain.com: Test - Group 3, Role: MANAGER (3/4)
+
+$ gam user testuser1 print grouptree
+User,Group,Name,parents,parents.0.email,parents.0.name,parents.1.email,parents.1.name
+testuser1@domain.com,testgroup1@domain.com,Test Group1,1,testgroup@domain.com,Test Group Org,,
+testuser1@domain.com,testgroup2@domain.com,Test - Group 2,2,testgroup1@domain.com,Test Group1,testgroup@domain.com,Test Group Org
+testuser1@domain.com,testgroup2@domain.com,Test - Group 2,1,testgroup@domain.net,Test Group Net,,
+testuser1@domain.com,testgroup3@domain.com,Test - Group 3,0,,,,
+testuser1@domain.com,testgroup@domain.com,Test Group Org,0,,,,
+
+$ gam user testuser1 print grouptree roles member,manager,owner
+User,Group,Name,Role,parents,parents.0.email,parents.0.name,parents.1.email,parents.1.name
+testuser1@domain.com,testgroup1@domain.com,Test Group1,MEMBER,1,testgroup@domain.com,Test Group Org,,
+testuser1@domain.com,testgroup2@domain.com,Test - Group 2,MEMBER,2,testgroup1@domain.com,Test Group1,testgroup@domain.com,Test Group Org
+testuser1@domain.com,testgroup2@domain.com,Test - Group 2,MEMBER,1,testgroup@domain.net,Test Group Net,,
+testuser1@domain.com,testgroup3@domain.com,Test - Group 3,MANAGER,0,,,,
+testuser1@domain.com,testgroup@domain.com,Test Group Org,MEMBER,0,,,,
+
+$ gam user testuser1 print grouptree roles manager 
+User,Group,Name,Role,parents
+testuser1@domain.com,testgroup3@domain.com,Test - Group 3,MANAGER,0
+```
