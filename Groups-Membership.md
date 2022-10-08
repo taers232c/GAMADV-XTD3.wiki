@@ -755,3 +755,21 @@ To show the structure of all groups you can do the following; it will be time co
 ```
 gam redirect stdout ./groups.txt show group-members types group
 ```
+
+### Examples
+#### Print a CSV of all members of a group regardless of role, all fields
+```
+gam print group-members <GroupEntity>
+```
+#### Print a CSV containing all managers emails
+```
+gam print group-members <GroupEntity> role manager fields email
+```
+#### Print a CSV output of all members and their emails only
+```
+gam print group-members <GroupEntity> role member fields email
+```
+#### Display group owners in your domain, but excluding groups where the email starts with a 4 digit code
+```
+gam print group-members domain <Your Domain> emailmatchpattern not '^1234.*' roles owners
+```

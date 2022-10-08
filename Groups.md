@@ -433,33 +433,18 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ```
 gam print groups
 ```
-#### Print a CSV of all members of a group regardless of role, all fields
-```
-gam print group-members <GroupEntity>
-```
-#### Print a CSV containing all managers emails
-```
-gam print group-members <GroupEntity> role manager fields email
-```
-#### Print a CSV output of all members and their emails only
-```
-gam print group-members <GroupEntity> role member fields email
-```
-
 #### Display groups with no members.
 ```
 gam config csv_output_row_filter "directMembersCount:count=0" print groups directmemberscount
 ```
-### Display a group and its parents
-Display a group and its parents in CSV format.
-```
-gam print grouptree <GroupEntity> [todrive <ToDriveAttribute>*]
-```
+
+## Display a group and its parents
 Display a group and its parents as an indented list.
 ```
 gam show grouptree <GroupEntity>
 ```
-### Display group owners in your domain, but excluding groups where the email starts with a 4 digit code
+Display a group and its parents in CSV format.
 ```
-gam print group-members domain <Your Domain> emailmatchpattern not '^1234.*' roles owners
+gam print grouptree <GroupEntity> [todrive <ToDriveAttribute>*]
 ```
+

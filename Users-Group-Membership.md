@@ -16,7 +16,7 @@
   - [Display group counts as an indented list](#display-group-counts-as-an-indented-list)
   - [Display group counts in CSV format](#display-group-counts-in-csv-format)
   - [Display group addresses in CSV format](#display-group-addresses-in-csv-format)
-
+  - [Display groups and their parents](#display-groups-and-their-parents)
 ## API documentation
 * https://developers.google.com/admin-sdk/directory/v1/reference/members
 
@@ -486,7 +486,7 @@ the quote character itself, the column delimiter (comma by default) and new-line
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
 
-### Examples
+#### Examples
 ```
 $ gam user testuser1@domain.com show groups
 User: testuser1@domain.com, Show 4 Groups
@@ -538,3 +538,23 @@ Getting all Groups for testuser2@domain.com (2/2)
 User,Groups,GroupsList
 testuser2@domain.com,0,
 ```
+### Display groups and their parents
+Display a user's groups and their parents as an indented list.
+```
+gam <UserTypeEntity> show grouptree
+        [(domain <DomainName>)|(customerid <CustomerID>)]
+        [roles <GroupRoleList>]
+```
+Display a user's groups and their parents in CSV format.
+```
+gam <UserTypeEntity> print grouptree [todrive <ToDriveAttribute>*]
+        [(domain <DomainName>)|(customerid <CustomerID>)]
+        [roles <GroupRoleList>]
+```
+By default, all groups to which a member belongs are displayed, these options allow selection of subsets of groups:
+* `domain <DomainName>` - Limit display to groups in the domain `<DomainName>` of which they are a member
+* `customerid <CustomerID>` - For resellers, display all groups in a resold workspace of which they are a member
+
+By default, all of a users's groups are displayed.
+* `roles <GroupRoleList>` - Display groups where the user has one of the specified roles
+
