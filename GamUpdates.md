@@ -10,6 +10,12 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.27.10
+
+Added command `gam <UserTypeEntity> print|show grouptree` to display a user's groups and their parent groups.
+
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Group-Membership#display-groups-and-their-parents
+
 ### 6.27.09
 
 Corrected JSON output in `gam <UserTypeEntity> print userlist`.
