@@ -605,4 +605,12 @@ testuser1@domain.com,testgroup@domain.com,Test Group Org,MEMBER,0,,,,
 $ gam user testuser1 print grouptree roles manager 
 User,Group,Name,Role,parents
 testuser1@domain.com,testgroup3@domain.com,Test - Group 3,MANAGER,0
+
+$ gam config csv_output_header_drop_filter "name,parents.*name" user testuser1 print grouptree
+User,Group,parents,parents.0.email,parents.1.email
+testuser1@domain.com,testgroup1@domain.com,1,testgroup@domain.com,
+testuser1@domain.com,testgroup2@domain.com,2,testgroup1@domain.com,testgroup@domain.com
+testuser1@domain.com,testgroup2@domain.com,1,testgroup@domain.net,
+testuser1@domain.com,testgroup3@domain.com,0,,
+testuser1@domain.com,testgroup@domain.com,0,,
 ```
