@@ -555,7 +555,8 @@ By default, all groups to which a member belongs are displayed, these options al
 * `domain <DomainName>` - Limit display to groups in the domain `<DomainName>` of which they are a member
 * `customerid <CustomerID>` - For resellers, display all groups in a resold workspace of which they are a member
 
-By default, all of a users's groups are displayed without role information.
+By default, all of a users's groups are displayed without role information. Displaying role
+information requires an additional API call per user/group combination.
 * `roles <GroupRoleList>` - Display groups with role information where the user has one of the specified roles
 
 #### Examples
