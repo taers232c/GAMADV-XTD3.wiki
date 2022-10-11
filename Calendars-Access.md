@@ -19,7 +19,7 @@ Client access works when accessing Resource calendars.
 
 ## Definitions
 ```
-<CalendarItem> ::= <EmailAddress>|<String>
+<CalendarItem> ::= <EmailAddress>
 <CalendarList> ::= "<CalendarItem>(,<CalendarItem>)*"
 <CalendarEntity> ::= <CalendarList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 

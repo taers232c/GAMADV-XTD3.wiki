@@ -14,7 +14,7 @@
 ```
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
-<CalendarItem> ::= <EmailAddress>|<String>
+<CalendarItem> ::= <EmailAddress>
 <CalendarList> ::= "<CalendarItem>(,<CalendarItem>)*"
 <CourseAlias> ::= <String>
 <CourseID> ::= <Number>|d:<CourseAlias>

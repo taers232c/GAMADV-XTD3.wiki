@@ -287,8 +287,8 @@
 <CalendarACLScope> ::=
         <EmailAddress>|user:<EmailAddress>|group:<EmailAddress>|
         domain:<DomainName>|domain|default
-<CalendarItem> ::= <EmailAddress>|<String>
-<GIGroupAlias> ::= <EmailAddress>|<String>
+<CalendarItem> ::= <EmailAddress>
+<GIGroupAlias> ::= <EmailAddress>
 <GIGroupItem> ::= <EmailAddress>|<UniqueID>|groups/<String>
 <CIGroupType> ::= customer|group|other|serviceaccount|user
 <ChannelCustomerID> ::= <String>

@@ -58,7 +58,7 @@ Client access works when accessing Resource calendars.
 <TimeZone> ::= <String>
         See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
-<CalendarItem> ::= <EmailAddress>|<String>
+<CalendarItem> ::= <EmailAddress>
 <CalendarList> ::= "<CalendarItem>(,<CalendarItem>)*"
 <CalendarEntity> ::= <CalendarList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <DomainName> ::= <String>(.<String>)+

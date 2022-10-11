@@ -59,7 +59,7 @@
 <EmailAddressEntity> ::=
         <EmailAddressList>|<FileSelector>|<CSVFileSelector>|
         <CSVkmdSelector>|<CSVDataSelector>
-<CalendarItem> ::= <EmailAddress>|<String>
+<CalendarItem> ::= <EmailAddress>
 <CalendarList> ::= "<CalendarItem>(,<CalendarItem>)*"
 <CourseAlias> ::= <String>
 <CourseID> ::= <Number>|d:<CourseAlias>
