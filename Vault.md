@@ -268,10 +268,16 @@ gam delete vaultexport|export <MatterItem> <ExportItem>
 gam download vaultexport|export <ExportItem> matter <MatterItem>
         [targetfolder <FilePath>] [targetname <FileName>] [noverify] [noextract] [ziptostdout]
         [bucketmatchpattern <RegularExpression>] [objectmatchpattern <RegularExpression>]
+        [downloadattempts <Integer>] [retryinterval <Integer>]
 gam download vaultexport|export <MatterItem> <ExportItem>
         [targetfolder <FilePath>] [targetname <FileName>] [noverify] [noextract] [ziptostdout]
         [bucketmatchpattern <RegularExpression>] [objectmatchpattern <RegularExpression>]
+        [downloadattempts <Integer>] [retryinterval <Integer>]
 ```
+By default, GAM makes only one download attempt.
+If multiple attempts are specified with `downloadattempts <Integer>`, GAM waits `retryinterval <Integer>`
+seconds between attempts; the default retry interval is 30 seconds.
+
 By default, all export files are downloaded; use the `bucketmatchpattern` and
 `objectmatchpattern` options to selectively download files. See example below.
 

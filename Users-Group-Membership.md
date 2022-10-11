@@ -545,11 +545,20 @@ gam <UserTypeEntity> show grouptree
         [(domain <DomainName>)|(customerid <CustomerID>)]
         [roles <GroupRoleList>]
 ```
+By default, all groups to which a member belongs are displayed, these options allow selection of subsets of groups:
+* `domain <DomainName>` - Limit display to groups in the domain `<DomainName>` of which they are a member
+* `customerid <CustomerID>` - For resellers, display all groups in a resold workspace of which they are a member
+
+By default, all of a users's groups are displayed without role information. Displaying role
+information requires an additional API call per user/group combination.
+* `roles <GroupRoleList>` - Display groups with role information where the user has one of the specified roles
+
 Display a user's groups and their parents in CSV format.
 ```
 gam <UserTypeEntity> print grouptree [todrive <ToDriveAttribute>*]
         [(domain <DomainName>)|(customerid <CustomerID>)]
         [roles <GroupRoleList>]
+        [showparentsaslist [<Boolean>]] [delimiter <Character>]
 ```
 By default, all groups to which a member belongs are displayed, these options allow selection of subsets of groups:
 * `domain <DomainName>` - Limit display to groups in the domain `<DomainName>` of which they are a member
@@ -559,9 +568,13 @@ By default, all of a users's groups are displayed without role information. Disp
 information requires an additional API call per user/group combination.
 * `roles <GroupRoleList>` - Display groups with role information where the user has one of the specified roles
 
+By default, the group parent emails and names are displayed in multiple indexed columns.
+Use options `showparentsaslist [<Boolean>]` and `delimiter <Character>` to display
+the group parent emails and names in two columns as delimited lists .
+
 #### Examples
 ```
-$ gam user testuser1 show grouptree
+$ gam user testuser1@domain.com show grouptree
 User: testuser1@domain.com, Show maximum of 4 Group Trees
   testgroup1@domain.com: Test Group1 (1/4)
     testgroup@domain.com: Test Group Org
@@ -572,7 +585,7 @@ User: testuser1@domain.com, Show maximum of 4 Group Trees
   testgroup3@domain.com: Test - Group 3 (3/4)
   testgroup@domain.com: Test Group Org (4/4)
 
-$ gam user testuser1 show grouptree roles member,manager,owner
+$ gam user testuser1@domain.com show grouptree roles member,manager,owner
 User: testuser1@domain.com, Show 4 Group Trees
   testgroup1@domain.com: Test Group1, Role: MEMBER (1/4)
     testgroup@domain.com: Test Group Org
@@ -583,11 +596,11 @@ User: testuser1@domain.com, Show 4 Group Trees
   testgroup3@domain.com: Test - Group 3, Role: MANAGER (3/4)
   testgroup@domain.com: Test Group Org, Role: MEMBER (4/4)
 
-$ gam user testuser1 show grouptree roles manager 
+$ gam user testuser1@domain.com show grouptree roles manager 
 User: testuser1@domain.com, Show maximum of 4 Group Trees
   testgroup3@domain.com: Test - Group 3, Role: MANAGER (3/4)
 
-$ gam user testuser1 print grouptree
+$ gam user testuser1@domain.com print grouptree
 User,Group,Name,parents,parents.0.email,parents.0.name,parents.1.email,parents.1.name
 testuser1@domain.com,testgroup1@domain.com,Test Group1,1,testgroup@domain.com,Test Group Org,,
 testuser1@domain.com,testgroup2@domain.com,Test - Group 2,2,testgroup1@domain.com,Test Group1,testgroup@domain.com,Test Group Org
@@ -595,7 +608,15 @@ testuser1@domain.com,testgroup2@domain.com,Test - Group 2,1,testgroup@domain.net
 testuser1@domain.com,testgroup3@domain.com,Test - Group 3,0,,,,
 testuser1@domain.com,testgroup@domain.com,Test Group Org,0,,,,
 
-$ gam user testuser1 print grouptree roles member,manager,owner
+$ gam user testuser1@domain.com print grouptree showparentsaslist delimiter "|"
+User,Group,Name,ParentsCount,Parents,ParentsName
+testuser1@domain.com,testgroup1@domain.com,Test Group1,1,testgroup@domain.com,Test Group Org
+testuser1@domain.com,testgroup2@domain.com,Test - Group 2,2,testgroup1@domain.com|testgroup@domain.com,Test Group1|Test Group Org
+testuser1@domain.com,testgroup2@domain.com,Test - Group 2,1,testgroup@domain.net,Test Group Net
+testuser1@domain.com,testgroup3@domain.com,Test - Group 3,0,,
+testuser1@domain.com,testgroup@domain.com,Test Group Org,0,,
+
+$ gam user testuser1@domain.com print grouptree roles member,manager,owner
 User,Group,Name,Role,parents,parents.0.email,parents.0.name,parents.1.email,parents.1.name
 testuser1@domain.com,testgroup1@domain.com,Test Group1,MEMBER,1,testgroup@domain.com,Test Group Org,,
 testuser1@domain.com,testgroup2@domain.com,Test - Group 2,MEMBER,2,testgroup1@domain.com,Test Group1,testgroup@domain.com,Test Group Org
@@ -603,11 +624,19 @@ testuser1@domain.com,testgroup2@domain.com,Test - Group 2,MEMBER,1,testgroup@dom
 testuser1@domain.com,testgroup3@domain.com,Test - Group 3,MANAGER,0,,,,
 testuser1@domain.com,testgroup@domain.com,Test Group Org,MEMBER,0,,,,
 
-$ gam user testuser1 print grouptree roles manager 
+$ gam user testuser1@domain.com print grouptree roles member,manager,owner showparentsaslist delimiter "|"
+User,Group,Name,Role,ParentsCount,Parents,ParentsName
+testuser1@domain.com,testgroup1@domain.com,Test Group1,MEMBER,1,testgroup@domain.com,Test Group Org
+testuser1@domain.com,testgroup2@domain.com,Test - Group 2,MEMBER,2,testgroup1@domain.com|testgroup@domain.com,Test Group1|Test Group Org
+testuser1@domain.com,testgroup2@domain.com,Test - Group 2,MEMBER,1,testgroup@domain.net,Test Group Net
+testuser1@domain.com,testgroup3@domain.com,Test - Group 3,MANAGER,0,,
+testuser1@domain.com,testgroup@domain.com,Test Group Org,MEMBER,0,,
+
+$ gam user testuser1@domain.com print grouptree roles manager 
 User,Group,Name,Role,parents
 testuser1@domain.com,testgroup3@domain.com,Test - Group 3,MANAGER,0
 
-$ gam config csv_output_header_drop_filter "name,parents.*name" user testuser1 print grouptree
+$ gam config csv_output_header_drop_filter "name,parents.*name" user testuser1@domain.com print grouptree
 User,Group,parents,parents.0.email,parents.1.email
 testuser1@domain.com,testgroup1@domain.com,1,testgroup@domain.com,
 testuser1@domain.com,testgroup2@domain.com,2,testgroup1@domain.com,testgroup@domain.com
