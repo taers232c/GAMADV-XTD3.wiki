@@ -293,7 +293,7 @@ gam <UserTypeEntity> show messages|threads
 	[labelmatchpattern <RegularExpression>] [sendermatchpattern <RegularExpression>]
         [countsonly|positivecountsonly] [useronly]
         [headers all|<SMTPHeaderList>] [dateheaderformat iso|rfc2822|<String>] [dateheaderconverttimezone [<Boolean>]]
-        [showlabels] [showbody] [showsize] [showsnippet]
+        [showlabels] [showbody] [showdate] [showsize] [showsnippet]
         [showattachments [attachmentnamepattern <RegularExpression>]]
         [saveattachments [attachmentnamepattern <RegularExpression>]]
             [targetfolder <FilePath>] [overwrite [<Boolean>]]
@@ -303,7 +303,7 @@ gam <UserTypeEntity> print messages|threads [todrive <ToDriveAttribute>*]
 	[labelmatchpattern <RegularExpression>] [sendermatchpattern <RegularExpression>]
         [countsonly|positivecountsonly] [useronly]
         [headers all|<SMTPHeaderList>] [dateheaderformat iso|rfc2822|<String>] [dateheaderconverttimezone [<Boolean>]]
-        [showlabels] [showbody] [showsize] [showsnippet]
+        [showlabels] [showbody] [showdate] [showsize] [showsnippet]
         [showattachments [attachmentnamepattern <RegularExpression>]]
         [convertcrnl] [delimiter <Character>]
 ```
@@ -355,6 +355,7 @@ The `dateheaderconverttimezone [<Boolean>]>` option converts `<SMTPDateHeader>` 
 * `headers all` - Display all SMTP headers
 * `headers <SMTPHeaderList>` - Display only the SMTP headers listed
 * `showbody` - Display the message body
+* `showdate` - Display the message `internalDate`
 * `showlabels` - Display the message labels
   * `useronly` - Do not display system labels
 * `showsize` - Display the message size

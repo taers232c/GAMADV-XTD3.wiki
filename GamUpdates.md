@@ -10,6 +10,16 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.27.13
+
+Added option `showdate` to `gam <UserTypeEntity> print|show messages|threads` that displays
+the `internalDate` field for a message|thread.
+```
+The internal message creation timestamp (epoch ms), which determines ordering in the inbox.
+For normal SMTP-received email, this represents the time the message was originally accepted by Google,
+which is more reliable than the Date header. 
+```
+
 ### 6.27.12
 
 Added option `labellist <LabelNameEntity>` to `gam <UserTypeEntity> print|show labels`
