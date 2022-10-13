@@ -10,6 +10,23 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.27.12
+
+Added option `labellist <LabelNameEntity>` to `gam <UserTypeEntity> print|show labels`
+to allow selection of labels to display.
+
+Added option `cigrouptree` to `gam info user`. Previously, the `grouptree` option used
+the Cloud Identity Groups API to display the users group tree structure. This API is licensed
+and the command would generate an error if you didn't have the license. Now, the `grouptree` option
+uses the Directory API and the `cigrouptree` option uses the Cloud Identity Groups API.
+
+Updated `gam <UserTypeEntity> collect orphans` to not use shortcuts by default.
+If an orphan file can have its parent changed without affecting its access by other users, the parent is changed.
+If a parent change would affect the access by other users, a shortcut is created. You can still use
+the `useshortcuts true` option to force the use of shortcuts. If you specify the `preview` option,
+a new column, `action`, shows `changeParent` or `createShortcut` to indicate what action will be taken
+when `preview` is omitted.
+
 ### 6.27.11
 
 Added options `showparentsaslist [<Boolean>]` and `delimiter <Character>` to `gam print grouptree` and

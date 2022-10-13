@@ -25,13 +25,13 @@
         #f3f3f3|#f691b3|#f6c5be|#f7a7c0|#fad165|#fb4c2f|#fbc8d9|#fcda83|
         #fcdee8|#fce8b3|#fef1d1|#ffad47|#ffbc6b|#ffd6a2|#ffe6c7|#ffffff
 <LabelID> ::= Label_<String>
-<LabelName> ::= <String>
 <LabelIDList> ::= "<LabelID>(,<LabelID)*"
-<LabelNameList> ::= "<LabelName>(,<LabelName)*"
 <LabelIDEntity> ::=
-        <LabelIDList> | <FileSelector> | <CSVFileSelector> | <CSVDataSelector>
+        <LabelIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+<LabelName> ::= <String>
+<LabelNameList> ::= "'<LabelName>'(,'<LabelName>')*"
 <LabelNameEntity> ::=
-        <LabelNameList> | <FileSelector> | <CSVFileSelector> | <CSVDataSelector>
+        <LabelNameList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 ```
 ## Special quoting
 You specify a single label name with `label <LabelName>` and a list of labels with `labellist <LabelNameList>`.
@@ -117,12 +117,16 @@ gam <UserTypeEntity> delete labelidlist <LabelIDEntity>
 gam <UserTypeEntity> show labels|label
         [useronly|onlyuser [<Boolean>]] [showcounts [<Boolean>]]
         [nested [<Boolean>]] [display allfields|basename|fullname]
+        [labellist <LabelNameEntity>]
 gam <UserTypeEntity> print labels|label [todrive <ToDriveAttribute>*]
         [useronly|onlyuser [<Boolean>]] [showcounts [<Boolean>]]
-
+        [labellist <LabelNameEntity>]
 ```
-* `useronly|onlyuser` - Do not display system labels.
-* `showCounts` - The fields: messagesTotal, messagesUnread, threadsTotal and threadsUnread are displayed.
+By default, all labels, user and system are displayed.
+  * `useronly|onlyuser` - Do not display system labels.
+  * `labellist <LabelNameEntity>` - Display selected labels
+
+* `showCounts` - The fields: messagesTotal, messagesUnread, threadsTotal and threadsUnread are displayed in addition to other fields.
 * `nested` - This causes nested labels to be indented under their parent label to allow the hierarchy to be more clearly visible.
 * If `display` is not specified or `display allfields` is specified, the full name of the label and the fields (type, id, labelListVisibility, messageListVisibility) are displayed.
 * If `display fullname` is specified, the full name of the label, and no other fields, is displayed.

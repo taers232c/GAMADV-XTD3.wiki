@@ -246,9 +246,9 @@ Data fields identified in a `csvkmd` argument.
 <GuardianInvitationIDEntity> ::=
         <GuardianInvitationIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <LabelIDEntity> ::=
-        <LabelIDList> | <FileSelector> | <CSVFileSelector> | <CSVDataSelector>
+        <LabelIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <LabelNameEntity> ::=
-        <LabelNameList> | <FileSelector> | <CSVFileSelector> | <CSVDataSelector>
+        <LabelNameList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <MessageIDEntity> ::=
         <MessageIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <MobileEntity> ::=
