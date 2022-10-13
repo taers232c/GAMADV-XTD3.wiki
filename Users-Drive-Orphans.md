@@ -42,8 +42,8 @@ gam <UserTypeEntity> collect orphans
 ```
 * `targetuserfoldername <DriveFileName>` - This is the parent folder name for the orphaned files; the default is "#user# orphaned files". In this string, #user# and #email# will be replaced by the source user email address, #username# will be replaced by the source user mail address without the domain. This folder will be created is necessary.
 * `targetuserfolderid <DriveFolderID>` - This is the parent folder ID for the orphaned files; it must exist.
-* `useshortcuts false` - Add the target user folder as a parent of an orphan; this may cause other users to lose access to the file.
-* `useshortcuts` or `useshortcuts true` - Put a shortcut to the orphan into the target user folder and do not modify the orphan's parents. GAM will not duplicate an existing shortcut. This is the default behavior
+* `useshortcuts false` - Add the target user folder as a parent of an orphan if it can be done without affecting its access by other users; otherwise, put a shortcut to the orphan into the target user folder. This is the default behavior
+* `useshortcuts` or `useshortcuts true` - Put a shortcut to the orphan into the target user folder and do not modify the orphan's parents. GAM will not duplicate an existing shortcut.
 * `orderby <DriveOrderByFieldName> [ascending|descending])*` - Specify the order in which files are processed.
 * `preview` - If `preview` is specified, no files are collected; a CSV file listing the files to be collected is output.
 * `todrive <ToDriveAttribute>*` - When `preview` is specified, the CSV file can be uploaded to Google
