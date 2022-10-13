@@ -45,8 +45,7 @@
 <DriveFolderName> ::= <String>
 <QueryDriveFile> :: = <String> See: https://developers.google.com/drive/api/v3/search-files
 <DriveFileQueryEntity> ::= 
-        (query <QueryDriveFile>) | (query:<QueryDriveFile>) |
-        (fullquery <QueryDriveFile>)
+        (query <QueryDriveFile>) | (query:<QueryDriveFile>)
 <DriveFileQueryShortcut> ::=
         all_files |
         all_folders |
@@ -85,8 +84,7 @@
 <SharedDriveAdminQueryEntity> ::=
         (teamdriveadminquery <QueryTeamDrive>) | (teamdriveadminquery:<QueryTeamDrive>)
 <SharedDriveFileQueryEntity> ::= 
-        (query <QueryDriveFile>) | (query:<QueryDriveFile>) |
-        (fullquery <QueryDriveFile>)
+        (query <QueryDriveFile>) | (query:<QueryDriveFile>)
 <SharedDriveFileQueryShortcut> ::=
         all_files | all_folders | all_google_files | all_non_google_files | all_items
 <SharedDriveEntityAdmin> ::=
@@ -139,14 +137,11 @@ The Google Drive API has a query option that you can use to select files.
 
 ```
 <DriveFileQueryEntity> ::= 
-        (query <QueryDriveFile>) | (query:<QueryDriveFile>) |
-        (fullquery <QueryDriveFile>)
+        (query <QueryDriveFile>) | (query:<QueryDriveFile>)
 ```
 The default query for selecting files is `'me' in owners`; all files and folders in `My Drive` that the user owns.
 You can specify multiple `query <QueryDriveFile>` and `query:<QueryDriveFile>` options.
 Each one is appended to the default/existing query with `and (<QueryDriveFile>)`.
-
-The `fullquery <QueryDriveFile>` specifies the complete query, it is not appended to an existing query.
 
 The are several options manipulate the query.
 

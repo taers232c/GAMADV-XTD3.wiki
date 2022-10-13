@@ -163,8 +163,7 @@ Data fields identified in a `csvkmd` argument.
         (othername <DriveFileName>) | (othername:<DriveFileName>) |
         (otherdrivefilename <DriveFileName>) | (otherdrivefilename:<DriveFileName>)
 <DriveFileQueryEntity> ::=
-        (query <QueryDriveFile>) | (query:<QueryDriveFile>) |
-        (fullquery <QueryDriveFile>)
+        (query <QueryDriveFile>) | (query:<QueryDriveFile>)
 <DriveFileQueryShortcut> ::=
         all_files |
         all_folders |
