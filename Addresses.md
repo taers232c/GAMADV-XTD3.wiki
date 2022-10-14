@@ -14,7 +14,7 @@ email addresses and aliases; resource calendar addresses and domain names.
 
 The types are:
 ```
-DomainPrimary,DomainSecondary,DomainAlias
+DomainPrimary, DomainSecondary, DomainAlias
 Group, GroupAlias, GroupNEAlias
 Resource
 SuspendedUser, SuspendedUserAlias, SuspendedUserNEAlias
