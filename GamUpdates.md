@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.27.14
+
+Extended `gam print addresses` to include information about domains and resource calendars.
+A new column `Target` was added that displays target information for user, group and domain aliases.
+
 ### 6.27.13
 
 Added option `showdate` to `gam <UserTypeEntity> print|show messages|threads` that displays
