@@ -49,15 +49,13 @@ gam <UserTypeEntity> collect orphans
 * `todrive <ToDriveAttribute>*` - When `preview` is specified, the CSV file can be uploaded to Google
 
 ### Example
-Collect a users orphaned files into the folder "Orphans - testuser@domain.com" on their `My Drive`; use shortcuts rather than changing the orphan's parents.
+Collect a users orphaned files into the folder "Orphans - testuser@domain.com" on their `My Drive`; change orphan parents if possible without affecting access by other users;
+otherwise, use a shortcut.
+```
+gam user testuser@domain.com collect orphans targetuserfoldername "Orphans - #user#"
+```
+
+Collect a users orphaned files into the folder "Orphans - testuser@domain.com" on their `My Drive`; use shortcuts for all orphans rather than changing any orphan's parents.
 ```
 gam user testuser@domain.com collect orphans targetuserfoldername "Orphans - #user#" useshortcuts
 ```
-
-### Problem with `useshortcuts false`
-* `testuser2` owns a file `X1234` located in a folder owned by user `testuser1` and shared with additional users
-* `testuser1` removes `testuser2's` access to that folder
-* File 'X1234' now looks like an orphan to `testuser2`
-* `gam user testuser2 collect orphans useshortcuts false`
-* This moves `X1234` to the folder `testuser2 orphaned files`; i.e., it has a new parent
-* `testuser1` and all other users no longer have access to `X1234` as it is now in a folder for which they have no access
