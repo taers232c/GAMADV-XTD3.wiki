@@ -173,19 +173,23 @@ gam delete resources <ResourceEntity>
 ```
 ## Display resources
 ```
-gam info resource <ResourceID> [acls] [calendar]
+gam info resource <ResourceID>
+        [acls]Documents/GoogleApps/GAM3/Docs/ [calendar]
         [formatjson]
-gam info resources <ResourceEntity> [acls] [calendar]
+gam info resources <ResourceEntity>
+        [acls]Documents/GoogleApps/GAM3/Docs/ [calendar]
         [formatjson]
 gam show resources
         [allfields|<ResourceFieldName>*|(fields <ResourceFieldNameList>)]
         [query <String>]
-        [acls] [calendar] [convertcrnl]
+        [acls] [noselfowner] [calendar] [convertcrnl]
         [formatjson]
 ```
 Optional data may be displayed for the resource:
 * `acls` - Display the resource calendar ACLs
 * `calendar` - Display the resource calendar settings
+
+Option `noselfowner` suppresses the display of ACLs that reference the calendar itself as its owner.
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -193,9 +197,15 @@ By default, Gam displays the information as an indented list of keys and values.
 gam print resources [todrive <ToDriveAttribute>*]
         [allfields|<ResourceFieldName>*|(fields <ResourceFieldNameList>)]
         [query <String>]
-        [acls] [calendar] [convertcrnl]
+        [acls] [noselfowner] [calendar] [convertcrnl]
         [formatjson [quotechar <Character>]]
 ```
+Optional data may be displayed for the resource:
+* `acls` - Display the resource calendar ACLs
+* `calendar` - Display the resource calendar settings
+
+Option `noselfowner` suppresses the display of ACLs that reference the calendar itself as its owner.
+
 Some text fields may contain carriage returns or line feeds, displaying fields containing these characters will make processing the CSV file with a script hard; this option converts those characters to a text form.
 The default value is `csv_output_convert_cr_nl` from `gam.cfg`
 * `convertcrnl` - Convert carriage return to \r and line feed to \n
