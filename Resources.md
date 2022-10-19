@@ -227,16 +227,25 @@ gam resources <ResourceEntity> delete acls|calendaracls [<CalendarACLRole>] <Cal
 ```
 ## Display resource calendar ACLs
 ```
-gam resource <ResourceID> info acls|calendaracls <CalendarACLScopeEntity> [formatjson]
-gam resources <ResourceEntity> info acls|calendaracls <CalendarACLScopeEntity> [formatjson]
-gam resources <ResourceEntity> show acls|calendaracls [formatjson]
+gam resource <ResourceID> info acls|calendaracls <CalendarACLScopeEntity>
+        [formatjson]
+gam resources <ResourceEntity> info acls|calendaracls <CalendarACLScopeEntity>
+        [formatjson]
+gam resources <ResourceEntity> show acls|calendaracls
+        [noselfowner]
+        [formatjson]
 ```
+Option `noselfowner` suppresses the display of ACLs that reference the calendar itself as its owner.
+
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam resources <ResourceEntity> print acls|calendaracls [todrive <ToDriveAttribute>*]
+        [noselfowner]
         [formatjson [quotechar <Character>]]
 ```
+Option `noselfowner` suppresses the display of ACLs that reference the calendar itself as its owner.
+
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
