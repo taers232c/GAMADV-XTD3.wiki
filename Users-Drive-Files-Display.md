@@ -72,17 +72,23 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 ```
 ```
 <DriveCapabilitiesSubfieldName> ::=
+        canacceptownership|
         canaddchildren|
+        canaddfolderfromanotherdrive|
         canaddmydriveparent|
         canchangecopyrequireswriterpermission|
+        canchangesecurityupdateenabled|
         canchangeviewerscancopycontent|
         cancomment|
         cancopy|
         candelete|
+        candeletechildren|
         candownload|
         canedit|
         canlistchildren|
         canmodifycontent|
+        canmodifycontentrestriction|
+        canmodifylabels|
         canmovechildrenoutofdrive|
         canmovechildrenoutofteamdrive|
         canmovechildrenwithindrive|
@@ -94,6 +100,7 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         canmoveitemwithinteamdrive|
         canmoveteamdriveitem|
         canreaddrive|
+        canreadlabels|
         canreadrevisions|
         canreadteamdrive|
         canremovechildren|
