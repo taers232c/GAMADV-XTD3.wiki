@@ -10,6 +10,12 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+#### 6.27.18
+
+Added option `tdshare <EmailAddress> commenter|reader|writer` to `<ToDriveAttribute>`. When a new
+todrive file is created, i.e., `tdfileid <DriveFileID>` is not specified, the uploaded file will
+be shared as specified. `<EmailAddress>` must be valid within your Google Workspace.
+
 ### 6.27.17
 
 Updated `todrive tdfileid <DriveFileID>` to display an informative error message when Google generates

@@ -6,6 +6,7 @@
 - [Option details](#option-details)
   - [Upload user](#upload-user)
   - [Create new file](#create-new-file)
+  - [Share the newly created file](#share-the-newly-created-file)
   - [File name, file description and sheet name](#file-name-file-description-and-sheet-name)
   - [Spreadsheet settings](#spreadsheet-settings)
   - [Open browser and send email](#open-browser-and-send-email)
@@ -181,6 +182,7 @@ direct the uploaded file to a particular user and location and add a timestamp t
         (tdnobrowser [<Boolean>])|
         (tdnoemail [<Boolean>])|
         (tdparent (id:<DriveFolderID>)|<DriveFolderName>)|
+        (tdshare <EmailAddress> commenter|reader|writer)|
         (tdsheet (id:<Number>)|<String>)|
         (tdsheettimestamp [<Boolean>] [tdsheettimeformat <String>])
         (tdsheettitle <String>)|
@@ -206,6 +208,9 @@ It is uploaded to the root folder of the admin user named in `oauth2.txt`.
 ## Create new file
 If `tdfileid <DriveFileID>` is not specified, a new file is created.
 * `tdparent` - An existing/writable parent folder for the uploaded file; if not specified, the `todrive_parent` value from gam.cfg is used; that value defaults to the root folder.
+
+## Share the newly created file
+* `tdshare <EmailAddress> commenter|reader|writer` - Share the new file with `<EmailAddress>` with the specified role. `<EmailAddress>` must be valid within your Google Workspace.
 
 ## File name, file description and sheet name
 * `tdtitle` - The title for the uploaded file, if not specified, the Gam default title is used.
