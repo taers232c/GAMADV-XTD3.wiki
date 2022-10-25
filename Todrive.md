@@ -6,7 +6,7 @@
 - [Option details](#option-details)
   - [Upload user](#upload-user)
   - [Create new file](#create-new-file)
-  - [Share the newly created file](#share-the-newly-created-file)
+    - [Share the newly created file](#share-the-newly-created-file)
   - [File name, file description and sheet name](#file-name-file-description-and-sheet-name)
   - [Spreadsheet settings](#spreadsheet-settings)
   - [Open browser and send email](#open-browser-and-send-email)
