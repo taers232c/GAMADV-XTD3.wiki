@@ -27,7 +27,7 @@ Your HTML message will contain lines like this:
 <img src="cid:image2"/>
 ```
 
-Your command line will have: `embedimage file1.jpg image1` embedimage file2.jpg image2`
+Your command line will have: `embedimage file1.jpg image1 embedimage file2.jpg image2`
 
 Added `archive` as a synonym for `archived` and `suspend` as a synonym for `suspended`
 in `<UserBasicAttribute>`.
