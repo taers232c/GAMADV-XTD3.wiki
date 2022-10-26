@@ -161,7 +161,7 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
 ```
 ```
 <UserBasicAttribute> ::=
-        (archived <Boolean>)|
+        (archive|archived <Boolean>)|
         (changepassword|changepasswordatnextlogin <Boolean>)|
         (base64-md5|base64-sha1|crypt|sha|sha1|sha-1|md5|nohash)|
         (customerid <String>)|
@@ -179,7 +179,7 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
         (password (random [<Integer>])|(uniquerandom [<Integer>])|blocklogin|<Password>)|
         (recoveryemail <EmailAddress>)|
         (recoveryphone <string>)|
-        (suspended <Boolean>)|
+        (suspend|suspended <Boolean>)|
         (<SchemaName>.<FieldName> [scalarnonempty|
                                    [multivalued|multivalue|value|multinonempty [type home|other|work|(custom <String>)]]]
                                   <String>)

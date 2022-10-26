@@ -196,6 +196,7 @@ gam sendemail [recipient|to] <RecipientEntity>
         (message|textmessage <String>)|(file|textfile <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
         (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
+        (embedimage <FileName> <String>)*
         [newuser <EmailAddress> firstname|givenname <String> lastname|familyname <string> password <Password>]
         (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
 ```
@@ -216,6 +217,16 @@ The `<SMTPDateHeader> <Time>` argument  requires `<Time>` values which will be c
 are not in `<Time>` format, use the argument `header <SMTPDateHeader> <String>`.
 
 If you have an SMTP header that is not found in `<SMTPDateHeader>` or `<SMTPHeader>`, use `header <String> <String>`.
+
+You can embed images in HTML email messages.
+
+Your HTML message will contain lines like this:
+```
+<img src="cid:image1"/>
+<img src="cid:image2"/>
+```
+
+Your command line will have: `embedimage file1.jpg image1` embedimage file2.jpg image2`
 
 ## Send an email from a user sendas
 You want to send an email from a user's sendas address.
@@ -242,6 +253,7 @@ gam sendemail [recipient|to] <RecipientEntity> [from <EmailAddress>]
         (message|textmessage <String>)|(file|textfile <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
         (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
+        (embedimage <FileName> <String>)*
         [newuser <EmailAddress> firstname|givenname <String> lastname|familyname <string> password <Password>]
         (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
 ```
@@ -278,6 +290,16 @@ are not in `<Time>` format, use the argument `header <SMTPDateHeader> <String>`.
 
 If you have an SMTP header that is not found in `<SMTPDateHeader>` or `<SMTPHeader>`, use `header <String> <String>`.
 
+You can embed images in HTML email messages.
+
+Your HTML message will contain lines like this:
+```
+<img src="cid:image1"/>
+<img src="cid:image2"/>
+```
+
+Your command line will have: `embedimage file1.jpg image1` embedimage file2.jpg image2`
+
 ### Examples
 Send an email to a user's personal address notifying them of their new Google Workspace account;
 use the `newuser` option and default subject and message.
@@ -311,6 +333,7 @@ gam <UserTypeEntity> sendemail recipient|to <RecipientEntity>
         (message|textmessage <String>)|(file|textfile <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
         (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
+        (embedimage <FileName> <String>)*
         [newuser <EmailAddress> firstname|givenname <String> lastname|familyname <string> password <Password>]
         (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
 ```
@@ -332,6 +355,16 @@ are not in `<Time>` format, use the argument `header <SMTPDateHeader> <String>`.
 
 If you have an SMTP header that is not found in `<SMTPDateHeader>` or `<SMTPHeader>`, use `header <String> <String>`.
 
+You can embed images in HTML email messages.
+
+Your HTML message will contain lines like this:
+```
+<img src="cid:image1"/>
+<img src="cid:image2"/>
+```
+
+Your command line will have: `embedimage file1.jpg image1` embedimage file2.jpg image2`
+
 ## Send an email to users
 ```
 gam <UserTypeEntity> sendemail [from <EmailAddress>]
@@ -341,6 +374,7 @@ gam <UserTypeEntity> sendemail [from <EmailAddress>]
         (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])
         (replace <Tag> <String>)* [html [<Boolean>]] (attach <FileName> [charset <CharSet>])*
+        (embedimage <FileName> <String>)*
         [newuser <EmailAddress> firstname|givenname <String> lastname|familyname <string> password <Password>]
         (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
 ```
@@ -363,6 +397,16 @@ The `<SMTPDateHeader> <Time>` argument  requires `<Time>` values which will be c
 are not in `<Time>` format, use the argument `header <SMTPDateHeader> <String>`.
 
 If you have an SMTP header that is not found in `<SMTPDateHeader>` or `<SMTPHeader>`, use `header <String> <String>`.
+
+You can embed images in HTML email messages.
+
+Your HTML message will contain lines like this:
+```
+<img src="cid:image1"/>
+<img src="cid:image2"/>
+```
+
+Your command line will have: `embedimage file1.jpg image1` embedimage file2.jpg image2`
 
 ## Example
 Send a message to a user, save the Message-ID so that a later reminder message can be sent

@@ -174,6 +174,7 @@ gam <UserTypeEntity> draft message
         (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
         (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <CharSet>])*
+        (embedimage <FileName> <String>)*
 ```
 Import a message into a user's mailbox, with standard email delivery scanning and classification similar to receiving via SMTP.
 ```
@@ -183,6 +184,7 @@ gam <UserTypeEntity> import message
         (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
         (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <CharSet>])*
+        (embedimage <FileName> <String>)*
         [deleted [<Boolean>]] [checkspam [<Boolean>]] [processforcalendar [<Boolean>]]
 ```
 Insert a message into a user's mailbox similar to IMAP APPEND, bypassing most scanning and classification.
@@ -193,6 +195,7 @@ gam <UserTypeEntity> insert message
         (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
         (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <CharSet>])*
+        (embedimage <FileName> <String>)*
         [deleted [<Boolean>]]
 ```
 The `<SMTPDateHeader> <Time>` argument  requires `<Time>` values which will be converted to RFC2822 dates. If you have these headers with values that
@@ -211,6 +214,16 @@ For `import message` and `insert message`:
 Each message can have a text part and/or an HTML part. The message parts can be read from the command line or from a file.
 
 The arguments `deleted`, `nevermarkspam` and `processforcalendar` all default to False.
+
+You can embed images in HTML email messages.
+
+Your HTML message will contain lines like this:
+```
+<img src="cid:image1"/>
+<img src="cid:image2"/>
+```
+
+Your command line will have: `embedimage file1.jpg image1` embedimage file2.jpg image2`
 
 ## Archive messages
 ```
