@@ -160,7 +160,9 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 ## Create files
 ```
 gam <UserTypeEntity> create|add drivefile
-        [localfile <FileName>|-] [drivefilename <DriveFileName>] [stripnameprefix <String>]
+        [(localfile <FileName>|-)|(url <URL>)]
+        [(drivefilename|newfilename <DriveFileName>) | (replacefilename <RegularExpression> <String>)*]
+        [stripnameprefix <String>]
         <DriveFileCreateAttribute>*
         [(csv [todrive <ToDriveAttribute>*] (addcsvdata <FieldName> currenttime|<String>)*) |
          (returnidonly|returnlinkonly|returneditlinkonly|showdetails)]
@@ -171,6 +173,7 @@ By default, an empty file is created.
 To upload content to the file use:
 * `localfile <FileName>` - Upload content from `<FileName>`
 * `localfile -` - Upload content from stdin
+* `url <URL>` - Upload content downloaded from `<URL>`
 
 You can specify where the new file is to be located:
 * `parentid <DriveFolderID>` - Folder ID.
@@ -273,7 +276,7 @@ gam csv StudentFolders.csv gam user "~primaryEmail" create drivefileshortcut "~i
 ## Update files
 ```
 gam <UserTypeEntity> update drivefile <DriveFileEntity> [copy] [returnidonly|returnlinkonly]
-        [localfile <FileName>|-]
+        [(localfile <FileName>|-)|(url <URL>)]
         [retainname | (newfilename <DriveFileName>) | (replacefilename <RegularExpression> <String>)*]
         [stripnameprefix <String>]
         <DriveFileUpdateAttribute>*
@@ -285,6 +288,7 @@ By default, an existing file's attributes are updated.
 To upload content to the file use:
 * `localfile <FileName>` - Upload content from `<FileName>`
 * `localfile -` - Upload content from stdin
+* `url <URL>` - Upload content downloaded from `<URL>`
 
 You can change where the new file is to be located; this removes all other parent folders:
 * `parentid <DriveFolderID>` - Folder ID.

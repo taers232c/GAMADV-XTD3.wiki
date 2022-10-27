@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.27.20
+
+Added option `url <URL>` to `gam <UserTypeEntity> create|update drivefile` that allows
+GAM to upload files referenced by `URL` to Google Drive.
+
 ### 6.27.19
 
 Added option `embedimage <FileName> <String>` to the following commands that allows
