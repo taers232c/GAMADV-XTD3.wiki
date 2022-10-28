@@ -151,6 +151,10 @@ csv_input_row_filter
         A list of expressions used to select specific rows based on column values
         for inclusion in the CSV file read by a gam csv command
         Default: ''
+csv_input_row_limit
+        A limit on the number of rows to read from a CSV file; a value of 0 sets no limit.
+        The gam csv|loop commands have an option maxrows <Integer> that can override this value.
+        Default: 0
 csv_output_convert_cr_nl
         Convert carriage returns (CR) to '\r' and newlines (NL) to '\n' embedded
         in data fields when writing CSV files; embedded CR and LF characters can
@@ -205,6 +209,9 @@ csv_output_row_filter
         A list of expressions used to select specific rows based on column values
         for inclusion in the CSV file written by a gam print command
         Default: ''
+csv_output_row_limit
+        A limit on the number of rows to write to a CSV file; a value of 0 sets no limit.
+        Default: 0
 csv_output_subfield_delimiter
         Character used to delimit fields and subfields in headers when writing CSV files;
         this must be a single character
