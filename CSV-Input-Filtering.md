@@ -3,6 +3,7 @@
 - [Definitions](#definitions)
 - [Quoting rules](#quoting-rules)
 - [Column row filtering](#column-row-filtering)
+- [Column row limiting](#column-row-limiting)
 - [Saving filters in gam.cfg](#saving-filters-in-gamcfg)
 
 There are two values in `gam.cfg` that can be used to filter the input from `gam csv` commands.
@@ -202,8 +203,11 @@ Special quoting is required because the field name contains a colon.
 gam redirect csv UserInfo.csv report user services accounts fields "accounts:used_quota_in_mb"
 gam config csv_input_row_filter "'\"accounts:used_quota_in_mb\":count>15000'" csv UserInfo.csv gam user "~primaryEmail" ...
 ```
+## Column row limiting
+You can limit the number of rows read from a CSV file.
+
 ## Saving filters in gam.cfg
-If you define a value for `csv_input_row_filter` or `csv_input_row_drop_filter` in the `[DEFAULT]` section of `gam.cfg`,
+If you define a value for `csv_input_row_filter`, `csv_input_row_drop_filter` or `csv_input_row_limit` in the `[DEFAULT]` section of `gam.cfg`,
 it will apply to every `gam csv` command which is probably not desirable. You can store them in `gam.cfg` in named sections.
 ```
 [Filter510]
