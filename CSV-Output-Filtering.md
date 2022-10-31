@@ -4,7 +4,7 @@
 - [Quoting rules](#quoting-rules)
 - [Column header filtering](#column-header-filtering)
 - [Column row filtering](#column-row-filtering)
-- [Column row limiting](#column-row_limiting)
+- [Column row limiting](#column-row-limiting)
 - [Saving filters in gam.cfg](#saving-filters-in-gamcfg)
 
 There are five values in `gam.cfg` that can be used to filter the output from `gam print` commands.
