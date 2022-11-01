@@ -10,6 +10,17 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.27.21
+
+Eliminated superfluous column header `labels` in `gam print cigroups`.
+
+Added command to forward messages; this is experimental, test.
+```
+gam <UserTypeEntity> forward message|messages recipient|to <RecipientEntity>
+        (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+
+         [quick|notquick] [doit] [max_to_forward <Number>])|(ids <MessageIDEntity>)
+```
+
 ### 6.27.20
 
 Added option `url <URL>` to `gam <UserTypeEntity> create|update drivefile` that allows

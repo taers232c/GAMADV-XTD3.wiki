@@ -6,6 +6,7 @@
 - [Subject and label queries](#subject-and-label-queries)
 - [Draft Import Insert messages](#draft-import-insert-messages)
 - [Archive messages](#archive-messages)
+- [Forward messages](#forward-messages)
 - [Manage messages/threads](#manage-messagesthreads)
 - [Delete messages by Message-Id](#delete-messages-by-message-id)
 - [Display messages/threads](#display-messagesthreads)
@@ -233,6 +234,15 @@ gam <UserTypeEntity> archive messages <GroupItem>
 ```
 
 Messages are archived to the group specified by `<GroupItem>`.
+
+See below for message selection.
+
+## Forward messages
+```
+gam <UserTypeEntity> forward message|messages recipient|to <RecipientEntity>
+        (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+
+         [quick|notquick] [doit] [max_to_forward <Number>])|(ids <MessageIDEntity>)
+```
 
 See below for message selection.
 
