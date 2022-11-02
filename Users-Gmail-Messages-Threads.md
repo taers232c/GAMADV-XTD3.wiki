@@ -6,7 +6,7 @@
 - [Subject and label queries](#subject-and-label-queries)
 - [Draft Import Insert messages](#draft-import-insert-messages)
 - [Archive messages](#archive-messages)
-- [Forward messages](#forward-messages)
+- [Forward messages/threads](#forward-messagesthreads)
 - [Manage messages/threads](#manage-messagesthreads)
 - [Delete messages by Message-Id](#delete-messages-by-message-id)
 - [Display messages/threads](#display-messagesthreads)
@@ -237,12 +237,21 @@ Messages are archived to the group specified by `<GroupItem>`.
 
 See below for message selection.
 
-## Forward messages
+## Forward messages/threads
 ```
 gam <UserTypeEntity> forward message|messages recipient|to <RecipientEntity>
         (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+
          [quick|notquick] [doit] [max_to_forward <Number>])|(ids <MessageIDEntity>)
+	 [subject <String>]
+gam <UserTypeEntity> forward thread|threads recipient|to <RecipientEntity>
+        (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+
+         [quick|notquick] [doit] [max_to_forward <Number>])|(ids <ThreadIDEntity>)
+	 [subject <String>]
 ```
+
+By default, the message subject has `Fwd: ` prepended; use `subject <String>` to specify a new subject.
+
+All `Cc` addresses are removed from the forwarded message.
 
 See below for message selection.
 
