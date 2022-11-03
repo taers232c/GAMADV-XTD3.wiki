@@ -10,6 +10,10 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.28.01
+
+Fixed bug in `gam forward message|thread` where subject was blanked out.
+
 ### 6.28.00
 
 * Upgraded to Python 3.11.0 where possible.
