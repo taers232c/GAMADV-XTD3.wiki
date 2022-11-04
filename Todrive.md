@@ -212,7 +212,7 @@ If `tdfileid <DriveFileID>` is not specified, a new file is created.
 ## File name, file description and sheet name
 * `tdtitle` - The title for the uploaded file, if not specified, the Gam default title is used.
 * `tddescription` - The description for the uploaded file, if not specified, the command line that created the file is used.
-* `tdsheet <String>` - The sheet name in the uploaded file if it is uploaded as a Google Sheet, if not specified, the `tdtitle` is used.
+* `tdsheettitle <String>` - The sheet name in the uploaded file if it is uploaded as a Google Sheet, if not specified, the `tdtitle` is used.
 * `tdsheettimestamp` - Should a timestamp (of the time the file is uploaded to Google) be added to the sheet (tab) title of the uploaded file; if not specified, the `todrive_sheet_timestamp` value from gam.cfg is used, that value defaults to False.
 * `tdsheettimeformat` - Format of the timestamp added to the sheet (tab) title of the uploaded file; if not specified, the `todrive_sheet_timeformat` value from gam.cfg is used, that value defaults to '' which selects an ISO format timestamp.
 * `tdsheetdaysoffset` and `tdsheethoursoffset` - Values that subtract time from the sheet (tab) timestamp. If neither value is specified, the `tddaysoffset` and `tdhoursoffset` values are used. To use a file timestamp offset, but not a sheet (tab) timestamp offset, specify `tdsheetdaysoffset 0`. A possible use for these values is as documentation to reflect the end of the time period that the uploaded report covers.
@@ -235,7 +235,7 @@ If `tdfileid <DriveFileID>` is not specified, a new file is created.
 
 ## Update existing file with a new sheet
 * `tdfileid <DriveFileID>` - An existing/writable file for the uploaded file.
-* `tdsheet <String>` - A new sheet with name `<String>` will be created and assigned a new sheet ID. All other sheets will be deleted.
+* `tdsheettitle <String>` - A new sheet with name `<String>` will be created and assigned a new sheet ID. All other sheets will be deleted.
 
 ## Add a new sheet to an existing file
 * `tdfileid <DriveFileID>` - An existing/writable file for the uploaded file.

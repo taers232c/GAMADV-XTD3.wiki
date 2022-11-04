@@ -10,6 +10,10 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.28.03
+
+Build MacOS x86_64 and arm64 executables.
+
 ### 6.28.02
 
 Fixed bug in `gam forward message|thread` that misformatted the message when `Cc:` was present.
