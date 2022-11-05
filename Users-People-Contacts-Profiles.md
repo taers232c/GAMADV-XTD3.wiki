@@ -72,7 +72,7 @@ gam user user@domain.com check serviceaccount
             [query <QueryContact>]]
         [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
 <PeoplePrintShowUserContactSelection> ::=
-        [(selectcontactgroup <PeopleContactGroupItem>)|
+        [(selectcontactgroup <PeopleContactGroupItem>)|(filtercontactgroup <PeopleContactGroupItem>)|
             ([query <QueryContact>] [selectmaincontacts|selectothercontacts])]
         [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
 
@@ -220,7 +220,7 @@ Selections processed by GAM
 ### For `print|show` commands
 ```
 <PeoplePrintShowUserContactSelection> ::=
-        [(selectcontactgroup <PeopleContactGroupItem>)|
+        [(selectcontactgroup <PeopleContactGroupItem>)|(filtercontactgroup <PeopleContactGroupItem>)|
             ([query <QueryContact>] [selectmaincontacts|selectothercontacts])]
         [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
 ```
@@ -231,9 +231,16 @@ Selections processed by People API
 * `selectothercontacts` - Specify "Other Contacts"
 
 Selections processed by GAM 
+* `filtercontactgroup <PeopleContactGroupItem>` - Specify a specific contact group
 * `emailmatchpattern <RegularExpression>` - Select contacts that have an email address matching `<RegularExpression>`
 * `emailmatchpattern <RegularExpression> emailmatchtype work|home|other|<String>` - Select contacts that have an email address matching `<RegularExpression>` and a specific type
 * `emailmatchpattern ".*" emailmatchtype work|home|other|<String>` - Select contacts that have any email address with a specific type
+
+When `selectcontactgroup <PeopleContactGroupItem>` is used in these commands, GAM makes an API call
+to get the list of contacts in `<PeopleContactGroupItem>` and then makes an API call per contact to get the details; this may exceed quota limits.
+
+When `filtercontactgroup <PeopleContactGroupItem>` is used, GAM makes an API call to get all contacts and
+then filters the list to only those in `<PeopleContactGroupItem>`; quota limits should not apply.
 
 ## Create User Contacts
 ```
