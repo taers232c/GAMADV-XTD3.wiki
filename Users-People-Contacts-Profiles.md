@@ -225,13 +225,13 @@ Selections processed by GAM
         [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
 ```
 Selections processed by People API
-* `selectcontactgroup <PeopleContactGroupItem>` - Specify a specific contact group
+* `selectcontactgroup <PeopleContactGroupItem>` - Specify a specific contact group; individual contacts downloaded
 * `query <QueryContact>` - Fulltext query on contacts data fields. See: https://developers.google.com/contacts/v3/reference#contacts-query-parameters-reference
 * `selectmaincontacts` - Specify "Contacts"
 * `selectothercontacts` - Specify "Other Contacts"
 
 Selections processed by GAM 
-* `filtercontactgroup <PeopleContactGroupItem>` - Specify a specific contact group
+* `filtercontactgroup <PeopleContactGroupItem>` - Specify a specific contact group; all contacts downloaded, then filtered
 * `emailmatchpattern <RegularExpression>` - Select contacts that have an email address matching `<RegularExpression>`
 * `emailmatchpattern <RegularExpression> emailmatchtype work|home|other|<String>` - Select contacts that have an email address matching `<RegularExpression>` and a specific type
 * `emailmatchpattern ".*" emailmatchtype work|home|other|<String>` - Select contacts that have any email address with a specific type
