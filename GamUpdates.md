@@ -10,6 +10,16 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.28.05
+
+Added the following items to `<UserMultiAttribute>`:
+* `employeeid <String>` as a synonym for `externalids organization <String>`
+* `manager <String>` as a synonym for `relations manager <String>`
+
+Added the following items to `<UserFieldName>`:
+* `employeeid` as a synonym for `externalids`
+* `manager` as a synonym for `relations`
+
 ### 6.28.04
 
 Added `filtercontactgroup <PeopleContactGroupItem>` to `<PeoplePrintShowUserContactSelection>`

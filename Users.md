@@ -106,6 +106,7 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
         customerid|
         deletiontime|
         email|emails|otheremail|otheremails|
+        employeeid|
         externalids|externalid|
         familyname|lastname|
         fullname|
@@ -123,6 +124,7 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
         language|languages|
         lastlogintime|
         locations|location|
+        manager|
         name|
         noneditablealiases|aliases|nicknames|
         notes|note|
@@ -192,7 +194,7 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
                 [locality <String>] [region <String>] [postalcode <String>]
                 [country <String>] [countrycode <String>]
                 notprimary|primary)|
-        (otheremail home|other|work|<String> <String>)|
+        (employeeid <String>)|
         (externalid account|customer|login_id|network|organization|<String> <String>)|
         (im type home|other|work|(custom <String>)
                 protocol aim|gtalk|icq|jabber|msn|net_meeting|qq|
@@ -202,12 +204,14 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
         (location [type default|desk|<String>] area <String>
                 [building|buildingid <String>] [floor|floorname <String>]
                 [section|floorsection <String>] [desk|deskcode <String>] endlocation)|
+        (manager <String>)|
         (organization [type domain_only|school|unknown|work] [customtype <String>]
                 [name <String>] [title <String>] [department <String>]
                 [symbol <String>] [costcenter <String>] [location <String>]
                 [description <String>] [domain <String>]
                 [fulltimeequivalent <Integer>]
                 notprimary|primary)|
+        (otheremail home|other|work|<String> <String>)|
         (phone [type assistant|callback|car|company_main|grand_central|home|
                 home_fax|isdn|main|mobile|other|other_fax|pager|radio|telex|tty_tdd|
                 work|work_fax|work_mobile|work_pager|(custom <String>)]
