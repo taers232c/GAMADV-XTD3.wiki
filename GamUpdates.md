@@ -10,6 +10,15 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.28.06
+
+Fixed bug in `gam <UserTypeEntity> print|show messages ... showbody` that caused a trap.
+
+Added code to handle the following error that occurs when copying permissions:
+```
+ERROR: 400: shareInNotPermitted - Bad Request. User message: "An item can't be shared with user@domain.com because of domain.com sharing policy"
+```
+
 ### 6.28.05
 
 Added the following items to `<UserMultiAttribute>`:
