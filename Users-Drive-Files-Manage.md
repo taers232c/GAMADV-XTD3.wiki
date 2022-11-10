@@ -164,7 +164,7 @@ gam <UserTypeEntity> create|add drivefile
         [(drivefilename|newfilename <DriveFileName>) | (replacefilename <RegularExpression> <String>)*]
         [stripnameprefix <String>]
         <DriveFileCreateAttribute>*
-        [(csv [todrive <ToDriveAttribute>*] (addcsvdata <FieldName> currenttime|<String>)*) |
+        [(csv [todrive <ToDriveAttribute>*] (addcsvdata <FieldName> <String>)*) |
          (returnidonly|returnlinkonly|returneditlinkonly|showdetails)]
         
 ```
@@ -207,7 +207,7 @@ By default, the user, file name and id values are displayed on stdout.
 
 Alternatively, you can direct the output to a CSV file:
 * `csv [todrive <ToDriveAttribute>*]` - Write user, file name and id values to a CSV file.
-  * `addcsvdata <FieldName> currenttime|<String>` - Add additional columns of data from the command line to the output
+  * `addcsvdata <FieldName> <String>` - Add additional columns of data from the command line to the output
 
 To retrieve the file ID with `returnidonly`:
 ```

@@ -60,7 +60,9 @@ gam <UserTypeEntity> copy drivefile <DriveFileEntity>
         [newfilename <DriveFileName>] (replacefilename <RegularExpression> <String>)*
         [stripnameprefix <String>]
         [newfilename <DriveFileName>] [stripnameprefix <String>]
-        [excludetrashed] [returnidonly|returnlinkonly]
+        [excludetrashed]
+        [(csv [todrive <ToDriveAttribute>*] (addcsvdata <FieldName> <String>)*) |
+         (returnidonly|returnlinkonly)]
         [summary [<Boolean>]] [showpermissionmessages [<Boolean>]]
         [<DriveFileParentAttribute>]
         [mergewithparent [<Boolean>]] [recursive [depth <Number>]]
@@ -125,6 +127,10 @@ You can specify whether sub files, folders and shortcuts are copied. If sub fold
 * `copysubfolders [true]` - Sub folders are copied; this is the default
 * `copysubshortcuts false` - Sub shortcuts are not copied
 * `copysubshortcuts [true]` - Sub shortcuts are copied; this is the default
+
+By default, GAM displays a message referencing files and folders not selected for copying by the options above.
+* `suppressnotselectedmessages false` - Do not suppress these messages; this is the default
+* `suppressnotselectedmessages [true]` - Suppress these messages
 
 ### By default, when copying sub files, all files, regardless of MIME type, are copied. You can specify
 restrictions on the MIME types to be copied.
@@ -305,6 +311,13 @@ Windows PowerShell
 $fileId = & gam user user@domain.com copy drivefile <DriveFileEntity> ... returnidonly
 ```
 The file ID will only be valid when the return code of the command is 0; program accordingly.
+
+Alternatively, you can direct the output to a CSV file:
+* `csv [todrive <ToDriveAttribute>*]` - Write user, file name and id, copied file name and id
+and mimetype values to a CSV file.
+  * `addcsvdata <FieldName> <String>` - Add additional columns of data from the command line to the output
+
+This is most useful when copying a folder with recursion. 
 
 ### Example: Copy the content of one shared drive into another shared drive
 Suppose you have a source Shared Drive called 0AC_1AB with multiple files and folders, and want to copy all of its content to the target Shared Drive 0AE_9ZX.

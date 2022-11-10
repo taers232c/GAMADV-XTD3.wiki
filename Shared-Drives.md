@@ -173,7 +173,7 @@ gam [<UserTypeEntity>] create teamdrive <Name>
          ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
         (<SharedDriveRestrictionsSubfieldName> <Boolean>)*
         [hide <Boolean>]
-        [csv [todrive <ToDriveAttribute>*]] [returnidonly]
+        [(csv [todrive <ToDriveAttribute>*]) | returnidonly]
         [adminaccess|asadmin]
 ```
 * `themeid` - a Shared Drive themeId obtained from `show teamdrivethemes`

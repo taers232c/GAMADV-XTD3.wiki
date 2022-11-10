@@ -147,7 +147,7 @@ gam <UserTypeEntity> create teamdrive <Name>
          ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
         (<SharedDriveRestrictionsSubfieldName> <Boolean>)*
         [hide <Boolean>]
-        [csv [todrive <ToDriveAttribute>*]] [returnidonly]
+        [(csv [todrive <ToDriveAttribute>*]) | returnidonly]
 ```
 * `themeid` - a Shared Drive themeId obtained from `show teamdrivethemes`
 * `customtheme` - set the backgroundImageFile property described here:  https://developers.google.com/drive/v3/reference/teamdrives

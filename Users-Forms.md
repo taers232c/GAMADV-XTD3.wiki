@@ -47,7 +47,7 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 gam <UserTypeEntity> create form
         title <String> [description <String>] [isquiz [Boolean>]
         [drivefilename <DriveFileName>] [<DriveFileParentAttribute>]
-        [csv [todrive <ToDriveAttribute>*]] [returnidonly]
+        [(csv [todrive <ToDriveAttribute>*]) | returnidonly]
 ```
 
 If `drivefilename <DriveFileName>` is not specified, the file will be named `<String>` from `title`.
