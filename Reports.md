@@ -52,7 +52,7 @@
 gam report <ActivityApplicationName> [todrive <ToDriveAttributes>*]
         [(user all|<UserItem>)|(orgunit|org|ou <OrgUnitPath> [showorgunit])|(select <UserTypeEntity>)]
         [([start <Time>] [end <Time>])|(range <Time> <Time>)|
-         yesterday|thismonth|(previousmonths <Integer>)]
+         yesterday|today|thismonth|(previousmonths <Integer>)]
         [filtertime.* <Time>] [filter|filters <String>]
         [event|events <EventNameList>] [ip <String>]
         [groupidfilter <String>]
@@ -73,6 +73,7 @@ Limit the time period.
 * `end <Time>`
 * `range <Time> <Time>` - Equivalent to `start <Time> end <Time>`
 * `yesterday` - Yesterday
+* `today` - Today
 * `thismonth` - The current calendar month up to the current time
 * `previousmonths <Integer>` - A number in the range 1 to 6 indicating calendar months previous to the current month
 
@@ -178,7 +179,7 @@ Customer reports are generally available up to two days before the current date.
 
 gam report customers|customer|domain [todrive <ToDriveAttributes>*]
         [(date <Date>)|(range <Date> <Date>)|
-         yesterday|thismonth|(previousmonths <Integer>)]
+         yesterday|today|thismonth|(previousmonths <Integer>)]
         [nodatechange|(fulldatarequired all|<CustomerServiceNameList>)]
         [(fields|parameters <String>)|(services <CustomerServiceNameList>)]
         [noauthorizedapps]
@@ -187,6 +188,7 @@ Specify the report date; the default is today's date.
 * `date <Date>` - A single date; there is one API call
 * `range <Date> <Date>` - A range of dates; there is an API call per date
 * `yesterday` - Yesterday; there is one API call
+* `today` - Today; there is one API call
 * `thismonth` - The current calendar month up to the current time; there is an API call per date
 * `previousmonths <Integer>` - A number in the range 1 to 6 indicating calendar months previous to the current month; there is an API call per date
 
@@ -271,7 +273,7 @@ gam report users|user [todrive <ToDriveAttributes>*]
         [(user all|<UserItem>)|(orgunit|org|ou <OrgUnitPath> [showorgunit])|(select <UserTypeEntity>)]
         [allverifyuser <UserItem>]
         [(date <Date>)|(range <Date> <Date>)|
-         yesterday|thismonth|(previousmonths <Integer>)]
+         yesterday|today|thismonth|(previousmonths <Integer>)]
         [nodatechange|(fulldatarequired all|<UserServiceNameList>)]
         [filtertime.* <Time>] [filter|filters <String>]
         [(fields|parameters <String>)|(services <UserServiceNameList>)]
@@ -289,6 +291,7 @@ Specify the report date; the default is today's date.
 * `date <Date>` - A single date; there is one API call
 * `range <Date> <Date>` - A range of dates; there is an API call per date
 * `yesterday` - Yesterday; there is one API call
+* `today` - Today; there is one API call
 * `thismonth` - The current calendar month up to the current time; there is an API call per date
 * `previousmonths <Integer>` - A number in the range 1 to 6 indicating calendar months previous to the current month; there is an API call per date
 

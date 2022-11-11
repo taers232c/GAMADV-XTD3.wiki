@@ -77,7 +77,8 @@ gam <UserTypeEntity> print|show driveactivity [v2] [todrive <ToDriveAttributes>*
         [(fileid <DriveFileID>)|(folderid <DriveFolderID>)|
          (drivefilename <DriveFileName>)|(drivefoldername <DriveFolderName>)|
          (query <QueryDriveFile>)]
-        [start|starttime <Date>|<Time>] [end|endtime <Date>|<Time>]
+        [([start|starttime <Date>|<Time>] [end|endtime <Date>|<Time>])|(range <Date>|<Time> <Date)|<Time>|
+         yesterday|today|thismonth|(previousmonths <Integer>)]
         [action|actions [not] <DriveActivityActionList>]
         [consolidationstrategy legacy|none]
         [idmapfile <FileName>|(gsheet <UserGoogleSheet>) [charset <String>] [columndelimiter <Character>] [quotechar <Character>]]
@@ -93,8 +94,13 @@ By default, drive activity for all files in the top level of My Drive will be di
 * `query`  - Display drive activity for all files/folders selected by the query
 
 Activities can be filtered by time.
-* `start|starttime <Date>|<Time>` - Display activities that occur on or after the specifed `<Date>|<Time>`
-* `end|endtime <Date>|<Time>` - Display activities that occur on or before the specifed `<Date>|<Time>`
+* `start|starttime <Date>|<Time>` - Display activities that occurred on or after the specifed `<Date>|<Time>`
+* `end|endtime <Date>|<Time>` - Display activities that occurred on or before the specifed `<Date>|<Time>`
+* `range <Date>|<Time> <Date>|<Time>` - Equivalent to `start <Date>|<Time> end <Date>|<Time>`
+* `yesterday` - Display activities that occurred yesterday
+* `today` - Display activities that occurred today
+* `thismonth` - Display activities that occurred in the current calendar month up to the current time
+* `previousmonths <Integer>` - Display activities that occurred in the 1 to 6  months previous to the current month
 
 Activities can be filtered by action.
 Google does the filtering.
