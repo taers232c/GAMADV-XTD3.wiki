@@ -173,7 +173,7 @@ gam [<UserTypeEntity>] create teamdrive <Name>
          ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
         (<SharedDriveRestrictionsSubfieldName> <Boolean>)*
         [hide <Boolean>]
-        [(csv [todrive <ToDriveAttribute>*]) | returnidonly]
+        [(csv [todrive <ToDriveAttribute>*] (addcsvdata <FieldName> <String>)*) | returnidonly]
         [adminaccess|asadmin]
 ```
 * `themeid` - a Shared Drive themeId obtained from `show teamdrivethemes`
@@ -187,6 +187,7 @@ gam [<UserTypeEntity>] create teamdrive <Name>
 
 By default, the Google Administrator and Shared Drive name and ID values are displayed on stdout.
 * `csv [todrive <ToDriveAttribute>*]` - Write Google Administrator, Shared Drive name and ID values to a CSV file.
+  * `addcsvdata <FieldName> <String>` - Add additional columns of data from the command line to the output
 * `returnidonly` - Display just the ID of the created Shared Drive as output
 When either of these options is chosen, no infomation about Shared Drive restrictions or hiding will be displayed.
 
@@ -207,6 +208,20 @@ gam redirect csv ./SharedDriveNamesIDs.csv multiprocess [todrive <ToDriveAttribu
 This will create a three column CSV file SharedDriveNamesIDs.csv with columns: User,name,id
 * There will be a row for each Shared Drive.
 * User will be the Google Administrator.
+
+Make Shared Drives for students
+```
+StudentSharedDrives.csv
+primaryEmail,Name
+bob@domain.com,Bob Jones
+mary@domain.com,Mary Smith
+...
+
+# Create the student Shared Drives
+gam redirect stdout ./StudentSharedDrivesCreated.txt multiprocess redirect stderr stdout redirect csv ./StudentSharedDrivesCreated.csv multiprocess csv StudentSharedDrives.csv gam create shareddrive "~Name" csv addcsvdata primaryEmail "~primaryEmail"
+# Add ACLs granting the students organizer access to their Shared Drives.
+gam redirect stdout ./StudentSharedDrivesAccess.txt multiprocess redirect stderr stdout csv StudentSharedDrivesCreated.csv gam add drivefileacl "~id" user "~primaryEmail" role organizer
+```
 
 ## Update Shared Drive settings
 

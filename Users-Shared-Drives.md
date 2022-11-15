@@ -147,7 +147,7 @@ gam <UserTypeEntity> create teamdrive <Name>
          ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
         (<SharedDriveRestrictionsSubfieldName> <Boolean>)*
         [hide <Boolean>]
-        [(csv [todrive <ToDriveAttribute>*]) | returnidonly]
+        [(csv [todrive <ToDriveAttribute>*] (addcsvdata <FieldName> <String>)*) | returnidonly]
 ```
 * `themeid` - a Shared Drive themeId obtained from `show teamdrivethemes`
 * `customtheme` - set the backgroundImageFile property described here:  https://developers.google.com/drive/v3/reference/teamdrives
@@ -160,6 +160,7 @@ gam <UserTypeEntity> create teamdrive <Name>
 
 By default, the user and Shared Drive name and ID values are displayed on stdout.
 * `csv [todrive <ToDriveAttribute>*]` - Write user, Shared Drive name and ID values to a CSV file.
+  * `addcsvdata <FieldName> <String>` - Add additional columns of data from the command line to the output
 * `returnidonly` - Display just the ID of the created Shared Drive as output
 When either of these options is chosen, no infomation about Shared Drive restrictions or hiding will be displayed.
 
