@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.28.12
+
+Fixed bug in `gam create|update user ... password random notify <EmailAddress>` that caused a trap
+when the random password contained `{` and `}`.
+
 ### 6.28.11
 
 Fixed bug in  `gam <UserTypeEntity> update contact ... birthday ""` that caused a trap
