@@ -84,6 +84,7 @@ Client Access
 * [Google Data Transfers](Google-Data-Transfers)
 * [Groups](Groups)
 * [Groups - Membership](Groups-Membership)
+* [Inbound SSO](Inbound-SSO)
 * [Licenses](Licenses)
 * [Mobile Devices](Mobile-Devices)
 * [Organizational Units](Organizational-Units)

@@ -172,7 +172,7 @@ Add a draft message to a user's mailbox.
 ```
 gam <UserTypeEntity> draft message
         (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
-        (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
+        (textmessage|message <String>)|(textfile|file|emlfile <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
         (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <CharSet>])*
         (embedimage <FileName> <String>)*
@@ -182,7 +182,7 @@ Import a message into a user's mailbox, with standard email delivery scanning an
 gam <UserTypeEntity> import message
         (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
         (addlabel <LabelName>)* [labels <LabelNameList>]
-        (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
+        (textmessage|message <String>)|(textfile|file|emlfile <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
         (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <CharSet>])*
         (embedimage <FileName> <String>)*
@@ -193,7 +193,7 @@ Insert a message into a user's mailbox similar to IMAP APPEND, bypassing most sc
 gam <UserTypeEntity> insert message
         (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
         (addlabel <LabelName>)* [labels <LabelNameList>]
-        (textmessage|message <String>)|(textfile|file <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
+        (textmessage|message <String>)|(textfile|file|emlfile <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
         (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
         (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <CharSet>])*
         (embedimage <FileName> <String>)*
@@ -206,9 +206,11 @@ If you have an SMTP header that is not found in `<SMTPDateHeader>` or `<SMTPHead
 
 The `<SMTPHeader>` value `content-type` is not valid for these commands; it will be derived from other arguments.
 
+Option `emlfile <FileName>` processes an EML message file. SMTP headers specified in the command will replace those in the message file.
+
 If no `addlabel <LabelName>` is specified, the message will be placed in the Inbox.
 
-For `import message` and `insert message`:
+For `import message` and `insert message` when `emlfile` is not specified:
 * If `to` is not specified, it is set to the user email addresses in `<UserTypeEntity>`.
 * If `from` is not specified, it is set to the admin user identified in oauth2.txt.
 
