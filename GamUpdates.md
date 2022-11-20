@@ -12,7 +12,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.29.00
 
-Added option `emlfile <FileName> [charset <CharSet>]` to `gam <UserTypeEntity> draft|insert|import message` that
+Added option `emlfile <FileName>` to `gam <UserTypeEntity> draft|insert|import message` that
 allows processing an EML message file. SMTP headers specified in the command will replace those in the message file.
 
 Following Jay's lead, added commands to manage/display Inbound SSO.
