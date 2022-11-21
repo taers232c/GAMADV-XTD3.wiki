@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.29.02
+
+Updated `gam info|print|show crostelemetry` to avoid the following trap:
+```KeyError: 'temperatureCelsius'```
+
 ### 6.29.01
 
 Fixed bug in `gam <UserTypeEntity> print|show labels` where fields `messageListVisibility`,
