@@ -10,6 +10,14 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.29.01
+
+Fixed bug in `gam <UserTypeEntity> print|show labels` where fields `messageListVisibility`,
+`labelListVisibility` and `color` were not displayed.
+
+Fixed bug in `gam <UserTypeEntity> draft|insert|import message emlfile <FileName>` where the
+`Date` header in the file was overridden with the current date.
+
 ### 6.29.00
 
 Added option `emlfile <FileName>` to `gam <UserTypeEntity> draft|insert|import message` that
