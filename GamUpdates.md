@@ -12,7 +12,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.29.02
 
-Updated `gam info|print|show crostelemetry` to avoid the following trap:
+Thanks to Jay, updated `gam info|print|show crostelemetry` to avoid the following trap:
 ```KeyError: 'temperatureCelsius'```
 
 ### 6.29.01
