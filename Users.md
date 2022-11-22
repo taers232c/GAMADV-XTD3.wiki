@@ -105,6 +105,7 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
         creationtime|
         customerid|
         deletiontime|
+        displayname|
         email|emails|otheremail|otheremails|
         employeeid|
         externalids|externalid|
@@ -168,6 +169,7 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
         (base64-md5|base64-sha1|crypt|sha|sha1|sha-1|md5|nohash)|
         (customerid <String>)|
         (email|primaryemail|username <EmailAddress>)|
+        (displayname <String>)|
         (firstname|givenname <String>)|
         (gal|includeinglobaladdresslist <Boolean>)|
         (gender clear|(female|male|unknown|(other <String>) [addressmeas <String>]))|

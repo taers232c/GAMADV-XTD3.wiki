@@ -10,6 +10,10 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.29.03
+
+Thanks to Jay, added support for the user field `displayName that can be set independently of `fullName`.
+
 ### 6.29.02
 
 Thanks to Jay, updated `gam info|print|show crostelemetry` to avoid the following trap:
