@@ -1,6 +1,6 @@
 # Other Resources
 
-## The following are links to contributions of others in support of GAMADV-XTD3.
+The following are links to contributions of others in support of GAMADV-XTD3.
 
 Thank you.
 
@@ -8,7 +8,3 @@ Thank you.
 * Kevin Melillo -  https://github.com/KevinMelilloIEEE/gam-script
 * James Seymour - https://sites.google.com/jis.edu.bn/gam-commands/home
 * Amado Tejada - https://github.com/amadotejada/GAMpass
-
-## Scripts
-
-* Python 3 - https://github.com/taers232c/GAM-Scripts3
