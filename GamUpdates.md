@@ -10,6 +10,12 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.29.04
+
+Updated multiprocessing on MacOS to use `spawn` instead of `fork` when starting subprocesses
+as `fork` was unreliable when large numbers (>20) of threads were used; subprocesses would
+hang and never complete.
+
 ### 6.29.03
 
 Thanks to Jay, added support for the user field `displayName` that can be set independently of `fullName`.
