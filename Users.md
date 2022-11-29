@@ -339,6 +339,7 @@ When creating a user or updating a user's password, you can send a message with 
 ```
 notify <EmailAddressList>
 [subject <String>]
+[from <EmailAddress>]
 [message|htmlmessage <String>|(file|htmlfile <FileName> [charset <CharSet>])|(gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
 (replace <Tag> <UserReplacement>)*
 [notifypassword <String>]
@@ -382,8 +383,9 @@ If `<Password>` is hashed and you don't set `notifiypassword <String>`, `Contact
 By default, when options `notify <EmailAddressList> notifypassword <String>` are specified, an email notification
 is sent when the user is updated or created. Use `notifyonupdate false` to suppress the notification on an update.
 
-The email is sent from the admin user identified in oauth2.txt, `gam oauth info` will show the value.
-Gam gets no indication as to the status of the message delivery; the admin user user will get a non-delivery receipt if the message could not be sent to the `notify <EmailAddressList>`.
+By default, the email is sent from the admin user identified in oauth2.txt, `gam oauth info` will show the value.
+Use `from <EmailAddress>` to specify an alternate from address.
+Gam gets no indication as to the status of the message delivery; the from user will get a non-delivery receipt if the message could not be sent to the `notify <EmailAddressList>`.
 
 By default, messages are sent as plain text, use `html` or `html true` to indicate that the message is HTML.
 
@@ -453,6 +455,7 @@ gam create user <EmailAddress> [ignorenullpassword] <UserAttribute>*
         [alias|aliases <EmailAddressList>]
         [license <SKUID> [product|productid <ProductID>]]
         [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
+            [from <EmailAddress>]
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
@@ -516,6 +519,7 @@ gam update user <UserItem> [ignorenullpassword] <UserAttribute>* [noactionifalia
         (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
         [alias|aliases <EmailAddressList>]
         [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
+            [from <EmailAddress>]
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         [notifyonupdate [<Boolean>]] [setchangepasswordoncreate [<Boolean>]]
@@ -531,6 +535,7 @@ gam update users <UserTypeEntity> [ignorenullpassword] <UserAttribute>* [noactio
         (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
         [alias|aliases <EmailAddressList>]
         [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
+            [from <EmailAddress>]
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         [notifyonupdate [<Boolean>]] [setchangepasswordoncreate [<Boolean>]]
@@ -546,6 +551,7 @@ gam <UserTypeEntity> update users [ignorenullpassword] <UserAttribute>* [noactio
         (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
         [alias|aliases <EmailAddressList>]
         [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
+            [from <EmailAddress>]
             [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
              (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
         [notifyonupdate [<Boolean>]] [setchangepasswordoncreate [<Boolean>]]
