@@ -10,7 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
-#### 6.29.07
+### 6.29.08
+
+Fixed bug where `csvfile -:fieldName` was not properly recognized on Windows.
+
+### 6.29.07
 
 Added option `from <EmailAddress>` to `gam create|update user ... notify <EmailAddressList>` that
 uses `<EmailAddress>` as the from address rather than the admin user identified in oauth2.txt.
