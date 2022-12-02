@@ -43,7 +43,8 @@ gam user user@domain.com check serviceaccount
 <TaskAttribute> ::=
         (title <String>)|
         (notes <String>)|
-	(status needsaction|completed)
+	(status needsaction|completed)|
+        (due <Time>)
 
 <TasklistAttribute> ::=
         (title <String>)
@@ -102,7 +103,7 @@ gam <UserTypeEntity> show tasks [tasklists <TasklistIDEntity>]
         [updatedmin <Time>]
         [showcompleted [<Boolean>]] [showdeleted [<Boolean>]] [showhidden [<Boolean>]] [showall]
         [orderby completed|due|updated]
-        [compact|formatjson]
+        [countsonly|compact|formatjson]
 ```
 By default, tasks are displayed in hierarchical order.
 * `orderby completed` - Display tasks in completed date order regardless of the hierarchy.
@@ -125,7 +126,7 @@ gam <UserTypeEntity> print tasks [tasklists <TasklistIDEntity>] [todrive <ToDriv
         [updatedmin <Time>]
         [showcompleted [<Boolean>]] [showdeleted [<Boolean>]] [showhidden [<Boolean>]] [showall]
         [orderby completed|due|updated]
-        [formatjson [quotechar <Character>]]
+        [countsonly | (formatjson [quotechar <Character>])]
 ```
 By default, tasks are displayed in hierarchical order.
 * `orderby completed` - Display tasks in completed date order regardless of the hierarchy.
@@ -186,14 +187,14 @@ By default, Gam displays the task lists as an indented list of keys and values.
 ### Display all Task Lists
 ```
 gam <UserTypeEntity> show tasklists
-        [formatjson]
+        [countsonly|formatjson]
 ```
 By default, Gam displays the task lists as an indented list of keys and values.
 * `formatjson` - Display the task lists in JSON format
 
 ```
 gam <UserTypeEntity> print tasklists [todrive <ToDriveAttribute>*]
-        [formatjson [quotechar <Character>]]
+        [countsonly | (formatjson [quotechar <Character>])]
 ```
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
