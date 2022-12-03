@@ -79,7 +79,7 @@ gam redirect stdout ./DrivefileUsage.txt append user user@domain.com show drives
 ```
 ### Method 2
 * Generate a list of top level files/folders that a user owns.
-* Delete tnem; orphans are not included
+* Delete them; orphans are not included
 * Generate a list of remaining file/folders (orphans).
 * Delete them.
 
