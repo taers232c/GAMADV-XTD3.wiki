@@ -354,8 +354,8 @@ chrome.devices.AutoUpdateSettings: Auto-update settings.
     WIFI_AND_ETHERNET: Allow automatic updates over Wi-Fi and Ethernet only.
     ALL_CONNECTIONS: Allow automatic updates on all connections, including cellular.
   deviceRollbackToTargetVersion: TYPE_ENUM
-    DISABLED: Do not roll back OS.
-    AND_RESTORE_IF_POSSIBLE: Roll back OS.
+    ROLLBACK_DISABLED: Do not roll back OS.
+    ROLLBACK_AND_RESTORE_IF_POSSIBLE: Roll back OS.
   deviceMinimumVersionAueMessage: TYPE_STRING
     Enforce updates Auto Update Expiration (AUE) message. When a device reaches Auto Update Expiration(https://support.google.com/chrome/a/answer/6220366)automatic software updates from Google will no longer be provided. This text overrides the default message that will be shown on the device.
   autoUpdateHttpDownloadsEnabled: TYPE_BOOL
@@ -537,51 +537,51 @@ chrome.devices.DeviceScreenSettings: Screen settings.
   externalDisplayHeight: TYPE_INT64
     External display height (in pixels).
   externalDisplayScale: TYPE_ENUM
-    NOT_SET: Not set.
-    50_PERCENT: 50%.
-    55_PERCENT: 55%.
-    60_PERCENT: 60%.
-    65_PERCENT: 65%.
-    70_PERCENT: 70%.
-    75_PERCENT: 75%.
-    80_PERCENT: 80%.
-    85_PERCENT: 85%.
-    90_PERCENT: 90%.
-    95_PERCENT: 95%.
-    100_PERCENT: 100%.
-    105_PERCENT: 105%.
-    110_PERCENT: 110%.
-    115_PERCENT: 115%.
-    120_PERCENT: 120%.
-    125_PERCENT: 125%.
-    130_PERCENT: 130%.
-    135_PERCENT: 135%.
-    140_PERCENT: 140%.
-    145_PERCENT: 145%.
-    150_PERCENT: 150%.
+    EXTERNAL_SCALE_NOT_SET: Not set.
+    EXTERNAL_SCALE_50_PERCENT: 50%.
+    EXTERNAL_SCALE_55_PERCENT: 55%.
+    EXTERNAL_SCALE_60_PERCENT: 60%.
+    EXTERNAL_SCALE_65_PERCENT: 65%.
+    EXTERNAL_SCALE_70_PERCENT: 70%.
+    EXTERNAL_SCALE_75_PERCENT: 75%.
+    EXTERNAL_SCALE_80_PERCENT: 80%.
+    EXTERNAL_SCALE_85_PERCENT: 85%.
+    EXTERNAL_SCALE_90_PERCENT: 90%.
+    EXTERNAL_SCALE_95_PERCENT: 95%.
+    EXTERNAL_SCALE_100_PERCENT: 100%.
+    EXTERNAL_SCALE_105_PERCENT: 105%.
+    EXTERNAL_SCALE_110_PERCENT: 110%.
+    EXTERNAL_SCALE_115_PERCENT: 115%.
+    EXTERNAL_SCALE_120_PERCENT: 120%.
+    EXTERNAL_SCALE_125_PERCENT: 125%.
+    EXTERNAL_SCALE_130_PERCENT: 130%.
+    EXTERNAL_SCALE_135_PERCENT: 135%.
+    EXTERNAL_SCALE_140_PERCENT: 140%.
+    EXTERNAL_SCALE_145_PERCENT: 145%.
+    EXTERNAL_SCALE_150_PERCENT: 150%.
   internalDisplayScale: TYPE_ENUM
-    NOT_SET: Not set.
-    50_PERCENT: 50%.
-    55_PERCENT: 55%.
-    60_PERCENT: 60%.
-    65_PERCENT: 65%.
-    70_PERCENT: 70%.
-    75_PERCENT: 75%.
-    80_PERCENT: 80%.
-    85_PERCENT: 85%.
-    90_PERCENT: 90%.
-    95_PERCENT: 95%.
-    100_PERCENT: 100%.
-    105_PERCENT: 105%.
-    110_PERCENT: 110%.
-    115_PERCENT: 115%.
-    120_PERCENT: 120%.
-    125_PERCENT: 125%.
-    130_PERCENT: 130%.
-    135_PERCENT: 135%.
-    140_PERCENT: 140%.
-    145_PERCENT: 145%.
-    150_PERCENT: 150%.
+    INTERNAL_SCALE_NOT_SET: Not set.
+    INTERNAL_SCALE_50_PERCENT: 50%.
+    INTERNAL_SCALE_55_PERCENT: 55%.
+    INTERNAL_SCALE_60_PERCENT: 60%.
+    INTERNAL_SCALE_65_PERCENT: 65%.
+    INTERNAL_SCALE_70_PERCENT: 70%.
+    INTERNAL_SCALE_75_PERCENT: 75%.
+    INTERNAL_SCALE_80_PERCENT: 80%.
+    INTERNAL_SCALE_85_PERCENT: 85%.
+    INTERNAL_SCALE_90_PERCENT: 90%.
+    INTERNAL_SCALE_95_PERCENT: 95%.
+    INTERNAL_SCALE_100_PERCENT: 100%.
+    INTERNAL_SCALE_105_PERCENT: 105%.
+    INTERNAL_SCALE_110_PERCENT: 110%.
+    INTERNAL_SCALE_115_PERCENT: 115%.
+    INTERNAL_SCALE_120_PERCENT: 120%.
+    INTERNAL_SCALE_125_PERCENT: 125%.
+    INTERNAL_SCALE_130_PERCENT: 130%.
+    INTERNAL_SCALE_135_PERCENT: 135%.
+    INTERNAL_SCALE_140_PERCENT: 140%.
+    INTERNAL_SCALE_145_PERCENT: 145%.
+    INTERNAL_SCALE_150_PERCENT: 150%.
 
 chrome.devices.DeviceSecondFactorAuthentication: Integrated FIDO second factor.
   secondFactorAuthentication: TYPE_ENUM
@@ -623,31 +623,31 @@ chrome.devices.DisabledDeviceReturnInstructions: Disabled device return instruct
 
 chrome.devices.DockMacAddress: MAC address pass through.
   dockMacAddressSource: TYPE_ENUM
-    EVICE_DOCK_MAC_ADDRESS: Use pre-assigned MAC address.
-    EVICE_NIC_MAC_ADDRESS: Use Chromebook built-in MAC address.
-    OCK_NIC_MAC_ADDRESS: Use dock built-in MAC address.
+    DEVICE_DOCK_MAC_ADDRESS: Use pre-assigned MAC address.
+    DEVICE_NIC_MAC_ADDRESS: Use Chromebook built-in MAC address.
+    DOCK_NIC_MAC_ADDRESS: Use dock built-in MAC address.
 
 chrome.devices.EnableGranularDeviceHardwareReporting: Report device hardware information.
   reportingHardwareInfoBehavior: TYPE_ENUM
-    DISABLE_ALL: Disable all hardware information reporting.
-    ENABLE_ALL: Enable all hardware information reporting.
-    CUSTOM_WITH_ALLOWLIST: Customize.
+    REPORTING_DISABLE_ALL: Disable all hardware information reporting.
+    REPORTING_ENABLE_ALL: Enable all hardware information reporting.
+    REPORTING_CUSTOM_WITH_ALLOWLIST: Customize.
   reportHardwareInfoCustomAllowlist: TYPE_LIST
     {'value': 'report_vpd_info', 'description': 'Device vital product data info.'}
 
 chrome.devices.EnableGranularDeviceOsReporting: Report device OS information.
   reportingOsInfoBehavior: TYPE_ENUM
-    DISABLE_ALL: Disable all OS reporting.
-    ENABLE_ALL: Enable all OS reporting.
-    CUSTOM_WITH_ALLOWLIST: Customize.
+    REPORTING_DISABLE_ALL: Disable all OS reporting.
+    REPORTING_ENABLE_ALL: Enable all OS reporting.
+    REPORTING_CUSTOM_WITH_ALLOWLIST: Customize.
   reportOsInfoCustomAllowlist: TYPE_LIST
     {'value': 'report_version_info', 'description': 'OS version info.'}
 
 chrome.devices.EnableGranularDeviceTelemetryReporting: Report device telemetry.
   reportingTelemetryBehavior: TYPE_ENUM
-    DISABLE_ALL: Disable all telemetry reporting.
-    ENABLE_ALL: Enable all telemetry reporting.
-    CUSTOM_WITH_ALLOWLIST: Customize.
+    REPORTING_DISABLE_ALL: Disable all telemetry reporting.
+    REPORTING_ENABLE_ALL: Enable all telemetry reporting.
+    REPORTING_CUSTOM_WITH_ALLOWLIST: Customize.
   reportTelemetryCustomAllowlist: TYPE_LIST
     {'value': 'report_hardware_status', 'description': 'Hardware status (deprecated).'}
 
@@ -698,10 +698,10 @@ chrome.devices.Imprivata: Imprivata login screen integration.
     false: Do not use the Imprivata extension on the login screen.
   ackNoticeForImprivataIntegrationEnabledSetToTrue: TYPE_BOOL
   imprivataVersion: TYPE_ENUM
-    BETA: Beta (automatically updating).
-    M81: Pinned to v1 (Compatible with Chrome 81+).
-    M86: Pinned to v2 (Compatible with Chrome 86+).
-    3: Pinned to v3 (Compatible with Chrome 97+).
+    IMPRIVATA_EXTENSION_VERSION_BETA: Beta (automatically updating).
+    IMPRIVATA_EXTENSION_VERSION_M81: Pinned to v1 (Compatible with Chrome 81+).
+    IMPRIVATA_EXTENSION_VERSION_M86: Pinned to v2 (Compatible with Chrome 86+).
+    IMPRIVATA_EXTENSION_VERSION_3: Pinned to v3 (Compatible with Chrome 97+).
   downloadUri: TYPE_STRING
 
 chrome.devices.InactiveDeviceNotifications: Inactive device notifications.
@@ -723,10 +723,10 @@ chrome.devices.kiosk.AccessibilityShortcutsEnabled: Kiosk accessibility shortcut
 
 chrome.devices.kiosk.AcPowerSettings: AC Kiosk power settings.
   acIdleAction: TYPE_ENUM
-    SUSPEND: Sleep.
-    LOGOUT: Logout.
-    SHUTDOWN: Shutdown.
-    DO_NOTHING: Do nothing.
+    IDLE_ACTION_SUSPEND: Sleep.
+    IDLE_ACTION_LOGOUT: Logout.
+    IDLE_ACTION_SHUTDOWN: Shutdown.
+    IDLE_ACTION_DO_NOTHING: Do nothing.
   duration: TYPE_STRING
 
 chrome.devices.kiosk.Alerting: Kiosk device status alerting delivery.
@@ -792,10 +792,10 @@ chrome.devices.kiosk.AutoclickEnabled: Kiosk auto-click enabled.
 
 chrome.devices.kiosk.BatteryPowerSettings: Battery Kiosk power settings.
   batteryIdleAction: TYPE_ENUM
-    SUSPEND: Sleep.
-    LOGOUT: Logout.
-    SHUTDOWN: Shutdown.
-    DO_NOTHING: Do nothing.
+    IDLE_ACTION_SUSPEND: Sleep.
+    IDLE_ACTION_LOGOUT: Logout.
+    IDLE_ACTION_SHUTDOWN: Shutdown.
+    IDLE_ACTION_DO_NOTHING: Do nothing.
   duration: TYPE_STRING
 
 chrome.devices.kiosk.CaretHighlightEnabled: Kiosk caret highlight.
@@ -1273,8 +1273,8 @@ chrome.devices.managedguest.DefaultPrinters: Print preview default.
     CLOUD: Cloud only.
     LOCAL: Local only.
   printerMatching: TYPE_ENUM
-    NAME: Match by name.
-    ID: Match by ID.
+    MATCH_BY_NAME: Match by name.
+    MATCH_BY_ID: Match by ID.
   defaultPrinterPattern: TYPE_STRING
     Default printer. Enter a regular expression that matches the desired default printer selection. The print preview will default to the first printer to match the regular expression. For example, to match a printer named "Initech Lobby", use "Initech Lobby". To match any of {print "initech-lobby-1"}, {print "initech-lobby-2"}, etc. you could use {print "initech-lobby-.$"}. To match {print "initech-lobby-guest"} or {print "initech-partner-guest"}, you could use {print "initech-.*-guest"}.
 
@@ -1741,8 +1741,8 @@ chrome.devices.managedguest.PrintingPaperSizeDefault: Default printing page size
 
 chrome.devices.managedguest.PrintingPinDefault: Default PIN printing mode.
   printingPinDefault: TYPE_ENUM
-    PIN_PRINTING: With PIN.
-    NOT_PIN_PRINTING: Without PIN.
+    DEFAULT_TO_PIN_PRINTING: With PIN.
+    DEFAULT_TO_NOT_PIN_PRINTING: Without PIN.
 
 chrome.devices.managedguest.PrintJobHistoryExpirationPeriodNew: Print job history retention period.
   duration: TYPE_STRING
@@ -1845,8 +1845,8 @@ chrome.devices.managedguest.SafeSearchRestrictedMode: SafeSearch and Restricted 
 
 chrome.devices.managedguest.SafeSitesFilterBehavior: SafeSites URL filter.
   safeSitesFilterBehavior: TYPE_ENUM
-    DISABLED: Do not filter sites for adult content.
-    ENABLED: Filter top level sites (but not embedded iframes) for adult content.
+    SAFE_SITES_FILTER_DISABLED: Do not filter sites for adult content.
+    SAFE_SITES_FILTER_ENABLED: Filter top level sites (but not embedded iframes) for adult content.
 
 chrome.devices.managedguest.SandboxExternalProtocolBlocked: iframe navigation.
   sandboxExternalProtocolBlocked: TYPE_BOOL
@@ -2129,10 +2129,10 @@ chrome.devices.managedguest.WebRtcAllowLegacyTlsProtocols: Legacy TLS/DTLS downg
 
 chrome.devices.managedguest.WebRtcIpHandling: WebRTC IP handling.
   webRtcIpHandling: TYPE_ENUM
-    EFAULT: WebRTC will use all available interfaces when searching for the best path.
-    EFAULT_PUBLIC_AND_PRIVATE_INTERFACES: WebRTC will only use the interface connecting to the public Internet, but may connect using private IP addresses.
-    EFAULT_PUBLIC_INTERFACE_ONLY: WebRTC will only use the interface connecting to the public Internet, and will not connect using private IP addresses.
-    ISABLE_NON_PROXIED_UDP: WebRTC will use TCP on the public-facing interface, and will only use UDP if supported by a configured proxy.
+    DEFAULT: WebRTC will use all available interfaces when searching for the best path.
+    DEFAULT_PUBLIC_AND_PRIVATE_INTERFACES: WebRTC will only use the interface connecting to the public Internet, but may connect using private IP addresses.
+    DEFAULT_PUBLIC_INTERFACE_ONLY: WebRTC will only use the interface connecting to the public Internet, and will not connect using private IP addresses.
+    DISABLE_NON_PROXIED_UDP: WebRTC will use TCP on the public-facing interface, and will only use UDP if supported by a configured proxy.
 
 chrome.devices.managedguest.WebSerialPortAccess: Web Serial API.
   defaultSerialGuardSetting: TYPE_ENUM
@@ -2637,8 +2637,8 @@ chrome.users.AmbientAuthenticationInPrivateModesEnabled: Ambient authentication.
 
 chrome.users.AndroidBackupRestoreServiceEnabled: Control Android backup and restore service.
   arcBackupRestoreServiceEnabled: TYPE_ENUM
-    DISABLED: Backup and restore disabled.
-    UNDER_USER_CONTROL: Let user decides whether to enable backup and restore.
+    BACKUP_AND_RESTORE_DISABLED: Backup and restore disabled.
+    BACKUP_AND_RESTORE_UNDER_USER_CONTROL: Let user decides whether to enable backup and restore.
 
 chrome.users.AndroidGoogleLocationServicesEnabled: Google location services.
   arcGoogleLocationServicesEnabled: TYPE_ENUM
@@ -3056,8 +3056,8 @@ chrome.users.ChromeBrowserDmtokenDeletionEnabled: Device Token Management.
 
 chrome.users.ChromeBrowserUpdates: Chrome browser updates.
   rollbackToTargetVersionEnabled: TYPE_ENUM
-    DISABLED: Do not rollback to target version.
-    ENABLED: Rollback to target version.
+    ROLLBACK_TO_TARGET_VERSION_DISABLED: Do not rollback to target version.
+    ROLLBACK_TO_TARGET_VERSION_ENABLED: Rollback to target version.
   targetVersionPrefixSetting: TYPE_STRING
     Target version prefix. Specifies which version the Chrome browser should be updated to. When a value is set, Chrome will be updated to the version prefixed with this value. For example, if the value is '55.', Chrome will be updated to any minor version of 55 (e.g. 55.24.34.0 or 55.60.2.10). If the value is '55.2.', Chrome will be updated to any minor version of 55.2 (e.g. 55.2.34.100 or 55.2.2.1). If the value is '55.24.34.1', Chrome will be updated to that specific version only. Chrome may stop updating or not rollback if the specified version is more than three major milestones old.
   updateSetting: TYPE_ENUM
@@ -3217,8 +3217,8 @@ chrome.users.DefaultPrinters: Print preview default.
     CLOUD: Cloud only.
     LOCAL: Local only.
   printerMatching: TYPE_ENUM
-    NAME: Match by name.
-    ID: Match by ID.
+    MATCH_BY_NAME: Match by name.
+    MATCH_BY_ID: Match by ID.
   defaultPrinterPattern: TYPE_STRING
     Default printer. Enter a regular expression that matches the desired default printer selection. The print preview will default to the first printer to match the regular expression. For example, to match a printer named "Initech Lobby", use "Initech Lobby". To match any of {print "initech-lobby-1"}, {print "initech-lobby-2"}, etc. you could use {print "initech-lobby-.$"}. To match {print "initech-lobby-guest"} or {print "initech-partner-guest"}, you could use {print "initech-.*-guest"}.
 
@@ -3690,9 +3690,9 @@ chrome.users.LargeCursorEnabled: Large cursor.
 
 chrome.users.LegacySameSiteCookieBehaviorEnabled: Default legacy SameSite cookie behavior.
   legacySameSiteCookieBehaviorEnabled: TYPE_ENUM
-    LEGACY_SAME_SITE_COOKIE_BEHAVIOR: Revert to legacy SameSite behavior for cookies on all sites.
-    SAME_SITE_BY_DEFAULT_COOKIE_BEHAVIOR: Use SameSite-by-default behavior for cookies on all sites.
-    USER_PERSONAL_CONFIGURATION: Use the user's personal configuration for SameSite features.
+    DEFAULT_TO_LEGACY_SAME_SITE_COOKIE_BEHAVIOR: Revert to legacy SameSite behavior for cookies on all sites.
+    DEFAULT_TO_SAME_SITE_BY_DEFAULT_COOKIE_BEHAVIOR: Use SameSite-by-default behavior for cookies on all sites.
+    DEFAULT_TO_USER_PERSONAL_CONFIGURATION: Use the user's personal configuration for SameSite features.
 
 chrome.users.LegacySameSiteCookieBehaviorEnabledForDomainList: Per-site legacy SameSite cookie behavior.
   legacySameSiteCookieBehaviorEnabledForDomainList: TYPE_LIST
@@ -3980,10 +3980,10 @@ chrome.users.PolicyMergelist: Policy mergelist.
 
 chrome.users.PolicyPrecedence: Policy precedence.
   policyPrecedence: TYPE_ENUM
-    DEFAULT: Machine > Machine cloud > OS user > Chrome profile.
-    CLOUD_MACHINE: Machine cloud > Machine > OS user > Chrome profile.
-    CLOUD_USER: Machine > Chrome profile > Machine cloud > OS user.
-    BOTH: Chrome profile > Machine cloud > Machine > OS user.
+    PRECEDENCE_DEFAULT: Machine > Machine cloud > OS user > Chrome profile.
+    PRECEDENCE_CLOUD_MACHINE: Machine cloud > Machine > OS user > Chrome profile.
+    PRECEDENCE_CLOUD_USER: Machine > Chrome profile > Machine cloud > OS user.
+    PRECEDENCE_BOTH: Chrome profile > Machine cloud > Machine > OS user.
 
 chrome.users.Popups: Pop-ups.
   defaultPopupsSetting: TYPE_ENUM
@@ -4052,8 +4052,8 @@ chrome.users.PrintingPaperSizeDefault: Default printing page size.
 
 chrome.users.PrintingPinDefault: Default PIN printing mode.
   printingPinDefault: TYPE_ENUM
-    PIN_PRINTING: With PIN.
-    NOT_PIN_PRINTING: Without PIN.
+    DEFAULT_TO_PIN_PRINTING: With PIN.
+    DEFAULT_TO_NOT_PIN_PRINTING: Without PIN.
 
 chrome.users.PrintingSendUsernameAndFilenameEnabled: CUPS Print job information.
   printingSendUsernameAndFilenameEnabled: TYPE_BOOL
@@ -4089,8 +4089,8 @@ chrome.users.PrintPreviewUseSystemDefaultPrinter: System Default Printer.
 
 chrome.users.PrintRasterizationMode: Print rasterization mode.
   printRasterizationMode: TYPE_ENUM
-    ULL: Full.
-    AST: Fast.
+    FULL: Full.
+    FAST: Fast.
 
 chrome.users.PrivacyScreenEnabled: Privacy screen.
   privacyScreenEnabled: TYPE_ENUM
@@ -4262,8 +4262,8 @@ chrome.users.SafeSearchRestrictedMode: SafeSearch and Restricted Mode.
 
 chrome.users.SafeSitesFilterBehavior: SafeSites URL filter.
   safeSitesFilterBehavior: TYPE_ENUM
-    DISABLED: Do not filter sites for adult content.
-    ENABLED: Filter top level sites (but not embedded iframes) for adult content.
+    SAFE_SITES_FILTER_DISABLED: Do not filter sites for adult content.
+    SAFE_SITES_FILTER_ENABLED: Filter top level sites (but not embedded iframes) for adult content.
 
 chrome.users.SamlLockScreenOfflineSigninTimeLimitDays: SAML single sign-on unlock frequency.
   value: TYPE_INT64
@@ -4531,9 +4531,9 @@ chrome.users.SuppressUnsupportedOsWarning: Unsupported system warning.
 
 chrome.users.SyncSettingsCbcm: Chrome Sync and Roaming Profiles (Chrome Browser - Cloud Managed).
   syncTypeCbcm: TYPE_ENUM
-    CLOUD_DEFAULT_VALUE: Allow Chrome Sync.
-    ROAMING_PROFILES: Allow Roaming Profiles.
-    DISABLED: Disallow Sync.
+    SYNC_CLOUD_DEFAULT_VALUE: Allow Chrome Sync.
+    SYNC_ROAMING_PROFILES: Allow Roaming Profiles.
+    SYNC_DISABLED: Disallow Sync.
   syncTypesListDisabledCbcm: TYPE_LIST
     {'value': 'apps', 'description': 'Apps.'}
   clearBrowsingDataOnExitListCbcm: TYPE_LIST
@@ -4765,10 +4765,10 @@ chrome.users.WebrtcEventLogCollectionAllowed: WebRTC event log collection.
 
 chrome.users.WebRtcIpHandling: WebRTC IP handling.
   webRtcIpHandling: TYPE_ENUM
-    EFAULT: WebRTC will use all available interfaces when searching for the best path.
-    EFAULT_PUBLIC_AND_PRIVATE_INTERFACES: WebRTC will only use the interface connecting to the public Internet, but may connect using private IP addresses.
-    EFAULT_PUBLIC_INTERFACE_ONLY: WebRTC will only use the interface connecting to the public Internet, and will not connect using private IP addresses.
-    ISABLE_NON_PROXIED_UDP: WebRTC will use TCP on the public-facing interface, and will only use UDP if supported by a configured proxy.
+    DEFAULT: WebRTC will use all available interfaces when searching for the best path.
+    DEFAULT_PUBLIC_AND_PRIVATE_INTERFACES: WebRTC will only use the interface connecting to the public Internet, but may connect using private IP addresses.
+    DEFAULT_PUBLIC_INTERFACE_ONLY: WebRTC will only use the interface connecting to the public Internet, and will not connect using private IP addresses.
+    DISABLE_NON_PROXIED_UDP: WebRTC will use TCP on the public-facing interface, and will only use UDP if supported by a configured proxy.
 
 chrome.users.WebRtcLocalIpsAllowedUrls: WebRTC ICE candidate URLs for local IPs.
   webRtcLocalIpsAllowedUrls: TYPE_LIST
