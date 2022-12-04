@@ -10,6 +10,12 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.29.13
+
+Updated status messages in `gam delete|update chromepolicy` to be more informative.
+
+Fixed bug in `gam delete chromepolicy` with schema chrome.users.apps.InstallType.
+
 ### 6.29.12
 
 Fixed issue in `gam update chromepolicy` with schemas `chrome.users.apps.ManagedConfiguration`,

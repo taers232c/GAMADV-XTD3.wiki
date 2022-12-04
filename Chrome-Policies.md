@@ -32,6 +32,7 @@ gam oauth create
 ## Definitions
 ```
 <AppID> ::= <String>
+<JSONData> ::= (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |
 <Namespace> ::= <String>
 <OrgUnitID> ::= id:<String>
 <OrgUnitPath> ::= /|(/<String>)+
@@ -150,11 +151,7 @@ gam create chromepolicyimage <ChromePolicyImageSchemaName> <FileName>
 You can update a policy for all devices/users within an OU or for a specific printer or application within an OU.
 ```
 gam update chromepolicy (<SchemaName> (<Field> <Value>)+)+
-        (<SchemaName>
-          (<Field> <Value>)+ |
-	  (json [charset <Charset>] <JSONData>) |
-          (json file <FileName> [charset <Charset>])
-        )+
+        (<SchemaName> ((<Field> <Value>)+ | <JSONData>))+
         ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
 ```
 You update a schema by specifying its name and one or more fields and values or by using
@@ -216,7 +213,8 @@ gam update chromepolicy chrome.users.ManagedBookmarksSetting  json file bookmark
 ## Delete Chrome policy
 You can delete a policy for all devices/users within an OU or for a specific printer or application within an OU.
 ```
-gam delete chromepolicy <SchemaName>+
+gam delete chromepolicy
+        (<SchemaName> [<JSONData>])+
         ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]
 ```
 ## Display Chrome policies

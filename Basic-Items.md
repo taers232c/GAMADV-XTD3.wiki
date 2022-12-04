@@ -395,7 +395,7 @@
 <HoldItem> ::= <UniqueID>|<String>
 <HostName> ::= <String>
 <iCalUID> ::= <String>
-<JSONData> ::= <String>
+<JSONData> ::= (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |
 <Key> ::= <String>
 <LabelID> ::= Label_<String>
 <LabelName> ::= <String>
