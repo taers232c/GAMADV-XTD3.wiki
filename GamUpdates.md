@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.29.14
+
+Added option `stripcrsfromtitle` to `gam <UserTypeEntity> print|show datastudioassets` that causes carriage returns,
+linefeeds and nulls to be stripped from asset titles.
+
 ### 6.29.13
 
 Updated status messages in `gam delete|update chromepolicy` to be more informative.

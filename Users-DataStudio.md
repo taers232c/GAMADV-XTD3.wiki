@@ -51,6 +51,7 @@ gam <UserTypeEntity> show datastudioassets
           [owner <Emailddress>] [includetrashed]
           [orderby title [ascending|descending]]) |
          (assetids <DataStudioAssetIDEntity>)]
+        [stripcrsfromtitle]
         [formatjson]
 ```
 By default, all assets of type `report` not in the trash are displayed; use the following options to select a subset of assets.
@@ -63,6 +64,9 @@ By default, all assets of type `report` not in the trash are displayed; use the 
 * Specific
   * `assetids <DataStudioAssetIDEntity>` - Display a specific list of `assetids`
 
+The `stripcrsfromtitle` option strips nulls, carriage returns and linefeeds from asset titles.
+Use this option if you discover asset titles containing these special characters; it is not common.
+
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
@@ -71,6 +75,7 @@ gam <UserTypeEntity> print datastudioassets [todrive <ToDriveAttribute>*]
           [owner <Emailddress>] [includetrashed]
           [orderby title [ascending|descending]]) |
          (assetids <DataStudioAssetIDEntity>)]
+        [stripcrsfromtitle]
         [formatjson [quotechar <Character>]]
 ```
 By default, all assets of type `report` not in the trash are displayed; use the following options to select a subset of assets.
@@ -82,6 +87,9 @@ By default, all assets of type `report` not in the trash are displayed; use the 
   * `orderby title [ascending|descending]` - Order of assets
 * Specific
   * `assetids <DataStudioAssetIDEntity>` - Display a specific list of `assetids`
+
+The `stripcrsfromtitle` option strips nulls, carriage returns and linefeeds from asset titles.
+Use this option if you discover asset titles containing these special characters; it is not common.
 
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
