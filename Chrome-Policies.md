@@ -20,6 +20,7 @@
 
 * https://developers.google.com/chrome/policy/guides/policy-api
 * https://developers.google.com/chrome/policy/guides/policy-schemas
+* https://support.google.com/chrome/a/answer/2657289
 
 ## Notes
 To use these features you must add the `Chrome Policy API` to your project and authorize
