@@ -67,6 +67,8 @@ and Cloud Identity Premium accounts. Unfortunately, even if you have the require
 <QueryMemberRestrictions> ::= <String>
         See: https://cloud.google.com/identity/docs/reference/rest/v1/SecuritySettings#MemberRestriction
 
+<JSONData> ::= (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |
+
 <GroupSettingsAttribute> ::=
         (allowexternalmembers <Boolean>)|
         (allowwebposting <Boolean>)|
@@ -129,7 +131,7 @@ and Cloud Identity Premium accounts. Unfortunately, even if you have the require
         (whocanaddreferences all_members|owners_and_managers|managers_only|owners_only|none)|
         (whocanmarkfavoritereplyonowntopic all_members|owners_and_managers|managers_only|owners_only|none)
 <GroupAttribute> ::=
-        (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])|
+        <JSONData>|
         <GroupSettingsAttribute>|
         (whocandiscovergroup allmemberscandiscover|allindomaincandiscover|anyonecandiscover)|
         (whocanassistcontent all_members|owners_and_managers|managers_only|owners_only|none)|

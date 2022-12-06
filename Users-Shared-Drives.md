@@ -63,6 +63,8 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 <ColorValue> ::= <ColorName>|<ColorHex>
 ```
 ```
+<JSONData> ::= (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |
+
 <DriveFileACLRole> ::=
         commenter|contentmanager|editor|fileorganizer|organizer|owner|reader|writer
 <DriveFileACLType> ::= anyone|domain|group|user
@@ -80,14 +82,14 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         "<DriveFilePermissionID>(,<DriveFilePermissionID>)*"
 <DriveFilePermissionEntity> ::=
          <DriveFilePermissionList> |
-         (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>]) |
+         <JSONData> |
          <FileSelector> |
          <CSVFileSelector> |
          <CSVkmdSelector> |
          <CSVDataSelector>
 <DriveFilePermissionIDEntity> ::=
          <DriveFilePermissionIDList> |
-         (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>]) |
+         <JSONData> |
          <FileSelector> |
          <CSVFileSelector> |
          <CSVkmdSelector> |
@@ -285,7 +287,7 @@ gam <UserTypeEntity> add permissions <DriveFileEntity> <DriveFilePermissionEntit
 gam <UserTypeEntity> delete permissions <DriveFileEntity> <DriveFilePermissionIDEntity>
         <PermissionMatch>* [<PermissionMatchAction>]
 ```
-Permission matching only applies when the `(json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])`
+Permission matching only applies when the `<JSONData>`
 variant of `<DriveFilePermissionEntity>` and `<DriveFilePermissionIDEntity>` is used.
 
 When adding permissions from JSON data, there is a default match: `pm not role owner em` that disables ownership changes.

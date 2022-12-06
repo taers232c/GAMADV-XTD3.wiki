@@ -56,6 +56,8 @@ gam user user@domain.com check serviceaccount
 
 ## Definitions
 ```
+<JSONData> ::= (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |
+
 <PeopleResourceName> ::= people/<String>
 <PeopleResourceNameList> ::= "<PeopleResourceName>(,<PeopleResourceName>)*"
 <PeopleResourceNameEntity> ::=
@@ -97,7 +99,7 @@ gam user user@domain.com check serviceaccount
         (interests clear|<String>)|
         (initials <String>)|
         (jot clear|(work|home|other|keywords|user> <String>))|
-        (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])|
+        <JSONData>|
         (language <Language>)|
         (locale clear|<Language>)|
         (location clear|<String>)|
@@ -156,7 +158,7 @@ gam user user@domain.com check serviceaccount
 ```
 <PeopleContactGroupAttribute> ::=
         (clientdata <String> <String>)|
-        (json [charset <Charset>] <JSONData>) | (json file <FileName> [charset <Charset>])|
+        <JSONData>|
         name <String>
 
 <PeopleContactGroupFieldName> ::=

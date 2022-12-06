@@ -17,6 +17,8 @@
 [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
 `gdoc <UserGoogleDoc>` and `gsheet <UserGoogleSheet>`
 
+<JSONData> ::= (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |
+
 ## ListSelector
 A list of items
 ```
@@ -219,11 +221,11 @@ Data fields identified in a `csvkmd` argument.
         <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVSubkeySelector> | <CSVDataSelector>)
 <DriveFilePermissionEntity> ::=
         <DriveFilePermissionList> |
-        (json [charset <Charset>] <JSONData>) | (json file <FileName> [charset <Charset>]) |
+        <JSONData> |
         <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <DriveFilePermissionIDEntity> ::=
         <DriveFilePermissionIDList> |
-        (json [charset <Charset>] <JSONData>) | (json file <FileName> [charset <Charset>]) |
+        <JSONData> |
         <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <DriveFileRevisionIDEntity> ::=
         (<DriveFileRevisionID>) | (id[ |:]<DriveFileRevisionID>) (ids[ |:]<DriveFileRevisionIDList>)

@@ -59,6 +59,8 @@
 <QueryDynamicGroup> ::= <String>
         See: https://cloud.google.com/identity/docs/reference/rest/v1/groups#dynamicgroupquery
 
+<JSONData> ::= (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |
+
 <GroupSettingsAttribute> ::=
         (allowexternalmembers <Boolean>)|
         (allowwebposting <Boolean>)|
@@ -122,7 +124,7 @@
         (whocanaddreferences all_members|owners_and_managers|managers_only|owners_only|none)|
         (whocanmarkfavoritereplyonowntopic all_members|owners_and_managers|managers_only|owners_only|none)
 <GroupAttribute> ::=
-        (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])|
+        <JSONData>|
         <GroupSettingsAttribute>|
         (whocandiscovergroup all_members_can_discover|all_in_domain_can_discover|anyone_can_discover)|
         (whocanassistcontent all_members|owners_and_managers|managers_only|owners_only|none)|

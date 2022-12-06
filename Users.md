@@ -85,6 +85,8 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
         <String> <<String>@<DomainName>> # The outer <> around <String>@<DomainName> are literal, e.g., IT Group<group@domain.com> 
 <EmailAddressList> ::= "<EmailAddress>(,<EmailAddress>)*"
 
+<JSONData> ::= (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |
+
 <GroupItem> ::= <EmailAddress>|<UniqueID>|<String>
 <GroupList> ::= "<GroupItem>(,<GroupItem>)*"
 <GroupRole> ::= owner|manager|member
@@ -247,7 +249,7 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
 ```
 ```
 <UserAttribute> ::=
-        (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])|
+        <JSONData>|
         <UserBasicAttribute>|
         <UserMultiAttribute>|
         <UserClearAttribute>
@@ -640,8 +642,7 @@ If the user's current primary email address does not match the <RegularExpressio
 ## Update a user's attributes with JSON data
 Users's have attributes that can take multiple values: `<UserMultiAttribute>`. Any time one of these attributes is updated,
 the API requires that all values be presented; this makes it difficult to add/delete/update a single value as you have to
-present all of the other values. The `json [charset <Charset>] <JSONData>` and `json file <FileName> [charset <Charset>]`
-options can simplify this process. For example, a user has multiple phone numbers and you have to update their mobile number.
+present all of the other values. The `<JSONData>` option can simplify this process. For example, a user has multiple phone numbers and you have to update their mobile number.
 ```
 $ gam info user user@domain.com phones nogroups nolicenses
 User: user@domain.com

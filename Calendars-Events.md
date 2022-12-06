@@ -58,6 +58,8 @@ Client access works when accessing Resource calendars.
 <TimeZone> ::= <String>
         See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
+<JSONData> ::= (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |
+
 <CalendarItem> ::= <EmailAddress>
 <CalendarList> ::= "<CalendarItem>(,<CalendarItem>)*"
 <CalendarEntity> ::= <CalendarList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
@@ -214,9 +216,8 @@ Client access works when accessing Resource calendars.
         (guestscanseeotherguests <Boolean>)|
         guestscantseeotherguests|
         hangoutsmeet|
-        (json [charset <Charset>] <JSONData>)|
-        (json file <FileName> [charset <Charset>])|
-        (jsonattendees [charset <Charset>] <JSONData>)|
+        <JSONData>|
+        (jsonattendees [charset <Charset>] <String>)|
         (jsonattendees file <FileName> [charset <Charset>])|
         (location <String>)|
         (noreminders|(reminder email|popup <Number>))|
@@ -358,7 +359,7 @@ You can specify attendees in the following ways:
 * `attendeestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>` - One attendee
   * If `<AttendeeAttendance>` is not specified, the attendee is required to attend
   * If `<AttendeeStatus>` is not specified, `needsaction` is chosen
-* `jsonattendees [charset <Charset>] <JSONData>`
+* `jsonattendees [charset <Charset>] <String>`
 * `jsonattendees file <FileName> [charset <Charset>]`
 * `selectattendees [<AttendeeAttendance>] [<AttendeeStatus>] <UserTypeEntity>` - Multiple attendees
   * If `<AttendeeAttendance>` is not specified, all attendees are required to attend
@@ -399,7 +400,7 @@ You can add attendees in the following ways:
 * `attendeestatus [<AttendeeAttendance>] [<AttendeeStatus>] <EmailAddress>` - One attendee
   * If `<AttendeeAttendance>` is not specified, the attendee is required to attend
   * If `<AttendeeStatus>` is not specified, `needsaction` is chosen
-* `jsonattendees [charset <Charset>] <JSONData>`
+* `jsonattendees [charset <Charset>] <String>`
 * `jsonattendees file <FileName> [charset <Charset>]`
 * `selectattendees [<AttendeeAttendance>] [<AttendeeStatus>] <UserTypeEntity>` - Multiple attendees
   * If `<AttendeeAttendance>` is not specified, all attendees are required to attend

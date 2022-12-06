@@ -35,6 +35,8 @@
 <QueryContact> ::= <String>
         https://developers.google.com/google-apps/contacts/v3/reference#contacts-query-parameters-reference
 
+<JSONData> ::= (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |
+
 <ContactID> ::= <String>
 <ContactIDList> ::= "<ContactID>(,<ContactID>)*"
 <ContactEntity> ::=
@@ -119,7 +121,7 @@
 ```
 ```
 <ContactAttribute> ::=
-        (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])|
+        <JSONData>|
         <ContactBasicAttribute>|
         <ContactMultiAttribute>|
         <ContactClearAttribute>

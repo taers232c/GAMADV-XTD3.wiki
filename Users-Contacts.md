@@ -55,6 +55,8 @@ As of version `6.14.04`, There is now support for managing "Other Contacts".
 <QueryContact> ::= <String>
         https://developers.google.com/google-apps/contacts/v3/reference#contacts-query-parameters-reference
 
+<JSONData> ::= (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |
+
 <ContactID> ::= <String>
 <ContactIDList> ::= "<ContactID>(,<ContactID>)*"
 <ContactEntity> ::=
@@ -146,7 +148,7 @@ As of version `6.14.04`, There is now support for managing "Other Contacts".
 ```
 ```
 <ContactAttribute> ::=
-        (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])|
+        <JSONData>|
         <ContactBasicAttribute>|
         <ContactMultiAttribute>|
         <ContactClearAttribute>

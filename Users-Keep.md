@@ -28,6 +28,8 @@ gam user user@domain.com check serviceaccount
 <UserGoogleDoc> ::=
         <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<SharedDriveEntity> <SharedDriveFileNameEntity>)
 
+<JSONData> ::= (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |
+
 <NotesName> ::= notes/<String>
 <NotesNameList> ::= "<NotesName>(,<NotesName)*"
 <NotesNameEntity> ::=
@@ -66,7 +68,7 @@ gam <UserTypeEntity> create note [title <String>]
         ((text <String>)|
          (textfile <FileName> [charset <CharSet>])|
          (gdoc <UserGoogleDoc>)|
-         (([missingtextvalue <String>] (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>]))))
+         (([missingtextvalue <String>] <JSONData>)))
 	[copyacls [copyowneraswriter]]
         [compact|formatjson|nodetails]
 ```
@@ -172,7 +174,7 @@ If `<DriveFileParentAttribute>` is specified, the dowloaded attachments will be 
 ```
 gam <UserTypeEntity> create noteacl <NotesNameEntity>
         (user|group <EmailAddress>)+
-        (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])
+        <JSONData>
         [nodetails]
 ```
 
@@ -183,7 +185,7 @@ By default, Gam displays the user, note name, number of created permissions and 
 ```
 gam <UserTypeEntity> delete noteacl <NotesNameEntity>
         (user|group <EmailAddress>)+
-        (json [charset <Charset>] <JSONData>)|(json file <FileName> [charset <Charset>])
+        <JSONData>
 ```
 Use the `user and `group`` options to specify email addresses.
 
