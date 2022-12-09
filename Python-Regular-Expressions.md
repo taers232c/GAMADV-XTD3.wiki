@@ -16,14 +16,44 @@ When matching, Gam uses the match function which always looks for a match at the
 * ".*Foo Bar$" - match a string that ends with "Foo Bar"
 
 ```
-matchfield|skipfield <FieldName> <RegularExpression>`
-emailmatchpattern <RegularExpression>`
-labelmatchpattern <RegularExpression>`
-namematchpattern <RegularExpression>`
-descriptionmatchpattern <RegularExpression>`
-owneremailmatchpattern <RegularExpression>`
-regex:<RegularExpression>`
-attachmentnamepattern <RegularExpression>`
+Aliases
+aliasmatchpattern <RegularExpression>
+
+Collections
+matchfield|skipfield <FieldName> <RegularExpression>
+keypattern <RegularExpression>
+
+Groups
+emailclearpattern <RegularExpression>
+emailretainpattern <RegularExpression>
+emailmatchpattern <RegularExpression>
+namematchpattern <RegularExpression>
+descriptionmatchpattern [not] <RegularExpression>
+memberemaildisplaypattern <RegularExpression>
+memberemailskippattern <RegularExpression>
+
+Classroom
+owneremailmatchpattern <RegularExpression>
+regex:<RegularExpression>
+attachmentnamepattern <RegularExpression>
+
+Users
+aliasmatchpattern <RegularExpression>
+
+Users Contacts
+emailclearpattern <RegularExpression>
+emailmatchpattern <RegularExpression>
+
+Users Drive Files
+filenamematchpattern <RegularExpression>
+
+Users Gmail Labels
+labelmatchpattern <RegularExpression>
+<LabelName>|regex:<RegularExpression>
+
+Vault
+bucketmatchpattern <RegularExpression>
+objectmatchpattern <RegularExpression>
 ```
 
 ## Sub function
@@ -35,10 +65,17 @@ When substituting, Gam uses the sub function which looks for a match anywhere in
 * "Foo Bar$"` - match a string that ends with "Foo Bar"
 
 ```
-* `keypattern <RegularExpression> keyvalue <String>`
-* `updateprimaryemail <RegularExpression> <EmailReplacement>`
-* `replacefilename <RegularExpression> <String>`
-* `search <RegularExpression> replace <LabelReplacement>`
+Collections
+keypattern <RegularExpression> keyvalue <String>
+
+Users Gmail Labels
+search <RegularExpression> replace <LabelReplacement>
+
+Users Drive
+replacefilename <RegularExpression> <String>
+
+Users
+updateprimaryemail <RegularExpression> <EmailReplacement>
 ```
 
 ### Examples
