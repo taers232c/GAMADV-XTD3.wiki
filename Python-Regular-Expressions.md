@@ -15,45 +15,114 @@ When matching, Gam uses the match function which always looks for a match at the
 * ".*Foo Bar" - match a string that contains "Foo Bar"
 * ".*Foo Bar$" - match a string that ends with "Foo Bar"
 
+Select Aliases to display
 ```
-Aliases
-aliasmatchpattern <RegularExpression>
-
+gam print aliases [todrive <ToDriveAttribute>*]
+        [aliasmatchpattern <RegularExpression>]
+```
 Collections
+```
 matchfield|skipfield <FieldName> <RegularExpression>
 keypattern <RegularExpression>
+```
 
-Groups
-emailclearpattern <RegularExpression>
-emailretainpattern <RegularExpression>
-emailmatchpattern <RegularExpression>
-namematchpattern <RegularExpression>
-descriptionmatchpattern [not] <RegularExpression>
-memberemaildisplaypattern <RegularExpression>
-memberemailskippattern <RegularExpression>
+Display Classroom courses based on owner's email address
+```
+gam print courses [todrive <ToDriveAttribute>*]
+        [owneremailmatchpattern <RegularExpression>]
+```
 
-Classroom
-owneremailmatchpattern <RegularExpression>
-regex:<RegularExpression>
-attachmentnamepattern <RegularExpression>
+Clear Contacts based on email address
+```
+gam <UserTypeEntity> clear contacts
+        emailmatchpattern <RegularExpression>
+        emailclearpattern <RegularExpression>
+```
 
-Users
-aliasmatchpattern <RegularExpression>
+Display Contacts based on email address
+```
+gam <UserTypeEntity> print contacts
+        emailmatchpattern <RegularExpression>
+```
 
-Users Contacts
-emailclearpattern <RegularExpression>
-emailmatchpattern <RegularExpression>
+Delete Gmail labels based on label names
+```
+gam <UserTypeEntity> delete labels regex:<RegularExpression>
+```
 
-Users Drive Files
-filenamematchpattern <RegularExpression>
+Display Gmail messages based on label names
+```
+gam <UserTypeEntity> print|shoe messages|threads
+        [labelmatchpattern <RegularExpression>
+```
 
-Users Gmail Labels
-labelmatchpattern <RegularExpression>
+Display Gmail messages based on sender email address
+```
+gam <UserTypeEntity> print|shoe messages|threads
+        [sendermatchpattern <RegularExpression>]
 <LabelName>|regex:<RegularExpression>
+```
 
-Vault
-bucketmatchpattern <RegularExpression>
-objectmatchpattern <RegularExpression>
+Display Gmail messages based on attachment names
+```
+gam <UserTypeEntity> print|show messages|threads
+        [showattachments [attachmentnamepattern <RegularExpression>]]
+```
+
+Save Gmail message attachments based on attachment names
+```
+gam <UserTypeEntity> show messages|threads
+        [saveattachments [attachmentnamepattern <RegularExpression>]]
+```
+
+Select Groups to display and which members to display
+```
+gam print groups
+        [emailmatchpattern [not] <RegularExpression>] [namematchpattern [not] <RegularExpression>]
+        [descriptionmatchpattern [not] <RegularExpression>]
+        [memberemaildisplaypattern|memberemailskippattern <RegularExpression>]
+```
+
+Select Groups to display membership and which members to display
+```
+gam print group-members
+        [emailmatchpattern [not] <RegularExpression>] [namematchpattern [not] <RegularExpression>]
+        [descriptionmatchpattern [not] <RegularExpression>]
+        [memberemaildisplaypattern|memberemailskippattern <RegularExpression>]
+```
+
+Manage Group membership
+```
+gam update group|groups <GroupEntity> clear [member] [manager] [owner]
+        [emailclearpattern|emailretainpattern <RegularExpression>]
+```
+
+Select User aliases to display
+```
+gam print users
+        [aliasmatchpattern <RegularExpression>]
+```
+
+Display Drive file information based on file names
+```
+gam <UserTypeEntity> print|show filecounts
+        [filenamematchpattern <RegularExpression>]
+gam <UserTypeEntity> print filelist
+        [filenamematchpattern <RegularExpression>]
+gam <UserTypeEntity> print|show filetree
+        [filenamematchpattern <RegularExpression>]
+```
+
+Update Drive file name based on a pattern
+```
+gam <UserTypeEntity> update drivefile <DriveFileEntity>
+        (replacefilename <RegularExpression> <String>)*
+```
+
+Select Vault exports to download
+```
+gam download vaultexport <ExportItem> matter <MatterItem>
+        [bucketmatchpattern <RegularExpression>] [objectmatchpattern <RegularExpression>]
 ```
 
 ## Sub function
@@ -64,24 +133,37 @@ When substituting, Gam uses the sub function which looks for a match anywhere in
 * "Foo Bar"` - match a string that contains "Foo Bar"
 * "Foo Bar$"` - match a string that ends with "Foo Bar"
 
-```
 Collections
+```
 keypattern <RegularExpression> keyvalue <String>
-
-Users Gmail Labels
-search <RegularExpression> replace <LabelReplacement>
-
-Users Drive
-replacefilename <RegularExpression> <String>
-
-Users
-updateprimaryemail <RegularExpression> <EmailReplacement>
 ```
 
-### Examples
-* `search "^Foo Bar$" replace "Doodle"` - replace the entire string "Foo Bar" with "Doodle"
-* `search "^(.+) (.+)$" replace "\2 \1"` - swap the two words separated by space, e.g. "Foo Bar" becomes "Bar Foo"
-* `updateprimaryemail "^(.).*_(.+)@(.+)$" <\1\2@\3>` - replace "first_last@domain.com" with "flast@domain.com"
+Updating Gmail label names uses the search function which looks for a match anywhere in a string.
+```
+gam <UserTypeEntity> update label
+        search <RegularExpression> replace <LabelReplacement>
+
+search "^Foo Bar$" replace "Doodle" - replace the entire string "Foo Bar" with "Doodle"
+
+```
+
+Updating drive file names uses the search function which looks for a match anywhere in a string.
+```
+gam <UserTypeEntity> update drivefile <DriveFileEntity>
+    replacefilename <RegularExpression> <String>
+
+replacefilename "^(.+) (.+)$" "\2 \1" - swap the two words separated by space, e.g. "Foo Bar" becomes "Bar Foo"
+
+```
+Updating user primary email addresses uses the search function which looks for a match anywhere in a string.
+
+```
+gam <UserTypeEntity> update user
+    updateprimaryemail <RegularExpression> <EmailReplacement>
+
+updateprimaryemail "^(.).*_(.+)@(.+)$" <\1\2@\3> - replace "first_last@domain.com" with "flast@domain.com"
+
+```
 
 ## Search function
 When searching, Gam uses the search function which always looks for a match anywhere in a string.
@@ -100,6 +182,7 @@ CSV input and output row filtering use the search function which looks for a mat
         [(any|all):]notregex:<RegularExpression>|
         [(any|all):]notregexcs:<RegularExpression>
 ```
+
 Calendar event matchfields use the search function which looks for a match anywhere in a string.
 ```
 <EventMatchProperty> ::=
