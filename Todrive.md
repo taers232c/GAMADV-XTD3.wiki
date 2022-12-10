@@ -191,6 +191,7 @@ direct the uploaded file to a particular user and location and add a timestamp t
         (tdtimezone <TimeZone>)|
         (tdtitle <String>)|
         (tdcellwrap clip|overflow|wrap)|
+        (tdcellnumberformat text|plain)|
         (tdupdatesheet [<Boolean>])|
         (tduploadnodata [<Boolean>])|
         (tduser <EmailAddress>)
@@ -225,6 +226,7 @@ If `tdfileid <DriveFileID>` is not specified, a new file is created.
 * `tdlocale <Locale>` - The Spreadsheet settings Locale value.
 * `tdtimezone <TimeZone>` - The Spreadsheet settings Timezone value.
 * `tdcellwrap clip|overflow|wrap` - The Spreadsheet cell wrapping strategy.
+* `tdcellnumberformat text|number` - The Spreadsheet number format.
 
 ## Open browser and send email
 * `tdnobrowser` - If False, a browser is opened to view the file uploaded to Google Drive; if not specified, the `todrive_nobrowser` value from gam.cfg is used.
