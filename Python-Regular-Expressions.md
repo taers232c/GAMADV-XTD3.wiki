@@ -162,7 +162,7 @@ search "^Foo Bar$" replace "Doodle" - replace the entire string "Foo Bar" with "
 
 ```
 
-Updating user primary email addresses uses the search function which looks for a match anywhere in a string.
+Updating User primary email addresses uses the search function which looks for a match anywhere in a string.
 
 ```
 gam <UserTypeEntity> update user
