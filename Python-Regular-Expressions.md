@@ -138,6 +138,21 @@ Collections
 keypattern <RegularExpression> keyvalue <String>
 ```
 
+Updating Calendar event descriptions uses the search function which looks for a match anywhere in a string.
+```
+gam calendars <CalendarEntity> update events [<EventEntity>] replacedescription <RegularExpression> <String>
+gam <UserTypeEntity> update events <UserCalendarEntity> [<EventEntity>] replacedescription <RegularExpression> <String>
+```
+
+Updating Drive file names uses the search function which looks for a match anywhere in a string.
+```
+gam <UserTypeEntity> update drivefile <DriveFileEntity>
+    replacefilename <RegularExpression> <String>
+
+replacefilename "^(.+) (.+)$" "\2 \1" - swap the two words separated by space, e.g. "Foo Bar" becomes "Bar Foo"
+
+```
+
 Updating Gmail label names uses the search function which looks for a match anywhere in a string.
 ```
 gam <UserTypeEntity> update label
@@ -147,14 +162,6 @@ search "^Foo Bar$" replace "Doodle" - replace the entire string "Foo Bar" with "
 
 ```
 
-Updating drive file names uses the search function which looks for a match anywhere in a string.
-```
-gam <UserTypeEntity> update drivefile <DriveFileEntity>
-    replacefilename <RegularExpression> <String>
-
-replacefilename "^(.+) (.+)$" "\2 \1" - swap the two words separated by space, e.g. "Foo Bar" becomes "Bar Foo"
-
-```
 Updating user primary email addresses uses the search function which looks for a match anywhere in a string.
 
 ```
