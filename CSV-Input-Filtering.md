@@ -117,7 +117,10 @@ You can include rows for gam csv commands based on column values. You specify a 
 of fields(headers) and the values they must have. `csv_input_row_filter` is used to specify the 
 fields and values. Each field name/expression can appear only once in the list.
 
-All value filters must match for the row to be included in the input.
+You specify whether all or any value filters must match for the row to be included in the input.
+
+* `csv_input_row_filter_mode allmatch` - All value filters must match for the row to be included in the input; this is the default
+* `csv_input_row_filter_mode anymatch` - Any value filter must match for the row to be included in the input
 
 ```
 gam config csv_input_row_filter <RowValueFilterList> ...
@@ -129,7 +132,10 @@ You can exclude rows for gam csv commands based on column values. You specify a 
 of fields(headers) and the values they must not have. `csv_input_row_drop_filter` is used to specify the 
 fields and values. Each field name/expression can appear only once in the list.
 
-If any value filter matches, the row is excluded from the input.
+You specify whether all or any value filters must match for the row to be excluded from the input.
+
+* `csv_input_row_filter_drop_mode allmatch` - If all value filters match, the row is excluded from the input
+* `csv_input_row_filter_drop_mode anymatch` - If any value filter matches, the row is excluded from the input; this is the default
 
 ```
 gam config csv_input_row_drop_filter <RowValueFilterList> ...
