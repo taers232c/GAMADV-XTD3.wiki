@@ -147,10 +147,20 @@ csv_input_row_drop_filter
         A list of expressions used to select specific rows based on column values
         for exclusion from the CSV file read by a gam csv command
         Default: ''
+csv_input_row_drop_filter_mode
+	Allowed values: allmatch|anymatch
+        allmatch - all filters must match for exclusion from the CSV file read by a gam csv command
+        anymatch - any filter must match for exclusion from the CSV file read by a gam csv command
+        Default: 'anymatch'
 csv_input_row_filter
         A list of expressions used to select specific rows based on column values
         for inclusion in the CSV file read by a gam csv command
         Default: ''
+csv_input_row_filter_mode
+	Allowed values: allmatch|anymatch
+        allmatch - all filters must match for inclusion in the CSV file read by a gam csv command
+        anymatch - any filter must match for inclusion in the CSV file read by a gam csv command
+        Default: 'allmatch'
 csv_input_row_limit
         A limit on the number of rows to read from a CSV file; a value of 0 sets no limit.
         The gam csv|loop commands have an option maxrows <Integer> that can override this value.
@@ -205,10 +215,20 @@ csv_output_row_drop_filter
         A list of expressions used to select specific rows based on column values
         for exclusion from the CSV file written by a gam print command
         Default: ''
+csv_output_row_drop_filter_mode
+	Allowed values: allmatch|anymatch
+        allmatch - all filters must match for exclusion from the CSV file written by a gam print command
+        anymatch - any filter must match for exclusion from the CSV file written by a gam print command
+        Default: 'anymatch'
 csv_output_row_filter
         A list of expressions used to select specific rows based on column values
         for inclusion in the CSV file written by a gam print command
         Default: ''
+csv_output_row_filter_mode
+	Allowed values: allmatch|anymatch
+        allmatch - all filters must match for inclusion in the CSV file written by a gam print command
+        anymatch - any filter must match for inclusion in the CSV file written by a gam print command
+        Default: 'allmatch'
 csv_output_row_limit
         A limit on the number of rows to write to a CSV file; a value of 0 sets no limit.
         Default: 0
