@@ -10,6 +10,10 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.29.21
+
+Fixed bugs in `gam selectfilter` that caused traps or inappropriate error messages.
+
 ### 6.29.20
 
 Fixed bug in `gam <UserTypeEntity> archive messages <GroupItem>` that caused a trap.
