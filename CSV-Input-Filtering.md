@@ -5,6 +5,7 @@
 - [Column row filtering](#column-row-filtering)
 - [Column row limiting](#column-row-limiting)
 - [Saving filters in gam.cfg](#saving-filters-in-gamcfg)
+- [Validate filters](#validate-filters)
 
 There are two values in `gam.cfg` that can be used to filter the input from `gam csv` commands.
 * `csv_input_row_filter` - A list or JSON dictionary used to include specific rows based on column values
@@ -230,4 +231,21 @@ You want to process users with phone numbers in the area code 510; the number ca
 ```
 gam redirect csv UserInfo.csv print users fields name,phones
 gam selectinputfilter Filter510 csv UserInfo.csv gam user "~primaryEmail" ...
+```
+
+## Validate filters
+Version `6.30.00` added the `gam comment <String>*` command that can be used to validate input row filters.
+```
+$ more Comment.csv 
+col1,col2
+aaa,111
+bbb,222
+ccc,333
+$ gam config csv_input_row_drop_filter "col1:regex:bbb" csv Comment.csv gam comment "Col1:~~col1~~" "Col2:~~col2~~"
+2022-12-16T12:41:50.045-08:00,0/2,Using 2 processes...
+Col1:aaa Col2:111
+Col1:ccc Col2:333
+$ gam config csv_input_row_filter "col1:regex:bbb"  csv Comment.csv gam comment "Col1:~~col1~~" "Col2:~~col2~~"
+2022-12-18T09:42:26.108-08:00,0/1,Using 1 process...
+Col1:bbb Col2:222
 ```

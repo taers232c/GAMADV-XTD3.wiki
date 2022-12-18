@@ -321,6 +321,7 @@ specify `basicpermissions` and additional permission fields, e.g., `permissions.
 Display file details in indented keyword: value format. The two forms are equivalent.
 ```
 gam <UserTypeEntity> show fileinfo <DriveFileEntity>
+        [returnidonly]
         [filepath|fullpath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [showdrivename] [showshareddrivepermissions]
@@ -329,6 +330,7 @@ gam <UserTypeEntity> show fileinfo <DriveFileEntity>
         [stripcrsfromname]
         [formatjson]
 gam <UserTypeEntity> info drivefile <DriveFileEntity>
+        [returnidonly]
         [filepath|fullpath] [allfields|<DriveFieldName>*|(fields <DriveFieldNameList>)]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [showdrivename] [showshareddrivepermissions]
@@ -337,6 +339,12 @@ gam <UserTypeEntity> info drivefile <DriveFileEntity>
         [stripcrsfromname]
         [formatjson]
 ```
+Use `returnidonly` to display just the file ID of the files in `<DriveFileEntity>`.
+
+Use `filepath` to display the path(s) to the files in `<DriveFileEntity>`.
+
+Use `fullpath` to add additional path information indicating that a file is an Orphan or Shared with me.
+
 When `allfields` is specified (or no fields are specified), use `showdrivename` to display Shared(Team) Drive names.
 An additional API call is required to get each Shared(Team) Drive name; the names are cached so there is only one additional
 API call per Shared(Team) Drive.
@@ -391,6 +399,7 @@ By default, Gam displays the information as an indented list of keys and values.
 ## Display file paths
 ```
 gam <UserTypeEntity> show filepath <DriveFileEntity>
+        [returnpathonly]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])*
         [stripcrsfromname] [fullpath]
 gam <UserTypeEntity> print filepath <DriveFileEntity> [todrive <ToDriveAttribute>*]
@@ -398,6 +407,10 @@ gam <UserTypeEntity> print filepath <DriveFileEntity> [todrive <ToDriveAttribute
         [stripcrsfromname] [fullpath]
         [oneitemperrow]
 ```
+Use `returnpathonly` to display just the file path of the files in `<DriveFileEntity>`.
+
+Use `fullpath` to add additional path information indicating that a file is an Orphan or Shared with me.
+
 The `stripcrsfromname` option strips nulls, carriage returns and linefeeds from drive file names.
 Use this option if you discover filenames containing these special characters; it is not common.
 

@@ -189,7 +189,7 @@ By default, users and their licenses are displayed; use the `countsonly` option 
 
 ## Add licenses
 ```
-gam <UserTypeEntity> add license <SKUID> [product|productid <ProductID>]
+gam <UserTypeEntity> add license <SKUIDList> [product|productid <ProductID>]
         [preview] [actioncsv]
 ```
 If `preview` is specified, the changes will be previewed but not executed.
@@ -209,7 +209,7 @@ that shows the actions performed when updating the licenses.
 
 ## Delete licenses
 ```
-gam <UserTypeEntity> delete|del license <SKUID> [product|productid <ProductID>]
+gam <UserTypeEntity> delete|del license <SKUIDList> [product|productid <ProductID>]
          [preview] [actioncsv]
 ```
 If `preview` is specified, the changes will be previewed but not executed.
@@ -219,8 +219,8 @@ that shows the actions performed when deleting the licenses.
 
 ## Synchronize licenses
 ```
-gam <UserTypeEntity> sync license <SKUID> [product|productid <ProductID>]
-        [addonly|removeonly] [preview] [actioncsv]
+gam <UserTypeEntity> sync license <SKUIDList> [product|productid <ProductID>]
+        [addonly|removeonly] [allskus|onesku] [preview] [actioncsv]
 ```
 * GAM determines which users currently hold a license for `<SKUID>`.
 
@@ -236,7 +236,20 @@ When the `removeonly` option is specified:
 * The license will be deleted for all current license holders that are not in `<UserTypeEntity>`.
 * The license will not be added for all users in `<UserTypeEntity>` that are not current license holders.
 
+Option `allskus|onesku` is required when multiple SKUs are specified.
+
+* `allskus` indicates that users in `<UserTypeEntity>` will  be updated to have all of the SKUs in `<SKUIDList>`.
+  * This is typically used when assigning different types of licenses, such as an Enterprise license and a Voice license.
+* `onesku` indicates that users in `<UserTypeEntity>` with none of the licenses in`<SKUIDList>` will be updated to have the first available license SKU in `<SKUIDList>`.
+  * This is typically used with Google Education Plus or Google Education Standard licenses, which are split across multiple SKUs.
+
 If `preview` is specified, the changes will be previewed but not executed.
 
 If `actioncsv` is specified, a CSV file with columns `user,productId,skuId,action,message` is generated
 that shows the actions performed when adding and deleting the licenses.
+
+### Example
+Assign a Google Workspace for Education Plus license based on availability.
+```
+gam redirect csv ./LicenseUpdates.csv group_users all_google_eduplus_licenses@domain.edu recursive end sync licenses 1010310008,1010310010,1010310009 onesku actioncsv
+```
