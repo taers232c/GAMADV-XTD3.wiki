@@ -79,11 +79,14 @@ Name:value form.
 * Each `<FieldNameFilter>:<RowValueFilter>` pair should be enclosed in `'`.
 * If `<FieldNameFilter>` contains a `:` or a space, it should be enclosed in `\"`.
 * If `<RegularExpression>` or `<DataSelector>` in `<RowValueFilter>` contain a space, it should be enclosed in `\"`.
+* If `<FieldNameFilter>` or `<RegularExpression>` in `<RowValueFilter>` contain a `\` to escape a special character
+or enter a special sequence, enter `\\\`.
 
 Example:
 ```
 csv_output_row_filter "'\"accounts:used_quota_in_mb\":count>15000'"
 csv_output_row_filter "'email:data:\"csvfile gsheet:email user@domain.com FileID Sheet1\"'"
+csv_output_row_filter "'phones.\\\d+.value:regex:(?:^\\\(510\\\) )|(?:^510[- ])\\\d{3}-\\\d{4}'"
 ```
 JSON form.
 ```
@@ -264,12 +267,13 @@ You want a list of groups not created by an administrator.
 ```
 gam config csv_output_row_filter "'adminCreated:boolean:false'" print groups fields admincreated
 ```
-You want a list of users with phone numbers in the area code 510; the number can be in the format `(510) ddd-dddd` or `510-ddd-dddd`.
+You want a list of users with phone numbers in the area code 510; the number can be in the format `(510) ddd-dddd` or `510-ddd-dddd` or `510 ddd-dddd`.
 ```
-gam config csv_output_header_filter "primaryEmail,name.fullName,phones.*value" csv_output_row_filter "'phones.\d+.value:regex:(?:\(510\) )|(?:510-)\d{3}-\d{4}'" print users name phones
+gam config csv_output_header_filter "primaryEmail,name.fullName,phones.*value" csv_output_row_filter "'"'phones.\\\d+.value:regex:(?:^\\\(510\\\) )|(?:^510[- ])\\\d{3}-\\\d{4}'"'" print users name phones
 primaryEmail,name.fullName,phones.0.value
 testuser1@domain.com,Test User1,(510) 555-1212
 testuser2@domain.com,Test User2,510-555-1212
+testuser3@domain.com,Test User3,510 555-1212
 ```
 You want a list of users not in the organization cost center "Tech Support".
 ```
@@ -302,17 +306,18 @@ gam config csv_output_row_limit 10 auto_batch_min 1 redirect csv ./BigQuotaFiles
 ```
 
 ## Saving filters in gam.cfg
-If you define a value for `csv_output_header_filter`, `csv_output_header_drop_filter`, `csv_output_row_filter`, `csv_output_row_drop_filter` or 'csv_output_row_limit`  in the `[DEFAULT]` section of `gam.cfg`,
+If you define a value for `csv_output_header_filter`, `csv_output_header_drop_filter`, `csv_output_row_filter`, `csv_output_row_drop_filter` or 'csv_output_row_limit` in the `[DEFAULT]` section of `gam.cfg`,
 it will apply to every `gam print` command which is probably not desirable. You can store them in `gam.cfg` in named sections.
 ```
 [Filter510]
 csv_output_header_filter = primaryEmail,name.fullName,phones.*value
-csv_output_row_filter = 'phones.\d+.value:regex:(?:\(510\) )|(?:510-)\d{3}-\d{4}'
+csv_output_row_filter = 'phones.\\\d+.value:regex:(?:^\\\(510\\\) )|(?:^510[- ])\\\d{3}-\\\d{4}'
 
 $ gam selectfilter Filter510 print users name phone
 primaryEmail,name.fullName,phones.0.value
 testuser1@domain.com,Test User1,(510) 555-1212
 testuser2@domain.com,Test User2,510-555-1212
+testuser3@domain.com,Test User3,510 555-1212
 ```
 
 If you have multiple customers or domains in separate sections of gam.cfg, you use `select` to choose the customer/domain
@@ -330,10 +335,11 @@ config_dir = goo
 
 [Filter510]
 csv_output_header_filter = primaryEmail,name.fullName,phones.*value
-csv_output_row_filter = 'phones.\d+.value:regex:(?:\(510\) )|(?:510-)\d{3}-\d{4}'
+csv_output_row_filter = 'phones.\\\d+.value:regex:(?:^\\\(510\\\) )|(?:^510[- ])\\\d{3}-\\\d{4}'
 
 $ gam select foo selectfilter Filter510 print users name phone
 primaryEmail,name.fullName,phones.0.value
 testuser1@foo.com,Test User1,(510) 555-1212
 testuser2@foo.com,Test User2,510-555-1212
+testuser3@foo.com,Test User2,510 555-1212
 ```

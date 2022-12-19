@@ -292,10 +292,10 @@ By default, Gam displays the information as an indented list of keys and values.
 This command displays information in CSV format.
 ```
 gam print cigroups [todrive <ToDriveAttribute>*]
-        [(cimember|showownedby <UserItem>)|(select <GroupEntity>)]
+        [(cimember|showownedby <UserItem>)|(select <GroupEntity>)|(query <String>)]
         [emailmatchpattern [not] <RegularExpression>] [namematchpattern [not] <RegularExpression>]
         [descriptionmatchpattern [not] <RegularExpression>]
-        [allfields|(<CIGroupFieldName>* [fields <CIGroupFieldNameList>])]
+        [basic|allfields|(<CIGroupFieldName>* [fields <CIGroupFieldNameList>])]
         [roles <GroupRoleList>] [memberrestrictions]
         [members|memberscount] [managers|managerscount] [owners|ownerscount] [totalcount] [countsonly]
         [types <CIGroupTypeList>]
@@ -307,6 +307,7 @@ By default, all groups in the account are displayed, these options allow selecti
 * `cimember <UserItem>` - Limit display to groups that contain `<UserItem>` as a member
 * `showownedby <UserItem>` - Limit display to groups owned by `<UserItem>`
 * `select <GroupEntity>` - Limit display to the groups specified in `<GroupEntity>`
+* `query <String>` - Limit display to the groups that match the query
 
 These options further limit the list of groups selected above:
 * `emailmatchpattern <RegularExpression>` - Limit display to groups whose email address matches `<RegularExpression>`
@@ -323,7 +324,8 @@ When retrieving lists of Google Groups from API, how many should be retrieved in
 * `maxresults <Number>` - How many groups to retrieve in each API call; default is 500.
 
 By default, only the group email address is displayed, these options specify what group fields to display:
-* `allfields|ciallfields` - All Cloud Identity Group fields are displayed
+* `basic` - Only Cloud Identity Group basic fields are displayed; no additional API calls are required
+* `allfields|ciallfields` - All Cloud Identity Group fields are displayed; an additional API call per group is required
 * `<GroupFieldName>*` - Individual fields to display
 * `fields|cifields <CIGroupFieldNameList>` - A comma separated list of fields to display
 
@@ -362,3 +364,8 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
+
+### Display security groups
+```
+gam print cigroups query "'cloudidentity.googleapis.com/groups.security' in labels"
+```
