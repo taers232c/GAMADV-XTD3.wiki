@@ -10,6 +10,10 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.30.01
+
+Fixed bug in `gam create group <EmailAddress> name <String>` where the group name was set to `<EmailAddress>` rather than `<String>`.
+
 ### 6.30.00
 
 Added option `returnidonly` to `gam <UserTypeEntity> show fileinfo <DriveFileEntity>`
