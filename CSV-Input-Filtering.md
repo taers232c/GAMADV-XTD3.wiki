@@ -225,9 +225,9 @@ If you define a value for `csv_input_row_filter`, `csv_input_row_drop_filter` or
 it will apply to every `gam csv` command which is probably not desirable. You can store them in `gam.cfg` in named sections.
 ```
 [Filter510]
-csv_input_row_filter = 'phones.\d+.value:regex:(?:\(510\) )|(?:510-)\d{3}-\d{4}'
+csv_input_row_filter = 'phones.\\\d+.value:regex:(?:^\\\(510\\\) )|(?:^510[- ])\\\d{3}-\\\d{4}'
 ```
-You want to process users with phone numbers in the area code 510; the number can be in the format `(510) ddd-dddd` or `510-ddd-dddd`.
+You want to process users with phone numbers in the area code 510; the number can be in the format `(510) ddd-dddd` or `510-ddd-dddd` or `510 ddd-dddd`.
 ```
 gam redirect csv UserInfo.csv print users fields name,phones
 gam selectinputfilter Filter510 csv UserInfo.csv gam user "~primaryEmail" ...
