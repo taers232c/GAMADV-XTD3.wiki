@@ -1108,14 +1108,9 @@ gam show drivelabels
 
 Find the label with properties:title: XXX where XXX is the desired label title, then get its id: value
 
-If you don't need the label details for the files, then do this:
+List the files.
 ```
-gam config csv_output_row_filter "labelsIds:regex:PutLabelIdHere" user user@domain.com print filelist fields id,name,labels showlabels ids
-```
-
-If you need the label details for the files do this:
-```
-gam csv_output_row_filter "'labels.\\\d.id:regex:PutLabelIdHere'" user ross print filelist fields id,name,labels showlabels details
+gam config csv_output_row_filter "labelInfo.labels.0.id:regex:PutLabelIdHere" user user@domain.com print filelist fields id,name,labelinfo includelabels PutLabelIdHere
 ```
 
 Adjust the `fields` list as desired.
