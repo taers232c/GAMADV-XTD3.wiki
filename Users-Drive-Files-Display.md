@@ -24,6 +24,7 @@
 - [Display file list](#display-file-list)
   - [File selection by name and entity shortcuts for Display file list](#file-selection-by-name-and-entity-shortcuts-for-display-file-list)
   - [File selection starting point for Display file list](#file-selection-starting-point-for-display-file-list)
+  - [File selection with a particular drive label](#file-selection-with-a-particular-drive-label)
   - [Handle empty file lists](#handle-empty-file-lists)
 
 ## API documentation
@@ -1096,6 +1097,28 @@ testuser@domain.com,Bottom Sheet 12,1,My Drive/Top Folder/Middle Folder 1/Bottom
 testuser@domain.com,Bottom Folder 11,1,My Drive/Top Folder/Middle Folder 1/Bottom Folder 11
 testuser@domain.com,Bottom Sheet 11,1,My Drive/Top Folder/Middle Folder 1/Bottom Folder 11/Bottom Sheet 11
 ```
+
+## File selection with a particular drive label
+The Drive API doesn't support querying for a drive label, so GAM must do the filtering.
+
+Get the label id.
+```
+gam show drivelabels
+```
+
+Find the label with properties:title: XXX where XXX is the desired label title, then get its id: value
+
+If you don't need the label details for the files, then do this:
+```
+gam config csv_output_row_filter "labelsIds:regex:PutLabelIdHere" user user@domain.com print filelist fields id,name,labels showlabels ids
+```
+
+If you need the label details for the files do this:
+```
+gam csv_output_row_filter "'labels.\\\d.id:regex:PutLabelIdHere'" user ross print filelist fields id,name,labels showlabels details
+```
+
+Adjust the `fields` list as desired.
 
 ## Handle empty file lists
 When you execute a `gam print filelist` command with a query or permission match, there may be no files output;
