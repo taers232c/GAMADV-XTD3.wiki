@@ -17,7 +17,7 @@ Updated `gam <UserTypeEntity> create|update drivefileacl <DriveFileEntity>` comm
 ERROR: 403: fileOrganizerOnFoldersInSharedDriveOnly - FileOrganizer role is only allowed on folders.
 ```
 
-Added option `updatesheetprotectedranges to `gam <UserTypeEntity> create|update|delete drivefileacl <DriveFileEntity>`
+Added option `updatesheetprotectedranges` to `gam <UserTypeEntity> create|update|delete drivefileacl <DriveFileEntity>`
 commands that causes GAM to update Sheet Protected Ranges if `<DriveFileEntity>` is a Google Sheet.
 
 ### 6.30.02
