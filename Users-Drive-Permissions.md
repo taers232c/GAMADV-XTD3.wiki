@@ -122,10 +122,11 @@ specify `basicpermissions` and additional permission fields, e.g., `permissions.
 ### Create
 ```
 gam <UserTypeEntity> create|add drivefileacl <DriveFileEntity>
-        anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>)
-        (role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])]
+        anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>) (role <DriveFileACLRole>)
+        [withlink|(allowfilediscovery|discoverable [<Boolean>])] [expiration <Time>]
         [movetonewownersroot [<Boolean>]]
-        [expiration <Time>] [sendemail] [emailmessage <String>]
+        [sendemail] [emailmessage <String>]
+        [updatesheetprotectedranges [<Boolean>]]
         [showtitles] [nodetails|(csv [todrive <ToDriveAttribute>*] [formatjson [quotechar <Character>]])]
 ```
 From the Google Drive API documentation.
@@ -144,6 +145,10 @@ The options `withlink|allowfilediscovery|discoverable` are only valid for ACLs t
 
 The option `expiration <Time>` is only valid for `role commenter|reader|viewer`.
 
+The option `updatesheetprotectedranges` only applies to items in `<DriveFileEntity>` that are Google Sheets.
+  * `false` - Sheet Protected Ranges are not updated; this is the default.
+  * `true` - Sheet Protected Ranges are updated to reflect the new ACL; additional API calls are required.
+
 By default, the file ID is displayed in the output; to see the file name, use the `showtitles`
 option; this requires an additional API call per file.
 
@@ -155,9 +160,14 @@ By default, when an ACL is created, GAM outputs details of the ACL as indented k
 ```
 gam <UserTypeEntity> update drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
         (role <DriveFileACLRole>) [expiration <Time>] [removeexpiration [<Boolean>]]
+        [updatesheetprotectedranges [<Boolean>]]
         [showtitles] [nodetails|(csv [todrive <ToDriveAttribute>*] [formatjson [quotechar <Character>]])]
 ```
 There is no change of parents when a new user is updated to be a file's owner.
+
+The option `updatesheetprotectedranges` only applies to items in `<DriveFileEntity>` that are Google Sheets.
+  * `false` - Sheet Protected Ranges are not updated; this is the default.
+  * `true` - Sheet Protected Ranges are updated to reflect the new ACL; additional API calls are required.
 
 By default, the file ID is displayed in the output; to see the file name, use the `showtitles`
 option; this requires an additional API call per file.
@@ -169,8 +179,13 @@ By default, when an ACL is updated, GAM outputs details of the ACL as indented k
 ### Delete
 ```
 gam <UserTypeEntity> delete|del drivefileacl <DriveFileEntity> <DriveFilePermissionIDorEmail>
+        [updatesheetprotectedranges [<Boolean>]]
         [showtitles]
 ```
+The option `updatesheetprotectedranges` only applies to items in `<DriveFileEntity>` that are Google Sheets.
+  * `false` - Sheet Protected Ranges are not updated; this is the default.
+  * `true` - Sheet Protected Ranges are updated to reflect the new ACL; additional API calls are required.
+
 By default, the file ID is displayed in the output; to see the file name, use the `showtitles`
 option; this requires an additional API call per file.
 
