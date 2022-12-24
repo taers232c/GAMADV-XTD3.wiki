@@ -2,7 +2,6 @@ Update History
 * [GAM Updates](GamUpdates)
 
 Installation
-* [Downloads](Downloads)
 * [How to Install Advanced GAM](How-to-Install-Advanced-GAM)
 * [How to Update Advanced GAM](Downloads)
 * [How to Upgrade from Standard GAM](How-to-Upgrade-from-Standard-GAM)
