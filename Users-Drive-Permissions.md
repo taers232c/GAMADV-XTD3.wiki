@@ -146,8 +146,10 @@ The options `withlink|allowfilediscovery|discoverable` are only valid for ACLs t
 The option `expiration <Time>` is only valid for `role commenter|reader|viewer`.
 
 The option `updatesheetprotectedranges` only applies to items in `<DriveFileEntity>` that are Google Sheets.
-  * `false` - Sheet Protected Ranges are not updated; this is the default.
-  * `true` - Sheet Protected Ranges are updated to reflect the new ACL; additional API calls are required.
+* `false` - Sheet Protected Ranges are not updated; this is the default.
+* `true` - Sheet Protected Ranges are updated to reflect the new ACL; additional API calls are required.
+  * ACLs with role reader or commenter will not be added to protected ranges
+  * ACls with role writer or higher will be added to existing protected ranges
 
 By default, the file ID is displayed in the output; to see the file name, use the `showtitles`
 option; this requires an additional API call per file.
@@ -166,8 +168,10 @@ gam <UserTypeEntity> update drivefileacl <DriveFileEntity> <DriveFilePermissionI
 There is no change of parents when a new user is updated to be a file's owner.
 
 The option `updatesheetprotectedranges` only applies to items in `<DriveFileEntity>` that are Google Sheets.
-  * `false` - Sheet Protected Ranges are not updated; this is the default.
-  * `true` - Sheet Protected Ranges are updated to reflect the new ACL; additional API calls are required.
+* `false` - Sheet Protected Ranges are not updated; this is the default.
+* `true` - Sheet Protected Ranges are updated to reflect the new ACL; additional API calls are required.
+  * ACLs with role reader or commenter will be removed from existing protected ranges
+  * ACls with role writer or higher will be added to existing protected ranges
 
 By default, the file ID is displayed in the output; to see the file name, use the `showtitles`
 option; this requires an additional API call per file.
@@ -183,8 +187,9 @@ gam <UserTypeEntity> delete|del drivefileacl <DriveFileEntity> <DriveFilePermiss
         [showtitles]
 ```
 The option `updatesheetprotectedranges` only applies to items in `<DriveFileEntity>` that are Google Sheets.
-  * `false` - Sheet Protected Ranges are not updated; this is the default.
-  * `true` - Sheet Protected Ranges are updated to reflect the new ACL; additional API calls are required.
+* `false` - Sheet Protected Ranges are not updated; this is the default.
+* `true` - Sheet Protected Ranges are updated to reflect the new ACL; additional API calls are required.
+  * ACLs with any role will be removed from existing protected ranges
 
 By default, the file ID is displayed in the output; to see the file name, use the `showtitles`
 option; this requires an additional API call per file.
