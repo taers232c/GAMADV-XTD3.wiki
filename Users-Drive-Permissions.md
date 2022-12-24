@@ -149,7 +149,7 @@ The option `updatesheetprotectedranges` only applies to items in `<DriveFileEnti
 * `false` - Sheet Protected Ranges are not updated; this is the default.
 * `true` - Sheet Protected Ranges are updated to reflect the new ACL; additional API calls are required.
   * ACLs with role reader or commenter will not be added to protected ranges
-  * ACls with role writer or higher will be added to existing protected ranges
+  * ACLs with role writer or higher will be added to existing protected ranges
 
 By default, the file ID is displayed in the output; to see the file name, use the `showtitles`
 option; this requires an additional API call per file.
@@ -171,7 +171,7 @@ The option `updatesheetprotectedranges` only applies to items in `<DriveFileEnti
 * `false` - Sheet Protected Ranges are not updated; this is the default.
 * `true` - Sheet Protected Ranges are updated to reflect the new ACL; additional API calls are required.
   * ACLs with role reader or commenter will be removed from existing protected ranges
-  * ACls with role writer or higher will be added to existing protected ranges
+  * ACLs with role writer or higher will be added to existing protected ranges
 
 By default, the file ID is displayed in the output; to see the file name, use the `showtitles`
 option; this requires an additional API call per file.
