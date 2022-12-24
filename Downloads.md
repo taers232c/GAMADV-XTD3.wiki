@@ -31,8 +31,18 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
   - Download the archive, extract the contents into some directory.
   - Start a terminal session and cd to the install directory.
 
-* Executable Archive, Manual, Mac OS
-  - `gamadv-xtd3-6.wx.yz-macos-x86_64.tar`
+* Executable Archive, Manual, Mac OS, versions prior to Big Sur
+  - `gamadv-xtd3-6.wx.yz-macos-x86_64-legacy.tar`
+  - Download the archive, extract the contents into some directory.
+  - Start a terminal session and cd to the install directory.
+
+* Executable Archive, Manual, Mac OS, versions Big Sur, Monterey, Ventura - Intel
+  - `gamadv-xtd3-6.wx.yz-macos-x86_64.tar.xz`
+  - Download the archive, extract the contents into some directory.
+  - Start a terminal session and cd to the install directory.
+
+* Executable Archive, Manual, Mac OS versions Big Sur, Monterey, Ventura - M1/M2
+  - `gamadv-xtd3-6.wx.yz-macos-arm64.tar.xz`
   - Download the archive, extract the contents into some directory.
   - Start a terminal session and cd to the install directory.
 
