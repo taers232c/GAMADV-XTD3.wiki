@@ -18,6 +18,9 @@ See: [Downloads](Downloads)
 In these examples, your Google Super admin is shown as admin@domain.com; replace with the
 actual email adddress.
 
+In these examples, the user home folder is shown as /Users/admin; adjust according to your
+specific situation; e.g., /home/administrator.
+
 ### Update your project with local browser to include the additional APIs that GAMADV-XTD3 uses.
 This step may be omitted if you are updating from a recent version.
 ```
@@ -280,6 +283,9 @@ See: [Downloads](Downloads)
 
 In these examples, your Google Super admin is shown as admin@domain.com; replace with the
 actual email adddress.
+
+This example assumes that GAMADV-XTD3 has been installed in C:\GAMADV-XTD3; if you've installed
+GAMADV-XTD3 in another directory, substitute that value in the directions.
 
 These steps assume Command Prompt, adjust if you're using PowerShell.
 
