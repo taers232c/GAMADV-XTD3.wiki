@@ -47,7 +47,7 @@ admin@server:/Users/admin/bin/gamadv-xtd3$ gam config no_browser true save
 ```
 admin@server:/Users/admin/bin/gamadv-xtd3$ gam update project
 
-Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) admin@domain.com
+Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) gam-project-abc-123-xyz? admin@domain.com
 
 Your browser has been opened to visit:
 
@@ -297,7 +297,7 @@ C:\GAMADV-X>gam config no_browser true save
 ```
 C:\GAMADV-XTD3>gam update project
 
-Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) admin@domain.com
+Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) gam-project-abc-123-xyz? admin@domain.com
 
 Your browser has been opened to visit:
 

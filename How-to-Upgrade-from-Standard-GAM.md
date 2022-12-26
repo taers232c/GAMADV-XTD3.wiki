@@ -239,7 +239,7 @@ drwxr-x---+ 2 admin  staff    68 Mar  3 09:23 gamcache
 ```
 admin@server:/Users/admin/bin/gamadv-xtd3$ gam update project
 
-Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) admin@domain.com
+Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) gam-project-abc-123-xyz? admin@domain.com
 
 Your browser has been opened to visit:
 
@@ -274,7 +274,7 @@ admin@server:/Users/admin/bin/gamadv-xtd3$
 admin@server:/Users/admin/bin/gamadv-xtd3$ gam config no_browser true save
 admin@server:/Users/admin/bin/gamadv-xtd3$ gam update project
 
-Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) admin@domain.com
+Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) gam-project-abc-123-xyz? admin@domain.com
 
 Go to the following link in a browser on other computer:
 
@@ -859,7 +859,7 @@ C:\GAMADV-XTD3>dir %GAMCFGDIR%
 ```
 C:\GAMADV-XTD3>gam update project
 
-Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) admin@domain.com
+Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) gam-project-abc-123-xyz? admin@domain.com
 
 Your browser has been opened to visit:
 
@@ -891,7 +891,7 @@ C:\GAMADV-XTD3>
 C:\GAMADV-XTD3>gam config no_browser true save
 C:\GAMADV-XTD3>gam update project
 
-Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) admin@domain.com
+Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) gam-project-abc-123-xyz? admin@domain.com
 
 Go to the following link in a browser on other computer:
 

@@ -3,7 +3,7 @@ Update History
 
 Installation
 * [How to Install Advanced GAM](How-to-Install-Advanced-GAM)
-* [How to Update Advanced GAM](Downloads)
+* [How to Update Advanced GAM](How-to-Update-Advanced-GAM)
 * [How to Upgrade from Standard GAM](How-to-Upgrade-from-Standard-GAM)
 * [How to Upgrade from GAMADV-X or GAMADV-XTD](How-to-Upgrade-from-GAMADV-X-or-GAMADV-XTD)
 * [Install GAM as Python Library](Install-GAM-as-Python-Library)
