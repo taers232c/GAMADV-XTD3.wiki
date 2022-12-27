@@ -65,6 +65,20 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         spreadsheetid|
         spreadsheeturl
 <SpreadsheetFieldList> ::= "<SpreadsheetField>(,<SpreadsheetField>)*"
+<SpreadsheetSheetsField> ::=
+        bandedranges|
+        basicfilter|
+        charts|
+        columngroups|
+        conditionalformats|
+        data|
+        developermetadata|
+        filterviews|
+        merges|
+        properties|
+        protectedranges|
+        rowgroups|
+        slicers
 <SpreadsheetRange> ::= <String>
 <SpreadsheetRangeList> ::= "'<SpreadsheetRange>'(,'<SpreadsheetRange>')*"
 <SpreadsheetValue> ::= "<String>"|<Number>|true|false
@@ -180,7 +194,7 @@ gam user testuser@domain.com update sheet <DriveFileItem> json file Sheet.json
 ## Display information about spreadsheets
 ```
 gam <UserTypeEntity> info|show sheet <DriveFileEntity>
-        [fields <SpreadsheetFieldList>]
+        [fields <SpreadsheetFieldList>] [sheetsfields <SpreadsheetSheetsFieldList>]
         (range <SpreadsheetRange>)* (rangelist <SpreadsheetRangeList>)*
         [includegriddata [<Boolean>]]
         [formatjson]
@@ -189,7 +203,7 @@ The output is formatted for human readability. Use the following option to produ
 * `formatjson` - Display output in JSON format.
 ```
 gam <UserTypeEntity> print sheet <DriveFileEntity> [todrive <ToDriveAttribute>*]
-        [fields <SpreadsheetFieldList>]
+        [fields <SpreadsheetFieldList>] [sheetsfields <SpreadsheetSheetsFieldList>]
         (range <SpreadsheetRange>)* (rangelist <SpreadsheetRangeList>)*
         [includegriddata [<Boolean>]]
         [formatjson [quotechar <Character>]]
