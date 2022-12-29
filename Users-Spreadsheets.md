@@ -12,6 +12,7 @@
 - [Append/update values in a spreadsheet](#appendupdate-values-in-a-spreadsheet)
 - [Extended Examples with show sheetrange](#extended-examples-with-show-sheetrange)
 - [Extended Examples with print sheetrange](#extended-examples-with-print-sheetrange)
+- [Repair an uneditable sheet within a spreadsheet](#repair-an-uneditable-sheet-within-a-spreadsheet)
 
 ## API documentation
 * https://developers.google.com/sheets/api/reference/rest/
@@ -425,4 +426,71 @@ gam redirect csv SheetData.csv multiprocess csv SheetsToUpdate.csv gam user "~Us
 - Update the sheet data
 ```
 gam csv SheetData.csv quotechar "'" gam user "~User" update sheetrange "~spreadsheetId" json "~JSON"
+```
+
+## Repair an uneditable sheet within a spreadsheet
+This example requires GAMADV-XTD3 version 6.30.07.
+
+Identify uneditable sheet; there is no `editors` field.
+```
+$ gam user owner@domain.com info sheet 1234-y9d0nbckO_cnb3xyZhsIh0Hxd9WaqpGPBwxyz fields sheets sheetsfields protectedranges
+User: owner@domain.com, Show Info 1 Spreadsheet
+  Spreadsheet: 1234-y9d0nbckO_cnb3xyZhsIh0Hxd9WaqpGPBwxyz
+...
+    Sheet: Test (5/5)
+      properties:
+        gridProperties:
+          columnCount: 76
+          frozenColumnCount: 1
+          hideGridlines: True
+          rowCount: 60
+        index: 49
+        sheetId: 420957925
+        sheetType: GRID
+        title: Test
+      protectedRanges:
+        protectedRangeId: 2117059324
+        range:
+          sheetId: 420957925
+```
+Make a JSON file that will add the `editors` field.
+```
+$ cat RepairSheet.json
+{"requests": [
+{"updateProtectedRange": {"protectedRange": {"protectedRangeId": 2117059324, "editors": {"users": ["owner@domain.com]}}, "fields": "editors"}}
+]}
+```
+
+Apply the repair update.
+```
+$ gam user owner@domain.com update sheet 1234-y9d0nbckO_cnb3xyZhsIh0Hxd9WaqpGPBwxyz json file RepairSheet.json
+User: user@domain.com, Update 1 Spreadsheet
+  User: owner@domain.com, Spreadsheet: 1234-y9d0nbckO_cnb3xyZhsIh0Hxd9WaqpGPBwxyz, Updated
+    replies:
+```
+
+Verify the repair.
+```
+$ gam user owner@domain.com info sheet 1234-y9d0nbckO_cnb3xyZhsIh0Hxd9WaqpGPBwxyz fields sheets sheetsfields protectedranges
+User: owner@domain.com, Show Info 1 Spreadsheet
+  Spreadsheet: 1234-y9d0nbckO_cnb3xyZhsIh0Hxd9WaqpGPBwxyz
+...
+    Sheet: Test (5/5)
+      properties:
+        gridProperties:
+          columnCount: 76
+          frozenColumnCount: 1
+          hideGridlines: True
+          rowCount: 60
+        index: 49
+        sheetId: 420957925
+        sheetType: GRID
+        title: Test
+      protectedRanges:
+        protectedRangeId: 2117059324
+        editors:
+          users:
+            owner@domain.com
+        range:
+          sheetId: 420957925
 ```
