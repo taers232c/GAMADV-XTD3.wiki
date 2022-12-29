@@ -18,6 +18,8 @@
 
 | Product Name | Product ID |
 |--------------|------------|
+| Assured Controle | 101039 |
+| Beyond Corp Enterprise | 101040 |
 | Cloud Identity Free | 101001 |
 | Cloud Identity Premium | 101005 |
 | Cloud Search | 101035 |
@@ -33,6 +35,8 @@
 
 | License Name | License SKU | Abbreviation  |
 |--------------|-------------|---------------|
+| Assured Controls | 1010390001 | assuredcontrols |
+| Beyond Corp Enterprise | 1010400001 | bce |
 | Cloud Identity Free | 1010010001 | cloudidentity |
 | Cloud Identity Premium | 1010050001 | cloudidentitypremium |
 | Cloud Search | 1010350001 | cloudsearch |
@@ -90,7 +94,11 @@
         101031 |
         101033 |
         101034 |
+        101035 |
+        101036 |
         101037 |
+        101039 |
+        101040 |
         Google-Apps |
         Google-Chrome-Device-Management |
         Google-Drive-storage |
@@ -108,6 +116,8 @@
         4tb | drive4tb | googledrivestorage4tb | Google-Drive-storage-4TB |
         8tb | drive8tb | googledrivestorage8tb | Google-Drive-storage-8TB |
         16tb | drive16tb | googledrivestorage16tb | Google-Drive-storage-16TB |
+        assuredcontrols | 1010390001 |
+        bce | beyondcorp | beyondcorpenterprise | 1010400001 |
         cdm | chrome | googlechromedevicemanagement | Google-Chrome-Device-Management |
         cloudidentity | identity | 1010010001 |
         cloudidentitypremium | identitypremium | 1010050001 |
@@ -127,7 +137,7 @@
         gwesstaff | workspaceeducationstandardstaff | 1010310006 |
         gwesstudent | workspaceeducationstandardstudent | 1010310007 |
         gwetlu | workspaceeducationupgrade | 1010370001 |
-        meetdialing | googlemeetglobaldialing | 1010360001 | 
+        meetdialing | googlemeetglobaldialing | 1010360001 |
         postini | gams | gsuitegams | gsuitepostini | gsuitemessagesecurity | Google-Apps-For-Postini |
         standard | free | Google-Apps |
         vault | googlevault | Google-Vault |
@@ -138,7 +148,7 @@
         wsbizplus | workspacebusinessplus | 1010020025 |
         wsbizplusarchived | workspacebusinessplusarchived | 1010340003 |
         wsbizstan | workspacebusinessstandard | 1010020028 |
-        wsbizstarter | workspacebusinessstarter | 1010020027 | wsbizstart |
+        wsbizstarter | workspacebusinessstarter | wsbizstart | 1010020027 |
         wsentess | workspaceenterpriseessentials | 1010060003 |
         wsentplus | workspaceenterpriseplus | gae | gse | enterprise | gsuiteenterprise | 1010020020 |
         wsentstan | workspaceenterprisestandard | 1010020026 |
