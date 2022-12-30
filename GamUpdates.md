@@ -10,6 +10,15 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.30.09
+
+Added the following shortcuts to `<DriveFileQueryShortcut>`:
+```
+* my_top_files - "'me' in owners and mimeType != application/vnd.google-apps.folder and 'root' in parents"
+* my_top_folders - "'me' in owners and mimeType = application/vnd.google-apps.folder and 'root' in parents"
+* my_top_items - "'me' in owners and 'root' in parents"
+```
+
 ### 6.30.08
 
 Following Jay's lead, added the following License SKUs:
