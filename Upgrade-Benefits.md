@@ -131,7 +131,7 @@ GAMADV-XTD3 supports domain shared contacts and user contacts.
 
 See: [Domain Shared Contacts](Contacts)
 
-See: [Users - Contacts](Users-Contacts)
+See: [Users - People - Contacts & Profiles](Users-People-Contacts-Profiles)
 
 ## Courses
 
@@ -143,6 +143,12 @@ add/delete multiple students/teachers.
 When creating/updating courses, GAMADV-XTD3 can copy settings from another course.
 
 See: [Courses](Courses)
+
+## Data Studia
+
+GAMADV-XTD3 supports commands to display Data Studio assets and display/manage Data Studio permissions
+
+See: [Users - Data Studio](Users-DataStudio)
 
 ## Drive File Copy and Move
 
@@ -182,9 +188,17 @@ GAMADV-XTD3 can send email messages.
 
 See: [Send Email](Send-Email)
 
+## Forms
+
+GAMADV-XTD3 supports commands to manage and display Google Forms.
+
+See: [Users - Forms](Users-Forms)
+
 ## Gmail
 
 GAMADV-XTD3 has commands for displaying Gmail messages.
+
+GAMADV-XTD3 has commands for forwarding Gmail messages.
 
 See: [Users - Gmail - Messages/Threads](Users-Gmail-Messages-Threads)
 
@@ -201,6 +215,10 @@ GAMADV-XTD3 has a more powerful `print group-members` command.
 GAMADV-XTD3 has a more powerful ways of specifying changes to group membership.
 
 See: [Groups Membership](Groups-Membership)
+
+GAMADV-XTD3 has commands to display/manage a user's group membership.
+
+See: [Users - Group Membership](Users-Group-Membership)
 
 ## Keep
 
@@ -233,3 +251,9 @@ See: [Users - Shared Drives](Users-Shared-Drives)
 GAMADV-XTD3 can manipulate Google Sheets.
 
 See: [Users - Spreadsheets](Users-Spreadsheets)
+
+## Tasks
+
+GAMADV-XTD3 supports commands to manage and display Google Tasks.
+
+See: [Users - Tasks](Users-Tasks)
