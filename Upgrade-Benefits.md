@@ -10,12 +10,14 @@
 - [Calendars](#calendars)
 - [Contacts](#contacts)
 - [Courses](#courses)
+- [Data Studio](#data-studio)
 - [Drive File Copy and Move](#drive-file-copy-and-move)
 - [Drive File Orphans](#drive-file-orphans)
 - [Drive File Ownership](#drive-file-ownership)
 - [Drive File Revisions](#drive-file-revisions)
 - [Drive File Transfer](#drive-file-transfer)
 - [Send email messages](#send-email-messages)
+- [Forms](#forms)
 - [Gmail](#gmail)
 - [Groups](#groups)
 - [Keep](#keep)
@@ -23,6 +25,7 @@
 - [Resource Calendars](#resource-calendars)
 - [Shared Drives](#shared-drives)
 - [Spreadsheets](#Spreadsheets)
+- [Tasks](#tasks)
 
 ## Configuration
 
@@ -144,7 +147,7 @@ When creating/updating courses, GAMADV-XTD3 can copy settings from another cours
 
 See: [Courses](Courses)
 
-## Data Studia
+## Data Studio
 
 GAMADV-XTD3 supports commands to display Data Studio assets and display/manage Data Studio permissions
 
