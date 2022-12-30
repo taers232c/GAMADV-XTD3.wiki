@@ -14,6 +14,7 @@
 * https://developers.google.com/drive/v3/reference/files
 
 ## Definitions
+See [Drive File Selection](Drive-File-Selection) for symbols not listed here, such as `<DriveFileEntity>`
 ```
 <SharedDriveID> ::= <String>
 <SharedDriveName> ::= <String>
@@ -104,6 +105,41 @@ gam redirect csv ./TopLevelFilesFolders.csv user user@domain.com print filelist 
 Purge top level files/folders.
 ```
 gam redirect stdout ./PurgeTopLevelFilesFolders.txt multiprocess redirect stderr stdout csv ./TopLevelFilesFolders.csv gam user "~Owner" purge drivefile "~id"
+```
+Get list of remaining files/folders; this list will typically be empty but will list orphans if they exist.
+```
+gam redirect csv ./OrphanFilesFolders.csv user user@domain.com print filelist fields id,name,mimetype,parents fullpath showdepth
+```
+Purge top level orphan files/folders; sub files/folders will also be deleted.
+```
+gam config csv_input_row_filter "depth:count=0" redirect stdout ./PurgeOrphanFilesFolders.txt multiprocess redirect stderr stdout csv ./OrphanFilesFolders.csv gam user "~Owner" purge drivefile "~id"
+```
+Generate list of remaining files/folders; this list should be empty; investigate if not.
+```
+gam redirect csv ./FinalFileList.csv user user@domain.com print filelist fields id,name,mimetype,basicpermissions,parents fullpath showdepth orderby name
+```
+Show updated drive usage.
+```
+gam redirect stdout ./DrivefileUsage.txt append user user@domain.com show drivesettings
+```
+### Method 3
+* GAM version `6.30.09` and higher
+* Generate a list of top level files/folders that a user owns.
+* Delete them; orphans are not included
+* Generate a list of remaining file/folders (orphans).
+* Delete them.
+
+Show current drive usage.
+```
+gam redirect stdout ./DrivefileUsage.txt user user@domain.com show drivesettings
+```
+Get list of top level files/folders if desired.
+```
+gam redirect csv ./TopLevelFilesFolders.csv user user@domain.com print filelist my_top_items fields id,name,mimetype
+```
+Purge top level files/folders.
+```
+gam redirect stdout ./PurgeTopLevelFilesFolders.txt redirect stderr stdout user user@domain.com purge drivefile my_top_items
 ```
 Get list of remaining files/folders; this list will typically be empty but will list orphans if they exist.
 ```

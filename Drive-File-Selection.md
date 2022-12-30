@@ -63,6 +63,9 @@
         my_shortcuts |
         my_3p_shortcuts |
         my_items |
+        my_top_files |
+        my_top_folders |
+        my_top_items |
         others_files |
         others_folders |
         others_forms |
@@ -241,6 +244,7 @@ The options combine ownership and broad MIME type selections.
 <DriveFileQueryShortcut> ::=
         all_files | all_folders | all_google_files | all_non_google_files | all_items |
         my_files | my_folders | my_google_files | my_non_google_files | my_items |
+        my_top_files | my_top_folders | my_top_items |
         others_files | others_folders | others_google_files | others_non_google_files | others_items |
         writable_files
 ```
@@ -254,6 +258,9 @@ The options combine ownership and broad MIME type selections.
 * my_google_files - "'me' in owners and mimeType != application/vnd.google-apps.folder and mimeType contains 'vnd.google'"
 * my_non_google_files - "'me' in owners and not mimeType contains 'vnd.google'"
 * my_items - "'me' in owners"
+* my_top_files - "'me' in owners and mimeType != application/vnd.google-apps.folder and 'root' in parents"
+* my_top_folders - "'me' in owners and mimeType = application/vnd.google-apps.folder and 'root' in parents"
+* my_top_items - "'me' in owners and 'root' in parents"
 * others_files - "not 'me' in owners and mimeType != application/vnd.google-apps.folder"
 * others_folders - "not 'me' in owners and mimeType = application/vnd.google-apps.folder"
 * others_google_files - "not 'me' in owners and mimeType != application/vnd.google-apps.folder and mimeType contains 'vnd.google'"
