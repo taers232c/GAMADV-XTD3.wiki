@@ -216,7 +216,7 @@ An advisor wants to monitor the course calendars for a student.
 gam user advisor@domain.com add calendars courses_with_student student@domain.com
 ```
 
-### Display specific calendars
+## Display specific calendars from list
 ### Display as an indented list of keys and values.
 ```
 gam <UserTypeEntity> info calendars <UserCalendarEntity>
