@@ -10,7 +10,7 @@
   - [Display calendar settings](#display-calendar-settings)
   - [Modify calendar settings](#modify-calendar-settings)
 - [Manage calendar lists](#manage-calendar-lists)
-- [Display specific calendars](#display-specific-calendars)
+- [Display specific calendar from list](#display-specific-calendar-from-list)
 - [Display calendar lists](#display-calendar-lists)
 
 ## API documentation
