@@ -10,6 +10,7 @@
   - [Display calendar settings](#display-calendar-settings)
   - [Modify calendar settings](#modify-calendar-settings)
 - [Manage calendar lists](#manage-calendar-lists)
+- [Display specific calendars](#display-specific-calendars)
 - [Display calendar lists](#display-calendar-lists)
 
 ## API documentation
@@ -70,6 +71,21 @@
                                       <CSVkmdSelector> | <CSVDataSelector>)|
         <CalendarSelectProperty>*
 
+<UserCalendarSettingsField> ::=
+        autoaddhangouts|
+        datefieldorder|
+        defaulteventlength|
+        format24hourtime|
+        hideinvitations|
+        hideweekends|
+        locale|
+        remindonrespondedeventsonly|
+        showdeclinedevents|
+        timezone|
+        usekeyboardshortcuts|
+        weekstart
+<UserCalendarSettingsFieldList> ::= "<UserCalendarSettingsField>(,<UserCalendarSettingsField>)*"
+
 <CalendarColorIndex> ::= <Number in range 1-24>
 <CalendarColorName> ::=
         amethyst|avocado|banana|basil|birch|blueberry|
@@ -97,6 +113,26 @@
         (location <String>)|
         (summary <String>)|
         (timezone <TimeZone>)
+
+<CalendarListField> ::=
+        accessrole|
+        backgroundcolor|
+        colorid|
+        conferenceproperties|
+        defaultreminders|
+        deleted|
+        description|
+        foregroundcolor|
+        hidden|
+        id|
+        location|
+        notificationsettings|
+        primary|
+        selected|
+        summary|
+        summaryoverride|
+        timezone
+<CalendarListFieldList> ::= "<CalendarListField>(,<CalendarListField>)*"
 ```
 ## Calendar colors
 The calendar color grid presented in calendar.google.com and `<CalendarColorIndex>` are related like this:
@@ -126,12 +162,16 @@ The calendar color grid presented in calendar.google.com and `<CalendarColorInde
 
 ## Display calendar UI settings
 ```
-gam <UserTypeEntity> show calsettings [formatjson]
+gam <UserTypeEntity> show calsettings
+        [fields <UserCalendarSettingsFieldList>]
+        [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam <UserTypeEntity> print calsettings [todrive <ToDriveAttribute>*] [formatjson [quotechar <Character>]]
+gam <UserTypeEntity> print calsettings [todrive <ToDriveAttribute>*]
+        [fields <UserCalendarSettingsFieldList>]
+        [formatjson [quotechar <Character>]]
 ```
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
@@ -176,13 +216,25 @@ An advisor wants to monitor the course calendars for a student.
 gam user advisor@domain.com add calendars courses_with_student student@domain.com
 ```
 
+### Display specific calendars
+### Display as an indented list of keys and values.
+```
+gam <UserTypeEntity> info calendars <UserCalendarEntity>
+        [fields <CalendarListFieldList>] [permissions]
+        [formatjson]
+```
+* `permissions` adds permission information for user owned calendars to the output.
+
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+
 ## Display calendar lists
 ### Display as an indented list of keys and values.
 ```
 gam <UserTypeEntity> show calendars
          [primary] <CalendarSelectProperty>*
          [noprimary] [nogroups] [noresources] [nosystem] [nousers]
-         [permissions]
+         [fields <CalendarListFieldList>] [permissions]
          [formatjson]
 ```
 By default, information for all visible, non-deleted calendars is shown.
@@ -207,7 +259,7 @@ By default, Gam displays the information as an indented list of keys and values.
 gam <UserTypeEntity> print calendars [todrive <ToDriveAttribute>*]
          [primary] <CalendarSelectProperty>*
          [noprimary] [nogroups] [noresources] [nosystem] [nousers]
-         [permissions]
+         [fields <CalendarListFieldList>] [permissions]
          [formatjson] [delimiter <Character>] [quotechar <Character>]
 ```
 By default, information for all visible, non-deleted calendars is shown.

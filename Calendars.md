@@ -2,9 +2,8 @@
 - [Notes](#Notes)
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
-- [Manage calendar settings](#manage-calendar-settings)
-  - [Display calendar settings](#display-calendar-settings)
-  - [Modify calendar settings](#modify-calendar-settings)
+- [Modify calendar settings](#modify-calendar-settings)
+- [Display calendar settings](#display-calendar-settings)
 
 ## Notes
 These commands use Client access for all commands except those that reference user's primary calendars
@@ -31,16 +30,32 @@ Client access works when accessing Resource calendars.
         (location <String>)|
         (summary <String>)|
         (timezone <TimeZone>)
+
+<CalendarSettingsField> ::=
+        conferenceproperties|
+        description|
+        id|
+        location|
+        summary|
+        timezone
+<CalendarSettingsFieldList> ::= "<CalendarSettingsField>(,<CalendarSettingsField>)*"
 ```
-## Manage calendar settings
-### Display calendar settings
+## Modify calendar settings
 ```
-gam calendar <CalendarEntity> show settings [formatjson]
+gam calendar <CalendarEntity> modify <CalendarSettings>+
+```
+## Display calendar settings
+```
+gam calendar <CalendarEntity> show settings
+        [fields <CalendarSettingsFieldList>]
+        [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam calendar <CalendarEntity> print settings [todrive <ToDriveAttribute>*] [formatjson [quotechar <Character>]]
+gam calendar <CalendarEntity> print settings [todrive <ToDriveAttribute>*]
+        [fields <CalendarSettingsFieldList>]
+        [formatjson [quotechar <Character>]]
 ```
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
@@ -48,7 +63,3 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
 
-### Modify calendar settings
-```
-gam calendar <CalendarEntity> modify <CalendarSettings>+
-```
