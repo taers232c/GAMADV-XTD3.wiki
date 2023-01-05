@@ -112,11 +112,13 @@ testuser3@domain.com,testgroup2@domain.com,OWNER,ACTIVE,NONE
 ## Delete users from groups
 ```
 gam <UserTypeEntity> delete group|groups
-        [(domain <DomainName>)|(customerid <CustomerID>)|<GroupEntity>]
+        [(domain <DomainName>)|(customerid <CustomerID>)|
+         (emailmatchpattern [not] <RegularExpression>)|<GroupEntity>]
 ```
 By default, users will be deleted from all groups of which they are a member, these options allow selection of subsets of groups:
 * `domain <DomainName>` - Delete from all groups in the domain `<DomainName>` of which they are a member
 * `customerid <CustomerID>` - For resellers, delete from all groups in a resold workspace of which they are a member
+* `emailmatchpattern [not] <RegularExpression>` - Delete from all groups of which they are a member based on (not) matching the group email address
 * `<GroupEntity>` - Delete from a specific list of groups
 
 ### Basic Examples
