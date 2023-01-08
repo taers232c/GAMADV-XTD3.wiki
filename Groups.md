@@ -8,6 +8,7 @@
 - [Transition to new Group Settings](#transition-to-new-Group-settings)
 - [Collaborative Inbox](#collaborative-inbox)
 - [Definitions](#definitions)
+- [GUI API name mapping](#gui-api-name-mapping)
 - [Manage groups](#manage-groups)
 - [Update a group's settings with JSON data](#update-a-groups-settings-with-JSON-data)
 - [Display information about specific groups](#display-information-about-specific-groups)
@@ -214,6 +215,14 @@
         updatetime
 <CIGroupFieldNameList> ::= "<CIGroupFieldName>(,<CIGroupFieldName>)*"
 ```
+## GUI API name mapping
+```
+GUI: Who can see group, API: whoCanDiscoverGroup
+GUI: Who can view members, API: whoCanViewMembership
+GUI: Who can view member email addresses, API: Not available
+GUI: Who can view conversations, API: whoCanViewGroup
+```
+
 ## Manage groups
 
 These commands allow you to create, update and delete groups.
