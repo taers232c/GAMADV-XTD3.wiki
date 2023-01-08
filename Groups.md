@@ -218,9 +218,11 @@
 ## GUI API name mapping
 ```
 GUI: Who can see group, API: whoCanDiscoverGroup
+GUI: Who can join group, API: whoCanJoin
 GUI: Who can view members, API: whoCanViewMembership
 GUI: Who can view member email addresses, API: Not available
 GUI: Who can view conversations, API: whoCanViewGroup
+GUI: Who can manage members, API: whoCanModerateMembers
 ```
 
 ## Manage groups
