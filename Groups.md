@@ -8,7 +8,7 @@
 - [Transition to new Group Settings](#transition-to-new-Group-settings)
 - [Collaborative Inbox](#collaborative-inbox)
 - [Definitions](#definitions)
-- [GUI API option mapping](#gui-api-option-mapping)
+- [GUI API Group settings mapping](#gui-api-group_settings-mapping)
 - [Manage groups](#manage-groups)
 - [Update a group's settings with JSON data](#update-a-groups-settings-with-JSON-data)
 - [Display information about specific groups](#display-information-about-specific-groups)
@@ -215,9 +215,12 @@
         updatetime
 <CIGroupFieldNameList> ::= "<CIGroupFieldName>(,<CIGroupFieldName>)*"
 ```
-## GUI API option mapping
-| GUI option | API option |
+## GUI API Group settings mapping
+| GUI setting | API setting |
 |------------|------------|
+| Group name | name |
+| Group email | email |
+| Group description | description |
 | Welcome message | Not available |
 | Collaborative Inbox | enableCollaborativeInbox |
 | Enable shared labels for this group | Not available |
