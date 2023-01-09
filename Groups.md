@@ -216,6 +216,8 @@
 <CIGroupFieldNameList> ::= "<CIGroupFieldName>(,<CIGroupFieldName>)*"
 ```
 ## GUI API Group settings mapping
+The entries appear in the order presented on the GUI Group settings page.
+
 | GUI setting | API setting |
 |------------|------------|
 | Group name | name |
