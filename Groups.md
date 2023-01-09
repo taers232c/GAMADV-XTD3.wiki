@@ -227,10 +227,12 @@
 | Who can view conversations | whoCanViewGroup |
 | Who can post | whoCanPostMessage |
 | Who can view members | whoCanViewMembership |
+| Identification required for new members | Not available |
 | Who can contact group owners | whoCanContactOwner |
 | Who can view member email addresses | Not available |
 | Allow Email Posting | Not available |
 | Allow web posting | allowWebPosting |
+| Conversation history | isArchived |
 | Who can reply privately to authors | Not available |
 | Who can attach files | Not available |
 | Who can moderate content | whoCanModerateContent |
