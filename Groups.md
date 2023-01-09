@@ -8,7 +8,7 @@
 - [Transition to new Group Settings](#transition-to-new-Group-settings)
 - [Collaborative Inbox](#collaborative-inbox)
 - [Definitions](#definitions)
-- [GUI API Group settings mapping](#gui-api-group_settings-mapping)
+- [GUI API Group settings mapping](#gui-api-group-settings-mapping)
 - [Manage groups](#manage-groups)
 - [Update a group's settings with JSON data](#update-a-groups-settings-with-JSON-data)
 - [Display information about specific groups](#display-information-about-specific-groups)
