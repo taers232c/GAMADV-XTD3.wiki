@@ -27,6 +27,9 @@ if __name__ == '__main__':
     multiprocessing.set_start_method('fork')
   gam.initializeLogging()
 #
-  gam.CallGAMCommand(['gam', 'version'])
-  gam.CallGAMCommand(['gam', 'info', 'domain'])
+  # Issue command, output goes to stdout/stderr
+  rc = gam.CallGAMCommand(['gam', 'version'])
+  rc = gam.CallGAMCommand(['gam', 'info', 'domain'])
+  # Issue command, redirect stdout/stderr
+  rc = gam.CallGAMCommand(['gam', 'redirect', 'stdout', 'domain.txt', 'redirect', 'stderr', 'stdout', 'info', 'domain'])
 ```
