@@ -122,7 +122,7 @@ gam update group|groups <GroupEntity> create|add [<GroupRole>]
         [notsuspended|suspended] [notarchived|archived]
         [[delivery] <DeliverySetting>]
         [preview] [actioncsv]
-        <UserTypeEntity>
+        <UserItem>|<UserTypeEntity>
 ```
 When `<UserTypeEntity>` specifies a group or groups:
 * `usersonly` - Only the user members from the specified groups are added
@@ -171,7 +171,7 @@ gam update group|groups <GroupEntity> delete|remove [<GroupRole>]
         [usersonly|groupsonly]
         [notsuspended|suspended] [notarchived|archived]
         [preview] [actioncsv]
-        <UserTypeEntity>
+        <UserItem>|<UserTypeEntity>
 ```
 `<GroupRole>` is ignored, deletions take place regardless of role.
 
@@ -218,7 +218,7 @@ gam update group|groups <GroupEntity> sync [<GroupRole>]
         [remove_domain_nostatus_members]
         [[delivery] <DeliverySetting>]
         [preview] [actioncsv]
-        <UserTypeEntity>
+        <UserItem>|<UserTypeEntity>
 ```
 If `<GroupRole>` is not specified, `member` is assumed.
 
@@ -356,7 +356,7 @@ gam update group|groups <GroupEntity> update [<GroupRole>]
         [[delivery] <DeliverySetting>]
         [createifnotfound]
         [preview] [actioncsv]
-        <UserTypeEntity>
+        <UserItem>|<UserTypeEntity>
 ```
 There are two items that can be updated: role and delivery. If neither option is specified,
 the users are updated to members; this is the behavior from previous versions. Otherwise,
@@ -542,7 +542,7 @@ gam redirect stdout ./OwnerUpdates.txt redirect stderr stdout update group csvkm
 Display user's group membership information. Delivery information is displayed; an additional API call per user is required.
 ```
 gam <UserTypeEntity> info member|group-members <GroupEntity>
-gam info member|group-members <UserTypeEntity> <GroupEntity>
+gam info member|group-members <UserItem>|<UserTypeEntity> <GroupEntity>
 ```
 
 ## Display group membership in CSV format
