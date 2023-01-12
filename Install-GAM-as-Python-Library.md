@@ -8,7 +8,7 @@ Scroll down to Install Git
 
 You can install GAM as a Python library with pip.
 ```
-pip install git+https://github.com/taers232c/GAMADV-XTD3.git#subdirectory=src  --use-pep517
+pip install git+https://github.com/taers232c/GAMADV-XTD3.git#subdirectory=src --use-pep517
 ```
 
 ```
