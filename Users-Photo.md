@@ -59,7 +59,7 @@ gam <UserTypeEntity> delete|del photo
 ```
 gam <UserTypeEntity> get profilephoto
         [drivedir|(targetfolder <FilePath>)] [filename <FileNamePattern>]
-        [noshow] [returnurlonly]
+        [noshow] [returnurlonly] [size <Integer>]
 ```
 By default, the user's photo will be downloaded into the current working directory.
 * `drivedir` - The photo will be downloaded to the directory specified by `drive_dir` in gam.cfg
@@ -74,3 +74,5 @@ By default, the Base64 encoded data is dumped to stdout.
 * `noshow` suppresses dumping the photo data to stdout.
 
 Use the `returnurlonly` option to get the URL of the profile photo but not the photo itself.
+
+Use `size <Integer>` to specify the size in pixels of the file to download.
