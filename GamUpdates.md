@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.30.14
+
+Fixed bug in `gam <UserTypeEntity> print|show peopleprofile fields ...` where metadata was being displayed
+even when `showmetadata` was not specified.
+
 ### 6.30.13
 
 Fixed bug in `gam <UserTypeEntity> show fileinfo <DriveFileEntity> fields shortcutdetails.targetid` that caused a trap.
