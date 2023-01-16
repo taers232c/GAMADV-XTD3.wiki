@@ -14,6 +14,7 @@
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
+* https://support.google.com/a/answer/7374057
 
 ## Query documentation
 * https://developers.google.com/drive/api/v3/search-files
