@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.30.16
+
+Added option `nodefault` to `gam <UserTypeEntity> get profilephoto` that causes GAM to display an
+error message and set the return code to 50 if the user has a default profile photo.
+
 ### 6.30.15
 
 Added option `gphoto <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>` to `gam <UserTypeEntity> update photo`
