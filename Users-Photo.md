@@ -1,8 +1,10 @@
 # Users - Photo
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
-- [Upload a user's Gmail photo specifying full path](#upload-a-users-gmail-photo-specifying-full-path)
-- [Upload a user's Gmail photo specifying separate path and filename](#upload-a-users-gmail-photo-specifying-separate-path-and-filename)
+- [Upload a user's Gmail photo from a default file](#upload-a-users-gmail-photo-from-a-default-file)
+- [Upload a user's Gmail photo specifying file name](#upload-a-users-gmail-photo-specifying-file-name)
+- [Upload a user's Gmail photo specifying separate path and file name](#upload-a-users-gmail-photo-specifying-separate-path-and-file name)
+- [Upload a user's Gmail photo specifying a Google Drive owner and file name](#upload-a-users-Gmail-photo-specifying-a-google-drive-owner-and-file name)
 - [Download a user's Gmail photo](#download-a-users-gmail-photo)
 - [Delete a user's Gmail photo](#delete-a-users-gmail-photo)
 - [Download a user's Profile photo](#download-a-users-profile-photo)
@@ -11,15 +13,23 @@
 * https://developers.google.com/admin-sdk/directory/reference/rest/v1/users/photos
 * https://developers.google.com/people/api/rest/v1/people
 
-## Upload a user's Gmail photo specifying full path
+## Upload a user's Gmail photo from a default file
+```
+gam <UserTypeEntity> update photo
+```
+* The default file is named `#email#.jpg` in the current working directory.
+    * `#email#` will be replaced by the user's full email address
+
+## Upload a user's Gmail photo specifying file name
 ```
 gam <UserTypeEntity> update photo <FileNamePattern>
 ```
-* `<FileNamePattern>` should be a full file path and name
+By default, the user's photo will be uploaded from the current working directory.
+* `<FileNamePattern>` can be a full file path/name or just a file name
     * `#email#` and `#user#` will be replaced by the user's full email address
     * `#username#` will be replaced by the local part of the user's email address
 
-## Upload a user's Gmail photo specifying separate path and filename
+## Upload a user's Gmail photo specifying separate path and file name
 ```
 gam <UserTypeEntity> update photo
         [drivedir|(sourcefolder <FilePath>)] [filename <FileNamePattern>]
@@ -28,8 +38,17 @@ By default, the user's photo will be uploaded from the current working directory
 * `drivedir` - The photo will be uploaded from the directory specified by `drive_dir` in gam.cfg
 * `sourcefolder <FilePath>` - The photo will be uploaded from `<FilePath>`
 
-By default, the user's photo will be named `<UserEmailAddress>.jpg`
-* `filename <FileNamePattern>` - The uploaded file name is `<FileNamePattern>`
+* `filename <FileNamePattern>` - A file name
+    * `#email#` and `#user#` will be replaced by the user's full email address
+    * `#username#` will be replaced by the local part of the user's email address
+
+## Upload a user's Gmail photo specifying a Google Drive owner and file name
+```
+gam <UserTypeEntity> update photo
+        gphoto <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>
+```
+* `<DriveFileIDEntity>` - A file ID
+* `<DriveFileNameEntity>` - A file name
     * `#email#` and `#user#` will be replaced by the user's full email address
     * `#username#` will be replaced by the local part of the user's email address
 
