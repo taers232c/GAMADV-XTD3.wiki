@@ -53,10 +53,11 @@ You create projects that define these authorizations.
 Verify the following steps:
 * See https://support.google.com/a/answer/9197205?hl=en
 * Access the admin console and go to Apps -> Additional Google Services 
-* Look for the service "Google Cloud Platform"
+* Look for the service "Google Cloud Platform", click it
 * Expand "Service status"
 * Select the OU in the left that contains the super admin you'll be using
 * Make sure that "Service status" is ON
+* If groups are used to authenticate access, make sure the super admin is in one of the groups
 * Collapse "Service status"
 * Expand "Cloud Resource Manager API settings"
 * Make sure that "Allow users to create projects" is checked
