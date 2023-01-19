@@ -123,6 +123,8 @@ Section: DEFAULT
   contact_max_results = 100
   csv_input_column_delimiter = ,
   csv_input_quote_char = '"'
+  csv_input_row_drop_filter = ''
+  csv_input_row_filter = ''
   csv_output_column_delimiter = ,
   csv_output_convert_cr_nl = false
   csv_output_field_delimiter = ' '
@@ -143,6 +145,7 @@ Section: DEFAULT
   drive_max_results = 1000
   drive_v3_native_names = true
   email_batch_size = 50
+  enable_dasa = false
   event_max_results = 250
   extra_args = ''
   inter_batch_wait = 0
@@ -150,6 +153,8 @@ Section: DEFAULT
   member_max_results = 200
   message_batch_size = 50
   message_max_results = 500
+  mobile_max_results = 100
+  multiprocess_pool_limit = 0
   never_time = Never
   no_browser = false
   no_cache = false
@@ -161,8 +166,9 @@ Section: DEFAULT
   oauth2service_json = oauth2service.json ; /Users/admin/GAMConfig/oauth2service.json
   people_max_results = 100
   quick_cros_move = false
-  quick_info_user = False
+  quick_info_user = false
   reseller_id = ''
+  retry_api_service_not_available = false
   section = ''
   show_api_calls_retry_data = false
   show_commands = false
@@ -314,7 +320,7 @@ writes the credentials into the file oauth2.txt.
 admin@server:/Users/admin/bin/gamadv-xtd3$ rm -f /Users/admin/GAMConfig/oauth2.txt
 admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam version
 WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/GAMConfig/oauth2.txt, Not Found
-GAMADV-XTD3 6.30.18 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAMADV-XTD3 6.31.00 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.10.8 64-bit final
 MacOS High Sierra 10.13.6 x86_64
@@ -930,7 +936,7 @@ writes the credentials into the file oauth2.txt.
 C:\GAMADV-XTD3>del C:\GAMConfig\oauth2.txt
 C:\GAMADV-XTD3>gam version
 WARNING: Config File: C:\GAMConfig\gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: C:\GAMConfig\oauth2.txt, Not Found
-GAMADV-XTD3 6.30.18 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAMADV-XTD3 6.31.00 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.11.0 64-bit final
 Windows-10-10.0.17134 AMD64
@@ -1188,6 +1194,7 @@ Section: DEFAULT
   quick_cros_move = false
   quick_info_user = False
   reseller_id = ''
+  retry_api_service_not_available = false
   section = ''
   show_api_calls_retry_data = false
   show_commands = false

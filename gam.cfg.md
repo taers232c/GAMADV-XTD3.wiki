@@ -380,6 +380,9 @@ quick_info_user
 reseller_id
         Google Cloud Reseller  ID
         Default: Blank
+retry_api_service_not_available
+        Enable/disable retrying "Service not applicable" errors on API calls
+        Default: False
 section
         Default section of gam.cfg.
         Default: DEFAULT
@@ -517,7 +520,7 @@ Section: DEFAULT
   activity_max_results = 100
   admin_email = ''
   api_calls_rate_check = false
-  api_calls_rate_limit = 1000
+  api_calls_rate_limit = 100
   auto_batch_min = 0
   batch_size = 50
   cacerts_pem = ''
@@ -552,19 +555,19 @@ Section: DEFAULT
   customer_id = my_customer
   debug_level = 0
   device_max_results = 200
-  domain =
+  domain = ''
   drive_dir = /Users/admin/Downloads
   drive_max_results = 1000
   drive_v3_native_names = true
-  email_batch_size = 100
+  email_batch_size = 50
   enable_dasa = false
   event_max_results = 250
-  extra_args =
+  extra_args = ''
   inter_batch_wait = 0
-  license_sku = ''
+  license_skus = ''
   member_max_results = 200
   message_batch_size = 50
-  message_max_results = 1000
+  message_max_results = 500
   mobile_max_results = 100
   multiprocess_pool_limit = 0
   never_time = Never
@@ -577,10 +580,11 @@ Section: DEFAULT
   oauth2_txt = oauth2.txt ; /Users/admin/.gam/oauth2.txt
   oauth2service_json = oauth2service.json ; /Users/admin/.gam/oauth2service.json
   people_max_results = 100
-  quick_cros_move = False
-  quick_info_user = False
+  quick_cros_move = false
+  quick_info_user = false
   reseller_id = ''
-  section =
+  retry_api_service_not_available = false
+  section = ''
   show_api_calls_retry_data = false
   show_commands = false
   show_convert_cr_nl = false
