@@ -56,11 +56,12 @@ gam <UserTypeEntity> update photo
 ```
 gam <UserTypeEntity> get photo
         [drivedir|(targetfolder <FilePath>)] [filename <FileNamePattern>]
-        [noshow]
+        [noshow] [nofile]
 ```
 By default, the user's photo will be downloaded into the current working directory.
 * `drivedir` - The photo will be downloaded to the directory specified by `drive_dir` in gam.cfg
 * `targetfolder <FilePath>` - The photo will be downloaded to `<FilePath>`
+* `nofile` - Suppress writing the photo data to a file
 
 By default, the user's photo will be named `<UserEmailAddress>.jpg`
 * `filename <FileNamePattern>` - The downloaded file name will be `<FileNamePattern>`
@@ -68,7 +69,7 @@ By default, the user's photo will be named `<UserEmailAddress>.jpg`
     * `#username#` will be replaced by the local part of the user's email address
 
 By default, the Base64 encoded data is dumped to stdout.
-* `noshow` suppresses dumping the photo data to stdout.
+* `noshow` - Suppress dumping the photo data to stdout
 
 ## Delete a user's photo
 ```
@@ -78,11 +79,12 @@ gam <UserTypeEntity> delete|del photo
 ```
 gam <UserTypeEntity> get profilephoto
         [drivedir|(targetfolder <FilePath>)] [filename <FileNamePattern>]
-        [noshow] [returnurlonly] [nodefault] [size <Integer>]
+        [noshow] [nofile] [returnurlonly] [nodefault] [size <Integer>]
 ```
 By default, the user's photo will be downloaded into the current working directory.
 * `drivedir` - The photo will be downloaded to the directory specified by `drive_dir` in gam.cfg
 * `targetfolder <FilePath>` - The photo will be downloaded to `<FilePath>`
+* `nofile` - Suppress writing the photo data to a file
 
 By default, the user's photo will be named `<UserEmailAddress>.jpg`
 * `filename <FileNamePattern>` - The downloaded file name will be `<FileNamePattern>`
@@ -90,7 +92,7 @@ By default, the user's photo will be named `<UserEmailAddress>.jpg`
     * `#username#` will be replaced by the local part of the user's email address
 
 By default, the Base64 encoded data is dumped to stdout.
-* `noshow` suppresses dumping the photo data to stdout.
+* `noshow` - Suppress dumping the photo data to stdout
 
 Use the `returnurlonly` option to get the URL of the profile photo but not the photo itself.
 
