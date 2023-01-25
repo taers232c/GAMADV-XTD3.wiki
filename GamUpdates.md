@@ -10,6 +10,10 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.31.02
+
+Updated `gam <UserTypeEntity> vacation` to process `(replace <Tag> <String>)*` in the subject.
+
 ### 6.31.01
 
 Added option `nofile` to `gam <UserTypeEntity> get photo|profilephoto` that causes GAM to suppress
