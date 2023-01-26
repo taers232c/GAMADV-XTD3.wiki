@@ -175,7 +175,8 @@ The first `<String>` is a Product and the second `<String>` is a SKU.
 
 ## Display license counts
 ```
-gam show licenses [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)|allskus|gsuite]
+gam show licenses
+        [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)|allskus|gsuite]
 ```
 By default, license counts are displayed for all Google products; use these options to select which products/SKU license counts to display:
 * `products|product <ProductIDList>` - Select specific products
