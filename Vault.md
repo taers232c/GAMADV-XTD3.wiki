@@ -77,7 +77,7 @@
 <VaultHoldFieldName> ::=
         accounts|
         accounts.acountid|
-	accounts.email|
+        accounts.email|
         accounts.firstname|
         accounts.holdtime|
         accounts.lastname|

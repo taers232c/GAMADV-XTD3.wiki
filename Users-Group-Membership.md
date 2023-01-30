@@ -396,7 +396,7 @@ By default, only direct membership is checked; include the `includederivedmember
 if a user is a member of a group or one of its sub-groups.
 
 A return code of 0 indicates that a user is a member of all of the groups with an acceptable role;
-a return code of 29 indicates that the user is not a member of all of the groups.	 
+a return code of 29 indicates that the user is not a member of all of the groups.
 
 ## Display users group membership
 It takes one API call to get the list of groups to which a user belongs.

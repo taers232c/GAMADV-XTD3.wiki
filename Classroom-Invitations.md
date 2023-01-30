@@ -63,7 +63,7 @@ This command will invite all students to their courses in parallel
 gam redirect stdout ./Invites.out multiprocess redirect stderr stdout multiprocess csv CourseStudent.csv gam user ~Student create classroominvitation role student course ~Course
 ```
 ## Accept classroom invitations
-Accept classroom invitations for users. You can only invite a co-teacher to be an owner of a course.	
+Accept classroom invitations for users. You can only invite a co-teacher to be an owner of a course.
 ```
 gam <UserTypeEntity> accept classroominvitation (ids <ClassroomInvitationIDEntity>)|([courses <CourseEntity>] [role all|owner|student|teacher])
 ```

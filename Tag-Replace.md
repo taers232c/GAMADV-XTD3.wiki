@@ -72,14 +72,14 @@
         location.<LocationSubfieldName>|
         name.<NameSubfieldName>|
         organization.<OrganizationSubfieldName>|
-	otheremail.<OtherEmailSubfieldName>|
+        otheremail.<OtherEmailSubfieldName>|
         phone.<PhoneSubfieldName>
 <UserReplacementFieldSubfieldMatchSubfield> ::=
         address.<AddressSubfieldName>.<AddressSubfieldName>.<String>|
         keyword.<KeywordSubfieldName>.<KeywordSubfieldName>.<String>|
         location.<LocationSubfieldName>.<LocationSubfieldName>.<String>|
         organization.<OrganizationSubfieldName>.<OrganizationSubfieldName>.<String>|
-	otheremail.<OtherEmailSubfieldName>.<OtherEmailSubfieldName>.<String>|
+        otheremail.<OtherEmailSubfieldName>.<OtherEmailSubfieldName>.<String>|
         phone.<PhoneSubfieldName>.<PhoneSubfieldName>.<String>
 <Tag> ::= <String>
 <UserReplacement> ::=

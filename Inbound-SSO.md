@@ -34,10 +34,10 @@
 <SSOAssignmentName> ::= [id:]inboundSsoAssignments/<String>
 <SSOAssignmentSelector> ::=
         <SSOAssignmentName> |
-	groups/<String> |
+        groups/<String> |
         group:<EmailAddress> |
-	orgunits/<String> |
-	orgunit:<OrgUnitPath>
+        orgunits/<String> |
+        orgunit:<OrgUnitPath>
 ```
 ## Manage profiles
 ```

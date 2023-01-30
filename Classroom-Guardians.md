@@ -70,10 +70,10 @@ gam <UserTypeEntity> print guardian|guardians [todrive <ToDriveAttribute>*] invi
 ```
 gam show guardian|guardians invitations [showstudentemails] [states <GuardianStateList>] [invitedguardian <EmailAddress>]
         [student <StudentItem>] [<UserTypeEntity>]
-	[formatjson]
+        [formatjson]
 gam print guardian|guardians [todrive <ToDriveAttribute>*] invitations [showstudentemails] [states <GuardianStateList>] [invitedguardian <EmailAddress>]
         [student <StudentItem>] [<UserTypeEntity>]
-        [formatjson [quotechar <Character>]]	
+        [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays informations for all guardian invitations; you can limit the display with the following options.
 * `states <GuardianStateList>` - Display guardian invitations with the specified state

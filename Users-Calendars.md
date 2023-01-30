@@ -97,7 +97,7 @@
         eventcreation|eventchange|eventcancellation|eventresponse|agenda
 <CalendarEmailNotificatonEventTypeList> ::=
         <CalendarEmailNotificatonEventType>(,<CalendarEmailNotificatonEventType>)*"
-				   
+
 <CalendarAttribute> ::=
         (backgroundcolor <ColorValue>)|
         (colorindex|colorid <CalendarColorIndex>)|

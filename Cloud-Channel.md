@@ -97,7 +97,7 @@ The Customer ID value that the Cloud Channel API describes is not the Google Wor
 gam show channelcustomers
         [resellerid <ResellerID>] [filter <String>]
         [fields <ChannelCustomerFieldList>]
-	[maxresults <Number>]
+        [maxresults <Number>]
         [formatjson]
 ```
 If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
@@ -128,7 +128,7 @@ By default, Gam displays the information as an indented list of keys and values.
 gam print channelcustomers [todrive <ToDriveAttribute>*]
         [resellerid <ResellerID>] [filter <String>]
         [fields <ChannelCustomerFieldList>]
-	[maxresults <Number>]
+        [maxresults <Number>]
         [formatjson [quotechar <Character>]]
 ```
 If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
@@ -162,7 +162,7 @@ gam show channelcustomerentitlements
         ([resellerid <ResellerID>] [customerid <ChannelCustomerID>])|
         (name accounts/<ResellerID>/customers/<ChannelCustomerID>)
         [fields <ChannelCustomerEntitlementsFieldList>]
-	[maxresults <Number>]
+        [maxresults <Number>]
         [formatjson]
 ```
 If `name accounts/<ResellerID>/customers/<ChannelCustomerID>` is specified, `resellerId <ResellerID>` and `customerid <ChannelCustomerID>`
@@ -182,7 +182,7 @@ gam print channelcustomerentitlements [todrive <ToDriveAttribute>*]
         ([resellerid <ResellerID>] [customerid <ChannelCustomerID>])|
         (name accounts/<ResellerID>/customers/<ChannelCustomerID>)
         [fields <ChannelCustomerEntitlementsFieldList>]
-	[maxresults <Number>]
+        [maxresults <Number>]
         [formatjson [quotechar <Character>]]
 ```
 If `name accounts/<ResellerID>/customers/<ChannelCustomerID>` is specified, `resellerId <ResellerID>` and `customerid <ChannelCustomerID>`
@@ -206,7 +206,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 gam show channeloffers
         [resellerid <ResellerID>] [filter <String>] [language <LanguageCode>]
         [fields <ChannelOfferFieldList>]
-	[maxresults <Number>]
+        [maxresults <Number>]
         [formatjson]
 ```
 If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
@@ -227,7 +227,7 @@ By default, Gam displays the information as an indented list of keys and values.
 gam print channeloffers [todrive <ToDriveAttribute>*]
         [resellerid <ResellerID>] [filter <String>] [language <LanguageCode>]
         [fields <ChannelOfferFieldList>]
-	[maxresults <Number>]
+        [maxresults <Number>]
         [formatjson [quotechar <Character>]]
 ```
 If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
@@ -252,7 +252,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 gam show channelproducts
         [resellerid <ResellerID>] [language <LanguageCode>]
         [fields <ChannelProductFieldList>]
-	[maxresults <Number>]
+        [maxresults <Number>]
         [formatjson]
 ```
 If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
@@ -266,7 +266,7 @@ By default, Gam displays the information as an indented list of keys and values.
 gam print channelproducts [todrive <ToDriveAttribute>*]
         [resellerid <ResellerID>] [language <LanguageCode>]
         [fields <ChannelProductFieldList>]
-	[maxresults <Number>]
+        [maxresults <Number>]
         [formatjson [quotechar <Character>]]
 ```
 If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
@@ -285,7 +285,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 gam show channelskus
         [resellerid <ResellerID>] [language <LanguageCode>] [productid <ProductID>]
         [fields <ChannelSKUFieldList>]
-	[maxresults <Number>]
+        [maxresults <Number>]
         [formatjson]
 ```
 If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
@@ -301,7 +301,7 @@ By default, Gam displays the information as an indented list of keys and values.
 gam print channelskus [todrive <ToDriveAttribute>*]
         [resellerid <ResellerID>] [language <LanguageCode>] [productid <ProductID>]
         [fields <ChannelSKUFieldList>]
-	[maxresults <Number>]
+        [maxresults <Number>]
         [formatjson [quotechar <Character>]]
 ```
 If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.

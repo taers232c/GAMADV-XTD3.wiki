@@ -127,7 +127,7 @@ Create a chat message in a space. Messages are limited to 4,096 characters and w
 Chat supports [simple formatting](https://developers.google.com/chat/reference/message-formats/basic#using_formatted_text_in_messages) allowing you to bold, underline, italics and strikethrough your text.
 ```
 gam create chatmessage space <ChatSpace> [thread <ChatThread>]
-	(text <String>)|(textfile <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
+        (text <String>)|(textfile <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
 ```
 By default, a new message thread is created; use `thread <ChatThread>` to append the message to an existing thread.
 
@@ -160,7 +160,7 @@ gam create chatmessage spaces spaces/AAAADi-pvqc gdoc announcements@domain.com n
 Updates and rewrites an existing Chat message. Message will show as edited and no notification will be sent to members.
 ```
 gam update chatmessage name <ChatMessage>
-	(text <String>)|(textfile <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
+        (text <String>)|(textfile <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
 ```
 Specify the source of the message:
 * `text <String>` - The message is `<String>`

@@ -69,7 +69,7 @@ gam <UserTypeEntity> create note [title <String>]
          (textfile <FileName> [charset <CharSet>])|
          (gdoc <UserGoogleDoc>)|
          (([missingtextvalue <String>] <JSONData>)))
-	[copyacls [copyowneraswriter]]
+        [copyacls [copyowneraswriter]]
         [compact|formatjson|nodetails]
 ```
 Use the `text`, `textfile` and `gdoc` options to specify the note text.

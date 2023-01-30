@@ -121,7 +121,7 @@ gam user user@domain.com check|update serviceaccount
         courseid|
         courseannouncementid|
         creationtime|
-	creator|creatoruserid|
+        creator|creatoruserid|
         id|
         materials|
         scheduledtime|
@@ -163,7 +163,7 @@ gam user user@domain.com check|update serviceaccount
         courseworkid|
         courseworktype|
         creationtime|
-	creator|creatoruserid|
+        creator|creatoruserid|
         description|
         duedate|
         duetime|

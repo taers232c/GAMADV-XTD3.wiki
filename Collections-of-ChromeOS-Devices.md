@@ -112,8 +112,8 @@ Undocumented API query terms.
 <QueryDate> ::=
         YYYY-MM-DD    # Specific date
         ..YYYY-MM-DD  # Before a date
-	YYYY-MM-DD..  # After a date
-	YYYY-MM-DD..YYYY-MM-DD  # Range of dates
+        YYYY-MM-DD..  # After a date
+        YYYY-MM-DD..YYYY-MM-DD  # Range of dates
         
 aue:<QueryDate>
 compliance:compliant|pending_update|not_compliant

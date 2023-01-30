@@ -43,7 +43,7 @@ gam user user@domain.com check serviceaccount
 <TaskAttribute> ::=
         (title <String>)|
         (notes <String>)|
-	(status needsaction|completed)|
+        (status needsaction|completed)|
         (due <Time>)
 
 <TasklistAttribute> ::=

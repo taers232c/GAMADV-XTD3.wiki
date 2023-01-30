@@ -835,7 +835,7 @@ gdoc:<FieldName>)+ <UserGoogleDoc>
 ```
 wherever the following are allowed.
 ```
-gsheet <UserGoogleSheet>	
+gsheet <UserGoogleSheet>
 gsheet(:<FieldName>)+ <UserGoogleSheet>
 ```
 
@@ -1433,7 +1433,7 @@ For complex policies, this is the only way to enter the policy data.
 gam update chromepolicy
         (<SchemaName>
           (<Field> <Value>)+ |
-	  (json [charset <Charset>] <JSONData>) |
+          (json [charset <Charset>] <JSONData>) |
           (json file <FileName> [charset <Charset>])
         )+
         ou|org|orgunit <OrgUnitItem> [(printerid <PrinterID>)|(appid <AppID>)]

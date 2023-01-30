@@ -120,14 +120,14 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 <SharedDriveFileNameEntity> ::= (teamdrivefilename <DriveFileName>) | (teamdrivefilename:<DriveFileName>)
 <SharedDriveFileQueryEntity> ::= (teamdrivequery <QueryDriveFile>) | (teamdrivequery:<QueryDriveFile>)
 <SharedDriveFileQueryShortcut> ::=
-	all_files | all_folders | all_google_files | all_non_google_files | all_items
+        all_files | all_folders | all_google_files | all_non_google_files | all_items
 
 <SharedDriveFileEntity> ::=
-	<SharedDriveIDEntity> [<SharedDriveFileQueryShortcut>] |
-	<SharedDriveNameEntity> [<SharedDriveFileQueryShortcut>] |
-	<SharedDriveFileNameEntity> |
+        <SharedDriveIDEntity> [<SharedDriveFileQueryShortcut>] |
+        <SharedDriveNameEntity> [<SharedDriveFileQueryShortcut>] |
+        <SharedDriveFileNameEntity> |
         <SharedDriveFileQueryEntity> |
-	<FileSelector> | <CSVkmdSelector> | <CSVSubkeySelector>) | <CSVDataSelector>)
+        <FileSelector> | <CSVkmdSelector> | <CSVSubkeySelector>) | <CSVDataSelector>)
 
 <SharedDriveRestrictionsSubfieldName> ::=
         adminmanagedrestrictions|
@@ -265,10 +265,10 @@ These commands must be issued by a user with Shared Drive permission role organi
 ```
 gam <UserTypeEntity> add drivefileacl <SharedDriveFileEntity>
         anyone|(user <UserItem>)|(group <GroupItem>)|(domain <DomainName>)
-	(role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])]
+        (role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])]
         [expires|expiration <Time>] [sendemail] [emailmessage <String>] [showtitles]
 gam <UserTypeEntity> update drivefileacl <SharedDriveFileEntity> <DriveFilePermissionIDorEmail>
-	(role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])]
+        (role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])]
         [expires|expiration <Time>] [removeexpiration [<Boolean>]] [showtitles]
 gam <UserTypeEntity> delete drivefileacl <SharedDriveFileEntity> <DriveFilePermissionIDorEmail>
         [showtitles]

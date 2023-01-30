@@ -65,7 +65,7 @@ By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 
 ```
-gam print chromeaues	 [todrive <ToDriveAttribute>*]
+gam print chromeaues [todrive <ToDriveAttribute>*]
         [(ou <OrgUnitItem>)|(ou_and_children <OrgUnitItem>)|
          (ous <OrgUnitList>)|(ous_and_children <OrgUnitList>)]
         [minauedate <Date>] [maxauedate <Date>]

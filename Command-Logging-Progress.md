@@ -59,8 +59,8 @@ Added the following keyword to `gam.cfg` to display sub-commands to stderr when 
 The commands are displayed when initiated/completed so you can monitor GAM's progress.
 ```
 show_commands
-	Display commands to stderr when executing `gam batch|tbatch|csv|loop`.
-	Default: False
+        Display commands to stderr when executing `gam batch|tbatch|csv|loop`.
+        Default: False
 ```
 This value will be used when not overridden by the `showcmds [<Boolean>]` command line option; see [Bulk Processing](Bulk-Processing).
 

@@ -35,7 +35,7 @@ gam print|show transferapps
 ```
 gam create|add datatransfer|transfer <OldOwnerID> <DataTransferServiceList> <NewOwnerID>
         [private|shared|all] [privacy_level private|shared|private,shared]
-	[releaseresources [<Boolean>]]
+        [releaseresources [<Boolean>]]
         (<ParameterKey> <ParameterValue>)*
 ```
 For`datastudio` and `drive`, there are options to control the privacy level of the files to be transferred.

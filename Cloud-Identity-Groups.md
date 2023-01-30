@@ -214,9 +214,9 @@ and Cloud Identity Premium accounts. Unfortunately, even if you have the require
         description|
         displayname|
         dynamicgroupmetadata|
-	email|
+        email|
         groupkey|
-	id|
+        id|
         labels|
         name|
         parent|
