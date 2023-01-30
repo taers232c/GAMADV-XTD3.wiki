@@ -108,7 +108,7 @@ client_secrets_json
         Default: GamConfigDir/client_secrets.json
         Environment variable: CLIENTSECRETS
 clock_skew_in_seconds
-        Number of seconds of clock skew allowed between local time and Google time	
+        Number of seconds of clock skew allowed between local time and Google time
         Default: 10
         Range: 10 - 3600
 cmdlog
@@ -148,7 +148,7 @@ csv_input_row_drop_filter
         for exclusion from the CSV file read by a gam csv command
         Default: ''
 csv_input_row_drop_filter_mode
-	Allowed values: allmatch|anymatch
+        Allowed values: allmatch|anymatch
         allmatch - all filters must match for exclusion from the CSV file read by a gam csv command
         anymatch - any filter must match for exclusion from the CSV file read by a gam csv command
         Default: 'anymatch'
@@ -157,7 +157,7 @@ csv_input_row_filter
         for inclusion in the CSV file read by a gam csv command
         Default: ''
 csv_input_row_filter_mode
-	Allowed values: allmatch|anymatch
+        Allowed values: allmatch|anymatch
         allmatch - all filters must match for inclusion in the CSV file read by a gam csv command
         anymatch - any filter must match for inclusion in the CSV file read by a gam csv command
         Default: 'allmatch'
@@ -216,7 +216,7 @@ csv_output_row_drop_filter
         for exclusion from the CSV file written by a gam print command
         Default: ''
 csv_output_row_drop_filter_mode
-	Allowed values: allmatch|anymatch
+        Allowed values: allmatch|anymatch
         allmatch - all filters must match for exclusion from the CSV file written by a gam print command
         anymatch - any filter must match for exclusion from the CSV file written by a gam print command
         Default: 'anymatch'
@@ -225,7 +225,7 @@ csv_output_row_filter
         for inclusion in the CSV file written by a gam print command
         Default: ''
 csv_output_row_filter_mode
-	Allowed values: allmatch|anymatch
+        Allowed values: allmatch|anymatch
         allmatch - all filters must match for inclusion in the CSV file written by a gam print command
         anymatch - any filter must match for inclusion in the CSV file written by a gam print command
         Default: 'allmatch'
@@ -306,7 +306,7 @@ inter_batch_wait
         Default: 0
         Range: 0 - 60
 license_skus
-	A comma separated list of license SKUs; when getting licenses, only these SKUs will be processed.
+        A comma separated list of license SKUs; when getting licenses, only these SKUs will be processed.
         Each item in the list can be a <SKUID> which will be validated or <ProductID>/<SKUID> which will not
         Default: Blank
 member_max_results
@@ -381,7 +381,13 @@ reseller_id
         Google Cloud Reseller  ID
         Default: Blank
 retry_api_service_not_available
-        Enable/disable retrying "Service not applicable" errors on API calls
+        Enable/disable retrying "Service not available" errors on API calls
+        These errors typically occur when making a service account API call with
+          1) an invalid user email address
+          2) a valid user email address for a user with no access to the app; e.g., Gmail/Drive
+        Retrying these errors is pointless
+        Occasionallly, Google returns this error when its backend servers are overloaded;
+        these errors can be retried
         Default: False
 section
         Default section of gam.cfg.
@@ -492,8 +498,8 @@ todrive_user
         Email address of user to receive CSV files when todrive is specified
         Default: '' which becomes admin user in admin_email or address from oauth2.txt
 update_cros_ou_with_id
-	Update the OU of a Chromebook with the OU ID rather than the OU path.
-	Set to true if you are getting the following error:
+        Update the OU of a Chromebook with the OU ID rather than the OU path.
+        Set to true if you are getting the following error:
         `400: invalidInput - Invalid Input: Inconsistent Orgunit id and path in request`
         Default: False
 use_projectid_as_name
