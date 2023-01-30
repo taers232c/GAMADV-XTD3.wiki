@@ -44,6 +44,7 @@ Typically, you will enclose the entire list in double quotes and quote each item
    * ```"'it em' 'it,em' \"it'em\""```
 
 ## Display Chrome auto update expiration counts
+These counts are for provisioned devices.
 ```
 gam show chromeaues
         [(ou <OrgUnitItem>)|(ou_and_children <OrgUnitItem>)|
