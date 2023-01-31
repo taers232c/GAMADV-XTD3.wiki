@@ -12,7 +12,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.31.04
 
-Added commands to display Chrome Devices Need Attention counts.
+Added commands to display Chrome Devices Needing Attention counts.
 ```
 gam print chromeneedsattn [todrive <ToDriveAttribute>*]
         [(ou <OrgUnitItem>)|(ou_and_children <OrgUnitItem>)|
