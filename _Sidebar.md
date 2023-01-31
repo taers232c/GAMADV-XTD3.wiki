@@ -61,6 +61,7 @@ Client Access
 * [Calendars - Events](Calendars-Events)
 * [Chrome Auto Update Expiration Counts](Chrome-AUE-Counts)
 * [Chrome Browser Cloud Management](Chrome-Browser-Cloud-Management)
+* [Chrome Device Needs Attention Counts](Chrome-Needs-Attention-Counts)
 * [Chrome Installed Apps Counts](Chrome-Installed-Apps-Counts)
 * [Chrome Policies](Chrome-Policies)
 * [Chrome Printers](Chrome-Printers)
