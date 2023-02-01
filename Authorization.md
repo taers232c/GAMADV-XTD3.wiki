@@ -131,6 +131,7 @@ gam oauth update
 * https://cloud.google.com/resource-manager/reference/rest/v3/projects/list
 * https://cloud.google.com/resource-manager/reference/rest/v3/projects/getIamPolicy
 * https://cloud.google.com/iam/docs/understanding-service-accounts
+* https://developers.google.com/identity/protocols/oauth2
 * https://developers.google.com/identity/protocols/googlescopes
 * https://developers.google.com/admin-sdk/directory/v1/guides/delegation
 * https://support.google.com/a/answer/7281227?hl=en#zippy=%2Cmanage-access-to-apps-trusted-limited-or-blocked
