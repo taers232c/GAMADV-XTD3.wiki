@@ -102,6 +102,7 @@ The second form is backwards compatible with Standard GAM and selection with `<C
         autoupdateexpiration|
         bootmode|
         cpustatusreports|
+        deprovisionreason|
         devicefiles|
         deviceid|
         diskvolumereports|
@@ -109,6 +110,8 @@ The second form is backwards compatible with Standard GAM and selection with `<C
         ethernetmacaddress|
         ethernetmacaddress0|
         firmwareversion|
+        firstenrollmenttime|
+        lastdeprovisiontimestamp|
         lastenrollmenttime|
         lastknownnetwork|
         lastsync|

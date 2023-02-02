@@ -10,6 +10,16 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.31.06
+
+Added support for new ChromeOS device fields:
+```
+<CrOSFieldName> ::=
+        deprovisionreason|
+        firstenrollmenttime|
+        lastdeprovisiontimestamp|
+```
+
 ### 6.31.05
 
 Google can return an error `Internal error` on API calls; by default, GAM retries these API calls an additional 9 times
