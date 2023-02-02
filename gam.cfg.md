@@ -67,6 +67,12 @@ auto_batch_min
         Default: 0, don't automatically generate gam batch commands
         Range: 0 - 100
         Environment variable: GAM_AUTOBATCH
+bail_on_internal_error_tries
+        When Google returns 'Internal error' error on an API call and
+        experience has shown that retrying the call is unlikely to succeed,
+        how many total tries should GAM perform before bailing out and reporting the error.
+        Default: 2
+        Range: 1 - 10
 batch_size
         When processing items in batches, how many should be processed in each batch
         Default: 50
@@ -528,6 +534,7 @@ Section: DEFAULT
   api_calls_rate_check = false
   api_calls_rate_limit = 100
   auto_batch_min = 0
+  bail_on_internal_error_tries = 2
   batch_size = 50
   cacerts_pem = ''
   cache_dir = /Users/admin/.gam/gamcache
@@ -703,6 +710,7 @@ admin_email = ''
 api_calls_rate_check = false
 api_calls_rate_limit = 1000
 auto_batch_min = 0
+bail_on_internal_error_tries = 2
 batch_size = 50
 cacerts_pem = ''
 cache_dir = /Users/admin/.gam/gamcache

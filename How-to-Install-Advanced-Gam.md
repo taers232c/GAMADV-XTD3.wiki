@@ -94,6 +94,7 @@ Section: DEFAULT
   api_calls_rate_check = false
   api_calls_rate_limit = 100
   auto_batch_min = 0
+  bail_on_internal_error_tries = 2
   batch_size = 50
   cacerts_pem = ''
   cache_dir = /Users/admin/GAMConfig/gamcache
@@ -531,6 +532,7 @@ Section: DEFAULT
   api_calls_rate_check = false
   api_calls_rate_limit = 100
   auto_batch_min = 0
+  bail_on_internal_error_tries = 2
   batch_size = 50
   cacerts_pem = ''
   cache_dir = /Users/admin/GAMConfig/gamcache
@@ -687,6 +689,7 @@ Section: DEFAULT
   api_calls_rate_check = false
   api_calls_rate_limit = 100
   auto_batch_min = 0
+  bail_on_internal_error_tries = 2
   batch_size = 50
   cacerts_pem = ''
   cache_dir = C:\GAMConfig\gamcache
@@ -1132,6 +1135,7 @@ Section: DEFAULT
   api_calls_rate_check = false
   api_calls_rate_limit = 100
   auto_batch_min = 0
+  bail_on_internal_error_tries = 2
   batch_size = 50
   cacerts_pem = ''
   cache_dir = C:\GAMConfig\gamcache
