@@ -79,7 +79,7 @@ gam <UserTypeEntity> show sendas [compact|format|html]
 These are the output formatting options:
 * `compact` - Escape carriage returns as \r and newlines as \n in original HTML; this format produces output that can be used as input to GAM
 * `format` - Strip HTML keywords leaving basic printable information
-* `html` - Show original HTML; this is the default option; the output is human readable but cannot be used an input to GAM
+* `html` - Show original HTML; this is the default option; the output is human readable but cannot be used as input to GAM
 
 By default, all sendas addresses are shown, use these options to limit the display:
 * `primary` - Display the primary email address
