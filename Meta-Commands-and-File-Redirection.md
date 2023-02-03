@@ -50,8 +50,12 @@ Select an output filter section from gam.cfg and process a GAM command using val
 The only `<VariableNames>` recognized in this `<Section>` are:
 * `csv_output_header_filter`
 * `csv_output_header_drop_filter`
+* `csv_output_header_force`
 * `csv_output_row_filter`
+* `csv_output_row_filter_mode`
 * `csv_output_row_drop_filter`
+* `csv_output_row_drop_filter_mode`
+* `csv_output_row_limit`
 
 ### Select input filter section
 Select an input filter section from gam.cfg and process a GAM command using values from that section.
@@ -61,7 +65,10 @@ Select an input filter section from gam.cfg and process a GAM command using valu
 ```
 The only `<VariableNames>` recognized in this `<Section>` are:
 * `csv_input_row_filter`
+* `csv_input_row_filter_mode`
 * `csv_input_row_drop_filter`
+* `csv_input_row_drop_filter_mode`
+* `csv_input_row_limit`
 
 ### Set configuration variables
 Set variables in gam.cfg.
@@ -106,6 +113,7 @@ You can redirect stdout and stderr to null and stderr can be redirected to stdou
 <Redirect> ::=
         redirect csv <FileName> [multiprocess] [append] [noheader] [charset <Charset>]
                      [columndelimiter <Character>] [quotechar <Character>]
+                     [timestampcolumn <String>]
                      [todrive <ToDriveAttribute>*] |
         redirect stdout <FileName> [multiprocess] [append] |
         redirect stdout null [multiprocess] |
@@ -135,6 +143,9 @@ is the value of csv_output_column_delimiter` in `gam.cfg` which defaults to comm
 The `quotechar <Character>` subargument sets the character used to quote fields in the CSV file
 that contaim special charactere; the default value is the value of `csv_output_quote_char` in `gam.cfg`
 which defaults to double quote.
+
+The `timestampcolumn <String>` adds a column named `<String>` to the CSV file; the value is the
+timestamp of when the GAM command started.
 
 If you are doing `redirect csv <FileName> multiprocess`, it is more efficient to specify `todrive <ToDriveAttribute>*` as part of
 the redirect as verification of the `todrive` settings, which can involve several API calls, is done once rather than in each of the subprocesses.

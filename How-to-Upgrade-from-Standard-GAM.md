@@ -114,27 +114,34 @@ Section: DEFAULT
   cache_discovery_only = true
   channel_customer_id = ''
   charset = utf-8
-  cmdlog = ''
-  cmdlog_max_backups = 5
-  cmdlog_max_kilo_bytes = 1000
   classroom_max_results = 0
   client_secrets_json = client_secrets.json ; /Users/admin/GAMConfig/client_secrets.json
   clock_skew_in_seconds = 10
+  cmdlog = ''
+  cmdlog_max_backups = 5
+  cmdlog_max_kilo_bytes = 1000
   config_dir = /Users/admin/GAMConfig
   contact_max_results = 100
   csv_input_column_delimiter = ,
   csv_input_quote_char = '"'
   csv_input_row_drop_filter = ''
+  csv_input_row_drop_filter_mode = anymatch
   csv_input_row_filter = ''
+  csv_input_row_filter_mode = allmatch
+  csv_input_row_limit = 0
   csv_output_column_delimiter = ,
   csv_output_convert_cr_nl = false
   csv_output_field_delimiter = ' '
   csv_output_header_drop_filter = ''
   csv_output_header_filter = ''
+  csv_output_header_force = ''
   csv_output_line_terminator = lf
   csv_output_quote_char = '"'
   csv_output_row_drop_filter = ''
+  csv_output_row_drop_filter_mode = anymatch
   csv_output_row_filter = ''
+  csv_output_row_filter_mode = allmatch
+  csv_output_row_limit = 0
   csv_output_subfield_delimiter = '.'
   csv_output_timestamp_column = ''
   csv_output_users_audit = false
@@ -321,7 +328,7 @@ writes the credentials into the file oauth2.txt.
 admin@server:/Users/admin/bin/gamadv-xtd3$ rm -f /Users/admin/GAMConfig/oauth2.txt
 admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam version
 WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/GAMConfig/oauth2.txt, Not Found
-GAMADV-XTD3 6.31.06 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAMADV-XTD3 6.31.07 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.10.8 64-bit final
 MacOS High Sierra 10.13.6 x86_64
@@ -530,25 +537,34 @@ Section: DEFAULT
   cache_discovery_only = true
   channel_customer_id = ''
   charset = utf-8
-  cmdlog = ''
-  cmdlog_max_backups = 5
-  cmdlog_max_kilo_bytes = 1000
   classroom_max_results = 0
   client_secrets_json = client_secrets.json ; /Users/admin/GAMConfig/client_secrets.json
   clock_skew_in_seconds = 10
+  cmdlog = ''
+  cmdlog_max_backups = 5
+  cmdlog_max_kilo_bytes = 1000
   config_dir = /Users/admin/GAMConfig
   contact_max_results = 100
   csv_input_column_delimiter = ,
   csv_input_quote_char = '"'
+  csv_input_row_drop_filter = ''
+  csv_input_row_drop_filter_mode = anymatch
+  csv_input_row_filter = ''
+  csv_input_row_filter_mode = allmatch
+  csv_input_row_limit = 0
   csv_output_column_delimiter = ,
   csv_output_convert_cr_nl = false
   csv_output_field_delimiter = ' '
   csv_output_header_drop_filter = ''
   csv_output_header_filter = ''
+  csv_output_header_force = ''
   csv_output_line_terminator = lf
   csv_output_quote_char = '"'
   csv_output_row_drop_filter = ''
+  csv_output_row_drop_filter_mode = anymatch
   csv_output_row_filter = ''
+  csv_output_row_filter_mode = allmatch
+  csv_output_row_limit = 0
   csv_output_subfield_delimiter = '.'
   csv_output_timestamp_column = ''
   csv_output_users_audit = false
@@ -580,6 +596,7 @@ Section: DEFAULT
   quick_cros_move = false
   quick_info_user = False
   reseller_id = ''
+  retry_api_service_not_available = false
   section = ''
   show_api_calls_retry_data = false
   show_commands = false
@@ -716,25 +733,34 @@ Section: DEFAULT
   cache_discovery_only = true
   channel_customer_id = ''
   charset = utf-8
-  cmdlog = ''
-  cmdlog_max_backups = 5
-  cmdlog_max_kilo_bytes = 1000
   classroom_max_results = 0
   client_secrets_json = client_secrets.json ; C:\GAMConfig\client_secrets.json
   clock_skew_in_seconds = 10
+  cmdlog = ''
+  cmdlog_max_backups = 5
+  cmdlog_max_kilo_bytes = 1000
   config_dir = C:\GAMConfig
   contact_max_results = 100
   csv_input_column_delimiter = ,
   csv_input_quote_char = '"'
+  csv_input_row_drop_filter = ''
+  csv_input_row_drop_filter_mode = anymatch
+  csv_input_row_filter = ''
+  csv_input_row_filter_mode = allmatch
+  csv_input_row_limit = 0
   csv_output_column_delimiter = ,
   csv_output_convert_cr_nl = false
   csv_output_field_delimiter = ' '
   csv_output_header_drop_filter = ''
   csv_output_header_filter = ''
+  csv_output_header_force = ''
   csv_output_line_terminator = lf
   csv_output_quote_char = '"'
   csv_output_row_drop_filter = ''
+  csv_output_row_drop_filter_mode = anymatch
   csv_output_row_filter = ''
+  csv_output_row_filter_mode = allmatch
+  csv_output_row_limit = 0
   csv_output_subfield_delimiter = '.'
   csv_output_timestamp_column = ''
   csv_output_users_audit = false
@@ -766,6 +792,7 @@ Section: DEFAULT
   quick_cros_move = false
   quick_info_user = False
   reseller_id = ''
+  retry_api_service_not_available = false
   section = ''
   show_api_calls_retry_data = false
   show_commands = false
@@ -939,7 +966,7 @@ writes the credentials into the file oauth2.txt.
 C:\GAMADV-XTD3>del C:\GAMConfig\oauth2.txt
 C:\GAMADV-XTD3>gam version
 WARNING: Config File: C:\GAMConfig\gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: C:\GAMConfig\oauth2.txt, Not Found
-GAMADV-XTD3 6.31.06 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAMADV-XTD3 6.31.07 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.11.0 64-bit final
 Windows-10-10.0.17134 AMD64
@@ -1148,25 +1175,34 @@ Section: DEFAULT
   cache_discovery_only = true
   channel_customer_id = ''
   charset = utf-8
-  cmdlog = ''
-  cmdlog_max_backups = 5
-  cmdlog_max_kilo_bytes = 1000
   classroom_max_results = 0
   client_secrets_json = client_secrets.json ; C:\GAMConfig\client_secrets.json
   clock_skew_in_seconds = 10
+  cmdlog = ''
+  cmdlog_max_backups = 5
+  cmdlog_max_kilo_bytes = 1000
   config_dir = C:\GAMConfig
   contact_max_results = 100
   csv_input_column_delimiter = ,
   csv_input_quote_char = '"'
+  csv_input_row_drop_filter = ''
+  csv_input_row_drop_filter_mode = anymatch
+  csv_input_row_filter = ''
+  csv_input_row_filter_mode = allmatch
+  csv_input_row_limit = 0
   csv_output_column_delimiter = ,
   csv_output_convert_cr_nl = false
   csv_output_field_delimiter = ' '
   csv_output_header_drop_filter = ''
   csv_output_header_filter = ''
+  csv_output_header_force = ''
   csv_output_line_terminator = lf
   csv_output_quote_char = '"'
   csv_output_row_drop_filter = ''
+  csv_output_row_drop_filter_mode = anymatch
   csv_output_row_filter = ''
+  csv_output_row_filter_mode = allmatch
+  csv_output_row_limit = 0
   csv_output_subfield_delimiter = '.'
   csv_output_timestamp_column = ''
   csv_output_users_audit = false

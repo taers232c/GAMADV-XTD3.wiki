@@ -199,6 +199,10 @@ csv_output_header_filter
         A list of <RegularExpressions> used to select specific column headers
         for inclusion in the CSV file written by a gam print command
         Default: ''
+csv_output_header_force
+        A list of <Strings> used to specify column headers that are forced
+        for inclusion in the CSV file written by a gam print command
+        Default: ''
 csv_output_line_terminator
         Allowed values: cr, lf, crlf
         Designates character(s) used to terminate the lines of a CSV file.
@@ -541,27 +545,35 @@ Section: DEFAULT
   cache_discovery_only = true
   channel_customer_id = ''
   charset = utf-8
-  cmdlog = ''
-  cmdlog_max_backups = 5
-  cmdlog_max_kilo_bytes = 1000
   classroom_max_results = 0
   client_secrets_json = client_secrets.json ; /Users/admin/.gam/client_secrets.json
   clock_skew_in_seconds = 10
+  cmdlog = ''
+  cmdlog_max_backups = 5
+  cmdlog_max_kilo_bytes = 1000
   config_dir = /Users/admin/.gam
   contact_max_results = 100
   csv_input_column_delimiter = ,
   csv_input_quote_char = '"'
   csv_input_row_drop_filter = ''
+  csv_input_row_drop_filter = ''
+  csv_input_row_drop_filter_mode = anymatch
   csv_input_row_filter = ''
+  csv_input_row_filter_mode = allmatch
+  csv_input_row_limit = 0
   csv_output_column_delimiter = ,
   csv_output_convert_cr_nl = false
   csv_output_field_delimiter = ' '
   csv_output_header_drop_filter = ''
   csv_output_header_filter = ''
+  csv_output_header_force = ''
   csv_output_line_terminator = lf
   csv_output_quote_char = '"'
   csv_output_row_drop_filter = ''
+  csv_output_row_drop_filter_mode = anymatch
   csv_output_row_filter = ''
+  csv_output_row_filter_mode = allmatch
+  csv_output_row_limit = 0
   csv_output_subfield_delimiter = '.'
   csv_output_timestamp_column = ''
   csv_output_users_audit = false
@@ -734,6 +746,7 @@ csv_output_convert_cr_nl = false
 csv_output_field_delimiter = ' '
 csv_output_header_drop_filter = ''
 csv_output_header_filter = ''
+csv_output_header_force = ''
 csv_output_line_terminator = lf
 csv_output_quote_char = '"'
 csv_output_row_drop_filter = 
