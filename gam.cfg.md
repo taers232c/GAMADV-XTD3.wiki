@@ -200,7 +200,7 @@ csv_output_header_filter
         for inclusion in the CSV file written by a gam print command
         Default: ''
 csv_output_header_force
-        A list of <Strings> used to specify column headers that are forced
+        A list of <Strings> used to specify the exact column headers
         for inclusion in the CSV file written by a gam print command
         Default: ''
 csv_output_line_terminator
