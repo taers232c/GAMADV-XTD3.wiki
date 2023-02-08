@@ -92,7 +92,7 @@ Get list of top level files/folders.
 
 GAM version `6.22.14` and higher:
 ```
-gam redirect csv ./TopLevelFilesFolders.csv user user@domain.com print filelist select rootid fields id,name,mimetype
+gam redirect csv ./TopLevelFilesFolders.csv user user@domain.com print filelist select rootid fields id,name,mimetype depth 0
 ```
 GAM version `6.22.13` and lower.
 ```
@@ -100,7 +100,7 @@ gam user user@domain.com show fileinfo root fields id
 User: user@domain.com, Show 1 Drive File/Folder
   Drive Folder: My Drive (0AENlVEBUkz-hUkWXYZ)
     id: 0AENlVEBUkz-hUkWXYZ
-gam redirect csv ./TopLevelFilesFolders.csv user user@domain.com print filelist select 0AENlVEBUkz-hUkWXYZ fields id,name,mimetype
+gam redirect csv ./TopLevelFilesFolders.csv user user@domain.com print filelist select 0AENlVEBUkz-hUkWXYZ fields id,name,mimetype depth 0
 ```
 Purge top level files/folders.
 ```
