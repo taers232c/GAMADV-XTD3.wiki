@@ -700,7 +700,7 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         [anyowner|(showownedby any|me|others)]
         [showmimetype [not] <MimeTypeList>] [minimumfilesize <Integer>]
         [filenamematchpattern <RegularExpression>]
-        <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
+        <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>] [pmfilter] [oneitemperrow]
         [excludetrashed]
         [maxfiles <Integer>] [nodataheaders <String>]
         [countsonly [summary none|only|plus] [summaryuser <String>] [showsource] [showsize]] [countsrowfilter]
@@ -773,6 +773,10 @@ Definition of `<DriveFileEntityShortcut>`:
 * `sharedwithme` - All files in `My Drive` and `Shared with me` owned by others; `not 'me' in owners`
 * `sharedwithme_mydrive` - All files in `My Drive` owned by others; `not 'me' in owners`
 * `sharedwithme_notmydrive` - All files in `Shared with me` but not in `My Drive`; `not 'me' in owners`
+
+## File selection based on permission matching
+Use the following option to select a subset of files based on their permissions.
+* `<PermissionMatch>* [<PermissionMatchAction>]` - Use permission matching to select files
 
 ## File selection starting point for Display file list
 You can specify a specific folder from which to select files.
@@ -853,9 +857,17 @@ The `labels` column indicates the number of drive labels a file has and there ar
 The `labels` column indicates the number of drive labels a file has and the `labelssIds` column is a list of the drive label IDs
 separated by `delimiter <Character>`; the default value is `csv_output_field_delimiter` from `gam.cfg`.
 
-By default, all `permissions` fields are displayed sorted with the other fields, the `showpermissionslast` option
+By default, all ACLS are displayed; use the following option in conjunction with `<PermissionMatch>* [<PermissionMatchAction>]`
+to select a subset of files based on their permissions and to display only those permissions.
+* `pmfilter` - Use permission matching to display a subset of the ACLs for each file
+
+By default, all ACLs are displayed sorted with the other fields, the `showpermissionslast` option
 causes GAM to display all `permissions` fields as the right-most columns in the CSV file. This option does not apply
 when `formatjson` is specified.
+
+By default, all ACLs are displayed with the other file fields on a single row.
+* `oneitemperrow` - Display each of a files ACls on a separate row with all of the other file fields.
+This produces a CSV file that can be used in subsequent commands without further script processing.
 
 The `countsonly` option doesn't display any indididual file data, it lists the total number of files that the use can access
 and the mumber of files by MIME type.
@@ -927,6 +939,21 @@ List all Meet recordings older than 30 days.
 ```
 gam user testuser print filelist select drivefilename "Meet Recordings" querytime30d -30d selectsubquery "modifiedTime<'#querytime30d#'"
 ```
+List all files owned by the user and shared with others; i.e., files with ACLs with a role other than owner.
+```
+gam user testuser print filelist fields id,name,bacicpermissions pm not role owner em
+```
+List all files owned by the user and shared with others; i.e., files with ACLs with a role other than owner.
+Display a separate row for each ACL.
+```
+gam user testuser print filelist fields id,name,bacicpermissions pm not role owner em onitemperrow
+```
+List all files owned by the user and shared with others; i.e., files with ACLs with a role other than owner.
+Display a separate row for each ACL; only display the matching ACLS.
+```
+gam user testuser print filelist fields id,name,bacicpermissions pm not role owner em onitemperrow pmfilter
+```
+
 ### Examples using csv_output_row_filter
 Display file counts for users with files of size greater that 100MB, `csv_output_row_filter`
 is applied to the file details.
