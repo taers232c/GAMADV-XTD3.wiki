@@ -11,6 +11,8 @@
   - [File selection definitions](#file-selection-definitions)
   - [File selection defaults](#file-selection-defaults)
   - [File selection by query](#file-selection-by-query)
+  - [File selection of Shared Drive](#file-selection-of-shared-drive)
+  - [File selection by corpora](#file-selection-by-corpora)
   - [File selection by ownership](#file-selection-by-ownership)
   - [File selection by MIME type](#file-selection-by-mime-type)
   - [File selection by file size](#file-selection-by-file-size)
@@ -18,7 +20,6 @@
   - [File selection by permission matching](#file-selection-by-permission-matching)
   - [File selection to exclude items in the trash](#file-selection-to-exclude-items-in-the-trash)
 - [Display file counts](#display-file-counts)
-  - [File selection of Shared Drive for Display file counts](#file-selection-of-shared-drive-for-display-file-counts)
 - [Display file tree](#display-file-tree)
   - [File selection starting point for Display file tree](#file-selection-starting-point-for-display-file-tree)
 - [Display file list](#display-file-list)
@@ -36,7 +37,7 @@
 * https://developers.google.com/drive/labels/guides/search-label
 
 ## Definitions
-See [Drive File Selection](Drive-File-Selection) for symbols not listed here, such as `<DriveFileEntity>`
+See [Drive File Selection](Drive-File-Selection) for symbols not listed here, such as `<DriveFileEntity>` and `<SharedDrive	Entity>`.
 ```
 <CorporaAttribute> ::=
         alldrives |
@@ -498,6 +499,12 @@ For example, query for files last modified me than 5 years ago:
 querytime5years -5y query "modifiedTime<'#querytime5years#'"
 ```
 
+## File selection of Shared Drive
+You can limit the selection for files on a specific Shared drive.
+Any query will be applied to the Shared drive.
+```
+select <SharedDriveEntity>
+```
 ## File selection by corpora
 Select files by corpora.
 
@@ -588,12 +595,6 @@ The `showsize` option displays the total size (in bytes) of the files counted.
 
 See [Select files for Display file counts, list, tree](#select-files-for-Display-file-counts-list-tree)
 
-## File selection of Shared Drive for Display file counts
-You can limit the selection for files on a specific Shared drive.
-Any query will be applied to the Shared drive.
-```
-select <SharedDriveEntity>
-```
 Use the `excludetrashed` option to suppress counting files in the trash.
 
 By default, file counts for individual users are displayed; the `summary` option offers alternatives
