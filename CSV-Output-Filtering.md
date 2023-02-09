@@ -48,11 +48,14 @@ on all platforms.
         [(any|all):]countrange=<Number>/<Number>|
         [(any|all):]countrange!=<Number>/<Number>|
         [(any|all):]date<Operator><Date>|
+        [(any|all):]textrange=<String>/<String>|
+        [(any|all):]textrange!=<String>/<String>|
         [(any|all):]daterange=<Date>/<Date>|
         [(any|all):]daterange!=<Date>/<Date>|
         [(any|all):]length<Operator><Number>|
         [(any|all):]lengthrange=<Number>/<Number>|
         [(any|all):]lengthrange!=<Number>/<Number>|
+        [(any|all):]text<Operator><String>|
         [(any|all):]time<Operator><Time>|
         [(any|all):]timerange=<Time>/<Time>|
         [(any|all):]timerange!=<Time>/<Time>|
@@ -219,6 +222,11 @@ These are the row value filter types:
   * The field length must be `>=` the left `<Number>` and `<=` the right `<Number>`
 * `lengthrange!=<Number>/<Number>` - Used on fields with strings; non string fields will not match
   * The field length must be `<` the left `<Number>` or `>` the right `<Number>`
+* `text<Operator><String>` - Used on fields with text
+* `textrange=<String>/<String>` - Used on fields with strings
+  * The field value must be `>=` the left `<String>` and `<=` the right `<String>`
+* `textrange!=<String>/<String>` - Used on fields with strings
+  * The field value must be `<` the left `<String>` or `>` the right `<String>`
 * `time<Operator><Time>` - Used on fields with times; a blank field will not match
 * `timerange=<Time>/<Time>` - Used on fields with times; a blank field will not match
   * The field value must be `>=` the left `<Time>` and `<=` the right `<Time>`
