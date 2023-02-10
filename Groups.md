@@ -9,6 +9,7 @@
 - [Collaborative Inbox](#collaborative-inbox)
 - [Definitions](#definitions)
 - [GUI API Group settings mapping](#gui-api-group-settings-mapping)
+- [GUI API Group access type settings mapping](#gui-api-group-access-type-settings-mapping)
 - [Manage groups](#manage-groups)
 - [Update a group's settings with JSON data](#update-a-groups-settings-with-JSON-data)
 - [Display information about specific groups](#display-information-about-specific-groups)
@@ -261,6 +262,32 @@ The entries appear in the order presented on the GUI Group settings page.
 | Who can manage members | whoCanModerateMembers |
 | Who can manaage custom roles | Not available |
 
+## GUI API Group access type settings mapping
+```
+Public
+  whoCanJoin: ALL_IN_DOMAIN_CAN_JOIN
+  whoCanPostMessage: ALL_IN_DOMAIN_CAN_POST
+  whoCanViewGroup: ALL_IN_DOMAIN_CAN_VIEW
+  whoCanViewMembership: ALL_IN_DOMAIN_CAN_VIEW
+
+Team
+  whoCanJoin: CAN_REQUEST_TO_JOIN
+  whoCanPostMessage: ALL_IN_DOMAIN_CAN_POST
+  whoCanViewGroup: ALL_IN_DOMAIN_CAN_VIEW
+  whoCanViewMembership: ALL_IN_DOMAIN_CAN_VIEW
+
+Announcement Only
+  whoCanJoin: ALL_IN_DOMAIN_CAN_JOIN
+  whoCanPostMessage: ALL_MANAGERS_CAN_POST
+  whoCanViewGroup: ALL_IN_DOMAIN_CAN_VIEW
+  whoCanViewMembership: ALL_MANAGERS_CAN_VIEW
+
+Restricted
+  whoCanJoin: CAN_REQUEST_TO_JOIN
+  whoCanPostMessage: ALL_MEMBERS_CAN_POST
+  whoCanViewGroup: ALL_MEMBERS_CAN_VIEW
+  whoCanViewMembership: ALL_MEMBERS_CAN_VIEW
+```
 
 ## Manage groups
 
