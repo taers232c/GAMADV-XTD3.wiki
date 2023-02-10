@@ -10,6 +10,21 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.32.02
+
+Added support for `gender` subfields in `gam <UserTypeEntity> signature` and
+`gam <UserTypeEntity> create|update sendas` option `replace <Tag> <UserReplacement>`.
+```
+<GenderSubfieldName> ::=
+        addressmeas|
+        customgender|
+        type
+<UserReplacementFieldSubfield> ::=
+        ...
+        gender.<GenderSubfieldName>|
+        ...
+```
+
 ### 6.32.01
 
 Extended `csv_input_row_filter`, `csv_input_row_drop_filter`, `csv_output_row_filter` and `csv_output_row_drop_filter`

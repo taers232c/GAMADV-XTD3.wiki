@@ -25,6 +25,10 @@
         domain|
         primaryemail|
         username
+<GenderSubfieldName> ::=
+        addressmeas|
+        customgender|
+        type
 <KeywordSubfieldName> ::=
         customtype|
         type|
@@ -68,6 +72,7 @@
 <UserReplacementFieldSubfield> ::=
         address.<AddressSubfieldName>|
         email.<EmailSubfieldName>|
+        gender.<GenderSubfieldName>|
         keyword.<KeywordSubfieldName>|
         location.<LocationSubfieldName>|
         name.<NameSubfieldName>|
