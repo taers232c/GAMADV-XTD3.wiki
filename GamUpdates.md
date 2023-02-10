@@ -838,7 +838,7 @@ User: user@sub.domain.com, Does not exist
 Previously, a non-existent user in a sub domain gave this error.
 ```
 User: user@sub.domain.com, Service not applicable/Does not exist
-
+```
 ### 6.26.10
 
 Fixed bug in `gam print deviceusers` where command would never terminate. This would also occur
