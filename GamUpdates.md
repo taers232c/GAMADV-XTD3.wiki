@@ -10,6 +10,13 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.32.03
+
+Following Jay's lead, updated `gam create project` to handle the following error:
+```
+ERROR: 403: Permission 'resourcemanager.projects.get' denied on resource
+```
+
 ### 6.32.02
 
 Added support for `gender` subfields in `gam <UserTypeEntity> signature` and
