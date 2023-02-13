@@ -10,6 +10,15 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.32.04
+
+Fixed bug in `gam <UserTypeEntity> move drivefile <DriveFileEntity>` where the following
+error was not retried when `sendemailifrequired` was specified.
+```
+    User: user@domain.com, Drive Folder: Test, Permission: noninherited/writer/user/user@external.com, Copy Failed: You are trying to invite user@external.com. Since there is no Google account
+              associated with this email address, you must check the "Notify people" box to invite this recipient.
+```
+
 ### 6.32.03
 
 Following Jay's lead, updated `gam create project` to handle the following error:
