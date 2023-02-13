@@ -1,4 +1,4 @@
-## Vault
+## Vault - Takeout
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function

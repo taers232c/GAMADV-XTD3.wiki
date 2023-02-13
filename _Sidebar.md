@@ -101,7 +101,7 @@ Client Access
 * [Users](Users)
 * [Unmanaged Accounts](Unmanaged-Accounts)
 * [Users - Signout and Turn off 2-Step Verification](Users-Signout-Turnoff2SV)
-* [Vault](Vault)
+* [Vault - Takeout](Vault-Takeout)
 * [Version and Help](Version-and-Help)
 
 Special Service Account Access
