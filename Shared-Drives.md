@@ -151,7 +151,8 @@
         adminmanagedrestrictions|
         copyrequireswriterpermission|
         domainusersonly|
-        teammembersonly
+        teammembersonly|
+        sharingfoldersrequiresorganizerpermission
 ```
 ## Introduction
 A domain administrator with the Drive and Docs administrator privilege can search for Shared Drives or update permissions for Shared Drives

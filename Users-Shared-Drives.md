@@ -133,7 +133,8 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         adminmanagedrestrictions|
         copyrequireswriterpermission|
         domainusersonly|
-        drivemembersonly|teammembersonly
+        drivemembersonly|teammembersonly|
+        sharingfoldersrequiresorganizerpermission
 ```
 ## Display Shared Drive themes
 ```
