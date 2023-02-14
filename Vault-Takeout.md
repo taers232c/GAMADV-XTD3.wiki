@@ -12,12 +12,16 @@
   - [Create Vault Exports](#create-vault-exports)
   - [Delete Vault Exports](#delete-vault-exports)
   - [Download Vault Exports](#download-vault-exports)
+  - [Copy Vault Exports](#copy-vault-exports)
   - [Display Vault Exports](#display-vault-exports)
 - [Vault Holds](#vault-holds)
   - [Create Vault Holds](#create-vault-holds)
   - [Update Vault Holds](#update-vault-holds)
   - [Delete Vault Holds](#delete-vault-holds)
   - [Display Vault Holds](#display-vault-holds)
+- [Takeout](#takeout)
+  - [Copy a Takeout Bucket](#copy-a-takeoutbucket)
+  - [Download a Takeout Bucket](#download-a-takeout-bucket)
 
 ## API documentation
 * https://developers.google.com/vault/reference/rest/
@@ -293,7 +297,7 @@ Alternatively, `<FileName>` can contain the strings `#objectname#`, `#filename#`
 and `#extension#` which will be replaced by the values from the original object names to construct a complete top level name.
 For example, `targetname "#filename#.#extension#"` strips the long matter name from the original name.
 
-**In versions prior to 6.07.14, If `<FileName>` does not contain `#filename#` and there are multiple top level files with the same extension, only the 
+**In versions prior to 6.07.14, If `<FileName>` does not contain `#filename#` and there are multiple top level files with the same extension, only the
 last file with a given extension will be saved as the earlier files will be overwritten.**
 
 This is fixed in 6.07.14: the files will be named `FileName-N.ext` where `N` is `1,2,3,...`.
@@ -347,7 +351,7 @@ print vaultexports matters "my_matter" oneitemperrow
 # Iterate the CSV file just generated line by line
 while read LINE
 do
-    # Extract export name from line, field 4. 
+    # Extract export name from line, field 4.
     # Eg. user1@domain.com-gmail_export
     EXPORT=$(echo ${LINE} | cut -d, -f4)
 
@@ -356,16 +360,16 @@ do
     OBJECT=$(echo ${LINE} | cut -d, -f7)
 
     # Local filename: replace all "/" by "-" to avoid directory issues locally
-    # Eg. xx/yy/user1@domain.com-gmail_object_1.zip -> xx-yy-user1@domain.com-gmail_object_1.zip 
+    # Eg. xx/yy/user1@domain.com-gmail_object_1.zip -> xx-yy-user1@domain.com-gmail_object_1.zip
     LOCALFILE=${OBJECT////-}
 
     # Destination filename: strip Cloud Storage path and keep filename
-    # Eg. xx/yy/user1@domain.com-gmail_object_1.zip -> user1@domain.com-gmail_object_1.zip 
+    # Eg. xx/yy/user1@domain.com-gmail_object_1.zip -> user1@domain.com-gmail_object_1.zip
     FILENAME=${OBJECT##*/}
 
     # Download Cloud Storage object (file) and store locally with long ugly name
     # Eg. xxxxx-exportly-yyyyy-user1@domain.com-gmail_object_1.zip)
-    gam download vaultexport ${EXPORT} matter "my_matter" \ 
+    gam download vaultexport ${EXPORT} matter "my_matter" \
     targetfolder . targetname "#objectname#" \
     noextract objectmatchpattern ${OBJECT}
 
@@ -381,6 +385,41 @@ do
 done < user1@domain.com-vault-files.csv
 ```
 Why would you want to download files one by one when GAM can download all Cloud Storage objects in one go? Because all of the files combined **might** take up a lot of space (think Terabytes in case of a Drive export of many years) whereas individually, each file will be in a much more manageable ~10 Gigabyte range.
+
+## Copy Vault Exports
+Many thanks to Jay for this command and documentation.
+```
+gam copy vaultexport|export <ExportItem> matter <MatterItem>
+        [targetbucket <String>] [targetprefix <String>]
+        [bucketmatchpattern <RegularExpression>] [objectmatchpattern <RegularExpression>]
+        [copyattempts <Integer>] [retryinterval <Integer>]
+gam copy vaultexport|export <MatterItem> <ExportItem>
+        [targetbucket <String>] [targetprefix <String>]
+        [bucketmatchpattern <RegularExpression>] [objectmatchpattern <RegularExpression>]
+        [copyattempts <Integer>] [retryinterval <Integer>]
+```
+Copies the exported Vault data to a Google Cloud Storage (GCS) bucket you own or have rights to write objects. The GCS bucket where Google initially exports data is owned by Google
+and your exports are purged after 15 days. Copying the data to your bucket allows you to retain it for longer and without the need to download the data to your local machine / network.
+The required argument `targetbucket` specifies a GCS bucket where the data will be copied. The admin account using GAM must have `storage.objects.create`, `storage.objects.get` and `storage.objects.delete`
+permissions on the target bucket. If the target bucket is of the exact same [storage class](https://cloud.google.com/storage/docs/storage-classes) and [location](https://cloud.google.com/storage/docs/locations)
+as the source bucket then the copy will be extremely fast and scales by number of files, not their size. In the case of Vault exports, class is always `STANDARD` and location is `EU` multi-region if Europe was chosen
+for the export or `US` multi-region in the case that United States was explicitly chosen or no choice was made. Your bucket must use the same multi-region exactly to get the best copy performance,
+choosing `US-EAST4` for example will result in a significantly slower copy. Inter-continental bucket copies are subject to network performance (can you say TRANSCONTINENTAL FIBER?), can be slow during busy periods
+and may not complete before your source bucket objects expire. Consider first copying to a bucket you own of the same storage class and location, then you have plenty of time to move to your location bucket.
+The optional `targetprefix` argument specifies a prefix that will be pre-pended to the target objects and can be a folder path.
+
+**IMPORTANT** The GAM project does not need billing enabled to use this command but it may result in additional billing charges for the target bucket's GCP project based on the amount of storage used in the copy
+as well as egress/ingress bandwidth. Make sure you are aware of these costs before running this command. The [GCP Cost Calculator](https://cloud.google.com/products/calculator) may help here.
+
+### Example
+This example will copy the exported files to my_us_bucket.
+```
+gam copy export id:0376cde3-772b-4c1b-b3d9-e82ac9d614f9 id:exportly-fff0461a-ff07-41c7-9e19-2037784eb007 targetbucket my_us_bucket
+```
+This example will place all copied files in a GCS-style folder.
+```
+gam copy export "HR Matter 144" "djones@acme.com export" targetbucket my_us_bucket target_prefix "djones/"
+```
 
 ## Display Vault Exports
 ```
@@ -523,3 +562,47 @@ Select fields to display:
 * `fields <VaultHoldFieldNameList>` - Display selected fields; `holdId` and `name` are always displayed
 
 The `shownames` argument controls whether account and org unit names are displayed; additional API calls are required to get the names.
+# Takeout
+Many thanks to Jay for these commands and documentation.
+
+GAM 6.42.00 and newer support copying and downloading Google Cloud Storage (GCS) buckets generated by [organization-wide Takeout](https://support.google.com/a/answer/100458?hl=en).
+Once the Takeout completes you need to copy the name of the GCS bucket and provide it to GAM.
+
+## Copy a Takeout Bucket
+Copies objects from one takeout bucket to another.
+```
+gam copy storagebucket sourcebucket <String> targetbucket <String>
+        [sourceprefix <String>] [targetprefix <String>]
+```
+The GCS bucket where Google initially exports Takeout data is owned by Google and your exports are purged after 30 days. Copying the data to your bucket allows you to retain it for longer and without the need to
+download the data to your local machine / network. The required arguments `sourcebucket` and `targetbucket` specify the GCS buckets where the data will be copied from/to. The admin account using GAM must have
+`storage.objects.create`, `storage.objects.get` and `storage.objects.delete` permissions on the target bucket. If the target bucket is of the exact same [storage class](https://cloud.google.com/storage/docs/storage-classes)
+and [location](https://cloud.google.com/storage/docs/locations) as the source bucket then the copy will be extremely fast and scales by number of files, not their size. In the case of Google Takeout, class is always `STANDARD`
+and location is `US` multi-region. Your bucket must use the same multi-region exactly to get the best copy performance, choosing `US-EAST4` for example will result in a significantly slower copy. Inter-continental bucket copies
+are subject to network performance (can you say TRANSCONTINENTAL FIBER?), can be slow during busy periods and may not complete before your source bucket objects expire. Consider first copying to a bucket you own of
+the same storage class and location, then you have plenty of time to move to your location bucket. The optional argument `sourceprefix` filters copied objects to those matching the prefix and can be a folder path.
+The optional argument `targetprefix` pre-pends a prefix to objects copied to the target bucket and can be a folder path.
+
+**IMPORTANT** The GAM project does not need billing enabled to use this command but it may result in additional billing charges for the target bucket's GCP project based on the amount of storage used in the copy
+as well as egress/ingress bandwidth. Make sure you are aware of these costs before running this command. The [GCP Cost Calculator](https://cloud.google.com/products/calculator) may help here.
+
+## Example
+This example copies the Google Takeout generated bucket files to another bucket and places them in a folder.
+```
+gam copy storagebucket sourcebucket takeout-export-6454fb47-98f6-4b06-9128-2cfaea7d14dc targetbucket my_us_bucket targetprefix acme.com_takeout_20230206/
+```
+
+## Download a Takeout Bucket
+Downloads all objects in a takeout storage bucket.
+```
+gam download storagebucket <String>
+        [targetfolder <FilePath>]
+```
+By default, the takeout files will be downloaded to the directory specified by `drive_dir` in gam.cfg.
+* `targetfolder <FilePath>` - The takeout files will be downloaded to `<FilePath>`
+
+### Example
+This example downloads a Google Takeout bucket
+```
+gam download storagebucket takeout-export-6454fb47-98f6-4b06-9128-2cfaea7d14dc
+```

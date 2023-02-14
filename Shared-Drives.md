@@ -147,11 +147,11 @@
         <SharedDriveNameEntity> |
         <SharedDriveAdminQueryEntity>
 
-<SharedDriveRestrictionsFieldName> ::=
+<SharedDriveRestrictionsSubfieldName> ::=
         adminmanagedrestrictions|
         copyrequireswriterpermission|
         domainusersonly|
-        teammembersonly|
+        drivemembersonly|teammembersonly|
         sharingfoldersrequiresorganizerpermission
 ```
 ## Introduction
@@ -237,7 +237,7 @@ gam [<UserTypeEntity>] update teamdrive <SharedDriveEntity> [name <Name>]
         [adminaccess|asadmin]
         [(theme|themeid <String>)|
          ([customtheme <DriveFileID> <Float> <Float> <Float>] [color <ColorValue>])]
-        (<SharedDriveRestrictionsFieldName> <Boolean>)*
+        (<SharedDriveRestrictionsSubfieldName> <Boolean>)*
         [hide|hidden <Boolean>] [ou|org|orgunit <OrgUnitItem>]
 ```
 * `themeid` - a Shared Drive themeId obtained from `show teamdrivethemes`

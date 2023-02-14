@@ -10,6 +10,22 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.42.00
+
+Following Jay's lead, added commands commands to copy Google Vault and Organization Takeout data to your own GCS bucket.
+
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Vault-Takeout#copy-vault-exports
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Vault-Takeout#copy-a-takeout-bucket
+
+Updated `gam <UserTypeEntity> create contact` to treat the following options as errors;
+previously, they were silently ignored.
+```
+addcontactgroup <ContactGroupItem>
+removecontactgroup <ContactGroupItem>
+```
+
+Updated version number to align with Standard GAM.
+
 ### 6.32.05
 
 Fixed bug in `gam show chromepolicies` that caused a trap.
