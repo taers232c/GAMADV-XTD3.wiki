@@ -10,6 +10,14 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.42.01
+
+Updated processing of option `matchlabel <LabelName>` to replace the following characters with a `-`
+so that the query generated will work correctly. Previously, only ` ` (space) and `/` were replaced.
+```
+ &()"|{}/
+```
+
 ### 6.42.00
 
 Following Jay's lead, added commands commands to copy Google Vault and Organization Takeout data to your own GCS bucket.
