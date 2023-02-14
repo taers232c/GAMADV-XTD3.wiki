@@ -284,6 +284,11 @@ gam <UserTypeEntity> untrash messages|threads
 * `max_to_xxx` - Limit the number of messages that will be processed; use a value of 0 for no limit
 * `doit` - No messages are processed unless you specify `doit`. By not specifying `doit`, you can preview the messages selected to verify that the results match your expectations.
 
+When `matchlabel <LabelName>` is specified, the following characters are replaced with a `-` in the generated query.
+```
+ &()"|{}/
+```
+
 By default, Gam fetches all matching messages from Google and then processes only `max_to_process` of them.
 To speed up fetching, specify `quick` and only `max_to_process` of the matching messages will be fetched. You must still specify `doit` to perform the operation.
 
@@ -358,6 +363,11 @@ By default, Gam displays all messages.
   * `labelmatchpattern .*xyz.*` - Label must contain xyz
   * `labelmatchpattern .*xyz` - Label must end with xyz
 * `sendermatchpattern <RegularExpression>` - Only display messages if the sender matches the `<RegularExpression>`
+
+When `matchlabel <LabelName>` is specified, the following characters are replaced with a `-` in the generated query.
+```
+ &()"|{}/
+```
 
 By default, Gam fetches only `max_to_process` matching messages from Google and then displays them.
 To see how many messages actually match, specify `notquick` and all matching messages will be fetched; only `max_to_process` of them will be displayed.
