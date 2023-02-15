@@ -31,8 +31,11 @@ By default, Gam displays the information as a list of keys and values.
 
 ```
 gam print ownership <DriveFileID>|(drivefilename <DriveFileName>) [todrive <ToDriveAttribute>*]
+        (addcsvdata <FieldName> <String>)*
         [formatjson [quotechar <Character>]]
 ```
+* `addcsvdata <FieldName> <String>` - Add additional columns of data from the command line to the output
+
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format.
 * `formatjson` - Display the fields in JSON format.
 
