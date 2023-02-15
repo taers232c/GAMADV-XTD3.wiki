@@ -265,28 +265,28 @@ The entries appear in the order presented on the GUI Group settings page.
 ## GUI API Group access type settings mapping
 ```
 Public
-  whoCanJoin: ALL_IN_DOMAIN_CAN_JOIN
-  whoCanPostMessage: ALL_IN_DOMAIN_CAN_POST
-  whoCanViewGroup: ALL_IN_DOMAIN_CAN_VIEW
-  whoCanViewMembership: ALL_IN_DOMAIN_CAN_VIEW
+  whoCanJoin ALL_IN_DOMAIN_CAN_JOIN
+  whoCanPostMessage ALL_IN_DOMAIN_CAN_POST
+  whoCanViewGroup ALL_IN_DOMAIN_CAN_VIEW
+  whoCanViewMembership ALL_IN_DOMAIN_CAN_VIEW
 
 Team
-  whoCanJoin: CAN_REQUEST_TO_JOIN
-  whoCanPostMessage: ALL_IN_DOMAIN_CAN_POST
-  whoCanViewGroup: ALL_IN_DOMAIN_CAN_VIEW
-  whoCanViewMembership: ALL_IN_DOMAIN_CAN_VIEW
+  whoCanJoin CAN_REQUEST_TO_JOIN
+  whoCanPostMessage ALL_IN_DOMAIN_CAN_POST
+  whoCanViewGroup ALL_IN_DOMAIN_CAN_VIEW
+  whoCanViewMembership ALL_IN_DOMAIN_CAN_VIEW
 
 Announcement Only
-  whoCanJoin: ALL_IN_DOMAIN_CAN_JOIN
-  whoCanPostMessage: ALL_MANAGERS_CAN_POST
-  whoCanViewGroup: ALL_IN_DOMAIN_CAN_VIEW
-  whoCanViewMembership: ALL_MANAGERS_CAN_VIEW
+  whoCanJoin ALL_IN_DOMAIN_CAN_JOIN
+  whoCanPostMessage ALL_MANAGERS_CAN_POST
+  whoCanViewGroup ALL_IN_DOMAIN_CAN_VIEW
+  whoCanViewMembership ALL_MANAGERS_CAN_VIEW
 
 Restricted
-  whoCanJoin: CAN_REQUEST_TO_JOIN
-  whoCanPostMessage: ALL_MEMBERS_CAN_POST
-  whoCanViewGroup: ALL_MEMBERS_CAN_VIEW
-  whoCanViewMembership: ALL_MEMBERS_CAN_VIEW
+  whoCanJoin CAN_REQUEST_TO_JOIN
+  whoCanPostMessage ALL_MEMBERS_CAN_POST
+  whoCanViewGroup ALL_MEMBERS_CAN_VIEW
+  whoCanViewMembership ALL_MEMBERS_CAN_VIEW
 ```
 
 ## Manage groups
