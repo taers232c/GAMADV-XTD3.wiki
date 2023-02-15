@@ -79,15 +79,21 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         canaddfolderfromanotherdrive|
         canaddmydriveparent|
         canchangecopyrequireswriterpermission|
+        canchangedomainusersonlyrestriction|
+        canchangedrivebackground|
+        canchangedrivemembersonlyrestriction|
         canchangesecurityupdateenabled|
+        canchangesharingfoldersrequiresorganizerpermissionrestriction|
         canchangeviewerscancopycontent|
         cancomment|
         cancopy|
         candelete|
         candeletechildren|
+        candeletedrive|
         candownload|
         canedit|
         canlistchildren|
+        canmanagemembers|
         canmodifycontent|
         canmodifycontentrestriction|
         canmodifylabels|
@@ -108,6 +114,8 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
         canremovechildren|
         canremovemydriveparent|
         canrename|
+        canrenamedrive|
+        canresetdriverestrictions|
         canshare|
         cantrash|
         cantrashchildren|
@@ -712,6 +720,7 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         [showparentsidsaslist] [showpermissionslast]
         (orderby <DriveFileOrderByFieldName> [ascending|descending])* [delimiter <Character>]
         [stripcrsfromname]
+        (addcsvdata <FieldName> <String>)*
         [formatjson [quotechar <Character>]]
 ```
 By default, `print filelist` displays all files owned by the specified `<UserTypeEntity>`.
@@ -803,6 +812,7 @@ By default, when a folder is selected, only its contents are displayed.
 ## Choose what fields to display
 If no query or select is performed, use these options to get file path information:
 * `filepath|fullpath` - For files and folders, display the full path(s) to them starting at the root (My Drive)
+* `addcsvdata <FieldName> <String>` - Add additional columns of data from the command line to the output
 * `addpathstojson` - When this option and `formatjson` are specified, the path information will be included in the
 JSON data rather than as additional columns
 
@@ -953,6 +963,18 @@ List all files owned by the user and shared with others; i.e., files with ACLs w
 Display a separate row for each ACL; only display the matching ACLS.
 ```
 gam user testuser print filelist fields id,name,bacicpermissions pm not role owner em onitemperrow pmfilter
+```
+List a user's shortcuts and information about the target files.
+```
+gam redirect csv ./TSShortcuts.csv user user@domain.com print filelist fields id,name,parents,shortcutdetails showmimetype gshortcut
+Headers
+Owner,id,name,parents,parents.0.id,parents.0.isRoot,shortcutDetails.targetId,shortcutDetails.targetMimeType
+
+For each shortcut, get the target file information; add the shortcut id, name and parent to the output
+gam redirect csv ./TSShortcutFiles.csv multiprocess csv ./TSShortcuts.csv gam user user@domain.com print filelist select "~shortcutDetails.targetId" norecursion showownedby any
+    fields id,name,mimetype,parents,owners.emailaddress addcsvdata shortcut.id "~id" addcsvdata shortcut.name "~name" addcsvdata shortcut.parents "~parents.0.id"
+Headers
+Owner,id,name,mimeType,owners,owners.0.emailAddress,parents,parents.0.id,parents.0.isRoot,shortcut.id,shortcut.name,shortcut.parents
 ```
 
 ### Examples using csv_output_row_filter
