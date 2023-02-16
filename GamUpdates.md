@@ -10,6 +10,12 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.42.03
+
+Updated `gam <UserTypeEntity> get drivefile <DriveFileEntity> ... csvsheet <SheetEntity>` to allow
+selection of the output format with `format <FileFormat>`. Previously, `csv` was always selected and
+it is still the default. Valid formats are: `csv,tsv,ods,pdf,xlsx`.
+
 ### 6.42.02
 
 Added `sha1checksum` and `sha256checksum` to `<DriveFieldName>`.

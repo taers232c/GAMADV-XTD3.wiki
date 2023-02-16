@@ -361,8 +361,8 @@ gam <UserTypeEntity> get drivefile <DriveFileEntity> [revision <DriveFileRevisio
 By default, Google Docs/Sheets/Slides are converted to Open Office format when downloaded. If you want a
 different format for these files or are downloading a different type of file, you must specify the format.
 * `format <FileFormatList>` - Specify a list of formats, the downloaded file will be converted to the first applicable format
-* `gsheet|csvsheet <String>` - Specify a sheet by name in a Google Sheets file to be downloaded in CSV format
-* `gsheet|csvsheet id:<Number>` - Specify a sheet by ID in a Google Sheets file to be downloaded in CSV format
+* `gsheet|csvsheet <String>` - Specify a sheet by name in a Google Sheets file to be downloaded in the specified format from above or CSV by default
+* `gsheet|csvsheet id:<Number>` - Specify a sheet by ID in a Google Sheets file to be downloaded in the specified format from above or CSV by default
 
 You can download Google Sheets into PDF files; `exportsheetaspdf <String>` specifies formatting options.
 * All sheets will be downloaded, use `gsheet|csvsheet <String>|id:<Number>` to download a specific sheet
