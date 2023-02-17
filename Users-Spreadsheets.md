@@ -182,12 +182,22 @@ JSON data is enclosed in single quotes; these should not be present when the JSO
 The output is formatted for human readability. Use the following option to produce JSON output for program parsing.
 * `formatjson` - Display output in JSON format.
 
-### Example
+### Examples
 Add a new tab/sheet to a spreadsheet.
-
 ```
 File Sheet.json contains:
 {"requests": [{"addSheet": {"properties": {"title": "New Sheet", "sheetType": "GRID"}}}]}
+
+gam user testuser@domain.com update sheet <DriveFileItem> json file Sheet.json
+```
+
+Delete a tab/sheet from a spreadsheet. 
+```
+Get the sheet IDs.
+gam user testuser@domain.com info sheet <DriveFileItem> fields sheets
+Get the desired sheetId from the output.
+File Sheet.json contains:
+{"requests": [{"deleteSheet": {"sheetId": 1234567890}}]}
 
 gam user testuser@domain.com update sheet <DriveFileItem> json file Sheet.json
 ```
