@@ -366,9 +366,11 @@
         https://docs.google.com>/presentation/d/<DriveFileID>/<String>
         https://docs.google.com>/spreadsheets/d/<DriveFileID>/<String>
 <DriveFileItem> ::= <DriveFileID>|<DriveFileURL>
-<DriveFileName> ::= <String>
 <DriveFolderID> ::= <String>
+<DriveFileName> ::= <String>
 <DriveFolderName> ::= <String>
+<DriveFolderPath> ::= <String>(/<String>)*
+<DriveFolderNameList> ::= "<DriveFolderName>(,<DriveFolderName>)*"
 <DriveFilePermission> ::=
         anyone;<DriveFileACLRole>|
         anyonewithlink;<DriveFileACLRole>|

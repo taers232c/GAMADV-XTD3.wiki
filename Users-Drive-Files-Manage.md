@@ -7,6 +7,7 @@
 - [Definitions](#definitions)
 - [Create files](#create-files)
   - [Create folders](#create-folders)
+  - [Create folder hierarchy](#create-folder-hierarchy)
   - [Bulk Create Files and Folders](#bulk-create-files-and-folders)
   - [Bulk Create Student Folders on a Shared Drive](#bulk-create-student-folders-on-a-shared-drive)
 - [Update files](#update-files)
@@ -70,6 +71,8 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 <DriveFileRevisionID> ::= <String>
 <DriveFolderID> ::= <String>
 <DriveFolderName> ::= <String>
+<DriveFolderNameList> ::= "<DriveFolderName>(,<DriveFolderName>)*"
+<DriveFolderPath> ::= <String>(/<String>)*
 <SheetEntity> ::= <String>|id:<Number>
 <Time> ::=
         <Year>-<Month>-<Day>(<Space>|T)<Hour>:<Minute>:<Second>[.<MilliSeconds>](Z|(+|-(<Hour>:<Minute>))) |
@@ -166,7 +169,6 @@ gam <UserTypeEntity> create|add drivefile
         <DriveFileCreateAttribute>*
         [(csv [todrive <ToDriveAttribute>*] (addcsvdata <FieldName> <String>)*) |
          (returnidonly|returnlinkonly|returneditlinkonly|showdetails)]
-        
 ```
 By default, an empty file is created.
 
@@ -236,6 +238,82 @@ This only works if the folder name for the parent is unique. An alternative is t
 
 ```
 user Fred@yourdomain.com create drivefile drivefilename FooFolder mimetype gfolder parentid <FolderID>
+```
+
+## Create folder hierarchy
+Starting at the specified parent folder (My Drive by default), GAM steps through the hierarchy of folder names;
+if a folder with that name already exists within the parent folder, is owned by the user and is not in the trash, it is used,
+otherwise a new folder is created within the parent folder.
+```
+gam <UserTypeEntity> create|add drivefolderpath
+        (path <DriveFolderPath)|(list <DriveFolderNameList>)
+        [<DriveFileParentAttribute>]
+        [(csv [todrive <ToDriveAttribute>*] (addcsvdata <FieldName> <String>)*) |
+         returnidonly]
+```
+By default, the user, folder names and id values are displayed on stdout.
+* `returnidonly` - Display just the folder ID of the last folder on stdout
+
+Alternatively, you can direct the output to a CSV file:
+* `csv [todrive <ToDriveAttribute>*]` - Write user, folder name and id values to a CSV file.
+  * `addcsvdata <FieldName> <String>` - Add additional columns of data from the command line to the output
+
+### Examples
+Specify path, parent is My Drive
+```
+gam user user@domain.com create drivefolderpath path "Top Folder/Middle Folder/Bottom Folder" 
+User: user@domain.com, Drive Folder Path:, Create
+  User: user@domain.com, Drive Folder Name: Top Folder(1-4Nr7oF0wAdOw2tjbDMV1bZ003h5Poqq), Created (1/3)
+  User: user@domain.com, Drive Folder Name: Middle Folder(1z3oOPd44XdEJgUnwCi7d60zBh8J_BkVk), Created (2/3)
+  User: user@domain.com, Drive Folder Name: Bottom Folder(1C6vwyIaq8sSG9-NSFXCPSBJyY6TccQKS), Created (3/3)
+```
+Add an additional folder to the path
+```
+gam user user@domain.com create drivefolderpath path "Top Folder/Middle Folder/Bottom Folder/Sub Folder"
+User: user@domain.com, Drive Folder Path:, Create
+  User: user@domain.com, Drive Folder Name: Top Folder(1-4Nr7oF0wAdOw2tjbDMV1bZ003h5Poqq), Exists (1/4)
+  User: user@domain.com, Drive Folder Name: Middle Folder(1z3oOPd44XdEJgUnwCi7d60zBh8J_BkVk), Exists (2/4)
+  User: user@domain.com, Drive Folder Name: Bottom Folder(1C6vwyIaq8sSG9-NSFXCPSBJyY6TccQKS), Exists (3/4)
+  User: user@domain.com, Drive Folder Name: Sub Folder(1xo6ZOe1Gk4IYKway4aeuznBQUhrixMqO), Created (4/4)
+```
+Specify path, parent is folder named "Folder Tree"
+```
+gam user user@domain.com create drivefolderpath path "Top Folder/Middle Folder/Bottom Folder" parentname "Folder Tree"
+Getting all Drive Files/Folders that match query ('me' in owners and mimeType = 'application/vnd.google-apps.folder' and name = 'Folder Tree' and trashed = false) for user@domain.com
+Got 1 Drive File/Folder that matched query ('me' in owners and mimeType = 'application/vnd.google-apps.folder' and name = 'Folder Tree' and trashed = false) for user@domain.com...
+User: user@domain.com, Drive Folder Path:, Create
+  User: user@domain.com, Drive Folder Name: Top Folder(1YS6pDXupOTN5TzvOprgSbXj9Gp10z4vK), Created (1/3)
+  User: user@domain.com, Drive Folder Name: Middle Folder(1m6A3a9w0DCkwtjqF0heIwLyQTHI1TIk1), Created (2/3)
+  User: user@domain.com, Drive Folder Name: Bottom Folder(1sfC-QPtMg_W1ZpOKL5URylugd0x_nxRt), Created (3/3)
+
+gam user user@domain.com show filetree select drivefilename "Folder Tree" fields id
+Getting all Drive Files/Folders that match query ('me' in owners and name = 'Folder Tree') for user@domain.com
+Got 1 Drive File/Folder that matched query ('me' in owners and name = 'Folder Tree') for user@domain.com...
+User: user@domain.com, Show 1 Drive File/Folder
+  Folder Tree: (id: 19-0hkpwj-FKaeQ1B7prozNVQU0PD588b)
+    Top Folder: (id: 1YS6pDXupOTN5TzvOprgSbXj9Gp10z4vK)
+      Middle Folder: (id: 1m6A3a9w0DCkwtjqF0heIwLyQTHI1TIk1)
+        Bottom Folder: (id: 1sfC-QPtMg_W1ZpOKL5URylugd0x_nxRt
+```
+	
+Specify list because folder names contain `/`, parent is folder names "Slash Folders"
+```
+gam user user@domain.com create drivefolderpath list "'Top/Folder','Middle/Folder','Bottom/Folder'" parentname "Slash Folders"
+Getting all Drive Files/Folders that match query ('me' in owners and mimeType = 'application/vnd.google-apps.folder' and name = 'Slash Folders' and trashed = false) for user@domain.com
+Got 1 Drive File/Folder that matched query ('me' in owners and mimeType = 'application/vnd.google-apps.folder' and name = 'Slash Folders' and trashed = false) for user@domain.com...
+User: user@domain.com, Drive Folder Path:, Create
+  User: user@domain.com, Drive Folder Name: Top/Folder(1j9gZX6fwbHEjN0GFAFVzuhbG2G9qUOzZ), Created (1/3)
+  User: user@domain.com, Drive Folder Name: Middle/Folder(1tYGwL1cYE29trboqoT6utfrnG-fbN7-4), Created (2/3)
+  User: user@domain.com, Drive Folder Name: Bottom/Folder(1HpJ4DU178j4KRai3mIRbndGP5t9ptYye), Created (3/3)
+
+gam user user@domain.com show filetree select drivefilename "Slash Folders" fields id
+Getting all Drive Files/Folders that match query ('me' in owners and name = 'Slash Folders') for user@domain.com
+Got 1 Drive File/Folder that matched query ('me' in owners and name = 'Slash Folders') for user@domain.com...
+User: user@domain.com, Show 1 Drive File/Folder
+  Slash Folders: (id: 1kZN9W60ZeRQMTqM4tqnnBniz5AmzmE0x)
+    Top/Folder: (id: 1j9gZX6fwbHEjN0GFAFVzuhbG2G9qUOzZ)
+      Middle/Folder: (id: 1tYGwL1cYE29trboqoT6utfrnG-fbN7-4)
+        Bottom/Folder: (id: 1HpJ4DU178j4KRai3mIRbndGP5t9ptYye)
 ```
 
 ## Bulk Create Files and Folders
