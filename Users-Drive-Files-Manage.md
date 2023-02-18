@@ -73,6 +73,8 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 <DriveFolderName> ::= <String>
 <DriveFolderNameList> ::= "<DriveFolderName>(,<DriveFolderName>)*"
 <DriveFolderPath> ::= <String>(/<String>)*
+<SharedDriveID> ::= <String>
+<SharedDriveName> ::= <String>
 <SheetEntity> ::= <String>|id:<Number>
 <Time> ::=
         <Year>-<Month>-<Day>(<Space>|T)<Hour>:<Minute>:<Second>[.<MilliSeconds>](Z|(+|-(<Hour>:<Minute>))) |
@@ -241,16 +243,23 @@ user Fred@yourdomain.com create drivefile drivefilename FooFolder mimetype gfold
 ```
 
 ## Create folder hierarchy
-Starting at the specified parent folder (My Drive by default), GAM steps through the hierarchy of folder names;
+Starting at the specified parent folder, GAM steps through the hierarchy of folder names;
 if a folder with that name already exists within the parent folder, is owned by the user and is not in the trash, it is used,
 otherwise a new folder is created within the parent folder.
 ```
 gam <UserTypeEntity> create|add drivefolderpath
-        (path <DriveFolderPath)|(list <DriveFolderNameList>)
-        [<DriveFileParentAttribute>]
+        ((fullpath <DriveFolderPath) |
+         (path <DriveFolderPath> [<DriveFileParentAttribute>]) |
+         (list <DriveFolderNameList> [<DriveFileParentAttribute>]))
         [(csv [todrive <ToDriveAttribute>*] (addcsvdata <FieldName> <String>)*) |
          returnidonly]
 ```
+You must specify the folder hiearchy with one of the following options:
+* `fullpath "My Drive/<DriveFolderPath>"` - Build path in root of My Drive
+* `fullpath "SharedDrives/<SharedDriveName>/<DriveFolderPath>"` - Build path in root of Shared Drive `<SharedDriveName>`
+* `path "<DriveFolderPath>" [<DriveFileParentAttribute>]` - Build path in location specified by `<DriveFileParentAttribute>`; if omitted, `My Drive` is used
+* `list "<DriveFolderNameList>" [<DriveFileParentAttribute>]` - Use if a folder name contains a `/`. Build path in location specified by `<DriveFileParentAttribute>`; if omitted, `My Drive` is used
+
 By default, the user, folder names and id values are displayed on stdout.
 * `returnidonly` - Display just the folder ID of the last folder on stdout
 
@@ -296,9 +305,21 @@ User: user@domain.com, Show 1 Drive File/Folder
         Bottom Folder: (id: 1sfC-QPtMg_W1ZpOKL5URylugd0x_nxRt
 ```
 	
-Build on a Shared Drive
+Build in root of a Shared Drive
 ```
-gam user user@domain.com create drivefolderpath path "Top Folder/Middle Folder/Bottom Folder/Sub Folder" teamdriveparent "TS Shared Drive 6" teamdriveparentname "TS SD6 Folder"
+gam user user@domain.com create drivefolderpath fullpath "SharedDrives/TS Shared Drive/Top Folder/Middle Folder/Bottom Folder/Sub Folder"
+Getting all Drive Files/Folders that match query (mimeType = 'application/vnd.google-apps.folder' and name = 'TS SD6 Folder' and trashed = false) for user@domain.com
+Got 1 Drive File/Folder that matched query (mimeType = 'application/vnd.google-apps.folder' and name = 'TS SD6 Folder' and trashed = false) for user@domain.com...
+User: user@domain.com, Drive Folder Path:, Create
+  User: user@domain.com, Drive Folder Name: Top Folder(1QSJY0CZCz_M8veZPaEqi_zbSjQFfSXDl), Created (1/4)
+  User: user@domain.com, Drive Folder Name: Middle Folder(1JdTD6_5vAEiB1Rnn-fpc12zmjIOu81Aa), Created (2/4)
+  User: user@domain.com, Drive Folder Name: Bottom Folder(1lBLgr9umxZ9JM-vZ7QeuPU2b0tR1o8AL), Created (3/4)
+  User: user@domain.com, Drive Folder Name: Sub Folder(1-F733sDRWG_lktQr7dyppKdjAw6fAcf7), Created (4/4)
+```
+
+Build in a Shared Drive Folder
+```
+gam user user@domain.com create drivefolderpath path "Top Folder/Middle Folder/Bottom Folder/Sub Folder" teamdriveparent "TS Shared Drive" teamdriveparentname "TS SD6 Folder"
 Getting all Drive Files/Folders that match query (mimeType = 'application/vnd.google-apps.folder' and name = 'TS SD6 Folder' and trashed = false) for user@domain.com
 Got 1 Drive File/Folder that matched query (mimeType = 'application/vnd.google-apps.folder' and name = 'TS SD6 Folder' and trashed = false) for user@domain.com...
 User: user@domain.com, Drive Folder Path:, Create

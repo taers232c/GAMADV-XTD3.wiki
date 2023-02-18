@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.42.07
+
+Improved `gam <UserTypeEntity> create|add drivefolderpath` to allow specifying paths
+as returned by `gam <UserTypeEntity> print filepath`.
+
 ### 6.42.06
 
 Fixed another bug in `gam <UserTypeEntity> create|add drivefolderpath` that failed when
