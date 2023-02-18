@@ -37,7 +37,7 @@
 * https://developers.google.com/drive/labels/guides/search-label
 
 ## Definitions
-See [Drive File Selection](Drive-File-Selection) for symbols not listed here, such as `<DriveFileEntity>` and `<SharedDrive	Entity>`.
+See [Drive File Selection](Drive-File-Selection) for symbols not listed here, such as `<DriveFileEntity>` and `<SharedDriveEntity>`.
 ```
 <CorporaAttribute> ::=
         alldrives |
