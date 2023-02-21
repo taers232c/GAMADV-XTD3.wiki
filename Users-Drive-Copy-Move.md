@@ -369,6 +369,7 @@ gam user user@domain.com copy drivefile teamdriveid 0AC_1AB teamdriveparentid 0A
 Use this command in the following cases:
 * Move a file or folder from one location to another on My Drive
 * Move a file or folder from one location to another on a Shared Drive
+* Move a file from My Drive to a Shared Drive
 * Move a file or folder from a Shared Drive to My Drive
 * Move a file or folder from a location on a Shared Drive to a location on a different Shared Drive (see notes below)
 
