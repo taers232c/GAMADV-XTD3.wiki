@@ -176,8 +176,10 @@ The second form is backwards compatible with Standard GAM and selection with `<C
 <CrOSActivityListFieldNameList> ::= "<CrOSActivityListFieldName>(,<CrOSActivityListFieldName>)*"
 
 <CrOSTelemetryFieldName> ::=
+        audiostatusreport|
         batteryinfo|
         batterystatusreport|
+        bootPerformancereport|
         cpuinfo|
         cpustatusreport|
         customer|
@@ -187,21 +189,25 @@ The second form is backwards compatible with Standard GAM and selection with `<C
         memoryinfo|
         memorystatusreport|
         name|
+        networkdiagnosticsreport|
+        networkinfo|
         networkstatusreport|
         orgunitid|
         osupdatestatus|
+        peripheralsreport|
         serialnumber|
         storageinfo|
-        storagestatusreport
+        storagestatusreport|
+        thunderboltinfo
 <CrOSTelemetryFieldNameList> ::= "<CrOSTelemetryFieldName>(,<CrOSTelemetryFieldName>)*"
 
 <CrOSTelemetryListFieldName> ::=
         batterystatusreport|
         cpustatusreport|
         graphicsstatusreport|
-        memorystatusreport|
-        networkstatusreport|
-        storagestatusreport
+        networkdevices|
+        storagestatusreport|
+        peripheralsreport
 <CrOSTelemetryListFieldNameList> ::= "<CrOSTelemetryListFieldName>(,<CrOSTelemetryLIstFieldName>)*"
 ```
 
