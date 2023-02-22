@@ -162,8 +162,8 @@ To select messages with all of the words (`word1`, `word2` and `word3`) in the s
 To select messages with exactly (`word1 word2 word3`) in the subject, use:
 * `query "subject:\"word1 word2 word3\""`
 
-To select messages with a label containing `(` or `{`, you have to replace these characters with `-` in the query.
-You can also replace ` `, `/`, `)` and `}` with `-` but it doesn't seem to be required.
+To select messages with a label containing `&()"|{}/`, you have to replace these characters with `-` in the query.
+You can also replace ` ` with `-` but it doesn't seem to be required.
 
 * `query "label:Foo -Bar-"` - Select messages with label `Foo (Bar)`
 
