@@ -202,12 +202,20 @@ The second form is backwards compatible with Standard GAM and selection with `<C
 <CrOSTelemetryFieldNameList> ::= "<CrOSTelemetryFieldName>(,<CrOSTelemetryFieldName>)*"
 
 <CrOSTelemetryListFieldName> ::=
+        audiostatusreport|
+        batteryinfo|
         batterystatusreport|
+        bootperformancereport|
+        cpuinfo|
         cpustatusreport|
         graphicsstatusreport|
-        networkdevices|
+        memorystatusreport|
+        networkdiagnosticsreport|
+        networkstatusreport|
+        osupdatestatus|
+        peripheralsreport|
         storagestatusreport|
-        peripheralsreport
+        thunderboltinfo
 <CrOSTelemetryListFieldNameList> ::= "<CrOSTelemetryListFieldName>(,<CrOSTelemetryLIstFieldName>)*"
 ```
 
