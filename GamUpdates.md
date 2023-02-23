@@ -10,6 +10,12 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.42.10
+
+Added option `accesstype public|team|announcementonly|restricted` to `gam create|update group`.
+
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Groups#gui-api-group-access-type-settings-mapping
+
 ### 6.42.09
 
 Cleaned up output in `gam print crostelemetry`; fields that are lists weren't being correctly sorted by index.
