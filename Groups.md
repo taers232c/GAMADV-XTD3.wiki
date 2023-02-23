@@ -64,6 +64,7 @@
 <JSONData> ::= (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |
 
 <GroupSettingsAttribute> ::=
+        (accesstype public|team|announcementonly|restricted)|
         (allowexternalmembers <Boolean>)|
         (allowwebposting <Boolean>)|
         (archiveonly <Boolean>)|
@@ -263,6 +264,11 @@ The entries appear in the order presented on the GUI Group settings page.
 | Who can manaage custom roles | Not available |
 
 ## GUI API Group access type settings mapping
+You can apply these settings when creating/updating a group with the option:
+```
+accesstype public|team|announcementonly|restricted
+```
+
 ```
 Public
   whoCanJoin ALL_IN_DOMAIN_CAN_JOIN
