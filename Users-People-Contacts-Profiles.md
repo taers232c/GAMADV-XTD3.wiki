@@ -555,7 +555,7 @@ gam <UserTypeEntity> delete contactgroups <PeopleContactGroupEntity>
 gam <UserTypeEntity> info contactgroups <PeopleContactGroupEntity>
         [allfields|(fields <PeopleContactGroupFieldList>)] [showmetadata]
         [formatjson]
-gam <UserTypeEntity> show ontactgroups
+gam <UserTypeEntity> show contactgroups
         [allfields|(fields <PeopleContactGroupFieldNameList>)] [showmetadata]
         [formatjson]
 ```

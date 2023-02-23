@@ -106,7 +106,6 @@
 <ContactClearAttribute> ::=
         (address clear)|
         (calendar clear)|
-        (contactgroup clear)|
         (email clear)|
         (event clear)|
         (externalid clear)|
@@ -244,10 +243,10 @@ If not specified, `<FileNamePattern>` defaults to `#contactid#.jpg`.
 ## Display domain shared contacts
 ```
 gam info contacts <ContactEntity>
-        [basic|full] [showgroups]
+        [basic|full]
         [fields <ContactFieldNameList>] [formatjson]
 gam show contacts [<ContactSelection>]
-        [basic|full|countsonly] [showgroups] [showdeleted]
+        [basic|full|countsonly] [showdeleted]
         [orderby <ContactOrderByFieldName> [ascending|descending]]
         [fields <ContactFieldNameList>] [formatjson]
 ```
@@ -259,7 +258,7 @@ By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
 gam print contacts [todrive <ToDriveAttribute>*] [<ContactSelection>]
-        [basic|full|countsonly] [showgroups] [showdeleted]
+        [basic|full|countsonly] [showdeleted]
         [orderby <ContactOrderByFieldName> [ascending|descending]]
         [fields <ContactFieldNameList>] [formatjson [quotechar <Character>]]
 ```
