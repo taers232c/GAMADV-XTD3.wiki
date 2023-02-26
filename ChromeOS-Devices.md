@@ -564,7 +564,7 @@ For example, query for CrOS devices last synced more than a year ago:
 querytime1year -1y query "sync:..#querytime1year#"
 ```
 
-The first column will always be deviceId; the remaining field names will be sorted if `allfields`, `basic`, `full` or `sortheders` is specified;
+The first column will always be deviceId; the remaining field names will be sorted if `allfields`, `basic`, `full` or `sortheaders` is specified;
 otherwise, the remaining field names will appear in the order specified.
 
 - `basic` - Output these column headers: deviceId,annotatedAssetId,annotatedLocation,annotatedUser,lastSync,notes,serialNumber,status
@@ -614,7 +614,7 @@ gam print cros [todrive <ToDriveAttribute>*] select <CrOSTypeEntity>
         [formatjson [quotechar <Character>]]
 ```
 
-The first column will always be deviceId; the remaining field names will be sorted if `allfields`, `basic`, `full` or `sortheders` is specified;
+The first column will always be deviceId; the remaining field names will be sorted if `allfields`, `basic`, `full` or `sortheaders` is specified;
 otherwise, the remaining field names will appear in the order specified.
 
 - `basic` - Output these column headers: deviceId,annotatedAssetId,annotatedLocation,annotatedUser,lastSync,notes,serialNumber,status
