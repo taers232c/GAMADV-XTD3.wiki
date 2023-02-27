@@ -35,8 +35,7 @@ GAMADV-XTD3 version 6.50.00 or higher is required.
    * leave other VM instance settings at their defaults unless you know what you are doing.
 
 5. Install GAMADV-XTD3 on the VM
-
-See: https://github.com/taers232c/GAMADV-XTD3/wiki/How-to-Install-Advanced-GAM
+   * See: https://github.com/taers232c/GAMADV-XTD3/wiki/How-to-Install-Advanced-GAM
 
 6. Logout and log back in to the VM, you should now be able to run GAMADV-XTD3 commands like:
 ```
@@ -56,6 +55,6 @@ gam enable apis
 ```
 you are given the option to enable them automatically or manually. Automatic enablement will ask you to authenticate to GAMADV-XTD3. You should authenticate as a user with rights to manage project APIs, probably a project owner. If you are not the project owner you can choose manual enablement and GAMADV-XTD3 will provide two or more URLs which you can send to the project owner. When the owner opens these URLs, they'll be prompted to enable all the APIs GAMADV-XTD3 needs.
 
-9. GAMADV-XTD3 is now installed, the last steps are to grant GAMADV-XTD3 permissions to your Google Workspace domain.
+9. Grant GAMADV-XTD3 permissions to your Google Workspace domain.
    * If you want to manage user data, run ```gam user user@domain.com check serviceaccount``` and follow the instructions to perform domain-wide delegation.
    * If you want to perform admin actions (manage users, groups, etc) [you can configure delegated admin service account (DASA)](https://github.com/taers232c/GAMADV-XTD3/wiki/Using-GAMADV-XTD3-with-a-delegated-admin-service-account).
