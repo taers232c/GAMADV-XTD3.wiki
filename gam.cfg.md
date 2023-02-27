@@ -297,8 +297,6 @@ email_batch_size
         Range: 1 - 100
 enable_dasa
         Enable/disable Delegated Admin Service Account API Access
-        Will be used in the future to make all GAMADV-XTD3 API access via a service account
-        This is for non-production testing only!
         admin_email, customer_id and domain must be set when enable_dasa is True,
         customer_id may not be set to my_customer
         Signal file: OldGamPath/enabledasa.txt
