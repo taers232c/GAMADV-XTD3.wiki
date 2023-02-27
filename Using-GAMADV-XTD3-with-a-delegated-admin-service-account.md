@@ -59,11 +59,3 @@ The following variables in `gam.cfg` must be set when `enable_dasa` is True: `ad
 ```
 gam config enable_dasa true admin_email admin@domain.com customer_id <Customer ID from step 6> domain domain.com save
 ```
-8. Finally we can start running regular GAMADV-XTD3 admin commands. Try a few of these:
-
-### Get info about a user:
-```
-gam info user user@domain.com
-```
-
-Good luck and as always, feedback in the [GAM group](https://groups.google.com/g/google-apps-manager) is very welcome!
