@@ -53,7 +53,7 @@ you'll notice that while the file has some fields similar to a normal service ac
 ```
 gam enable apis
 ```
-you are given the option to enable them automatically or manually. Automatic enablement will ask you to authenticate to GAMADV-XTD3. You should authenticate as a user with rights to manage project APIs, probably a project owner. If you are not the project owner you can choose manual enablement and GAMADV-XTD3 will provide two or more URLs which you can send to the project owner. When the owner opens these URLs, they'll be prompted to enable all the APIs GAMADV-XTD3 needs.
+You are given the option to enable them automatically or manually. Automatic enablement will ask you to authenticate to GAMADV-XTD3. You should authenticate as a user with rights to manage project APIs, probably a project owner. If you are not the project owner you can choose manual enablement and GAMADV-XTD3 will provide two or more URLs which you can send to the project owner. When the owner opens these URLs, they'll be prompted to enable all the APIs GAMADV-XTD3 needs.
 
 9. Grant GAMADV-XTD3 permissions to your Google Workspace domain.
    * If you want to manage user data, run ```gam user user@domain.com check serviceaccount``` and follow the instructions to perform domain-wide delegation.
