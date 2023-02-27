@@ -1,4 +1,4 @@
-# YubiKey
+# Using GAMADV-XTD3 with a YubiKey
 - [Thanks](#Thanks)
 - [Introduction](#introduction)
 - [FAQs](#faqs)
