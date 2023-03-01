@@ -10,6 +10,20 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.50.00
+
+Following Jay's lead (with many thanks), added commands to enable securely running GAM on a Google Compute Engine.
+
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Running-GAMADV-XTD3-securely-on-a-Google-Compute-Engine
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Using-GAMADV-XTD3-with-a-delegated-admin-service-account
+
+Following Jay's lead (with many thanks), added commands to enable using a Yubikey.
+
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Using-GAMADV-XTD3-with-a-YubiKey
+
+Hopefully fixed a bug in `gam <UserTypeEntity> forward messages` that caused a trap when the subject
+contained Latin-1 characters.
+
 ### 6.42.10
 
 Added option `accesstype public|team|announcementonly|restricted` to `gam create|update group`.
