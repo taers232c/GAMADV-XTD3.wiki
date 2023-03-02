@@ -652,13 +652,13 @@ gam create sakey
         (algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|
         (localkeysize 1024|2048|4096)|
         (yubikey yubikey_pin yubikey_slot AUTHENTICATION 
-         yubikeypin <String> yubikeyserialnumber <Number>
+         yubikey_serialnumber <Number>
          [localkeysize 1024|2048|4096])
 gam rotate sakey retain_existing
         (algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|
         (localkeysize 1024|2048|4096)|
         (yubikey yubikey_pin yubikey_slot AUTHENTICATION 
-         yubikeypin <String> yubikeyserialnumber <Number>
+         yubikey_serialnumber <Number>
          [localkeysize 1024|2048|4096])
 ```
 To distribute `oauth2service.json` files with unique private keys perform the following steps:
@@ -682,13 +682,13 @@ gam update sakey
         (algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|
         (localkeysize 1024|2048|4096)|
         (yubikey yubikey_pin yubikey_slot AUTHENTICATION 
-         yubikeypin <String> yubikeyserialnumber <Number>
+         yubikey_serialnumber <Number>
          [localkeysize 1024|2048|4096])
 gam rotate sakey
         (algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|
         (localkeysize 1024|2048|4096)|
         (yubikey yubikey_pin yubikey_slot AUTHENTICATION 
-         yubikeypin <String> yubikeyserialnumber <Number>
+         yubikey_serialnumber <Number>
          [localkeysize 1024|2048|4096])
 ```
 ## Replace all existing Service Account keys
@@ -705,13 +705,13 @@ gam replace sakeys
         (algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|
         (localkeysize 1024|2048|4096)|
         (yubikey yubikey_pin yubikey_slot AUTHENTICATION 
-         yubikeypin <String> yubikeyserialnumber <Number>
+         yubikey_serialnumber <Number>
          [localkeysize 1024|2048|4096])
 gam rotate sakeys retain_none
         (algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|
         (localkeysize 1024|2048|4096)|
         (yubikey yubikey_pin yubikey_slot AUTHENTICATION 
-         yubikeypin <String> yubikeyserialnumber <Number>
+         yubikey_serialnumber <Number>
          [localkeysize 1024|2048|4096])
 ```
 ## Delete Service Account keys
