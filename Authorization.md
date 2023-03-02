@@ -648,14 +648,24 @@ Keep a good record of where each Service Account key is used as the keys themsel
 
 The two forms of the command are equivalent; the second form is used by Basic Gam.
 ```
-gam create sakey [(algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|(localkeysize 1024|2048|4096)]
-gam rotate sakey retain_existing [(algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|(localkeysize 1024|2048|4096)]
+gam create sakey
+        (algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|
+        (localkeysize 1024|2048|4096)|
+        (yubikey yubikey_pin yubikey_slot AUTHENTICATION 
+         yubikeypin <String> yubikeyserialnumber <Number>
+         [localkeysize 1024|2048|4096])
+gam rotate sakey retain_existing
+        (algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|
+        (localkeysize 1024|2048|4096)|
+        (yubikey yubikey_pin yubikey_slot AUTHENTICATION 
+         yubikeypin <String> yubikeyserialnumber <Number>
+         [localkeysize 1024|2048|4096])
 ```
 To distribute `oauth2service.json` files with unique private keys perform the following steps:
 ```
 copy oauth2service.json to oauth2service.save
 repeat
-  gam rotate sakeys retain_existing
+  gam create sakeys retain_existing
   distribute updated oauth2service.json file
   copy oauth2service.save to oauth2service.json
 ```
@@ -668,8 +678,18 @@ in the distributed copies has been revoked.
 
 The two forms of the command are equivalent; the second form is used by Basic Gam.
 ```
-gam update sakey [(algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|(localkeysize 1024|2048|4096)]
-gam rotate sakey replace_current [(algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|(localkeysize 1024|2048|4096)]
+gam update sakey
+        (algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|
+        (localkeysize 1024|2048|4096)|
+        (yubikey yubikey_pin yubikey_slot AUTHENTICATION 
+         yubikeypin <String> yubikeyserialnumber <Number>
+         [localkeysize 1024|2048|4096])
+gam rotate sakey
+        (algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|
+        (localkeysize 1024|2048|4096)|
+        (yubikey yubikey_pin yubikey_slot AUTHENTICATION 
+         yubikeypin <String> yubikeyserialnumber <Number>
+         [localkeysize 1024|2048|4096])
 ```
 ## Replace all existing Service Account keys
 Create a new Service Account private key; all existing private keys are revoked.
@@ -681,8 +701,18 @@ This command can be used if your Service Account keys have been compromised; all
 
 The two forms of the command are equivalent; the second form is used by Basic Gam.
 ```
-gam replace sakeys [(algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|(localkeysize 1024|2048|4096)]
-gam rotate sakeys retain_none [(algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|(localkeysize 1024|2048|4096)]
+gam replace sakeys
+        (algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|
+        (localkeysize 1024|2048|4096)|
+        (yubikey yubikey_pin yubikey_slot AUTHENTICATION 
+         yubikeypin <String> yubikeyserialnumber <Number>
+         [localkeysize 1024|2048|4096])
+gam rotate sakeys retain_none
+        (algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|
+        (localkeysize 1024|2048|4096)|
+        (yubikey yubikey_pin yubikey_slot AUTHENTICATION 
+         yubikeypin <String> yubikeyserialnumber <Number>
+         [localkeysize 1024|2048|4096])
 ```
 ## Delete Service Account keys
 You can delete Service Accounts keys thus revoking access for that key. Generally, you will

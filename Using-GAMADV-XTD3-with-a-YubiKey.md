@@ -49,9 +49,16 @@ When using domain-wide delegation with GAMADV-XTD3, the service account and anyo
 
 5. Now that you have a private key on your YubiKey, tell GAMADV-XTD3 to use that instead of the private_key stored in oauth2service.json. We can do that by rotating the key:
 ```
-gam rotate sakey yubikey yubikey_pin yubikey_slot AUTHENTICATION
+copy oauth2service.json to oauth2service.save
+gam create sakey yubikey yubikey_pin yubikey_slot AUTHENTICATION
 ```
 The yubikey argument tells GAMADV-XTD3 to use a private key on a plugged in YubiKey. The yubikey_pin argument tells GAMADV-XTD3 to prompt you to input the PIN that was set in the previous step. The yubikey_slot argument tells GAMADV-XTD3 which PIV slot to use on the YubiKey.
+
+If there are problems, you can go back to the original oauth2service.json.
+```
+copy oauth2service.json to oauth2service.yk
+copy oauth2service.save to oauth2service.json
+```
 
 6. Now you should be able to run GAMADV-XTD3 commands like:
 ```
