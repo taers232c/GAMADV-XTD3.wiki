@@ -1,5 +1,6 @@
 # Reseller
 - [API documentation](#api-documentation)
+- [Notes](#notes)
 - [Definitions](#definitions)
 - [Manage Resold Customers](#manage-resold-customers)
 - [Display Resold Customers](#display-resold-customers)
@@ -10,13 +11,25 @@
 * https://developers.google.com/admin-sdk/reseller/v1/reference/customers
 * https://developers.google.com/admin-sdk/reseller/v1/reference/subscriptions
 
+## Notes
+
+Updated handling of `seats` option in `gam create|update resoldsubscription` to properly assign
+the API fields `numberOfSeats` and `maximumNumberOfSeats`.
+Prior to version 6.50.00, this is how the `seats <NumberOfSeats> <MaximumNumberOfSeats>` option was processed:
+  * Plan name `ANNUAL_MONTHLY_PAY` or `ANNUAL_YEARLY_PAY`
+    * `seats <NumberOfSeats>` - `<NumberOfSeats>` was properly passed to the API
+    * `seats <NumberOfSeats> <MaximumNumberOfSeats>` - `<NumberOfSeats>` was properly passed to the API; `<MaximumNumberOfSeats>` was passed to the API which ignored it
+  * Plan name `FLEXIBLE` or `TRIAL`
+    * `seats <NumberOfSeats>` - `<NumberOfSeats>` was improperly passed to the API; an API error was generated
+    * `seats <NumberOfSeats> <MaximumNumberOfSeats>` - `<MaximumNumberOfSeats>` was properly passed to the API; `<NumberOfSeats>` was passed to the API which ignored it
+
+Now, you can still use the above option which has been corrected or you can specify `seats <Number>` which will be properly passed in the correct form to the API based on plan name.
+
 ## Definitions
 ```
 <CustomerID> ::= <String>
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
-<MaximumNumberOfSeats> ::= <Number>
-<NumberOfSeats> ::= <Number>
 <ResoldCustomerAttribute> ::=
         (email|alternateemail <EmailAddress>)|
         (contact|contactname <String>)|
@@ -40,9 +53,12 @@
         4tb | drive4tb | googledrivestorage4tb | Google-Drive-storage-4TB |
         8tb | drive8tb | googledrivestorage8tb | Google-Drive-storage-8TB |
         16tb | drive16tb | googledrivestorage16tb | Google-Drive-storage-16TB |
+        assuredcontrols | 1010390001 |
+        bce | beyondcorp | beyondcorpenterprise | 1010400001 |
         cdm | chrome | googlechromedevicemanagement | Google-Chrome-Device-Management |
         cloudidentity | identity | 1010010001 |
         cloudidentitypremium | identitypremium | 1010050001 |
+        cloudsearch | 1010350001 |
         gsuitebasic | gafb | gafw | basic | Google-Apps-For-Business |
         gsuitebusiness | gau | gsb | unlimited | Google-Apps-Unlimited |
         gsuitebusinessarchived | gsbau | businessarchived | 1010340002 |
@@ -67,12 +83,16 @@
         voicestandard | gvstandard | googlevoicestandard | 1010330004 |
         voicestarter | gvstarter | googlevoicestarter | 1010330003 |
         wsbizplus | workspacebusinessplus | 1010020025 |
+        wsbizplusarchived | workspacebusinessplusarchived | 1010340003 |
         wsbizstan | workspacebusinessstandard | 1010020028 |
-        wsbizstart | workspacebusinessstarter | 1010020027 |
+        wsbizstarter | workspacebusinessstarter | wsbizstart | 1010020027 |
         wsentess | workspaceenterpriseessentials | 1010060003 |
         wsentplus | workspaceenterpriseplus | gae | gse | enterprise | gsuiteenterprise | 1010020020 |
         wsentstan | workspaceenterprisestandard | 1010020026 |
-        wsess | workspaceesentials | gsuiteessentials | essentials | d4e | driveenterprise | drive4enterprise | 1010060001
+        wsentstanarchived | workspaceenterprisestandardarchived | 1010340004 |
+        wsentstarter | workspaceenterprisestarter | 1010020029 | wes |
+        wsess | workspaceesentials | gsuiteessentials | essentials | d4e | driveenterprise | drive4enterprise | 1010060001 |
+        wsflw | workspacefrontline | workspacefrontlineworker | 1010020030
 ```
 ## Manage Resold Customers
 ```
@@ -92,16 +112,16 @@ By default, Gam displays the information as an indented list of keys and values.
 ```
 gam create resoldsubscription <CustomerID> (sku <SKUID>)
          (plan annual_monthly_pay|annual_yearly_pay|flexible|trial)
-         (seats <NumberOfSeats> <MaximumNumberOfSeats>)
+         (seats <Number>)
          [customer_auth_token <String>] [deal <String>] [purchaseorderid <String>]
 gam update resoldsubscription <CustomerID> <SKUID>
         activate|suspend|startpaidservice|
         (renewal auto_renew_monthly_pay|auto_renew_yearly_pay|cancel|
                  renew_current_users_monthly_pay|renew_current_users_yearly_pay|
                  switch_to_pay_as_you_go)|
-        (seats <NumberOfSeats> [<MaximumNumberOfSeats>])|
+        (seats <Number>)|
         (plan annual_monthly_pay|annual_yearly_pay|flexible|trial [deal <String>]
-        [purchaseorderid <String>] [seats <NumberOfSeats> [<MaximumNumberOfSeats>]])
+        [purchaseorderid <String>] [seats <Number>])
 gam delete resoldsubscription <CustomerID> <SKUID> cancel|downgrade|transfer_to_direct
 ```
 ## Display Resold Subscriptions
