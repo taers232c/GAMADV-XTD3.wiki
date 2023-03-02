@@ -10,6 +10,10 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.50.01
+
+Fix YubiKey issue that caused a trap.
+
 ### 6.50.00
 
 Following Jay's lead (with many thanks), added commands to enable running GAM securely on a Google Compute Engine.
