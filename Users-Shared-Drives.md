@@ -131,10 +131,21 @@ See [Drive File Selection](Drive-File-Selection) for symbols not listed here, su
 
 <SharedDriveRestrictionsSubfieldName> ::=
         adminmanagedrestrictions|
+        allowcontentmanagerstosharefolders|
         copyrequireswriterpermission|
         domainusersonly|
         drivemembersonly|teammembersonly|
         sharingfoldersrequiresorganizerpermission
+
+Each pair of restrictions below are equivalent:
+
+allowcontentmanagerstosharefolders true
+sharingfoldersrequiresorganizerpermission false
+
+allowcontentmanagerstosharefolders false
+sharingfoldersrequiresorganizerpermission true
+```
+
 ```
 ## Display Shared Drive themes
 ```
