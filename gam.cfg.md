@@ -447,11 +447,11 @@ timezone
         Default: utc
         Range: utc|Z|local|(+|-hh:mm)
 tls_max_version
-        Allowed values: '', tlsv1, tlsv1_0, tlsv1.0, tlsv1_1, tlsv1.1, tlsv1_2, tlsv1.2, tlsv1_3, tlsv1.3
+        Allowed values: '', tlsv1_2, tlsv1.2, tlsv1_3, tlsv1.3
         The maximum TLS version to use in https connections
         Default: ''
 tls_min_version
-        Allowed values: '', tlsv1, tlsv1_0, tlsv1.0, tlsv1_1, tlsv1.1, tlsv1_2, tlsv1.2, tlsv1_3, tlsv1.3
+        Allowed values: '', tlsv1_2, tlsv1.2, tlsv1_3, tlsv1.3
         The minimum TLS version to use in https connections
         Default: ''
 todrive_clearfilter
