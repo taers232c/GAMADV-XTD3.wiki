@@ -1,4 +1,5 @@
 # Users - Calendars - Access
+- [Notes](#Notes)
 - [API documentation](#api-documentation)
 - [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
@@ -6,6 +7,13 @@
 - [Manage calendar access](#manage-calendar-access)
 - [Display calendar access](#display-calendar-access)
 - [Transfer calendar ownership](#transfer-calendar-ownership)
+
+## Notes
+Calendar ACL roles (as seen in Calendar GUI):
+  * `reader` - See all event details
+  * `writer` & `editor`  Make changes to events
+  * `owner` - Make changes to events and manage sharing
+  * `freebusy` & `freebusyreader` - See only free/busy (hide details)
 
 ## API documentation
 * https://developers.google.com/google-apps/calendar/v3/reference/calendars

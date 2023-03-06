@@ -14,6 +14,12 @@ In general, you should use the following commands to manage user's calendars acc
 
 Client access works when accessing Resource calendars.
 
+Calendar ACL roles (as seen in Calendar GUI):
+  * `reader` - See all event details
+  * `writer` & `editor`  Make changes to events
+  * `owner` - Make changes to events and manage sharing
+  * `freebusy` & `freebusyreader` - See only free/busy (hide details)
+
 ## API documentation
 * https://developers.google.com/calendar/v3/reference/acl
 
