@@ -39,36 +39,36 @@ gam show privileges
 
 Here is the output from `gam show privileges`; use this to find `<Privilege>`.
 ```
-Show 82 Privileges
-  Privilege: MANAGE_CSE_SETTINGS (1/82)
+Show 91 Privileges
+  Privilege: MANAGE_CSE_SETTINGS (1/91)
     serviceId: 02pta16n4hxgyp2
     serviceName: Unknown
     isOuScopable: False
-  Privilege: MANAGE_PLAY_FOR_WORK_STORE (2/82)
+  Privilege: MANAGE_PLAY_FOR_WORK_STORE (2/91)
     serviceId: 00tyjcwt49hs5nq
     serviceName: play_for_work
     isOuScopable: False
-  Privilege: MANAGE_ENTERPRISE_PRIVATE_APPS (3/82)
+  Privilege: MANAGE_ENTERPRISE_PRIVATE_APPS (3/91)
     serviceId: 00tyjcwt49hs5nq
     serviceName: play_for_work
     isOuScopable: False
-  Privilege: MANAGE_EXTERNALLY_HOSTED_APK_UPLOAD_IN_PLAY (4/82)
+  Privilege: MANAGE_EXTERNALLY_HOSTED_APK_UPLOAD_IN_PLAY (4/91)
     serviceId: 00tyjcwt49hs5nq
     serviceName: play_for_work
     isOuScopable: False
-  Privilege: MANAGE_PLAY_FOR_WORK_STORE (5/82)
+  Privilege: MANAGE_PLAY_FOR_WORK_STORE (5/91)
     serviceId: 02w5ecyt3pkeyqi
     serviceName: Unknown
     isOuScopable: False
-  Privilege: MANAGE_ENTERPRISE_PRIVATE_APPS (6/82)
+  Privilege: MANAGE_ENTERPRISE_PRIVATE_APPS (6/91)
     serviceId: 02w5ecyt3pkeyqi
     serviceName: Unknown
     isOuScopable: False
-  Privilege: MANAGE_EXTERNALLY_HOSTED_APK_UPLOAD_IN_PLAY (7/82)
+  Privilege: MANAGE_EXTERNALLY_HOSTED_APK_UPLOAD_IN_PLAY (7/91)
     serviceId: 02w5ecyt3pkeyqi
     serviceName: Unknown
     isOuScopable: False
-  Privilege: APP_ADMIN (8/82)
+  Privilege: APP_ADMIN (8/91)
     serviceId: 01ci93xb43sd8me
     serviceName: Unknown
     isOuScopable: True
@@ -81,47 +81,51 @@ Show 82 Privileges
         serviceId: 01ci93xb43sd8me
         serviceName: Unknown
         isOuScopable: True
-  Privilege: APP_ADMIN (9/82)
+  Privilege: APP_ADMIN (9/91)
     serviceId: 03cqmetx3hnlpuf
     serviceName: gplus
     isOuScopable: False
-  Privilege: GPLUS_SQUARE_BATCH_ADD (10/82)
+  Privilege: GPLUS_SQUARE_BATCH_ADD (10/91)
     serviceId: 03cqmetx3hnlpuf
     serviceName: gplus
     isOuScopable: False
-  Privilege: GPLUS_CONTENT_MANAGER_PRIVILEGE (11/82)
+  Privilege: GPLUS_CONTENT_MANAGER_PRIVILEGE (11/91)
     serviceId: 03cqmetx3hnlpuf
     serviceName: gplus
     isOuScopable: False
-  Privilege: APP_ADMIN (12/82)
+  Privilege: APP_ADMIN (12/91)
     serviceId: 039kk8xu49mji9t
     serviceName: gmail
     isOuScopable: False
-  Privilege: ACCESS_EMAIL_LOG_SEARCH (13/82)
+  Privilege: ACCESS_EMAIL_LOG_SEARCH (13/91)
     serviceId: 039kk8xu49mji9t
     serviceName: gmail
     isOuScopable: False
-  Privilege: ACCESS_ADMIN_QUARANTINE (14/82)
+  Privilege: ACCESS_ADMIN_QUARANTINE (14/91)
     serviceId: 039kk8xu49mji9t
     serviceName: gmail
     isOuScopable: False
-  Privilege: ACCESS_RESTRICTED_QUARANTINE (15/82)
+  Privilege: ACCESS_RESTRICTED_QUARANTINE (15/91)
     serviceId: 039kk8xu49mji9t
     serviceName: gmail
     isOuScopable: False
-  Privilege: APP_ADMIN (16/82)
+  Privilege: APP_ADMIN (16/91)
     serviceId: 01tuee744837sjz
     serviceName: Unknown
     isOuScopable: False
-  Privilege: MANAGE_COURSE_SETTINGS (17/82)
+  Privilege: MANAGE_COURSE_SETTINGS (17/91)
     serviceId: 037m2jsg4g9nirj
     serviceName: Unknown
     isOuScopable: True
-  Privilege: MANAGE_LTI_CREDENTIAL_MANAGEMENT_MODE (18/82)
+  Privilege: MANAGE_LTI_CREDENTIAL_MANAGEMENT_MODE (18/91)
     serviceId: 037m2jsg4g9nirj
     serviceName: Unknown
     isOuScopable: True
-  Privilege: APP_ADMIN (19/82)
+  Privilege: APP_ADMIN (19/91)
+    serviceId: 01baon6m1wv6b0p
+    serviceName: Unknown
+    isOuScopable: False
+  Privilege: APP_ADMIN (20/91)
     serviceId: 01yyy98l4k9lq4l
     serviceName: directory
     isOuScopable: False
@@ -147,11 +151,11 @@ Show 82 Privileges
         serviceId: 01yyy98l4k9lq4l
         serviceName: directory
         isOuScopable: False
-  Privilege: LDAP_MANAGER (20/82)
+  Privilege: LDAP_MANAGER (21/91)
     serviceId: 02lwamvv18la4iw
     serviceName: ldap
     isOuScopable: False
-  Privilege: LDAP_PASSWORD_REBIND (21/82)
+  Privilege: LDAP_PASSWORD_REBIND (22/91)
     serviceId: 02lwamvv18la4iw
     serviceName: ldap
     isOuScopable: True
@@ -160,59 +164,59 @@ Show 82 Privileges
         serviceId: 02lwamvv18la4iw
         serviceName: ldap
         isOuScopable: True
-  Privilege: APP_ADMIN (22/82)
+  Privilege: APP_ADMIN (23/91)
     serviceId: 0319y80a15kueje
     serviceName: Unknown
     isOuScopable: False
-  Privilege: APP_ADMIN (23/82)
+  Privilege: APP_ADMIN (24/91)
     serviceId: 044sinio4cntx2o
     serviceName: Unknown
     isOuScopable: False
-  Privilege: APP_ADMIN (24/82)
+  Privilege: APP_ADMIN (25/91)
     serviceId: 01ksv4uv2d2noaq
     serviceName: sites
     isOuScopable: False
-  Privilege: ADMIN_DASHBOARD (25/82)
+  Privilege: ADMIN_DASHBOARD (26/91)
     serviceId: 01ci93xb3tmzyin
     serviceName: admin
     isOuScopable: True
-  Privilege: SERVICES (26/82)
+  Privilege: SERVICES (27/91)
     serviceId: 01ci93xb3tmzyin
     serviceName: admin
     isOuScopable: False
-  Privilege: SECURITY_SETTINGS (27/82)
+  Privilege: SECURITY_SETTINGS (28/91)
     serviceId: 01ci93xb3tmzyin
     serviceName: admin
     isOuScopable: False
-  Privilege: SUPPORT (28/82)
+  Privilege: SUPPORT (29/91)
     serviceId: 01ci93xb3tmzyin
     serviceName: admin
     isOuScopable: False
-  Privilege: ADMIN_DOMAIN_SETTINGS (29/82)
+  Privilege: ADMIN_DOMAIN_SETTINGS (30/91)
     serviceId: 01ci93xb3tmzyin
     serviceName: admin
     isOuScopable: False
-  Privilege: REPORTS (30/82)
+  Privilege: REPORTS (31/91)
     serviceId: 01ci93xb3tmzyin
     serviceName: admin
     isOuScopable: False
-  Privilege: ADMIN_DASHBOARD (31/82)
+  Privilege: ADMIN_DASHBOARD (32/91)
     serviceId: 01ci93xb3tmzyin
     serviceName: admin
     isOuScopable: True
-  Privilege: SERVICES (32/82)
+  Privilege: SERVICES (33/91)
     serviceId: 01ci93xb3tmzyin
     serviceName: admin
     isOuScopable: False
-  Privilege: SUPPORT (33/82)
+  Privilege: SUPPORT (34/91)
     serviceId: 01ci93xb3tmzyin
     serviceName: admin
     isOuScopable: False
-  Privilege: REPORTS (34/82)
+  Privilege: REPORTS (35/91)
     serviceId: 01ci93xb3tmzyin
     serviceName: admin
     isOuScopable: False
-  Privilege: APP_ADMIN (35/82)
+  Privilege: APP_ADMIN (36/91)
     serviceId: 03fwokq01e2ht7x
     serviceName: Unknown
     isOuScopable: False
@@ -221,23 +225,23 @@ Show 82 Privileges
         serviceId: 03fwokq01e2ht7x
         serviceName: Unknown
         isOuScopable: True
-  Privilege: ADMIN_MATTER (36/82)
+  Privilege: ADMIN_MATTER (37/91)
     serviceId: 03l18frh45c63dw
     serviceName: vault
     isOuScopable: True
-  Privilege: REMOVE_HOLD (37/82)
+  Privilege: REMOVE_HOLD (38/91)
     serviceId: 03l18frh45c63dw
     serviceName: vault
     isOuScopable: True
-  Privilege: MANAGE_SEARCHES (38/82)
+  Privilege: MANAGE_SEARCHES (39/91)
     serviceId: 03l18frh45c63dw
     serviceName: vault
     isOuScopable: True
-  Privilege: MANAGE_EXPORTS (39/82)
+  Privilege: MANAGE_EXPORTS (40/91)
     serviceId: 03l18frh45c63dw
     serviceName: vault
     isOuScopable: True
-  Privilege: MANAGE_RETENTION_POLICY (40/82)
+  Privilege: MANAGE_RETENTION_POLICY (41/91)
     serviceId: 03l18frh45c63dw
     serviceName: vault
     isOuScopable: False
@@ -246,19 +250,19 @@ Show 82 Privileges
         serviceId: 03l18frh45c63dw
         serviceName: vault
         isOuScopable: False
-  Privilege: AUDIT_SYSTEM (41/82)
+  Privilege: AUDIT_SYSTEM (42/91)
     serviceId: 03l18frh45c63dw
     serviceName: vault
     isOuScopable: False
-  Privilege: ACCESS_ALL_MATTERS (42/82)
+  Privilege: ACCESS_ALL_MATTERS (43/91)
     serviceId: 03l18frh45c63dw
     serviceName: vault
     isOuScopable: False
-  Privilege: APP_ADMIN (43/82)
+  Privilege: APP_ADMIN (44/91)
     serviceId: 02afmg282jiquyg
     serviceName: device_management
     isOuScopable: False
-  Privilege: APP_ADMIN (44/82)
+  Privilege: APP_ADMIN (45/91)
     serviceId: 037m2jsg3ckz96v
     serviceName: calendar
     isOuScopable: False
@@ -267,6 +271,11 @@ Show 82 Privileges
         serviceId: 037m2jsg3ckz96v
         serviceName: calendar
         isOuScopable: False
+        childPrivileges: 1
+          Privilege: CALENDAR_SETTINGS_READ
+            serviceId: 037m2jsg3ckz96v
+            serviceName: calendar
+            isOuScopable: False
       Privilege: CALENDAR_RESOURCE (2/2)
         serviceId: 037m2jsg3ckz96v
         serviceName: calendar
@@ -280,7 +289,12 @@ Show 82 Privileges
             serviceId: 037m2jsg3ckz96v
             serviceName: calendar
             isOuScopable: False
-  Privilege: APP_ADMIN (45/82)
+            childPrivileges: 1
+              Privilege: CALENDAR_RESOURCE_READ
+                serviceId: 037m2jsg3ckz96v
+                serviceName: calendar
+                isOuScopable: False
+  Privilege: APP_ADMIN (46/91)
     serviceId: 03dy6vkm2sk0pzo
     serviceName: docs
     isOuScopable: False
@@ -305,11 +319,11 @@ Show 82 Privileges
         serviceId: 03dy6vkm2sk0pzo
         serviceName: docs
         isOuScopable: False
-  Privilege: APP_ACCESS (46/82)
+  Privilege: APP_ACCESS (47/91)
     serviceId: 03cqmetx1vygwki
     serviceName: Unknown
     isOuScopable: False
-  Privilege: ORGANIZATION_UNITS_ALL (47/82)
+  Privilege: ORGANIZATION_UNITS_ALL (48/91)
     serviceId: 00haapch16h1ysv
     serviceName: admin_apis
     isOuScopable: True
@@ -330,7 +344,7 @@ Show 82 Privileges
         serviceId: 00haapch16h1ysv
         serviceName: admin_apis
         isOuScopable: True
-  Privilege: USERS_ALL (48/82)
+  Privilege: USERS_ALL (49/91)
     serviceId: 00haapch16h1ysv
     serviceName: admin_apis
     isOuScopable: True
@@ -380,7 +394,7 @@ Show 82 Privileges
         serviceId: 00haapch16h1ysv
         serviceName: admin_apis
         isOuScopable: True
-  Privilege: GROUPS_ALL (49/82)
+  Privilege: GROUPS_ALL (50/91)
     serviceId: 00haapch16h1ysv
     serviceName: admin_apis
     isOuScopable: False
@@ -401,19 +415,19 @@ Show 82 Privileges
         serviceId: 00haapch16h1ysv
         serviceName: admin_apis
         isOuScopable: False
-  Privilege: USER_SECURITY_ALL (50/82)
+  Privilege: USER_SECURITY_ALL (51/91)
     serviceId: 00haapch16h1ysv
     serviceName: admin_apis
     isOuScopable: True
-  Privilege: DATATRANSFER_API_PRIVILEGE_GROUP (51/82)
+  Privilege: DATATRANSFER_API_PRIVILEGE_GROUP (52/91)
     serviceId: 00haapch16h1ysv
     serviceName: admin_apis
     isOuScopable: False
-  Privilege: DOMAIN_REGISTRATION_MANAGEMENT (52/82)
+  Privilege: DOMAIN_REGISTRATION_MANAGEMENT (53/91)
     serviceId: 00haapch16h1ysv
     serviceName: admin_apis
     isOuScopable: False
-  Privilege: SCHEMA_MANAGEMENT (53/82)
+  Privilege: SCHEMA_MANAGEMENT (54/91)
     serviceId: 00haapch16h1ysv
     serviceName: admin_apis
     isOuScopable: False
@@ -422,7 +436,7 @@ Show 82 Privileges
         serviceId: 00haapch16h1ysv
         serviceName: admin_apis
         isOuScopable: False
-  Privilege: LICENSING (54/82)
+  Privilege: LICENSING (55/91)
     serviceId: 00haapch16h1ysv
     serviceName: admin_apis
     isOuScopable: False
@@ -431,7 +445,7 @@ Show 82 Privileges
         serviceId: 00haapch16h1ysv
         serviceName: admin_apis
         isOuScopable: False
-  Privilege: BILLING (55/82)
+  Privilege: BILLING (56/91)
     serviceId: 00haapch16h1ysv
     serviceName: admin_apis
     isOuScopable: False
@@ -440,19 +454,19 @@ Show 82 Privileges
         serviceId: 00haapch16h1ysv
         serviceName: admin_apis
         isOuScopable: False
-  Privilege: SAML2_SERVICE_PROVIDER (56/82)
+  Privilege: SAML2_SERVICE_PROVIDER (57/91)
     serviceId: 00haapch16h1ysv
     serviceName: admin_apis
     isOuScopable: False
-  Privilege: DOMAIN_MANAGEMENT (57/82)
+  Privilege: DOMAIN_MANAGEMENT (58/91)
     serviceId: 00haapch16h1ysv
     serviceName: admin_apis
     isOuScopable: False
-  Privilege: UPGRADE_CONSUMER_CONVERSION (58/82)
+  Privilege: UPGRADE_CONSUMER_CONVERSION (59/91)
     serviceId: 00haapch16h1ysv
     serviceName: admin_apis
     isOuScopable: False
-  Privilege: TRUSTED_DOMAIN_WHITELIST_WRITE (59/82)
+  Privilege: TRUSTED_DOMAIN_WHITELIST_WRITE (60/91)
     serviceId: 00haapch16h1ysv
     serviceName: admin_apis
     isOuScopable: False
@@ -461,11 +475,34 @@ Show 82 Privileges
         serviceId: 00haapch16h1ysv
         serviceName: admin_apis
         isOuScopable: False
-  Privilege: GROUPS_MANAGE_SECURITY_LABEL (60/82)
+  Privilege: FULL_MIGRATION_ACCESS (61/91)
     serviceId: 00haapch16h1ysv
     serviceName: admin_apis
     isOuScopable: False
-  Privilege: ADMIN_REPORTING_ACCESS (61/82)
+    childPrivileges: 1
+      Privilege: EXECUTE_MIGRATION
+        serviceId: 00haapch16h1ysv
+        serviceName: admin_apis
+        isOuScopable: False
+        childPrivileges: 1
+          Privilege: MODIFY_MIGRATION
+            serviceId: 00haapch16h1ysv
+            serviceName: admin_apis
+            isOuScopable: False
+            childPrivileges: 1
+              Privilege: VIEW_MIGRATION
+                serviceId: 00haapch16h1ysv
+                serviceName: admin_apis
+                isOuScopable: False
+  Privilege: GROUPS_MANAGE_SECURITY_LABEL (62/91)
+    serviceId: 00haapch16h1ysv
+    serviceName: admin_apis
+    isOuScopable: False
+  Privilege: GROUPS_MANAGE_LOCKED_LABEL (63/91)
+    serviceId: 00haapch16h1ysv
+    serviceName: admin_apis
+    isOuScopable: False
+  Privilege: ADMIN_REPORTING_ACCESS (64/91)
     serviceId: 00haapch16h1ysv
     serviceName: admin_apis
     isOuScopable: False
@@ -474,11 +511,11 @@ Show 82 Privileges
         serviceId: 00haapch16h1ysv
         serviceName: admin_apis
         isOuScopable: False
-  Privilege: SUPPORT_PRIVILEGE_GROUP (62/82)
+  Privilege: SUPPORT_PRIVILEGE_GROUP (65/91)
     serviceId: 00haapch16h1ysv
     serviceName: admin_apis
     isOuScopable: False
-  Privilege: APPS_INCIDENTS_FULL_ACCESS (63/82)
+  Privilege: APPS_INCIDENTS_FULL_ACCESS (66/91)
     serviceId: 02pta16n3efhw69
     serviceName: Unknown
     isOuScopable: False
@@ -491,19 +528,35 @@ Show 82 Privileges
         serviceId: 02pta16n3efhw69
         serviceName: Unknown
         isOuScopable: False
-  Privilege: APP_ADMIN (64/82)
+  Privilege: APP_ADMIN (67/91)
     serviceId: 019c6y1840fzfkt
     serviceName: classroom
     isOuScopable: True
-  Privilege: APP_ADMIN (65/82)
+  Privilege: ADMIN_OVERSIGHT_MANAGE_CLASSES (68/91)
+    serviceId: 019c6y1840fzfkt
+    serviceName: classroom
+    isOuScopable: True
+  Privilege: EDU_ANALYTICS_DATA_ACCESS (69/91)
+    serviceId: 019c6y1840fzfkt
+    serviceName: classroom
+    isOuScopable: True
+  Privilege: APP_ADMIN (70/91)
     serviceId: 037m2jsg46www3g
     serviceName: Unknown
     isOuScopable: False
-  Privilege: MANAGE_DYNAMITE_SETTINGS (66/82)
+  Privilege: MANAGE_DYNAMITE_SETTINGS (71/91)
     serviceId: 03whwml44f3n4vd
     serviceName: Unknown
     isOuScopable: False
-  Privilege: APP_ADMIN (67/82)
+  Privilege: MODERATE_DYNAMITE_REPORT (72/91)
+    serviceId: 03whwml44f3n4vd
+    serviceName: Unknown
+    isOuScopable: False
+  Privilege: MANAGE_DYNAMITE_SPACES (73/91)
+    serviceId: 03whwml44f3n4vd
+    serviceName: Unknown
+    isOuScopable: False
+  Privilege: APP_ADMIN (74/91)
     serviceId: 03hv69ve4bjwe54
     serviceName: Unknown
     isOuScopable: True
@@ -570,79 +623,79 @@ Show 82 Privileges
                 serviceName: Unknown
                 isOuScopable: True
                 childPrivileges: 19
-                  Privilege: TELEMETRY_API_AUDIO_REPORT (1/19)
+                  Privilege: TELEMETRY_API_DEVICE (1/19)
                     serviceId: 03hv69ve4bjwe54
                     serviceName: Unknown
                     isOuScopable: True
-                  Privilege: TELEMETRY_API_BUS_DEVICE_INFO (2/19)
+                  Privilege: TELEMETRY_API_USER (2/19)
                     serviceId: 03hv69ve4bjwe54
                     serviceName: Unknown
                     isOuScopable: True
-                  Privilege: TELEMETRY_API_DEVICE_ID (3/19)
+                  Privilege: TELEMETRY_API_AUDIO_REPORT (3/19)
                     serviceId: 03hv69ve4bjwe54
                     serviceName: Unknown
                     isOuScopable: True
-                  Privilege: TELEMETRY_API_NETWORK_DIAGNOSTICS_REPORT (4/19)
+                  Privilege: TELEMETRY_API_BUS_DEVICE_INFO (4/19)
                     serviceId: 03hv69ve4bjwe54
                     serviceName: Unknown
                     isOuScopable: True
-                  Privilege: TELEMETRY_API_ORG_UNIT_ID (5/19)
+                  Privilege: TELEMETRY_API_OS_REPORT (5/19)
                     serviceId: 03hv69ve4bjwe54
                     serviceName: Unknown
                     isOuScopable: True
-                  Privilege: TELEMETRY_API_OS_REPORT (6/19)
+                  Privilege: TELEMETRY_API_CPU_INFO (6/19)
                     serviceId: 03hv69ve4bjwe54
                     serviceName: Unknown
                     isOuScopable: True
-                  Privilege: TELEMETRY_API_SERIAL_NUMBER (7/19)
+                  Privilege: TELEMETRY_API_CPU_REPORT (7/19)
                     serviceId: 03hv69ve4bjwe54
                     serviceName: Unknown
                     isOuScopable: True
-                  Privilege: TELEMETRY_API_CPU_INFO (8/19)
+                  Privilege: TELEMETRY_API_MEMORY_INFO (8/19)
                     serviceId: 03hv69ve4bjwe54
                     serviceName: Unknown
                     isOuScopable: True
-                  Privilege: TELEMETRY_API_CPU_REPORT (9/19)
+                  Privilege: TELEMETRY_API_MEMORY_REPORT (9/19)
                     serviceId: 03hv69ve4bjwe54
                     serviceName: Unknown
                     isOuScopable: True
-                  Privilege: TELEMETRY_API_MEMORY_INFO (10/19)
+                  Privilege: TELEMETRY_API_GRAPHICS_INFO (10/19)
                     serviceId: 03hv69ve4bjwe54
                     serviceName: Unknown
                     isOuScopable: True
-                  Privilege: TELEMETRY_API_MEMORY_REPORT (11/19)
+                  Privilege: TELEMETRY_API_GRAPHICS_REPORT (11/19)
                     serviceId: 03hv69ve4bjwe54
                     serviceName: Unknown
                     isOuScopable: True
-                  Privilege: TELEMETRY_API_GRAPHICS_INFO (12/19)
+                  Privilege: TELEMETRY_API_BATTERY_INFO (12/19)
                     serviceId: 03hv69ve4bjwe54
                     serviceName: Unknown
                     isOuScopable: True
-                  Privilege: TELEMETRY_API_GRAPHICS_REPORT (13/19)
+                  Privilege: TELEMETRY_API_BATTERY_REPORT (13/19)
                     serviceId: 03hv69ve4bjwe54
                     serviceName: Unknown
                     isOuScopable: True
-                  Privilege: TELEMETRY_API_BATTERY_INFO (14/19)
+                  Privilege: TELEMETRY_API_STORAGE_INFO (14/19)
                     serviceId: 03hv69ve4bjwe54
                     serviceName: Unknown
                     isOuScopable: True
-                  Privilege: TELEMETRY_API_BATTERY_REPORT (15/19)
+                  Privilege: TELEMETRY_API_STORAGE_REPORT (15/19)
                     serviceId: 03hv69ve4bjwe54
                     serviceName: Unknown
                     isOuScopable: True
-                  Privilege: TELEMETRY_API_STORAGE_INFO (16/19)
+                  Privilege: TELEMETRY_API_NETWORK_INFO (16/19)
                     serviceId: 03hv69ve4bjwe54
                     serviceName: Unknown
                     isOuScopable: True
-                  Privilege: TELEMETRY_API_STORAGE_REPORT (17/19)
+                  Privilege: TELEMETRY_API_NETWORK_REPORT (17/19)
                     serviceId: 03hv69ve4bjwe54
                     serviceName: Unknown
                     isOuScopable: True
-                  Privilege: TELEMETRY_API_NETWORK_INFO (18/19)
+                  Privilege: TELEMETRY_API_DEVICE_ACTIVITY_REPORT (18/19)
                     serviceId: 03hv69ve4bjwe54
                     serviceName: Unknown
                     isOuScopable: True
-                  Privilege: TELEMETRY_API_NETWORK_REPORT (19/19)
+                  Privilege: TELEMETRY_API_PERIPHERALS_REPORT (19/19)
                     serviceId: 03hv69ve4bjwe54
                     serviceName: Unknown
                     isOuScopable: True
@@ -654,7 +707,11 @@ Show 82 Privileges
         serviceId: 03hv69ve4bjwe54
         serviceName: Unknown
         isOuScopable: True
-  Privilege: MANAGE_DIRECTORY_SYNC_SETTINGS (68/82)
+  Privilege: SERVICE_DATA_DOWNLOADER (75/91)
+    serviceId: 03hv69ve4bjwe54
+    serviceName: Unknown
+    isOuScopable: False
+  Privilege: MANAGE_DIRECTORY_SYNC_SETTINGS (76/91)
     serviceId: 0147n2zr1ynkkmf
     serviceName: Unknown
     isOuScopable: False
@@ -663,7 +720,7 @@ Show 82 Privileges
         serviceId: 0147n2zr1ynkkmf
         serviceName: Unknown
         isOuScopable: False
-  Privilege: APP_ADMIN (69/82)
+  Privilege: APP_ADMIN (77/91)
     serviceId: 0279ka651l5iy5q
     serviceName: Unknown
     isOuScopable: False
@@ -672,7 +729,7 @@ Show 82 Privileges
         serviceId: 0279ka651l5iy5q
         serviceName: Unknown
         isOuScopable: False
-  Privilege: SECURITY_SETTINGS (70/82)
+  Privilege: SECURITY_SETTINGS (78/91)
     serviceId: 00vx122734tbite
     serviceName: Unknown
     isOuScopable: False
@@ -681,31 +738,31 @@ Show 82 Privileges
         serviceId: 00vx122734tbite
         serviceName: Unknown
         isOuScopable: False
-  Privilege: VIEW_DLP_RULE (71/82)
+  Privilege: VIEW_DLP_RULE (79/91)
     serviceId: 02250f4o3hg8pg8
     serviceName: Unknown
     isOuScopable: False
-  Privilege: MANAGE_DLP_RULE (72/82)
+  Privilege: MANAGE_DLP_RULE (80/91)
     serviceId: 02250f4o3hg8pg8
     serviceName: Unknown
     isOuScopable: False
-  Privilege: APP_ADMIN (73/82)
+  Privilege: APP_ADMIN (81/91)
     serviceId: 00nmf14n14wtgcf
     serviceName: app_maker
     isOuScopable: False
-  Privilege: VIEW_ALL_PROJECTS (74/82)
+  Privilege: VIEW_ALL_PROJECTS (82/91)
     serviceId: 00nmf14n14wtgcf
     serviceName: app_maker
     isOuScopable: False
-  Privilege: APP_ADMIN (75/82)
+  Privilege: APP_ADMIN (83/91)
     serviceId: 02zbgiuw2wdxo5p
     serviceName: youtube
     isOuScopable: False
-  Privilege: APP_ADMIN (76/82)
+  Privilege: APP_ADMIN (84/91)
     serviceId: 03as4poj2zjehv7
     serviceName: Unknown
     isOuScopable: False
-  Privilege: APP_ADMIN (77/82)
+  Privilege: APP_ADMIN (85/91)
     serviceId: 02afmg283v5nmx6
     serviceName: Unknown
     isOuScopable: False
@@ -714,15 +771,15 @@ Show 82 Privileges
         serviceId: 02afmg283v5nmx6
         serviceName: Unknown
         isOuScopable: False
-  Privilege: APP_ADMIN (78/82)
+  Privilege: APP_ADMIN (86/91)
     serviceId: 00upglbi0qz687j
     serviceName: takeout
     isOuScopable: False
-  Privilege: CLOUD_PRINT_MANAGER (79/82)
+  Privilege: CLOUD_PRINT_MANAGER (87/91)
     serviceId: 02bn6wsx379ol8g
     serviceName: cloud_print
     isOuScopable: False
-  Privilege: MANAGE_AGE_BASED_ACCESS_SETTINGS_AGE_LABEL (80/82)
+  Privilege: MANAGE_AGE_BASED_ACCESS_SETTINGS_AGE_LABEL (88/91)
     serviceId: 046r0co22dnadsi
     serviceName: Unknown
     isOuScopable: True
@@ -731,7 +788,11 @@ Show 82 Privileges
         serviceId: 046r0co22dnadsi
         serviceName: Unknown
         isOuScopable: True
-  Privilege: APP_ADMIN (81/82)
+  Privilege: LOGO_PRIVILEGE_GROUP (89/91)
+    serviceId: 03j2qqm31d4j55e
+    serviceName: Unknown
+    isOuScopable: False
+  Privilege: APP_ADMIN (90/91)
     serviceId: 04f1mdlm0ki64aw
     serviceName: cros
     isOuScopable: True
@@ -769,11 +830,10 @@ Show 82 Privileges
         serviceId: 04f1mdlm0ki64aw
         serviceName: cros
         isOuScopable: True
-  Privilege: APP_ADMIN (82/82)
+  Privilege: APP_ADMIN (91/91)
     serviceId: 02et92p02l9sq0n
     serviceName: Unknown
     isOuScopable: True
-
 ```
 
 ## Manage administrative roles
