@@ -34,8 +34,8 @@
 
 ## Definitions
 
-[`<DriveFileEntity>`](Drive-File-Selection)
-[`<UserTypeEntity>`](Collections-of-Users)
+* [`<DriveFileEntity>`](Drive-File-Selection)
+* [`<UserTypeEntity>`](Collections-of-Users)
 ```
 <ColorHex> ::= "#<Hex><Hex><Hex><Hex><Hex><Hex>"
 <ColorNameGoogle> ::=
