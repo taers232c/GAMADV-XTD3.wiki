@@ -788,10 +788,11 @@ gam delete adminrole <RoleItem>
 
 ## Display administrative roles
 ```
+gam info adminrole <RoleItem> [privileges]
 gam print adminroles|roles [todrive <ToDriveAttribute>*] [privileges]
-gam show adminroles|roles [todrive <ToDriveAttribute>*]
+gam show adminroles|roles [todrive <ToDriveAttribute>*] [privileges]
 ```
-* `privileges` - show privileges associated with each role.
+* `privileges` - Display privileges associated with each role
 
 ## Create an administrator
 ```
@@ -811,15 +812,16 @@ gam delete admin <RoleAssignmentId>
 ```
 ## Display administrators
 ```
-gam print admins [todrive <ToDriveAttribute>*] [user <UserItem>] [role <RoleItem>] [condition]
-gam show admins [user <UserItem>] [role <RoleItem>] [condition]
+gam print admins [todrive <ToDriveAttribute>*] [user <UserItem>] [role <RoleItem>] [condition] [privileges]
+gam show admins [user <UserItem>] [role <RoleItem>] [condition] [privileges]
 ```
 By default, all administrators and roles are displayed; choose from the following
 options to limit the display:
 * `user <UserItem>` -  Display only this administrator
 * `role <RoleItem>` - Display only administrators with this role
 
-Use `condition` to display any conditions associated with a role assignment.
+* `condition` - Display any conditions associated with a role assignment
+* `privileges` - Display privileges associated with each role assignment
 
 In versions prior to 6.07.01, specification of both `user <UserItem>`
 and `role <RoleItem>` generated no output due to an undocumented API rule that disallows both.
