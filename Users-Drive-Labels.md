@@ -29,6 +29,9 @@ gam user user@domain.com check serviceaccount
 Supported editions for this feature: Business Standard and Business Plus; Enterprise; Education Standard and Education Plus; G Suite Business; Essentials.
 
 ## Definitions
+* [`<DriveFileEntity>`](Drive-File-Selection)
+* [`<UserTypeEntity>`](Collections-of-Users)
+
 ```
 <DriveLabelID> ::= <String>
 <DriveLabelIDList> ::= "<DriveLabelID>(,<DriveLabelID)*"

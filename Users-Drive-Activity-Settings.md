@@ -16,6 +16,8 @@
 * https://developers.google.com/drive/activity/v2/reference/rest/v2/activity/query
 
 ## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
+
 ```
 <Date> ::=
         <Year>-<Month>-<Day> |
