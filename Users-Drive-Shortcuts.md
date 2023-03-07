@@ -2,7 +2,6 @@
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions) Sub function
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Create shortcuts](#create-shortcuts)
 - [Check shortcut validity](#check-shortcut-validity)

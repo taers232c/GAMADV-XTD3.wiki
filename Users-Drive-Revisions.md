@@ -1,7 +1,6 @@
 # Users - Drive - Revisions
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Delete file revisions](#delete-file-revisions)
 - [Manage file revisions publishing](#manage-file-revisions-publishing)

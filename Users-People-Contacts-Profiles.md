@@ -2,7 +2,6 @@
 - [Notes](#notes)
 - [API documentation](#api-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Special quoting for contact groups](#special-quoting-for-contact-groups)
 - [Select User Contacts](#select-user-contacts)
@@ -55,6 +54,8 @@ gam user user@domain.com check serviceaccount
 * https://developers.google.com/people/contacts-api-migration
 
 ## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
+
 ```
 <JSONData> ::= (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |
 

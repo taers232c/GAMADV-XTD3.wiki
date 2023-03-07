@@ -1,7 +1,6 @@
 # Users - Gmail - Messages/Threads
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Subject and label queries](#subject-and-label-queries)
 - [Draft Import Insert messages](#draft-import-insert-messages)
@@ -35,7 +34,9 @@
 * https://support.google.com/mail/answer/7190
 
 ## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
 * [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
+
 ```
 <UserGoogleDoc> ::=
         <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<SharedDriveEntity> <SharedDriveFileNameEntity>)

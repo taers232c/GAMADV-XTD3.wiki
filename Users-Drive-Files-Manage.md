@@ -2,7 +2,6 @@
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions) Sub function
-- [Collections of Users](Collections-of-Users)
 - [Permission Matches](Permission-Matches)
 - [Definitions](#definitions)
 - [Create files](#create-files)
@@ -33,9 +32,9 @@
 * https://developers.google.com/drive/api/v3/ref-search-terms
 
 ## Definitions
-
 * [`<DriveFileEntity>`](Drive-File-Selection)
 * [`<UserTypeEntity>`](Collections-of-Users)
+
 ```
 <ColorHex> ::= "#<Hex><Hex><Hex><Hex><Hex><Hex>"
 <ColorNameGoogle> ::=

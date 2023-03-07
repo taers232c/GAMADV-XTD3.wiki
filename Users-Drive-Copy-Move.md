@@ -2,7 +2,6 @@
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions) Sub function
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Copy files and folders](#copy-files-and-folders)
   - [Copy Permissions](#copy-permissions)

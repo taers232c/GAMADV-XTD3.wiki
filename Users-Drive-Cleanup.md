@@ -1,6 +1,5 @@
 # Users - Drive - Cleanup
 - [API documentation](#api-documentation)
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Display empty folders on My Drive](#display-empty-folders-on-my-drive)
 - [Delete empty folders on My Drive](#delete-empty-folders-on-my-drive)

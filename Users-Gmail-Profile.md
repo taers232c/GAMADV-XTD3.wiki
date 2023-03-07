@@ -1,10 +1,13 @@
 # Users - Gmail - Profile
 - [API documentation](#api-documentation)
-- [Collections of Users](Collections-of-Users)
+- [Definitions](#definitions)
 - [Display Gmail profile](#display-gmail-profile)
 
 ## API documentation
 * https://developers.google.com/gmail/api/v1/reference/users/getProfile
+
+## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
 
 ## Display Gmail profile
 ```

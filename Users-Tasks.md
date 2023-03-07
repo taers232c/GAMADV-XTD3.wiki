@@ -25,6 +25,7 @@ gam user user@domain.com check serviceaccount
 ```
 
 ## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
 * [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
 ```
 <UserGoogleDoc> ::=

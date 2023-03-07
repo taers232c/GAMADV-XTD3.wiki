@@ -1,6 +1,5 @@
 # Users - Contacts - Delegates
 - [API documentation](#api-documentation)
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Create contact delegates](#create-contact-delegates)
 - [Delete contact delegates](#delete-contact-delegates)
@@ -10,6 +9,8 @@
 * https://developers.google.com/admin-sdk/contact-delegation/reference/rest/v1/admin.contacts.v1.users.delegates
 
 ## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
+
 ```
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>

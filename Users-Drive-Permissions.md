@@ -1,7 +1,6 @@
 # Users - Drive - Permissions
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
-- [Collections of Users](Collections-of-Users)
 - [Permission Matches](Permission-Matches)
 - [Definitions](#definitions)
 - [Manage file permissions/sharing](#manage-file-permissionssharing)

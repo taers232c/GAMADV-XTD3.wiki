@@ -1,6 +1,5 @@
 # Users - Drive - Orphans
 - [API documentation](#api-documentation)
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Collect orphaned files](#collect-orphaned-files)
 

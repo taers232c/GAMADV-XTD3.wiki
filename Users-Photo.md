@@ -1,6 +1,6 @@
 # Users - Photo
 - [API documentation](#api-documentation)
-- [Collections of Users](Collections-of-Users)
+- [Definitions](#definitions)
 - [Upload a user's photo from a default file](#upload-a-users-photo-from-a-default-file)
 - [Upload a user's photo specifying file name](#upload-a-users-photo-specifying-file-name)
 - [Upload a user's photo specifying separate path and file name](#upload-a-users-photo-specifying-separate-path-and-file-name)
@@ -12,6 +12,10 @@
 ## API documentation
 * https://developers.google.com/admin-sdk/directory/reference/rest/v1/users.photos
 * https://developers.google.com/people/api/rest/v1/people
+
+## Definitions
+* [`<DriveFileEntity>`](Drive-File-Selection)
+* [`<UserTypeEntity>`](Collections-of-Users)
 
 ## Upload a user's photo from a default file
 ```

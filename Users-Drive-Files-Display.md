@@ -2,7 +2,6 @@
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
-- [Collections of Users](Collections-of-Users)
 - [Permission Matches](Permission-Matches)
 - [Definitions](#definitions)
 - [Display file information](#display-file-information)

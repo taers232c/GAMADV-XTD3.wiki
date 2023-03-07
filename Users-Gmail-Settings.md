@@ -1,6 +1,5 @@
 # Users - Gmail - Settings
 - [API documentation](#api-documentation)
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Manage IMAP/POP](#manage-imappop)
 - [Display IMAP/POP](#display-imappop)
@@ -13,6 +12,8 @@
 * https://developers.google.com/gmail/api/v1/reference/users/settings
 
 ## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
+
 ```
 <Language> ::=
         ach|af|ag|ak|am|ar|az|be|bem|bg|bn|br|bs|ca|chr|ckb|co|crs|cs|cy|da|de|

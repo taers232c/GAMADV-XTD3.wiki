@@ -10,6 +10,8 @@
 * https://developers.google.com/admin-sdk/directory/reference/rest/v1/tokens
 
 ## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
+
 ```
 <ClientID> ::= <String>
 ```

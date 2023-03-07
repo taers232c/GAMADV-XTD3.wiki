@@ -19,6 +19,8 @@ Calendar ACL roles (as seen in Calendar GUI):
 * https://developers.google.com/google-apps/calendar/v3/reference/calendars
 
 ## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
+
 ```
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>

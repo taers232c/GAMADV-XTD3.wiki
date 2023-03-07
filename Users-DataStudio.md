@@ -1,7 +1,6 @@
 # Users - Data Studio
 - [API documentation](#api-documentation)
 - [Notes](#notes)
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Display Data Studio assets](#display-data-studio-assets)
 - [Manage Data Studio permissions](#manage-data-studio-permissions)
@@ -20,6 +19,8 @@ gam update project
 gam user user@domain.com check serviceaccount
 ```
 ## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
+
 ```
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>

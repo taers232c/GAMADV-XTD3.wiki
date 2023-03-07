@@ -1,7 +1,6 @@
 # Users - Keep
 - [API documentation](#api-documentation)
 - [Notes](#notes)
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Add Note](#add-note)
 - [Delete Note](#delete-note)
@@ -23,7 +22,9 @@ gam user user@domain.com check serviceaccount
 ```
 
 ## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
 * [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
+
 ```
 <UserGoogleDoc> ::=
         <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<SharedDriveEntity> <SharedDriveFileNameEntity>)

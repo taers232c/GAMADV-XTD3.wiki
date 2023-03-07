@@ -9,6 +9,8 @@
 * https://developers.google.com/admin-sdk/directory/reference/rest/v1/asps
 
 ## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
+
 ```
 <ASPID> ::= <String>
 <ASPIDList> ::= "<ASPID>(,<ASPID>)*"

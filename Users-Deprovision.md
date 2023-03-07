@@ -1,6 +1,6 @@
 # Users - Deprovision
-- [Collections of Users](Collections-of-Users)
 - [Introduction](#introduction)
+- [Definitions](#definitions)
 - [Deprovision a user](#deprovision-a-user)
 
 ## Introduction
@@ -11,6 +11,9 @@ You can optionally disable POP and IMAP access for the user, sign them out and a
 * [Users - Backup Verification Codes](Users-Backup-Verification-Codes)
 * [Users - Tokens](Users-Tokens)
 * [Users - Signout and Turn off 2-Step Verifification](Users-Signout-Turnoff2SV)
+
+## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
 
 ## Deprovision a user
 ```

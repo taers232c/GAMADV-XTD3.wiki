@@ -1,6 +1,5 @@
 # Users - Gmail - S/MIME
 - [API documentation](#api-documentation)
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Create Gmail S/MIME configuration](#create-gmail-smime-configuration)
 - [Update Gmail S/MIME configuration](#update-gmail-smime-configuration)
@@ -11,6 +10,8 @@
 * https://developers.google.com/gmail/api/v1/reference/users/settings/sendAs/smimeInfo
 
 ## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
+
 ```
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>

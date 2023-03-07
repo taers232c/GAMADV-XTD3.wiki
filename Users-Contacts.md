@@ -3,7 +3,6 @@
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Special quoting for contact groups](#special-quoting-for-contact-groups)
 - [Create user contacts](#create-user-contacts)
@@ -40,6 +39,7 @@ As of version `6.14.04`, There is now support for managing "Other Contacts".
 * https://developers.google.com/google-apps/contacts/v3/reference#contacts-query-parameters-reference
 
 ## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
 * [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
 ```
 <UserGoogleDoc> ::=

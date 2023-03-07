@@ -1,7 +1,6 @@
 # Users - Gmail - Labels
 - [API documentation](#api-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Special quoting](#special-quoting)
 - [Add a label](#add-a-label)
@@ -14,6 +13,8 @@
 * https://developers.google.com/gmail/api/v1/reference/users/labels
 
 ## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
+
 ```
 <ColorHex> ::= "#<Hex><Hex><Hex><Hex><Hex><Hex>"
 <LabelColorHex> ::=

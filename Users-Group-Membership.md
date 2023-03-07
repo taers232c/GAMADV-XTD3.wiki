@@ -1,7 +1,6 @@
 # Users - Group Membership
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
-- [Collections of Users](Collections-of-Users)
 - [Add users to groups](#add-users-to-groups)
 - [Delete users from groups](#delete-users-from-groups)
 - [Delete external user from groups](#delete-external-user-from-groups)
@@ -21,6 +20,8 @@
 * https://developers.google.com/admin-sdk/directory/v1/reference/members
 
 ## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
+
 ```
 <DeliverySetting> ::=
         allmail|

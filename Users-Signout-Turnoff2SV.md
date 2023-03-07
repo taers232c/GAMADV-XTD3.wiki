@@ -1,12 +1,15 @@
 # Users - Signout and Turn off 2-Step Verification
 - [API documentation](#api-documentation)
-- [Collections of Users](Collections-of-Users)
+- [Definitions](#definitions)
 - [Signout Users](#signout-users)
 - [Turn off 2-Step Verification](#turn-off-2-step-verification)
 
 ## API documentation
 * https://developers.google.com/admin-sdk/directory/reference/rest/v1/users/signOut
 * https://developers.google.com/admin-sdk/directory/reference/rest/v1/twoStepVerification/turnOff
+
+## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
 
 ## Signout Users
 Sign a user out of all web and device sessions and reset their sign-in cookies.

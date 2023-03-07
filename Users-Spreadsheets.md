@@ -1,7 +1,6 @@
 # Users - Spreadsheets
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [JSON data quoting](#json-data-quoting)
 - [Create spreadsheets](#create-spreadsheets)
@@ -33,7 +32,9 @@
 * https://developers.google.com/drive/api/v3/ref-search-terms
 
 ## Definitions
-See [Drive File Selection](Drive-File-Selection) for symbols not listed here, such as `<DriveFileEntity>`
+* [`<DriveFileEntity>`](Drive-File-Selection)
+* [`<UserTypeEntity>`](Collections-of-Users)
+
 ```
 <DriveFileParentAttribute> ::=
         (parentid <DriveFolderID>)|

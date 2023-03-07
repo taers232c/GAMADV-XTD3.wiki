@@ -1,7 +1,6 @@
 # Users - Drive - Activity/Settings
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Display drive activity](#display-drive-activity)
 - [Display drive settings](#display-drive-settings)

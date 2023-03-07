@@ -1,6 +1,5 @@
 # Users - Gmail - Forwarding
 - [API documentation](#api-documentation)
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Introduction](#introduction)
 - [Manage forwarding addresses](#manage-forwarding-addresses)
@@ -14,6 +13,8 @@
 * https://developers.google.com/gmail/api/v1/reference/users/settings
 
 ## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
+
 ```
 <FalseValues>= false|off|no|disabled|0
 <TrueValues> ::= true|on|yes|enabled|1

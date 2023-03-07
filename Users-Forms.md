@@ -1,8 +1,6 @@
 # Users - Forms
 - [API documentation](#api-documentation)
 - [Notes](#notes)
-- [Collections of Users](Collections-of-Users)
-- [Definitions](#definitions)
 - [Create a Form](#create-a-form)
 - [Update a Form](#update-a-form)
 - [Display Forms](#display-forms)
@@ -21,7 +19,9 @@ gam user user@domain.com update serviceaccount
 ```
 
 ## Definitions
-See [Drive File Selection](Drive-File-Selection) for symbols not listed here, such as `<DriveFileEntity>`
+* [`<DriveFileEntity>`](Drive-File-Selection)
+* [`<UserTypeEntity>`](Collections-of-Users)
+
 ```
 <DriveFileParentAttribute> ::=
         (parentid <DriveFolderID>)|

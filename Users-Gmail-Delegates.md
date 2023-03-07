@@ -1,6 +1,5 @@
 # Users - Gmail - Delegates
 - [API documentation](#api-documentation)
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Aliases](#aliases)
 - [Create Gmail delegates](#create-gmail-delegates)
@@ -13,6 +12,8 @@
 * https://support.google.com/a/answer/7223765?hl=en
 
 ## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
+
 ```
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>

@@ -1,6 +1,5 @@
 # Users - Gmail - Send As/Signature/Vacation
 - [API documentation](#api-documentation)
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Manage sendas](#manage-sendas)
 - [Display sendas](#display-sendas)
@@ -16,6 +15,7 @@
 * https://developers.google.com/gmail/api/v1/reference/users/settings
 
 ## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
 * [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
 ```
 <UserGoogleDoc> ::=

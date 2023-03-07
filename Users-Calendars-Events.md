@@ -24,7 +24,8 @@
 * https://developers.google.com/calendar/v3/reference/events/import
 
 ## Definitions
-[Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
+* [`<UserTypeEntity>`](Collections-of-Users)
+* [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
 `gdoc <UserGoogleDoc>` and `gsheet <UserGoogleSheet>`
 
 ```

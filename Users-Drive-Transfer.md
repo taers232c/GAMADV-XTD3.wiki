@@ -1,7 +1,6 @@
 # Users - Drive - Transfer
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Introduction](#introduction)
 - [Google Data Transfers](Google-Data-Transfers)

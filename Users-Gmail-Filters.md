@@ -1,6 +1,5 @@
 # Users - Gmail - Filters
 - [API documentation](#api-documentation)
-- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [Create filters](#create-filters)
 - [Delete filters](#delete-filters)
@@ -12,6 +11,8 @@
 * https://developers.google.com/gmail/api/v1/reference/users/settings/filters
 
 ## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
+
 ```
 <ByteCount> ::= <Number>[m|k|b]
 <DomainName> ::= <String>(.<String>)+
