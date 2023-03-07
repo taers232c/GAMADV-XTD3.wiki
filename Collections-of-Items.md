@@ -239,6 +239,8 @@ Data fields identified in a `csvkmd` argument.
 <FilterIDEntity> ::=
         <FilterIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <EventIDEntity> ::=
+        (id|eventid <EventId>) |
+        (event|events <EventIdList> |
         <EventIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <GroupEntity> ::=
         <GroupList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
