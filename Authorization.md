@@ -69,6 +69,7 @@ Verify that all scopes are available:
 * Select "ON for everyone"
 * Click "SAVE"
 
+Verify that internal apps are trusted.
 * Access the admin console and go to Security -> API Controls
 * Check "Trust internal, domain-owned apps"
 * Click "SAVE"
