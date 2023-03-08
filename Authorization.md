@@ -73,18 +73,22 @@ Verify that all scopes are available:
 * Check "Trust internal, domain-owned apps"
 * Click "SAVE"
 
-Verify that the super admin you'll be using is in an OU where "All users are 18 or older"
-* Access the admin console and go to Accounts -> Account settings
-* Expand "Age based access settings"
-* Select the OU containing the super admin
-* Choose "All users are 18 or older"
-* Click "SAVE"
+Verify 
 
 Verify that Classroom API is enabled.
 * Access the admin console and go to Apps -> Google Workspace - Classroom
 * Expand "Data access"
 * Check "Users can authorize apps to access their Google Classroom data."
 * Click "SAVE"
+
+Verify whether the super admin you'll be using is in an OU where reauthentication is required.
+* Access the admin console and go to Security -> Overview
+* Scroll down and open Google Cloud session control
+* Select the OU containing the super admin
+* If Require reauthentication is selected and Exempt Trusted apps is not checked, you'll have to do `gam oauth create` at whatever frequency is specified
+* If that sounds unappealing, check Exempt Trusted apps
+* Click "OVERRIDE"
+* Follow the steps below to mark GAM as a trusted app
 
 Based on your domain policies, you may have to mark GAM as a trusted app.
 * Access the admin console and go to Security -> Access and data control -> API controls
