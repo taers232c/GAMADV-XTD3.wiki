@@ -12,6 +12,7 @@ Installation
 * [Google Network Addresses](Google-Network-Addresses)
 * [HTTPS Proxy](HTTPS-Proxy)
 * [SSL Root CA Certificates](SSL-Root-CA-Certificates)
+* [How to Uninstall Advanced GAM](How-to-Uninstall-Advanced-GAM)
 
 Configuration
 * [Authorization](Authorization)
