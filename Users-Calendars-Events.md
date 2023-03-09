@@ -71,7 +71,7 @@
 <CourseStateList> ::= all|"<CourseState>(,<CourseState>)*"
 <ResourceID> ::= <String>
 <ResourceIDList> ::= "<ResourceID>(,<ResourceID>)*"
-<UniqueID> ::= uid:<String>
+<UniqueID> ::= id:<String>
 <UserItem> ::= <EmailAddress>|<UniqueID>|<String>
 
 <CalendarACLRole> ::=

@@ -47,7 +47,7 @@
         user
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
-<UniqueID> ::= uid:<String>
+<UniqueID> ::= id:<String>
 <Time> ::=
         <Year>-<Month>-<Day>(<Space>|T)<Hour>:<Minute>:<Second>[.<MilliSeconds>](Z|(+|-(<Hour>:<Minute>))) |
         (+|-)<Number>(m|h|d|w|y) |

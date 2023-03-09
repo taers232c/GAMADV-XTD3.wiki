@@ -1,4 +1,4 @@
-# Classroom - Membership
+!# Classroom - Membership
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
 - [Special quoting for course aliases](#special-quoting-for-course-aliases)
@@ -16,7 +16,7 @@
 ```
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
-<UniqueID> ::= uid:<String>
+<UniqueID> ::= id:<String>
 <UserItem> ::= <EmailAddress>|<UniqueID>|<String>
 
 <CourseAlias> ::= <String>

@@ -1,4 +1,4 @@
-# Classroom - Guardians
+!# Classroom - Guardians
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
 - [Create guardian invitations](#create-guardian-invitations)
@@ -17,7 +17,7 @@
 ```
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
-<UniqueID> ::= uid:<String>
+<UniqueID> ::= id:<String>
 <GuardianItem> ::= <EmailAddress>|<UniqueID>|<String>
 <GuardianItemList> ::= "<GuardianItem>(,<GuardianItem>)*"
 <GuardianEntity> ::= <GuardianList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>

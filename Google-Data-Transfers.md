@@ -1,4 +1,4 @@
-# Google Data Transfers
+!# Google Data Transfers
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
 - [Display transfer apps](#display-transfer-apps)
@@ -19,7 +19,7 @@
         drive|gdrive|googledrive|"drive and docs"
 <DataTransferServiceList> ::= "<DataTransferService>(,<DataTransferService>)*"
 
-<UniqueID> ::= uid:<String>
+<UniqueID> ::= id:<String>
 <UserItem> ::= <EmailAddress>|<UniqueID>|<String>
 <OldOwnerID> ::= <UserItem>
 <NewOwnerID> ::= <UserItem>

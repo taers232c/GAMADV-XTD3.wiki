@@ -25,7 +25,7 @@
 <EmailAddress> ::= <String>@<DomainName>
 <EmailAddressList> ::= "<EmailAddress>(,<EmailAddress>)*"
 <EmailAddressEntity> ::= <EmailAddressList> | <FileSelector> | <CSVkmdSelector> | <CSVDataSelector>
-<UniqueID> ::= uid:<String>
+<UniqueID> ::= id:<String>
 ```
 ## Create an alias for a target
 ```

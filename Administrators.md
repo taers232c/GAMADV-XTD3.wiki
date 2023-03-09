@@ -28,7 +28,7 @@
 <PrivilegeList> ::= "<Privilege>(,<Privilege)*"
 <RoleAssignmentID> ::= <String>
 <RoleItem> ::= id:<String>|uid:<String>|<String>
-<UniqueID> ::= uid:<String>
+<UniqueID> ::= id:<String>
 <UserItem> ::= <EmailAddress>|<UniqueID>|<String>
 ```
 ## Display administrative privileges

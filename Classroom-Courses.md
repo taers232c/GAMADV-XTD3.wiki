@@ -40,7 +40,7 @@ gam user user@domain.com check|update serviceaccount
 ```
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
-<UniqueID> ::= uid:<String>
+<UniqueID> ::= id:<String>
 <UserItem> ::= <EmailAddress>|<UniqueID>|<String>
 
 <CourseAlias> ::= <String>
