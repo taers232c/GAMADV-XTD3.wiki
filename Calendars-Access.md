@@ -41,7 +41,7 @@ gam calendars <CalendarEntity> update acls|calendaracls <CalendarACLRole> <Calen
 gam calendars <CalendarEntity> delete acls|calendaracls [<CalendarACLRole>] <CalendarACLScopeEntity>
 ```
 By default, when you add or update a calendar ACL, notification is sent to the members referenced in the `<CalendarACLScopeEntity>`.
-Use `sendnotifications false' to suppress sending the notification.
+Use `sendnotifications false` to suppress sending the notification.
 
 ## Display calendar access
 ```
@@ -77,4 +77,4 @@ gam calendar <CalendarEntity> showacl [formatjson]
 gam calendar <CalendarEntity> printacl [todrive <ToDriveAttribute>*] [formatjson [quotechar <Character>]]
 ```
 By default, when you add or update a calendar ACL, notification is sent to the members referenced in the `<CalendarACLScopeEntity>`.
-Use `sendnotifications false' to suppress sending the notification.
+Use `sendnotifications false` to suppress sending the notification.
