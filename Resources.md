@@ -1,6 +1,7 @@
 # Resources
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
+- [Special quoting](#special-quoting)
 - [Manage buildings](#manage-buildings)
 - [Display buildings](#display-buildings)
 - [Manage features](#manage-features)
@@ -46,7 +47,7 @@ See [Collections of Items](Collections-of-Items)
 
 <BuildingID> ::= <String>|id:<String>
 <FeatureName> ::= <String>
-<FeatureNameList> ::= "<FeatureName>(,<FeatureName>)*"
+<FeatureNameList> ::= "'<FeatureName>'(,'<FeatureName>')*"
 <ResourceID> ::= <String>
 <ResourceIDList> ::= "<ResourceID>(,<ResourceID>)*"
 <ResourceEntity> ::= <ResourceIDList> | <FileSelector> | <CSVkmdSelector>
@@ -79,6 +80,7 @@ See [Collections of Items](Collections-of-Items)
         (zipcode|postalcode <String>)
 
 <ResourceAttribute> ::=
+        (addfeatures <FeatureNameList>)|
         (buildingid <BuildingID>)|
         (capacity <Number>)|
         (category other|room|conference_room|category_unknown|unknown)|
@@ -87,6 +89,7 @@ See [Collections of Items](Collections-of-Items)
         (floor <FloorName>)|
         (floorsection <String>)|
         (name <String>)|
+        (removefeatures <FeatureNameList>)|
         (type <String>)|
         (uservisibledescription <String>)
 
@@ -114,6 +117,13 @@ See [Collections of Items](Collections-of-Items)
         type|
         uservisibledescription
 <ResourceFieldNameList> ::= "<ResourceFieldName>(,<ResourceFieldName>)*"
+```
+## Special quoting
+When entering `<FeatureNameList>` with `<FeatureName>s`containing spaces, enclose the list in `"` and the names containing spaces in `'`.
+```
+features "CameraSet"
+features "'Laptop Cart'"
+features "CameraSet,'Laptop Cart'"
 ```
 ## Manage buildings
 When creating a building, at a minimum you must enter `address|addresslines` and `country|regioncode`.
@@ -171,6 +181,11 @@ These commands operate on multiple resources.
 gam update resources <ResourceEntity> <ResourceAttribute>*
 gam delete resources <ResourceEntity>
 ```
+When updating a resource, use the following options to manage the features.
+* `features <FeatureNameList>` - Replace the current set of features with a list of features
+* `addfeatures <FeatureNameList>` - Add a list of features to the current set of features
+* `removefeatures <FeatureNameList>` - Remove a list features from the current set of features
+
 ## Display resources
 ```
 gam info resource <ResourceID>
