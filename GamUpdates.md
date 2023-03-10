@@ -10,6 +10,12 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.50.14
+
+Fixed bug in `gam <UserTypeEntity> copy drivefile` that caused a trap.
+
+Fixed bug where `removefeature` but not `removefeatures` was recognized in `gam update resource`.
+
 ### 6.50.13
 
 Added options `addfeatures <FeatureNameList>` and `removefeatures <FeatureNameList>` to `<ResourceAttribute>`.
