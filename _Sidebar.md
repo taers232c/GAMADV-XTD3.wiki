@@ -48,6 +48,7 @@ Command Processing
 * [Permission matches](Permission-Matches)
 * [Tag Replace](Tag-Replace)
 * [Todrive](Todrive)
+* [GAM Command Summary](https://github.com/taers232c/GAMADV-XTD3/wiki/GamCommands)
 
 Collections
 * [Collections of ChromeOS Devices](Collections-of-ChromeOS-Devices)
