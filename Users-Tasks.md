@@ -26,11 +26,7 @@ gam user user@domain.com check serviceaccount
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)
-* [Command data from Google Docs/Sheets/Storage](Command-Data-From-Google-Docs-Sheets-Storage)
 ```
-<UserGoogleDoc> ::=
-        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<SharedDriveEntity> <SharedDriveFileNameEntity>)
-
 <TaskID> ::= <String>
 <TaskListID> ::= <String>
 <TasklistIDTaskID> ::= <TasklistID>/<TaskID>

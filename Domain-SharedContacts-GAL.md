@@ -22,8 +22,23 @@
 ## Definitions
 * [Command data from Google Docs/Sheets/Storage](Command-Data-From-Google-Docs-Sheets-Storage)
 ```
+```
+<StorageBucketName> ::= <String>
+<StorageObjectName> ::= <String>
+<StorageBucketObjectName> ::=
+        https://storage.cloud.google.com/<StorageBucketName>/<StorageObjectName>|
+        https://storage.googleapis.com/<StorageBucketName>/<StorageObjectName>|
+        gs://<StorageBucketName>/<StorageObjectName>|
+        <StorageBucketName>/<StorageObjectName>
+
 <UserGoogleDoc> ::=
         <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<SharedDriveEntity> <SharedDriveFileNameEntity>)
+
+<NoteContent> ::=
+        ((<String>)|
+         (file <FileName> [charset <CharSet>])|
+         (gdoc <UserGoogleDoc>)|
+         (gcsdoc <StorageBucketObjectName>))
 
 <Date> ::=
         <Year>-<Month>-<Day> |
@@ -62,7 +77,7 @@
         (mileage <String>)|
         (name <String>)|
         (nickname <String>)|
-        (note <String>|(file <FileName> [charset <Charset>])|(gdoc <UserGoogleDoc>))|
+        (note <NoteContent>)|
         (occupation <String>)|
         (prefix <String>)|
         (priority low|normal|high)

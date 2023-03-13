@@ -23,11 +23,22 @@ This Wiki page was built directly from Jay Lee's Wiki page; my sincere thanks fo
 * [Drive File Selection](Drive-File-Selection) for symbols not listed here, such as `<DriveFileIDEntity>`
 * [Command data from Google Docs/Sheets/Storage](Command-Data-From-Google-Docs-Sheets-Storage)
 ```
-<UserGoogleDoc> ::=
-        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<SharedDriveEntity> <SharedDriveFileNameEntity>)
+<StorageBucketName> ::= <String>
+<StorageObjectName> ::= <String>
+<StorageBucketObjectName> ::=
+        https://storage.cloud.google.com/<StorageBucketName>/<StorageObjectName>|
+        https://storage.googleapis.com/<StorageBucketName>/<StorageObjectName>|
+        gs://<StorageBucketName>/<StorageObjectName>|
+        <StorageBucketName>/<StorageObjectName>
 
 <UserGoogleDoc> ::=
         <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<SharedDriveEntity> <SharedDriveFileNameEntity>)
+
+<ChatContent> ::=
+        ((text <String>)|
+         (textfile <FileName> [charset <CharSet>])|
+         (gdoc <UserGoogleDoc>)|
+         (gcsdoc <StorageBucketObjectName>))
 
 <ChatMember> ::= spaces/<String>/members/<String>
 <ChatMessage> ::= spaces/<String>/messages/<String>
@@ -127,7 +138,7 @@ Create a chat message in a space. Messages are limited to 4,096 characters and w
 Chat supports [simple formatting](https://developers.google.com/chat/reference/message-formats/basic#using_formatted_text_in_messages) allowing you to bold, underline, italics and strikethrough your text.
 ```
 gam create chatmessage space <ChatSpace> [thread <ChatThread>]
-        (text <String>)|(textfile <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
+        <ChatContent>
 ```
 By default, a new message thread is created; use `thread <ChatThread>` to append the message to an existing thread.
 
@@ -135,6 +146,7 @@ Specify the source of the message:
 * `text <String>` - The message is `<String>`
 * `textfile <FileName> [charset <CharSet>]` - The message is read from a local file
 * `gdoc <UserGoogleDoc>` - The message is read from a Google Doc.
+* `gcsdoc <StorageBucketObjectName>` - The message is read from a Google Cloud Storage file.
 
 ### Examples
 This example creates a new chat message in the given room.
@@ -160,12 +172,13 @@ gam create chatmessage spaces spaces/AAAADi-pvqc gdoc announcements@domain.com n
 Updates and rewrites an existing Chat message. Message will show as edited and no notification will be sent to members.
 ```
 gam update chatmessage name <ChatMessage>
-        (text <String>)|(textfile <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
+        <ChatContent>
 ```
 Specify the source of the message:
 * `text <String>` - The message is `<String>`
 * `textfile <FileName> [charset <CharSet>]` - The message is read from a local file
 * `gdoc <UserGoogleDoc>` - The message is read from a Google Doc.
+* `gcsdoc <StorageBucketObjectName>` - The message is read from a Google Cloud Storage file.
 
 ### Example
 This example updates an existing chat message with new text.
