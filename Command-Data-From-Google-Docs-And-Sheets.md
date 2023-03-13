@@ -56,7 +56,6 @@ ghtml <UserGoogleDoc>
 
 ## Read data from a Google Cloud Storage File
 ```
-```
 <StorageBucketName> ::= <String>
 <StorageObjectName> ::= <String>
 <StorageBucketObjectName> ::=
