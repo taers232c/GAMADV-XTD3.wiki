@@ -31,15 +31,33 @@ A list of items
 A flat file containing a single Item per row.
 ```
 <FileSelector> ::=
+        file ((<FileName> [charset <Charset>])|
+              (gdoc <UserGoogleDoc>)|
+              (gcsdoc <StorageBucketObjectName>))
+             [delimiter <Character>]
         file <FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>]
 ```
 * `<FileName>` - A flat file containing Items
 * `gdoc <UserGoogleDoc>` - A Google Doc containing Items
+* `gcsdoc <StorageBucketObjectName>` - A Google Cloud Storage Bucket Object containing Items
 * `delimiter <Character>` - There are multiple Items per row separated by `<Character>`; if not specified, there is single item per row
 
 ## CSVFileSelector
 A CSV file with one or more columns per row that contain Items.
 ```
+<CSVFileInput> ::=
+        ((<FileName>(:<FieldName>)+ [charset <Charset>] )|
+         (gsheet(:<FieldName>)+ <UserGoogleSheet>)|
+         (gdoc(:<FieldName>)+ <UserGoogleDoc>)|
+         (gcscsv(:<FieldName>)+ <StorageBucketObjectName>)|
+         (gcsdoc(:<FieldName>)+ <StorageBucketObjectName>))
+        [warnifnodata] [columndelimiter <Character>] [quotechar <Character>]
+        [endcsv|(fields <FieldNameList>)]
+
+<CSVFileSelector> ::=
+        csvfile <CSVFileInput>
+                (matchfield|skipfield <FieldName> <RegularExpression>)*
+                [delimiter <Character>]
 <CSVFileSelector> ::=
         csvfile ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)|(gdoc:<FieldName>)+ <UserGoogleDoc>)
                         [charset <Charset>] [warnifnodata] [columndelimiter <Character>] [quotechar <Character>])
@@ -50,6 +68,8 @@ A CSV file with one or more columns per row that contain Items.
 * `<FileName>(:<FieldName>)+` - A CSV file and the one or more columns that contain Items
 * `gsheet(:<FieldName>)+ <UserGoogleSheet>` - A Google Sheet and the one or more columns that contain Items
 * `gdoc(:<FieldName>)+ <UserGoogleDoc>` - A Google Doc and the one or more columns that contain Items
+* `gcscsv(:<FieldName>)+ <StorageBucketObjectName>` - A Google Cloud Storage Bucket Object and the one or more columns that contain Items
+* `gcsdoc(:<FieldName>)+ <StorageBucketObjectName>` - A Google Cloud Storage Bucket Object and the one or more columns that contain Items
 * `warnifnodata` - Issue message 'No CSV file data found' and exit with return code 60 if there is no data selected from the file
 * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
 * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
@@ -62,19 +82,22 @@ A CSV file with one or more columns per row that contain Items.
 A CSV file with a key column that contains an Item and optional subkey and data columns that contain data related to the key Item.
 ```
 <CSVkmdSelector> ::=
-        csvkmd (<FileName>|(gsheet <UserGoogleSheet>)|(gdoc <UserGoogleDoc>)
-                        [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>])
-                [endcsv|(fields <FieldNameList>)]
-                (keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>]
-                        [delimiter <Character>])*
-                (subkeyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>]
-                        [delimiter <Character>])+
+        csvkmd ((<FileName>|
+                 (gsheet <UserGoogleSheet>)|
+                 (gdoc <UserGoogleDoc>)|
+                 (gcscsv <StorageBucketObjectName>)|
+                 (gcsdoc <StorageBucketObjectName>))
+                 [charset <Charset>] [columndelimiter <Character>] [quotechar <Character>] [fields <FieldNameList>])
+                keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>]
+                subkeyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <Character>]
                 (matchfield|skipfield <FieldName> <RegularExpression>)*
-                (datafield <FieldName>(:<FieldName)* [delimiter <Character>])*
+                [datafield <FieldName>(:<FieldName>)* [delimiter <Character>]]
 ```
 * `<FileName>` - A CSV file containing rows with columns of items
 * `gsheet <UserGoogleSheet>` - A Google Sheet containing rows with columns of items
 * `gdoc <UserGoogleDoc>` - A Google Doc containing rows with columns of items
+* `gcscsv <StorageBucketObjectName>` - A Google Cloud Storage Bucket Object containing rows with columns of items
+* `gcsdoc <StorageBucketObjectName>` - A Google Cloud Storage Bucket Object containing rows with columns of items
 * `columndelimiter <Character>` - Columns are  separated by `<Character>`; if not specified, the value of `csv_input_column_delimiter` from `gam.cfg` will be used
 * `quotechar <Character>` - The column quote characer is `<Character>`; if not specified, the value of `csv_input_quote_char` from `gam.cfg` will be used
 * `endcsv` - Use this option to signal the end of the csvfile parameters in the case that the next argument on the command line is `fields` but is specifying the output field list for the command not column headings
@@ -165,7 +188,8 @@ Data fields identified in a `csvkmd` argument.
         (othername <DriveFileName>) | (othername:<DriveFileName>) |
         (otherdrivefilename <DriveFileName>) | (otherdrivefilename:<DriveFileName>)
 <DriveFileQueryEntity> ::=
-        (query <QueryDriveFile>) | (query:<QueryDriveFile>)
+        (query <QueryDriveFile>) | (query:<QueryDriveFile>) |
+        (fullquery <QueryDriveFile>)
 <DriveFileQueryShortcut> ::=
         all_files |
         all_folders |
@@ -183,6 +207,9 @@ Data fields identified in a `csvkmd` argument.
         my_shortcuts |
         my_3p_shortcuts |
         my_items |
+        my_top_files |
+        my_top_folders |
+        my_top_items |
         others_files |
         others_folders |
         others_forms |
