@@ -4,6 +4,10 @@
 - [Read data from a Google Doc or Drive File](#read-data-from-a-google-doc-or-drive-file)
   - [Plain Text](#plain-text)
   - [HTML](#html)
+- [Read data from a Google Cloud Storage File](#read-data-from-a-google-cloud-storage-file)
+  - [Plain Text](#plain-text)
+  - [CSV](#csv)
+  - [HTML](#html)
 - [Read data from a Google Sheet](#read-data-from-a-google-sheet)
 
 ## Introduction
@@ -48,6 +52,36 @@ gdoc <UserGoogleDoc>
 Read a Drive file with MIME type text/html.
 ```
 ghtml <UserGoogleDoc>
+```
+
+## Read data from a Google Cloud Storage File
+```
+```
+<StorageBucketName> ::= <String>
+<StorageObjectName> ::= <String>
+<StorageBucketObjectName> ::=
+        https://storage.cloud.google.com/<StorageBucketName>/<StorageObjectName>|
+        https://storage.googleapis.com/<StorageBucketName>/<StorageObjectName>|
+        gs://<StorageBucketName>/<StorageObjectName>|
+        <StorageBucketName>/<StorageObjectName>
+```
+
+## CSV
+Read a Google Cloud Storage file with contentType text/csv.
+```
+gcscsv <StorageBucketObjectName>
+```
+
+## Plain Text
+Read a Google Cloud Storage file with contentType text/plain.
+```
+gcsdoc <StorageBucketObjectName>
+```
+
+## HTML
+Read a Google Cloud Storage file with contentType text/html.
+```
+gcshtml <StorageBucketObjectName>
 ```
 
 ## Read data from a Google Sheet
