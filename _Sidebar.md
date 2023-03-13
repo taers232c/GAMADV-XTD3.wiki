@@ -41,7 +41,7 @@ Command Processing
 * [Bulk Processing](Bulk-Processing)
 * [Command Line Parsing](Command-Line-Parsing)
 * [Command Logging and Progress](Command-Logging-Progress)
-* [Command data from Google Docs and Sheets](Command-Data-From-Google-Docs-And-Sheets)
+* [Command data from Google Docs/Sheets/Storage](Command-Data-From-Google-Docs-Sheets-Storage)
 * [CSV Input Filtering](CSV-Input-Filtering)
 * [CSV Output Filtering](CSV-Output-Filtering)
 * [Meta Commands and File Redirection](Meta-Commands-and-File-Redirection)
