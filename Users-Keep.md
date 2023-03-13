@@ -26,10 +26,25 @@ gam user user@domain.com check serviceaccount
 * [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
 
 ```
+<StorageBucketName> ::= <String>
+<StorageObjectName> ::= <String>
+<StorageBucketObjectName> ::=
+        https://storage.cloud.google.com/<StorageBucketName>/<StorageObjectName>|
+        gs://<StorageBucketName>/<StorageObjectName>|
+        <StorageBucketName>/<StorageObjectName>
+
 <UserGoogleDoc> ::=
         <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<SharedDriveEntity> <SharedDriveFileNameEntity>)
 
-<JSONData> ::= (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |
+<JSONData> ::=
+        (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |
+
+<NoteContent> ::=
+        ((text <String>)|
+         (textfile <FileName> [charset <CharSet>])|
+         (gdoc <UserGoogleDoc>)|
+         (gcsdoc <StorageBucketObjectName>)|
+         <JSONData>)
 
 <NotesName> ::= notes/<String>
 <NotesNameList> ::= "<NotesName>(,<NotesName)*"
@@ -66,19 +81,17 @@ you will use wherever `<NotesName>` is required.
 ## Add Note
 ```
 gam <UserTypeEntity> create note [title <String>]
-        ((text <String>)|
-         (textfile <FileName> [charset <CharSet>])|
-         (gdoc <UserGoogleDoc>)|
-         (([missingtextvalue <String>] <JSONData>)))
+        [missingtextvalue <String>]
+        <NoteContent>
         [copyacls [copyowneraswriter]]
         [compact|formatjson|nodetails]
 ```
-Use the `text`, `textfile` and `gdoc` options to specify the note text.
+Use the `<NoteContent>` option to specify the note text.
 
-Use the `json` option to specify the title, text and list list options.
+Use the `<JSONData>` option to specify the title, text and list options.
 
 Use the `missingtextvalue <String>` option to have GAM supply a value for JSON `list` and `text` items that are missing text fields.
-This option must appear before the `json` option. If not specified and a text field is missing, you'll get the following error:
+This option must appear before the `<JSONData>` option. If not specified and a text field is missing, you'll get the following error:
 `Request contains an invalid argument.`
 
 The `title <String>` option takes precedence over the JSON title.

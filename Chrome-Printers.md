@@ -30,7 +30,6 @@ gam oauth create
 
 <PrinterID> ::= <String>
 <PrinterIDList> ::= "<PrinterID>(,<PrinterID>)*"
-<PrinterIDEntity> ::= <PrinterIDList> | <FileSelector> | <CSVkmdSelector>
 
 <PrinterAttribute> ::=
         (description <String>)|
@@ -54,6 +53,35 @@ gam oauth create
         usedriverlessconfig|
 <PrinterFieldNameList> ::= "<PrinterFieldName>(,<PrinterFieldName>)*"
 ```
+```
+<StorageBucketName> ::= <String>
+<StorageObjectName> ::= <String>
+<StorageBucketObjectName> ::=
+        https://storage.cloud.google.com/<StorageBucketName>/<StorageObjectName>|
+        gs://<StorageBucketName>/<StorageObjectName>|
+        <StorageBucketName>/<StorageObjectName>
+
+<UserGoogleDoc> ::=
+        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<SharedDriveEntity> <SharedDriveFileNameEntity>)
+
+<FileSelector> ::=
+        file ((<FileName> [charset <Charset>])|
+              (gdoc <UserGoogleDoc>)|
+              (gcsdoc <StorageBucketObjectName>))
+             [delimiter <Character>]
+
+<CSVFileSelector> ::=
+        csvfile ((<FileName>(:<FieldName>)+ [charset <Charset>] )|
+                 (gsheet(:<FieldName>)+ <UserGoogleSheet>)|
+                 (gdoc(:<FieldName>)+ <UserGoogleDoc>)|
+                 (gcscsv(:<FieldName>)+ <StorageBucketObjectName>)|
+                 (gcsdoc(:<FieldName>)+ <StorageBucketObjectName>))
+                [warnifnodata] [columndelimiter <Character>] [quotechar <Character>]
+                [endcsv|(fields <FieldNameList>)]
+                (matchfield|skipfield <FieldName> <RegularExpression>)*
+                [delimiter <Character>]
+
+```
 ## Quoting rules
 Items in a list can be separated by commas or spaces; if an item itself contains a comma, a space or a single quote, special quoting must be used.
 Typically, you will enclose the entire list in double quotes and quote each item in the list as detailed below.
@@ -74,14 +102,8 @@ gam create printer <PrinterAttribute>+ [nodetails]
 gam update printer <PrinterID> <PrinterAttribute>+ [nodetails]
 gam delete printer
         <PrinterIDList>|
-        file (<FileName>|(gdoc <UserGoogleDoc>)
-              [charset <Charset>] [delimiter <Character>]))|
-        csvfile ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)
-                 [charset <Charset>] [warnifnodata] [columndelimiter <Character>] [quotechar <Character>])
-                [fields <FieldNameList>]
-                (matchfield|skipfield <FieldName> <RegularExpression>)*
-                [delimiter <Character>])
-
+        <FileSelector>|
+	<CSVFileSelector>
 ```
 By default, when a printer is created/updated, GAM outputs details of the printer; the `nodetails` option suppresses this output.
 

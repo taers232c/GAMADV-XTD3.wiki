@@ -45,22 +45,13 @@ A flat file containing a single Item per row.
 ## CSVFileSelector
 A CSV file with one or more columns per row that contain Items.
 ```
-<CSVFileInput> ::=
-        ((<FileName>(:<FieldName>)+ [charset <Charset>] )|
-         (gsheet(:<FieldName>)+ <UserGoogleSheet>)|
-         (gdoc(:<FieldName>)+ <UserGoogleDoc>)|
-         (gcscsv(:<FieldName>)+ <StorageBucketObjectName>)|
-         (gcsdoc(:<FieldName>)+ <StorageBucketObjectName>))
-        [warnifnodata] [columndelimiter <Character>] [quotechar <Character>]
-        [endcsv|(fields <FieldNameList>)]
-
 <CSVFileSelector> ::=
-        csvfile <CSVFileInput>
-                (matchfield|skipfield <FieldName> <RegularExpression>)*
-                [delimiter <Character>]
-<CSVFileSelector> ::=
-        csvfile ((<FileName>(:<FieldName>)+)|(gsheet(:<FieldName>)+ <UserGoogleSheet>)|(gdoc:<FieldName>)+ <UserGoogleDoc>)
-                        [charset <Charset>] [warnifnodata] [columndelimiter <Character>] [quotechar <Character>])
+        csvfile ((<FileName>(:<FieldName>)+ [charset <Charset>] )|
+                 (gsheet(:<FieldName>)+ <UserGoogleSheet>)|
+                 (gdoc(:<FieldName>)+ <UserGoogleDoc>)|
+                 (gcscsv(:<FieldName>)+ <StorageBucketObjectName>)|
+                 (gcsdoc(:<FieldName>)+ <StorageBucketObjectName>))
+                [warnifnodata] [columndelimiter <Character>] [quotechar <Character>]
                 [endcsv|(fields <FieldNameList>)]
                 (matchfield|skipfield <FieldName> <RegularExpression>)*
                 [delimiter <Character>]
