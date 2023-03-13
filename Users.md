@@ -69,9 +69,6 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
 ## Definitions
 * [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
 ```
-<UserGoogleDoc> ::=
-        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<SharedDriveEntity> <SharedDriveFileNameEntity>)
-
 <DeliverySetting> ::=
         allmail|
         abridged|daily|
@@ -97,6 +94,21 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
 
 <QueryUser> ::= <String>
         See: https://developers.google.com/admin-sdk/directory/v1/guides/search-users
+<StorageBucketName> ::= <String>
+<StorageObjectName> ::= <String>
+<StorageBucketObjectName> ::=
+        https://storage.cloud.google.com/<StorageBucketName>/<StorageObjectName>|
+        gs://<StorageBucketName>/<StorageObjectName>|
+        <StorageBucketName>/<StorageObjectName>
+
+<UserGoogleDoc> ::=
+        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<SharedDriveEntity> <SharedDriveFileNameEntity>)
+
+<NotifyMessageContent> ::=
+        (message|textmessage|htmlmessage <String>)|
+        (file|textfile|htmlfile <FileName> [charset <Charset>])|
+        (gdoc|ghtml <UserGoogleDoc>)|
+        (gcsdoc|gcshtml <StorageBucketObjectName>)
 ```
 ```
 <UserFieldName> ::=
@@ -340,12 +352,12 @@ password "helloworld" nohash
 ## Password Notification
 When creating a user or updating a user's password, you can send a message with details to an email address; this might be the user's secondary email address.
 ```
-notify <EmailAddressList>
-[subject <String>]
-[from <EmailAddress>]
-[message|htmlmessage <String>|(file|htmlfile <FileName> [charset <CharSet>])|(gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
-(replace <Tag> <UserReplacement>)*
-[notifypassword <String>]
+[notify <EmailAddressList>
+    [subject <String>]
+    [notifypassword <String>]
+    [from <EmailAaddress>]
+    [<NotifyMessageContent>]
+    (replace <Tag> <UserReplacement>)*]
 [notifyonupdate [<Boolean>]]
 ```
 * `notify <EmailAddressList>` - Specify recipients
@@ -457,11 +469,12 @@ gam create user <EmailAddress> [ignorenullpassword] <UserAttribute>*
         (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
         [alias|aliases <EmailAddressList>]
         [license <SKUID> [product|productid <ProductID>]]
-        [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
-            [from <EmailAddress>]
-            [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
-             (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
-        (replace <Tag> <UserReplacement>)*
+        [notify <EmailAddressList>
+            [subject <String>]
+            [notifypassword <String>]
+            [from <EmailAaddress>]
+            [<NotifyMessageContent>]
+            (replace <Tag> <UserReplacement>)*]
         [lograndompassword <FileName>]
 ```
 The user will be added to the groups specified by `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>`.
@@ -521,10 +534,12 @@ gam update user <UserItem> [ignorenullpassword] <UserAttribute>* [noactionifalia
         [createifnotfound] [notfoundpassword random|<Password>]
         (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
         [alias|aliases <EmailAddressList>]
-        [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
-            [from <EmailAddress>]
-            [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
-             (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
+        [notify <EmailAddressList>
+            [subject <String>]
+            [notifypassword <String>]
+            [from <EmailAaddress>]
+            [<NotifyMessageContent>]
+            (replace <Tag> <UserReplacement>)*]
         [notifyonupdate [<Boolean>]] [setchangepasswordoncreate [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
         [lograndompassword <FileName>]
@@ -537,10 +552,12 @@ gam update users <UserTypeEntity> [ignorenullpassword] <UserAttribute>* [noactio
         [createifnotfound] [notfoundpassword random|<Password>]
         (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
         [alias|aliases <EmailAddressList>]
-        [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
-            [from <EmailAddress>]
-            [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
-             (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
+        [notify <EmailAddressList>
+            [subject <String>]
+            [notifypassword <String>]
+            [from <EmailAaddress>]
+            [<NotifyMessageContent>]
+            (replace <Tag> <UserReplacement>)*]
         [notifyonupdate [<Boolean>]] [setchangepasswordoncreate [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
         [lograndompassword <FileName>]
@@ -553,10 +570,12 @@ gam <UserTypeEntity> update users [ignorenullpassword] <UserAttribute>* [noactio
         [createifnotfound] [notfoundpassword random|<Password>]
         (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
         [alias|aliases <EmailAddressList>]
-        [notify <EmailAddressList>] [subject <String>] [notifypassword <String>]
-            [from <EmailAddress>]
-            [(message|htmlmessage <String>)|(file|htmlfile <FileName> [charset <CharSet>])|
-             (gdoc|ghtml <UserGoogleDoc>)] [html [<Boolean>]]
+        [notify <EmailAddressList>
+            [subject <String>]
+            [notifypassword <String>]
+            [from <EmailAaddress>]
+            [<NotifyMessageContent>]
+            (replace <Tag> <UserReplacement>)*]
         [notifyonupdate [<Boolean>]] [setchangepasswordoncreate [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
         [lograndompassword <FileName>]

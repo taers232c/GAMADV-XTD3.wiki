@@ -38,9 +38,6 @@
 * [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
 
 ```
-<UserGoogleDoc> ::=
-        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<SharedDriveEntity> <SharedDriveFileNameEntity>)
-
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
 <UniqueID> ::= id:<String>
@@ -152,6 +149,23 @@
 <ThreadID> ::= <String>
 <ThreadIDList> ::= "<ThreadID>(,<ThreadID>)*"
 <ThreadIDEntity> ::= <ThreadIDList>|<FileSelector>|<CSVkmdSelector>|<CSVDataSelector>
+
+<StorageBucketName> ::= <String>
+<StorageObjectName> ::= <String>
+<StorageBucketObjectName> ::=
+        https://storage.cloud.google.com/<StorageBucketName>/<StorageObjectName>|
+        gs://<StorageBucketName>/<StorageObjectName>|
+        <StorageBucketName>/<StorageObjectName>
+
+<UserGoogleDoc> ::=
+        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<SharedDriveEntity> <SharedDriveFileNameEntity>)
+
+<MessageContent> ::=
+        (message|textmessage|htmlmessage <String>)|
+        (file|textfile|htmlfile <FileName> [charset <Charset>])|
+        (gdoc|ghtml <UserGoogleDoc>)|
+        (gcsdoc|gcshtml <StorageBucketObjectName>)|
+        (emlfile <FileName>)
 ```
 ## Subject and label queries
 Using a query to select messages by subject or label requires some attention in order to achieve the desired effect.
@@ -173,9 +187,8 @@ Add a draft message to a user's mailbox.
 ```
 gam <UserTypeEntity> draft message
         (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
-        (textmessage|message <String>)|(textfile|file|emlfile <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
-        (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
-        (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <CharSet>])*
+        <MessageContent> (replace <Tag> <UserReplacement>)*
+        (attach <FileName> [charset <CharSet>])*
         (embedimage <FileName> <String>)*
 ```
 Import a message into a user's mailbox, with standard email delivery scanning and classification similar to receiving via SMTP.
@@ -183,9 +196,8 @@ Import a message into a user's mailbox, with standard email delivery scanning an
 gam <UserTypeEntity> import message
         (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
         (addlabel <LabelName>)* [labels <LabelNameList>]
-        (textmessage|message <String>)|(textfile|file|emlfile <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
-        (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
-        (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <CharSet>])*
+        <MessageContent> (replace <Tag> <UserReplacement>)*
+        (attach <FileName> [charset <CharSet>])*
         (embedimage <FileName> <String>)*
         [deleted [<Boolean>]] [checkspam [<Boolean>]] [processforcalendar [<Boolean>]]
 ```
@@ -194,9 +206,8 @@ Insert a message into a user's mailbox similar to IMAP APPEND, bypassing most sc
 gam <UserTypeEntity> insert message
         (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
         (addlabel <LabelName>)* [labels <LabelNameList>]
-        (textmessage|message <String>)|(textfile|file|emlfile <FileName> [charset <CharSet>])|(gdoc <UserGoogleDoc>)
-        (htmlmessage <String>)|(htmlfile <FileName> [charset <CharSet>])|(ghtml <UserGoogleDoc>)
-        (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <CharSet>])*
+        <MessageContent> (replace <Tag> <UserReplacement>)*
+        (attach <FileName> [charset <CharSet>])*
         (embedimage <FileName> <String>)*
         [deleted [<Boolean>]]
 ```
