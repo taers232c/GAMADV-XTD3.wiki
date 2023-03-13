@@ -10,11 +10,11 @@
 - [Examples](#examples)
 
 ## Definitions
-[Basic Items](Basic-Items)
+* [Basic Items](Basic-Items)
 
-[List Items](List-Items)
+* [List Items](List-Items)
 
-[Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
+* [Command data from Google Docs/Sheets/Storage](Command-Data-From-Google-Docs-Sheets-Storage)
 `gdoc <UserGoogleDoc>` and `gsheet <UserGoogleSheet>`
 
 <JSONData> ::= (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |

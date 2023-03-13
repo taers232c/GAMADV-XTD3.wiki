@@ -26,7 +26,7 @@ Added the option `mailbox <EmailAddress>` to `gam sendemail` to allow specifying
 * https://support.google.com/a/answer/176600?hl=en
 
 ## Definitions
-* [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
+* [Command data from Google Docs/Sheets/Storage](Command-Data-From-Google-Docs-Sheets-Storage)
 ```
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::=

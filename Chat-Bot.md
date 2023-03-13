@@ -20,8 +20,8 @@ This Wiki page was built directly from Jay Lee's Wiki page; my sincere thanks fo
 * https://support.google.com/chat/answer/7655820
 
 ## Definitions
-* See [Drive File Selection](Drive-File-Selection) for symbols not listed here, such as `<DriveFileIDEntity>`
-* See [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
+* [Drive File Selection](Drive-File-Selection) for symbols not listed here, such as `<DriveFileIDEntity>`
+* [Command data from Google Docs/Sheets/Storage](Command-Data-From-Google-Docs-Sheets-Storage)
 ```
 <UserGoogleDoc> ::=
         <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<SharedDriveEntity> <SharedDriveFileNameEntity>)

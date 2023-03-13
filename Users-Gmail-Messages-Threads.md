@@ -35,7 +35,7 @@
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)
-* [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
+* [Command data from Google Docs/Sheets/Storage](Command-Data-From-Google-Docs-Sheets-Storage)
 
 ```
 <DomainName> ::= <String>(.<String>)+

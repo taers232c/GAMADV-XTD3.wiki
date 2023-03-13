@@ -67,7 +67,7 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
 ```
 
 ## Definitions
-* [Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
+* [Command data from Google Docs/Sheets/Storage](Command-Data-From-Google-Docs-Sheets-Storage)
 ```
 <DeliverySetting> ::=
         allmail|

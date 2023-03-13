@@ -39,11 +39,11 @@
 - [Examples using multiple queries](#examples-using-multiple-queries)
 
 ## Definitions
-[Basic Items](Basic-Items)
+* [Basic Items](Basic-Items)
 
-[List Items](List-Items)
+* [List Items](List-Items)
 
-[Command data from Google Docs/Sheets](Command-Data-From-Google-Docs-Sheets)
+* [Command data from Google Docs/Sheets/Storage](Command-Data-From-Google-Docs-Sheets-Storage)
 ```
 <DriveFileID> ::= <String>
 <DriveFileURL> ::=
