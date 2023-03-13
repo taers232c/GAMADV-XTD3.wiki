@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+6.51.01
+
+Added option `nogcspath` to `gam download storagefile <StorageBucketObjectName>` that causes GAM
+to store the downloaded file directly into the target folder without any Google Cloud Storage path information.
+
 ### 6.51.00
 
 Added the ability to read data from Google Cloud Storage bucket objects.
