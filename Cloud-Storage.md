@@ -1,7 +1,7 @@
 ## Cloud Storage
 - [API documentation](#api-documentation)
 - [Notes](#notes)
-- [Definitions](#definitions))
+- [Definitions](#definitions)
 - [Download a Cloud Storage Bucket Object](#download-a-cloud-storage-bucket-object)
 
 ## API documentation
@@ -49,6 +49,7 @@ Getting File SubFolder/SimpleText.txt
 Cloud Storage File: SubFolder/SimpleText.txt, Downloaded to: /Users/admin/Documents/GamWork/SubFolder/SimpleText.txt
 ```
 This example downloads a Google Cloud Storage file removing its path
+```
 $ gam download storagefile gs://gam-bucket/SubFolder/SimpleText.txt nogcspath
 Getting File SubFolder/SimpleText.txt
 Cloud Storage File: SubFolder/SimpleText.txt, Downloaded to: /Users/admin/Documents/GamWork/SimpleText.txt
