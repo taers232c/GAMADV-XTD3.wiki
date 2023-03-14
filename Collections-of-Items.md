@@ -1,6 +1,7 @@
 # Collections of Items
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Definitions](#definitions)
+- [ListSelector](#listselector)
 - [FileSelector](#fileselector)
 - [CSVFileSelector](#csvfileselector)
 - [CSVkmdSelector](#csvkmdselector)
@@ -15,10 +16,22 @@
 * [List Items](List-Items)
 
 * [Command data from Google Docs/Sheets/Storage](Command-Data-From-Google-Docs-Sheets-Storage)
-`gdoc <UserGoogleDoc>` and `gsheet <UserGoogleSheet>`
+```
+<StorageBucketName> ::= <String>
+<StorageObjectName> ::= <String>
+<StorageBucketObjectName> ::=
+        https://storage.cloud.google.com/<StorageBucketName>/<StorageObjectName>|
+        https://storage.googleapis.com/<StorageBucketName>/<StorageObjectName>|
+        gs://<StorageBucketName>/<StorageObjectName>|
+        <StorageBucketName>/<StorageObjectName>
+
+<UserGoogleDoc> ::=
+        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<SharedDriveEntity> <SharedDriveFileNameEntity>)
+<UserGoogleSheet> ::=
+        <EmailAddress> <DriveFileIDEntity>|<DriveFileNameEntity>|(<SharedDriveEntity> <SharedDriveFileNameEntity>) <SheetEntity>
 
 <JSONData> ::= (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |
-
+```
 ## ListSelector
 A list of items
 ```
@@ -35,7 +48,6 @@ A flat file containing a single Item per row.
               (gdoc <UserGoogleDoc>)|
               (gcsdoc <StorageBucketObjectName>))
              [delimiter <Character>]
-        file <FileName>|(gdoc <UserGoogleDoc>) [charset <Charset>] [delimiter <Character>]
 ```
 * `<FileName>` - A flat file containing Items
 * `gdoc <UserGoogleDoc>` - A Google Doc containing Items
