@@ -3,7 +3,9 @@
 - [Query documentation](#query-documentation)
 - [Definitions](#definitions)
 - [Subject and label queries](#subject-and-label-queries)
-- [Draft Import Insert messages](#draft-import-insert-messages)
+- [Draft messages](#draft-messages)
+- [Import messages](#import-insert-messages)
+- [Insert messages](#insert-messages)
 - [Archive messages](#archive-messages)
 - [Forward messages/threads](#forward-messagesthreads)
 - [Manage messages/threads](#manage-messagesthreads)
@@ -183,35 +185,22 @@ You can also replace ` ` with `-` but it doesn't seem to be required.
 
 * `query "label:Foo -Bar-"` - Select messages with label `Foo (Bar)`
 
-## Draft Import Insert messages
+## Draft messages
 Add a draft message to a user's mailbox.
 ```
 gam <UserTypeEntity> draft message
-        (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
         <MessageContent> (replace <Tag> <UserReplacement>)*
+        (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
         (attach <FileName> [charset <CharSet>])*
         (embedimage <FileName> <String>)*
 ```
-Import a message into a user's mailbox, with standard email delivery scanning and classification similar to receiving via SMTP.
-```
-gam <UserTypeEntity> import message
-        (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
-        (addlabel <LabelName>)* [labels <LabelNameList>]
-        <MessageContent> (replace <Tag> <UserReplacement>)*
-        (attach <FileName> [charset <CharSet>])*
-        (embedimage <FileName> <String>)*
-        [deleted [<Boolean>]] [checkspam [<Boolean>]] [processforcalendar [<Boolean>]]
-```
-Insert a message into a user's mailbox similar to IMAP APPEND, bypassing most scanning and classification.
-```
-gam <UserTypeEntity> insert message
-        (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
-        (addlabel <LabelName>)* [labels <LabelNameList>]
-        <MessageContent> (replace <Tag> <UserReplacement>)*
-        (attach <FileName> [charset <CharSet>])*
-        (embedimage <FileName> <String>)*
-        [deleted [<Boolean>]]
-```
+`<MessageContent>` is the message, there are five ways to specify it:
+* `message|textmessage|htmlmessage <String>` - Use `<String>` as the message
+* `file|htmlfile <FileName> [charset <CharSet>]` - Read the message from `<FileName>`
+* `gdoc|ghtml <UserGoogleDoc>` - Read the message from `<UserGoogleDoc>`
+* `gcsdoc|gcshtml <StorageBucketObjectName>` - Read the message from the Google Cloud Storage file `<StorageBucketObjectName>`
+* `emlfile <FileName>` - Read the message from the EML message file `<FileName>`. SMTP headers specified in the command will replace those in the message file.
+
 The `<SMTPDateHeader> <Time>` argument  requires `<Time>` values which will be converted to RFC2822 dates. If you have these headers with values that
 are not in `<Time>` format, use the argument `header <SMTPDateHeader> <String>`.
 
@@ -219,17 +208,76 @@ If you have an SMTP header that is not found in `<SMTPDateHeader>` or `<SMTPHead
 
 The `<SMTPHeader>` value `content-type` is not valid for these commands; it will be derived from other arguments.
 
-Option `emlfile <FileName>` processes an EML message file. SMTP headers specified in the command will replace those in the message file.
+You can embed images in HTML email messages.
 
-If no `addlabel <LabelName>` is specified, the message will be placed in the Inbox.
+Your HTML message will contain lines like this:
+```
+<img src="cid:image1"/>
+<img src="cid:image2"/>
+```
 
-For `import message` and `insert message` when `emlfile` is not specified:
+Your command line will have: `embedimage file1.jpg image1` embedimage file2.jpg image2`
+
+## Import messages
+Import a message into a user's mailbox, with standard email delivery scanning and classification similar to receiving via SMTP.
+```
+gam <UserTypeEntity> import message
+        <MessageContent> (replace <Tag> <UserReplacement>)*
+        (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
+        (addlabel <LabelName>)* [labels <LabelNameList>]
+        (attach <FileName> [charset <CharSet>])*
+        (embedimage <FileName> <String>)*
+        [deleted [<Boolean>]] [checkspam [<Boolean>]] [processforcalendar [<Boolean>]]
+```
+
+`<MessageContent>` is the message, there are five ways to specify it:
+* `message|textmessage|htmlmessage <String>` - Use `<String>` as the message
+* `file|htmlfile <FileName> [charset <CharSet>]` - Read the message from `<FileName>`
+* `gdoc|ghtml <UserGoogleDoc>` - Read the message from `<UserGoogleDoc>`
+* `gcsdoc|gcshtml <StorageBucketObjectName>` - Read the message from the Google Cloud Storage file `<StorageBucketObjectName>`
+* `emlfile <FileName>` - Read the message from the EML message file `<FileName>`. SMTP headers specified in the command will replace those in the message For.
+
+When `emlfile` is not specified:
 * If `to` is not specified, it is set to the user email addresses in `<UserTypeEntity>`.
 * If `from` is not specified, it is set to the admin user identified in oauth2.txt.
 
+The arguments `deleted`, `checkspam` and `processforcalendar` all default to False.
+
+## Insert messages
+Insert a message into a user's mailbox similar to IMAP APPEND, bypassing most scanning and classification.
+```
+gam <UserTypeEntity> insert message
+        <MessageContent> (replace <Tag> <UserReplacement>)*
+        (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
+        (addlabel <LabelName>)* [labels <LabelNameList>]
+        (attach <FileName> [charset <CharSet>])*
+        (embedimage <FileName> <String>)*
+        [deleted [<Boolean>]]
+```
+
+`<MessageContent>` is the message, there are five ways to specify it:
+* `message|textmessage|htmlmessage <String>` - Use `<String>` as the message
+* `file|htmlfile <FileName> [charset <CharSet>]` - Read the message from `<FileName>`
+* `gdoc|ghtml <UserGoogleDoc>` - Read the message from `<UserGoogleDoc>`
+* `gcsdoc|gcshtml <StorageBucketObjectName>` - Read the message from the Google Cloud Storage file `<StorageBucketObjectName>`
+* `emlfile <FileName>` - Read the message from the EML message file `<FileName>`. SMTP headers specified in the command will replace those in the message file.
+
+When `emlfile` is not specified:
+* If `to` is not specified, it is set to the user email addresses in `<UserTypeEntity>`.
+* If `from` is not specified, it is set to the admin user identified in oauth2.txt.
+
+The `<SMTPDateHeader> <Time>` argument  requires `<Time>` values which will be converted to RFC2822 dates. If you have these headers with values that
+are not in `<Time>` format, use the argument `header <SMTPDateHeader> <String>`.
+
+If you have an SMTP header that is not found in `<SMTPDateHeader>` or `<SMTPHeader>`, use `header <String> <String>`.
+
+The `<SMTPHeader>` value `content-type` is not valid for these commands; it will be derived from other arguments.
+
+If no `addlabel <LabelName>` is specified, the message will be placed in the Inbox.
+
 Each message can have a text part and/or an HTML part. The message parts can be read from the command line or from a file.
 
-The arguments `deleted`, `nevermarkspam` and `processforcalendar` all default to False.
+The argument `deleted` defaults to False.
 
 You can embed images in HTML email messages.
 
