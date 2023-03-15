@@ -368,7 +368,13 @@ If subject is not specified, the following value will be used:
 * create - `Welcome to #domain#`
 * update - `Account #user# password has been changed`
 
-If message is not specified, the following value will be used:
+`<NotifyMessageContent>` is the message, there are four ways to specify it:
+* `message|textmessage|htmlmessage <String>` - Use `<String>` as the message
+* `file|htmlfile <FileName> [charset <CharSet>]` - Read the message from `<FileName>`
+* `gdoc|ghtml <UserGoogleDoc>` - Read the message from `<UserGoogleDoc>`
+* `gcsdoc|gcshtml <StorageBucketObjectName>` - Read the message from the Google Cloud Storage file `<StorageBucketObjectName>`
+
+If `<NotifyMessageContent>`is not specified, the following value will be used:
 * create - `Hello #givenname# #familyname#,\n\nYou have a new account at #domain#\nAccount details:\n\nUsername\n#user#\n\nPassword\n#password#\n\n
     Start using your new account by signing in at\nhttps://www.google.com/accounts/AccountChooser?Email=#user#&continue=https://workspace.google.com/dashboard\n`
 * update - `The account password for #givenname# #familyname#, #user# has been changed to: #password#\n`
@@ -387,8 +393,6 @@ Use `\n` in `message <String>` to indicate a line break; no other special charac
 You can use `replace <Tag> <UserReplacement>` to provide additional information in the message and subject.
 Note that the only user field values that are available are those specified in the command; in particular,
 `name/fullname` is not available.
-
-If you want a language/organization specific message, use a template file: `message file <FileName> [charset <CharSet>]`
 
 When no hash method is specified or hash method `nohash` is specified, the `<Password>` string can be sent in the notification.
 
