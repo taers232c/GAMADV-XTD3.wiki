@@ -241,7 +241,30 @@ When `emlfile` is not specified:
 * If `to` is not specified, it is set to the user email addresses in `<UserTypeEntity>`.
 * If `from` is not specified, it is set to the admin user identified in oauth2.txt.
 
-The arguments `deleted`, `checkspam` and `processforcalendar` all default to False.
+The `<SMTPDateHeader> <Time>` argument  requires `<Time>` values which will be converted to RFC2822 dates. If you have these headers with values that
+are not in `<Time>` format, use the argument `header <SMTPDateHeader> <String>`.
+
+If you have an SMTP header that is not found in `<SMTPDateHeader>` or `<SMTPHeader>`, use `header <String> <String>`.
+
+The `<SMTPHeader>` value `content-type` is not valid for these commands; it will be derived from other arguments.
+
+If no `addlabel <LabelName>` is specified, the message will be placed in the Inbox.
+
+You can embed images in HTML email messages.
+
+Your HTML message will contain lines like this:
+```
+<img src="cid:image1"/>
+<img src="cid:image2"/>
+```
+
+Your command line will have: `embedimage file1.jpg image1` embedimage file2.jpg image2`
+
+`deleted` defaults to False, when True: Mark the email as permanently deleted (not TRASH) and only visible in Google Vault to a Vault administrator.
+
+`checkspam` defaults to False: Ignore the Gmail spam classifier decision and never mark this email as SPAM in the mailbox.
+
+`processforcalendar` defaults to False, when True: Process calendar invites in the email and add any extracted meetings to the Google Calendar for this user.
 
 ## Insert messages
 Insert a message into a user's mailbox similar to IMAP APPEND, bypassing most scanning and classification.
@@ -275,8 +298,6 @@ The `<SMTPHeader>` value `content-type` is not valid for these commands; it will
 
 If no `addlabel <LabelName>` is specified, the message will be placed in the Inbox.
 
-The argument `deleted` defaults to False.
-
 You can embed images in HTML email messages.
 
 Your HTML message will contain lines like this:
@@ -286,6 +307,8 @@ Your HTML message will contain lines like this:
 ```
 
 Your command line will have: `embedimage file1.jpg image1` embedimage file2.jpg image2`
+
+`deleted` defaults to False, when True: Mark the email as permanently deleted (not TRASH) and only visible in Google Vault to a Vault administrator.
 
 ## Archive messages
 ```
