@@ -87,7 +87,11 @@ gam <UserTypeEntity> create note [title <String>]
         [copyacls [copyowneraswriter]]
         [compact|formatjson|nodetails]
 ```
-Use the `<NoteContent>` option to specify the note text.
+`<NoteContent>` is the note text, there are four ways to specify it:
+* `message|textmessage|htmlmessage <String>` - Use `<String>` as the note text
+* `file|htmlfile <FileName> [charset <CharSet>]` - Read the note text from `<FileName>`
+* `gdoc|ghtml <UserGoogleDoc>` - Read the note text from `<UserGoogleDoc>`
+* `gcsdoc|gcshtml <StorageBucketObjectName>` - Read the note text from the Google Cloud Storage file `<StorageBucketObjectName>`
 
 Use the `<JSONData>` option to specify the title, text and list options.
 
