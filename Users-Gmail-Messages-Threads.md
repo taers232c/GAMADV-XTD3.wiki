@@ -275,8 +275,6 @@ The `<SMTPHeader>` value `content-type` is not valid for these commands; it will
 
 If no `addlabel <LabelName>` is specified, the message will be placed in the Inbox.
 
-Each message can have a text part and/or an HTML part. The message parts can be read from the command line or from a file.
-
 The argument `deleted` defaults to False.
 
 You can embed images in HTML email messages.
