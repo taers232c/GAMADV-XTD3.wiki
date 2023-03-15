@@ -4,7 +4,7 @@
 - [Definitions](#definitions)
 - [Subject and label queries](#subject-and-label-queries)
 - [Draft messages](#draft-messages)
-- [Import messages](#import-insert-messages)
+- [Import messages](#import-messages)
 - [Insert messages](#insert-messages)
 - [Archive messages](#archive-messages)
 - [Forward messages/threads](#forward-messagesthreads)
