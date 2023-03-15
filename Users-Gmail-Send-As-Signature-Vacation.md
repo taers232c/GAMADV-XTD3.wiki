@@ -78,10 +78,11 @@ gam <UserTypeEntity> delete sendas <EmailAddressEntity>
 With `create|add`, the `<String>` following `<EmailAddress>` is the display name
 of the sendas address.
 
-There are three ways to specify the signature:
-* `signature|sig|htmlsig <String>` - Use `<String>` as the signature
+`<SendAsContent>` is the signature, there are four ways to specify it:
+* `sig|signature|htmlsig <String>` - Use `<String>` as the signature
 * `file|htmlfile <FileName> [charset <CharSet>]` - Read the signature from `<FileName>`
 * `gdoc|ghtml <UserGoogleDoc>` - Read the signature from `<UserGoogleDoc>`
+* `gcsdoc|gcshtml <StorageBucketObjectName>` - Read the signature from the Google Cloud Storage file `<StorageBucketObjectName>`
 
 The `default` option sets `<EmailAddress>` as the default sendas address for the user.
 
@@ -135,6 +136,12 @@ gam <UserTypeEntity> signature|sig
         [name <String>]
         [primary]
 ```
+`<SignatureContent>` is the signature, there are four ways to specify it:
+* `<String>` - Use `<String>` as the signature
+* `file|htmlfile <FileName> [charset <CharSet>]` - Read the signature from `<FileName>`
+* `gdoc|ghtml <UserGoogleDoc>` - Read the signature from `<UserGoogleDoc>`
+* `gcsdoc|gcshtml <StorageBucketObjectName>` - Read the signature from the Google Cloud Storage file `<StorageBucketObjectName>`
+
 The `default` option sets `<EmailAddress>` as the default sendas address for the user.
 
 When `<UserTypeEntity>` specifies an alias, the `primary` option causes the primary
@@ -201,6 +208,12 @@ gam <UserTypeEntity> vacation <Boolean> subject <String>
         [html [<Boolean>]] [contactsonly [<Boolean>]] [domainonly [<Boolean>]]
         [start|startdate <Date>|Started] [end|enddate <Date>|NotSpecified]
 ```
+`<VacationMessageContent>` is the vacation message, there are four ways to specify it:
+* `message|textmessage|htmlmessage <String>` - Use `<String>` as the vacation message
+* `file|htmlfile <FileName> [charset <CharSet>]` - Read the vacation message from `<FileName>`
+* `gdoc|ghtml <UserGoogleDoc>` - Read the vacation message from `<UserGoogleDoc>`
+* `gcsdoc|gcshtml <StorageBucketObjectName>` - Read the vacation message from the Google Cloud Storage file `<StorageBucketObjectName>`
+
 It's highly recommended to set (overwrite) start and end date. Otherwise it may not work for users who used vacation messages previously and where the end date is already expired.
 
 Example: 
