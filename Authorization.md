@@ -650,6 +650,8 @@ There are several methods for generating private keys:
 * `localkeysize 2048` - Gam generates a 2048 bit key; this is the default
 * `localkeysize 4096` - Gam generates a 4096 bit key
 
+When `localkeysize` is specified, he optional argument `validityhours <Number>`  sets the length of time during which the key will be valid and should be used when the [GCP constraints/iam.serviceAccountKeyExpiryHours organization policy](constraints/iam.serviceAccountKeyExpiryHours) is in use. Note that in order to account for system clock skew, GAM sets the key to be valid two minutes earlier than the current system time and thus it will also expire two minutes earlier.
+
 ## Create a new Service Account key
 Create a new Service Account private key; all existing private keys remain valid.
 The `oauth2service.json` file is updated with the new private key.
@@ -694,7 +696,7 @@ gam update sakey
         (yubikey yubikey_pin yubikey_slot AUTHENTICATION 
          yubikey_serialnumber <Number>
          [localkeysize 1024|2048|4096])
-gam rotate sakey
+gam rotate sakey replace_existing
         (algorithm KEY_ALG_RSA_1024|KEY_ALG_RSA_2048)|
         ((localkeysize 1024|2048|4096 [validityhours <Number>])|
         (yubikey yubikey_pin yubikey_slot AUTHENTICATION 
