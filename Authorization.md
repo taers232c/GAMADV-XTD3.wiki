@@ -650,7 +650,7 @@ There are several methods for generating private keys:
 * `localkeysize 2048` - Gam generates a 2048 bit key; this is the default
 * `localkeysize 4096` - Gam generates a 4096 bit key
 
-When `localkeysize` is specified, the optional argument `validityhours <Number>`  sets the length of time during which the key will be valid and should be used when the [GCP constraints/iam.serviceAccountKeyExpiryHours organization policy](constraints/iam.serviceAccountKeyExpiryHours) is in use. Note that in order to account for system clock skew, GAM sets the key to be valid two minutes earlier than the current system time and thus it will also expire two minutes earlier.
+When `localkeysize` is specified, the optional argument `validityhours <Number>`  sets the length of time during which the key will be valid and should be used when the [GCP constraints/iam.serviceAccountKeyExpiryHours organization policy](https://cloud.google.com/resource-manager/docs/organization-policy/restricting-service-accounts#limit_key_expiry) is in use. Note that in order to account for system clock skew, GAM sets the key to be valid two minutes earlier than the current system time and thus it will also expire two minutes earlier.
 
 ## Create a new Service Account key
 Create a new Service Account private key; all existing private keys remain valid.
