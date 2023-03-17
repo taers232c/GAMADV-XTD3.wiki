@@ -123,6 +123,10 @@ You can redirect stdout and stderr to null and stderr can be redirected to stdou
 ```
 For `redirect`, the optional subarguments must appear in the order shown.
 
+If `<FileName>` specifies a relative path, the file will be put in the directory specified by `drive_dir` in gam.cfg.
+If `<FileName>` specifies an absolute path, the file will be put in the directory specified.
+Specify `./<FileName>` to put the file in your current working directory.
+
 The `multiprocess` subargument allows the multiple subprocesses started by `gam csv` to write intelligently
 to a single redirected CSV/stdout/stderr file. If you don't specify `multiprocess`, each subprocess
 writes `<FileName>` independently; you end up with a single file written by the last subprocess.
@@ -154,10 +158,6 @@ By setting `<FileName>` to `-`, you can redirect to stdout/stderr rather than a 
 * `redirect csv - multiprocess` - Send CSV output to stdout; intelligently aggregate data by process
 * `redirect stdout - multiprocess` - Send normal output stdout; intelligently aggregate data by process
 * `redirect stderr - multiprocess` - Send `getting` messages and error messages to stderr; intelligently aggregate data by process
-
-If `<FileName>` specifies a relative path, the file will be put in the directory specified by `drive_dir` in gam.cfg.
-If `<FileName>` specifies an absolute path, the file will be put in the directory specified.
-Specify `./<FileName>` to put the file in your current working directory.
 
 If the pattern `{{Section}}` appears in `<FileName>`, it will be replaced with the name of the current section of gam.cfg.
 
