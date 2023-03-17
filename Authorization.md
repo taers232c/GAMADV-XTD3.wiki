@@ -656,8 +656,8 @@ Here are some sample values:
 ```
    1 hour
    8 hours
-  24 hours (1 day)
- 168 hours (7 days)
+  24 hours ( 1 day)
+ 168 hours ( 7 days)
  336 hours (14 days)
  720 hours (30 days)
 1440 hours (60 days)
