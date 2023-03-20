@@ -483,11 +483,11 @@ In `<EventEntity>`, any `<EventSelectProperty>` options must precede all other o
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam calendar <CalendarEntity> show events [<EventSelectEntity>] <EventDisplayProperty>*
+gam calendar <CalendarEntity> show events [<EventEntity>] <EventDisplayProperty>*
         [fields <EventFieldNameList>] [showdayofweek]
         [countsonly] [formatjson]
 ```
-In `<EventSelectEntity>`, any `<EventSelectProperty>` options must precede all other options.
+In `<EventEntity>`, any `<EventSelectProperty>` options must precede all other options.
 
 By default, only the base event of a recurring event is displayed. Use the `<EventSelectProperty>`
 option `singleevents` to display all instances of a recurring event.
@@ -502,11 +502,11 @@ By default, Gam displays the information as an indented list of keys and values.
 By default, Gam displays event details, use `countsonly` to display only the number of events. `formatjson` does not apply in this case.
 
 ```
-gam calendar <CalendarEntity> print events [<EventSelectEntity>] <EventDisplayProperty>*
+gam calendar <CalendarEntity> print events [<EventEntity>] <EventDisplayProperty>*
          [fields <EventFieldNameList>] [showdayofweek]
          [countsonly] [formatjson [quotechar <Character>]] [todrive <ToDriveAttribute>*]
 ```
-In `<EventSelectEntity>`, any `<EventSelectProperty>` options must precede all other options.
+In `<EventEntity>`, any `<EventSelectProperty>` options must precede all other options.
 
 By default, only the base event of a recurring event is displayed. Use the `<EventSelectProperty>`
 option `singleevents` to display all instances of a recurring event.
