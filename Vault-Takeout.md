@@ -320,6 +320,13 @@ gam download vaultexport <MatterItem> <ExportItem> ziptostdout | some program th
 ```
 This will only be successful if there is one main Zip file in the export.
 
+### Example
+This example will download a specific export locally using the default Google Vault filenames
+```
+gam download export id:148d7a6a-9d94-4b39-b96f-c04d39c6a462 id:exportly-96a352af-333a-4230-9822-49a679ceaca3 targetname "#filename#.#extension#" noextract downloadattempts 3
+```
+
+
 ### Process vault export files
 Given the following matter, exports and Cloud Storage sink objects (files):
 
