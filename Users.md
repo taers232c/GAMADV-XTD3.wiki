@@ -13,6 +13,7 @@
 - [Define schema fields](#define-schema-fields)
 - [Clear schema fields](#clear-schema-fields)
 - [Create a user](#create-a-user)
+  - [Specify a user's attributes with JSON data](#specify-a-users-attributes-with-JSON-data)
   - [Verify mailbox creation](#verify-mailbox-creation)
 - [Update a user](#update-a-user)
   - [Special case processing for update user](#special-case-processing-for-update-user)
@@ -516,6 +517,30 @@ This command should be on a single line, it is wrapped here for clarity.
 gam redirect stdout CreateUsers.log multiprocess redirect stderr stdout csv CreateUsers.csv
      gam create user "~useremail" firstname "~firstname" lastname "~lastname" ou "~ou" password "~password"
      notify "~~notifyemail~~,helpdesk@domain.com"
+```
+
+## Specify a user's attributes with JSON data
+When creating a user, you may have a set of attributes that you'd like to assign to the user without having to specify
+all of them on the commands line. You can do this by creating what I'll call a template user, saving it's attributes
+to a JSON file and then specifying that file at creation of a new user.
+
+Create the template user, assign all attributes that you'd like to assign to new users and then save the data.
+```
+gam create user template@domain.com password xxx <Attribute1> <Value> <Attribute2> <Value> <Attribute3> <Value> ...
+gam redirect stdout ./TemplateUser.json info user template@domain.com quick formatjson fields <Attribute1>,<Attribute2>,<Attribute3>...
+```
+
+Create a new user using the template.
+```
+gam create user newuser@domain.com firstname New lastname User password xxx json file TemplateUser.json.
+```
+
+The following fields are not copied:
+```
+agreedToTerms, aliases, creationTime, customerId, deletionTime, groups, id,
+ipWhiteListed, isAdmin, isDelegatedAdmin, isEnforcedIn2Sv, isEnrolledIn2Sv,
+isMailboxSetup, lastLoginTime, licenses, nonEditableAliases, password, posixAccounts,
+primaryEmail, suspensionReason, thumbnailPhotoEtag, thumbnailPhotoUrl
 ```
 
 ## Verify mailbox creation
