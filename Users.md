@@ -543,6 +543,8 @@ isMailboxSetup, lastLoginTime, licenses, nonEditableAliases, password, posixAcco
 primaryEmail, suspensionReason, thumbnailPhotoEtag, thumbnailPhotoUrl
 ```
 
+This same process can be used to update a user.
+
 ## Verify mailbox creation
 Creating a user is usually instantaneous but you can verify that a new user's mailbox has been setup.
 ```
