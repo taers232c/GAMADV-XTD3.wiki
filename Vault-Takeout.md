@@ -262,6 +262,13 @@ Use the `region any|europe|us` option to specify the export location; it require
 
 Use the `showdetails` option to have the full details of the export displayed.
 
+### Example
+This Example exports deleted Emails for the user user@domain.com
+```
+gam create vaultexport matter id:148d7a6a-9d94-4b39-b96f-c04d39c6a462 name test-export corpus mail accounts user@domain.com terms "label:^deleted" usenewexport false region europe showdetails
+```
+
+
 ## Delete Vault Exports
 ```
 gam delete vaultexport|export <ExportItem> matter <MatterItem>
