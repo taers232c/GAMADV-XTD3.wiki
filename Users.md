@@ -521,7 +521,7 @@ gam redirect stdout CreateUsers.log multiprocess redirect stderr stdout csv Crea
 
 ## Specify a user's attributes with JSON data
 When creating a user, you may have a set of attributes that you'd like to assign to the user without having to specify
-all of them on the commands line. You can do this by creating what I'll call a template user, saving it's attributes
+all of them on the command line. You can do this by creating what I'll call a template user, saving it's attributes
 to a JSON file and then specifying that file at creation of a new user.
 
 Create the template user, assign all attributes that you'd like to assign to new users and then save the data.
@@ -532,7 +532,7 @@ gam redirect stdout ./TemplateUser.json info user template@domain.com quick form
 
 Create a new user using the template.
 ```
-gam create user newuser@domain.com firstname New lastname User password xxx json file TemplateUser.json.
+gam create user newuser@domain.com firstname New lastname User password xxx json file TemplateUser.json
 ```
 
 The following fields are not copied:
