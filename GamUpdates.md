@@ -10,6 +10,15 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.52.02
+
+Following Jay's lead, added the following License SKUs:
+```
+1010380001 - AppSheet Core 
+1010380002 - AppSheet Enterprise Standard
+1010380003 - AppSheet Enterprise Plus
+```
+
 ### 6.52.01
 
 Fixed bug where `API calls retry data` was displaying incorrect values when processing CSV files.
