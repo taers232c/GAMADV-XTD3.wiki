@@ -1,4 +1,4 @@
-# Licenses
+	# Licenses
 - [API documentation](#api-documentation)
 - [License Products and SKUs](#license-products-and-skus)
 - [Definitions](#definitions)
@@ -18,7 +18,8 @@
 
 | Product Name | Product ID |
 |--------------|------------|
-| Assured Controle | 101039 |
+| AppSheet | 101038 |
+| Assured Controls | 101039 |
 | Beyond Corp Enterprise | 101040 |
 | Cloud Identity Free | 101001 |
 | Cloud Identity Premium | 101005 |
@@ -35,6 +36,9 @@
 
 | License Name | License SKU | Abbreviation  |
 |--------------|-------------|---------------|
+| AppSheet Core | 1010380001 | appsheetcore |
+| AppSheet Enterprise Standard | 1010380002 | appsheetstandard |
+| AppSheet Enterprise Plus | 1010380003 | appsheetplus |
 | Assured Controls | 1010390001 | assuredcontrols |
 | Beyond Corp Enterprise | 1010400001 | bce |
 | Cloud Identity Free | 1010010001 | cloudidentity |
@@ -55,7 +59,7 @@
 | Google Drive Storage 4TB | Google-Drive-storage-4TB | 4tb |
 | Google Drive Storage 50GB | Google-Drive-storage-50GB | 50gb |
 | Google Drive Storage 8TB | Google-Drive-storage-8TB | 8tb |
-| Google Meet Global Dialing | 1010360001 | meetdialing | googlemeetglobaldialing |
+| Google Meet Global Dialing | 1010360001 | meetdialing,googlemeetglobaldialing |
 | Google Vault Former Employee | Google-Vault-Former-Employee | vfe |
 | Google Vault | Google-Vault | vault |
 | Google Voice Premier | 1010330002 | voicepremier |
@@ -83,7 +87,7 @@
 | Google Workspace for Education Standard (Staff) | 1010310006 | gwesstaff |
 | Google Workspace for Education Standard | 1010310005 | gwes |
 | Google Workspace for Education: Teaching and Learning Upgrade | 1010370001 | gwetlu |
-| Google Workspace Frontline | 1010020030 | wsflw | workspacefrontline | workspacefrontlineworker |
+| Google Workspace Frontline | 1010020030 | wsflw,workspacefrontline,workspacefrontlineworker |
 
 ## Definitions
 ```
@@ -97,6 +101,7 @@
         101035 |
         101036 |
         101037 |
+        101038 |
         101039 |
         101040 |
         Google-Apps |
@@ -116,6 +121,9 @@
         4tb | drive4tb | googledrivestorage4tb | Google-Drive-storage-4TB |
         8tb | drive8tb | googledrivestorage8tb | Google-Drive-storage-8TB |
         16tb | drive16tb | googledrivestorage16tb | Google-Drive-storage-16TB |
+        appsheetcore | 1010380001 |
+        appsheetstandard | appsheetenterprisestandard | 1010380002 |
+        appsheetplus | appsheetenterpriseplus | 1010380003 |
         assuredcontrols | 1010390001 |
         bce | beyondcorp | beyondcorpenterprise | 1010400001 |
         cdm | chrome | googlechromedevicemanagement | Google-Chrome-Device-Management |
