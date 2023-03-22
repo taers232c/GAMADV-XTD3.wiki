@@ -18,10 +18,8 @@ pip install git+https://github.com/taers232c/GAMADV-XTD3.git#subdirectory=src --
 
 import multiprocessing
 import platform
-import sys
 
-from gam import initializeLogging
-from gam import CallGAMCommand
+from gam import initializeLogging, CallGAMCommand
 
 if __name__ == '__main__':
 # One time initialization
