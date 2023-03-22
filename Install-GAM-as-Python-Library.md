@@ -17,19 +17,22 @@ pip install git+https://github.com/taers232c/GAMADV-XTD3.git#subdirectory=src --
 """ Sample Python script to call GAM"""
 
 import multiprocessing
+import platform
 import sys
 
-import gam
+from gam import initializeLogging
+from gam import CallGAMCommand
 
 if __name__ == '__main__':
 # One time initialization
-  if sys.platform == 'darwin':
-    multiprocessing.set_start_method('fork')
-  gam.initializeLogging()
+  if platform.system() != 'Linux':
+    multiprocessing.freeze_support()
+    multiprocessing.set_start_method('spawn')
+  initializeLogging()
 #
+  CallGAMCommand(['gam', 'version'])
   # Issue command, output goes to stdout/stderr
-  rc = gam.CallGAMCommand(['gam', 'version'])
-  rc = gam.CallGAMCommand(['gam', 'info', 'domain'])
+  rc = CallGAMCommand(['gam', 'info', 'domain'])
   # Issue command, redirect stdout/stderr
-  rc = gam.CallGAMCommand(['gam', 'redirect', 'stdout', 'domain.txt', 'redirect', 'stderr', 'stdout', 'info', 'domain'])
+  rc = CallGAMCommand(['gam', 'redirect', 'stdout', 'domain.txt', 'redirect', 'stderr', 'stdout', 'info', 'domain'])
 ```
