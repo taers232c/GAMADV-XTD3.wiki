@@ -52,13 +52,13 @@ gam <UserTypeEntity> delete labels regex:<RegularExpression>
 
 Display Gmail messages based on label names
 ```
-gam <UserTypeEntity> print|shoe messages|threads
+gam <UserTypeEntity> print|show messages|threads
         [labelmatchpattern <RegularExpression>
 ```
 
 Display Gmail messages based on sender email address
 ```
-gam <UserTypeEntity> print|shoe messages|threads
+gam <UserTypeEntity> print|show messages|threads
         [sendermatchpattern <RegularExpression>]
 <LabelName>|regex:<RegularExpression>
 ```
