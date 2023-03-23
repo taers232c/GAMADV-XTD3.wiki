@@ -579,7 +579,7 @@ Select fields to display:
 The `shownames` argument controls whether account and org unit names are displayed; additional API calls are required to get the names.
 
 ## Display Vault Holds Affecting a User
-Display vault holds that directly reference a user's account or an Organization Unit of which the user is a member.
+Display vault holds that directly reference a user's account or an Organizational Unit of which the user is a member.
 ```
 gam <UserTypeEntity> print vaultholds|holds [todrive <ToDriveAttributes>*]
 gam <UserTypeEntity> show vaultholds|holds
