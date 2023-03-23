@@ -20,6 +20,8 @@
   - [Delete Vault Holds](#delete-vault-holds)
   - [Display Vault Holds](#display-vault-holds)
   - [Display Vault Holds Affecting a User](#display-vault-holds-affecting-a-user)
+- [Vault Saved Queries](#vault-saved-queries)
+  - [Display Vault Saved Queries](#display-vault-saved-queries)
 - [Takeout](#takeout)
   - [Copy a Takeout Bucket](#copy-a-takeoutbucket)
   - [Download a Takeout Bucket](#download-a-takeout-bucket)
@@ -95,6 +97,17 @@
         query|
         updatetime
 <VaultHoldFieldNameList> ::= "<VaultHoldFieldName>(,<VaultHoldFieldName>)*"
+
+<VaultQueryFieldName> ::=
+        createtime |
+        displayname |
+        matterid |
+        name |
+        query |
+        queryid |
+        savedqueryid
+<VaultQueryFieldNameList> ::= "<VaultQueryFieldName>(,<VaultQueryFieldName>)*"
+
 ```
 You specify matters, exports and holds by ID (`<UniqueID>`) or name (`<String>`). The API requires an ID, so if you specify a name,
 GAM has to make additional API calls to convert the name to an ID.
@@ -584,6 +597,29 @@ Display vault holds that directly reference a user's account or an Organizationa
 gam <UserTypeEntity> print vaultholds|holds [todrive <ToDriveAttributes>*]
 gam <UserTypeEntity> show vaultholds|holds
 ```
+
+## Vault Saved Queries
+## Display Vault Saved Queries
+```
+gam info vaultquery <QueryItem> matter <MatterItem>
+        [fields <VaultQueryFieldNameList>] [shownames]
+gam info vaultquery <MatterItem> <QueryItem>
+        [fields <VaultQueryFieldNameList>] [shownames]
+gam print vaultqueries [todrive <ToDriveAttribute>*] [matters <MatterItemList>]
+        [fields <VaultQueryFieldNameList>] [shownames]
+gam show vaultqueries [matters <MatterItemList>]
+        [fields <VaultQueryFieldNameList>] [shownames]
+```
+Vault saved queries can only be displayed in `OPEN` matters.
+
+For `show` and `print`, saved queries for all matters are displayed by default; use `matter|matters <MatterItemList>` to display saved queries for a specific set of matters.
+
+Select fields to display:
+* By default all fields are displayed
+* `fields <VaultFieldNameList>` - Display selected fields; `matterId`, `matterName`, `savedQueryId` and `displayName` are always displayed
+
+The `shownames` argument controls whether org unit and shared drive names are displayed in queries; additional API calls are required to get the names.
+
 # Takeout
 Many thanks to Jay for these commands and documentation.
 

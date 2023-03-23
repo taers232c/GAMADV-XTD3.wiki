@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.52.04
+
+Fixed bug in `gam info vaultquery` and `gam print|show vaultqueries` that caused a trap
+when the `query` field was omitted from the `fields <VaultQueryFieldNameList>`.
+
 ### 6.52.03
 
 Added commands to display Vault Matter saved queries.
