@@ -24,6 +24,8 @@ gam show vaultqueries [matters <MatterItemList>]
         [fields <VaultQueryFieldNameList>] [shownames]
 ```
 
+Updated `gam info resoldcustomer <CustomerID>` to display the customer primary email.
+
 Following Jay's lead, the following scopes will be off by default as changes to Google Cloud session control
 may require frequent use of `gam aouth create`.
 
