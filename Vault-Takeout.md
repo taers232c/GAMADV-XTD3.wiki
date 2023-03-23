@@ -19,6 +19,7 @@
   - [Update Vault Holds](#update-vault-holds)
   - [Delete Vault Holds](#delete-vault-holds)
   - [Display Vault Holds](#display-vault-holds)
+  - [Display Vault Holds Affecting a User](#display-vault-holds-affecting-a-user)
 - [Takeout](#takeout)
   - [Copy a Takeout Bucket](#copy-a-takeoutbucket)
   - [Download a Takeout Bucket](#download-a-takeout-bucket)
@@ -576,6 +577,13 @@ Select fields to display:
 * `fields <VaultHoldFieldNameList>` - Display selected fields; `holdId` and `name` are always displayed
 
 The `shownames` argument controls whether account and org unit names are displayed; additional API calls are required to get the names.
+
+## Display Vault Holds Affecting a User
+Display vault holds that directly reference a user's account or an Organization Unit of which the user is a member.
+```
+gam <UserTypeEntity> print vaultholds|holds [todrive <ToDriveAttributes>*]
+gam <UserTypeEntity> show vaultholds|holds
+```
 # Takeout
 Many thanks to Jay for these commands and documentation.
 
