@@ -146,11 +146,27 @@ Vault Matters can be in one of three states: `OPEN`, `CLOSED` and `DELETED`. The
 ```
 gam info vaultmatter|matter <MatterItem>
         [basic|full|(fields <VaultMatterFieldNameList>)]
-gam print vaultmatters|matters [todrive <ToDriveAttributes>*] [matterstate <MatterStateList>]
-        [basic|full|(fields <VaultMatterFieldNameList>)]
+        [formatjson]
 gam show vaultmatters|matters [matterstate <MatterStateList>]
         [basic|full|(fields <VaultMatterFieldNameList>)]
+        [formatjson]
 ```
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+```
+gam print vaultmatters|matters [todrive <ToDriveAttributes>*] [matterstate <MatterStateList>]
+        [basic|full|(fields <VaultMatterFieldNameList>)]
+        [formatjson [quotechar <Character>]]
+```
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
+* `formatjson` - Display the fields in JSON format.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
+
 For `show` and `print`, all matters are displayed by default; use `matterstate <MatterStateList>` to display matters filtered by state.
 
 Select fields to display:
@@ -453,16 +469,33 @@ gam copy export "HR Matter 144" "djones@acme.com export" targetbucket my_us_buck
 ```
 gam info vaultexport|export <ExportItem> matter <MatterItem>
         [fields <VaultExportFieldNameList>] [shownames]
+        [formatjson]
 gam info vaultexport|export <MatterItem> <ExportItem>
         [fields <VaultExportFieldNameList>] [shownames]
-gam print vaultexports|exports [todrive <ToDriveAttributes>*]
-        [matters <MatterItemList>] [exportstatus <ExportStatusList>]
-        [fields <VaultExportFieldNameList>] [shownames]
-        [oneitemperrow]
+        [formatjson]
 gam show vaultexports|exports
         [matters <MatterItemList>] [exportstatus <ExportStatusList>]
         [fields <VaultExportFieldNameList>] [shownames]
+        [formatjson]
 ```
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+```
+gam print vaultexports|exports [todrive <ToDriveAttributes>*]
+        [matters <MatterItemList>] [exportstatus <ExportStatusList>]
+        [fields <VaultExportFieldNameList>] [shownames]
+        [formatjson [quotechar <Character>]]
+        [oneitemperrow]
+```
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
+* `formatjson` - Display the fields in JSON format.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
+
 For `show` and `print`, exports for all matters are displayed by default; use `matter|matters <MatterItemList>` to display exports for a specific set of matters.
 
 For `show` and `print`, all exports are displayed by default; use `exportstatus <ExportStatusList>` to display exports filtered by status.
@@ -574,13 +607,30 @@ The types of email addresses in `<EmailItemList>` is determined by the value of 
 ```
 gam info vaulthold|hold <HoldItem> matter <MatterItem>
         [fields <VaultHoldFieldNameList>] [shownames]
+        [formatjson]
 gam info vaulthold|hold <MatterItem> <HoldItem>
         [fields <VaultHoldFieldNameList>] [shownames]
-gam print vaultholds|holds [todrive <ToDriveAttributes>*] [matters <MatterItemList>]
-        [fields <VaultHoldFieldNameList>] [shownames]
+        [formatjson]
 gam show vaultholds|holds [matters <MatterItemList>]
         [fields <VaultHoldFieldNameList>] [shownames]
+        [formatjson]
 ```
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+```
+gam print vaultholds|holds [todrive <ToDriveAttributes>*] [matters <MatterItemList>]
+        [fields <VaultHoldFieldNameList>] [shownames]
+        [formatjson [quotechar <Character>]]
+```
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
+* `formatjson` - Display the fields in JSON format.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
+
 Vault holds can only be displayed in `OPEN` matters.
 
 For `show` and `print`, holds for all matters are displayed by default; use `matter|matters <MatterItemList>` to display holds for a specific set of matters.
@@ -603,13 +653,31 @@ gam <UserTypeEntity> show vaultholds|holds
 ```
 gam info vaultquery <QueryItem> matter <MatterItem>
         [fields <VaultQueryFieldNameList>] [shownames]
+        [formatjson]
 gam info vaultquery <MatterItem> <QueryItem>
         [fields <VaultQueryFieldNameList>] [shownames]
-gam print vaultqueries [todrive <ToDriveAttribute>*] [matters <MatterItemList>]
-        [fields <VaultQueryFieldNameList>] [shownames]
+        [formatjson]
 gam show vaultqueries [matters <MatterItemList>]
         [fields <VaultQueryFieldNameList>] [shownames]
+        [formatjson]
 ```
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+```
+gam print vaultqueries [todrive <ToDriveAttribute>*] [matters <MatterItemList>]
+        [fields <VaultQueryFieldNameList>] [shownames]
+        [formatjson [quotechar <Character>]]
+
+```
+By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
+* `formatjson` - Display the fields in JSON format.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
+
 Vault saved queries can only be displayed in `OPEN` matters.
 
 For `show` and `print`, saved queries for all matters are displayed by default; use `matter|matters <MatterItemList>` to display saved queries for a specific set of matters.

@@ -10,6 +10,16 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.52.05
+
+Added option `formatjson` to all commands that display Vault Matters, Exports, Holds adn Saved Queries.
+
+Updated `gam <UserTypeEntity> move drivefile` to handle the following error that occurs when an attempt is
+made to move a third-party shortcut to a Shared Drive.
+```
+ERROR: 403: teamDrivesShortcutFileNotSupported - The application associated with this third-party shortcut file does not support shared drives.
+```
+
 ### 6.52.04
 
 Fixed bug in `gam info vaultquery` and `gam print|show vaultqueries` that caused a trap
