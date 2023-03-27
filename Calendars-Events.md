@@ -107,6 +107,11 @@ Client access works when accessing Resource calendars.
         organizer.id|
         organizer.self
 
+<EventWorkingLocationPropertiesSubfieldName> ::=
+        workinglocationproperties.homeoffice|
+        workinglocationproperties.customlocation|
+        workinglocationproperties.officelocation
+
 <EventFieldName> ::=
         anyonecanaddself|
         attachments|
@@ -121,7 +126,7 @@ Client access works when accessing Resource calendars.
         creator|
         <EventCreatorSubfieldName>|
         description|
-        end|
+        end|endtime|
         endtimeunspecified|
         extendedproperties|
         eventtype|
@@ -137,19 +142,20 @@ Client access works when accessing Resource calendars.
         locked|
         organizer|
         <EventOrganizerSubfieldName>|
-        originalstarttime|
+        originalstart|originalstarttime|
         privatecopy|
         recurrence|
         recurringeventid|
         reminders|
         sequence|
         source|
-        start|
+        start|starttime|
         status|
         summary|
         transparency|
         updated|
-        visibility
+        visibility|
+        workinglocationproperties|
 <EventFieldNameList> ::= "<EventFieldName>(,<EventFieldName>)*"
 
 <AttendeeAttendance> ::= optional|required

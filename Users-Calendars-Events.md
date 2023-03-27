@@ -168,6 +168,11 @@
         organizer.id|
         organizer.self
 
+<EventWorkingLocationPropertiesSubfieldName> ::=
+        workinglocationproperties.homeoffice|
+        workinglocationproperties.customlocation|
+        workinglocationproperties.officelocation
+
 <EventFieldName> ::=
         anyonecanaddself|
         attachments|
@@ -182,7 +187,7 @@
         creator|
         <EventCreatorSubfieldName>|
         description|
-        end|
+        end|endtime|
         endtimeunspecified|
         extendedproperties|
         eventtype|
@@ -198,19 +203,21 @@
         locked|
         organizer|
         <EventOrganizerSubfieldName>|
-        originalstarttime|
+        originalstart|originalstarttime|
         privatecopy|
         recurrence|
         recurringeventid|
         reminders|
         sequence|
         source|
-        start|
+        start|starttime|
         status|
         summary|
         transparency|
         updated|
-        visibility
+        visibility|
+        workinglocationproperties|
+        <EventWorkingLocationPropertiesSubfieldName>
 <EventFieldNameList> ::= "<EventFieldName>(,<EventFieldName>)*"
 
 <AttendeeAttendance> ::= optional|required
