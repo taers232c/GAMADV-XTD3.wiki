@@ -10,6 +10,15 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.52.07
+
+Fixed bug in `gam <UserTypeEntity> copy drivefile` that caused the following error:
+```
+ERROR: 403: parentNotAFolder - The specified parent is not a folder.
+```
+
+Current time is now printed in `gam version`.
+
 ### 6.52.06
 
 Updated `gam <UserTypeEntity> create|update drivefile` to handle the following error that occurs when an attempt is
