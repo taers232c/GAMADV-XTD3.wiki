@@ -547,7 +547,7 @@ showmimetype [not] <MimeTypeList>
 
 ## File selection by file size
 This option allows you to limit the selection to files with binary content of size >= `<Integer>`.
-This option would typically be used with `shomimetype` to select files with binary content. This
+This option would typically be used with `showmimetype` to select files with binary content. This
 selection is performed by GAM, not the API.
 ```
 minimumfilesize <Integer>
