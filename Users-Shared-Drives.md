@@ -147,7 +147,6 @@ allowcontentmanagerstosharefolders false
 sharingfoldersrequiresorganizerpermission true
 ```
 
-```
 ## Display Shared Drive themes
 ```
 gam <UserTypeEntity> show teamdrivethemes
