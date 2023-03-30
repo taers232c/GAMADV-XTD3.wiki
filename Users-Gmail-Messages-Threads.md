@@ -415,7 +415,7 @@ gam <UserTypeEntity> show messages|threads
         [countsonly|positivecountsonly] [useronly]
         [headers all|<SMTPHeaderList>] [dateheaderformat iso|rfc2822|<String>] [dateheaderconverttimezone [<Boolean>]]
         [showlabels] [showbody] [showdate] [showsize] [showsnippet]
-        [showattachments [attachmentnamepattern <RegularExpression>]]
+        [showattachments [attachmentnamepattern <RegularExpression>] [noshowtextplain]]
         [saveattachments [attachmentnamepattern <RegularExpression>]]
             [targetfolder <FilePath>] [overwrite [<Boolean>]]
 gam <UserTypeEntity> print messages|threads [todrive <ToDriveAttribute>*]
@@ -502,14 +502,15 @@ These options are valid with `print`.
 * `delimiter <Character>` - Separate the list of labels with `<Character>`; the default value is `csv_output_field_delimiter` from `gam.cfg`.
 
 By default, message attachment information is not displayed.
-* `showattachments` - Display attachment filename and MIME type
+* `showattachments` - Display attachment filename, MIME type and size
 * `attachmentnamepattern <RegularExpression>` - Limit the attachments shown to those whose names match `<RegularExpression>`
 
 ## Show only options
 These options are valid with `show'.
 
 By default, message attachment information is not displayed.
-* `showattachments` - Display message attachment content for MIME type text/plain, display filename and MIME type for other MIME types
+* `showattachments` - Display message attachment content for MIME type text/plain, display filename, MIME type and size for other MIME types
+  * `noshowtextplain` - Do not display message attachment content for MIME type text/plain, just display its filename, MIME type and size
 * `attachmentnamepattern <RegularExpression>` - Limit the attachments shown to those whose names match `<RegularExpression>`
 
 ## Download attachments

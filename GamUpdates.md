@@ -10,6 +10,13 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.53.00
+
+Updated build steps to avoid trap with `gam create project` on M1 Macs.
+
+Added option `noshowtextplain` to `gam <UserTypeEntity> show messages|threads` that suppresses
+the default display of `text/plain` attachment content when `showattachments` is specified.
+
 ### 6.52.08
 
 Added `maximumfilesize <Integer>` to the following commands to allow selection of files with content of size <= `<Integer>`.
