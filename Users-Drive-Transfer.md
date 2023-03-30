@@ -2,7 +2,6 @@
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
 - [Definitions](#definitions)
-- [Introduction](#introduction)
 - [Google Data Transfers](Google-Data-Transfers)
 - [GAM Data Transfers](#gam-data-transfers)
 
