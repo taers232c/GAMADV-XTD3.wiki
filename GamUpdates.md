@@ -10,6 +10,10 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.53.01
+
+Following Jay's lead, added instructions to `gam create project` to have GAM be a trusted app.
+
 ### 6.53.00
 
 Updated build steps to avoid trap with `gam create project` on M1 Macs.
