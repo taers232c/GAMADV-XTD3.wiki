@@ -638,6 +638,8 @@ Print or show the share type counts of a user's files. These fields are displaye
 * internalGroup - Number of ACLs of type group, internal domains
 * externalUser - Number of ACLs of type user, external domains
 * internalUser - Number of ACLs of type user, internal domains
+* deletedGroup - Number of ACLs to a deleted group
+* deletedUser - Number of ACLs to a deleted user
 ```
 gam <UserTypeEntity> print filesharecounts [todrive <ToDriveAttribute>*]
         [excludetrashed]
@@ -686,6 +688,8 @@ User: testuser0@domain.com, Drive File/Folder: 251 (1/2)
   internalGroup: 5
   externalUser: 17
   internalUser: 167
+  deletedGroup: 0
+  deletedUser: 0
 Getting all Drive Files/Folders that match query ('me' in owners) for testuser1@domain.com (2/2)
 Got 100 Drive Files/Folders that matched query ('me' in owners) for testuser1@domain.com...
 Got 186 Drive Files/Folders that matched query ('me' in owners) for testuser1@domain.com...
@@ -704,6 +708,8 @@ User: testuser1@domain.com, Drive File/Folder: 186 (2/2)
   internalGroup: 14
   externalUser: 20
   internalUser: 44
+  deletedGroup: 0
+  deletedUser: 0
 
 $ gam users testuser0,testuser1 print filesharecounts summary plus
 Getting all Drive Files/Folders that match query ('me' in owners) for testuser0@domain.com (1/2)
@@ -713,10 +719,10 @@ Got 251 Drive Files/Folders that matched query ('me' in owners) for testuser0@do
 Getting all Drive Files/Folders that match query ('me' in owners) for testuser1@domain.com (2/2)
 Got 100 Drive Files/Folders that matched query ('me' in owners) for testuser1@domain.com...
 Got 186 Drive Files/Folders that matched query ('me' in owners) for testuser1@domain.com...
-Owner,Total,Shared,Shared External,Shared Internal,anyone,anyoneWithLink,externalDomain,externalDomainWithLink,internalDomain,internalDomainWithLink,externalGroup,internalGroup,externalUser,internalUser
-testuser0@domain.com,251,124,27,114,2,7,1,2,1,8,1,5,17,167
-testuser1@domain.com,186,85,27,72,2,5,0,1,4,37,0,14,20,44
-Summary,437,209,54,186,4,12,1,3,5,45,1,19,37,211
+Owner,Total,Shared,Shared External,Shared Internal,anyone,anyoneWithLink,externalDomain,externalDomainWithLink,internalDomain,internalDomainWithLink,externalGroup,internalGroup,externalUser,internalUser,deletedGroup,deletedUser
+testuser0@domain.com,251,124,27,114,2,7,1,2,1,8,1,5,17,167,0,0
+testuser1@domain.com,186,85,27,72,2,5,0,1,4,37,0,14,20,44,0,0
+Summary,437,209,54,186,4,12,1,3,5,45,1,19,37,211,0,0
 ```
 
 ## Display file tree
