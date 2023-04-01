@@ -19,6 +19,7 @@
   - [File selection by permission matching](#file-selection-by-permission-matching)
   - [File selection to exclude items in the trash](#file-selection-to-exclude-items-in-the-trash)
 - [Display file counts](#display-file-counts)
+- [Display file share counts](#display-file-share-counts)
 - [Display file tree](#display-file-tree)
   - [File selection starting point for Display file tree](#file-selection-starting-point-for-display-file-tree)
 - [Display file list](#display-file-list)
@@ -618,6 +619,104 @@ Get file count summaries by OU; top level selector is ou, sub level selectors ar
 ```
 gam redirect csv ./TopLevelOUs.csv print ous showparent toplevelonly parentselector ou childselector ou_and_children fields orgunitpath
 gam redirect csv ./FileCounts.csv multiprocess csv ./TopLevelOUs.csv gam "~orgUnitSelector" "~orgUnitPath" print filecounts excludetrashed summary only summaryuser "~orgUnitPath"
+```
+
+## Display file share counts
+Print or show the share type counts of a user's files. These fields are displayed:
+* Owner - The file owner
+* Total - Total number of files
+* Shared - Number of files shared
+* Shared External - Number of files shared externally
+* Shared Internal - Number of files shared internally
+* anyone - Number of ACLs of type anyone, allowFileDiscovery = True
+* anyoneWithLink - Number of ACLs of type anyone, allowFileDiscovery = False
+* externalDomain - Number of ACLs of type domain, external domains, allowFileDiscovery = True
+* externalDomainWithLink - Number of ACLs of type domain, external domains,  allowFileDiscovery = False
+* internalDomain - Number of ACLs of type domain, internal domains, allowFileDiscovery = True
+* internalDomainWithLink - Number of ACLs of type domain, internal domains, allowFileDiscovery = False
+* externalGroup - Number of ACLs of type group, external domains
+* internalGroup - Number of ACLs of type group, internal domains
+* externalUser - Number of ACLs of type user, external domains
+* internalUser - Number of ACLs of type user, internal domains
+```
+gam <UserTypeEntity> print filesharecounts [todrive <ToDriveAttribute>*]
+        [excludetrashed]
+        [internaldomains <DomainNameList>]
+        [summary none|only|plus] [summaryuser <String>]
+gam <UserTypeEntity> show filesharecounts
+        [excludetrashed]
+        [internaldomains <DomainNameList>]
+        [summary none|only|plus] [summaryuser <String>]
+```
+
+By default, print|show filesharecounts displays share type counts of all files owned by the specified `<UserTypeEntity>`.
+
+Use the `excludetrashed` option to suppress counting files in the trash.
+
+By default, `internaldomains <DomainNameList>` defaults to your primary domain; if you have other domains that
+you consider internal, list all of them in `<DomainNameList>`.
+
+By default, share type counts for individual users are displayed; the `summary` option offers alternatives
+that can display a summarization of share type counts across all users specified in the command.
+* `none` - No summary is displayed; this is the default
+* `only` - Only the summary is displayed, no individual user share type counts are displayed
+* `plus` - The summary is displayed in addition to the individual user share type counts
+
+The `summaryuser <String>` option  replaces the default summary user `Summary` with `<String>`.
+
+### Example
+```
+$ gam users testuser0,testuser1 show filesharecounts 
+Getting all Drive Files/Folders that match query ('me' in owners) for testuser0@domain.com (1/2)
+Got 100 Drive Files/Folders that matched query ('me' in owners) for testuser0@domain.com...
+Got 200 Drive Files/Folders that matched query ('me' in owners) for testuser0@domain.com...
+Got 251 Drive Files/Folders that matched query ('me' in owners) for testuser0@domain.com...
+User: testuser0@domain.com, Drive File/Folder: 251 (1/2)
+  Total: 251
+  Shared: 124
+  Shared External: 27
+  Shared Internal: 114
+  anyone: 2
+  anyoneWithLink: 7
+  externalDomain: 1
+  externalDomainWithLink: 2
+  internalDomain: 1
+  internalDomainWithLink: 8
+  externalGroup: 1
+  internalGroup: 5
+  externalUser: 17
+  internalUser: 167
+Getting all Drive Files/Folders that match query ('me' in owners) for testuser1@domain.com (2/2)
+Got 100 Drive Files/Folders that matched query ('me' in owners) for testuser1@domain.com...
+Got 186 Drive Files/Folders that matched query ('me' in owners) for testuser1@domain.com...
+User: testuser1@domain.com, Drive File/Folder: 186 (2/2)
+  Total: 186
+  Shared: 85
+  Shared External: 27
+  Shared Internal: 72
+  anyone: 2
+  anyoneWithLink: 5
+  externalDomain: 0
+  externalDomainWithLink: 1
+  internalDomain: 4
+  internalDomainWithLink: 37
+  externalGroup: 0
+  internalGroup: 14
+  externalUser: 20
+  internalUser: 44
+
+$ gam users testuser0,testuser1 print filesharecounts summary plus
+Getting all Drive Files/Folders that match query ('me' in owners) for testuser0@domain.com (1/2)
+Got 100 Drive Files/Folders that matched query ('me' in owners) for testuser0@domain.com...
+Got 200 Drive Files/Folders that matched query ('me' in owners) for testuser0@domain.com...
+Got 251 Drive Files/Folders that matched query ('me' in owners) for testuser0@domain.com...
+Getting all Drive Files/Folders that match query ('me' in owners) for testuser1@domain.com (2/2)
+Got 100 Drive Files/Folders that matched query ('me' in owners) for testuser1@domain.com...
+Got 186 Drive Files/Folders that matched query ('me' in owners) for testuser1@domain.com...
+Owner,Total,Shared,Shared External,Shared Internal,anyone,anyoneWithLink,externalDomain,externalDomainWithLink,internalDomain,internalDomainWithLink,externalGroup,internalGroup,externalUser,internalUser
+testuser0@domain.com,251,124,27,114,2,7,1,2,1,8,1,5,17,167
+testuser1@domain.com,186,85,27,72,2,5,0,1,4,37,0,14,20,44
+Summary,437,209,54,186,4,12,1,3,5,45,1,19,37,211
 ```
 
 ## Display file tree
