@@ -70,7 +70,7 @@ Verify that all scopes are available:
 * Click "SAVE"
 
 Verify that internal apps are trusted.
-* Access the admin console and go to Security -> API Controls
+* Access the admin console and go to Security -> Access and data control -> API Controls
 * Check "Trust internal, domain-owned apps"
 * Click "SAVE"
 
