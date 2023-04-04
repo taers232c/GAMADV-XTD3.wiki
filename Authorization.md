@@ -560,12 +560,6 @@ For GAM versions before `5.00.00`:
 In all of the service account commands, the Google Workspace admin/GCP project manager `<EmailAddress>` can be omitted; you will be prompted for a value.
 You must enter a full address, i.e., user@domain.com; you will be required to enter the password.
 
-For `print|show svcaccts`, you can eliminate the password requirement by enabling the following scope in `gam update serviceaccount`;
-GAM will then use Service Account access to display Service Accounts.
-```
-[*]  9)  Cloud Resource Manager API v3
-```
-
 ## Add Service Accounts to projects
 You can add additional service accounts to a project and assign it specific access APIs. This command
 creates a new `oauth2service.json` file; it will not overwrite an existing file so you must rename the existing

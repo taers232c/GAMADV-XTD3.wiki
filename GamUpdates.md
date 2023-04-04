@@ -10,6 +10,10 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.53.03
+
+`gam gam print|show svcaccts` now requires password authentication.
+
 ### 6.53.02
 
 Added commands to display the share type counts of a user's files.
