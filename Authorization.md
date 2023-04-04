@@ -175,7 +175,7 @@ You must enter a full address, i.e., user@domain.com; you will be required to en
 For `print|show projects`, you can eliminate the password requirement by enabling the following scope in `gam update serviceaccount`;
 GAM will then use Service Account access to display projects.
 ```
-[*]  8)  Cloud Resource Manager API v3
+[*]  9)  Cloud Resource Manager API v3
 ```
 
 ## Create a new GCP project folder
@@ -563,7 +563,7 @@ You must enter a full address, i.e., user@domain.com; you will be required to en
 For `print|show svcaccts`, you can eliminate the password requirement by enabling the following scope in `gam update serviceaccount`;
 GAM will then use Service Account access to display Service Accounts.
 ```
-[*]  8)  Cloud Resource Manager API v1
+[*]  9)  Cloud Resource Manager API v3
 ```
 
 ## Add Service Accounts to projects
