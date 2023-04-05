@@ -10,6 +10,15 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.53.04
+
+Following Jay's lead, updated `gam delete inboundssoassignment <SSOAssignmentSelector>` to allow
+more flexibility in selecting assignments to delete.
+
+Fixed bug in `gam <UserTypeEntity> print|show filesharecounts` that would cause a trap.
+
+Upgraded to Python 3.11.3 where possible.
+
 ### 6.53.03
 
 `gam gam print|show svcaccts` now requires password authentication.
