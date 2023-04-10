@@ -7,6 +7,7 @@
 - [Import messages](#import-messages)
 - [Insert messages](#insert-messages)
 - [Archive messages](#archive-messages)
+- [Export messages/threads](#export-messagesthreads)
 - [Forward messages/threads](#forward-messagesthreads)
 - [Manage messages/threads](#manage-messagesthreads)
 - [Delete messages by Message-Id](#delete-messages-by-message-id)
@@ -318,6 +319,33 @@ gam <UserTypeEntity> archive messages <GroupItem>
 ```
 
 Messages are archived to the group specified by `<GroupItem>`.
+
+See below for message selection.
+
+## Export messages/threads
+Export messages in EML format.
+```
+gam <UserTypeEntity> export message|messages
+        (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+ [quick|notquick] [doit] [max_to_export <Number>])|(ids <MessageIDEntity>)
+        [targetfolder <FilePath>] [targetname <FileName>] [overwrite [<Boolean>]]
+gam <UserTypeEntity> export thread|threads
+        (((query <QueryGmail>) (matchlabel <LabelName>) [or|and])+ [quick|notquick] [doit] [max_to_export <Number>])|(ids <ThreadIDEntity>)
+        [targetfolder <FilePath>] [targetname <FileName>] [overwrite [<Boolean>]]
+```
+
+By default, when exporting a message, it is downloaded to the directory specified in `gam.cfg/drive_dir`.
+* `targetfolder <FilePath>` - Specify an alternate location for the downloaded file.
+
+By default, when exporting a message, the local name is `Msg-<MessageID>`.
+* `targetname <FileName>` - Specify an alternate name for the downloaded file; `#id#` will be replaced by `<MessageID>`.
+
+The strings `#email#`, `#user#` and `#username#` will be replaced by the the user's full email address or just the name portion
+in `targetfolder <FilePath>` and `targetname <FileName>`.
+
+By default, when exporting a message, an existing local file will not be overwritten; a numeric prefix is added to the filename.
+* `overwrite` - Overwite an existing file
+* `overwrite true` - Overwite an existing file
+* `overwrite false` - Do not overwite an existing file; add a numeric prefix and create a new file
 
 See below for message selection.
 

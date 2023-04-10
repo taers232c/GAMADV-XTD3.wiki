@@ -10,6 +10,12 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.54.01
+
+Added commands to export messages/threads in EML/raw format.
+
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Gmail-Messages-Threads#export-messagesthreads
+
 ### 6.54.00
 
 Following Jay's lead, updated `gam delete inboundssoassignment <SSOAssignmentSelector>` to allow
