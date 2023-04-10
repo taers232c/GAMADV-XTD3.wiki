@@ -14,6 +14,8 @@
   - [Display Chrome policies](#display-chrome-policies)
   - [Copy simple policies set directly in one OU to another OU](#copy-simple-policies-set-directly-in-one-ou-to-another-ou)
   - [Copy simple and complex policies set directly in one OU to another OU](#copy-simple-and-complex-policies-set-directly-in-one-ou-to-another-ou)
+  - [Create Chrome network](#update-chrome-network)
+  - [Delete Chrome network](#delete-chrome-network)
   - [Chrome Policy Schema Table](#chrome-policy-schema-table)
 
 ## API documentation
@@ -312,6 +314,64 @@ Display all policies, select direct on update
 ```
 gam redirect csv ChromePolicies.csv print chromepolicies ou "/Path/To/OU1" formatjson quotechar "'"
 gam config csv_input_row_filter "direct:boolean:true" csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON"
+```
+
+## Create Chrome network
+See: [Chrome Policy Schema Table](#chrome-policy-schema-table) for the allowed network settings.
+* chrome.networks.ethernet.Details: Ethernet network configuration details.
+* chrome.networks.vpn.Details: Vpn network configuration details.
+* chrome.networks.wifi.Details: Wifi network configuration details.
+
+```
+gam create chromenetwork
+        <OrgUnitItem> <String> <JSONData>
+```
+### Create a Chrome network from a JSON data file
+```
+$ more network.json
+{"settings": [
+  {"policy_schema": "chrome.networks.wifi.AllowForChromeUsers",
+   "value": {"allowForChromeUsers": true}},
+  {"policy_schema": "chrome.networks.wifi.AllowForChromeDevices",
+   "value": {"allowForChromeDevices": true}},
+  {"policy_schema": "chrome.networks.wifi.Details",
+   "value": {"details": {"allowIpConfiguration": false,
+                         "allowNameServersConfiguration": false,
+			 "automaticallyConnect": false,
+			 "hiddenSsid": false,
+			 "nameServerSelection": "NAME_SERVERS_ENUM_AUTOMATIC",
+			 "passphrase": "pw1234",
+			 "proxySettings": {"type": "Direct"},
+			 "security": "WPA-PSK",
+			 "ssid": "Test Wifi"}}}
+  ]
+}
+
+$ gam create chromenetwork /Test Test file network.json
+```
+### Create a Chrome network from a local CSV file
+The JSON data is in a single column surrounded by single quotes.
+```
+network.csv
+orgUnitPath,name,JSON
+/Test,Test,'{"settings": [{"policy_schema": "chrome.networks.wifi.AllowForChromeUsers", "value": {"allowForChromeUsers": true}},{"policy_schema": "chrome.networks.wifi.AllowForChromeDevices", "value": {"allowForChromeDevices": true}}, {"policy_schema": "chrome.networks.wifi.Details", "value": {"details": {"allowIpConfiguration": false, "allowNameServersConfiguration": false, "automaticallyConnect": false, "hiddenSsid": false, "nameServerSelection": "NAME_SERVERS_ENUM_AUTOMATIC", "passphrase": "pw1234", "proxySettings": {"type": "Direct"}, "security": "WPA-PSK", "ssid": "Test Wifi"}}}]}'
+
+$ gam csv network.csv quote_char "'" gam create chromenetwork "~orgUnitPath" "~name" "~JSON"
+```
+
+### Create a Chrome network from a Google sheet
+The JSON data is in a single column; there are not surrounding single quotes.
+```
+Google sheet
+orgUnitPath,name,JSON
+/Test,Test,{"settings": [{"policy_schema": "chrome.networks.wifi.AllowForChromeUsers", "value": {"allowForChromeUsers": true}},{"policy_schema": "chrome.networks.wifi.AllowForChromeDevices", "value": {"allowForChromeDevices": true}}, {"policy_schema": "chrome.networks.wifi.Details", "value": {"details": {"allowIpConfiguration": false, "allowNameServersConfiguration": false, "automaticallyConnect": false, "hiddenSsid": false, "nameServerSelection": "NAME_SERVERS_ENUM_AUTOMATIC", "passphrase": "pw1234", "proxySettings": {"type": "Direct"}, "security": "WPA-PSK", "ssid": "Test Wifi"}}}]}
+
+$ gam csv gsheet user@domain.com <FileID> id:<SheetID> gam create chromenetwork "~orgUnitPath" "~name" "~JSON"
+```
+## Delete Chrome network
+```
+gam delete chromenetwork
+         <OrgUnitItem> <NetworkID>
 ```
 
 ## Chrome Policy Schema Table

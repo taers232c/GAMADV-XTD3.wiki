@@ -10,14 +10,25 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
-### 6.53.04
+### 6.54.00
 
 Following Jay's lead, updated `gam delete inboundssoassignment <SSOAssignmentSelector>` to allow
 more flexibility in selecting assignments to delete.
 
 Fixed bug in `gam <UserTypeEntity> print|show filesharecounts` that would cause a trap.
 
+Updated `gam <UserTypeEntity> print filelist ... fullpath showparent` and `gam <UserTypeEntity> print filepath`
+to properly display the file path of My Drive.
+
 Upgraded to Python 3.11.3 where possible.
+
+Added commands to create and delete Chrome networks.
+```
+gam create chromenetwork
+        <OrgUnitItem> <String> <JSONData>
+gam delete chromenetwork
+         <OrgUnitItem> <NetworkID>
+```
 
 ### 6.53.03
 
