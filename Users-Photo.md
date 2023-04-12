@@ -21,7 +21,7 @@
 ```
 gam <UserTypeEntity> update photo
 ```
-* The default file is named `#email#.jpg` in the current working directory.
+* The default file is named `#email#.#ext#` in the current working directory.
     * `#email#` will be replaced by the user's full email address
 
 ## Upload a user's photo specifying file name
@@ -67,10 +67,13 @@ By default, the user's photo will be downloaded into the current working directo
 * `targetfolder <FilePath>` - The photo will be downloaded to `<FilePath>`
 * `nofile` - Suppress writing the photo data to a file
 
-By default, the user's photo will be named `<UserEmailAddress>.jpg`
-* `filename <FileNamePattern>` - The downloaded file name will be `<FileNamePattern>`
-    * `#email#` and `#user#` will be replaced by the user's full email address
-    * `#username#` will be replaced by the local part of the user's email address
+By default, the user's photo will be named `#email#.#ext#`; use the following option to specify a different file name.
+  * `filename <FileNamePattern>` - The downloaded file name will be `<FileNamePattern>`
+
+In either case, the following substitutions will be made:
+  * `#email#` and `#user#` will be replaced by the user's full email address
+  * `#username#` will be replaced by the local part of the user's email address
+  * `#ext#` will be replaced by the appropriate extension based on the data: `jpg`, `png`, `gif`
 
 By default, the Base64 encoded data is dumped to stdout.
 * `noshow` - Suppress dumping the photo data to stdout
@@ -90,10 +93,13 @@ By default, the user's photo will be downloaded into the current working directo
 * `targetfolder <FilePath>` - The photo will be downloaded to `<FilePath>`
 * `nofile` - Suppress writing the photo data to a file
 
-By default, the user's photo will be named `<UserEmailAddress>.jpg`
-* `filename <FileNamePattern>` - The downloaded file name will be `<FileNamePattern>`
-    * `#email#` and `#user#` will be replaced by the user's full email address
-    * `#username#` will be replaced by the local part of the user's email address
+By default, the user's photo will be named `#email#.#ext#`; use the following option to specify a different file name.
+  * `filename <FileNamePattern>` - The downloaded file name will be `<FileNamePattern>`
+
+In either case, the following substitutions will be made:
+  * `#email#` and `#user#` will be replaced by the user's full email address
+  * `#username#` will be replaced by the local part of the user's email address
+  * `#ext#` will be replaced by the appropriate extension based on the data: `jpg`, `png`, `gif`
 
 By default, the Base64 encoded data is dumped to stdout.
 * `noshow` - Suppress dumping the photo data to stdout

@@ -64,7 +64,7 @@
 ```
 ## Manage sendas
 ```
-gam <UserTypeEntity> [create|add] sendas <EmailAddress> <String>
+gam <UserTypeEntity> [create|add] sendas <EmailAddress> [name] <String>
         [<SendAsContent> (replace <Tag> <UserReplacement>)*]
         [html [<Boolean>]] [replyto <EmailAddress>] [default] [treatasalias <Boolean>]
         [smtpmsa.host <SMTPHostName> smtpmsa.port 25|465|587
@@ -75,7 +75,7 @@ gam <UserTypeEntity> update sendas <EmailAddress> [name <String>]
         [html [<Boolean>]] [replyto <EmailAddress>] [default] [treatasalias <Boolean>]
 gam <UserTypeEntity> delete sendas <EmailAddressEntity>
 ```
-With `create|add`, the `<String>` following `<EmailAddress>` is the display name
+With `create|add`, the `<String>` following `<EmailAddress>` and optionally `name`, is the display name
 of the sendas address.
 
 `<SendAsContent>` is the signature, there are four ways to specify it:

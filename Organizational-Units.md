@@ -194,7 +194,7 @@ By default, all users of the org units are displayed:
 This command displays information in CSV format.
 ```
 gam print orgs|ous [todrive <ToDriveAttribute>*]
-        [fromparent <OrgUnitItem>] [showparent] [toplevelonly]
+        [fromparent <OrgUnitItem>] [showparent [Boolean>]] [toplevelonly]
         [parentselector <OrgUnitSelector> childselector <OrgUnitSelector>]
         [allfields|<OrgUnitFieldName>*|(fields <OrgUnitFieldNameList>)]
         [convertcrnl] [batchsuborgs [<Boolean>]]
