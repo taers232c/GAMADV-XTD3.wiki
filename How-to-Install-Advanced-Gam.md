@@ -49,7 +49,15 @@ Alternatively, without starting a new session, load the new variable in this ses
 source <Filename>
 ```
 
-* Make the /Users/admin/GAMConfig directory before proceeding.
+You need to make sure the GAM configuration directory actually exists. Test that like this:
+```
+ls -l $GAMCFGDIR
+```
+
+If this gives you an error, make the directory:
+```
+mkdir -p $GAMCFGDIR
+```
 
 ### Set a working directory
 
