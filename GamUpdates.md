@@ -10,6 +10,14 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.54.04
+
+Updated `gam print|show channelcustomerentitlements` to handle the following error when
+none of `gam.cfg/channel_customer_id` or command line arguments `channelcustomerid` or `name` are set.
+```
+ERROR: Parameter "parent" value "accounts/C03kt1789/customers/" does not match the pattern "^accounts/[^/]+/customers/[^/]+$"
+```
+
 ### 6.54.03
 
 By special request, British spelling of various keywords/arguments is now available.
