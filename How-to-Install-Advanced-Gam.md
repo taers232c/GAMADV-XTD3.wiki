@@ -440,6 +440,9 @@ Client OAuth2 File: /Users/admin/GAMConfig/oauth2.txt, Created
 
 admin@server:/Users/admin/bin/gamadv-xtd3$ 
 ```
+
+If clicking on the link in the instructions does not work (i.e. you get a 404 or 400 error message, instead of something about 'unable to connect') the URL in the link is too long. Most likely, you have selected all scopes. Try again with fewer scopes until it works. (there is no harm in repeatedly trying)
+
 ### Enable GAMADV-XTD3 service account access.
 ```
 admin@server:/Users/admin/bin/gamadv-xtd3$ ./gam user admin@domain.com check serviceaccount
