@@ -37,7 +37,14 @@ to one of these files based on your shell:
 ~/.profile
 ```
 
-Issue the following command replacing `<Filename>` with the name of the file you edited:
+You need to enable this setting in the environment. The easiest way is probably to close your terminal and open a new session. This will load the environment variables, including the one you just added. Test this by issuing this command:
+```
+echo $GAMCFGDIR
+```
+
+This should print the name of the directory you used above.
+
+Alternatively, without starting a new session, load the new variable in this session directly: issue the following command replacing `<Filename>` with the name of the file you edited:
 ```
 source <Filename>
 ```
