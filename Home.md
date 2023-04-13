@@ -66,3 +66,4 @@ You can install multiple versions of GAM and GAMADV-XTD3 in different parallel d
 [GitHub Wiki]: https://github.com/GAM-team/GAM/wiki/
 [GitHub GAMADV-XTD3 Wiki]: https://github.com/taers232c/GAMADV-XTD3/wiki/
 [Google Groups]: https://groups.google.com/group/google-apps-manager
+[GAM Updates]: https://github.com/taers232c/GAMADV-XTD3/wiki/GamUpdates
