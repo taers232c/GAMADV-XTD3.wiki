@@ -55,7 +55,7 @@ and all necessary authentications.
 Use these steps if you already use GAMADV-X or GAMADV-XTD or GAMADV-XTD3. The updates may tell you to update your GAM project
 or authentications because new features have been included.
 
-* Updates: [GAM Updates](GAM-Updates)
+* Updates: [GAM Updates]
 * Download: [Downloads](Downloads)
 
 You can install multiple versions of GAM and GAMADV-XTD3 in different parallel directories.
@@ -67,3 +67,4 @@ You can install multiple versions of GAM and GAMADV-XTD3 in different parallel d
 [GitHub GAMADV-XTD3 Wiki]: https://github.com/taers232c/GAMADV-XTD3/wiki/
 [Google Groups]: https://groups.google.com/group/google-apps-manager
 [GAM Updates]: https://github.com/taers232c/GAMADV-XTD3/wiki/GamUpdates
+
