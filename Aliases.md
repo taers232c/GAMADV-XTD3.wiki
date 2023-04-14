@@ -75,17 +75,29 @@ gam <UserTypeEntity> delete aliases
 ```
 
 ## Display aliases
+Display a specific alise.
 ```
 gam info alias|aliases <EmailAddressEntity>
+```
+
+Display selected aliases.
+```
 gam print aliases [todrive <ToDriveAttribute>*]
         [domain <DomainName>] [(query <QueryUser>)|(queries <QueryUserList>)]
+        [user|users <EmailAddressList>] [group|groups <EmailAddressList>]
+        [select <UserTypeEntity>]
         [aliasmatchpattern <RegularExpression>]
         [shownoneditable] [nogroups] [nousers]
-        [onerowpertarget] [suppressnoaliasrows]
+        [onerowpertarget] [delimiter <Character>]
+        [suppressnoaliasrows]
+        (addcsvdata <FieldName> <String>)*
 ```
 By default, group and user aliases in all domains in the account are selected; these options allow selection of subsets of aliases:
 * `domain <DomainName>` - Limit aliases to those in `<DomainName>`
 * `(query <QueryUser>)|(queries <QueryUserList>)` - Print aliases for selected users
+* `user|users <EmailAddressList>` - Print aliases for users in `<EmailAddressList`
+* `select <UserTypeEntity>` - Print aliases for users in `<UserTypeEntity>`
+* `group|groups <EmailAddressList>` - Print aliases for groups in `<EmailAddressList`
 * `aliasmatchpattern <RegularExpression>` - Print aliases that match a pattern
 * `nogroups` - Print only user aliases
 * `nousers` - Print only group aliases
@@ -96,8 +108,11 @@ has multiple aliases, there will be multiple rows, one per alias.
 Use `shownoneditable` to list non-editable alias email addresses; these are typically outside of the account's primary domain or subdomains.
 This adds the column `NonEditableAlias`.
 
-Specifying `onerowpertarget` changes the three columns to: `Target,TargetType,Aliases`; all aliases for the target are space-separated in the
-`Aliases` column. If `shownoneditable` is specified, there will be a fourth column `NonEditableAliases` with space-separated non-editable aliases.
+Specifying `onerowpertarget` changes the three columns to: `Target,TargetType,Aliases`; all aliases for the target are listed in the
+`Aliases` column. If `shownoneditable` is specified, there will be a fourth column `NonEditableAliases` with a list of non-editable aliases.
+
+By default, the aliases in a list are separated by the `csv_output_field_delimiter' from `gam.cfg`.
+* `delimiter <Character>` - Separate aliases in a list with `<Character>`
 
 Specifying both `onerowpertarget` and `suppressnoaliasrows` causes GAM to not display any targets that have no aliases.
 
