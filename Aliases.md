@@ -10,6 +10,7 @@
 - [Delete all of a user's aliases](#delete-all-of-a-users-aliases)
 - [Display aliases](#display-aliases)
 - [Bulk delete aliases](#bulk-delete-aliases)
+- [Bulk reassign aliases](#bulk-reassign-aliases)
 - [Determine if an address is a user, user alias, group or group alias](#determine-if-an-address-is-a-user-user-alias-group-or-group-alias)
 
 ## API documentation
@@ -45,9 +46,8 @@ To allow Robert to also receive mail as Bob:
 gam create alias bob[@yourdomain.com] user robert[@yourdomain.com]
 ```
 
-### Update an alias to point to a new target
+## Update an alias to point to a new target
 The existing alias is deleted and a new alias is created.
-
 ```
 gam update alias|aliases <EmailAddressEntity> user|group|target <UniqueID>|<EmailAddress>
         [notargetverify]
@@ -57,13 +57,13 @@ gam update alias|aliases <EmailAddressEntity> user|group|target <UniqueID>|<Emai
 By default, GAM makes additional API calls to verify that the target email address exists before updating the alias;
 if you know that the target exists, you can suppress the verification with `notargetverify.
 
-### Delete an alias regardless of the target
+## Delete an alias regardless of the target
 ```
 gam delete alias|aliases [user|group|target] <EmailAddressEntity>
 ```
 `<EmailAddressEntity>` are the aliases.
 
-### Remove aliases from a specified target
+## Remove aliases from a specified target
 ```
 gam remove alias|aliases <EmailAddress> user|group <EmailAddressEntity>
 ```
@@ -121,7 +121,18 @@ You can bulk delete aliases as follows; use `(query <QueryUser>)|(queries <Query
 `aliasmatchpattern <RegularExpression>` as desired.
 ```
 gam redirect csv ./OldDomainAliases.csv print aliases aliasmatchpattern ".*@olddomain.com" onerowpertarget suppressnoaliasrows
-gam csv ./OldDomainAliases.csv gam remove aliases "~Target" "~TargetType" "~Aliases"
+gam redirect stdout ./DeleteAliases.txt multiprocess redirect stderr stdout csv ./OldDomainAliases.csv gam remove aliases "~Target" "~TargetType" "~Aliases"
+```
+
+## Bulk reassign aliases
+You can bulk reassign aliases as follows. Make a CSV file ReassignAliases.csv with two columns: OldTarget,NewTarget.
+From this CSV file, all of the aliases for the users in the OldTarget column will be listed with an additional column showing the NewTarget.
+```
+gam redirect stdout ./GetAliases.txt multiprocess redirect stderr stdout redirect csv ./ReassignAliases.csv gam print aliases user "~OldTarget" addcsvdata NewTarget "~NewTarget"
+```
+If an OldTarget's aliases are to be reassigned to more than the one NewTarget, edit ReassignAliases.csv and make changes as required.
+```
+gam redirect stdout ./ReassignAliases.txt multiprocess redirect stderr stdout csv ReassignAliases.csv gam update alias "~Alias" user "~NewTarget"
 ```
 
 ## Determine if an address is a user, user alias, group or group alias
