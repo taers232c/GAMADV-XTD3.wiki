@@ -10,6 +10,13 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.57.00
+
+Following Jay's lead, updated `gam create admin` to allow assignment of a delegated admin role to a group.
+Updated `gam print admins` to display whether a role is assigned to a user or a group.
+
+Updated version number to align with Standard GAM.
+
 ### 6.54.06
 
 Added options `users <EmailAddressList>` and `groups <EmailAddressList>` to `gam print aliases` that is more

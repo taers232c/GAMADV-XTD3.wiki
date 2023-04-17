@@ -21,6 +21,7 @@
 ```
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
+<GroupItem> ::= <EmailAddress>|<UniqueID>|<String>
 <OrgUnitID> ::= id:<String>
 <OrgUnitPath> ::= /|(/<String)+
 <OrgUnitItem> ::= <OrgUnitID>|<OrgUnitPath>
@@ -856,7 +857,7 @@ gam show adminroles|roles [todrive <ToDriveAttribute>*] [privileges]
 
 ## Create an administrator
 ```
-gam create admin <UserItem> <RoleItem> customer|(org_unit <OrgUnitItem>)
+gam create admin <EmailAddress>|<UniqueID> <RoleItem> customer|(org_unit <OrgUnitItem>)
         [condition securitygroup|nonsecuritygroup]
 ```
 * `customer` - The administrator can manage all organization units
@@ -872,8 +873,10 @@ gam delete admin <RoleAssignmentId>
 ```
 ## Display administrators
 ```
-gam print admins [todrive <ToDriveAttribute>*] [user <UserItem>] [role <RoleItem>] [condition] [privileges]
-gam show admins [user <UserItem>] [role <RoleItem>] [condition] [privileges]
+gam print admins [todrive <ToDriveAttribute>*]
+        [user|group <EmailAddress>|<UniqueID>] [role <RoleItem>] [condition] [privileges]
+gam show admins
+        [user|group <EmailAddress>|<UniqueID>] [role <RoleItem>] [condition] [privileges]
 ```
 By default, all administrators and roles are displayed; choose from the following
 options to limit the display:
