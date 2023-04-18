@@ -106,10 +106,10 @@ Based on your domain policies, you may have to mark GAM as a trusted app.
 * Click Select at right end of line referencing GAM
 * Check box to the left of the line with GAM client ID
 * Click Select
-* Keep the default scope or select a preferred scope that includes your GAM admin
-* Click Continue
-* Click Trusted: Can access all Google services
-* Click Continue
+* Keep the default scope domain.com (all users) or select an org unit that includes your GAM admin
+* Click Next/Continue
+* Click Trusted: App can request access to all Google data
+* Click Next/Continue
 * Click Finish
 
 ## Headless computers and Cloud Shells
