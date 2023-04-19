@@ -58,5 +58,5 @@ You are given the option to enable them automatically or manually. Automatic ena
 9. Manage user data
    * Run ```gam user user@domain.com check serviceaccount``` and follow the instructions to perform domain-wide delegation.
 
-10. Perform admin actions (manage users, groups, orgunits, Chrome devices   , etc)
+10. Perform admin actions (manage users, groups, orgunits, Chrome devices, etc)
    * [Configure delegated admin service account (DASA)](https://github.com/taers232c/GAMADV-XTD3/wiki/Using-GAMADV-XTD3-with-a-delegated-admin-service-account); start at step 4.
