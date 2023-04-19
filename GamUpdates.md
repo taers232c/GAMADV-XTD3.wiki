@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.57.02
+
+Following Jay's lead, removed Google bug (237397223) workaround code in
+`gam print devices|deviceusers|crostelemetry` as the bug is now fixed.
+
 ### 6.57.01
 
 Updated `gam <UserTypeEntity> vacation` to handle the following error:
