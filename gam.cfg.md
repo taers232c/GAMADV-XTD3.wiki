@@ -813,7 +813,7 @@ todrive_timezone = ''
 todrive_upload_nodata = true
 todrive_user = ''
 update_cros_ou_with_id = false
-use_projectid_as_name = falseb
+use_projectid_as_name = false
 
 user_max_results = 500
 user_service_account_access_only = false
