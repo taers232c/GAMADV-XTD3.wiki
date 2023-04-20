@@ -10,6 +10,12 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.57.03
+
+Updated `gam <UserTypeEntity> info|print|show contacts|othercontacts` and
+`gam info|print|show peoplecontacts|peopleprofiles` to default to displaying the fields `names,emailaddresses,phonenumbers`
+as documented rather than all fields.
+
 ### 6.57.02
 
 Following Jay's lead, removed Google bug (237397223) workaround code in

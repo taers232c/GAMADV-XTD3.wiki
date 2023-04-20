@@ -351,7 +351,7 @@ gam <UserTypeEntity> info contacts
         [allfields|(fields <PeopleFieldNameList>)] [showgroups] [showmetadata]
         [formatjson]
 ```
-By default, Gam displays the fields `names,emailaddresses`.
+By default, Gam displays the fields `names,emailaddresses,phonenumbers`.
 * `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
 
 By default, Gam displays the information as an indented list of keys and values.
@@ -367,7 +367,7 @@ By default, Gam displays all of a user's people contacts.
 * `query <String>` - Display contacts based on the data in their fields
 A maximum of 10 contacts will be returned. `orderBy` is not used with `query`.
 
-By default, Gam displays the fields `names,emailaddresses`.
+By default, Gam displays the fields `names,emailaddresses,phonenumbers`.
 * `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
 
 By default, Gam displays the information as an indented list of keys and values.
@@ -385,7 +385,7 @@ By default, Gam displays all of a user's people contacts.
 * `query <String>` - Display contacts based on the data in their fields
 A maximum of 10 contacts will be returned. `orderBy` is not used with `query`.
 
-By default, Gam displays the fields `names,emailaddresses`.
+By default, Gam displays the fields `names,emailaddresses,phonenumbers`.
 * `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
@@ -591,7 +591,7 @@ gam <UserTypeEntity> show peopleprofile
         [allfields|(fields <PeopleFieldNameList>]) [showmetadata]
         [formatjson]
 ```
-By default, Gam displays the fields `names,emailaddresses`.
+By default, Gam displays the fields `names,emailaddresses,phonenumbers`.
 * `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
 
 By default, Gam displays the information as an indented list of keys and values.
@@ -603,7 +603,7 @@ gam <UserTypeEntity> print peopleprofile [todrive <ToDriveAttribute>*]
         [allfields|(fields <PeopleFieldNameList>)] [showmetadata]
         [formatjson [quotechar <Character>]]
 ```
-By default, Gam displays the fields `names,emailaddresses`.
+By default, Gam displays the fields `names,emailaddresses,phonenumbers`.
 * `allfields|(fields <PeopleFieldNameList>)` - Select fields to display
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
