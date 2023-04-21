@@ -10,6 +10,14 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.57.04
+
+Updated `gam batch <BatchContent>` and `gam tbatch <BatchContent>` commands to accept lines with the following form:
+```
+set keyword value
+```
+Subsequent lines in `<BatchContent>` will have `%keyword%` replaced with `value`.
+
 ### 6.57.03
 
 Updated `gam <UserTypeEntity> info|print|show contacts|othercontacts` and
