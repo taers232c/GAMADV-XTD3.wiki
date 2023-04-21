@@ -42,8 +42,8 @@ Batch files can contain the following types of lines:
   * GAM prints \<String\> and waits for the user to press any key
   * GAM continues
 * print \<String\> - Print \<String\> on stderr
-* set \<KeywordString>\> \<ValueString\>
-  * Subsequent lines will have %\<KeywordString\>% replaced with \<ValueString`>
+* set \<KeywordString\> \<ValueString\>
+  * Subsequent lines will have %\<KeywordString\>% replaced with \<ValueString\>
 
 Tbatch files can also contain the following line:
 * execute \<Program\> \<ArgumentList\> - Execute an arbitrary command; use the full path to specify \<Program\>
