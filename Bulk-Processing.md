@@ -44,6 +44,8 @@ Batch files can contain the following types of lines:
 * print \<String\> - Print \<String\> on stderr
 * set \<KeywordString\> \<ValueString\>
   * Subsequent lines will have %\<KeywordString\>% replaced with \<ValueString\>
+* clear \<KeywordString\>
+  * Subsequent lines will not be scanned for %\<KeywordString\>%
 
 Tbatch files can also contain the following line:
 * execute \<Program\> \<ArgumentList\> - Execute an arbitrary command; use the full path to specify \<Program\>
