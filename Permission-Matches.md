@@ -33,7 +33,7 @@
             [emailaddress <RegularExpression>] [name|displayname <String>]
             [domain|notdomain <RegularExpression>] [domainlist|notdomainlist <DomainNameList>]
             [expirationstart <Time>] [expirationend <Time>]
-            [deleted <Boolean>]
+            [deleted <Boolean>] [inherited <Boolean>]
         em|endmatch
 <PermissionMatchMode> ::=
         pmm|permissionmatchmode or|and
@@ -80,6 +80,7 @@ In the `print/show drivefileacls` and `create/delete permissions` commands you c
 * `expirationstart <Time>` - For types user and group, will the permission expire on or after <Time>.
 * `expirationend <Time>` - For types user and group, will the permission expire before or on <Time>.
 * `deleted <Boolean>` - For types user and groups, has the user or group been deleted.
+* `inherited <Boolean>` - For Shared Drive files/folders, is the permission inherited
 * `em|endmatch` - End of permission match definition
 
 ## File Selection Examples
@@ -137,6 +138,11 @@ pm type group emailaddress group@domain.com em pm not type user user@domain.com 
 Process all files shared with domain.com either directly or via a user or group.
 ```
 pm domain domain.com em pm emailaddress ".*@domain.com" em
+```
+
+Display all non-inherited permissions on a Shared Drive.
+```
+pm inherited false em
 ```
 ## Permission Selection Examples
 These are the permission match definitions that would be appended to a command like:
