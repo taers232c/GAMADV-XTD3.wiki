@@ -8,7 +8,7 @@
   - [Copy content of shared drive to other shared drive](#example-copy-the-content-of-one-shared-drive-into-another-shared-drive)
 - [Move files and folders](#move-files-and-folders)
   - [Simple moves by changing parents](#simple-moves-by-changing-parents)
-  - [Move Permissions](#move-permissions)
+  - [Move with ownership change](#move-with-ownership-change)
   - [Complex moves](#complex-moves)
 
 ## API documentation
@@ -387,6 +387,14 @@ Now, moving content by just changing the parent is also possible to a completely
 2. The destination user must be a Manager of both the source (external) SD and the destination SD.
 
 3. The destination user must be allowed to move folders to SDs in the destination domain. That's accomplished by assigning a delegated admin role with that right in the destination domain.
+
+## Move with ownership change
+To transfer ownership of a file/folder and place it in a specific folder on the new owner's My Drive, do:
+```
+gam <UserTypeEntity> transfer ownership <DriveFileEntity> <UserItem> 
+        [<DriveFileParentAttribute>] norecursion
+```
+See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Drive-Ownership#transfer-ownership-of-files-that-a-source-user-owns-to-a-target-user
 
 ## Complex moves
 You must use this command when moving between My Drive and Shared Drives. When moving folders, the folder structure on the source drive
