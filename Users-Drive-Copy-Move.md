@@ -5,7 +5,8 @@
 - [Definitions](#definitions)
 - [Copy files and folders](#copy-files-and-folders)
   - [Copy Permissions](#copy-permissions)
-  - [Copy content of shared drive to other shared drive](#example-copy-the-content-of-one-shared-drive-into-another-shared-drive)
+  - [Copy content of My Drive to a Shared Drive](#copy-content-of-my-drive-to-a-shared-drive)
+  - [Copy content of a Shared Drive to another Shared Drive](#copy-content-of-a-shared-drive-to-another-shared-drive)
 - [Move files and folders](#move-files-and-folders)
   - [Simple moves by changing parents](#simple-moves-by-changing-parents)
   - [Move with ownership change](#move-with-ownership-change)
@@ -60,7 +61,6 @@
 ```
 gam <UserTypeEntity> copy drivefile <DriveFileEntity>
         [newfilename <DriveFileName>] (replacefilename <RegularExpression> <String>)*
-        [stripnameprefix <String>]
         [newfilename <DriveFileName>] [stripnameprefix <String>]
         [excludetrashed]
         [(csv [todrive <ToDriveAttribute>*] (addcsvdata <FieldName> <String>)*) |
@@ -321,7 +321,28 @@ and mimetype values to a CSV file.
 
 This is most useful when copying a folder with recursion. 
 
-### Example: Copy the content of one shared drive into another shared drive
+### Copy content of My Drive to a Shared Drive
+
+The user specified in `<UserTypeEntity>` must be an organizer/manager of the Shared Drive.
+
+Read [Copy Permissions](#copy-permissions) and set permission options as desired in the commands below.
+
+Specify the target location on the Shared Drive, either the ID of the Shared Drive itself or a folder on the Shared Drive.
+
+Files/folders in root of My Drive will be merged into `<DriveFolderID>`
+```
+gam user user@domain.com copy drivefile root recursive teamdriveparentid <DriveFolderID> mergewithparent true
+```
+Files/folders in root of My Drive will be in a new folder named `My Drive` created in `<DriveFolderID>`
+```
+gam user user@domain.com copy drivefile root recursive teamdriveparentid <DriveFolderID> mergewithparent false
+```
+Files/folders in root of My Drive will be in a new folder named `<String>` created in `<DriveFolderID>`
+```
+gam user user@domain.com copy drivefile root recursive teamdriveparentid <SharedDriveID> mergewithparent false newfilename <String>
+```
+
+### Copy content of a Shared Drive to another Shared Drive
 Suppose you have a source Shared Drive called 0AC_1AB with multiple files and folders, and want to copy all of its content to the target Shared Drive 0AE_9ZX.
 
 The following command will copy the content, files and folders inside the source drive recursively, and put them in the target drive.
