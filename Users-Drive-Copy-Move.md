@@ -326,6 +326,10 @@ This is most useful when copying a folder with recursion.
 The user specified in `<UserTypeEntity>` must be an organizer/manager of the Shared Drive.
 
 Read [Copy Permissions](#copy-permissions) and set permission options as desired in the commands below.
+To only use the permissions from the Shared Drive, specify:
+  * `copytopfolderpermissions false`
+  * `copysubfolderpermissions false`
+  * `copyfilepermissions false`
 
 Specify the target location on the Shared Drive, either the ID of the Shared Drive itself or a folder on the Shared Drive.
 
