@@ -20,6 +20,9 @@
         reader|viewer
 <DriveFileACLType> ::= anyone|domain|group|user
 
+<EmailAddress> ::= <String>@<DomainName>
+<EmailAddressList> ::= "<EmailAddress>(,<EmailAddress>)*"
+
 <Time> ::=
         <Year>-<Month>-<Day>(<Space>|T)<Hour>:<Minute>:<Second>[.<MilliSeconds>](Z|(+|-(<Hour>:<Minute>))) |
         (+|-)<Number>(m|h|d|w|y) |
@@ -30,7 +33,8 @@
         pm|permissionmatch [not]
             [type <DriveFileACLType>] [role|notrole <DriveFileACLRole>]
             [allowfilediscovery|withlink <Boolean>]
-            [emailaddress <RegularExpression>] [name|displayname <String>]
+            [emailaddress <RegularExpression>] [emailaddressList <EmailAddressList>]
+            [name|displayname <String>]
             [domain|notdomain <RegularExpression>] [domainlist|notdomainlist <DomainNameList>]
             [expirationstart <Time>] [expirationend <Time>]
             [deleted <Boolean>] [inherited <Boolean>]
@@ -72,6 +76,7 @@ In the `print/show drivefileacls` and `create/delete permissions` commands you c
 * `notrole <DriveFileACLRole>` - The role granted by this permission.
 * `allowfilediscovery|withlink <Boolean>` - Whether a link is required or whether the file can be discovered through search.
 * `emailaddress <RegularExpression>` - For types user and group, the required email address.
+* `emailaddresslist <EmailAddressList>` - For types user and group, a list of required email addresses; any one of which must match.
 * `name|displayname <RegularExpression>` - For types domain, user and group, the displayable name.
 * `domain <RegularExpression>` - For type domain, the required domain name. For types user and group, the required domain name in the email address.
 * `notdomain <RegularExpression>` - For type domain, any domain name that doesn't match. For types user and group, any domain name that doesn't match in the email address.
