@@ -203,6 +203,18 @@ File Sheet.json contains:
 gam user testuser@domain.com update sheet <DriveFileItem> json file Sheet.json
 ```
 
+Delete a column from a tab in a spreadsheet.
+```
+Get the sheet IDs.
+gam user testuser@domain.com info sheet <DriveFileItem> fields sheets
+Get the desired sheetId from the output.
+Columns are numbered starting from 0 at the left; specify the starting column and the ending column + 1.
+In this example, column B is being deleted.
+File Sheet.json contains:
+{"requests": [{"deleteRange": {"range": {"sheetId": 1234567890, "startColumnIndex": 1, "endColumnIndex": 2}, "shiftDimension": "COLUMNS"}}]}
+
+gam user testuser@domain.com update sheet <DriveFileItem> json file Sheet.json
+```
 ## Display information about spreadsheets
 ```
 gam <UserTypeEntity> info|show sheet <DriveFileEntity>
