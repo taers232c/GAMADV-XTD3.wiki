@@ -185,6 +185,7 @@ The first `<String>` is a Product and the second `<String>` is a SKU.
 ```
 gam show licenses
         [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)|allskus|gsuite]
+        [maxresults <Integer>]
 ```
 By default, license counts are displayed for all Google products; use these options to select which products/SKU license counts to display:
 * `products|product <ProductIDList>` - Select specific products
@@ -192,10 +193,14 @@ By default, license counts are displayed for all Google products; use these opti
 * `allskus` - Select all Google product SKUs
 * `gsuite` - Select Google Workspace products: Google-Apps and 101031
 
+By default, GAM asks the API for 500 licenses per page of results,
+* `maxresults` - Maximum number of results per page; range is 100-1000; the default is 500.
+
 ## Display licenses
 ```
 gam print licenses [todrive <ToDriveAttributes>*]
         [(products|product <ProductIDList>)|(skus|sku <SKUIDList>)|allskus|gsuite]
+        [maxresults <Integer>]
         [countsonly]
 ```
 By default, licenses are displayed for all Google products; use these options to select which products/SKU licenses to display:
@@ -205,6 +210,9 @@ By default, licenses are displayed for all Google products; use these options to
 * `gsuite` - Select Google Workspace products: Google-Apps and 101031
 
 By default, users and their licenses are displayed; use the `countsonly` option to only display total license counts.
+
+By default, GAM asks the API for 500 licenses per page of results,
+* `maxresults` - Maximum number of results per page; range is 100-1000; the default is 500.
 
 ## Add licenses
 ```
