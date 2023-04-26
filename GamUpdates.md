@@ -10,7 +10,12 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
-6.57.10
+### 6.57.11
+
+Fixed bug where the `csv_output_header_force` variable in `gam.cfg` was being interpreted as
+a list of `<RegularExpressions>` rather than a list of `<Strings>` as documented.
+
+### 6.57.10
 
 When doing commands similar to these:
 ```
