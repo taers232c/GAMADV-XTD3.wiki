@@ -152,7 +152,7 @@ gam sendemail <EmailAddressEntity> [from <UserItem>] [replyto <EmailAddress>]
 * Instances of the form `{RT}...{Tag1}...{Tag2}...{/RT}` will be eliminated if there are no `<String>` values for all `TagN` or if the `<String>` values are all empty strings.
 * Instances of the form `{RTL}...{RT}...{Tag1}...{/RT}{RT}...{Tag2}...{/RT}{/RTL}` will be eliminated if none of the embedded `{RT}...{Tag}...{/RT}` have values.
 
-You can control the case of the letters in the replacement `<Strings>`:
+You can control the case of the letters in `replace <Tag> <String>`:
   * `{PC}...{Tag1}...{Tag2}...{/PC}` - For all sequences of letters between `{PC}` and `{/PC}`, the first letter is converted to uppercase, subsequent letters to lowercase.
   * `{UC}...{Tag1}...{Tag2}...{/UC}` - All letters between `{UC}` and `{/UC}` will be converted to uppercase
   * `{LC}...{Tag1}...{Tag2}...{/LC}` - All letters between `{LC}` and `{/LC}` will be converted to lowercase
@@ -225,6 +225,11 @@ gam <UserTypeEntity> vacation <TrueValues> subject <String>
 * Instances of the form `{RT}...{Tag1}...{Tag2}...{/RT}` will be eliminated if there are no `<UserReplacement>` values for all `TagN` or if the `<UserReplacement>` values are all empty strings.
 * Instances of the form `{RTL}...{RT}...{Tag1}...{/RT}{RT}...{Tag2}...{/RT}{/RTL}` will be eliminated if none of the embedded `{RT}...{Tag}...{/RT}` have values.
 
+You can control the case of the letters in `replace <Tag> <UserReplacement>`:
+  * `{PC}...{Tag1}...{Tag2}...{/PC}` - For all sequences of letters between `{PC}` and `{/PC}`, the first letter is converted to uppercase, subsequent letters to lowercase.
+  * `{UC}...{Tag1}...{Tag2}...{/UC}` - All letters between `{UC}` and `{/UC}` will be converted to uppercase
+  * `{LC}...{Tag1}...{Tag2}...{/LC}` - All letters between `{LC}` and `{/LC}` will be converted to lowercase
+
 `<UserReplacement>` specifies the data that replaces `{Tag}` in the message/signature.
 * `field:<UserReplacementFieldSubfield>` - A subfield value from a user attribute
     * For attributes `address`, `organization`, `otheremails` and `phone`, the attribute instance marked `primary` will be used. If there is no attribute instance marked `primary`, the first attribute instance will be used.
@@ -237,6 +242,7 @@ gam <UserTypeEntity> vacation <TrueValues> subject <String>
 * `<String>` - A literal string in which the following substitutions will be made:
     * `#email#` and `#user#` will be replaced by the user's primary email address
     * `#username#` will be replaced by the local part of the user's primary email address
+
 ## Example
 The file SigTemplate.txt contains:
 ```

@@ -316,7 +316,7 @@ inter_batch_wait
 license_max_results
         When retrieving licenses from License API,
         how many should be retrieved in each API call
-        Default: 000
+        Default: 100
         Range: 10 - 1000
 license_skus
         A comma separated list of license SKUs; when getting licenses, only these SKUs will be processed.
