@@ -152,6 +152,11 @@ gam sendemail <EmailAddressEntity> [from <UserItem>] [replyto <EmailAddress>]
 * Instances of the form `{RT}...{Tag1}...{Tag2}...{/RT}` will be eliminated if there are no `<String>` values for all `TagN` or if the `<String>` values are all empty strings.
 * Instances of the form `{RTL}...{RT}...{Tag1}...{/RT}{RT}...{Tag2}...{/RT}{/RTL}` will be eliminated if none of the embedded `{RT}...{Tag}...{/RT}` have values.
 
+You can control the case of the letters in the replacement `<Strings>`:
+  * `{PC}...{Tag1}...{Tag2}...{/PC}` - For all sequences of letters between `{PC}` and `{/PC}`, the first letter is converted to uppercase, subsequent letters to lowercase.
+  * `{UC}...{Tag1}...{Tag2}...{/UC}` - All letters between `{UC}` and `{/UC}` will be converted to uppercase
+  * `{LC}...{Tag1}...{Tag2}...{/LC}` - All letters between `{LC}` and `{/LC}` will be converted to lowercase
+
 ## User attribute `replace <Tag> <UserReplacement>` processing
 These commands allow simple text replacement in the message/signature as well as substitution of select user attributes.
 ```
