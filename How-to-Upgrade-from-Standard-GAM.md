@@ -157,6 +157,7 @@ Section: DEFAULT
   event_max_results = 250
   extra_args = ''
   inter_batch_wait = 0
+  license_max_results = 100
   license_skus = ''
   member_max_results = 200
   message_batch_size = 50
@@ -579,6 +580,7 @@ Section: DEFAULT
   event_max_results = 250
   extra_args = ''
   inter_batch_wait = 0
+  license_max_results = 100
   license_skus = ''
   member_max_results = 200
   message_batch_size = 50
@@ -775,6 +777,7 @@ Section: DEFAULT
   event_max_results = 250
   extra_args = ''
   inter_batch_wait = 0
+  license_max_results = 100
   license_skus = ''
   member_max_results = 200
   message_batch_size = 50
@@ -1217,6 +1220,7 @@ Section: DEFAULT
   event_max_results = 250
   extra_args = ''
   inter_batch_wait = 0
+  license_max_results = 100
   license_skus = ''
   member_max_results = 200
   message_batch_size = 50
