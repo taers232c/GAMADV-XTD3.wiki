@@ -4,12 +4,35 @@ Thanks to Jay Lee for showing me how to do this.
 
 On Windows, you need to install Git to use the pip command.
 * See: https://pythoninoffice.com/python-pip-install-from-github/
+
 Scroll down to Install Git
 
 You can install GAM as a Python library with pip.
 ```
 pip install git+https://github.com/taers232c/GAMADV-XTD3.git#subdirectory=src --use-pep517
 ```
+
+Or as a PEP 508 Requirement Specifier, e.g. in requirements.txt file:
+```
+advanced-gam-for-google-workspace @ git+https://github.com/taers232c/GAMADV-XTD3.git#subdirectory=src
+```
+
+Or a pyproject.toml file:
+```
+[project]
+name = "your-project"
+# ...
+dependencies = [
+    "advanced-gam-for-google-workspace @ git+https://github.com/taers232c/GAMADV-XTD3.git#subdirectory=src"
+]
+```
+
+Target a specific revision or tag:
+```
+advanced-gam-for-google-workspace @ git+https://github.com/taers232c/GAMADV-XTD3.git@v6.58.00#subdirectory=src
+```
+
+## Using the library
 
 ```
 #!/usr/bin/env python3
