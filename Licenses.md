@@ -193,8 +193,8 @@ By default, license counts are displayed for all Google products; use these opti
 * `allskus` - Select all Google product SKUs
 * `gsuite` - Select Google Workspace products: Google-Apps and 101031
 
-By default, GAM asks the API for 500 licenses per page of results,
-* `maxresults` - Maximum number of results per page; range is 100-1000; the default is 500.
+By default, GAM asks the API for `license_max_results` from `gam.cfg` licenses per page of results,
+* `maxresults` - Maximum number of results per page; range is 100-1000; the default is 100.
 
 ## Display licenses
 ```
@@ -211,8 +211,8 @@ By default, licenses are displayed for all Google products; use these options to
 
 By default, users and their licenses are displayed; use the `countsonly` option to only display total license counts.
 
-By default, GAM asks the API for 500 licenses per page of results,
-* `maxresults` - Maximum number of results per page; range is 100-1000; the default is 500.
+By default, GAM asks the API for `license_max_results` from `gam.cfg` licenses per page of results,
+* `maxresults` - Maximum number of results per page; range is 100-1000; the default is 100.
 
 ## Add licenses
 ```

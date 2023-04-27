@@ -313,6 +313,11 @@ inter_batch_wait
         When processing items in batches, how many seconds should GAM wait between batches
         Default: 0
         Range: 0 - 60
+license_max_results
+        When retrieving licenses from License API,
+        how many should be retrieved in each API call
+        Default: 000
+        Range: 10 - 1000
 license_skus
         A comma separated list of license SKUs; when getting licenses, only these SKUs will be processed.
         Each item in the list can be a <SKUID> which will be validated or <ProductID>/<SKUID> which will not
@@ -587,6 +592,7 @@ Section: DEFAULT
   event_max_results = 250
   extra_args = ''
   inter_batch_wait = 0
+  license_max_results = 100
   license_skus = ''
   member_max_results = 200
   message_batch_size = 50
@@ -764,6 +770,7 @@ enable_dasa = false
 event_max_results = 250
 extra_args =
 inter_batch_wait = 0
+license_max_results = 100
 license_sku = ''
 member_max_results = 200
 message_batch_size = 50
