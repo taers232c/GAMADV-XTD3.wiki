@@ -10,6 +10,21 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.58.02
+
+Updated `gam <UserTypeEntity> print filelist ... filepath|fullpath` to not display parent information
+for orphans. Previously, GAM would incorrectly display:
+```
+...,parents,parents.0.id,parents.0.isRoot,...
+...,1,Orphans,False,...
+```
+Now the corrected display is:
+```
+...,parents,parents.0.id,parents.0.isRoot,...
+...,,,,...
+```
+This change makes the output the same as when `filepath|fullpath` is omitted.
+
 ### 6.58.01
 
 Added the following options to tag replace processing to allow control of the case of replacement data.
