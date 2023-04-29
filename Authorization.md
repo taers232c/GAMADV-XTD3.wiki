@@ -6,6 +6,7 @@
 - [Python Regular Expressions](Python-Regular-Expressions)
 - [Definitions](#definitions)
 - [Manage Projects](#manage-projects)
+  - [Authorize a super admin to create projects](#authorize-a-super-admin-to-create-projects)
   - [Create a new GCP project folder](#create-a-new-gcp-project-folder)
   - [Create a new project for GAM authorization](#create-a-new-project-for-gam-authorization)
   - [Use an existing project for GAM authorization](#use-an-existing-project-for-gam-authorization)
@@ -96,7 +97,7 @@ Verify whether the super admin you'll be using is in an OU where reauthenticatio
 * Click "OVERRIDE"
 * Follow the steps below to mark GAM as a trusted app
 
-Based on your domain policies, you may have to mark GAM as a trusted app.
+Based on your domain policies, you may have to mark GAM as a trusted app. These steps are performed after a project is created.
 * Access the admin console and go to Security -> Access and data control -> API controls
 * Check Trust internal, domain-owned apps
 * Click **Manage third-party app access**
@@ -180,6 +181,23 @@ GAM will then use Service Account access to display projects.
 ```
 [*]  9)  Cloud Resource Manager API v3
 ```
+
+## Authorize a super admin to create projects
+If you try to create a project and get an error saying that the admin you specified is not authorized to create projects,
+perform these steps and then retry the create project command.
+
+* Login as an existing super admin at cloud.console.google.com
+* In the upper left click the three lines to the left of Google Cloud and select IAM & Admin
+* Under IAM & Admin select IAM
+* Click the down arrow in the box to the right of Google Cloud
+* Click the three dots at the right and select IAM/Permissions
+* Now you should be at "Permissions for organization ..."
+* Click on Grant Access
+* Enter the new admin address in Principals
+* Click in the Select a role box
+* Type project creator in the Filter box
+* Click Project Creator
+* Click Save
 
 ## Create a new GCP project folder
 This folder can be used in a subsequent `gam create project parent <String>` command.
