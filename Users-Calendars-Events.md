@@ -612,7 +612,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Update calendar event attendees
 ```
 gam <UserTypeEntity> update calattendees <UserCalendarEntity> <EventEntity> [anyorganizer]
-        [<EventNotificationAttribute>] [splitupdate] [doit]
+        [<EventNotificationAttribute>] [splitupdate] [dryrun|doit]
         (csv|csvfile <CSVFileInput>)
         (delete <EmailAddress>)*
         (deleteentity <EmailAddressEntity>)*

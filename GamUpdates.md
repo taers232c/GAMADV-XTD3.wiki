@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.58.03
+
+Fixed bug in `gam [<UserTypeEntity>] print shareddriveacls oneitemperrow shownopermissionsdrives true`
+where the Shared Drives with no ACLs were not shown; they were shown if `oneitemperrow` was omitted.
+
 ### 6.58.02
 
 Updated `gam <UserTypeEntity> print filelist ... filepath|fullpath` to not display parent information
