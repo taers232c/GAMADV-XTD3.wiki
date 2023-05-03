@@ -6,9 +6,10 @@
 - [Definitions](#definitions)
 - [Create files](#create-files)
   - [Create folders](#create-folders)
-  - [Create folder hierarchy](#create-folder-hierarchy)
   - [Bulk Create Files and Folders](#bulk-create-files-and-folders)
   - [Bulk Create Student Folders on a Shared Drive](#bulk-create-student-folders-on-a-shared-drive)
+  - [Create folder hierarchy](#create-folder-hierarchy)
+  - [Bulk Create folder hierarchies](#bulk-create-folder-hierarchies)
 - [Update files](#update-files)
 - [Download files](#download-files)
 - [Trash files](#trash-files)
@@ -243,6 +244,41 @@ This only works if the folder name for the parent is unique. An alternative is t
 user Fred@yourdomain.com create drivefile drivefilename FooFolder mimetype gfolder parentid <FolderID>
 ```
 
+## Bulk Create Files and Folders
+Make a CSV file FileNames.csv with at least two columns, primaryEmail and Name.
+```
+Files
+gam redirect csv ./FileNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv FileNames.csv gam user "~primaryEmail" create drivefile drivefilename "~Name" csv [other options as desired]
+
+Folders
+gam redirect csv ./FileNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv FileNames.csv gam user "~primaryEmail" create drivefile drivefilename "~Name" csv mimetype gfolder [other options as desired]
+
+Add a column mimetype to create files and folders
+gam redirect csv ./FileNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv FileNames.csv gam user "~primaryEmail" create drivefile drivefilename "~Name" csv mimetype "~mimetype" [other options as desired]
+```
+This will create a three column CSV file SharedDriveNamesIDs.csv with columns: User,name,id
+* There will be a row for each file/folder.
+
+## Bulk Create Student Folders on a Shared Drive
+You are building student folders on a Shared Drive as an admin and want to add ACLs to the folders
+allowing the student write access and you want a shortcut on the student's My Drive pointing to the folder.
+By adding the student's primary email address to the CSV output, it can be used in subsequent commands.
+Sustitute for admin@domain.com and `<TeamDriveID>`.
+```
+Students.csv
+primaryEmail,Name
+bob@domain.com,Bob Jones
+mary@domain.com, Mary Smith
+...
+
+# Create the student folders on the Shared Drive
+gam redirect csv ./StudentFolders.csv multiprocess csv Students.csv gam user admin@domain.com create drivefile mimetype gfolder drivefilename "~~Name~~ Digital Portfolio" parentid <TeamDriveID> csv addcsvdata primaryEmail "~primaryEmail"
+# Add ACLs granting the students write access to their folders; ~User refers to admin@domain.com
+gam csv StudentFolders.csv gam user "~User" add drivefileacl "~id" user "~primaryEmail" role fileorganizer
+# Add a shortcut to the folder on the student's My Drive
+gam csv StudentFolders.csv gam user "~primaryEmail" create drivefileshortcut "~id" parentid root
+```
+
 ## Create folder hierarchy
 Starting at the specified parent folder, GAM steps through the hierarchy of folder names;
 if a folder with that name already exists within the parent folder, is owned by the user and is not in the trash, it is used,
@@ -350,39 +386,33 @@ User: user@domain.com, Show 1 Drive File/Folder
         Bottom/Folder: (id: 1HpJ4DU178j4KRai3mIRbndGP5t9ptYye)
 ```
 
-## Bulk Create Files and Folders
-Make a CSV file FileNames.csv with at least two columns, primaryEmail and Name.
-```
-Files
-gam redirect csv ./FileNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv FileNames.csv gam user "~primaryEmail" create drivefile drivefilename "~Name" csv [other options as desired]
 
-Folders
-gam redirect csv ./FileNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv FileNames.csv gam user "~primaryEmail" create drivefile drivefilename "~Name" csv mimetype gfolder [other options as desired]
-
-Add a column mimetype to create files and folders
-gam redirect csv ./FileNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv FileNames.csv gam user "~primaryEmail" create drivefile drivefilename "~Name" csv mimetype "~mimetype" [other options as desired]
+## Bulk Create folder hierarchies
+Make a CSV file FolderPaths.csv containing the folder hierarchies.
 ```
-This will create a three column CSV file SharedDriveNamesIDs.csv with columns: User,name,id
-* There will be a row for each file/folder.
-
-## Bulk Create Student Folders on a Shared Drive
-You are building student folders on a Shared Drive as an admin and want to add ACLs to the folders
-allowing the student write access and you want a shortcut on the student's My Drive pointing to the folder.
-By adding the student's primary email address to the CSV output, it can be used in subsequent commands.
-Sustitute for admin@domain.com and `<TeamDriveID>`.
+path
+A/B1/C
+A/B2/C
+A/B3/C
+B/A1
+B/A2
+B/A3
+C/D1/A
+C/D1/B
+C/D2/A
+C/D2/B
 ```
-Students.csv
-primaryEmail,Name
-bob@domain.com,Bob Jones
-mary@domain.com, Mary Smith
+
+You can't use `gam csv` as the parallel processes will interfere with each other; you must use `gam loop` for serial processing.
+```
+gam loop FolderPaths.csv gam user user@domain.com create drivefolderpath "~path"
+```
+
+To create the hierarchies for multiple users, make a batch file FolderPaths.bat that contains a line for each user.
+```
+gam loop FolderPaths.csv gam user user1@domain.com create drivefolderpath path "~path"
+gam loop FolderPaths.csv gam user user2@domain.com create drivefolderpath path "~path"
 ...
-
-# Create the student folders on the Shared Drive
-gam redirect csv ./StudentFolders.csv multiprocess csv Students.csv gam user admin@domain.com create drivefile mimetype gfolder drivefilename "~~Name~~ Digital Portfolio" parentid <TeamDriveID> csv addcsvdata primaryEmail "~primaryEmail"
-# Add ACLs granting the students write access to their folders; ~User refers to admin@domain.com
-gam csv StudentFolders.csv gam user "~User" add drivefileacl "~id" user "~primaryEmail" role fileorganizer
-# Add a shortcut to the folder on the student's My Drive
-gam csv StudentFolders.csv gam user "~primaryEmail" create drivefileshortcut "~id" parentid root
 ```
 
 ## Update files
