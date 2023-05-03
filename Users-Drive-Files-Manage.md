@@ -415,6 +415,11 @@ gam loop FolderPaths.csv gam user user2@domain.com create drivefolderpath path "
 ...
 ```
 
+Execute the batch file.
+```
+gam redirect stdout CreateFolderPaths.txt multiprocess redirect stderr stdout batch FolderPaths.bat
+```
+
 ## Update files
 ```
 gam <UserTypeEntity> update drivefile <DriveFileEntity> [copy] [returnidonly|returnlinkonly]
