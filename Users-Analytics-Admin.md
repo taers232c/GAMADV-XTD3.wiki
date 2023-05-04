@@ -1,6 +1,7 @@
-## Analytics Admin
+## Users - Analytics Admin
 - [API documentation](#api-documentation)
 - [Notes](#notes)
+- [Collections of Users](Collections-of-Users)
 - [Display Analytic Accounts](#display-analytic-accounts)
 - [Display Analytic Account Summaries](#display-analytic-account-summaries)
 - [Display Analytic Properties](#display-analytic-properties)
@@ -9,17 +10,15 @@
 * https://developers.google.com/analytics/devguides/config/admin/v1/rest
 
 ## Notes
-To use these commands you must add the 'Analytics Admin API' to your project and update your client authorization.
+To use these commands you must add the 'Analytics Admin API' to your project and update your service account authorization.
 ```
 gam update project
-gam oauth create
+gam user user@domain.com check serviceaccount
 ```
-
-The Customer ID value that the Cloud Channel API describes is not the Google Workspace Customer ID value; it is unique to the Cloud Channel API.
 
 ## Display Analytic Accounts
 ```
-gam show analyticaccounts
+gam <UserTypeEntity> show analyticaccounts
         [maxresults <Number>] [showdeleted [<Boolean>]]
         [formatjson]
 ```
@@ -31,7 +30,7 @@ By default, GAM asks the API for 50 accounts per page of results,
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam print analyticaccounts [todrive <ToDriveAttribute>*]
+gam <UserTypeEntity> print analyticaccounts [todrive <ToDriveAttribute>*]
         [maxresults <Number>] [showdeleted [<Boolean>]]
         [formatjson [quotechar <Character>]]
 ```
@@ -48,7 +47,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 
 ## Display Analytic Account Summaries
 ```
-gam show analyticaccountsummaries
+gam <UserTypeEntity> show analyticaccountsummaries
         [maxresults <Number>]
         [formatjson]
 ```
@@ -58,7 +57,7 @@ By default, GAM asks the API for 50 account summaries per page of results,
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam print analyticaccountsummaries [todrive <ToDriveAttribute>*]
+gam <UserTypeEntity> print analyticaccountsummaries [todrive <ToDriveAttribute>*]
         [maxresults <Number>]
         [formatjson [quotechar <Character>]]
 ```
@@ -73,7 +72,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 
 ## Display Analytic Properties
 ```
-gam show analyticproperties
+gam <UserTypeEntity> show analyticproperties
         filter <String>
         [maxresults <Number>] [showdeleted [<Boolean>]]
         [formatjson]
@@ -88,7 +87,7 @@ By default, GAM asks the API for 50 properties per page of results,
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
-gam print analyticproperties [todrive <ToDriveAttribute>*]
+gam <UserTypeEntity> print analyticproperties [todrive <ToDriveAttribute>*]
         filter <String>
         [maxresults <Number>] [showdeleted [<Boolean>]]
         [formatjson [quotechar <Character>]]

@@ -60,7 +60,6 @@ Client Access
 * [Administrators](Administrators)
 * [Alert Center](Alert-Center)
 * [Aliases](Aliases)
-* [Analytics Admin](Analytics-Admin)
 * [Calendars](Calendars)
 * [Calendars - Access](Calendars-Access)
 * [Calendars - Events](Calendars-Events)
@@ -114,6 +113,7 @@ Special Service Account Access
 * [Chat Bot](Chat-Bot)
 
 Service Account Access
+* [Users - Analytics Admin](Users-Analytics-Admin)
 * [Users - Application Specific Passwords](Users-Application-Specific-Passwords)
 * [Users - Backup Verification Codes](Users-Backup-Verification-Codes)
 * [Users - Calendars](Users-Calendars)

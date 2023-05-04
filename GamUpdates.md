@@ -12,6 +12,9 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.59.02
 
+Updated the Analytic account/property commands to use service account access so that data
+can be retrieved for any user.
+
 Fixed bug where the Analytics Admin API was not being added in `gam update project`
 forcing you to manually enable it.
 
