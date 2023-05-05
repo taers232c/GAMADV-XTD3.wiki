@@ -5,6 +5,7 @@
 - [Display Analytic Accounts](#display-analytic-accounts)
 - [Display Analytic Account Summaries](#display-analytic-account-summaries)
 - [Display Analytic Properties](#display-analytic-properties)
+- [Examples](#examples)
 
 ## API documentation
 * https://developers.google.com/analytics/devguides/config/admin/v1/rest
@@ -105,3 +106,19 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
 
+
+## Examples
+Get all analytic account
+```
+gam config auto_batch_min 1 redirect csv ./AnalyticsAccounts.csv multiprocess all users print analyticaccounts
+
+```
+Get all analytic account summaries
+```
+gam config auto_batch_min 1 redirect stdout - multiprocess redirect stderr stdout redirect csv ./AnalyticsAccountSummaries.csv multiprocess all users print analyticaccountsummaries
+
+```
+Get all analytic account properties
+```
+gam redirect stdout - multiprocess redirect stderr stdout redirect csv ./AnalyticAccountProperties.csv multiprocess csv AnalyticAccounts.csv gam user "~User" print analyticproperties filter "parent:~~name~~"
+```
