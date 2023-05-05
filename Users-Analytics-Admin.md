@@ -110,12 +110,12 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Examples
 Get all analytic accounts
 ```
-gam config auto_batch_min 1 redirect csv ./AnalyticsAccounts.csv multiprocess all users print analyticaccounts
+gam config auto_batch_min 1 redirect csv ./AnalyticAccounts.csv multiprocess all users print analyticaccounts
 
 ```
 Get all analytic account summaries
 ```
-gam config auto_batch_min 1 redirect stdout - multiprocess redirect stderr stdout redirect csv ./AnalyticsAccountSummaries.csv multiprocess all users print analyticaccountsummaries
+gam config auto_batch_min 1 redirect stdout - multiprocess redirect stderr stdout redirect csv ./AnalyticAccountSummaries.csv multiprocess all users print analyticaccountsummaries
 
 ```
 Get all analytic account properties
