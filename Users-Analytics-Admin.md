@@ -108,7 +108,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 
 
 ## Examples
-Get all analytic account
+Get all analytic accounts
 ```
 gam config auto_batch_min 1 redirect csv ./AnalyticsAccounts.csv multiprocess all users print analyticaccounts
 
