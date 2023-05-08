@@ -10,6 +10,12 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.59.03
+
+Cleaned up `Getting/Got` messages for several commands.
+
+Improved performance of `gam print admins`.
+
 ### 6.59.02
 
 Updated the Analytic account/property commands to use service account access so that data
