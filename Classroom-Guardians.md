@@ -1,4 +1,4 @@
-!# Classroom - Guardians
+# Classroom - Guardians
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
 - [Create guardian invitations](#create-guardian-invitations)

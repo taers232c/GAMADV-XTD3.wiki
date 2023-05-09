@@ -1,4 +1,4 @@
-!# Cloud Identity Groups
+# Cloud Identity Groups
 - [API documentation](#api-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Query documentation](#query-documentation)

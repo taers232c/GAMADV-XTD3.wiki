@@ -1,4 +1,4 @@
-!# Classroom - Membership
+# Classroom - Membership
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
 - [Special quoting for course aliases](#special-quoting-for-course-aliases)

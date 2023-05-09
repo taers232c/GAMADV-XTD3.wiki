@@ -1,4 +1,4 @@
-\# Version and Help
+# Version and Help
 
 Print the current version of Gam with details
 ```
