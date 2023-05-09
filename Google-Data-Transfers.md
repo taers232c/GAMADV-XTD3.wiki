@@ -59,15 +59,15 @@ The option `<ParameterKey> <ParameterValue>` is for future expansion.
 gam info datatransfer|transfer <TransferID>
 gam show datatransfers|transfers
         [olduser|oldowner <UserItem>] [newuser|newowner <UserItem>]
-        [status completed|failed|inprogress|pending|<String>] [delimiter <Character>]
+        [status completed|failed|inprogress|<String>] [delimiter <Character>]
 gam print datatransfers|transfers [todrive <ToDriveAttribute>*]
         [olduser|oldowner <UserItem>] [newuser|newowner <UserItem>]
-        [status completed|failed|inprogress|pending|<String>] [delimiter <Character>]
+        [status completed|failed|inprogress|<String>] [delimiter <Character>]
 ```
 By default, all data transfer operations are printed, use these options to select specific transfers.
 * `olduser|oldowner <UserItem>`
 * `newuser|newowner <UserItem>`
-* `status completed|failed|inprogress|pending`
+* `status completed|failed|inprogress`
 
 By default, the entries in lists of items are separated by the `csv_output_field_delimiter` from `gam.cfg`.
 * `delimiter <Character>` - Separate list items with `<Character>`
