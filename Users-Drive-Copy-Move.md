@@ -447,6 +447,7 @@ gam <UserTypeEntity> move drivefile <DriveFileEntity> [newfilename <DriveFileNam
         [copysubfoldernoniheritedpermissions never|always|syncallfolders|syncupdatedfolders]
         [excludepermissionsfromdomains|includepermissionsfromdomains <DomainNameList>]
         (mappermissionsdomain <DomainName> <DomainName>)*
+        [updatefilepermissions [<Boolean>]]
         [retainsourcefolders [<Boolean>]]
         [sendemailifrequired [<Boolean>]]
 ```
@@ -516,10 +517,10 @@ No existing parents are copied for source top/sub files/folders.
 The following options will generate an error; they were removed in 6.23.00:
 * `copysubfileparents` and `copysubfolderparents`.
 
-### Move Permissions
-### Folders
-When a folder is moved by recreating it, its permissions are not copied; these options control copying permissions for folders. For options
-of the form `option [<Boolean>]`; if `<Boolean>` is omitted, `true` is assumed.
+### Move Folder Permissions
+When a folder is moved by recreating it, its permissions are not copied; these options control copying permissions for folders.
+
+For options of the form `option [<Boolean>]`; if `<Boolean>` is omitted, `true` is assumed.
 
 When recreated, a target folder inherits the permissions of its parent folder; these options control whether/how GAM copies the existing source folder permissions;
 The default values of options introduced in version 6.14.00 are set to match the behavior of earlier versions.
@@ -578,6 +579,23 @@ In versions before 6.03.17, when attempting to copy ACLs, GAM would report any e
 was made to inappropriately copy an ACL. Now, GAM will not attempt to copy ACLs unless they are appropriate.
 When `showpermissionmessages` is specified GAM will display messages about ACLs not copied, ACLs that were copied
 and any remaining copy errors.
+
+### Moved File Permissions
+By default, the permissions of a moved file are not modified.
+
+When `excludepermissionsfromdomains <DomainNameList>` is specified, any ACL that references a domain in `<DomainNameList>` will be removed.
+
+When `includepermissionsfromdomains <DomainNameList>` is specified, any ACLs that references a domain not in `<DomainNameList>` will be removed.
+
+When `mappermissionsdomain <DomainName> <DomainName>` is specified, any ACL that references the first `<DomainName>` will be removed;
+a new ACL with the same properties referencing the second `<DomainName>` will be created. The option can be repeated if multiple domain names are to me mapped.
+
+When creating an ACL that references a non Google account, an error is generated unless an email is sent to the account;
+by default, no email notifications are sent. The `sendemailifrequired` options instructs GAM to send an email notification in this case.
+
+Any ACL that references a deleted group/user will be removed.
+
+The ACLs are updated on the file before it is moved.
 
 ### Summary
 Use the `summary` option to get a two-line summary of the actions performed.

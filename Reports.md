@@ -391,6 +391,6 @@ $ gam report usage customer parameters meet:total_call_minutes,meet:total_meetin
 * **tdaddsheet tdsheet ""** - Add a new tab/sheet with no name
 * **tdsheettimeformat "%B %Y" tdsheetdaysoffset 6** - give the new tab/sheet a time stamp backdated by 6 days of 'Month Year', so for this example "November 2020", which will become the name of the new tab/sheet. The offset number must take you back in time into the previous month.
 
-**Notes;-**  
+**Notes**  
 
 You need to have already created the Google Sheet, to get the File ID. And tdtitle is not optional, although you should be able to specify "" (a blank name) if you just want the Google Sheet to show the updated date.
