@@ -22,7 +22,8 @@
   - [Update a user's password](#update-a-users-password)
   - [Update a user's primary email address](#update-a-users-primary-email-address)
   - [Update a user's attributes with JSON data](#update-a-users-attributes-with-JSON-data)
-  - [Update a user's OU based on group membership](#update-a-users-OU-based-on-group-membership)
+  - [Update a user's OU based on group membership](#update-a-users-ou-based-on-group-membership)
+  - [Do not update a user's OU if currently in a special purpose OU](#do-not-update-a-users-OU-if-currently-in-a-special-purpose-ou)
 - [Delete or suspend users](#delete-or-suspend-users)
 - [Undelete or unsuspend users](#undelete-or-unsuspend-users)
 - [Display information about users](#display-information-about-users)
@@ -772,6 +773,19 @@ No update is performed if a user does not belong to any group in the CSV file or
 ```
 gam update user user@domain.com updateoufromgroup GroupOrgUnitMap.csv
 ```
+## Do not update a user's OU if currently in a special purpose OU
+The option `immutableous <OrgUnitEntity>` can be used with the option `ou <OrgUnitPath>`
+to prevent GAM from updating a user's OU to `<OrgUnitPath>` if `<OrgUnitPath>` appears in `<OrgUnitEntity>`.
+All other fields are updated.
+
+This can be used when a SIS outputs user data to be updated but students temporarily in special purpose
+OUs should not be updated to the SIS specified OU. `<OrgUnitEntity>` and `<OrgUnitPath>` must both
+specify OU paths, not IDs.
+```
+gam csv SISdata.csv gam update user "~primaryEmail" suspended off firstname "~First Name" lastname "~Last Name"
+        ou "~OU" immutableous "'/Students/Lower School/Restricted,'/Students/Middle School/Restricted'"
+```
+
 ## Delete or suspend users
 These commands operate on a single user.
 ```
