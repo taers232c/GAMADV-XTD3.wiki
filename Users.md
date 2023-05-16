@@ -474,9 +474,10 @@ clearschema <SchemaName>.<FieldName>
 ## Create a user
 ```
 gam create user <EmailAddress> [ignorenullpassword] <UserAttribute>*
+        [verifynotinvitable]
         (groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>)*
         [alias|aliases <EmailAddressList>]
-        [license <SKUID> [product|productid <ProductID>]]
+        [license <SKUIDList> [product|productid <ProductID>]]
         [notify <EmailAddressList>
             [subject <String>]
             [notifypassword <String>]
@@ -484,7 +485,11 @@ gam create user <EmailAddress> [ignorenullpassword] <UserAttribute>*
             [<NotifyMessageContent>]
             (replace <Tag> <UserReplacement>)*]
         [lograndompassword <FileName>]
+        [addnumericsuffixonduplicate <Number>]
 ```
+When `verifynotinvitable` is specified, GAM verifies that the email address being updated is not that of an unmanaged account;
+if it is, the command is not performed.
+
 The user will be added to the groups specified by `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>`.
 
 The user aliases in `alias|aliases <EmailAddressList>` will be created.
@@ -512,6 +517,14 @@ See [Password Notification](#password-notification)
 gam create user user@domain.com firstname "First" lastname "Last" password "newpassword" notify user@home.com
 ```
 
+When `addnumericsuffixonduplicate <Number>` is specified, GAM will attempt to create a unique `<EmailAddress>`
+when the original value is a duplicate user address. If `<EmailAddress>` is `<String>@<DomainName>`,
+up to `<Number>` attempts will be made to create a unique `<EmailAddress>`; `<Number>` defaults to 0.
+```
+<String>1@<DomainName>
+<String>2@<DomainName>
+...
+```
 ### Create users in bulk with password notifications to user and help desk
 This command should be on a single line, it is wrapped here for clarity.
 ```
@@ -559,7 +572,8 @@ If the mailbox is setup, a zero return code is returned; if the retries are exha
 
 ## Update a user
 ```
-gam update user <UserItem> [ignorenullpassword] <UserAttribute>* [noactionifalias]
+gam update user <UserItem> [ignorenullpassword] <UserAttribute>*
+        [verifynotinvitable] [noactionifalias]
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
         [updateoufromgroup <FileName> [charset <CharSet>]
             [columndelimiter <Character>] [quotechar <Character>]
@@ -577,7 +591,8 @@ gam update user <UserItem> [ignorenullpassword] <UserAttribute>* [noactionifalia
         [notifyonupdate [<Boolean>]] [setchangepasswordoncreate [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
         [lograndompassword <FileName>]
-gam update users <UserTypeEntity> [ignorenullpassword] <UserAttribute>* [noactionifalias]
+gam update users <UserTypeEntity> [ignorenullpassword] <UserAttribute>*
+        [verifynotinvitable] [noactionifalias]
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
         [updateoufromgroup <FileName> [charset <CharSet>]
             [columndelimiter <Character>] [quotechar <Character>]
@@ -595,7 +610,8 @@ gam update users <UserTypeEntity> [ignorenullpassword] <UserAttribute>* [noactio
         [notifyonupdate [<Boolean>]] [setchangepasswordoncreate [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
         [lograndompassword <FileName>]
-gam <UserTypeEntity> update users [ignorenullpassword] <UserAttribute>* [noactionifalias]
+gam <UserTypeEntity> update users [ignorenullpassword] <UserAttribute>*
+        [verifynotinvitable] [noactionifalias]
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
         [updateoufromgroup <FileName> [charset <CharSet>]
             [columndelimiter <Character>] [quotechar <Character>]
@@ -614,6 +630,9 @@ gam <UserTypeEntity> update users [ignorenullpassword] <UserAttribute>* [noactio
         (replace <Tag> <UserReplacement>)*
         [lograndompassword <FileName>]
 ```
+
+When `verifynotinvitable` is specified, GAM verifies that the email address being updated is not that of an unmanaged account;
+if it is, the command is not performed.
 
 When `noactionifalias` is specified, no action is performed if `<UserItem>` or `<UserTypeEntity>` specifies an alias rather than a primary email address.
 
