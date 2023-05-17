@@ -892,7 +892,7 @@ gam config user_service_account_access_only true save
 
 Make a `oauth2.txt` file in the `limited` subdirectory with a single line as follows:
 ```
-{"file_version": 2, "credentials": {"gam": ""}}
+{}
 ```
 This will prevent the limited user from having any client access.
 
