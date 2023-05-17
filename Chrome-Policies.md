@@ -241,9 +241,20 @@ These are the default namespaces; use `namespace <NamespaceList>` to override.
 * `default`
   * chrome.users
   * chrome.users.apps
+  * chrome.users.appsconfig
   * chrome.devices
   * chrome.devices.kiosk
-  * chrome.devices.managedGuest
+  * chrome.devices.kiosk.apps
+  * chrome.devices.managedguest
+  * chrome.devices.managedguest.apps
+  * chrome.networks.cellular
+  * chrome.networks.certificates
+  * chrome.networks.ethernet
+  * chrome.networks.globalsettings
+  * chrome.networks.vpn
+  * chrome.networks.wifi
+  * chrome.printers
+  * chrome.printservers
 * `appid <AppID>`
   * chrome.users.apps
   * chrome.devices.kiosk.apps
