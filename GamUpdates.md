@@ -10,6 +10,13 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.59.10
+
+Fixed bug in `gam print|show chromepolicies` where policies in namespace `chrome.devices.managedguest`
+were not displayed unless it was specified in `namespace <NamespaceList>`.
+
+Improved error messages in `gam <UserTypeEntity> move events`.
+
 ### 6.59.09
 
 Added option `addnumericsuffixonduplicate <Number>` to `gam create user <EmailAddress>` that
