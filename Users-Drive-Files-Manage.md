@@ -366,7 +366,7 @@ User: user@domain.com, Drive Folder Path:, Create
   User: user@domain.com, Drive Folder Name: Sub Folder(1-F733sDRWG_lktQr7dyppKdjAw6fAcf7), Created (4/4)
 ```
 
-Specify list because folder names contain `/`, parent is folder names "Slash Folders"
+Specify list because folder names contain `/`, parent is folder named "Slash Folders"
 ```
 gam user user@domain.com create drivefolderpath list "'Top/Folder','Middle/Folder','Bottom/Folder'" parentname "Slash Folders"
 Getting all Drive Files/Folders that match query ('me' in owners and mimeType = 'application/vnd.google-apps.folder' and name = 'Slash Folders' and trashed = false) for user@domain.com
@@ -405,7 +405,7 @@ C/D2/B
 
 You can't use `gam csv` as the parallel processes will interfere with each other; you must use `gam loop` for serial processing.
 ```
-gam loop FolderPaths.csv gam user user@domain.com create drivefolderpath "~path"
+gam loop FolderPaths.csv gam user user@domain.com create drivefolderpath path "~path"
 ```
 
 To create the hierarchies for multiple users, make a batch file FolderPaths.bat that contains a line for each user.
