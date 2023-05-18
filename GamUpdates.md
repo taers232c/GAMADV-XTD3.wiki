@@ -10,6 +10,14 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.59.12
+
+Fixed bug in `gam create user <EmailAddress> ... immutableous <OrgUnitEntity> ... createifnotfound`
+that generated the following error when the user `<EmailAddress>` did not exist and needed to be created.
+```
+User: <EmailAddress>, Service not applicable/Does not exist
+```
+
 ### 6.59.11
 
 Updated `gam print|show chromepolicies` to query the following nameapaces when
