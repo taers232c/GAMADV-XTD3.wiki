@@ -47,13 +47,16 @@ gam oauth create
 <ChromePolicySchemaFieldName> ::=
         accessrestrictions|
         additionaltargetkeynames|
+        categorytitle|
         definition|
         fielddescriptions|
         name|
         notices|
+        policyapilifecycle|
         policydescription|
         schemaname|
-        supporturi
+        supporturi|
+        validtargetresources
 <ChromePolicySchemaFieldNameList> ::= "<ChromePolicySchemaFieldName>(,<ChromePolicySchemaFieldName>)*"
 ```
 ## Display a specific Chrome policy schema
