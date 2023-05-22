@@ -523,8 +523,8 @@ chrome.devices.DeviceDebugPacketCaptureAllowed: Debug network packet captures.
 
 chrome.devices.DeviceInternationalizationShortcutsEnabled: International keyboard shortcuts mapping.
   deviceInternationalizationShortcutsEnabled: TYPE_BOOL
-    true: International keyboard shortcuts are mapped to the location of the keys in the keyboard instead of the glyph of the key.
-    false: International keyboard shortcuts are mapped to the glyph of the keys instead of key location on the keyboard.
+    true: International keyboard shortcuts are mapped to the location of the keys on the keyboard.
+    false: International keyboard shortcuts are mapped to the glyph of the keys.
 
 chrome.devices.DeviceKeyboardBacklightColor: Default keyboard backlight color.
   deviceKeyboardBacklightColor: TYPE_ENUM
@@ -704,7 +704,7 @@ chrome.devices.DeviceWilcoDtc: Dell SupportAssist.
     false: Disable Dell SupportAssist.
   ackNoticeForDeviceWilcoDtcAllowedSetToTrue: TYPE_BOOL
   installSupportAssistApp: TYPE_BOOL
-    true: Force-install the Dell SupportAssist app for managed users signing into Dell devices in this organizational unit.
+    true: Force-install the Dell SupportAssist app for Dell devices.
     false: Do not automatically install the Dell SupportAssist app.
   downloadUri: TYPE_STRING
 
@@ -853,6 +853,10 @@ chrome.devices.kiosk.apps.InstallationUrl: Specifies the url from which to insta
   installationUrl: TYPE_STRING
     The url from which to install a self hosted Chrome Extension.
   overrideInstallationUrl: TYPE_BOOL
+
+chrome.devices.kiosk.apps.InstallationUrlV2: Specifies the url from which to install a self hosted Chrome Extension.
+  installationUrl: TYPE_STRING
+    The url from which to install a self hosted Chrome Extension.
 
 chrome.devices.kiosk.apps.ManagedConfiguration: Allows setting of the managed configuration.
   managedConfiguration: TYPE_STRING
@@ -1144,6 +1148,11 @@ chrome.devices.managedguest.AbusiveExperienceInterventionEnforce: Abusive Experi
     true: Prevent sites with abusive experiences from opening new windows or tabs.
     false: Allow sites with abusive experiences to open new windows or tabs.
 
+chrome.devices.managedguest.AccessControlAllowMethodsInCorsPreflightSpecConformant: CORS Access-Control-Allow-Methods conformance.
+  accessControlAllowMethodsInCorsPreflightSpecConformant: TYPE_BOOL
+    true: Do not uppercase request methods except for DELETE/GET/HEAD/OPTIONS/POST/PUT.
+    false: Always uppercase request methods.
+
 chrome.devices.managedguest.AccessibilityImageLabelsEnabled: Image descriptions.
   accessibilityImageLabelsEnabled: TYPE_ENUM
     UNSET: Let users choose to use an anonymous Google service to provide automatic descriptions for unlabeled images.
@@ -1192,6 +1201,11 @@ chrome.devices.managedguest.AllowWakeLocks: Wake locks.
   allowWakeLocks: TYPE_BOOL
     true: Allow wake locks.
     false: Do not allow wake locks.
+
+chrome.devices.managedguest.AllowWebAuthnWithBrokenTlsCerts: Web Authentication requests on sites with broken TLS certificates.
+  allowWebAuthnWithBrokenTlsCerts: TYPE_BOOL
+    true: Allow WebAuthn API requests on sites with broken TLS certificates.
+    false: Do not allow WebAuthn API requests on sites with broken TLS certificates.
 
 chrome.devices.managedguest.AlwaysOnVpn: Always on VPN.
   alwaysOnVpnApp: TYPE_STRING
@@ -1265,6 +1279,12 @@ chrome.devices.managedguest.apps.PermissionsAndUrlAccess: Allows setting of allo
 chrome.devices.managedguest.apps.SkipPrintConfirmation: Allows the app to skip the confirmation dialog when sending print jobs via the Chrome Printing API.
   skipPrintConfirmation: TYPE_BOOL
 
+chrome.devices.managedguest.AssistantWebEnabled: Allow using Google Assistant on the web.
+  assistantWebEnabled: TYPE_ENUM
+    UNSET: Allow the user to decide.
+    FALSE: Do not allow using Google Assistant on the web.
+    TRUE: Allow using Google Assistant on the web.
+
 chrome.devices.managedguest.AudioCaptureAllowedUrls: Audio input allowed URLs.
   audioCaptureAllowedUrls: TYPE_LIST
     URL patterns to allow. URLs that will be granted access to the audio input device without a prompt. Prefix domain with [*.] to include subdomains.
@@ -1288,6 +1308,16 @@ chrome.devices.managedguest.AutoclickEnabled: Auto-click enabled.
     UNSET: Allow the user to decide.
     FALSE: Disable auto-click.
     TRUE: Enable auto-click.
+
+chrome.devices.managedguest.AutofillAddressEnabled: Address form Autofill.
+  autofillAddressEnabled: TYPE_BOOL
+    true: Allow user to configure.
+    false: Never Autofill address forms.
+
+chrome.devices.managedguest.AutofillCreditCardEnabled: Credit card form Autofill.
+  autofillCreditCardEnabled: TYPE_BOOL
+    true: Allow user to configure.
+    false: Never Autofill credit card forms.
 
 chrome.devices.managedguest.AutoOpen: Auto open downloaded files.
   autoOpenAllowedForUrls: TYPE_LIST
@@ -1321,7 +1351,7 @@ chrome.devices.managedguest.BrowsingDataLifetimeV2: Browsing Data Lifetime.
 
 chrome.devices.managedguest.BuiltInDnsClientEnabled: Built-in DNS client.
   builtInDnsClientEnabled: TYPE_ENUM
-    UNSET: Use the built-in DNS client on macOS, Android and ChromeOS. Allow the user to change the setting.
+    UNSET: Allow the user to decide.
     FALSE: Never use the built-in DNS client.
     TRUE: Always use the built-in DNS client if available.
 
@@ -1414,7 +1444,7 @@ chrome.devices.managedguest.DeletePrintJobHistoryAllowed: Print job history dele
 chrome.devices.managedguest.DeveloperTools: Developer tools.
   developerToolsAvailability: TYPE_ENUM
     ALWAYS_ALLOW_DEVELOPER_TOOLS: Always allow use of built-in developer tools.
-    ALLOW_DEVELOPER_TOOLS_EXCEPT_FORCE_INSTALLED: Allow use of built-in developer tools except for force-installed extensions.
+    ALLOW_DEVELOPER_TOOLS_EXCEPT_FORCE_INSTALLED: Allow use of built-in developer tools except for force-installed extensions and component extensions.
     NEVER_ALLOW_DEVELOPER_TOOLS: Never allow use of built-in developer tools.
 
 chrome.devices.managedguest.DeviceAllowMgsToStoreDisplayProperties: Persist display settings.
@@ -1518,9 +1548,9 @@ chrome.devices.managedguest.ExternalStorage: External storage devices.
 
 chrome.devices.managedguest.FastPairEnabled: Fast Pair (fast Bluetooth pairing).
   fastPairEnabled: TYPE_ENUM
-    UNSET: Disable Fast Pair (fast Bluetooth pairing) by default.
-    FALSE: Force Fast Pair (fast Bluetooth pairing) to be disabled.
-    TRUE: Allow Fast Pair (fast Bluetooth pairing) to be enabled by the user.
+    UNSET: Allow the user to decide.
+    FALSE: Disable Fast Pair.
+    TRUE: Enable Fast Pair.
 
 chrome.devices.managedguest.FileSystemRead: File system read access.
   defaultFileSystemReadGuardSetting: TYPE_ENUM
@@ -1657,7 +1687,7 @@ chrome.devices.managedguest.InsecurePrivateNetworkRequestsAllowed: Requests from
 
 chrome.devices.managedguest.IntensiveWakeUpThrottlingEnabled: Javascript IntensiveWakeUpThrottling.
   intensiveWakeUpThrottlingEnabled: TYPE_ENUM
-    UNSET: Allow throttling of background JavaScript timers to be controlled by Chrome's logic and configurable by users.
+    UNSET: Allow the user to decide.
     FALSE: Force no throttling of background JavaScript timers.
     TRUE: Force throttling of background JavaScript timers.
 
@@ -1709,6 +1739,11 @@ chrome.devices.managedguest.LargeCursorEnabled: Large cursor.
     UNSET: Allow the user to decide.
     FALSE: Disable large cursor.
     TRUE: Enable large cursor.
+
+chrome.devices.managedguest.LensDesktopNtpSearchEnabled: New Tab page Google Lens button.
+  lensDesktopNtpSearchEnabled: TYPE_BOOL
+    true: Show the Google Lens button in the search box on the New Tab page.
+    false: Do not show the Google Lens button in the search box on the New Tab page.
 
 chrome.devices.managedguest.LensRegionSearchEnabled: Google Lens region search.
   lensRegionSearchEnabled: TYPE_BOOL
@@ -1783,6 +1818,11 @@ chrome.devices.managedguest.NetworkFileShares: Network file shares.
     PRE_MOUNT:
   shareUrl: TYPE_STRING
 
+chrome.devices.managedguest.NewBaseUrlInheritanceBehaviorAllowed: Enable the feature NewBaseUrlInheritanceBehavior.
+  newBaseUrlInheritanceBehaviorAllowed: TYPE_BOOL
+    true: NewBaseUrlInheritanceBehavior feature available.
+    false: NewBaseUrlInheritanceBehavior feature disabled.
+
 chrome.devices.managedguest.NewTabPageLocation: New tab page.
   newTabPageLocation: TYPE_STRING
     New tab URL (leave empty for default). Specifies the URL of the page that should load when Chrome opens a new tab.
@@ -1803,6 +1843,11 @@ chrome.devices.managedguest.OptimizationGuideFetchingEnabled: Optimization Guide
     true: Enable fetching of page load metadata and machine learning models to enhance the browsing experience.
     false: Disable fetching of page load metadata and machine learning models that enhance the browsing experience.
 
+chrome.devices.managedguest.OriginAgentClusterDefaultEnabled: Origin-keyed agent clustering.
+  originAgentClusterDefaultEnabled: TYPE_BOOL
+    true: Use origin-keyed agent clusters.
+    false: Use site-keyed agent clusters.
+
 chrome.devices.managedguest.OsColorMode: ChromeOS color mode.
   osColorMode: TYPE_ENUM
     LIGHT: Recommend the light theme.
@@ -1818,6 +1863,10 @@ chrome.devices.managedguest.PaymentMethodQueryEnabled: Payment methods.
     true: Allow websites to check if the user has payment methods saved.
     false: Always tell websites that no payment methods are saved.
 
+chrome.devices.managedguest.PdfLocalFileAccessAllowedForDomains: Local file access to file:// URLs in the PDF Viewer.
+  pdfLocalFileAccessAllowedForDomains: TYPE_LIST
+    Allowed URLs. List of file URLs with local access enabled in the PDF viewer.
+
 chrome.devices.managedguest.Popups: Pop-ups.
   defaultPopupsSetting: TYPE_ENUM
     UNSET: Allow the user to decide.
@@ -1827,6 +1876,11 @@ chrome.devices.managedguest.Popups: Pop-ups.
     Allow pop-ups on these sites. Urls to allow pop-ups.
   popupsBlockedForUrls: TYPE_LIST
     Block pop-ups on these sites. Urls to block pop-ups.
+
+chrome.devices.managedguest.PpApiSharedImagesSwapChainAllowed: Modern buffer allocation for Graphics3D APIs PPAPI plugin.
+  ppApiSharedImagesSwapChainAllowed: TYPE_BOOL
+    true: Allow new implementation.
+    false: Force old implementation.
 
 chrome.devices.managedguest.PrefixedStorageInfoEnabled: Re-enable window.webkitStorageInfo API.
   prefixedStorageInfoEnabled: TYPE_BOOL
@@ -2062,6 +2116,11 @@ chrome.devices.managedguest.SelectToSpeakEnabled: Select to speak.
     FALSE: Disable select to speak.
     TRUE: Enable select to speak.
 
+chrome.devices.managedguest.SendMouseEventsDisabledFormControlsEnabled: Disabled element MouseEvents.
+  sendMouseEventsDisabledFormControlsEnabled: TYPE_BOOL
+    true: Dispatch most MouseEvents from disabled control elements.
+    false: Do not dispatch MouseEvents from disabled control elements.
+
 chrome.devices.managedguest.SerialAllowUsbDevicesForUrls: Web Serial API allowed devices.
   url: TYPE_STRING
   device: TYPE_LIST
@@ -2087,15 +2146,26 @@ chrome.devices.managedguest.ShelfAlign: Shelf position.
     LEFT: Left.
     RIGHT: Right.
 
+chrome.devices.managedguest.ShoppingListEnabled: Shopping list.
+  shoppingListEnabled: TYPE_BOOL
+    true: Enable the shopping list feature.
+    false: Disable the shopping list feature.
+
 chrome.devices.managedguest.ShowAccessibilityOptionsInSystemTrayMenu: Accessibility options in the system tray menu.
   showAccessibilityOptionsInSystemTrayMenu: TYPE_ENUM
     UNSET: Allow the user to decide.
     FALSE: Hide accessibility options in the system tray menu.
     TRUE: Show accessibility options in the system tray menu.
 
+chrome.devices.managedguest.ShowCastSessionsStartedByOtherDevices: Show media controls for Google Cast sessions started by other devices on the local network.
+  showCastSessionsStartedByOtherDevices: TYPE_ENUM
+    UNSET: Use the system default.
+    FALSE: Do not show media controls for Google Cast sessions started by other devices.
+    TRUE: Show media controls for Google Cast sessions started by other devices.
+
 chrome.devices.managedguest.ShowFullUrlsInAddressBar: URLs in the address bar.
   showFullUrlsInAddressBar: TYPE_ENUM
-    UNSET: Display the default URL. Users may switch to the full URL unless on a managed ChromeOS device.
+    UNSET: Allow the user to decide.
     FALSE: Display the default URL.
     TRUE: Display the full URL.
 
@@ -2181,6 +2251,11 @@ chrome.devices.managedguest.StickyKeysEnabled: Sticky keys.
     FALSE: Disable sticky keys.
     TRUE: Enable sticky keys.
 
+chrome.devices.managedguest.StrictMimetypeCheckForWorkerScriptsEnabled: Strict MIME type checking for worker scripts.
+  strictMimetypeCheckForWorkerScriptsEnabled: TYPE_BOOL
+    true: Require a JavaScript MIME type for worker scripts.
+    false: Use lax MIME type checking for worker scripts.
+
 chrome.devices.managedguest.SuggestedContentEnabled: Suggested content.
   suggestedContentEnabled: TYPE_BOOL
     true: Enable suggested content.
@@ -2224,6 +2299,18 @@ chrome.devices.managedguest.TaskManager: Task manager.
     true: Allow users to end processes with the Chrome task manager.
     false: Block users from ending processes with the Chrome task manager.
 
+chrome.devices.managedguest.ThirdPartyStoragePartitioningSettings: Third-party storage partitioning.
+  defaultThirdPartyStoragePartitioningSetting: TYPE_ENUM
+    ALLOW_PARTITIONING: Allow third-party storage partitioning to be enabled.
+    BLOCK_PARTITIONING: Block third-party storage partitioning from being enabled.
+  thirdPartyStoragePartitioningBlockedForOrigins: TYPE_LIST
+    Block third-party storage partitioning for these origins. Specifies top-level origins which block third-party storage partitioning.
+
+chrome.devices.managedguest.ThrottleNonVisibleCrossOriginIframesAllowed: Throttling of non-visible, cross-origin iframes.
+  throttleNonVisibleCrossOriginIframesAllowed: TYPE_BOOL
+    true: Enable throttling.
+    false: Disable throttling.
+
 chrome.devices.managedguest.TouchVirtualKeyboardEnabled: On-screen keyboard in tablet mode.
   touchVirtualKeyboardEnabled: TYPE_ENUM
     UNSET: Enable on-screen keyboard in tablet mode.
@@ -2258,6 +2345,16 @@ chrome.devices.managedguest.UrlParamFilterEnabled: URL parameter filtering.
     true: Allow the browser to filter URL parameters.
     false: Disallow any filtering of URL parameters.
 
+chrome.devices.managedguest.UsbDetectorNotificationEnabled: USB device detected notification.
+  usbDetectorNotificationEnabled: TYPE_BOOL
+    true: Show notifications when USB devices are detected.
+    false: Do not show notifications when USB devices are detected.
+
+chrome.devices.managedguest.UseMojoVideoDecoderForPepperAllowed: Use a new decoder for hardware accelerated video decoding.
+  useMojoVideoDecoderForPepperAllowed: TYPE_BOOL
+    true: Allow Pepper to use the new video decoder.
+    false: Force Pepper to use the legacy video decoder.
+
 chrome.devices.managedguest.UserAgentClientHintsEnabled: User-Agent client hints.
   userAgentClientHintsEnabled: TYPE_BOOL
     true: Allow User-Agent client hints.
@@ -2268,6 +2365,11 @@ chrome.devices.managedguest.UserAgentReduction: User-Agent Reduction.
     DEFAULT: Allow reduction controlled via Field-Trials and Origin-Trials.
     FORCE_DISABLED: Disable reduction for all origins.
     FORCE_ENABLED: Enable reduction for all origins.
+
+chrome.devices.managedguest.UserBorealisAllowed: Steam on ChromeOS.
+  userBorealisAllowed: TYPE_BOOL
+    true: Allow Steam on ChromeOS.
+    false: Do not allow Steam on ChromeOS.
 
 chrome.devices.managedguest.UserFeedbackAllowed: Allow user feedback.
   userFeedbackAllowed: TYPE_BOOL
@@ -2513,7 +2615,7 @@ chrome.devices.WilcoScheduledUpdate: Scheduled updates.
     true: None
     false: None
   wilcoScheduledUpdateTimeOfDay: TYPE_INT64
-    {'value': '0', 'description': '12:00 AM.'}
+    {'value': '0', 'description': '12:00\u202fAM.'}
   wilcoScheduledUpdateFrequency: TYPE_ENUM
     DAILY:
     WEEKLY:
@@ -2724,6 +2826,11 @@ chrome.users.AbusiveExperienceInterventionEnforce: Abusive Experience Interventi
     true: Prevent sites with abusive experiences from opening new windows or tabs.
     false: Allow sites with abusive experiences to open new windows or tabs.
 
+chrome.users.AccessControlAllowMethodsInCorsPreflightSpecConformant: CORS Access-Control-Allow-Methods conformance.
+  accessControlAllowMethodsInCorsPreflightSpecConformant: TYPE_BOOL
+    true: Do not uppercase request methods except for DELETE/GET/HEAD/OPTIONS/POST/PUT.
+    false: Always uppercase request methods.
+
 chrome.users.AccessibilityImageLabelsEnabled: Image descriptions.
   accessibilityImageLabelsEnabled: TYPE_ENUM
     UNSET: Let users choose to use an anonymous Google service to provide automatic descriptions for unlabeled images.
@@ -2768,7 +2875,7 @@ chrome.users.AllowedLanguages: Allowed ChromeOS languages.
 chrome.users.AllowFileSelectionDialogs: File selection dialogs.
   allowFileSelectionDialogs: TYPE_BOOL
     true: Allow users to open file selection dialogs.
-    false: Block file selection dialogs. The user is assumed to have clicked Cancel on the dialog.
+    false: Block file selection dialogs.
 
 chrome.users.AllowPopulateAssetIdentifier: Asset identifier during enrollment.
   allowToUpdateDeviceAttribute: TYPE_BOOL
@@ -2792,6 +2899,11 @@ chrome.users.AllowWakeLocks: Wake locks.
   allowWakeLocks: TYPE_BOOL
     true: Allow wake locks.
     false: Do not allow wake locks.
+
+chrome.users.AllowWebAuthnWithBrokenTlsCerts: Web Authentication requests on sites with broken TLS certificates.
+  allowWebAuthnWithBrokenTlsCerts: TYPE_BOOL
+    true: Allow WebAuthn API requests on sites with broken TLS certificates.
+    false: Do not allow WebAuthn API requests on sites with broken TLS certificates.
 
 chrome.users.AlternateErrorPages: Alternate error pages.
   alternateErrorPagesEnabled: TYPE_ENUM
@@ -2844,7 +2956,7 @@ chrome.users.AppCacheForceEnabled: AppCache.
 
 chrome.users.ApplicationLocaleValue: Browser locale.
   applicationLocaleValue: TYPE_STRING
-    {'value': 'ar', 'description': 'Arabic - \u202bالعربية\u202c.'}
+    {'value': '', 'description': 'Use the language specified by user or system.'}
 
 chrome.users.AppRecommendationZeroStateEnabled: Previously installed app recommendations.
   appRecommendationZeroStateEnabled: TYPE_BOOL
@@ -2995,6 +3107,11 @@ chrome.users.appsconfig.ReportAndroidStatus: Android reporting for users and dev
     true: Enable Android reporting.
     false: Disable Android reporting.
 
+chrome.users.AppStoreRatingEnabled: iOS App Store Rating promo.
+  appStoreRatingEnabled: TYPE_BOOL
+    true: Allow the App Store Rating promo to be displayed.
+    false: Do not allow the App Store Rating promo to be displayed.
+
 chrome.users.ArcAppToWebAppSharingEnabled: Sharing from Android apps to Web apps.
   arcAppToWebAppSharingEnabled: TYPE_BOOL
     true: Enable Android to Web Apps sharing.
@@ -3011,6 +3128,12 @@ chrome.users.AssistantScreenContext: Google Assistant screen context.
     UNSET: Allow the user to decide.
     FALSE: Block Google Assistant from accessing screen context during interactions.
     TRUE: Allow Google Assistant to access screen context.
+
+chrome.users.AssistantWebEnabled: Allow using Google Assistant on the web.
+  assistantWebEnabled: TYPE_ENUM
+    UNSET: Allow the user to decide.
+    FALSE: Do not allow using Google Assistant on the web.
+    TRUE: Allow using Google Assistant on the web.
 
 chrome.users.AudioCaptureAllowedUrls: Audio input allowed URLs.
   audioCaptureAllowedUrls: TYPE_LIST
@@ -3059,6 +3182,16 @@ chrome.users.AutoclickEnabled: Auto-click enabled.
     UNSET: Allow the user to decide.
     FALSE: Disable auto-click.
     TRUE: Enable auto-click.
+
+chrome.users.AutofillAddressEnabled: Address form Autofill.
+  autofillAddressEnabled: TYPE_BOOL
+    true: Allow user to configure.
+    false: Never Autofill address forms.
+
+chrome.users.AutofillCreditCardEnabled: Credit card form Autofill.
+  autofillCreditCardEnabled: TYPE_BOOL
+    true: Allow user to configure.
+    false: Never Autofill credit card forms.
 
 chrome.users.AutoOpen: Auto open downloaded files.
   autoOpenAllowedForUrls: TYPE_LIST
@@ -3209,7 +3342,7 @@ chrome.users.BrowsingDataLifetimeV2: Browsing Data Lifetime.
 
 chrome.users.BuiltInDnsClientEnabled: Built-in DNS client.
   builtInDnsClientEnabled: TYPE_ENUM
-    UNSET: Use the built-in DNS client on macOS, Android and ChromeOS. Allow the user to change the setting.
+    UNSET: Allow the user to decide.
     FALSE: Never use the built-in DNS client.
     TRUE: Always use the built-in DNS client if available.
 
@@ -3256,6 +3389,11 @@ chrome.users.CertTransparencyCas: Certificate transparency CA allowlist.
 chrome.users.CertTransparencyLegacyCas: Certificate transparency legacy CA allowlist.
   certificateTransparencyEnforcementDisabledForLegacyCas: TYPE_LIST
     Certificate transparency legacy CA allowlist. Any subjectPublicKeyInfo hashes listed will be exempt from Certificate Transparency enforcement. These hashes must be listed in a particular format and must match a recognized Legacy Certificate Authority. Enter Learn more at https://cloud.google.com/docs/chrome-enterprise/policies/?policy=CertificateTransparencyEnforcementDisabledForLegacyCas.
+
+chrome.users.ChromeAppsWebViewPermissiveBehaviorAllowed: Restore permissive Chrome Apps behavior.
+  chromeAppsWebViewPermissiveBehaviorAllowed: TYPE_BOOL
+    true: Allow proceeding to unsafe sites.
+    false: Use default navigation protections.
 
 chrome.users.ChromeBrowserDmtokenDeletionEnabled: Device Token Management.
   chromeBrowserDmtokenDeletionEnabled: TYPE_BOOL
@@ -3380,6 +3518,11 @@ chrome.users.CpuTaskScheduler: CPU task scheduler.
     CONSERVATIVE: Optimize for stability.
     PERFORMANCE: Optimize for performance.
 
+chrome.users.CredentialProviderPromoEnabled: Credential provider extension promo.
+  credentialProviderPromoEnabled: TYPE_BOOL
+    true: Allow the Credential Provider Extension promo to be displayed.
+    false: Do not allow the Credential Provider Extension promo to be displayed.
+
 chrome.users.CrossOriginAuthentication: Cross-origin authentication.
   allowCrossOriginAuthPrompt: TYPE_BOOL
     true: Allow cross-origin authentication.
@@ -3453,6 +3596,13 @@ chrome.users.DeletePrintJobHistoryAllowed: Print job history deletion.
     true: Allow print job history to be deleted.
     false: Do not allow print job history to be deleted.
 
+chrome.users.DeskApi: Desk API for third-party ChromeOS desk control.
+  deskApiThirdPartyAccessEnabled: TYPE_BOOL
+    true: Enable Desk API for third-party ChromeOS desk control.
+    false: Do not enable Desk API for third-party ChromeOS desk control.
+  deskApiThirdPartyAllowlist: TYPE_LIST
+    Enable Desk API for a list of third-party domains. Specifies an allowlist of third-party domains for which Desk API is enabled.
+
 chrome.users.DesktopSharingHubEnabled: Desktop sharing in the omnibox and 3-dot menu.
   desktopSharingHubEnabled: TYPE_BOOL
     true: Enable desktop sharing hub.
@@ -3461,7 +3611,7 @@ chrome.users.DesktopSharingHubEnabled: Desktop sharing in the omnibox and 3-dot 
 chrome.users.DeveloperTools: Developer tools.
   developerToolsAvailability: TYPE_ENUM
     ALWAYS_ALLOW_DEVELOPER_TOOLS: Always allow use of built-in developer tools.
-    ALLOW_DEVELOPER_TOOLS_EXCEPT_FORCE_INSTALLED: Allow use of built-in developer tools except for force-installed extensions.
+    ALLOW_DEVELOPER_TOOLS_EXCEPT_FORCE_INSTALLED: Allow use of built-in developer tools except for force-installed extensions and component extensions.
     NEVER_ALLOW_DEVELOPER_TOOLS: Never allow use of built-in developer tools.
 
 chrome.users.DeviceEnrollment: Device enrollment.
@@ -3516,6 +3666,9 @@ chrome.users.DomainReliabilityAllowed: Allow reporting of domain reliability rel
   domainReliabilityAllowed: TYPE_BOOL
     true: Domain Reliability data may be sent to Google depending on Chrome User Metrics (UMA) policy.
     false: Never send domain reliability data to Google.
+  domainReliabilityAllowedSettingGroupPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.DownloadBubbleEnabled: Download bubble.
   downloadBubbleEnabled: TYPE_BOOL
@@ -3534,6 +3687,11 @@ chrome.users.DownloadRestrictions: Download restrictions.
     BLOCK_DANGEROUS_DOWNLOAD: Block dangerous downloads.
     BLOCK_POTENTIALLY_DANGEROUS_DOWNLOAD: Block potentially dangerous downloads.
     BLOCK_ALL_DOWNLOAD: Block all downloads.
+
+chrome.users.EcheAllowed: App Streaming.
+  echeAllowed: TYPE_BOOL
+    true: Allow users to launch App Streaming.
+    false: Do not allow users to launch App Streaming.
 
 chrome.users.EmojiSuggestionEnabled: Emoji suggestions.
   emojiSuggestionEnabled: TYPE_BOOL
@@ -3559,6 +3717,11 @@ chrome.users.EncryptedClientHelloEnabled: TLS encrypted ClientHello.
   encryptedClientHelloEnabled: TYPE_BOOL
     true: Enable the TLS Encrypted ClientHello experiment.
     false: Disable the TLS Encrypted ClientHello experiment.
+
+chrome.users.EnforceLocalAnchorConstraintsEnabled: Enforce local anchor constraints.
+  enforceLocalAnchorConstraintsEnabled: TYPE_BOOL
+    true: Enforce constraints in locally added trust anchors.
+    false: Do not enforce constraints in locally added trust anchors.
 
 chrome.users.EnrollPermission: Enrollment permissions.
   deviceEnrollPermission: TYPE_ENUM
@@ -3594,9 +3757,9 @@ chrome.users.ExternalStorage: External storage devices.
 
 chrome.users.FastPairEnabled: Fast Pair (fast Bluetooth pairing).
   fastPairEnabled: TYPE_ENUM
-    UNSET: Disable Fast Pair (fast Bluetooth pairing) by default.
-    FALSE: Force Fast Pair (fast Bluetooth pairing) to be disabled.
-    TRUE: Allow Fast Pair (fast Bluetooth pairing) to be enabled by the user.
+    UNSET: Allow the user to decide.
+    FALSE: Disable Fast Pair.
+    TRUE: Enable Fast Pair.
 
 chrome.users.FetchKeepaliveDurationSecondsOnShutdown: Keepalive duration.
   duration: TYPE_STRING
@@ -3631,7 +3794,7 @@ chrome.users.FileSystemWrite: File system write access.
 
 chrome.users.ForcedLanguages: Preferred languages.
   forcedLanguages: TYPE_LIST
-    Configures the content and order of the list of the preferred languages in Google Chrome's settings.
+    {'value': 'af', 'description': 'Afrikaans.'}
 
 chrome.users.ForceEnablePepperVideoDecoderDevApi: PPB_VideoDecoder(Dev) API support.
   forceEnablePepperVideoDecoderDevApi: TYPE_BOOL
@@ -3743,6 +3906,21 @@ chrome.users.HstsPolicyBypassList: HSTS policy bypass list.
   hstsPolicyBypassList: TYPE_LIST
     List of hostnames that will bypass the HSTS policy check . Enter a list of hostnames that will be exempt from the HSTS policy check.
 
+chrome.users.HttpAllowlist: HTTP Allowlist.
+  httpAllowlist: TYPE_LIST
+    Allowed HTTP URLs. Configures support of HTTPS allowlist.
+
+chrome.users.HttpsOnlyMode: Allow HTTPS-Only Mode to be enabled.
+  httpsOnlyMode: TYPE_ENUM
+    USER_CHOICE: Allow users to enable HTTPS-Only Mode.
+    DISALLOWED: Do not allow users to enable HTTPS-Only Mode.
+    FORCE_ENABLED: Force enable HTTPS-Only Mode.
+
+chrome.users.HttpsUpgradesEnabled: Automatic HTTPS upgrades.
+  httpsUpgradesEnabled: TYPE_BOOL
+    true: Allow HTTPS upgrades.
+    false: Do not allow HTTPS upgrades.
+
 chrome.users.IdleSettings: Idle settings.
   idleTimeoutMinutes: TYPE_STRING
     Idle time in minutes. Leave empty for system default.
@@ -3837,7 +4015,7 @@ chrome.users.IntegratedWebAuthenticationAllowed: Login credentials for network a
 
 chrome.users.IntensiveWakeUpThrottlingEnabled: Javascript IntensiveWakeUpThrottling.
   intensiveWakeUpThrottlingEnabled: TYPE_ENUM
-    UNSET: Allow throttling of background JavaScript timers to be controlled by Chrome's logic and configurable by users.
+    UNSET: Allow the user to decide.
     FALSE: Force no throttling of background JavaScript timers.
     TRUE: Force throttling of background JavaScript timers.
 
@@ -3950,6 +4128,11 @@ chrome.users.LensCameraAssistedSearchEnabled: Google Lens camera assisted search
     true: Allow enterprise user to use Google Lens camera assisted search.
     false: Do not allow enterprise user to use Google Lens camera assisted search.
 
+chrome.users.LensDesktopNtpSearchEnabled: New Tab page Google Lens button.
+  lensDesktopNtpSearchEnabled: TYPE_BOOL
+    true: Show the Google Lens button in the search box on the New Tab page.
+    false: Do not show the Google Lens button in the search box on the New Tab page.
+
 chrome.users.LensRegionSearchEnabled: Google Lens region search.
   lensRegionSearchEnabled: TYPE_BOOL
     true: Enable Google Lens region search.
@@ -3973,7 +4156,7 @@ chrome.users.LockScreen: Lock screen.
 chrome.users.LockScreenMediaPlaybackEnabled: Lock screen media playback.
   lockScreenMediaPlaybackEnabled: TYPE_BOOL
     true: Allow users to play media when the device is locked.
-    false: Do not allow users to play media when the device is locked .
+    false: Do not allow users to play media when the device is locked.
 
 chrome.users.LoginDisplayPasswordButtonEnabled: Display password button.
   loginDisplayPasswordButtonEnabled: TYPE_BOOL
@@ -4017,6 +4200,11 @@ chrome.users.MetricsReportingEnabled: Metrics reporting.
     UNSET: Allow the user to decide.
     FALSE: Do not send anonymous reports of usage and crash-related data to Google.
     TRUE: Send anonymous reports of usage and crash-related data to Google.
+
+chrome.users.MixedContentAutoupgradeEnabled: Mixed content autoupgrading.
+  mixedContentAutoupgradeEnabled: TYPE_BOOL
+    true: Enable mixed content autoupgrading.
+    false: Disable mixed content autoupgrading.
 
 chrome.users.MobileManagement: Chrome on Android.
   enableMobileChromePolicies: TYPE_BOOL
@@ -4074,6 +4262,11 @@ chrome.users.NetworkServiceSandboxEnabled: Network service sandbox.
     FALSE: Disable the network service sandbox.
     TRUE: Enable the network service sandbox.
 
+chrome.users.NewBaseUrlInheritanceBehaviorAllowed: Enable the feature NewBaseUrlInheritanceBehavior.
+  newBaseUrlInheritanceBehaviorAllowed: TYPE_BOOL
+    true: NewBaseUrlInheritanceBehavior feature available.
+    false: NewBaseUrlInheritanceBehavior feature disabled.
+
 chrome.users.NewTabPageLocation: New tab page.
   newTabPageLocation: TYPE_STRING
     New tab URL (leave empty for default). Specifies the URL of the page that should load when Chrome opens a new tab.
@@ -4102,8 +4295,8 @@ chrome.users.NtpCardsVisible: Show cards on the New Tab Page.
 
 chrome.users.NtpContentSuggestionsEnabled: New Tab page content suggestions.
   ntpContentSuggestionsEnabled: TYPE_BOOL
-    true: Show content suggestions on the New Tab page .
-    false: Do not show content suggestions on the New Tab page .
+    true: Show content suggestions on the New Tab page.
+    false: Do not show content suggestions on the New Tab page.
 
 chrome.users.NtpCustomBackgroundEnabled: New Tab page background.
   ntpCustomBackgroundEnabled: TYPE_BOOL
@@ -4115,6 +4308,11 @@ chrome.users.NtpMiddleSlotAnnouncementVisible: Middle slot announcement on the N
     true: Show the middle slot announcement on the New Tab Page if it is available.
     false: Do not show the middle slot announcement on the New Tab Page even if it is available.
 
+chrome.users.OffsetParentNewSpecBehaviorEnabled: Enable legacy HTMLElement offset behavior.
+  offsetParentNewSpecBehaviorEnabled: TYPE_BOOL
+    true: Use new offset behavior.
+    false: Use legacy offset behavior.
+
 chrome.users.OnlineRevocationChecks: Online revocation checks.
   enableOnlineRevocationChecks: TYPE_BOOL
     true: Perform online OCSP/CRL checks.
@@ -4124,6 +4322,11 @@ chrome.users.OptimizationGuideFetchingEnabled: Optimization Guide Fetching.
   optimizationGuideFetchingEnabled: TYPE_BOOL
     true: Enable fetching of page load metadata and machine learning models to enhance the browsing experience.
     false: Disable fetching of page load metadata and machine learning models that enhance the browsing experience.
+
+chrome.users.OriginAgentClusterDefaultEnabled: Origin-keyed agent clustering.
+  originAgentClusterDefaultEnabled: TYPE_BOOL
+    true: Use origin-keyed agent clusters.
+    false: Use site-keyed agent clusters.
 
 chrome.users.OsColorMode: ChromeOS color mode.
   osColorMode: TYPE_ENUM
@@ -4178,6 +4381,10 @@ chrome.users.PdfAnnotationsEnabled: PDF Annotations.
     true: Allow the PDF viewer to annotate PDFs.
     false: Do not allow the PDF viewer to annotate PDFs.
 
+chrome.users.PdfLocalFileAccessAllowedForDomains: Local file access to file:// URLs in the PDF Viewer.
+  pdfLocalFileAccessAllowedForDomains: TYPE_LIST
+    Allowed URLs. List of file URLs with local access enabled in the PDF viewer.
+
 chrome.users.PersistentQuotaEnabled: Persistent quota for webkitRequestFileSystem.
   persistentQuotaEnabled: TYPE_BOOL
     true: Enable persistent quota.
@@ -4188,8 +4395,8 @@ chrome.users.PhoneHub: Phone Hub.
     true: Allow Phone Hub to be enabled.
     false: Do not allow Phone Hub to be enabled.
   phoneHubNotificationsAllowed: TYPE_BOOL
-    true: Allow Phone Hub notifications to be enabled. .
-    false: Do not allow Phone Hub notifications to be enabled. .
+    true: Allow Phone Hub notifications to be enabled.
+    false: Do not allow Phone Hub notifications to be enabled.
   phoneHubTaskContinuationAllowed: TYPE_BOOL
     true: Allow Phone Hub task continuation to be enabled.
     false: Do not allow Phone Hub task continuation to be enabled.
@@ -4250,6 +4457,11 @@ chrome.users.Popups: Pop-ups.
     Allow pop-ups on these sites. Urls to allow pop-ups.
   popupsBlockedForUrls: TYPE_LIST
     Block pop-ups on these sites. Urls to block pop-ups.
+
+chrome.users.PpApiSharedImagesSwapChainAllowed: Modern buffer allocation for Graphics3D APIs PPAPI plugin.
+  ppApiSharedImagesSwapChainAllowed: TYPE_BOOL
+    true: Allow new implementation.
+    false: Force old implementation.
 
 chrome.users.PrefixedStorageInfoEnabled: Re-enable window.webkitStorageInfo API.
   prefixedStorageInfoEnabled: TYPE_BOOL
@@ -4643,6 +4855,11 @@ chrome.users.SelectToSpeakEnabled: Select to speak.
     FALSE: Disable select to speak.
     TRUE: Enable select to speak.
 
+chrome.users.SendMouseEventsDisabledFormControlsEnabled: Disabled element MouseEvents.
+  sendMouseEventsDisabledFormControlsEnabled: TYPE_BOOL
+    true: Dispatch most MouseEvents from disabled control elements.
+    false: Do not dispatch MouseEvents from disabled control elements.
+
 chrome.users.SerialAllowUsbDevicesForUrls: Web Serial API allowed devices.
   url: TYPE_STRING
   device: TYPE_LIST
@@ -4676,6 +4893,11 @@ chrome.users.ShelfAutoHideBehavior: Shelf auto-hiding.
     ALWAYS_AUTO_HIDE_SHELF: Always auto-hide the shelf.
     NEVER_AUTO_HIDE_SHELF: Never auto-hide the shelf.
 
+chrome.users.ShoppingListEnabled: Shopping list.
+  shoppingListEnabled: TYPE_BOOL
+    true: Enable the shopping list feature.
+    false: Disable the shopping list feature.
+
 chrome.users.ShowAccessibilityOptionsInSystemTrayMenu: Accessibility options in the system tray menu.
   showAccessibilityOptionsInSystemTrayMenu: TYPE_ENUM
     UNSET: Allow the user to decide.
@@ -4688,9 +4910,15 @@ chrome.users.ShowAppsShortcutInBookmarkBar: Apps shortcut in the bookmark bar.
     FALSE: Hide the apps shortcut from the bookmark bar.
     TRUE: Show the apps shortcut in the bookmark bar.
 
+chrome.users.ShowCastSessionsStartedByOtherDevices: Show media controls for Google Cast sessions started by other devices on the local network.
+  showCastSessionsStartedByOtherDevices: TYPE_ENUM
+    UNSET: Use the system default.
+    FALSE: Do not show media controls for Google Cast sessions started by other devices.
+    TRUE: Show media controls for Google Cast sessions started by other devices.
+
 chrome.users.ShowFullUrlsInAddressBar: URLs in the address bar.
   showFullUrlsInAddressBar: TYPE_ENUM
-    UNSET: Display the default URL. Users may switch to the full URL unless on a managed ChromeOS device.
+    UNSET: Allow the user to decide.
     FALSE: Display the default URL.
     TRUE: Display the full URL.
 
@@ -4824,6 +5052,11 @@ chrome.users.StickyKeysEnabled: Sticky keys.
     FALSE: Disable sticky keys.
     TRUE: Enable sticky keys.
 
+chrome.users.StrictMimetypeCheckForWorkerScriptsEnabled: Strict MIME type checking for worker scripts.
+  strictMimetypeCheckForWorkerScriptsEnabled: TYPE_BOOL
+    true: Require a JavaScript MIME type for worker scripts.
+    false: Use lax MIME type checking for worker scripts.
+
 chrome.users.SuggestedContentEnabled: Suggested content.
   suggestedContentEnabled: TYPE_BOOL
     true: Enable suggested content.
@@ -4895,10 +5128,22 @@ chrome.users.ThirdPartyCookieBlocking: Third-party cookie blocking.
     FALSE: Allow third-party cookies.
     TRUE: Disallow third-party cookies.
 
+chrome.users.ThirdPartyStoragePartitioningSettings: Third-party storage partitioning.
+  defaultThirdPartyStoragePartitioningSetting: TYPE_ENUM
+    ALLOW_PARTITIONING: Allow third-party storage partitioning to be enabled.
+    BLOCK_PARTITIONING: Block third-party storage partitioning from being enabled.
+  thirdPartyStoragePartitioningBlockedForOrigins: TYPE_LIST
+    Block third-party storage partitioning for these origins. Specifies top-level origins which block third-party storage partitioning.
+
 chrome.users.ThreeDContent: 3D content.
   disableThreeDApis: TYPE_BOOL
     true: Never allow display of 3D content.
     false: Always allow display of 3D content.
+
+chrome.users.ThrottleNonVisibleCrossOriginIframesAllowed: Throttling of non-visible, cross-origin iframes.
+  throttleNonVisibleCrossOriginIframesAllowed: TYPE_BOOL
+    true: Enable throttling.
+    false: Disable throttling.
 
 chrome.users.TotalMemoryLimitMb: Chrome browser memory limit.
   totalMemoryLimitMb: TYPE_INT64
@@ -4958,6 +5203,16 @@ chrome.users.UrlParamFilterEnabled: URL parameter filtering.
     true: Allow the browser to filter URL parameters.
     false: Disallow any filtering of URL parameters.
 
+chrome.users.UsbDetectorNotificationEnabled: USB device detected notification.
+  usbDetectorNotificationEnabled: TYPE_BOOL
+    true: Show notifications when USB devices are detected.
+    false: Do not show notifications when USB devices are detected.
+
+chrome.users.UseMojoVideoDecoderForPepperAllowed: Use a new decoder for hardware accelerated video decoding.
+  useMojoVideoDecoderForPepperAllowed: TYPE_BOOL
+    true: Allow Pepper to use the new video decoder.
+    false: Force Pepper to use the legacy video decoder.
+
 chrome.users.UserAgentClientHintsEnabled: User-Agent client hints.
   userAgentClientHintsEnabled: TYPE_BOOL
     true: Allow User-Agent client hints.
@@ -4973,6 +5228,11 @@ chrome.users.UserAgentReduction: User-Agent Reduction.
     DEFAULT: Allow reduction controlled via Field-Trials and Origin-Trials.
     FORCE_DISABLED: Disable reduction for all origins.
     FORCE_ENABLED: Enable reduction for all origins.
+
+chrome.users.UserBorealisAllowed: Steam on ChromeOS.
+  userBorealisAllowed: TYPE_BOOL
+    true: Allow Steam on ChromeOS.
+    false: Do not allow Steam on ChromeOS.
 
 chrome.users.UserDataSnapshotRetentionLimit: User data snapshot limits.
   userDataSnapshotRetentionLimit: TYPE_INT64
