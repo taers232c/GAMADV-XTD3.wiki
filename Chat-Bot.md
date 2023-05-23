@@ -206,7 +206,7 @@ gam delete chatmessage name spaces/AAAADi-pvqc/messages/PKJrx90ooIU.PKJrx90ooIU
 Display the given Chat message.
 
 ```
-gam display chatmessage name <ChatMessage>
+gam info chatmessage name <ChatMessage>
         [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
@@ -214,7 +214,7 @@ By default, Gam displays the information as an indented list of keys and values.
 
 ### Example
 ```
-gam display chatmessage name spaces/AAAADi-pvqc/messages/PKJrx90ooIU.PKJrx90ooIU
+gam info chatmessage name spaces/AAAADi-pvqc/messages/PKJrx90ooIU.PKJrx90ooIU
 ```
 
 ----
