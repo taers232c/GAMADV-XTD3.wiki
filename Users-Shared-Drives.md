@@ -2,6 +2,7 @@
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
 - [Definitions](#definitions)
+- [GUI API permission name mapping](#gui-api-permission-name-mapping)
 - [Display Shared Drive themes](#display-shared-drive-themes)
 - [Manage Shared Drives](#manage-shared-drives)
   - [Create a Shared Drive](#create-a-shared-drive)
@@ -146,6 +147,16 @@ sharingfoldersrequiresorganizerpermission false
 allowcontentmanagerstosharefolders false
 sharingfoldersrequiresorganizerpermission true
 ```
+
+## GUI API permission name mapping
+
+| GUI setting | API setting |
+|------------|------------|
+| Manager | organizer |
+| Content manager | fileOrganizer |
+| Contributor | writer |
+| Commenter | commenter |
+| Viewer | reader |
 
 ## Display Shared Drive themes
 ```

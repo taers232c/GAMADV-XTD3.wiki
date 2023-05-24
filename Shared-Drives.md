@@ -3,6 +3,7 @@
 - [Query documentation](#query-documentation)
 - [Definitions](#definitions)
 - [Introduction](#introduction)
+- [GUI API permission name mapping](#gui-api-permission-name-mapping)
 - [Display Shared Drive themes](#display-shared-drive-themes)
 - [Manage Shared Drives](#manage-shared-drives)
   - [Create a Shared Drive](#create-a-shared-drive)
@@ -171,6 +172,16 @@ Three forms of the commands are available:
 * `gam action ...` - The administrator named in oauth2.txt is used, domain administrator access implied
 * `gam <UserTypeEntity> action ... adminaccess` - The user named in `<UserTypeEntty>` is used, adminaccess indicates that the user is a domain administrator
 * `gam <UserTypeEntity> action ...` - The user named in `<UserTypeEntty>` is used, access is limited to drives for which they are an organizer
+
+## GUI API permission name mapping
+
+| GUI setting | API setting |
+|------------|------------|
+| Manager | organizer |
+| Content manager | fileOrganizer |
+| Contributor | writer |
+| Commenter | commenter |
+| Viewer | reader |
 
 ## Display Shared Drive themes
 ```
