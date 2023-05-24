@@ -68,7 +68,11 @@
 <JSONData> ::= (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |
 
 <DriveFileACLRole> ::=
-        commenter|contentmanager|editor|fileorganizer|organizer|owner|reader|writer
+        manager|organizer|owner|
+        contentmanager|fileorganizer|
+        contributor|writer|editor|
+        commenter|
+        viewer|reader
 <DriveFileACLType> ::= anyone|domain|group|user
 <DriveFilePermission> ::=
         anyone|anyonewithlink|
@@ -116,7 +120,12 @@
 <DrivePermissionsFieldNameList> ::= "<DrivePermissionsFieldName>(,<DrivePermissionsFieldName>)*"
 
 <QueryTeamDrive> ::= <String> See: https://developers.google.com/drive/api/v3/search-parameters
-<SharedDriveACLRole> ::= commenter|contentmanager|fileorganizer|manager|organizer|reader|writer
+<SharedDriveACLRole> ::=
+        manager|organizer|owner|
+        contentmanager|fileorganizer|
+        contributor|writer|editor|
+        commenter|
+        viewer|reader
 <SharedDriveACLRoleList> ::= "<SharedDriveACLRole>(,<SharedDriveACLRole>)*"
 <SharedDriveID> ::= <String>
 <SharedDriveName> ::= <String>

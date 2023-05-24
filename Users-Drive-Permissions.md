@@ -84,11 +84,11 @@ specify `basicpermissions` and additional permission fields, e.g., `permissions.
         title_natural|
         viewedbymedate|viewedbymetime
 <DriveFileACLRole> ::=
-        commenter|
-        contentmanager|fileorganizer|
-        contributor|editor|writer|
         manager|organizer|owner|
-        reader|viewer
+        contentmanager|fileorganizer|
+        contributor|writer|editor|
+        commenter|
+        viewer|reader
 <DriveFileACLRoleList> ::= "<DriveFileACLRole>(,<DriveFileACLRole>)*"
 <DriveFileACLType> ::= anyone|domain|group|user
 <DriveFilePermission> ::=

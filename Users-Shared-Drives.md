@@ -68,7 +68,11 @@
 <JSONData> ::= (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |
 
 <DriveFileACLRole> ::=
-        commenter|contentmanager|editor|fileorganizer|organizer|owner|reader|writer
+        manager|organizer|owner|
+        contentmanager|fileorganizer|
+        contributor|writer|editor|
+        commenter|
+        viewer|reader
 <DriveFileACLType> ::= anyone|domain|group|user
 <DriveFilePermission> ::=
         anyone|anyonewithlink|
@@ -97,7 +101,12 @@
          <CSVkmdSelector> |
          <CSVDataSelector>
 
-<SharedDriveACLRole> ::= commenter|contentmanager|fileorganizer|manager|organizer|reader|writer
+<SharedDriveACLRole> ::=
+        manager|organizer|owner|
+        contentmanager|fileorganizer|
+        contributor|writer|editor|
+        commenter|
+        viewer|reader
 <SharedDriveACLRoleList> ::= "<SharedDriveACLRole>(,<SharedDriveACLRole>)*"
 <SharedDriveID> ::= <String>
 <SharedDriveName> ::= <String>
