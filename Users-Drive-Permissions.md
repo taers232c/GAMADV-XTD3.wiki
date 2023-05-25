@@ -157,6 +157,7 @@ See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Drive-Ownership#transfe
 The options `withlink|allowfilediscovery|discoverable` are only valid for ACLs to `anyone` or `domain`.
 
 The option `expiration <Time>` is only valid for `role commenter|contributor|viewer` for files and `commenter|viewer` for folders.
+`<Time>` can not be more that one year in the future.
 
 The option `updatesheetprotectedranges` only applies to items in `<DriveFileEntity>` that are Google Sheets.
 * `updatesheetprotectedranges false` or option omitted
@@ -181,6 +182,9 @@ gam <UserTypeEntity> update drivefileacl <DriveFileEntity> <DriveFilePermissionI
         [showtitles] [nodetails|(csv [todrive <ToDriveAttribute>*] [formatjson [quotechar <Character>]])]
 ```
 There is no change of parents when a new user is updated to be a file's owner.
+
+The option `expiration <Time>` is only valid for `role commenter|contributor|viewer` for files and `commenter|viewer` for folders.
+`<Time>` can not be more that one year in the future.
 
 The option `updatesheetprotectedranges` only applies to items in `<DriveFileEntity>` that are Google Sheets.
 * `updatesheetprotectedranges false` or option omitted

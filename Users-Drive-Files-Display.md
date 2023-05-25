@@ -359,6 +359,8 @@ Use `filepath` to display the path(s) to the files in `<DriveFileEntity>`.
 
 Use `fullpath` to add additional path information indicating that a file is an Orphan or Shared with me.
 
+By default, file path components are separated by `/`; use `pathdelimiter <Character>` to use `<Character>` as the separator.
+
 When `allfields` is specified (or no fields are specified), use `showdrivename` to display Shared(Team) Drive names.
 An additional API call is required to get each Shared(Team) Drive name; the names are cached so there is only one additional
 API call per Shared(Team) Drive.
@@ -425,10 +427,10 @@ Use `returnpathonly` to display just the file path of the files in `<DriveFileEn
 
 Use `fullpath` to add additional path information indicating that a file is an Orphan or Shared with me.
 
+By default, file path components are separated by `/`; use `pathdelimiter <Character>` to use `<Character>` as the separator.
+
 The `stripcrsfromname` option strips nulls, carriage returns and linefeeds from drive file names.
 Use this option if you discover filenames containing these special characters; it is not common.
-
-The `fullpath` option adds additional path information indicating that a file is an Orphan or Shared with me.
 
 By default, when printing file paths, all paths for a file are displayed on the same row; use `oneitemperrow` to
 have each file path displayed on a separate row.
@@ -932,6 +934,8 @@ If a query or select is performed, use these options to get file path informatio
 * `fullpath` - For files and folders, display the full path(s) to them starting at the root (My Drive or Shared Drive)
 * `addpathstojson` - When this option and `formatjson` are specified, the path information will be included in the
 JSON data rather than as additional columns
+
+By default, file path components are separated by `/`; use `pathdelimiter <Character>` to use `<Character>` as the separator.
 
 By default, only the fields `id` and `webViewLink` are displayed.
 * `allfields` - Display all file fields

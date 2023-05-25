@@ -64,7 +64,7 @@ Use [Users - Drive - Transfer](Users-Drive-Transfer) for more complex ownership 
 gam <UserTypeEntity> transfer ownership <DriveFileEntity> <UserItem>
         [<DriveFileParentAttribute>] [includetrashed] [norecursion [<Boolean>]]
         (orderby <DriveOrderByFieldName> [ascending|descending])*
-        [preview] [filepath] [buildtree] [todrive <ToDriveAttribute>*]
+        [preview] [filepath] [pathdelimiter <Character>] [buildtree] [todrive <ToDriveAttribute>*]
 ```
 By default, there is no change of parents for the transferred files/folders, they remain in their current location.
 * `<DriveFileParentAttribute>` - Specify a parent folder in the My Drive of the target user `<UserItem>`.
@@ -85,6 +85,7 @@ If buildtree is specified, you will see the full path to each file. If buildtree
 relative file path starting from the top level folder being transferred.
 * `preview` - Output a CSV file showing what files will have their ownership transferred.
 * `filepath` - Show full path to files in CSV file.
+* `pathdelimiter <Character>` - By default, file path components are separated by `/`; use `<Character>` as the separator instead.
 * `buildtree` - Download all user files so that full filepath information is available.
 
 ## Claim ownership of files that other users own
@@ -98,7 +99,7 @@ gam <UserTypeEntity> claim ownership <DriveFileEntity>
         [restricted [<Boolean>]] [writerscanshare|writerscantshare [<Boolean>]]
         [keepuser | (retainrole reader|commenter|writer|editor|none)] [noretentionmessages]
         (orderby <DriveOrderByFieldName> [ascending|descending])*
-        [preview] [filepath] [buildtree] [todrive <ToDriveAttribute>*]
+        [preview] [filepath] [pathdelimiter <Character>] [buildtree] [todrive <ToDriveAttribute>*]
 ```
 By default, there is no change of parents for the claimed files/folders, they remain in their current location.
 * `<DriveFileParentAttribute>` - Specify a parent folder in the My Drive of the claiming user `<UserTypeEntity>`.
@@ -135,4 +136,5 @@ If buildtree is specified, you will see the full path to each file. If buildtree
 relative file path starting from the top level folder being transferred.
 * `preview` - Output a CSV file showing what files will have their ownership transferred.
 * `filepath` - Show full path to files in CSV file.
+* `pathdelimiter <Character>` - By default, file path components are separated by `/`; use `<Character>` as the separator instead.
 * `buildtree` - Download all user files so that full filepath information is available.
