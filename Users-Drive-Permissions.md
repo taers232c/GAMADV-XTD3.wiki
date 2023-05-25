@@ -3,12 +3,14 @@
 - [Query documentation](#query-documentation)
 - [Permission Matches](Permission-Matches)
 - [Definitions](#definitions)
+- [GUI API permission name mapping](#gui-api-permission-name-mapping)
 - [Manage file permissions/sharing](#manage-file-permissionssharing)
 - [Display file permissions/sharing](#display-file-permissionssharing)
 - [Delete all ACLs except owner from a file](#delete-all-acls-except-owner-from-a-file)
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/permissions
 * https://developers.google.com/drive/api/v3/ref-single-parent
+* https://support.google.com/a/users/answer/13005112#set-expiration-date
 
 ## Query documentation
 * https://developers.google.com/drive/api/v3/search-files
@@ -118,6 +120,16 @@ specify `basicpermissions` and additional permission fields, e.g., `permissions.
          <CSVkmdSelector> |
          <CSVDataSelector>
 ```
+## GUI API permission name mapping
+
+| GUI setting | API setting |
+|------------|------------|
+| Manager | organizer |
+| Content manager | fileOrganizer |
+| Contributor | writer |
+| Commenter | commenter |
+| Viewer | reader |
+
 ## Manage file permissions/sharing
 ### Process single ACLs.
 ### Create
@@ -144,7 +156,7 @@ See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Drive-Ownership#transfe
 
 The options `withlink|allowfilediscovery|discoverable` are only valid for ACLs to `anyone` or `domain`.
 
-The option `expiration <Time>` is only valid for `role commenter|reader|viewer`.
+The option `expiration <Time>` is only valid for `role commenter|contributor|viewer` for files and `commenter|viewer` for folders.
 
 The option `updatesheetprotectedranges` only applies to items in `<DriveFileEntity>` that are Google Sheets.
 * `updatesheetprotectedranges false` or option omitted
