@@ -906,7 +906,9 @@ select <DriveFileEntity> [selectsubquery <QueryDriveFile>]
 These options can be used instead of the query options to select a specific folder to display.
 * `select <DriveFileEntity>` - All files in the selected folder and below are shown.
   * To select the root folder of My Drive, use its `<DriveFolderID>` obtained by `gam user <UserItem> show fileinfo root id`
-  * Starting in version 6.22.14, you an select the root folder of My Drive with `rootid`.
+    * `select <IDfrom Above>`
+  * Starting in version 6.22.14, you can select the root folder of My Drive with `rootid`.
+    * `select rootid`
 * `selectsubquery <QueryDriveFile>` - Only the files in the selected folder that match the query are shown.
 
 The `norecursion` and `depth <Number>` arguments control which files or folders within a selected folder are listed.
