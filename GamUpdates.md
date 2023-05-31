@@ -10,6 +10,13 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.59.18
+
+Updated `gam <UserTypeEntity> update drivefile <DriveFileEntity>` to handle the following error:
+```
+ERROR: 403: fileWriterTeamDriveMoveInDisabled - The domain administrator has not allowed writers to move items into a shared drive.
+```
+
 ### 6.59.17
 
 Added option `pathdelimiter <Character>` to the following commands that causes GAM to separate
