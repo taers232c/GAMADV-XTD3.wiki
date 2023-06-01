@@ -119,6 +119,7 @@ Service Account Access
 * [Users - Calendars](Users-Calendars)
 * [Users - Calendars - Access](Users-Calendars-Access)
 * [Users - Calendars - Events](Users-Calendars-Events)
+* [Users - Chat](Users-Chat)
 * [Users - Classroom - Profile](Users-Classroom-Profile)
 * [Users - Deprovision](Users-Deprovision)
 * [Users - Contacts](Users-People-Contacts-Profiles)
