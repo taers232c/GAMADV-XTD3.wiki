@@ -57,12 +57,6 @@ Since GAM 6.04.00, GAM is capable of acting as a Chat Bot and sending messages t
 * For Connection Settings, choose "Cloud Pub/Sub" and enter "no-topic" for the topic name. GAM doesn't yet listen to pub/sub so this option is not used.
 * Configure permissions for who your bot can chat. The recommendation is everyone in your domain.
 * Save changes.
-* Log in to the admin console
-* Go to Apps/Google Workspace Marketplace apps
-* For each OU where you want the Chat Bot available
-  * Click Settings in the upper right
-  * Select `Allow users to install any app from Google Workspace Marketplace`
-  * Click Save
 
 ----
 
