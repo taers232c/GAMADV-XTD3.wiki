@@ -58,6 +58,8 @@ gam user user@domain.com update serviceaccount
 	groupchat|
 	directmessage
 <ChatSpaceTypeList> ::= "<ChatSpaceType>(,<ChatSpaceType>)*"
+<ChatMessageID> ::= client-<String>
+        <String> must contain only lowercase letters, numbers, and hyphens up to 56 characters in length.
 ```
 
 
@@ -126,8 +128,8 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Manage Chat Members
 ### Add a member to a chat space
 ```
-gam <UserTypeEntity> create chatmember space <ChatSpace> member <UserItem>
-        [type human|bot]
+gam <UserTypeEntity> create chatmember space <ChatSpace>
+        (user <UserItem> [type human|bot])|(group <GroupItem>)
         [formatjson]
 ```
 By default, Gam displays the information about the member as an indented list of keys and values.
@@ -150,15 +152,19 @@ By default, Gam displays the information as an indented list of keys and values.
 ### Display information about all chat members in a chat space
 ```
 gam <UserTypeEntity> show chatmembers space <ChatSpace>
+        [showinvited [<Boolean>]] [filter <String>]
         [formatjson]
 ```
+
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 
 ```
 gam <UserTypeEntity> print chatmembers [todrive <ToDriveAttribute>*] space <ChatSpace>
+        [showinvited [<Boolean>]] [filter <String>]
         [formatjson [quotechar <Character>]]
 ```
+
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
 
@@ -167,6 +173,25 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
+
+By default, only `JOINED` members are displayed; use `showinvited` to also display `INVITED` members.
+
+Use `filter <String>` to filter memberships by a member's `role `and `member.type`.
+* To filter by role, set role to ROLE_MEMBER or ROLE_MANAGER.
+* To filter by type, set member.type to HUMAN or BOT.
+* To filter by both role and type, use the AND operator.
+* To filter by either role or type, use the OR operator.
+
+For example, the following queries are valid:
+```
+role = "ROLE_MANAGER" OR role = "ROLE_MEMBER"
+member.type = "HUMAN" AND role = "ROLE_MANAGER"
+```
+The following queries are invalid:
+```
+member.type = "HUMAN" AND member.type = "BOT"
+role = "ROLE_MANAGER" AND role = "ROLE_MEMBER"
+```
 
 ## Manage Chat Messages
 ### Create a chat message in a space
@@ -177,14 +202,24 @@ Chat supports [simple formatting](https://developers.google.com/chat/reference/m
 ```
 gam <UserTypeEntity> create chatmessage space <ChatSpace> [thread <ChatThread>]
         <ChatContent>
+        [messageId <ChatMessageID>]
+        [(thread <ChatThread>)|(threadkey <String>) [replyoption fail|fallbacktonew]]
 ```
-By default, a new message thread is created; use `thread <ChatThread>` to append the message to an existing thread.
-
 Specify the source of the message:
 * `text <String>` - The message is `<String>`
 * `textfile <FileName> [charset <CharSet>]` - The message is read from a local file
 * `gdoc <UserGoogleDoc>` - The message is read from a Google Doc.
 * `gcsdoc <StorageBucketObjectName>` - The message is read from a Google Cloud Storage file.
+
+By default, a new message thread is created; use `thread <ChatThread>` or `threadkey <String>` to create the message as a reply to an existing thread.
+Use `replyoption` to specify what happens if the specified thread does not exist:
+* `fail` - If the thread soes not exiat, a `Not Found` error is generated
+* `fallbacktonew` - If the thread does not exist, start a new thread
+
+The first time you reply to a thread you must use `thread <ChatThread>`; if you also specify `threadkey <String>`
+then you can use just `threadkey <String>` in subsequent replies.
+
+If you specify `thread` or `threadkey` but not `replyoption`, the default is `fail'.
 
 ### Examples
 This example creates a new chat message in the given room.
@@ -239,6 +274,7 @@ Display a specific Chat message.
 
 ```
 gam <UserTypeEntity> info chatmessage name <ChatMessage>
+        [filter <String>]
         [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
@@ -252,6 +288,7 @@ gam user user@domain.com info chatmessage name spaces/AAAADi-pvqc/messages/PKJrx
 ### Display information about all chat messages in a chat space
 ```
 gam <UserTypeEntity> show chatmessages space <ChatSpace>
+        [showdeleted [<Boolean>]] [filter <String>]
         [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
@@ -259,6 +296,7 @@ By default, Gam displays the information as an indented list of keys and values.
 
 ```
 gam <UserTypeEntity> print chatmessages [todrive <ToDriveAttribute>*] space <ChatSpace>
+        [showdeleted [<Boolean>]] [filter <String>]
         [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
@@ -269,3 +307,22 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
+
+By default, deleted messages are not displayed; use `showdeleted` to also display deleted messages.
+
+Use `filter <String>` to filter messages by `createTime' and `thread.name`.
+
+To filter messages by the date they were created, specify the createTime with a timestamp in RFC-3339 format and double quotation marks. For example, "2023-04-21T11:30:00-04:00".
+* Use the greater than operator `>` to list messages that were created after a timestamp.
+* Use the less than operator `<` to list messages that were created before a timestamp.
+* To filter messages within a time interval, use the AND operator between two timestamps.
+* To filter by thread, specify the thread.name, formatted as spaces/{space}/threads/{thread}. You can only specify one thread.name per query.
+* To filter by both thread and date, use the AND operator in your query.
+
+For example, the following queries are valid:
+```
+createTime > "2012-04-21T11:30:00-04:00"
+createTime > "2012-04-21T11:30:00-04:00" AND thread.name = spaces/AAAAAAAAAAA/threads/123
+createTime > "2012-04-21T11:30:00+00:00" AND createTime < "2013-01-01T00:00:00+00:00" AND thread.name = spaces/AAAAAAAAAAA/threads/123
+thread.name = spaces/AAAAAAAAAAA/threads/123
+```
