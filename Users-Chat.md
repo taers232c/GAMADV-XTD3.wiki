@@ -1,5 +1,6 @@
 # Users - Chat
 - [API documentation](#api-documentation)
+- [Introduction](#introduction)
 - [Definitions](#definitions)
 - [Manage Chat Spaces](#manage-chat-spaces)
 - [Display Chat Spaces](#display-chat-spaces)
@@ -12,6 +13,20 @@
 * https://developers.google.com/chat/concepts
 * https://developers.google.com/chat/reference/rest
 * https://support.google.com/chat/answer/7655820
+
+## Introduction
+These features were added in version 6.60.00.
+
+To use these commands you must update your service account authorization.
+```
+gam user user@domain.com update serviceaccount
+
+[*]  3)  Chat API - Memberships (supports readonly)
+[*]  4)  Chat API - Messages (supports readonly)
+[*]  5)  Chat API - Spaces (supports readonly)
+[*]  6)  Chat API - Spaces Delete
+
+```
 
 ## Definitions
 * [Drive File Selection](Drive-File-Selection) for symbols not listed here, such as `<DriveFileIDEntity>`
@@ -113,7 +128,6 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ```
 gam <UserTypeEntity> create chatmember space <ChatSpace> member <UserItem>
         [type human|bot]
-        [notification always|less_with_new_threads|less|never}
         [formatjson]
 ```
 By default, Gam displays the information about the member as an indented list of keys and values.

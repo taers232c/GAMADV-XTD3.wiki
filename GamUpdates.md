@@ -10,6 +10,14 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.60.00
+
+Added initial support for user chat spaces. This is a work in progress, test and report any problems.
+
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Chat
+
+Improved performance of `gam <UserTypeEntity> delete|move|update othercontacts`.
+
 ### 6.59.18
 
 Updated `gam <UserTypeEntity> update drivefile <DriveFileEntity>` to handle the following error:
