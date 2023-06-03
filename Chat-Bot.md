@@ -154,12 +154,13 @@ Create a chat message in a space. Messages are limited to 4,096 characters and w
 
 Chat supports [simple formatting](https://developers.google.com/chat/reference/message-formats/basic#using_formatted_text_in_messages) allowing you to bold, underline, italics and strikethrough your text.
 ```
-gam create chatmessage space <ChatSpace> [thread <ChatThread>]
+gam create chatmessage space <ChatSpace>
         <ChatContent>
-        [messageId <ChatMessageID>] [(thread <ChatThread>)|(threadkey <String>)]
-        [replyoption fail|fallbacktonew]
+        [messageId <ChatMessageID>]
+        [(thread <ChatThread>)|(threadkey <String>) [replyoption fail|fallbacktonew]]
+        [returnidonly]
 ```
-Specify the source of the message:
+Specify the text of the message: `<ChatContent>`
 * `text <String>` - The message is `<String>`
 * `textfile <FileName> [charset <CharSet>]` - The message is read from a local file
 * `gdoc <UserGoogleDoc>` - The message is read from a Google Doc.
@@ -167,8 +168,16 @@ Specify the source of the message:
 
 By default, a new message thread is created; use `thread <ChatThread>` or `threadkey <String>` to create the message as a reply to an existing thread.
 Use `replyoption` to specify what happens if the specified thread does not exist:
-* `fail` - If the thread soes not exiat, a `NOT FOUND` error is generated
+* `fail` - If the thread soes not exiat, a `Not Found` error is generated
 * `fallbacktonew` - If the thread does not exist, start a new thread
+
+The first time you reply to a thread you must use `thread <ChatThread>`; if you also specify `threadkey <String>`
+then you can use just `threadkey <String>` in subsequent replies.
+
+If you specify `thread` or `threadkey` but not `replyoption`, the default is `fail'.
+
+By default, details about the chat message are displayed.
+* `returnidonly` - Display the chat message name only
 
 ### Examples
 This example creates a new chat message in the given room.

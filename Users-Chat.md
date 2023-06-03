@@ -85,10 +85,11 @@ gam <UserTypeEntity> create chatspace
         [type <ChatSpaceType>]
         [description <String>] [guidelines <String>]
         [history <Boolean>]
-        [formatjson]
+        [formatjson|returnidonly]
 ```
 By default, Gam displays the information about the created chatspace as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
+* `returnidonly` - Display the chatspace name only
 
 ### Update a chat space
 ```
@@ -144,10 +145,11 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ```
 gam <UserTypeEntity> create chatmember space <ChatSpace>
         (user <UserItem> [type human|bot])|(group <GroupItem>)
-        [formatjson]
+        [formatjson|returnidonly]
 ```
-By default, Gam displays the information about the member as an indented list of keys and values.
+By default, Gam displays the information about the chatmember as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
+* `returnidonly` - Display the chatmember name only
 
 ### Delete a member from a chat space
 ```
@@ -214,12 +216,13 @@ Messages are limited to 4,096 characters and will be trimmed to that length.
 
 Chat supports [simple formatting](https://developers.google.com/chat/reference/message-formats/basic#using_formatted_text_in_messages) allowing you to bold, underline, italics and strikethrough your text.
 ```
-gam <UserTypeEntity> create chatmessage space <ChatSpace> [thread <ChatThread>]
+gam <UserTypeEntity> create chatmessage space <ChatSpace>
         <ChatContent>
         [messageId <ChatMessageID>]
         [(thread <ChatThread>)|(threadkey <String>) [replyoption fail|fallbacktonew]]
+        [returnidonly]
 ```
-Specify the source of the message:
+Specify the text of the message: `<ChatContent>`
 * `text <String>` - The message is `<String>`
 * `textfile <FileName> [charset <CharSet>]` - The message is read from a local file
 * `gdoc <UserGoogleDoc>` - The message is read from a Google Doc.
@@ -235,6 +238,9 @@ then you can use just `threadkey <String>` in subsequent replies.
 
 If you specify `thread` or `threadkey` but not `replyoption`, the default is `fail'.
 
+By default, details about the chatmessage are displayed.
+* `returnidonly` - Display the chatmessage name only
+
 ### Examples
 This example creates a new chat message in the given room.
 ```
@@ -242,15 +248,15 @@ gam user user@domain.com create chatmessage space spaces/iEMj8AAAAAE text "Hello
 ```
 This example creates a formatted message and posts it to an existing thread
 ```
-gam user user@domain.comcreate chatmessage space spaces/AAAADi-pvqc thread spaces/AAAADi-pvqc/threads/FMNw-iE9jN4 text "*Bold* _Italics_ ~Strikethrough~"
+gam user user@domain.com create chatmessage space spaces/AAAADi-pvqc thread spaces/AAAADi-pvqc/threads/FMNw-iE9jN4 text "*Bold* _Italics_ ~Strikethrough~"
 ```
 This example reads the MotD.txt file and posts its contents to Chat.
 ```
-gam user user@domain.comcreate chatmessage spaces spaces/AAAADi-pvqc textfile MotD.txt
+gam user user@domain.com create chatmessage spaces spaces/AAAADi-pvqc textfile MotD.txt
 ```
 This example reads the Google Doc MotD and posts its contents to Chat.
 ```
-gam user user@domain.comcreate chatmessage spaces spaces/AAAADi-pvqc gdoc announcements@domain.com name "MotD"
+gam user user@domain.com create chatmessage spaces spaces/AAAADi-pvqc gdoc announcements@domain.com name "MotD"
 ```
 
 ### Update a Chat Message
@@ -259,7 +265,7 @@ Updates and rewrites an existing Chat message. Message will show as edited and n
 gam <UserTypeEntity> update chatmessage name <ChatMessage>
         <ChatContent>
 ```
-Specify the source of the message:
+Specify the text of the message: `<ChatContent>`
 * `text <String>` - The message is `<String>`
 * `textfile <FileName> [charset <CharSet>]` - The message is read from a local file
 * `gdoc <UserGoogleDoc>` - The message is read from a Google Doc.
@@ -268,7 +274,7 @@ Specify the source of the message:
 ### Example
 This example updates an existing chat message with new text.
 ```
-gam user user@domain.comupdate chatmessage name spaces/AAAADi-pvqc/messages/PKJrx90ooIU.PKJrx90ooIU text "HELLO CHAT?"
+gam user user@domain.com update chatmessage name spaces/AAAADi-pvqc/messages/PKJrx90ooIU.PKJrx90ooIU text "HELLO CHAT?"
 ```
 
 ### Delete a Chat Message
@@ -280,7 +286,7 @@ gam <UserTypeEntity> delete chatmessage name <ChatMessage>
 
 ### Example
 ```
-gam user user@domain.comdelete chatmessage name spaces/AAAADi-pvqc/messages/PKJrx90ooIU.PKJrx90ooIU
+gam user user@domain.com delete chatmessage name spaces/AAAADi-pvqc/messages/PKJrx90ooIU.PKJrx90ooIU
 ```
 
 ## Display Chat Messages
