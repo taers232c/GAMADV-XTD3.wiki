@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.60.02
+
+Added option `<ChatContent>` to `gam <UserTypeEntity> create chatspace` to allow sending an initial message
+to the newly created chatspace.
+
 ### 6.60.01
 
 Updated `gam <UserTypeEntity> create chatspace` to support chatspace types `GROUP_CHAT` and `DIRECT_MESSAGE`

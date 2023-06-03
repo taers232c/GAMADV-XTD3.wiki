@@ -85,6 +85,7 @@ gam <UserTypeEntity> create chatspace
         [displayname <String>]
         [description <String>] [guidelines <String>]
         [history <Boolean>]
+        [<ChatContent>]
         [formatjson|returnidonly]
 ```
 For `type space`, the following apply:
@@ -112,15 +113,22 @@ By default, Gam displays the information about the created chatspace as an inden
 * `formatjson` - Display the fields in JSON format.
 * `returnidonly` - Display the chatspace name only
 
+Use the `<ChatContent>` option to send an initial message to the created chatspace.
+
+By default, details about the chatmessage are displayed.
+* `returnidonly` - Display the chatmessage name only
+
 ### Update a chat space
 ```
 gam <UserTypeEntity> update chatspace space <ChatSpace>
-        [displayname <String>]
         [type space]
+        [displayname <String>]
         [description <String>] [guidelines <String>]
         [history <Boolean>]
         [formatjson]
 ```
+A groupchat space can be upgraded to a space by specifying `type space` and `displayname <String>`.
+
 By default, Gam displays the information about the created chatspace as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 
