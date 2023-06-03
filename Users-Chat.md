@@ -28,11 +28,9 @@ gam user user@domain.com update serviceaccount
 [*]  6)  Chat API - Spaces Delete
 
 ```
-
-Then, set up a Chat Bot as described in the next section.
+Google requires that you have a Chat Bot configured in order to use the Chat API; set up a Chat Bot as described in the next section.
 
 ## Set up a Chat Bot
-Since GAM 6.04.00, GAM is capable of acting as a Chat Bot and sending messages to Chat Rooms or direct messages to users. You first need to configure your Chat Bot.
 
 * Run the command `gam setup chat`; it will point you to a URL to configure your Chat Bot; this is required to use the Chat API.
 * Enter an App name and Description of your choosing.
