@@ -76,17 +76,38 @@ Since GAM 6.04.00, GAM is capable of acting as a Chat Bot and sending messages t
         <String> must contain only lowercase letters, numbers, and hyphens up to 56 characters in length.
 ```
 
-
 ## Manage Chat Spaces
 ### Create a chat space
 ```
 gam <UserTypeEntity> create chatspace
-        [displayname <String>]
         [type <ChatSpaceType>]
+        [members <UserTypeEntity>]
+        [displayname <String>]
         [description <String>] [guidelines <String>]
         [history <Boolean>]
         [formatjson|returnidonly]
 ```
+For `type space`, the following apply:
+* `member <UserTypeEntity>` - Optional, can not specify more that 20 users
+* `displayname <String>` - Required
+* `description <String>` - Optional
+* `guidelines <String>` - Optional
+* `history <Boolean>` - Optional
+
+For `type groupchat`, the following apply:
+* `member <UserTypeEntity>` - Required, must specify between 2 and 20 users
+* `displayname <String>` - Ignored
+* `description <String>` - Optional
+* `guidelines <String>` - Optional
+* `history <Boolean>` - Optional
+
+For `type directmessage`, the following apply:
+* `member <UserTypeEntity>` - Required, must specify 1 user
+* `displayname <String>` - Ignored
+* `description <String>` - Ignored
+* `guidelines <String>` - Ignored
+* `history <Boolean>` - Optional
+
 By default, Gam displays the information about the created chatspace as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 * `returnidonly` - Display the chatspace name only
