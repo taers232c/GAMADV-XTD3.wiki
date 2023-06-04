@@ -62,6 +62,7 @@ Google requires that you have a Chat Bot configured in order to use the Chat API
          (gcsdoc <StorageBucketObjectName>))
 
 <ChatMember> ::= spaces/<String>/members/<String>
+<ChatMemberList> ::= "<ChatMember>(,<ChatMember>)*"
 <ChatMessage> ::= spaces/<String>/messages/<String>
 <ChatSpace> ::= spaces/<String> | <String>
 <ChatThread> ::= spaces/<String>/threads/<String>
@@ -168,25 +169,33 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
 
 ## Manage Chat Members
-### Add a member to a chat space
+### Add members to a chat space
 ```
 gam <UserTypeEntity> create chatmember space <ChatSpace>
-        (user <UserItem> [type human|bot])|(group <GroupItem>)
+        [type human|bot]
+        ((user <UserItem>)|(members <UserTypeEntity>))*
         [formatjson|returnidonly]
 ```
 By default, Gam displays the information about the chatmember as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 * `returnidonly` - Display the chatmember name only
 
-### Delete a member from a chat space
+### Delete members from a chat space
+Delete members by specifying a chat space and user email addresses.
 ```
-gam <UserTypeEntity> delete chatmember member <ChatMember>
+gam <UserTypeEntity> delete chatmember space <ChatSpace>
+        ((user <UserItem>)|(members <UserTypeEntity>))+
+```
+
+Delete members by specifying chatmember names.
+```
+gam <UserTypeEntity> remove chatmember members <ChatMemberList>
 ```
 
 ## Display Chat Members
-### Display information about a specific chat member
+### Display information about a specific chat members
 ```
-gam <UserTypeEntity> info chatmember member <ChatMember>
+gam <UserTypeEntity> info chatmember members <ChatMemberList>
         [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
