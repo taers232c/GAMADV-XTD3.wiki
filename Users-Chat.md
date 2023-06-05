@@ -41,6 +41,7 @@ Google requires that you have a Chat Bot configured in order to use the Chat API
 * Click Save.
 
 ## Definitions
+* [`<UserTypeEntity>`](Collections-of-Users)
 * [Drive File Selection](Drive-File-Selection) for symbols not listed here, such as `<DriveFileIDEntity>`
 * [Command data from Google Docs/Sheets/Storage](Command-Data-From-Google-Docs-Sheets-Storage)
 ```
@@ -137,7 +138,7 @@ gam <UserTypeEntity> delete chatspace space <ChatSpace>
 ```
 
 ## Display Chat Spaces
-### Display information about a specific chat space
+### Display information about a specific chat space for a user
 ```
 gam <UserTypeEntity> info chatspace space <ChatSpace>
         [formatjson]
@@ -145,7 +146,7 @@ gam <UserTypeEntity> info chatspace space <ChatSpace>
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 
-### Display information about all chat spaces
+### Display information about all chat spaces for a user
 ```
 gam <UserTypeEntity> show chatspaces
         [types <ChatSpaceTypeList>]
@@ -167,6 +168,13 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
+
+### Display information about all chat spaces for a collection of users
+```
+gam config auto_batch_min 1 redirect csv ./ChatSpaces.csv multiprocess [todrive <ToDriveAttribute>*] redirect stdout - multiprocess redirect stderr <UserTypeEntity> print chatspaces
+        [types <ChatSpaceTypeList>]
+        [formatjson [quotechar <Character>]]
+```
 
 ## Manage Chat Members
 ### Add members to a chat space
