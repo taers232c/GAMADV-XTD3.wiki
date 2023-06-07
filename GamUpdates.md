@@ -10,6 +10,16 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.60.07
+
+Simplified specifying a Chat space name; previously, the `space` keyword was required;
+now, it can be omittted and you can just enter `spaces/<String>`.
+```
+<ChatSpace> ::= spaces/<String> | space <String> | space spaces/<String>
+```
+
+Upgraded to Python 3.11.4 where possible.
+
 ### 6.60.06
 
 Fixed bug in `gam print aliases` that caused a trap.

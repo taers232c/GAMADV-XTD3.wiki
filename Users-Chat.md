@@ -65,7 +65,7 @@ Google requires that you have a Chat Bot configured in order to use the Chat API
 <ChatMember> ::= spaces/<String>/members/<String>
 <ChatMemberList> ::= "<ChatMember>(,<ChatMember>)*"
 <ChatMessage> ::= spaces/<String>/messages/<String>
-<ChatSpace> ::= spaces/<String> | <String>
+<ChatSpace> ::= spaces/<String> | space <String> | space spaces/<String>
 <ChatThread> ::= spaces/<String>/threads/<String>
 <ChatSpaceType> ::=
         space|
@@ -120,7 +120,7 @@ By default, details about the chatmessage are displayed.
 
 ### Update a chat space
 ```
-gam <UserTypeEntity> update chatspace space <ChatSpace>
+gam <UserTypeEntity> update chatspace <ChatSpace>
         [type space]
         [displayname <String>]
         [description <String>] [guidelines <String>]
@@ -134,13 +134,13 @@ By default, Gam displays the information about the created chatspace as an inden
 
 ### Delete a chat space
 ```
-gam <UserTypeEntity> delete chatspace space <ChatSpace>
+gam <UserTypeEntity> delete chatspace <ChatSpace>
 ```
 
 ## Display Chat Spaces
 ### Display information about a specific chat space for a user
 ```
-gam <UserTypeEntity> info chatspace space <ChatSpace>
+gam <UserTypeEntity> info chatspace <ChatSpace>
         [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
@@ -179,7 +179,7 @@ gam config auto_batch_min 1 redirect csv ./ChatSpaces.csv multiprocess [todrive 
 ## Manage Chat Members
 ### Add members to a chat space
 ```
-gam <UserTypeEntity> create chatmember space <ChatSpace>
+gam <UserTypeEntity> create chatmember <ChatSpace>
         [type human|bot]
         ((user <UserItem>)|(members <UserTypeEntity>))*
         [formatjson|returnidonly]
@@ -191,7 +191,7 @@ By default, Gam displays the information about the chatmember as an indented lis
 ### Delete members from a chat space
 Delete members by specifying a chat space and user email addresses.
 ```
-gam <UserTypeEntity> delete chatmember space <ChatSpace>
+gam <UserTypeEntity> delete chatmember <ChatSpace>
         ((user <UserItem>)|(members <UserTypeEntity>))+
 ```
 
@@ -211,7 +211,7 @@ By default, Gam displays the information as an indented list of keys and values.
 
 ### Display information about all chat members in a chat space
 ```
-gam <UserTypeEntity> show chatmembers space <ChatSpace>
+gam <UserTypeEntity> show chatmembers <ChatSpace>
         [showinvited [<Boolean>]] [filter <String>]
         [formatjson]
 ```
@@ -220,7 +220,7 @@ By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 
 ```
-gam <UserTypeEntity> print chatmembers [todrive <ToDriveAttribute>*] space <ChatSpace>
+gam <UserTypeEntity> print chatmembers [todrive <ToDriveAttribute>*] <ChatSpace>
         [showinvited [<Boolean>]] [filter <String>]
         [formatjson [quotechar <Character>]]
 ```
@@ -260,7 +260,7 @@ Messages are limited to 4,096 characters and will be trimmed to that length.
 
 Chat supports [simple formatting](https://developers.google.com/chat/reference/message-formats/basic#using_formatted_text_in_messages) allowing you to bold, underline, italics and strikethrough your text.
 ```
-gam <UserTypeEntity> create chatmessage space <ChatSpace>
+gam <UserTypeEntity> create chatmessage <ChatSpace>
         <ChatContent>
         [messageId <ChatMessageID>]
         [(thread <ChatThread>)|(threadkey <String>) [replyoption fail|fallbacktonew]]
@@ -351,7 +351,7 @@ gam user user@domain.com info chatmessage name spaces/AAAADi-pvqc/messages/PKJrx
 
 ### Display information about all chat messages in a chat space
 ```
-gam <UserTypeEntity> show chatmessages space <ChatSpace>
+gam <UserTypeEntity> show chatmessages <ChatSpace>
         [showdeleted [<Boolean>]] [filter <String>]
         [formatjson]
 ```
@@ -359,7 +359,7 @@ By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 
 ```
-gam <UserTypeEntity> print chatmessages [todrive <ToDriveAttribute>*] space <ChatSpace>
+gam <UserTypeEntity> print chatmessages [todrive <ToDriveAttribute>*] <ChatSpace>
         [showdeleted [<Boolean>]] [filter <String>]
         [formatjson [quotechar <Character>]]
 ```
