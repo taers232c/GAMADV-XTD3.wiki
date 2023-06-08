@@ -404,8 +404,6 @@ gam config auto_batch_min 1 redirect csv ./ChatSpaces.csv multiprocess [todrive 
 ```
 gam config auto_batch_min 1 redirect csv ./ChatSpaces.csv multiprocess [todrive <ToDriveAttribute>*] redirect stdout - multiprocess redirect stderr <UserTypeEntity> print chatspaces
         [types <ChatSpaceTypeList>]
-        [formatjson [quotechar <Character>]]
 gam redirect csv ./ChatSpaceMembers.csv multiprocess [todrive <ToDriveAttribute>*] redirect stdout - multiprocess redirect stderr stdout csv ./ChatSpaces.csv gam user "~User" print chatmembers "~name"
         [showinvited [<Boolean>]] [filter <String>]
-        [formatjson [quotechar <Character>]]
 ```
