@@ -9,6 +9,7 @@
 - [Display Chat Members](#display-chat-members)
 - [Manage Chat Messages](#manage-chat-messages)
 - [Display Chat Messages](#display-chat-messages)
+- [Bulk Operations](#bulk-operations)
 
 ## API documentation
 * https://developers.google.com/chat/concepts
@@ -169,13 +170,6 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
 
-### Display information about all chat spaces for a collection of users
-```
-gam config auto_batch_min 1 redirect csv ./ChatSpaces.csv multiprocess [todrive <ToDriveAttribute>*] redirect stdout - multiprocess redirect stderr <UserTypeEntity> print chatspaces
-        [types <ChatSpaceTypeList>]
-        [formatjson [quotechar <Character>]]
-```
-
 ## Manage Chat Members
 ### Add members to a chat space
 ```
@@ -251,16 +245,6 @@ The following queries are invalid:
 ```
 member.type = "HUMAN" AND member.type = "BOT"
 role = "ROLE_MANAGER" AND role = "ROLE_MEMBER"
-```
-
-### Display information about all chat space members of the chat spaces for a collection of users
-```
-gam config auto_batch_min 1 redirect csv ./ChatSpaces.csv multiprocess [todrive <ToDriveAttribute>*] redirect stdout - multiprocess redirect stderr <UserTypeEntity> print chatspaces
-        [types <ChatSpaceTypeList>]
-        [formatjson [quotechar <Character>]]
-gam redirect csv ./ChatSpaceMembers.csv multiprocess [todrive <ToDriveAttribute>*] redirect stdout - multiprocess redirect stderr stdout csv ./ChatSpaces.csv gam user "~User" print chatmembers "~name"
-        [showinvited [<Boolean>]] [filter <String>]
-        [formatjson [quotechar <Character>]]
 ```
 
 ### Delete a user from their `space` and `groupchat` spaces
@@ -406,4 +390,22 @@ createTime > "2012-04-21T11:30:00-04:00"
 createTime > "2012-04-21T11:30:00-04:00" AND thread.name = spaces/AAAAAAAAAAA/threads/123
 createTime > "2012-04-21T11:30:00+00:00" AND createTime < "2013-01-01T00:00:00+00:00" AND thread.name = spaces/AAAAAAAAAAA/threads/123
 thread.name = spaces/AAAAAAAAAAA/threads/123
+```
+
+## Bulk Operations
+### Display information about all chat spaces for a collection of users
+```
+gam config auto_batch_min 1 redirect csv ./ChatSpaces.csv multiprocess [todrive <ToDriveAttribute>*] redirect stdout - multiprocess redirect stderr <UserTypeEntity> print chatspaces
+        [types <ChatSpaceTypeList>]
+        [formatjson [quotechar <Character>]]
+```
+
+### Display information about all chat space members of the chat spaces for a collection of users
+```
+gam config auto_batch_min 1 redirect csv ./ChatSpaces.csv multiprocess [todrive <ToDriveAttribute>*] redirect stdout - multiprocess redirect stderr <UserTypeEntity> print chatspaces
+        [types <ChatSpaceTypeList>]
+        [formatjson [quotechar <Character>]]
+gam redirect csv ./ChatSpaceMembers.csv multiprocess [todrive <ToDriveAttribute>*] redirect stdout - multiprocess redirect stderr stdout csv ./ChatSpaces.csv gam user "~User" print chatmembers "~name"
+        [showinvited [<Boolean>]] [filter <String>]
+        [formatjson [quotechar <Character>]]
 ```
