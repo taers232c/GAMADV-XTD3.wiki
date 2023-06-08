@@ -263,6 +263,13 @@ gam redirect csv ./ChatSpaceMembers.csv multiprocess [todrive <ToDriveAttribute>
         [formatjson [quotechar <Character>]]
 ```
 
+### Delete a user from their `space` and `groupchat` spaces
+There is no way to delete a user from a directmessage space.
+```
+gam redirect csv ./UserChatSpaces.csv user user@domain.com print chatspaces types space,groupchat
+gam redirect stdout ./DeleteUserChatMemberships.txt multiprocess redirect stderr stdout csv ./UserChatSpaces.csv gam user "~User" delete chatmember "~name" user "~User"
+```
+
 ## Manage Chat Messages
 ### Create a chat message in a space
 
