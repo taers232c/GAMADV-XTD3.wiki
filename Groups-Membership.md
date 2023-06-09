@@ -218,6 +218,7 @@ gam update group|groups <GroupEntity> sync [<GroupRole>]
         [remove_domain_nostatus_members]
         [[delivery] <DeliverySetting>]
         [preview] [actioncsv]
+        (additionalmembers [<GroupRole>] <EmailAddressEntity>)*
         <UserItem>|<UserTypeEntity>
 ```
 If `<GroupRole>` is not specified, `member` is assumed.
@@ -261,6 +262,13 @@ If `preview` is specified, the changes will be previewed but not executed.
 If `actioncsv` is specified, a CSV file with columns `group,email,role,action,message` is generated
 that shows the actions performed when updating the group.
 
+The option `additionalmembers [<GroupRole>] <EmailAddressEntity>` can be used to specify members in addition to those specified with `<UserTypeEntity>`.
+
+For example,
+```
+gam update group teachers@domain.com sync member additionalmembers counselor@domain.com ou /Teachers
+```
+
 Gam adds/deletes the members in batches and pauses between batches in order to avoid exceeding Google's quota limits. The size of the batch
 is set in `gam.cfg/batch_size` and the pause in `gam.cfg/inter_watch_wait`. For sync, values of 20 and 1 seem to give reasonable results for
 the adds but the inter_batch_wait is probably too low for the deletes; for each batch, if the quota rate limit is exceeded, Gam increases inter_batch_wait by .25 seconds.
@@ -276,8 +284,8 @@ gam config batch_size 20 inter_batch_wait 1 update group testgroup@domain.com sy
 Assume that at your school there is a group for each grade level and the members come from an OU; here is a sample CSV file GradeOU.csv
 ```
 Grade,OU
-seniors@domain.org,/Students/ClassOf2018
-juniors@domain.org,/Students/ClassOf2019
+seniors@domain.org,/Students/ClassOf2023
+juniors@domain.org,/Students/ClassOf2024
 ...
 ```
 This allows you to do: `gam csv GradeOU.csv gam update group ~Grade sync members ou ~OU`

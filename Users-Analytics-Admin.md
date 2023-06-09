@@ -5,6 +5,7 @@
 - [Display Analytic Accounts](#display-analytic-accounts)
 - [Display Analytic Account Summaries](#display-analytic-account-summaries)
 - [Display Analytic Properties](#display-analytic-properties)
+- [Display Analytic Datastreams](#display-analytic-datastreams)
 - [Examples](#examples)
 
 ## API documentation
@@ -106,6 +107,37 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
 
+
+## Display Analytic Datastreams
+```
+gam <UserTypeEntity> show analyticdatastreams
+        parent <String>
+        [maxresults <Number>]
+        [formatjson]
+```
+The required `parent <String>` must be in the format: 'properties/123'.
+
+By default, GAM asks the API for 50 datastreams per page of results,
+* `maxresults` - Maximum number of results per page; range is 1-200; the default is 50.
+
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+```
+gam <UserTypeEntity> print analyticdatastreams [todrive <ToDriveAttribute>*]
+        parent <String>
+        [maxresults <Number>]
+        [formatjson [quotechar <Character>]]
+```
+The required `parent <String>` must be in the format: 'properties/123'.
+
+By default, GAM asks the API for 50 datastreams per page of results,
+* `maxresults` - Maximum number of results per page; range is 1-200; the default is 50.
+
+By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
+the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
+When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
+The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
+`quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
 
 ## Examples
 Get all analytic accounts
