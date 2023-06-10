@@ -20,7 +20,7 @@ gam <UserTypeEntity> create|import|update event <UserCalendarEntity>
 ```
 
 Added option `additionalmembers [<GroupRole>] <EmailAddressEntity>` to `gam update group|groups <GroupEntity> sync`
-that allows specifying members in addition to those specified with `<UserTypeEntity>`.
+that can be used to specify members in addition to those specified with `<UserTypeEntity>`.
 ```
 gam update group teachers@domain.com sync member additionalmembers counselor@domain.com ou /Teachers
 ```
