@@ -147,6 +147,14 @@ gam <UserTypeEntity> info chatspace <ChatSpace>
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 
+### Display information about a direct message chat space between two users
+```
+gam <UserTypeEntity> info chatspacedm <UserItem>
+        [formatjson]
+```
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+
 ### Display information about all chat spaces for a user
 ```
 gam <UserTypeEntity> show chatspaces

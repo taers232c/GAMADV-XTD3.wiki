@@ -34,6 +34,7 @@
         contextawareaccess|
         currents|gplus|google+|
         datastudio|
+        devices|mobile|
         domain|
         drive|doc|docs|
         gcp|
@@ -43,7 +44,7 @@
         keep|
         login|logins|
         meet|hangoutsmeet|
-        mobile|
+        mobile|devices|
         rules|
         saml|
         token|tokens|oauthtoken|

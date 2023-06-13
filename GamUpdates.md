@@ -10,6 +10,14 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.60.10
+
+Added a command to get information about a direct message chat space between two users.
+```
+gam <UserTypeEntity> info chatspacedm <UserItem>
+        [formatjson]
+```
+
 ### 6.60.09
 
 Added option `csv [todrive <ToDriveAttribute>*] [formatjson [quotechar <Character>]]]`
