@@ -68,8 +68,7 @@
         gsheet|gspreadsheet|
         gshortcut|
         g3pshortcut|
-        gsite|
-        gsheet|gspreadsheet
+        gsite
 <MimeTypeName> ::= application|audio|font|image|message|model|multipart|text|video
 <MimeType> ::= <MimeTypeShortcut>|(<MimeTypeName>/<String>)
 <MimeTypeList> ::= "<MimeType>(,<MimeType>)*"
