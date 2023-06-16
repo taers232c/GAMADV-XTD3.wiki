@@ -10,6 +10,10 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.60.11
+
+Fixed bug in `gam print addresses` where non-editable user/group aliases were not displayed.
+
 ### 6.60.10
 
 Added a command to get information about a direct message chat space between two users.
