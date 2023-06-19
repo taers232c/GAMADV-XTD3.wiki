@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.60.12
+
+Added option `tdretaintitle [<Boolean>]` that, when `True` (the default) and used with `tdfileid <DriveFileID>`,
+causes GAM to not modify the CSV filename.
+
 ### 6.60.11
 
 Fixed bug in `gam print addresses` where non-editable user/group aliases were not displayed.
