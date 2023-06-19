@@ -181,6 +181,7 @@ direct the uploaded file to a particular user and location and add a timestamp t
         (tdnobrowser [<Boolean>])|
         (tdnoemail [<Boolean>])|
         (tdparent (id:<DriveFolderID>)|<DriveFolderName>)|
+        (tdretaintitle [<Boolean>])|
         (tdshare <EmailAddress> commenter|reader|writer)|
         (tdsheet (id:<Number>)|<String>)|
         (tdsheettimestamp [<Boolean>] [tdsheettimeformat <String>])
@@ -237,15 +238,18 @@ If `tdfileid <DriveFileID>` is not specified, a new file is created.
 
 ## Update existing file with a new sheet
 * `tdfileid <DriveFileID>` - An existing/writable file for the uploaded file.
+* `tdretaintitle`or `tdretaintitle true` - Do not update the existing file name.
 * `tdsheettitle <String>` - A new sheet with name `<String>` will be created and assigned a new sheet ID. All other sheets will be deleted.
 
 ## Add a new sheet to an existing file
 * `tdfileid <DriveFileID>` - An existing/writable file for the uploaded file.
+* `tdretaintitle`or `tdretaintitle true` - Do not update the existing file name.
 * `tdsheet <String>` - The title of the new sheet; if not specified, this will be the same value as `tdtitle`.
 * `tdaddsheet` - In conjunction with `tdfileid <DriveFileID>` and `tdsheet <String>`, a new sheet will be added to an existing/writeable file. All other sheets are unaffected.
 
 ## Update an existing sheet within an existing file
 * `tdfileid <DriveFileID>` - An existing/writable file for the uploaded file.
+* `tdretaintitle`or `tdretaintitle true` - Do not update the existing file name.
 * `tdsheet (id:<Number>)|<String>` - An existing sheet with ID `<Number>` or name `<String>` will be updated. All other sheets are unaffected.
 * `tdupdatesheet` - In conjunction with `tdfileid <DriveFileID>` and `tdsheet id:<Number>`, an existing sheet in an existing/writeable file is updated.
 * `tdsheettitle` - In conjunction with `tdfileid <DriveFileID>` and `tdsheet id:<Number>` and `tdupdatesheet`, an existing sheet in an existing/writeable file is updated and renamed.
