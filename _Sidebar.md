@@ -135,6 +135,7 @@ Service Account Access
 * [Users - Drive - Orphans](Users-Drive-Orphans)
 * [Users - Drive - Ownership](Users-Drive-Ownership)
 * [Users - Drive - Permissions](Users-Drive-Permissions)
+* [Users - Drive - Query](Users-Drive-Query)
 * [Users - Drive - Revisions](Users-Drive-Revisions)
 * [Users - Drive - Shortcuts](Users-Drive-Shortcuts)
 * [Users - Drive - Transfer](Users-Drive-Transfer)

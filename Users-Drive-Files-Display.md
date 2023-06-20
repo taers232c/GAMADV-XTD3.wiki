@@ -1,6 +1,6 @@
 # Users - Drive Files Display 
 - [API documentation](#api-documentation)
-- [Query documentation](#query-documentation)
+- [Query documentation](Users-Drive-Query)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Permission Matches](Permission-Matches)
 - [Definitions](#definitions)
@@ -30,11 +30,6 @@
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
-
-## Query documentation
-* https://developers.google.com/drive/api/v3/search-files
-* https://developers.google.com/drive/api/v3/ref-search-terms
-* https://developers.google.com/drive/labels/guides/search-label
 
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)
