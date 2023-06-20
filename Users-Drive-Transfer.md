@@ -1,6 +1,6 @@
 # Users - Drive - Transfer
 - [API documentation](#api-documentation)
-- [Query documentation](#query-documentation)
+- [Query documentation](Users-Drive-Query)
 - [Definitions](#definitions)
 - [Google Data Transfers](Google-Data-Transfers)
 - [GAM Data Transfers](#gam-data-transfers)
@@ -9,9 +9,6 @@
 * https://developers.google.com/drive/api/v3/reference/files
 * https://developers.google.com/drive/api/v3/ref-single-parent
 * https://support.google.com/a/answer/1247799
-
-## Query documentation
-* https://developers.google.com/drive/api/v3/search-files
 
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)

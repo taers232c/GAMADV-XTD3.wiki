@@ -1,6 +1,6 @@
 # Users - Drive Files Copy/Move
 - [API documentation](#api-documentation)
-- [Query documentation](#query-documentation)
+- [Query documentation](Users-Drive-Query)
 - [Python Regular Expressions](Python-Regular-Expressions) Sub function
 - [Definitions](#definitions)
 - [Copy files and folders](#copy-files-and-folders)
@@ -15,9 +15,6 @@
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
 * https://support.google.com/a/answer/7374057
-
-## Query documentation
-* https://developers.google.com/drive/api/v3/search-files
 
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)

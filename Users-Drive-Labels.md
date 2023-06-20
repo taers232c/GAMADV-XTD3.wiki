@@ -1,6 +1,6 @@
 # Users - Drive - Labels
 - [API documentation](#api-documentation)
-- [Query documentation](#query-documentation)
+- [Query documentation](Users-Drive-Query)
 - [Notes](#notes)
 - [Definitions](#definitions)
 - [Introduction](#introduction)
@@ -14,10 +14,6 @@
 * https://developers.google.com/drive/labels/reference/rest/v2beta/labels
 * https://developers.google.com/drive/api/guides/about-labels
 * https://developers.google.com/drive/api/v3/reference/files
-
-## Query documentation
-* https://developers.google.com/drive/api/v3/search-files
-* https://developers.google.com/drive/api/guides/search-labels
 
 ## Notes
 To use these commands you must add the 'Drive Labels API' to your project and update your service account authorization.

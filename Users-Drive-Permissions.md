@@ -1,6 +1,6 @@
 # Users - Drive - Permissions
 - [API documentation](#api-documentation)
-- [Query documentation](#query-documentation)
+- [Query documentation](Users-Drive-Query)
 - [Permission Matches](Permission-Matches)
 - [Definitions](#definitions)
 - [GUI API permission name mapping](#gui-api-permission-name-mapping)
@@ -11,10 +11,6 @@
 * https://developers.google.com/drive/api/v3/reference/permissions
 * https://developers.google.com/drive/api/v3/ref-single-parent
 * https://support.google.com/a/users/answer/13005112#set-expiration-date
-
-## Query documentation
-* https://developers.google.com/drive/api/v3/search-files
-* https://developers.google.com/drive/api/v3/ref-search-terms
 
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)

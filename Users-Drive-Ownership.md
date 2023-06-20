@@ -1,15 +1,12 @@
 # Users - Drive - Ownership
 - [API documentation](#api-documentation)
-- [Query documentation](#query-documentation)
+- [Query documentation](Users-Drive-Query)
 - [Definitions](#definitions)
 - [Transfer ownership of files that a source user owns to a target user](#transfer-ownership-of-files-that-a-source-user-owns-to-a-target-user)
 - [Claim ownership of files that other users own](#claim-ownership-of-files-that-other-users-own)
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
-
-## Query documentation
-* https://developers.google.com/drive/api/v3/search-files
 
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)

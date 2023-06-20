@@ -1,6 +1,6 @@
 # Users - Drive Files Manage
 - [API documentation](#api-documentation)
-- [Query documentation](#query-documentation)
+- [Query documentation](Users-Drive-Query)
 - [Python Regular Expressions](Python-Regular-Expressions) Sub function
 - [Permission Matches](Permission-Matches)
 - [Definitions](#definitions)
@@ -27,10 +27,6 @@
 * https://developers.google.com/drive/api/v3/shortcuts
 * https://support.google.com/a/answer/7374057
 * https://developers.google.com/docs/api/reference/rest
-
-## Query documentation
-* https://developers.google.com/drive/api/v3/search-files
-* https://developers.google.com/drive/api/v3/ref-search-terms
 
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)
