@@ -30,6 +30,7 @@
   - [Download a ChromeOS device file](#download-a-chromeos-device-file)
     - [Download Examples](#download-examples)
   - [Display ChromeOS telemetry data](#display-chromeos-telemetry-data)
+  - [Check ChromeOS device serial number validity](#check-chromeos-device-serial-number-validity)
 
 ## API documentation
 
@@ -873,3 +874,28 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
+
+## Check ChromeOS device serial number validity
+Use this command to check the validity of ChromeOS device serial numbers.
+```
+gam print chromesnvalidity [todrive <ToDriveAttribute>*]
+        cros_sn <SerialNumberEntity> [listlimit <Number>]
+        [delimiter <Character>]
+```
+You specify serial numbers and GAM performs a query to see how many devices match.
+
+There are are two types of matches:
+- Exact - A device has the exact serial number
+- Prefix - A device has a serial number that has the specified value as a prefix
+
+The column heasers are: serialNumber,exactMatches,exactMatchDeviceIds,prefixMatches,prefixMatchDeviceIds.
+- serialNumber - The serial number specified
+- exactMatches - The number of exact matches
+- exactMatchDeviceIds - The list of device IDs with exact match serial numbers
+- prefixMatches - The number of prefix matches
+- prefixMatchDeviceIds - The list of device IDs with prefix match serial numbers
+
+The device IDs are separated by the delimiter `<Character>` that defaults to `gam.cfg/csv_output_field_delimiter`.
+
+By default, all matching device IDs are displayed:
+- `listlimit <Number>` - Limits the number of device IDs in a list to `<Number>`; if not specified or `<Number>` equals zero, there is no limit.
