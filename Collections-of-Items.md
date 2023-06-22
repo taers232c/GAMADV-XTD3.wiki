@@ -306,6 +306,8 @@ Data fields identified in a `csvkmd` argument.
         <ResourceIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector>
 <SchemaEntity> ::=
         <SchemaNameList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector>
+<SerialNumberEntity> ::=
+        <SerialNumberList> | <FileSelector> | <CSVFileSelector>
 <SharedDriveIDEntity> ::=
         <DriveFileItem> |
         (teamdriveid <DriveFileItem>) | (teamdriveid:<DriveFileItem>)
