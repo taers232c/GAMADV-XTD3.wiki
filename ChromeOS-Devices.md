@@ -900,8 +900,8 @@ The column headers are: serialNumber,exactMatches,exactMatchDeviceIds,prefixMatc
 The device IDs are separated by the delimiter `<Character>` that defaults to `gam.cfg/csv_output_field_delimiter`.
 
 By default, all matching device IDs are displayed:
-- `listlimit <Number>` - Limits the number of device IDs in a list to `<Number>`; if not specified or `<Number>` equals zero, there is no limit. The match number
-reflects the total number of matches.
+- `listlimit <Number>` - Limits the number of device IDs in a list to `<Number>`; if not specified or `<Number>` equals zero, there is no limit. `exactMatches` and `prefixmatches`
+display the total number of matches.
 
 ### Examples
 Specify serial numbers in the command.
