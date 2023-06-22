@@ -16,6 +16,7 @@
   - [Display group counts in CSV format](#display-group-counts-in-csv-format)
   - [Display group addresses in CSV format](#display-group-addresses-in-csv-format)
   - [Display groups and their parents](#display-groups-and-their-parents)
+- [Add a target user to the same groups as a source user](#add-a-target-user-to-the-same-groups-as-a-source-user)
 ## API documentation
 * https://developers.google.com/admin-sdk/directory/v1/reference/members
 
@@ -646,4 +647,15 @@ testuser1@domain.com,testgroup2@domain.com,2,testgroup1@domain.com,testgroup@dom
 testuser1@domain.com,testgroup2@domain.com,1,testgroup@domain.net,
 testuser1@domain.com,testgroup3@domain.com,0,,
 testuser1@domain.com,testgroup@domain.com,0,,
+```
+
+## Add a target user to the same groups as a source user
+Get the source user group information.
+```
+gam redirect csv ./SourceGroups.csv user sourceuser@domain.com print groups
+```
+
+Add the target user to the these groups with the same role and delivery settings.
+```
+gam csv ./SourceGroups.csv gam user targetuser@domain.com add group "~Role" delivery "~Delivery" "~Group"
 ```
