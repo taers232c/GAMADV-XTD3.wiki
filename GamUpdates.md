@@ -10,6 +10,13 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.60.13
+
+Updated `gam <UserTypeEntity> print|show chatspaces` to handle the following error:
+```
+Error: 403: permissionDenied - Permission denied to perform the requested action on the specified resource
+```
+
 ### 6.60.12
 
 Added option `tdretaintitle [<Boolean>]` that, when `True` (the default) and used with `tdfileid <DriveFileID>`,
