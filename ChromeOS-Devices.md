@@ -900,4 +900,62 @@ The column headers are: serialNumber,exactMatches,exactMatchDeviceIds,prefixMatc
 The device IDs are separated by the delimiter `<Character>` that defaults to `gam.cfg/csv_output_field_delimiter`.
 
 By default, all matching device IDs are displayed:
-- `listlimit <Number>` - Limits the number of device IDs in a list to `<Number>`; if not specified or `<Number>` equals zero, there is no limit.
+- `listlimit <Number>` - Limits the number of device IDs in a list to `<Number>`; if not specified or `<Number>` equals zero, there is no limit. The match number
+reflects the total number of matches.
+
+### Examples
+Specify serial numbers in the command.
+```
+$ gam print chromesnvalidity crossn DPCVLB3X,5CD9326FW0,5CD92055W  listlimit 2 delimiter "|"
+Getting all CrOS Devices that match query (id:DPCVLB3X), may take some time on a large Google Workspace Account...
+Got 0 CrOS Devices...
+Getting all CrOS Devices that match query (id:5CD9326FW0), may take some time on a large Google Workspace Account...
+Got 1 CrOS Device...
+Getting all CrOS Devices that match query (id:5CD92055W), may take some time on a large Google Workspace Account...
+Got 5 CrOS Devices...
+serialNumber,exactMatches,exactMatchDeviceIds,prefixMatches,prefixMatchDeviceIds
+DPCVLB3X,0,,0,
+5CD9326FW0,1,bfaef389-a1d5-4e7b-b9af-bfc6cdbdb5b2,0,
+5CD92055W,0,,5,0123a16d-3884-4829-9324-df92d8fc1ad4|899d2b95-7914-4b6b-8428-d416ef900728
+```
+
+Specify serial numbers in a flat file.
+```
+$ more CrosSN.txt
+DPCVLB3X
+5CD9326FW0
+5CD92055W
+
+$ gam print chromesnvalidity crossn file CrosSN.txt listlimit 2 delimiter "|"
+Getting all CrOS Devices that match query (id:DPCVLB3X), may take some time on a large Google Workspace Account...
+Got 0 CrOS Devices...
+Getting all CrOS Devices that match query (id:5CD9326FW0), may take some time on a large Google Workspace Account...
+Got 1 CrOS Device...
+Getting all CrOS Devices that match query (id:5CD92055W), may take some time on a large Google Workspace Account...
+Got 5 CrOS Devices...
+serialNumber,exactMatches,exactMatchDeviceIds,prefixMatches,prefixMatchDeviceIds
+DPCVLB3X,0,,0,
+5CD9326FW0,1,bfaef389-a1d5-4e7b-b9af-bfc6cdbdb5b2,0,
+5CD92055W,0,,5,0123a16d-3884-4829-9324-df92d8fc1ad4|899d2b95-7914-4b6b-8428-d416ef900728```
+```
+
+Specify serial numbers in a CSV file.
+```
+$ more CrosSN.csv
+serialNumber
+DPCVLB3X
+5CD9326FW0
+5CD92055W
+
+$ gam print chromesnvalidity crossn csvfile CrosSN.csv:serialNumber  listlimit 2 delimiter "|"
+Getting all CrOS Devices that match query (id:DPCVLB3X), may take some time on a large Google Workspace Account...
+Got 0 CrOS Devices...
+Getting all CrOS Devices that match query (id:5CD9326FW0), may take some time on a large Google Workspace Account...
+Got 1 CrOS Device...
+Getting all CrOS Devices that match query (id:5CD92055W), may take some time on a large Google Workspace Account...
+Got 5 CrOS Devices...
+serialNumber,exactMatches,exactMatchDeviceIds,prefixMatches,prefixMatchDeviceIds
+DPCVLB3X,0,,0,
+5CD9326FW0,1,bfaef389-a1d5-4e7b-b9af-bfc6cdbdb5b2,0,
+5CD92055W,0,,5,0123a16d-3884-4829-9324-df92d8fc1ad4|899d2b95-7914-4b6b-8428-d416ef900728
+```
