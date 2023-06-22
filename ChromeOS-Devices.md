@@ -83,6 +83,8 @@ The second form is backwards compatible with Standard GAM and selection with `<C
 <CrOSIDList> ::= "<CrOSID>(,<CrOSID>)*"
 <SerialNumber> ::= <String>
 <SerialNumberList> ::= "<SerialNumber>(,<SerialNumber>)*"
+<SerialNumberEntity> ::=
+        <SerialNumberList> | <FileSelector> | <CSVFileSelector>
 
 <CrOSEntity> ::=
         <CrOSIDList> | (cros_sn <SerialNumberList>) |
@@ -888,7 +890,7 @@ There are are two types of matches:
 - Exact - A device has the exact serial number
 - Prefix - A device has a serial number that has the specified value as a prefix
 
-The column heasers are: serialNumber,exactMatches,exactMatchDeviceIds,prefixMatches,prefixMatchDeviceIds.
+The column headers are: serialNumber,exactMatches,exactMatchDeviceIds,prefixMatches,prefixMatchDeviceIds.
 - serialNumber - The serial number specified
 - exactMatches - The number of exact matches
 - exactMatchDeviceIds - The list of device IDs with exact match serial numbers
