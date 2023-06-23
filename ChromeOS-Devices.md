@@ -884,7 +884,7 @@ gam print chromesnvalidity [todrive <ToDriveAttribute>*]
         cros_sn <SerialNumberEntity> [listlimit <Number>]
         [delimiter <Character>]
 ```
-You specify serial numbers and GAM performs a query to see how many devices match.
+You specify serial numbers and GAM performs a query to see how many devices match; serial number matches are case-insensitive.
 
 There are are two types of matches:
 - Exact - A device has the exact serial number
