@@ -10,6 +10,10 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.60.15
+
+Updated `gam print chromesnvalidity` to do case insenstitive serial number comparisons.
+
 ### 6.60.14
 
 Added command to help verify Chrome device serial number validity.
