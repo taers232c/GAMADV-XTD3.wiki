@@ -271,7 +271,7 @@ Data fields identified in a `csvkmd` argument.
 <EventIDEntity> ::=
         (id|eventid <EventId>) |
         (event|events <EventIdList> |
-        <EventIDList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
+        <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVSubkeySelector> | <CSVDataSelector>)
 <GroupEntity> ::=
         <GroupList> | <FileSelector> | <CSVFileSelector> | <CSVkmdSelector> | <CSVDataSelector>
 <GuardianEntity> ::=
