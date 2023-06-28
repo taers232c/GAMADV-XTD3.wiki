@@ -3067,11 +3067,11 @@ copyfileinheritedpermissions [<Boolean>]
 copyfilenoninheritedpermissions [<Boolean>]
 copymergewithparentfolderpermissions [<Boolean>]
 copymergedtopfolderpermissions [<Boolean>]
-copytopfolderiheritedpermissions [<Boolean>]
-copytopfoldernoniheritedpermissions never|always|syncallfolders|syncupdatedfolders
+copytopfolderinheritedpermissions [<Boolean>]
+copytopfoldernoninheritedpermissions never|always|syncallfolders|syncupdatedfolders
 copymergedsubfolderpermissions [<Boolean>]
 copysubfolderinheritedpermissions [<Boolean>]
-copysubfoldernoniheritedpermissions never|always|syncallfolders|syncupdatedfolders
+copysubfoldernoninheritedpermissions never|always|syncallfolders|syncupdatedfolders
 ```
 * See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Drive-Copy-Move#copy-permissions
 * See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Drive-Copy-Move#move-permissions
