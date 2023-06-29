@@ -10,6 +10,12 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.60.17
+
+Fixed bug in `gam <UserTypeEntity> move drivefile` that caused an error when moving the contents
+of a source Shared Drive to a target Shared Drive when `mergewithparents` was not specified or was
+explicitly set False.
+
 ### 6.60.16
 
 Updated commands that create files to handle the following error:
