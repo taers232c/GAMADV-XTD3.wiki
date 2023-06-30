@@ -10,6 +10,14 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.60.18
+
+Updated `gam <UserTypeEntity> print|show tokens` to handle the following error that occurs
+when a group email address is specified rather than a user email address.
+```
+ERROR: 400: badRequest - Type not supported: userKey
+```
+
 ### 6.60.17
 
 Fixed bug in `gam <UserTypeEntity> move drivefile` that caused an error when moving the contents
