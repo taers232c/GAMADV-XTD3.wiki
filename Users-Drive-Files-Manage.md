@@ -499,7 +499,8 @@ By default, a file or folder is updated. Use the `copy` option to copy a file or
 ```
 gam <UserTypeEntity> get drivefile <DriveFileEntity> [revision <DriveFileRevisionID>]
         [(format <FileFormatList>)|(gsheet|csvsheet <SheetEntity>)] [exportsheetaspdf <String>]
-        [targetfolder <FilePath>] [targetname <FileName>|-] [overwrite [<Boolean>]] [showprogress [<Boolean>]]
+        [targetfolder <FilePath>] [targetname <FileName>|-]
+        [donotfollowshortcuts [<Boolean>]] [overwrite [<Boolean>]] [showprogress [<Boolean>]]
 ```
 By default, Google Docs/Sheets/Slides are converted to Open Office format when downloaded. If you want a
 different format for these files or are downloading a different type of file, you must specify the format.
@@ -556,6 +557,9 @@ By default, when getting a drivefile, the local name is the same as the Google D
 The strings `#email#`, `#user#` and `#username#` will be replaced by the the user's full emailaddress or just the name portion
 in `targetfolder <FilePath>` and `targetname <FileName>`.
 
+Shortcuts can not be downloaded so, by default, if `<DriveFileEntity>` is a shortcut, GAM follows the shortcut and downloads the referenced file.
+If you do not want this behavior and want GAM to report an error, use the option `donotfollowshortcuts`.
+
 By default, when getting a drivefile, an existing local file will not be overwritten; a numeric prefix is added to the filename.
 * `overwrite` - Overwite an existing file
 * `overwrite true` - Overwite an existing file
@@ -602,7 +606,8 @@ This command was added in version 5.31.04, you'll have to do `gam update project
 ```
 gam <UserTypeEntity> get document <DriveFileEntity>
         [viewmode default|suggestions_inline|preview_suggestions_accepted|preview_without_suggestions]
-        [targetfolder <FilePath>] [targetname <FileName>] [overwrite [<Boolean>]]
+        [targetfolder <FilePath>] [targetname <FileName>]
+        [donotfollowshortcuts [<Boolean>]] [overwrite [<Boolean>]]
 ```
 By default, when getting a document, it is downloaded to the directory specified in `gam.cfg/drive_dir`.
 * `targetfolder <FilePath>` - Specify an alternate location for the downloaded document.
@@ -612,6 +617,9 @@ By default, when getting a document, the local name is the same as the Google Do
 
 The strings `#email#`, `#user#` and `#username#` will be replaced by the the user's full emailaddress or just the name portion
 in `targetfolder <FilePath>` and `targetname <FileName>`.
+
+Shortcuts can not be downloaded so, by default, if `<DriveFileEntity>` is a shortcut, GAM follows the shortcut and downloads the referenced file.
+If you do not want this behavior and want GAM to report an error, use the option `donotfollowshortcuts`.
 
 By default, when getting a document, an existing local file will not be overwritten; a numeric prefix is added to the filename.
 * `overwrite` - Overwite an existing file

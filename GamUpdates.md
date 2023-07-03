@@ -10,6 +10,12 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.60.20
+
+Updated `gam <UserTypeEntity> get document|drivefile <DriveFileEntity>` to handle shortcuts by downloading
+the file that the shortcut references as the shortcut itself is not downloadable. If you do not want
+this behavior and want GAM to report an error, use the option `donotfollowshortcuts`.
+
 ### 6.60.19
 
 Updated `gam <UserTypeEntity> archive messages` to handle the following error:
