@@ -10,6 +10,17 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.60.21
+
+Fixed bug in `gam <UserTypeEntity> copy|create|update drivefile` where processing the following `<DriveFileAttribute>` attributes
+was not correct. Previously, if multiple properties of the same visibility were specified, only the first was processed;
+now, all values are processed.
+```
+privateproperty <PropertyKey> <PropertyValue>
+publicproperty <PropertyKey> <PropertyValue>
+property <PropertyKey> <PropertyValue> [private|public]
+```
+
 ### 6.60.20
 
 Updated `gam <UserTypeEntity> get document|drivefile <DriveFileEntity>` to handle shortcuts by downloading
