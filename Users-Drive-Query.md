@@ -49,3 +49,13 @@ query "fullText contains '\"abc def ghi\"'"
 
 There is a match when "abc def ghi" has a full match with a contiguous series of tokens in the file name.
 
+***
+Here are details on how to search for public file properties.
+
+query "properties has {key='Key' and value='Value'}"
+
+Here are details on how to search for private file properties.
+
+query "appProperties has {key='Key' and value='Value'}"
+
+The keys and values must be exact matches.
