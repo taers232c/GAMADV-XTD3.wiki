@@ -290,7 +290,7 @@ gam <UserTypeEntity> create|add drivefolderpath
 ```
 
 `pathdelimiter` defaults to `/`; if some folder name in `fullpath` or `path` contains a `/`, you can use
-`pathdelimiter <Character>` to specify a character that does not appear in the folder names to delimiter
+`pathdelimiter <Character>` to specify a character that does not appear in the folder names to delimit
 components of the path.
 
 You must specify the folder hiearchy with one of the following options:
