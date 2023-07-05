@@ -281,12 +281,18 @@ if a folder with that name already exists within the parent folder, is owned by 
 otherwise a new folder is created within the parent folder.
 ```
 gam <UserTypeEntity> create|add drivefolderpath
+        [pathdelimiter <Character>]
         ((fullpath <DriveFolderPath) |
          (path <DriveFolderPath> [<DriveFileParentAttribute>]) |
          (list <DriveFolderNameList> [<DriveFileParentAttribute>]))
         [(csv [todrive <ToDriveAttribute>*] (addcsvdata <FieldName> <String>)*) |
          returnidonly]
 ```
+
+`pathdelimiter` defaults to `/`; if some folder name in `fullpath` or `path` contains a `/`, you can use
+`pathdelimiter <Character>` to specify a character that does not appear in the folder names to delimiter
+components of the path.
+
 You must specify the folder hiearchy with one of the following options:
 * `fullpath "My Drive/<DriveFolderPath>"` - Build path in root of My Drive
 * `fullpath "SharedDrives/<SharedDriveName>/<DriveFolderPath>"` - Build path in root of Shared Drive `<SharedDriveName>`
@@ -365,6 +371,26 @@ User: user@domain.com, Drive Folder Path:, Create
 Specify list because folder names contain `/`, parent is folder named "Slash Folders"
 ```
 gam user user@domain.com create drivefolderpath list "'Top/Folder','Middle/Folder','Bottom/Folder'" parentname "Slash Folders"
+Getting all Drive Files/Folders that match query ('me' in owners and mimeType = 'application/vnd.google-apps.folder' and name = 'Slash Folders' and trashed = false) for user@domain.com
+Got 1 Drive File/Folder that matched query ('me' in owners and mimeType = 'application/vnd.google-apps.folder' and name = 'Slash Folders' and trashed = false) for user@domain.com...
+User: user@domain.com, Drive Folder Path:, Create
+  User: user@domain.com, Drive Folder Name: Top/Folder(1j9gZX6fwbHEjN0GFAFVzuhbG2G9qUOzZ), Created (1/3)
+  User: user@domain.com, Drive Folder Name: Middle/Folder(1tYGwL1cYE29trboqoT6utfrnG-fbN7-4), Created (2/3)
+  User: user@domain.com, Drive Folder Name: Bottom/Folder(1HpJ4DU178j4KRai3mIRbndGP5t9ptYye), Created (3/3)
+
+gam user user@domain.com show filetree select drivefilename "Slash Folders" fields id
+Getting all Drive Files/Folders that match query ('me' in owners and name = 'Slash Folders') for user@domain.com
+Got 1 Drive File/Folder that matched query ('me' in owners and name = 'Slash Folders') for user@domain.com...
+User: user@domain.com, Show 1 Drive File/Folder
+  Slash Folders: (id: 1kZN9W60ZeRQMTqM4tqnnBniz5AmzmE0x)
+    Top/Folder: (id: 1j9gZX6fwbHEjN0GFAFVzuhbG2G9qUOzZ)
+      Middle/Folder: (id: 1tYGwL1cYE29trboqoT6utfrnG-fbN7-4)
+        Bottom/Folder: (id: 1HpJ4DU178j4KRai3mIRbndGP5t9ptYye)
+```
+
+Specify `pathdelimiter "|"` because folder names contain `/`, parent is folder named "Slash Folders"
+```
+gam user user@domain.com create drivefolderpath pathdelimiter "|" path "Top/Folder|Middle/Folder|Bottom/Folder'" parentname "Slash Folders"
 Getting all Drive Files/Folders that match query ('me' in owners and mimeType = 'application/vnd.google-apps.folder' and name = 'Slash Folders' and trashed = false) for user@domain.com
 Got 1 Drive File/Folder that matched query ('me' in owners and mimeType = 'application/vnd.google-apps.folder' and name = 'Slash Folders' and trashed = false) for user@domain.com...
 User: user@domain.com, Drive Folder Path:, Create
