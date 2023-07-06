@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.60.24
+
+Updated `gam <UserTypeEntity> info|show|print chatmessages` to show the sender email address
+when the sender is a human.
+
 ### 6.60.23
 
 Fixed bug in `config csv_input_row_filter|csv_output_row_filter` where "field:date<today" was being processed
