@@ -303,20 +303,31 @@ gam [<UserTypeEntity>] info teamdrive <SharedDriveEntity>
 gam [<UserTypeEntity>] show teamdriveinfo <SharedDriveEntity>
         [adminaccess|asadmin]
         [fields <SharedDriveFieldNameList>] [formatjson]
-gam [<UserTypeEntity>] show teamdrives [teamdriveadminquery|query <QueryTeamDrive>]
-        [adminaccess|asadmin]
-        [matchname <RegularExpression>]
-        [fields <SharedDriveFieldNameList>] [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 ```
+gam [<UserTypeEntity>] show teamdrives
+        [adminaccess|asadmin] [teamdriveadminquery|query <QueryTeamDrive>]
+        [matchname <RegularExpression>] [orgunit|org|ou <OrgUnitPath>]
+        [fields <SharedDriveFieldNameList>] [formatjson]
+```
+By default, all Shared Drives are displayed; use the following options to select a subset of Shared Drives:
+* `matchname <RegularExpression>` - Retrieve Shared Drives with names that match a pattern.
+* `orgunit|org|ou <OrgUnitPath>` - Only Shared Drives in the specified Org Unit are selected
+
+By default, Gam displays the information as an indented list of keys and values.
+* `formatjson` - Display the fields in JSON format.
+```
 gam [<UserTypeEntity>] print teamdrives [todrive <ToDriveAttribute>*]
-        [teamdriveadminquery|query <QueryTeamDrive>]
-        [adminaccess|asadmin]
-        [matchname <RegularExpression>]
+        [adminaccess|asadmin] [teamdriveadminquery|query <QueryTeamDrive>]
+        [matchname <RegularExpression>] [orgunit|org|ou <OrgUnitPath>]
         [fields <SharedDriveFieldNameList>] [formatjson [quotechar <Character>]]
 ```
+By default, all Shared Drives are displayed; use the following options to select a subset of Shared Drives:
+* `matchname <RegularExpression>` - Retrieve Shared Drives with names that match a pattern.
+* `orgunit|org|ou <OrgUnitPath>` - Only Shared Drives in the specified Org Unit are selected
+
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
 
@@ -487,8 +498,8 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Display Shared Drive access for selected Shared Drives
 ```
 gam [<UserTypeEntity>] show teamdriveacls
-        [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
-        [orgunit|org|ou <OrgUnitPath>]
+        [teamdriveadminquery|query <QueryTeamDrive>]
+        [matchname <RegularExpression>] [orgunit|org|ou <OrgUnitPath>]
         [user|group <EmailAddress> [checkgroups]] (role|roles <SharedDriveACLRoleList>)*
         <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]
@@ -496,8 +507,8 @@ gam [<UserTypeEntity>] show teamdriveacls
         [formatjson]
         [adminaccess|asadmin]
 gam [<UserTypeEntity>] print teamdriveacls [todrive <ToDriveAttribute>*]
-        [teamdriveadminquery|query <QueryTeamDrive>] [matchname <RegularExpression>]
-        [orgunit|org|ou <OrgUnitPath>]
+        [teamdriveadminquery|query <QueryTeamDrive>]\
+        [matchname <RegularExpression>] [orgunit|org|ou <OrgUnitPath>]
         [user|group <EmailAddress> [checkgroups]] (role|roles <SharedDriveACLRoleList>)*
         <PermissionMatch>* [<PermissionMatchAction>] [pmselect]
         [oneitemperrow] [<DrivePermissionsFieldName>*|(fields <DrivePermissionsFieldNameList>)]

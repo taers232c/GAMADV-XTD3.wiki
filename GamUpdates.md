@@ -10,10 +10,15 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.60.26
+
+Added option `orgunit|org|ou <OrgUnitPath>` to `gam print|show teamdrives` that limits the display
+to Shared Drives in the specified Org Unit.
+
 ### 6.60.25
 
-Added option `orgunit|org|ou <OrgUnitPath>` to `gam print|show teamdriveacls` to display permissions
-only for Shared Drives in the specified OrgUnit.
+Added option `orgunit|org|ou <OrgUnitPath>` to `gam print|show teamdriveacls` that limits the display
+of permissions to Shared Drives in the specified Org Unit.
 
 ### 6.60.24
 
