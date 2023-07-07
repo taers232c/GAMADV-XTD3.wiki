@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.60.25
+
+Added option `orgunit|org|ou <OrgUnitPath>` to `gam print|show teamdriveacls` to display permissions
+only for Shared Drives in the specified OrgUnit.
+
 ### 6.60.24
 
 Updated `gam <UserTypeEntity> info|show|print chatmessages` to show the sender email address
