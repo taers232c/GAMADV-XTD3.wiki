@@ -383,7 +383,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 
 By default, deleted messages are not displayed; use `showdeleted` to also display deleted messages.
 
-Use `filter <String>` to filter messages by `createTime' and `thread.name`.
+Use `filter <String>` to filter messages by `createTime` and `thread.name`.
 
 To filter messages by the date they were created, specify the createTime with a timestamp in RFC-3339 format and double quotation marks. For example, "2023-04-21T11:30:00-04:00".
 * Use the greater than operator `>` to list messages that were created after a timestamp.
@@ -392,12 +392,28 @@ To filter messages by the date they were created, specify the createTime with a 
 * To filter by thread, specify the thread.name, formatted as spaces/{space}/threads/{thread}. You can only specify one thread.name per query.
 * To filter by both thread and date, use the AND operator in your query.
 
-For example, the following queries are valid:
+For example, the following queries are valid on Linux/MacOS:
 ```
-createTime > "2012-04-21T11:30:00-04:00"
-createTime > "2012-04-21T11:30:00-04:00" AND thread.name = spaces/AAAAAAAAAAA/threads/123
-createTime > "2012-04-21T11:30:00+00:00" AND createTime < "2013-01-01T00:00:00+00:00" AND thread.name = spaces/AAAAAAAAAAA/threads/123
-thread.name = spaces/AAAAAAAAAAA/threads/123
+'createTime > "2012-04-21T11:30:00-04:00"'
+'createTime > "2012-04-21T11:30:00-04:00" AND thread.name = spaces/AAAAAAAAAAA/threads/123'
+'createTime > "2012-04-21T11:30:00+00:00" AND createTime < "2013-01-01T00:00:00+00:00" AND thread.name = spaces/AAAAAAAAAAA/threads/123'
+'thread.name = spaces/AAAAAAAAAAA/threads/123'
+```
+
+For example, the following queries are valid on Windows Command Prompt:
+```
+"createTime > \"2012-04-21T11:30:00-04:00\""
+"createTime > \"2012-04-21T11:30:00-04:00\" AND thread.name = spaces/AAAAAAAAAAA/threads/123"
+"createTime > \"2012-04-21T11:30:00+00:00\" AND createTime < \"2013-01-01T00:00:00+00:00\" AND thread.name = spaces/AAAAAAAAAAA/threads/123"
+"thread.name = spaces/AAAAAAAAAAA/threads/123"
+```
+
+For example, the following queries are valid on Windows PowerShell:
+```
+'createTime > \"2012-04-21T11:30:00-04:00\"'
+'createTime > \"2012-04-21T11:30:00-04:00\" AND thread.name = spaces/AAAAAAAAAAA/threads/123"'
+'createTime > \"2012-04-21T11:30:00+00:00\" AND createTime < \"2013-01-01T00:00:00+00:00\" AND thread.name = spaces/AAAAAAAAAAA/threads/123'
+'thread.name = spaces/AAAAAAAAAAA/threads/123'
 ```
 
 ## Bulk Operations
