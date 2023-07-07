@@ -394,26 +394,26 @@ To filter messages by the date they were created, specify the createTime with a 
 
 For example, the following queries are valid on Linux/MacOS:
 ```
-'createTime > "2012-04-21T11:30:00-04:00"'
-'createTime > "2012-04-21T11:30:00-04:00" AND thread.name = spaces/AAAAAAAAAAA/threads/123'
-'createTime > "2012-04-21T11:30:00+00:00" AND createTime < "2013-01-01T00:00:00+00:00" AND thread.name = spaces/AAAAAAAAAAA/threads/123'
-'thread.name = spaces/AAAAAAAAAAA/threads/123'
+filter 'createTime > "2012-04-21T11:30:00-04:00"'
+filter 'createTime > "2012-04-21T11:30:00-04:00" AND thread.name = spaces/AAAAAAAAAAA/threads/123'
+filter 'createTime > "2012-04-21T11:30:00+00:00" AND createTime < "2013-01-01T00:00:00+00:00" AND thread.name = spaces/AAAAAAAAAAA/threads/123'
+filter 'thread.name = spaces/AAAAAAAAAAA/threads/123'
 ```
 
 For example, the following queries are valid on Windows Command Prompt:
 ```
-"createTime > \"2012-04-21T11:30:00-04:00\""
-"createTime > \"2012-04-21T11:30:00-04:00\" AND thread.name = spaces/AAAAAAAAAAA/threads/123"
-"createTime > \"2012-04-21T11:30:00+00:00\" AND createTime < \"2013-01-01T00:00:00+00:00\" AND thread.name = spaces/AAAAAAAAAAA/threads/123"
-"thread.name = spaces/AAAAAAAAAAA/threads/123"
+filter "createTime > \"2012-04-21T11:30:00-04:00\""
+filter "createTime > \"2012-04-21T11:30:00-04:00\" AND thread.name = spaces/AAAAAAAAAAA/threads/123"
+filter "createTime > \"2012-04-21T11:30:00+00:00\" AND createTime < \"2013-01-01T00:00:00+00:00\" AND thread.name = spaces/AAAAAAAAAAA/threads/123"
+filter "thread.name = spaces/AAAAAAAAAAA/threads/123"
 ```
 
 For example, the following queries are valid on Windows PowerShell:
 ```
-'createTime > \"2012-04-21T11:30:00-04:00\"'
-'createTime > \"2012-04-21T11:30:00-04:00\" AND thread.name = spaces/AAAAAAAAAAA/threads/123"'
-'createTime > \"2012-04-21T11:30:00+00:00\" AND createTime < \"2013-01-01T00:00:00+00:00\" AND thread.name = spaces/AAAAAAAAAAA/threads/123'
-'thread.name = spaces/AAAAAAAAAAA/threads/123'
+filter 'createTime > \"2012-04-21T11:30:00-04:00\"'
+filter 'createTime > \"2012-04-21T11:30:00-04:00\" AND thread.name = spaces/AAAAAAAAAAA/threads/123"'
+filter 'createTime > \"2012-04-21T11:30:00+00:00\" AND createTime < \"2013-01-01T00:00:00+00:00\" AND thread.name = spaces/AAAAAAAAAAA/threads/123'
+filter 'thread.name = spaces/AAAAAAAAAAA/threads/123'
 ```
 
 ## Bulk Operations
