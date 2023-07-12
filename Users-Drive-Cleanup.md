@@ -1,11 +1,9 @@
 # Users - Drive - Cleanup
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
-- [Display empty folders on My Drive](#display-empty-folders-on-my-drive)
-- [Delete empty folders on My Drive](#delete-empty-folders-on-my-drive)
+- [Display empty folders](#display-empty-folders)
+- [Delete empty folders](#delete-empty-folders)
 - [Empty the trash on My Drive](#empty-the-trash-on-my-drive)
-- [Display empty folders on a Shared Drive](#display-empty-folders-on-a-shared-drive)
-- [Delete empty folders on a Shared Drive](#delete-empty-folders-on-a-shared-drive)
 - [Empty the trash on a Shared Drive](#empty-the-trash-on-a-shared-drive)
 - [Delete contents of My Drive](#delete-contents-of-my-drive)
 
@@ -23,26 +21,32 @@
         <SharedDriveID>|(teamdriveid <SharedDriveID>)|(teamdriveid:<SharedDriveID>)|
         (teamdrive <SharedDriveName>)|(teamdrive:<SharedDriveName>)
 ```
-## Display empty folders on My Drive
+## Display empty folders
 ```
 gam <UserTypeEntity> print emptydrivefolders [todrive <ToDriveAttribute>*]
+        [select <DriveFileEntity>]
+        [pathdelimiter <Character>]
 ```
-## Delete empty folders on My Drive
+By default, empty folders on My Drive are displayed. Use `select <DriveFileEntity>`
+to select a Shared Drive or an alternate starting point folder on My Drive or a Shared Drive.
+
+By default, folder path components are separated by `/`; use `pathdelimiter <Character>` to use `<Character>` as the separator.
+
+## Delete empty folders
 ```
 gam <UserTypeEntity> delete emptydrivefolders
+        [select <DriveFileEntity>]
+        [<SharedDriveEntity>]
+        [pathdelimiter <Character>]
 ```
+By default, empty folders on My Drive are deleted. Use `select <DriveFileEntity>`
+to select a Shared Drive or an alternate starting point folder on My Drive or a Shared Drive.
+
+By default, folder path components are separated by `/`; use `pathdelimiter <Character>` to use `<Character>` as the separator.
+
 ## Empty the trash on My Drive
 ```
 gam <UserTypeEntity> empty drivetrash
-```
-## Display empty folders on a Shared Drive
-```
-gam <UserTypeEntity> print emptydrivefolders [todrive <ToDriveAttribute>*]
-        select <SharedDriveEntity>
-```
-## Delete empty folders on a Shared Drive
-```
-gam <UserTypeEntity> delete emptydrivefolders <SharedDriveEntity>
 ```
 ## Empty the trash on a Shared Drive
 ```
