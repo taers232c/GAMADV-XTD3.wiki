@@ -1,5 +1,6 @@
 # Users - Contacts - Delegates
 - [API documentation](#api-documentation)
+- [Notes](#notes)
 - [Definitions](#definitions)
 - [Create contact delegates](#create-contact-delegates)
 - [Delete contact delegates](#delete-contact-delegates)
@@ -7,6 +8,12 @@
 
 ## API documentation
 * https://developers.google.com/admin-sdk/contact-delegation/reference/rest/v1/admin.contacts.v1.users.delegates
+
+## Notes
+Contact delegation must be enabled, see the following:
+
+* https://support.google.com/contacts/answer/2590392
+* https://support.google.com/a/answer/60218?sjid=15009482130973386336-NA
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)
