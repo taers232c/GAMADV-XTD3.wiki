@@ -102,8 +102,10 @@ Select forms with `<DriveFileEntity>`:
 ```
 gam <UserTypeEntity> show formresponses <DriveFileEntity>
         [filtertime.* <Time>] [filter <String>]
-        [formatjson]
+        [countsonly|formatjson]
 ```
+By default, GAM displays form response details, use the `countsonly` option to get the number of responses but no response details.
+
 By default, GAM displays all form responses, you can filter by response time:
 * `timestamp > <Time>` - Display all form responses submitted after `<Time>`
 * `timestamp >= <Time>` - Display all form responses submitted at or after `<Time>`
@@ -123,8 +125,10 @@ By default, Gam displays the information as an indented list of keys and values.
 ```
 gam <UserTypeEntity> print formresponses <DriveFileEntity> [todrive <ToDriveAttribute>*]
         [filtertime.* <Time>] [filter <String>]
-        [formatjson [quotechar <Character>]]
+        [countsonly|(formatjson [quotechar <Character>])]
 ```
+By default, GAM displays form response details, use the `countsonly` option to get the number of responses but no response details.
+
 By default, GAM displays all form responses, you can filter by response time:
 * `timestamp > <Time>` - Display all form responses submitted after `<Time>`
 * `timestamp >= <Time>` - Display all form responses submitted at or after `<Time>`
