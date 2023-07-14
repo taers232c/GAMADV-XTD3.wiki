@@ -360,6 +360,13 @@ no_browser
 no_cache
         Disable GAM API caching
         Signal file: OldGamPath/nocache.txt
+no_short_urls
+        When False, the long scopes URLs in `gam oauth create` and
+        `gam <UserTypeEntity> check|update serviceaccount`
+        will be shortened at the site `https://gam-shortn.appspot.com`;
+        the shortened URL redirects to the long URL.
+        When True, the long scopes URLs in `gam oauth create` and
+        `gam <UserTypeEntity> check|update serviceaccount` will be used as is.
 no_verify_ssl
         Disable SSL certificate validation
 num_tbatch_threads
