@@ -95,12 +95,19 @@ gam loop <FileName>|-|(gsheet <UserGoogleSheet>)|(gdoc <UserGoogleDoc>) [charset
   * `maxrows 0` - All rows are processed, this is the default
   * `maxrows N` - N filtered rows are processed
 
+### Use CSV file values in command line
 You can make substitutions in `<GAMArgumentList>` with values from the CSV file.
 - Reference the field xxx with `~xxx` if the argument contains no other text
 - Reference the field xxx with `~~xxx~~` if the argument contains other text
 - An argument containing exactly `~xxx` is replaced by the value of field xxx
 - An argument containing instances of `~~xxx~~` has `~~xxx~~` replaced by the value of field xxx
 - An argument containing instances of `~~xxx~!~pattern~!~replacement~~` has `~~xxx~!~pattern~!~replacement~~` replaced by re.sub(pattern, replacement, value of field xxx) See: https://docs.python.org/3/library/re.html
+
+If an argument is specifying a file path and it starts with a `~`, e.g., `targetfolder "~/Documents/GamWork"`, GAM will flag it as an error:
+```
+ERROR: Header "/Documents/GamWork/" not found in CSV headers of "Owner,id,title".
+```
+Put a space in front of the `~`: `targetfolder " ~/Documents/GamWork"` to avoid the error.
 
 ### Example
 * You need to update the work addresses of a set of users
@@ -111,7 +118,7 @@ gam csv Users.csv gam update user ~primaryEmail address type work unstructured "
 ```
 * You want to do the above using a Google Sheet
 ```
-gam csv gsheet <user> <fileID> "<sheetName>" gam update user ~primaryEmail address type work unstructured "~~Street~~, ~~City~~, ~~State~~ ~~ZIP~~" primary note text_plain "~~primaryEmail~!~^(.+)@(.+)$~!~\1 AT \2~~"
+gam csv gsheet <user> <fileID> "<sheetName>" gam update user "~primaryEmail" address type work unstructured "~~Street~~, ~~City~~, ~~State~~ ~~ZIP~~" primary note text_plain "~~primaryEmail~!~^(.+)@(.+)$~!~\1 AT \2~~"
 ```
 
 ## CSV files with redirection and select
