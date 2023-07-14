@@ -5,6 +5,7 @@
 - [Update a Form](#update-a-form)
 - [Display Forms](#display-forms)
 - [Display Form Responses](#display-form-responses)
+- [Combine Form Information](#combine-form-information)
 
 ## API documentation
 * https://developers.google.com/forms/api/reference/rest
@@ -87,8 +88,11 @@ By default, Gam displays the information as an indented list of keys and values.
 
 ```
 gam <UserTypeEntity> print forms <DriveFileEntity> [todrive <ToDriveAttribute>*]
+        (addcsvdata <FieldName> <String>)*
         [formatjson [quotechar <Character>]]
 ```
+* `addcsvdata <FieldName> <String>` - Add additional columns of data from the command line to the output
+
 By default, when writing CSV files, Gam uses a quote character of double quote `"`. The quote character is used to enclose columns that contain
 the quote character itself, the column delimiter (comma by default) and new-line characters. Any quote characters within the column are doubled.
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
@@ -124,10 +128,13 @@ By default, Gam displays the information as an indented list of keys and values.
 
 ```
 gam <UserTypeEntity> print formresponses <DriveFileEntity> [todrive <ToDriveAttribute>*]
+        (addcsvdata <FieldName> <String>)*
         [filtertime.* <Time>] [filter <String>]
         [countsonly|(formatjson [quotechar <Character>])]
 ```
 By default, GAM displays form response details, use the `countsonly` option to get the number of responses but no response details.
+
+* `addcsvdata <FieldName> <String>` - Add additional columns of data from the command line to the output
 
 By default, GAM displays all form responses, you can filter by response time:
 * `timestamp > <Time>` - Display all form responses submitted after `<Time>`
@@ -147,3 +154,15 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
+
+## Combine Form Information
+Combine form information from several GAM commands.
+
+```
+# Get form Id and createdTime
+gam redirect csv ./forms.csv  user user@domain.com print filelist showmimetype gform fields id,name,createdtime
+# Get number of responses, add createdTime
+gam redirect csv ./formsresponses.csv multiprocess csv forms.csv gam user "~Owner" print formresponses "~id" countsonly addcsvdata createdTime "~createdTime"
+# Get full form info, add createdTime and responses (count)
+gam redirect csv ./formsinfo.csv multiprocess csv formsresponses.csv gam user "~User" print forms "~formId" addcsvdata createdTime "~createdTime" addcsvdata responses "~responses"
+```
