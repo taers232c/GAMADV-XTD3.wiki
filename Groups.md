@@ -307,7 +307,7 @@ gam update group|groups <GroupEntity> [email <EmailAddress>]
         [makesecuritygroup|security]
         [admincreated <Boolean>]
         [verifynotinvitable]
-gam delete group|groups <GroupEntity>
+gam delete group|groups <GroupEntity> [noactionifalias]
 ```
 The `copyfrom <GroupItem>` allows copying of group attributes from one group to another.
 The following attributes are not copied: name, description, email, admincreated, aliases, noneditablealiases.
@@ -315,6 +315,8 @@ Any `<GroupAttribute>` specified will override the copied attributes.
 
 You can update a group to a security group with the `makesecuritygroup` option.
 * Warning: A Security Group cannot be changed back to a Google Group.
+
+When deleting and `noactionifalias` is specified, no action is performed if `<GroupEntity>` specifies an alias rather than a primary email address.
 
 ## Update a group's settings with JSON data
 You can save group settings in JSON format which can simplify updating multiple settings. Suppose you have
