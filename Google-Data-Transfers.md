@@ -40,7 +40,7 @@ gam create|add datatransfer|transfer <OldOwnerID> <DataTransferServiceList> <New
 ```
 For`datastudio` and `drive`, there are options to control the privacy level of the files to be transferred.
 * `private` or `privacy_level private` - Transfer files that are not shared with anyone
-* `shared` or `privacy_level shared` - Transfer files shared with at least one other user; this is the default
+* `shared` or `privacy_level shared` - Transfer files shared with at least one other user; this is the **default**
 * `all` or `privacy_level private,shared` - Transfer all files
 
 For calendars, there is an option to indicate whether to release resources for future events.
