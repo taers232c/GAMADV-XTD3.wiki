@@ -10,6 +10,18 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.61.03
+
+Updated processing of `<UserMultiAttribute> externalid` to allow an empty `custom` type.
+```
+externalid account|customer|login_id|network|organization|(custom <string>)|<String> <String>
+```
+These are equivalent ways of expressing an empty custom type:
+```
+externalid "" "Value"
+externalid custom "" "Value"
+```
+
 ### 6.61.02
 
 Fixed bug in `gam update groups <GroupEntity> sync` introduced in 6.60.31 that caused this error:
