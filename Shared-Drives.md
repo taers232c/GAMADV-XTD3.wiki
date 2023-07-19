@@ -224,7 +224,8 @@ This option is only available when the command is run as an administrator.
 If any attributes other than `themeid` are specified, GAM must create the Drive and then update the Drive attributes.
 Even though the Create API returns success, the Update API fails and reports that the Drive does not exist. 
 For this reason, GAM waits 30 seconds after the create before attempting the update. GAM repeats the update
-with waits of 15, 30, and 45 seconds if the Update API continues to fail.
+with waits of 15, 30, and 45 seconds if the Update API continues to fail. This is acceptable when creating
+a single Shared Drive, for bulk Shared Drive creation see (#bulk-create-shared-drives).
 
 By default, the Google Administrator and Shared Drive name and ID values are displayed on stdout.
 * `csv [todrive <ToDriveAttribute>*]` - Write Google Administrator, Shared Drive name and ID values to a CSV file.
@@ -268,6 +269,8 @@ mary@domain.com,Mary Smith
 
 # Create the student Shared Drives
 gam redirect stdout ./StudentSharedDrivesCreated.txt multiprocess redirect stderr stdout redirect csv ./StudentSharedDrivesCreated.csv multiprocess csv StudentSharedDrives.csv gam create shareddrive "~Name" csv addcsvdata primaryEmail "~primaryEmail"
+# Update attributes/options
+gam redirect stdout ./StudentSharedDrivesUpdated.txt multiprocess redirect stderr stdout csv ./StudentSharedDrivesCreated.csv gam update shareddrive "~id" [options/attributes as desired]
 # Add ACLs granting the students organizer access to their Shared Drives.
 gam redirect stdout ./StudentSharedDrivesAccess.txt multiprocess redirect stderr stdout csv StudentSharedDrivesCreated.csv gam add drivefileacl "~id" user "~primaryEmail" role organizer
 ```
