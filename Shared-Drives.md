@@ -225,7 +225,7 @@ If any attributes other than `themeid` are specified, GAM must create the Drive 
 Even though the Create API returns success, the Update API fails and reports that the Drive does not exist. 
 For this reason, GAM waits 30 seconds after the create before attempting the update. GAM repeats the update
 with waits of 15, 30, and 45 seconds if the Update API continues to fail. This is acceptable when creating
-a single Shared Drive, for bulk Shared Drive creation see (#bulk-create-shared-drives).
+a single Shared Drive, for bulk Shared Drive creation see [Bulk Create Shared Drives](#bulk-create-shared-drives).
 
 By default, the Google Administrator and Shared Drive name and ID values are displayed on stdout.
 * `csv [todrive <ToDriveAttribute>*]` - Write Google Administrator, Shared Drive name and ID values to a CSV file.
