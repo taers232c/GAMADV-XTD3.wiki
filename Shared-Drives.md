@@ -218,7 +218,13 @@ gam [<UserTypeEntity>] create teamdrive <Name>
 * `<SharedDriveRestrictionsSubfieldName> <Boolean>` - Set Shared Drive Restrictions
 * `hide <Boolean>` - Set Shared Drive visibility
 
+This option is only available when the command is run as an administrator.
 * `ou|org|orgunit <OrgUnitItem>` - See: https://workspaceupdates.googleblog.com/2022/05/shared-drives-in-organizational-units-open-beta.html
+
+If any attributes other than `themeid` are specified, GAM must create the Drive and then update the Drive attributes.
+Even though the Create API returns success, the Update API fails and reports that the Drive does not exist. 
+For this reason, GAM waits 30 seconds after the create before attempting the update. GAM repeats the update
+with waits of 15, 30, and 45 seconds if the Update API continues to fail.
 
 By default, the Google Administrator and Shared Drive name and ID values are displayed on stdout.
 * `csv [todrive <ToDriveAttribute>*]` - Write Google Administrator, Shared Drive name and ID values to a CSV file.
@@ -235,14 +241,22 @@ $teamDriveId = & gam create teamdrive ... returnidonly`
 ```
 
 ## Bulk Create Shared Drives
+Most Shared Drive attributes can't be applied as part of the create, the Drive must be created and then updated with the desired attributes.
+
+As a newly created Drive can't be updated for 30+ seconds; split the operation into two commands: create and update.
+
 Make a CSV file SharedDriveNames.csv with at least one column, name.
 ```
-gam redirect csv ./SharedDriveNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv SharedDriveNames.csv gam create teamdrive "~name" csv  [other options as desired]
-gam redirect csv ./SharedDriveNamesIDs.csv multiprocess [todrive <ToDriveAttribute>*] csv SharedDriveNames.csv gam user admin@domain.com create teamdrive "~name" asadmin csv  [other options as desired]
+gam redirect csv ./SharedDrivesCreated.csv multiprocess csv SharedDriveNames.csv gam create teamdrive "~name" csv
 ```
-This will create a three column CSV file SharedDriveNamesIDs.csv with columns: User,name,id
+This will create a three column CSV file SharedDrivesCreated.csv with columns: User,name,id
 * There will be a row for each Shared Drive.
 * User will be the Google Administrator.
+
+Use the SharedDrivesCreated.csv file to apply the desired options/attributes.
+```
+gam redirect stdout ./SharedDrivesUpdated.txt multiprocess redirect stderr stdout csv ./SharedDrivesCreated.csv gam update shareddrive "~id" [options/attributes as desired]
+```
 
 Make Shared Drives for students
 ```

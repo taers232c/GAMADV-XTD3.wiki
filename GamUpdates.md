@@ -14,7 +14,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 Updated `gam create shareddrive <Name>` to wait longer between creating the Drive
 and updating any attributes that could not be specified as part of the creation; i.e.,
-`<SharedDriveRestrictionsFieldName>`, `hidden`, `customtheme` and `color`.
+`<SharedDriveRestrictionsFieldName>`, `hidden`, `customtheme`, `color` and `orgunit`.
 The initial wait is 30 seconds. Previously, GAM was not waiting long enough;
 the Drive would be created but the update would fail; the attributes were not set.
 
