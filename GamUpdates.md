@@ -10,6 +10,10 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.61.05
+
+Fixed bug in `gam print contacts` that caused a trap when `show_gettings = False` in gam.cfg.
+
 ### 6.61.04
 
 Updated `gam create shareddrive <Name>` to wait longer between creating the Drive
