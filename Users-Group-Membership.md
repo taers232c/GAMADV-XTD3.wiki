@@ -392,10 +392,13 @@ For each user in `<UserTypeEntity>` check if they are members of the groups in `
 in `role <GroupsRoleList>`; if not specified, any role is acceptable.
 ```
 gam <UserTypeEntity> check group|groups
-        [roles <GroupRoleList>] [includederivedmembership] <GroupEntity>
+        [roles <GroupRoleList>] [includederivedmembership] [csv] <GroupEntity>
 ```
 By default, only direct membership is checked; include the `includederivedmembership` to check
 if a user is a member of a group or one of its sub-groups.
+
+By default, the output is indented keys and values written to stdout;
+use the `csv` option to write the output to a CSV file.
 
 A return code of 0 indicates that a user is a member of all of the groups with an acceptable role;
 a return code of 29 indicates that the user is not a member of all of the groups.
