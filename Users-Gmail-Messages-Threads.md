@@ -442,7 +442,7 @@ gam <UserTypeEntity> show messages|threads
         [labelmatchpattern <RegularExpression>] [sendermatchpattern <RegularExpression>]
         [countsonly|positivecountsonly] [useronly]
         [headers all|<SMTPHeaderList>] [dateheaderformat iso|rfc2822|<String>] [dateheaderconverttimezone [<Boolean>]]
-        [showlabels] [showbody] [showdate] [showsize] [showsnippet]
+        [showlabels] [delimiter <Character>] [showbody] [showdate] [showsize] [showsnippet]
         [showattachments [attachmentnamepattern <RegularExpression>] [noshowtextplain]]
         [saveattachments [attachmentnamepattern <RegularExpression>]]
             [targetfolder <FilePath>] [overwrite [<Boolean>]]
@@ -452,9 +452,9 @@ gam <UserTypeEntity> print messages|threads [todrive <ToDriveAttribute>*]
         [labelmatchpattern <RegularExpression>] [sendermatchpattern <RegularExpression>]
         [countsonly|positivecountsonly] [useronly]
         [headers all|<SMTPHeaderList>] [dateheaderformat iso|rfc2822|<String>] [dateheaderconverttimezone [<Boolean>]]
-        [showlabels] [showbody] [showdate] [showsize] [showsnippet]
+        [showlabels] [delimiter <Character>] [showbody] [showdate] [showsize] [showsnippet]
         [showattachments [attachmentnamepattern <RegularExpression>]]
-        [convertcrnl] [delimiter <Character>]
+        [convertcrnl]
 ```
 ## Display all messages
 By default, Gam displays all messages.
@@ -510,8 +510,9 @@ The `dateheaderconverttimezone [<Boolean>]>` option converts `<SMTPDateHeader>` 
 * `headers <SMTPHeaderList>` - Display only the SMTP headers listed
 * `showbody` - Display the message body
 * `showdate` - Display the message `internalDate`
-* `showlabels` - Display the message labels
+* `showlabels` - Display the message labels and count
   * `useronly` - Do not display system labels
+  * `delimiter <Character>` - Separate the list of labels with `<Character>`; the default value is `csv_output_field_delimiter` from `gam.cfg`.
 * `showsize` - Display the message size
 * `showsnippet` - Display the message snippet
 
@@ -527,7 +528,6 @@ The `dateheaderconverttimezone [<Boolean>]>` option converts `<SMTPDateHeader>` 
 ## Print only options
 These options are valid with `print`.
 * `convertcrnl` - In the message body, convert carriage returns to `\r` and newlines to `\n`; the default value is `csv_output_convert_cr_nl` from `gam.cfg`.
-* `delimiter <Character>` - Separate the list of labels with `<Character>`; the default value is `csv_output_field_delimiter` from `gam.cfg`.
 
 By default, message attachment information is not displayed.
 * `showattachments` - Display attachment filename, MIME type and size
