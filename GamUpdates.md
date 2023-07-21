@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.61.09
+
+Updated `gam oauth create` to handle case where Google takes a very long time to respond
+after you have allowed access to the scopes.
+
 ### 6.61.08
 
 Updated `gam <UserTypeEntity> print messages showlabels` to include a column `LabelsCount` to
