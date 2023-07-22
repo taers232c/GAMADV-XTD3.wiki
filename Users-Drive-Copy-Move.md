@@ -411,7 +411,7 @@ Now, moving content by just changing the parent is also possible to a completely
 
 2. The destination user must be a Manager of both the source (external) SD and the destination SD.
 
-3. The destination user must be allowed to move folders to SDs in the destination domain. That's accomplished by assigning a delegated admin role with that right in the destination domain.
+3. The destination user must be allowed to move folders to SDs in the destination domain. That's accomplished by assigning a delegated admin role with that right in the destination domain, or make sure the user is in an OU where [migrating files/folders to Shared Drives is allowed](https://admin.google.com/ac/managedsettings/55656082996/migrationsettings?hl=en).
 
 ## Move with ownership change
 To transfer ownership of a file/folder and place it in a specific folder on the new owner's My Drive, do:
