@@ -118,7 +118,7 @@ Create a Google Vault matter.
 ```
 gam create vaultmatter|matter [name <String>] [description <string>]
         [collaborator|collaborators <EmailItemList>] [sendemails <Boolean>] [ccme <Boolean>]
-        [showdetails]
+        [showdetails|returnidonly]
 ```
 Specify the name of the matter:
 * `name <String>` - The matter will be named `<String>`
@@ -127,6 +127,8 @@ Specify the name of the matter:
 The Vault API will give an error if you try to create a new matter with the same name as an existing matter. It will, however, let you update a matter and give it a new name that matches the name of an existing matter. Subsequent GAM commands that reference that matter name will give an error indicating that you'll have to reference the matters by ID.
 
 Use the `showdetails` option to have the full details of the matter displayed.
+
+Use the `returnidonly` option to have only the matter ID displayed.
 
 ## Manage Vault Matters
 ```
@@ -217,7 +219,7 @@ gam create vaultexport|export matter <MatterItem> [name <String>] corpus drive|m
         [includerooms <Boolean>]
         [covereddata calllogs|textmessages|voicemails]
         [includeshareddrives <Boolean>] [driveversiondate <Date>|<Time>] [includeaccessinfo <Boolean>]
-        [region any|europe|us] [showdetails]
+        [region any|europe|us] [showdetails|returnidonly]
 ```
 <MatterItem> specifies the matter name or ID the export should be associated with.
 
@@ -291,6 +293,8 @@ For `corpus voice` you can specify thet data covered by the export:
 Use the `region any|europe|us` option to specify the export location; it requires Google Workspace Enterprise or Google Workspace Business licenses.
 
 Use the `showdetails` option to have the full details of the export displayed.
+
+Use the `returnidonly` option to have only the export ID displayed.
 
 ### Example
 This Example exports deleted Emails for the user user@domain.com
@@ -519,7 +523,7 @@ gam create vaulthold|hold matter <MatterItem> [name <String>] corpus drive|mail|
         [includerooms <Boolean>]
         [covereddata calllogs|textmessages|voicemails]
         [includeshareddrives|includeteamdrives <Boolean>]
-        [showdetails]
+        [showdetails|returnidonly]
 ```
 Specify the name of the hold:
 * `name <String>` - The hold will be named `<String>`
@@ -558,6 +562,8 @@ For `corpus voice` you can specify the data covered by the hold:
 * `covereddata voicemail` - Voicemail
 
 Use the `showdetails` option to have the full details of the hold displayed.
+
+Use the `returnidonly` option to have only the hold ID displayed.
 
 ## Update Vault Holds
 ```

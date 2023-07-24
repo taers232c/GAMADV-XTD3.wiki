@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.61.11
+
+Added option `returnidonly` to `gam create vaultexport|vaulthold|vaultmatter`
+that causes GAM to return just the ID of the item created as output.
+
 ### 6.61.10
 
 Fixed bug in `gam oauth create admin <EmailAddress>` which caused no scopes to be selected.
