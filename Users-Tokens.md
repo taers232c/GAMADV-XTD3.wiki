@@ -38,6 +38,12 @@ For each user, select the order of token presentation:
 For `print tokens`:
 * `delimiter <Character>` - Separate `scopes` entries with `<Character>`; the default value is `csv_output_field_delimiter` from `gam.cfg`.
 
+### Example
+This example shows which domain users have the Google Apps Sync for Microsoft Outlook app allowed for their account
+```
+gam all users print token clientid 1095133494869.apps.googleusercontent.com
+```
+
 ## Display aggregated user's tokens
 ```
 gam <UserTypeEntity> print tokens|token [todrive <ToDriveAttributes>*] [clientid <ClientID>]
