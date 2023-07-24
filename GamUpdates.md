@@ -10,6 +10,11 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.61.12
+
+Updated `gam print|show vaultexports|vaultholds|vaultqueries` to handle the case
+where a vault matter changes state from `OPEN` to `CLOSED|DELETED` while the command is being processed.
+
 ### 6.61.11
 
 Added option `returnidonly` to `gam create vaultexport|vaulthold|vaultmatter`
