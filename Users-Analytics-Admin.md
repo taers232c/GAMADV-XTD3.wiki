@@ -13,7 +13,7 @@
 * https://developers.google.com/analytics/devguides/config/admin/v1/rest
 
 ## Notes
-To use these commands you must add the 'Analytics Admin API' to your project and update your service account authorization.
+To use these commands you must add 'Analytics API' and 'Analytics Admin API' to your project and update your service account authorization.
 ```
 gam update project
 gam user user@domain.com check serviceaccount
@@ -139,21 +139,6 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
 
-## Examples
-Get all analytic accounts
-```
-gam config auto_batch_min 1 redirect csv ./AnalyticAccounts.csv multiprocess all users print analyticaccounts
-
-```
-Get all analytic account summaries
-```
-gam config auto_batch_min 1 redirect stdout - multiprocess redirect stderr stdout redirect csv ./AnalyticAccountSummaries.csv multiprocess all users print analyticaccountsummaries
-
-```
-Get all analytic account properties
-```
-gam redirect stdout - multiprocess redirect stderr stdout redirect csv ./AnalyticAccountProperties.csv multiprocess csv AnalyticAccounts.csv gam user "~User" print analyticproperties filter "parent:~~name~~"
-```
 ## Display Analytic UA Properties
 ```
 gam <UserTypeEntity> show analyticuaproperties
@@ -186,3 +171,23 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
 
 
+## Examples
+Get all analytic accounts
+```
+gam config auto_batch_min 1 redirect csv ./AnalyticAccounts.csv multiprocess all users print analyticaccounts
+
+```
+Get all analytic account summaries
+```
+gam config auto_batch_min 1 redirect stdout - multiprocess redirect stderr stdout redirect csv ./AnalyticAccountSummaries.csv multiprocess all users print analyticaccountsummaries
+
+```
+Get all analytic account properties (GA4)
+```
+gam redirect stdout - multiprocess redirect stderr stdout redirect csv ./GA4AnalyticAccountProperties.csv multiprocess csv AnalyticAccounts.csv gam user "~User" print analyticproperties filter "parent:~~name~~"
+```
+
+Get all analytic account properties (UA)
+```
+gam redirect stdout - multiprocess redirect stderr stdout redirect csv ./UAAnalyticAccountProperties.csv multiprocess csv AnalyticAccounts.csv gam user "~User" print analyticuaproperties accountid "~~name~~"
+```
