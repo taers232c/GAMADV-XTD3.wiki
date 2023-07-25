@@ -1,9 +1,10 @@
-# Users - Drive Files Display 
+# Users - Drive Files Display
 - [API documentation](#api-documentation)
 - [Query documentation](Users-Drive-Query)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Permission Matches](Permission-Matches)
 - [Definitions](#definitions)
+- [Return Codes](#return-codes)
 - [Display file information](#display-file-information)
 - [Display file paths](#display-file-paths)
 - [Select files for Display file counts, list, tree](#select-files-for-Display-file-counts-list-tree)
@@ -323,6 +324,30 @@ specify `basicpermissions` and additional permission fields, e.g., `permissions.
         title_natural|
         viewedbymedate|viewedbymetime
 ```
+## Return Codes
+When a command involves a query:
+* If any files match the query, a return code of 0 is returned.
+* If no files match the query, a return code of 60 is returned.
+
+### Examples
+You want to test for the existance of a Google drive folder:
+```
+$ gam user user1@domain.com show fileinfo query "name = 'Top Folder' and mimeType ='application/vnd.google-apps.folder'" id
+Getting all Drive Files/Folders that match query (name = 'Top Folder' and mimeType ='application/vnd.google-apps.folder') for user1@domain.com
+Got  Drive File/Folder that matched query (name = 'Top Folder' and mimeType ='application/vnd.google-apps.folder') for user1@domain.com...
+User: user1@domain.com, Show 1 Drive File/Folder
+  Drive Folder: Top Folder (1kdHaDm2XOmGKVsyBgPBugWqdE3xTwxyz)
+    id: 1kdHaDm2XOmGKVsyBgPBugWqdE3xTwxyz
+$ echo $?
+0
+$ gam user user2@domain.com show fileinfo query "name = 'Top Folder' and mimeType ='application/vnd.google-apps.folder'" id
+Getting all Drive Files/Folders that match query (name = 'Top Folder' and mimeType ='application/vnd.google-apps.folder') for user2@domain.com
+Got 0 Drive Files/Folders that matched query (name = 'Top Folder' and mimeType ='application/vnd.google-apps.folder') for user2@domain.com...
+User: user2@domain.com, Show 0 Drive Files/Folders
+$ echo $?
+60
+```
+
 ## Display file information
 Display file details in indented keyword: value format. The two forms are equivalent.
 ```
@@ -666,7 +691,7 @@ The `summaryuser <String>` option  replaces the default summary user `Summary` w
 
 ### Example
 ```
-$ gam users testuser0,testuser1 show filesharecounts 
+$ gam users testuser0,testuser1 show filesharecounts
 Getting all Drive Files/Folders that match query ('me' in owners) for testuser0@domain.com (1/2)
 Got 100 Drive Files/Folders that matched query ('me' in owners) for testuser0@domain.com...
 Got 200 Drive Files/Folders that matched query ('me' in owners) for testuser0@domain.com...
@@ -1276,7 +1301,7 @@ Adjust the `fields` list as desired.
 When you execute a `gam print filelist` command with a query or permission match, there may be no files output;
 in this case, there is only a header row: `Owner`. Subsequent gam commands to process the file will fail.
 ```
-$ gam redirect csv ./Files.csv user user@domain.com print filelist query "name contains 'abcd'" fields id,name 
+$ gam redirect csv ./Files.csv user user@domain.com print filelist query "name contains 'abcd'" fields id,name
 Getting all Drive Files/Folders that match query ('me' in owners and name contains 'abcd') for user@domain.com
 Got 0 Drive Files/Folders that matched query ('me' in owners and name contains 'abcd') for user@domain.com...
 $ more Files.csv
