@@ -278,7 +278,7 @@ gam report users|user [todrive <ToDriveAttributes>*]
         [nodatechange|(fulldatarequired all|<UserServiceNameList>)]
         [filtertime.* <Time>] [filter|filters <String>]
         [(fields|parameters <String>)|(services <UserServiceNameList>)]
-        [aggregatebydate [Boolean]]
+        [aggregatebydate|aggregatebyuser [Boolean]]
         [maxresults <Number>]
 ```
 Select the users for whom information is desired.
@@ -314,8 +314,9 @@ Select the fields/parameters to display.
 * `services <UserServiceNameList>` - All parameters for a list of services
 
 Select data format.
-* If `aggregatebydate` is omitted or <Boolean> is False, there is one row of data per user per date.
-* If `aggregatebydate` is present and <Boolean> is omitted or is True, the data is aggregated by date so that there is one row per date.
+* `aggregatebydate|aggregatebyuser` is omitted or <Boolean> is False, there is one row of data per user per date.
+* `aggregatebydate` is present and <Boolean> is omitted or is True, the data is aggregated by date for all users so that there is one row per date.
+* `aggregatebyuser` is present and <Boolean> is omitted or is True, the data is aggregated by user for all dates so that there is one row per user.
 
 Limit the number of activities downloaded per API call; infrequently used.
 * `maxresults <Number>`

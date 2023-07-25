@@ -352,6 +352,13 @@ Recurring events require a rule: `recurrence <RRULE, EXRULE, RDATE and EXDATE li
 This is dense reading; a simpler approach is to define a test event in Google Calendar with
 the recurrence rule that you want, then use `gam calendar <EmailAddress> info events eventid <EventId>` to get the recurrence rule and use it in subsequent commands.
 
+```
+RRULE:FREQ=DAILY
+RRULE:FREQ=DAILY;COUNT=30
+RRULE:FREQ=WEEKLY;BYDAY=WE
+RRULE:FREQ=WEEKLY;WKST=SU;COUNT=13;BYDAY=WE
+```
+
 ## Event colors
 The event color grid presented in calendar.google.com and `<EventColorIndex>` are related like this:
 ```
