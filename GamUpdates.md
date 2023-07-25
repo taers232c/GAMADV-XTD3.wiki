@@ -10,6 +10,20 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.61.13
+
+Added commands to display Analytic UA properties.
+```
+gam <UserTypeEntity> print analyticuaproperties [todrive <ToDriveAttribute>*]
+        accountid [accounts/]<String>
+        [maxresults <Integer>]
+        [formatjson [quotechar <Character>]]
+gam <UserTypeEntity> show analyticuaproperties
+        accountid [accounts/]<String>
+        [maxresults <Integer>]
+        [formatjson]
+```
+
 ### 6.61.12
 
 Updated `gam print|show vaultexports|vaultholds|vaultqueries` to handle the case
