@@ -1,6 +1,6 @@
 - [Introduction](#introduction)
 - [Requirements](#requirements)
-- [Installation - First time GAM installation](#installation---first-time-GAM-installation)
+- [Installation - First time GAM installation](#installation---first-time-gam-installation)
 - [Installation - Upgrading from a GAM version other than a prior version of GAMADV-X or GAMADV-XTD or GAMADV-XTD3](#installation---upgrading-from-a-gam-version-other-than-a-prior-version-of-gamadv-x-or-gamadv-xtd-or-gamadv-xtd3)
 - [Installation - Upgrading from a prior version of GAMADV-X or GAMADV-XTD or GAMADV-XTD3](#installation---upgrading-from-a-prior-version-of-gamadv-x-or-gamadv-xtd-or-gamadv-xtd3)
 
