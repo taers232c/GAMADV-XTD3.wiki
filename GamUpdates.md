@@ -10,6 +10,12 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation.
 
+### 6.61.21
+
+Updated `gam <UserTypeEntity> empty drivetrash <SharedDriveEntity>` to use new Drive API v3
+functionality for emptying the trash of a Shared Drive with a single API call. Previously, GAM had to purge each
+individual file and folder in the trash.
+
 ### 6.61.20
 
 Remove `audit.googleapis.com` from the list of project APIs.
