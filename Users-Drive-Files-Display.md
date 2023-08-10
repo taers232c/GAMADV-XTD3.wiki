@@ -1357,7 +1357,7 @@ gam <UserTypeEntity> print diskusage <DriveFileEntity> [todrive <ToDriveAttribut
         [anyowner|(showownedby any|me|others)]
         [pathdelimiter <Character>] [excludetrashed] [stripcrsfromname]
         (addcsvdata <FieldName> <String>)*
-        [show all|summary|summaryandtrash]
+        [noprogress] [show all|summary|summaryandtrash]
 ```
 For each folder in `<DiskFileEntity>`, the following items are displayed:
 * `User` - The email address of the user in `<UserTypeEntity>`
@@ -1407,6 +1407,8 @@ Use this option if you discover filenames containing these special characters; i
 
 Add additional columns of data from the command line to the output:
 * `addcsvdata <FieldName> <String>`
+
+By default, progress messages are displayed for each folder, use `noprogress` to suppress these messages.
 
 Use the `show` option to control the display of data:
 * `all` - Display a row for every folder in `<DriveFileEntity>` and a row detailing items in the trash when `excludetrashed` is omitted. This is the default.
