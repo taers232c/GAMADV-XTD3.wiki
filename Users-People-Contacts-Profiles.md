@@ -250,9 +250,24 @@ then filters the list to only those in `<PeopleContactGroupItem>`; quota limits 
 gam <UserTypeEntity> create contact
         [<PeopleContactAttribute>+]
         (contactgroup <PeopleContactGroupItem>)*
+        [(csv [todrive <ToDriveAttribute>*]) | returnidonly]
 ```
 You may specify zero or more contact groups with `(contactgroup <PeopleContactGroupItem>)*`;
 these contact groups define the complete contact group list for the contact.
+
+By default, the user name and contact ID are displayed on stdout.
+* `returnidonly` - Display just the contact ID on stdout
+
+Alternatively, you can direct the output to a CSV file:
+* `csv [todrive <ToDriveAttribute>*]` - Write user name and contact ID values to a CSV file.
+
+To retrieve the contact ID with `returnidonly`:
+```
+Linux/MacOS
+contactId=$(gam user user@domain.com create contact ... returnidonly)
+Windows PowerShell
+$contactId = & gam user user@domain.com create contact ... returnidonly
+```
 
 ## Update User Contacts
 ```
@@ -546,6 +561,22 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Manage User Contact Groups
 ```
 gam <UserTypeEntity> create contactgroup <PeopleContactGroupAttribute>+
+        [(csv [todrive <ToDriveAttribute>*]) | returnidonly]
+```
+By default, the user name and contactgroup ID are displayed on stdout.
+* `returnidonly` - Display just the contactgroup ID on stdout
+
+Alternatively, you can direct the output to a CSV file:
+* `csv [todrive <ToDriveAttribute>*]` - Write user name and contactgroup ID values to a CSV file.
+
+To retrieve the contactgroup ID with `returnidonly`:
+```
+Linux/MacOS
+contactGroupId=$(gam user user@domain.com create contactgroup ... returnidonly)
+Windows PowerShell
+$contactGroupId = & gam user user@domain.com create contactgroup ... returnidonly
+```
+```
 gam <UserTypeEntity> update contactgroup <PeopleContactGroupItem> <PeopleContactGroupAttribute>+
 gam <UserTypeEntity> delete contactgroups <PeopleContactGroupEntity>
 ```
