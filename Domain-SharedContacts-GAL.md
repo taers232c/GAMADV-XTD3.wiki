@@ -188,11 +188,9 @@ gam create contact <ContactAttribute>+
         [(csv [todrive <ToDriveAttribute>*] (addcsvdata <FieldName> <String>)*))| returnidonly]
 ```
 By default, the domain name and contact ID are displayed on stdout.
-* `returnidonly` - Display just the contact ID on stdout
-
-Alternatively, you can direct the output to a CSV file:
 * `csv [todrive <ToDriveAttribute>*]` - Write domain name and contact ID values to a CSV file.
-* `addcsvdata <FieldName> <String>` - Add additional columns of data from the command line to the output
+  * `addcsvdata <FieldName> <String>` - Add additional columns of data from the command line to the output
+* `returnidonly` - Display just the contact ID on stdout
 
 To retrieve the contact ID with `returnidonly`:
 ```
