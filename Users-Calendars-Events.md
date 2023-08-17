@@ -316,7 +316,6 @@
                           (office <String> [building|buildingid <String>] [floor|floorname <String>]
                               [section|floorsection <String>] [desk|deskcode <String>])))
 
-
 The following attributes are equivalent:
         available - transparency transparent
         guestscantinviteothers - guestscaninviteothers False
