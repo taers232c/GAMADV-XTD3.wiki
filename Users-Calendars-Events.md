@@ -18,8 +18,9 @@
 - [Empty calendar trash](#empty-calendar-trash)
 - [Display calendar events](#display-calendar-events)
 - [Update calendar event attendees](#update-calendar-event-attendees)
-- [Manage working location events](#manage-working-location-events)
-- [Display working location events](#display-working-location-events)
+- [Working location events](#working-location-events)
+  - [Manage working location events](#manage-working-location-events)
+  - [Display working location events](#display-working-location-events)
 
 ## API documentation
 * https://developers.google.com/calendar/v3/reference/events
@@ -690,6 +691,8 @@ option causes GAM to make two updates to the attendee list; the first removes th
 the second adds the primary email.
 
 The attendee changes are displayed but not processed unless `doit` is specified.
+
+## Working location events
 
 ## Manage working location events
 You can create and delete working location events; they can not be updated.
