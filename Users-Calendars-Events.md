@@ -18,7 +18,7 @@
 - [Empty calendar trash](#empty-calendar-trash)
 - [Display calendar events](#display-calendar-events)
 - [Update calendar event attendees](#update-calendar-event-attendees)
-- [Manage working location events](#manage-working_location-events)
+- [Manage working location events](#manage-working-location-events)
 - [Display working location events](#display-working-location-events)
 
 ## API documentation
