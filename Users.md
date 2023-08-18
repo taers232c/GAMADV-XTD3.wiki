@@ -4,7 +4,7 @@
 - [Query documentation](#query-documentation)
 - [Quoting rules](#quoting-rules)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function and Search function
-- [`<UserTypeEntity>` - Collections of Users](Collections-of-Users)
+- [UserTypeEntity]
 - [Definitions](#definitions)
 - [User Attributes](#user-attributes)
 - [Admin Console User Info](#admin-console-user-info)
@@ -1164,4 +1164,4 @@ $ more UsersList.csv
  ["testuser1@domain.org",  "testuser2@domain.org",  "testuser3@domain.org",  "testuser4@domain.org"] 
 ```
 
-[Alpaca]: https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads
+[UserTypeEntity]: https://github.com/taers232c/GAMADV-XTD3/wiki/Collections-of-Users
