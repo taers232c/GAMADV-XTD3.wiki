@@ -957,7 +957,7 @@ By default, users in all domains in the account are selected; these options allo
 * `deleted_only|only_deleted` - Only display deleted users
 * `issuspended <Boolean>` - Limit users based on their status
 
-### Print a header row and fields for users specified by `<UserTypeEntity>`
+### Print a header row and fields for users specified by [UserTypeEntity]
 ```
 gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
         [orderby <UserOrderByFieldName> [ascending|descending]]
@@ -1057,7 +1057,7 @@ By default, users in all domains in the account are selected; these options allo
 * `deleted_only|only_deleted` - Only display deleted users
 * `issuspended <Boolean>` - Limit users based on their status
 
-### Print domain counts for users specified by `<UserTypeEntity>`
+### Print domain counts for users specified by [UserTypeEntity>]
 ```
 gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
         [formatjson [quotechar <Character>]] [countonly]
