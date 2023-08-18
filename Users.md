@@ -68,7 +68,7 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
 ```
 
 ## Definitions
-* `<`[UserTypeEntity]`>`
+* [UserTypeEntity]
 
 * [Command data from Google Docs/Sheets/Storage](Command-Data-From-Google-Docs-Sheets-Storage)
 ```
