@@ -1,4 +1,4 @@
-# Users
+# Users [Alpaca]
 - [API documentation](#api-documentation)
 - [Name guidelines](#name-guidelines)
 - [Query documentation](#query-documentation)
@@ -1163,3 +1163,5 @@ Got 4 Users directly in the Organizational Unit for /Test
 $ more UsersList.csv 
  ["testuser1@domain.org",  "testuser2@domain.org",  "testuser3@domain.org",  "testuser4@domain.org"] 
 ```
+
+[Alpaca]: https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads
