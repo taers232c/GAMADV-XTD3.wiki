@@ -4,6 +4,7 @@
 - [Query documentation](#query-documentation)
 - [Quoting rules](#quoting-rules)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function and Search function
+- [Collections of Users](Collections-of-Users)
 - [Definitions](#definitions)
 - [User Attributes](#user-attributes)
 - [Admin Console User Info](#admin-console-user-info)
@@ -33,10 +34,10 @@
     - [Print a header row and primaryEmail for all users](#print-a-header-row-and-primaryemail-for-all-users)
 - [Print user details](#print-user-details)
     - [Print a header row and fields for selected users](#print-a-header-row-and-fields-for-selected-users)
-    - [Print a header row and fields for users specified by [UserTypeEntity]](#print-a-header-row-and-fields-for-users-specified-by-UserTypeEntity)
+    - [Print a header row and fields for users specified by `<UserTypeEntity>`](#print-a-header-row-and-fields-for-users-specified-by-UserTypeEntity)
 - [Print user domain counts](#print-user-domain-counts)
     - [Print domain counts for users in a specific domain and/or selected by a query](#print-domain-counts-for-users-in-a-specific-domain-and-or-selected-by-a-query)
-    - [Print domain counts for users specified by [UserTypeEntity](#print-domain-counts-for-users-specified-by-UserTypeEntity)
+    - [Print domain counts for users specified by `<UserTypeEntity>`](#print-domain-counts-for-users-specified-by-UserTypeEntity)
 - [Print user list](#print-user-list)
 
 ## API documentation
@@ -68,8 +69,6 @@ queries  "\"orgUnitPath='/Students/Middle School'\",\"orgUnitPath='/Students/Low
 ```
 
 ## Definitions
-* [UserTypeEntity]
-
 * [Command data from Google Docs/Sheets/Storage](Command-Data-From-Google-Docs-Sheets-Storage)
 ```
 <DeliverySetting> ::=
@@ -957,7 +956,7 @@ By default, users in all domains in the account are selected; these options allo
 * `deleted_only|only_deleted` - Only display deleted users
 * `issuspended <Boolean>` - Limit users based on their status
 
-### Print a header row and fields for users specified by [UserTypeEntity]
+### Print a header row and fields for users specified by `<UserTypeEntity>`
 ```
 gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
         [orderby <UserOrderByFieldName> [ascending|descending]]
@@ -1057,7 +1056,7 @@ By default, users in all domains in the account are selected; these options allo
 * `deleted_only|only_deleted` - Only display deleted users
 * `issuspended <Boolean>` - Limit users based on their status
 
-### Print domain counts for users specified by [UserTypeEntity>]
+### Print domain counts for users specified by `<UserTypeEntity>`
 ```
 gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
         [formatjson [quotechar <Character>]] [countonly]
@@ -1164,5 +1163,3 @@ Got 4 Users directly in the Organizational Unit for /Test
 $ more UsersList.csv 
  ["testuser1@domain.org",  "testuser2@domain.org",  "testuser3@domain.org",  "testuser4@domain.org"] 
 ```
-
-[UserTypeEntity]: https://github.com/taers232c/GAMADV-XTD3/wiki/Collections-of-Users
