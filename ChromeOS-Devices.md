@@ -73,7 +73,7 @@ The first form allows more powerful selection of devices with `<CrOSTypeEntity>`
 The second form is backwards compatible with Standard GAM and selection with `<CrOSEntity>` is limited.
 
 ## Definitions
-* [`<CrOSTypeEntity>`]Collections-of-ChromeOS-Devices)
+* [`<CrOSTypeEntity>`](Collections-of-ChromeOS-Devices)
  
 ```
 <OrgUnitPath> ::= /|(/<String)+

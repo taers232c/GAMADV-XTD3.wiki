@@ -24,7 +24,7 @@
 * https://support.google.com/chrome/a/answer/9681204#retrieve_all_chrome_devices_for_an_account
 
 ## Definitions
-* [`<CrOSTypeEntity>`]Collections-of-ChromeOS-Devices)
+* [`<CrOSTypeEntity>`](Collections-of-ChromeOS-Devices)
 
 ```
 <BrowserTokenPermanentID> ::= <String>
