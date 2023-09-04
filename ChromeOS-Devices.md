@@ -888,7 +888,7 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ### Get telemetry data from all devices in an OU and its children
 The Telemetry API only supports ChromOS devices in a single OU, so get the list of OUs first and then get the telemetry data.
 ```
-gam print orgs fromparent /Pat/to/Parent/OU showparent | gam redirect stdout - multiprocess redirect stderr stdout redirect csv ./CrOSTelemetry.csv multiprocess csv - gam print crostelemetry ou "~orgUnitId" ...
+gam print orgs fromparent /Path/to/Parent/OU showparent | gam redirect stdout - multiprocess redirect stderr stdout redirect csv ./CrOSTelemetry.csv multiprocess csv - gam print crostelemetry ou "~orgUnitId" ...
 ```
 
 ## Check ChromeOS device serial number validity
