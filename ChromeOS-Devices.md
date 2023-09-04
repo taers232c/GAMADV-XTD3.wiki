@@ -885,6 +885,12 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
 
+### Get telemetry data from all devices in an OU and its children
+The Telemetry API only supports ChromOS devices in a single OU, so get the list of OUs first and then get the telemetry data.
+```
+gam print orgs fromparent /Pat/to/Parent/OU showparent | gam redirect stdout - multiprocess redirect stderr stdout redirect csv ./CrOSTelemetry.csv multiprocess csv - gam print crostelemetry ou "~orgUnitId" ...
+```
+
 ## Check ChromeOS device serial number validity
 Use this command to check the validity of ChromeOS device serial numbers.
 ```
