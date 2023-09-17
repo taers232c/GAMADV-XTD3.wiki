@@ -80,10 +80,8 @@ gam update orgs|ous <OrgUnitEntity> [name <String>] [description <String>]
 gam delete orgs|ous <OrgUnitEntity>
 ```
 Inheritance specifies whether sub-OUs of the specified OU inherit its settings.
-* `blockinheritance false` - Sub-OUs inherit settings from the specified OU
-* `inherit` - Sub-OUs inherit settings from the specified OU
-* `blockinheritance true` - Sub-OUs do not inherit settings from the specified OU
-* `noinherit` - Sub-OUs do not inherit settings from the specified OU
+* `inherit|blockinheritance false` - Sub-OUs inherit settings from the specified OU; this is the default
+* `noinherit|blockinheritance true` - Sub-OUs do not inherit settings from the specified OU
 
 ## Add users to an organizational unit
 When adding users to an OU, Gam uses a batch method to speed up processing. 
