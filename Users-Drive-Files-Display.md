@@ -630,7 +630,7 @@ gam <UserTypeEntity> show filecounts
         [summary none|only|plus] [summaryuser <String>] [showsize]
 ```
 
-By default, print filecounts displays counts of all files owned by the specified `<UserTypeEntity>`.
+By default, print filecounts displays counts of all files owned by the specified [`<UserTypeEntity>`](https://github.com/taers232c/GAMADV-XTD3/wiki/Collections-of-Users).
 
 The `showsize` option displays the total size (in bytes) of the files counted.
 
