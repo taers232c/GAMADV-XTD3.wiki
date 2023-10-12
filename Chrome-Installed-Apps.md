@@ -56,7 +56,7 @@ gam info appdetails android|chrome|web <AppID>
 ```
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
-```
+
 ## Display Chrome installed apps counts
 ```
 gam show chromeapps
