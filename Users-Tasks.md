@@ -53,7 +53,7 @@ gam user user@domain.com check serviceaccount
 ## Specifying task lists
 
 The Tasks API requires that a task list be specified by its ID; GAM allows specification of a task list
-by its title an makes an additional API call to convert the title to an ID.
+by its title and makes an additional API call to convert the title to an ID.
 
 Note the quoting in `<TasklistTitleList>`; the entire list should be enclosed in `"` and
 each `tltitle:<String>` must be enclosed in `'` if `<String>` contains a space.
