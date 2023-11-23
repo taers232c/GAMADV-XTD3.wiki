@@ -2,7 +2,7 @@
 - [API documentation](#api-documentation)
 - [Notes](#notes)
 - [Definitions](#definitions)
-- [Display Selected YouTube Channels](#display-selected-youtube_channels)
+- [Display Selected YouTube Channels](#display-selected-youtube-channels)
 - [Display Owned YouTube Channels](#display-owned-youtube-channels)
 
 ## API documentation
