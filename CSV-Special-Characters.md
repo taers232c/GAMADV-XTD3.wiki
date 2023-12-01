@@ -60,7 +60,7 @@ csv_output_quote_char = "
 | abc def | abc def |
 | abc,def | "abc,def" |
 | abc"def | "abc""def" |
-| abc\def | abc\\def |
+| abc\def | abc\\\\def |
 
 With these settings, here are examples of how field values are mapped:
 ```
