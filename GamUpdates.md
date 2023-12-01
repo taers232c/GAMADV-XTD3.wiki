@@ -22,6 +22,8 @@ todrive_no_escape_char - default value True
 When the value is True, `\` is ignored as an escape character; when the value is False,
 `\\` on input is converted to `\`, `\` on output is converted to `\\`.
 
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/CSV-Special-Characters
+
 ### 6.66.00
 
 Added support for `Focus Time` and `Out of Office` status events in user's primary calendars.
