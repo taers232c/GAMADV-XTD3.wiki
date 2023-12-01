@@ -10,6 +10,15 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Windows or other options, including manual installation
 
+### 6.66.02
+
+Updated device commmands to handle the following error caused by an invalid query.
+```
+ERROR: 400: invalidArgument - Request contains an invalid argument.
+```
+
+Added fields `deviceid` and `hostname` to `<DeviceFieldName>`.
+
 ### 6.66.01
 
 Added the following variables to gam.cfg that allow control over whether `\` is used as an escape character
