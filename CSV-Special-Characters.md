@@ -56,6 +56,7 @@ csv_output_quote_char = "
 ```
 
 | Input | Output |
+|-------|--------|
 | abc def | abc def |
 | abc,def | "abc,def" |
 | abc"def | "abc""def" |
@@ -69,6 +70,7 @@ csv_output_quote_char = "
 ```
 
 | Input | Output |
+|-------|--------|
 | abc def | abc def |
 | abc,def | "abc,def" |
 | abc"def | "abc""def" |
