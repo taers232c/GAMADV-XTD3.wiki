@@ -48,7 +48,8 @@ GAM sets Dialect.doublequote to true and Dialect.quoting to QUOTE_MINIMAL; there
 
 ## Examples
 
-With these settings (the defaults), here are examples of how field values are mapped:
+### Local file, default settings
+With these settings, here are examples of how field values are mapped on output to a local file:
 ```
 csv_output_column_delimiter = ,
 csv_output_no_escape_char = false
@@ -62,10 +63,26 @@ csv_output_quote_char = "
 | abc"def | "abc""def" |
 | abc\def | abc\\\\def |
 
-With these settings, here are examples of how field values are mapped:
+### Local file, modified settings
+With these settings, here are examples of how field values are mapped on output to a local file:
 ```
 csv_output_column_delimiter = ,
 csv_output_no_escape_char = true
+csv_output_quote_char = "
+```
+
+| Input | Output |
+|-------|--------|
+| abc def | abc def |
+| abc,def | "abc,def" |
+| abc"def | "abc""def" |
+| abc\def | abc\def |
+
+### todrive, default settings
+With these settings, here are examples of how field values are mapped on output to todrive
+```
+csv_output_column_delimiter = ,
+todrive_no_escape_char = true
 csv_output_quote_char = "
 ```
 
