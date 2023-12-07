@@ -12,7 +12,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.66.08
 
-Added additional columns `isBase` and `baseId' to `gam <UserTypeEntity> print fileparenttree`
+Added additional columns `isBase` and `baseId` to `gam <UserTypeEntity> print fileparenttree`
 to simplify  processing the output in a script.
 
 ### 6.66.07
