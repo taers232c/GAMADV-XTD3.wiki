@@ -13,6 +13,7 @@
 - [Specify calendar attendees with JSON data](#specify-calendar-attendees-with-json-data)
 - [Delete selected calendar events](#delete-selected-calendar-events)
 - [Delete all calendar events](#delete-all-calendar-events)
+- [Delete calendar events created on other user's calendars](#delete-calendar-events-created-on-other-users-calendars)
 - [Move calendar events to another calendar](#move-calendar-events-to-another-calendar)
 - [Empty calendar trash](#empty-calendar-trash)
 - [Display calendar events](#display-calendar-events)
@@ -584,6 +585,16 @@ For non-primary calendars:
 gam <UserTypeEntity> delete events <UserCalendarEntity> [doit] [<EventNotificationAttribute>]
 ```
 No events are deleted unless you specify the `doit` option; omit `doit` to verify that you properly selected the events to delete.
+
+## Delete calendar events created on other user's calendars
+```
+# Get user's calendars that belong to other users
+gam redirect csv ./UserCalendars.csv user user@domain.com print calendars noprimary nogroups noresources nosystem
+# Get the events from those calendars where the user is the creator
+gam config csv_output_row_filter "creator.self:boolean:true" redirect csv ./UserEvents.csv multiprocess csv UserCalendars.csv gam user "~primaryEmail" print events "~calendarId" fields id,creator
+# Delete those events
+gam redirect stdout ./DeleteUserEvents.txt multiprocess redirect stderr stdout csv UserEvents.csv gam user "~primaryEmail" delete  events "~calendarId" id "~id" doit
+```
 
 ## Move calendar events to another calendar
 Generally you won't move all events from one calendar to another; typically, you'll move events created by the event creator
