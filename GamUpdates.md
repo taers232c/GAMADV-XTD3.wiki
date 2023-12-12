@@ -12,6 +12,8 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.66.12
 
+Upgraded to Python 3.12.1 where possible.
+
 Updated all drive commands to handle the following error:
 ```
 ERROR: 401: Active session is invalid. Error code: 4 - authError
