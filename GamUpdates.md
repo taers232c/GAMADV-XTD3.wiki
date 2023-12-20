@@ -13,7 +13,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 ### 6.66.15
 
 Added option `copysubfilesownedby any|me|others` to `gam <UserTypeEntity> copy drivefile` that allows
-specification of which source folder sub files to copy based on file ownership; the default is `all`.
+specification of which source folder sub files to copy based on file ownership; the default is `any`.
 This only applies when files are being copied from a 'My Drive'.
 
 ### 6.66.14
