@@ -138,5 +138,6 @@ Display the number of course participants.
 ```
 gam print course-participants
         (course|class <CourseID>)*|([teacher <UserItem>] [student <UserItem>]) [states <CourseStateList>]
+        [show all|students|teachers]
         showitemcountonly
 ```
