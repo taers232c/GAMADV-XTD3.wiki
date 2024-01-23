@@ -718,7 +718,8 @@ To update a focus time event, delete the focus time event and recreate it.
 gam <UserTypeEntity> create focustime
         [chatstatus available|donotdisturb]|
         [declinemode none|all|new] [declinemessage <String>]|
-        (timerange <Time> <Time>)+
+        [summary <String>]
+        (timerange <Time> <Time>
 
 gam <UserTypeEntity> delete focustime
         (timerange <Time> <Time>)+
@@ -765,8 +766,10 @@ You can create and delete out of office events; they can not be updated.
 To update an out of office event, delete the out of office event and recreate it.
 ```
 gam <UserTypeEntity> create outofoffice
-        [declinemode none|all|new] [declinemessage <String>]|
-        (timerange <Time> <Time>)+
+        [declinemode none|all|new]
+        [declinemessage <String>]
+        [summary <String>]
+        (timerange <Time> <Time>
 
 gam <UserTypeEntity> delete outofoffice
         (timerange <Time> <Time>)+
