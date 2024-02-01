@@ -720,6 +720,7 @@ gam <UserTypeEntity> create focustime
         [declinemode none|all|new] [declinemessage <String>]|
         [summary <String>]
         (timerange <Time> <Time>
+        (recurrence <RRULE, EXRULE, RDATE and EXDATE line>)*
 
 gam <UserTypeEntity> delete focustime
         (timerange <Time> <Time>)+
@@ -770,6 +771,7 @@ gam <UserTypeEntity> create outofoffice
         [declinemessage <String>]
         [summary <String>]
         (timerange <Time> <Time>
+        (recurrence <RRULE, EXRULE, RDATE and EXDATE line>)*
 
 gam <UserTypeEntity> delete outofoffice
         (timerange <Time> <Time>)+
