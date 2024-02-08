@@ -12,6 +12,8 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.68.02
 
+Upgraded to Python 3.12.2 where possible.
+
 Added options `restricted|(audience <String>)` to `gam <UserTypeEntity> create|update chatspace` that
 sets the access options for the chat space. These options are in Developer Preview and will not be generally available.
 
