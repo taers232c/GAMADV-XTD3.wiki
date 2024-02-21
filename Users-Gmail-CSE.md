@@ -23,6 +23,17 @@ Setting up Client Side Encryption is not for the faint of heart; here is a start
 
 Do I personally understand what's going on here? No, I just added the API calls to GAM.
 
+Two sets of files are required for Gmail CSE, these two variables in `gam.cfg` control where GAM looks for these files.
+You must edit `gam.cfg` to set the paths you currently use.
+```
+gmail_cse_incert_dir
+        Directory for the S/MIME certificate files used by Gmail Client Side Encryption.
+        Default: Blank
+gmail_cse_inkey_dir
+        Directory for the Key Access Control List (KACL) wrapped private key data files used by Gmail Client Side Encryption.
+        Default: Blank
+```
+
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)
 
@@ -98,15 +109,18 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 ## Create Gmail CSE Key Pair
 Create a CSE Key Pair for the primary address of a user.
 ```
-gam <UserTypeEntity> create csekeypair incertdir <FilePath> inkeydir <FilePath>
+gam <UserTypeEntity> create csekeypair
+        [incertdir <FilePath>] [inkeydir <FilePath>]
         [addidentity [<Boolean>]] [kpemail <EmailAddress>]
         [formatjson|returnidonly]
 ```
 * The S/MIME certificate files for the users are in the `incertdir <FilePath>` folder/directory.
+* If this option is not specified, the directory is taken from `gam.cfg/gmail_cse_incert_dir`.
 * The files must be named `user@domain.com.p7pem`.
 * The certificate contains the public key and its certificate chain. The chain must be in PKCS#7 format and use PEM encoding and ASCII armor.
 
 * The Key Access Control List (KACL) wrapped private key data files are in the `inkeydir <FilePath>` folder/directory.
+* If this option is not specified, the directory is taken from `gam.cfg/gmail_cse_inkey_dir`.
 * The files must be named `user@domain.com.wrap`.
 * The files are in JSON format with two keys:
     * `kacls_url` - The URI of the key access control list service that manages the private key.
