@@ -1,5 +1,6 @@
 # Users - Gmail - Client Side Encryption
 - [API documentation](#api-documentation)
+- [Notes](#notes)
 - [Definitions](#definitions)
 - [Create Gmail CSE Identity](#create-gmail-cse-identity)
 - [Update Gmail CSE Identity](#update-gmail-cse-identity)
@@ -13,13 +14,22 @@
 * https://developers.google.com/gmail/api/reference/rest/v1/users.settings.cse.identities
 * https://developers.google.com/gmail/api/reference/rest/v1/users.settings.cse.keypairs
 
+## Notes
+
+This is an initial, minimally tested release; proceed with care and report all issues.
+
+Setting up Client Side Encryption is not for the faint of heart; here is a start.
+* https://support.google.com/a/answer/10741897?hl=en&ref_topic=10742486&sjid=10342493441460488213-NA
+
+Do I personally understand what's going on here? No, I just added the API calls to GAM.
+
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)
 
 ```
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::= <String>@<DomainName>
-<FileName> ::= <String>
+<FilePath> ::= <String>
 <Password> ::= <String>
 <KeyPairID> ::= <String>
 ```
@@ -89,12 +99,30 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 Create a CSE Key Pair for the primary address of a user.
 ```
 gam <UserTypeEntity> create csekeypair incertdir <FilePath> inkeydir <FilePath>
-        [addidentity [<Boolean>]]
+        [addidentity [<Boolean>]] [kpemail <EmailAddress>]
         [formatjson|returnidonly]
 ```
+* The S/MIME certificate files for the users are in the `incertdir <FilePath>` folder/directory.
+* The files must be named `user@domain.com.p7pem`.
+* The certificate contains the public key and its certificate chain. The chain must be in PKCS#7 format and use PEM encoding and ASCII armor.
+
+* The Key Access Control List (KACL) wrapped private key data files are in the `inkeydir <FilePath>` folder/directory.
+* The files must be named `user@domain.com.wrap`.
+* The files are in JSON format with two keys:
+    * `kacls_url` - The URI of the key access control list service that manages the private key.
+    * `wrapped_private_key` - Opaque data generated and used by the key access control list service.
+
 By default, Gam displays the new key pair as an indented list of keys and values; the following options cause the output to be displayed in alternate forms.
 * `formatjson` - Display the fields in JSON format.
 * `returnidonly` - Display just the new `<KeyPairID>`.
+
+If 'addidentity` or `addidentity true` is specified, a client-side encryption identity is created with the new key pair.
+If `kpemail <EmailAddress>` is not specified, the user's primary email address is used for the identity.
+
+By default, Gam displays the identity as an indented list of keys and values; the following option causes the output to be in JSON format:
+* `formatjson` - Display the fields in JSON format.
+* `returnidonly` - Display just the new `<KeyPairID>-<EmailAddress>`.
+
 
 ## Action Gmail CSE Key Pairs
 ### Disable
