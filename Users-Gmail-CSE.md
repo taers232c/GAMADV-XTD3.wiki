@@ -6,8 +6,8 @@
 - [Delete Gmail CSE Identity](#delete-gmail-cse-identity)
 - [Display Gmail CSE Identities](#display-gmail-cse-identities)
 - [Create Gmail CSE Key Pair](#create-gmail-cse-key-pair)
-- [Action Gmail CSE Key Pairs](#update-gmail-cse-key-pairs)
-- [Display Gmail CSE Key Pairs](#display-gmail-cse-key-oairs)
+- [Action Gmail CSE Key Pairs](#action-gmail-cse-key-pairs)
+- [Display Gmail CSE Key Pairs](#display-gmail-cse-key-pairs)
 
 ## API documentation
 * https://developers.google.com/gmail/api/reference/rest/v1/users.settings.cse.identities
