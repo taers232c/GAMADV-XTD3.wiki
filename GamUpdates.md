@@ -12,7 +12,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.70.04
 
-Added option `showfoundcolumn` to `gam print users` that can be used to identify whether
+Added option `showvalidcolumn` to `gam print users` that can be used to identify whether
 users are defined in the domain. Typically, you would read CSV file of email addresses
 to verify as domain members.
 

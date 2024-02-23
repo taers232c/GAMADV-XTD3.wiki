@@ -991,7 +991,7 @@ gam print users [todrive <ToDriveAttribute>*]
         [delimiter <Character>] [sortheaders [<Boolean>]] [scalarsfirst [<Boolean>]]
         [formatjson [quotechar <Character>]] [quoteplusphonenumbers]
         [issuspended <Boolean>] [aliasmatchpattern <RegularExpression>]
-        [showfoundcolumn] (addcsvdata <FieldName> <String>)*
+        [showvalidcolumn] (addcsvdata <FieldName> <String>)*
 ```
 
 By default, users in all domains in the account are selected; these options allow selection of subsets of users:
@@ -1016,7 +1016,7 @@ gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
         [delimiter <Character>] [sortheaders [<Boolean>]] [scalarsfirst [<Boolean>]]
         [formatjson [quotechar <Character>]] [quoteplusphonenumbers]
         [issuspended <Boolean>] [aliasmatchpattern <RegularExpression>]
-        [showfoundcolumn] (addcsvdata <FieldName> <String>)*
+        [showvalidcolumn] (addcsvdata <FieldName> <String>)*
 
 gam <UserTypeEntity> print users [todrive <ToDriveAttribute>*]
         [orderby <UserOrderByFieldName> [ascending|descending]]
@@ -1030,7 +1030,7 @@ gam <UserTypeEntity> print users [todrive <ToDriveAttribute>*]
         [delimiter <Character>] [sortheaders [<Boolean>]] [scalarsfirst [<Boolean>]]
         [formatjson [quotechar <Character>]] [quoteplusphonenumbers]
         [issuspended <Boolean>] [aliasmatchpattern <RegularExpression>]
-        [showfoundcolumn] (addcsvdata <FieldName> <String>)*
+        [showvalidcolumn] (addcsvdata <FieldName> <String>)*
 ```
 
 By default, Gam gets no group membership information for each user. The `groups` and `groupsincolumns`
@@ -1091,7 +1091,7 @@ an error message is generated.
 User: testuserxxx@domain.com, Does not exist
 ```
 
-Using option `showfoundcolumn`, a new column `Found` indicates domain membership; no errors are generated
+Using option `showvalidcolumn`, a new column `Found` indicates domain membership; no errors are generated
 
 Add additional columns of data from the command line to the output
 * `addcsvdata <FieldName> <String>`
@@ -1276,7 +1276,7 @@ testuser1@domain.com,Test User 1
 testuserxxx@domain.com,Test User XXX
 testuser2@domain.com,Test User 2
 
-# Without showfoundcolumn, non-domain users generate an error
+# Without showvalidcolumn, non-domain users generate an error
 $ gam redirect csv - multiprocess csv Users.csv gam user "~primaryEmail" print users fields primaryemail,id addcsvdata name "~name"
 2024-02-23T11:29:00.407-08:00,0/3,Using 3 processes...
 2024-02-23T11:29:00.410-08:00,0,Processing item 3/3
@@ -1286,12 +1286,12 @@ primaryEmail,id,name
 testuser1@domain.com,118080758787650801331,Test User 1
 testuser2@domain.com,107344800159717682514,Test User 2
 
-# Using showfoundcolumn, a new column `Found` indicates domain membership; no errors are generated
-$ gam redirect csv - multiprocess csv Users.csv gam user "~primaryEmail" print users fields primaryemail,id addcsvdata name "~name" showfoundcolumn
+# Using showvalidcolumn, a new column `Valid` indicates domain membership; no errors are generated
+$ gam redirect csv - multiprocess csv Users.csv gam user "~primaryEmail" print users fields primaryemail,id addcsvdata name "~name" showvalidcolumn
 2024-02-23T11:29:22.287-08:00,0/3,Using 3 processes...
 2024-02-23T11:29:22.292-08:00,0,Processing item 3/3
 2024-02-23T11:29:23.366-08:00,0/3,Processing complete
-primaryEmail,id,Found,name
+primaryEmail,id,Valid,name
 testuser1@domain.com,118080758787650801331,True,Test User 1
 testuserxxx@domain.com,,False,Test User XXX
 testuser2@domain.com,107344800159717682514,True,Test User 2
