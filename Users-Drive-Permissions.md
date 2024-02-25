@@ -327,7 +327,7 @@ gam redirect csv ./allUsersFiles.csv multiprocess all users print filelist field
 
 * Delete ACLs with olddomain.com
 ```
-gam redirect stdout ./DeleteOldDomainACLs.csv multiprocess redirect stderr stdout csv ./allUsersFiles.csv gam user "~Owner" delete drivefileacl "~id" "id:~~permission.id~~"
+gam redirect stdout ./DeleteOldDomainACLs.txt multiprocess redirect stderr stdout csv ./allUsersFiles.csv gam user "~Owner" delete drivefileacl "~id" "id:~~permission.id~~"
 ```
 
 * Add user/group ACLs replacing olddomain.com with newdomain.com
