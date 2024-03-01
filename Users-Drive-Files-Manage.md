@@ -668,10 +668,13 @@ By default, when getting a document, an existing local file will not be overwrit
 
 ## Upload changes to Google Documents
 
-See: https://developers.google.com/docs/api/reference/rest/v1/documents/request
 ```
+<DocumentJSONUpdateRequest> ::=
+        '{"requests": [{object (Request)}], "writeControl": {object (WriteControl) }`
+See: https://developers.google.com/docs/api/reference/rest/v1/documents/request
+
 gam <UserTypeEntity> update document <DriveFileEntity>
-        ((json [charset <Charset>] <SpreadsheetJSONUpdateRequest>) |
+        ((json [charset <Charset>] <DocumentJSONUpdateRequest>) |
          (json file <FileName> [charset <Charset>]))
         [formatjson]
 ```
