@@ -670,7 +670,7 @@ By default, when getting a document, an existing local file will not be overwrit
 
 See: https://developers.google.com/docs/api/reference/rest/v1/documents/request
 ```
-gam <UserTypeEntity> update docuument <DriveFileEntity>
+gam <UserTypeEntity> update document <DriveFileEntity>
         ((json [charset <Charset>] <SpreadsheetJSONUpdateRequest>) |
          (json file <FileName> [charset <Charset>]))
         [formatjson]
@@ -688,5 +688,5 @@ File Update.json contains:
 { "requests": [{"replaceAllText": {"replaceText": "Goo", "containsText": {"text": "Foo", "matchCase": "True"}}}]}
 
 
-gam user testuser@domain.com update sheet <DriveFileItem> json file Update.json
+gam user testuser@domain.com update document <DriveFileItem> json file Update.json
 ```
