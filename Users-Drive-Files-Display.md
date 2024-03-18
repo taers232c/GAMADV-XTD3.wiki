@@ -1565,6 +1565,10 @@ There is a final row detailing files and folders in the trash; it is omitted if 
 * `depth` - Always -1
 * `path` - Trash
 
+GAM version `6.71.17` added the `depth` column that can be used to filter the depth of the folders displayed.
+Depth `-1` is the top level folder, depth `0` are its immediate children, depth `2` are the children of depth `1` and so forth.
+For example to limit the display to the top folder and its immediate children, use `config csv_output_row_filter depth:count<1`.
+
 By default, files owned by the user are counted. These options update the current query with the desired ownership.
 * `showownedby me` - Count files owned by the user; this is the default
 * `showownedby any` or `anyowner` - Count files accessible by the user
@@ -1588,10 +1592,6 @@ Use the `show` option to control the display of data:
 * `show all` - Display a row for every folder in `<DriveFileEntity>` and a row detailing items in the trash when `excludetrashed` is omitted. This is the default.
 * `show summary` - Display a single row for the first folder in `<DriveFileEntity>`
 * `show summaryandtrash` - Display a single row for the first folder in `<DriveFileEntity>` and a row detailing items in the trash when `excludetrashed` is omitted.
-
-GAM version `6.71.17` added the `depth` column that can be used to filter the depth of the folders displayed.
-Depth `-1` is the top level folder, depth `0` are its immediate children, depth `2` are the children of depth `1` and so forth.
-For example to limit the display to the top folder and its immediate children, use `config csv_output_row_filter depth:count<1`.
 
 ### Examples
 ```
