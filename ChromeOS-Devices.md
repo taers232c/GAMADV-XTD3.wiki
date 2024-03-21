@@ -106,6 +106,7 @@ The second form is backwards compatible with Standard GAM and selection with `<C
         annotateduser|user|
         autoupdateexpiration|
         bootmode|
+        cpuinfo|
         cpustatusreports|
         deprovisionreason|
         devicefiles|
