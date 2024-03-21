@@ -12,7 +12,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.71.18
 
-Updated `<CrOSFieldName>` to include `cpuinfo`.
+Updated `<CrOSFieldName>` to include `cpuinfo` and `backlightinfo`.
 
 ### 6.71.17
 
