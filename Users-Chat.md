@@ -469,7 +469,7 @@ gam user user@domain.com info chatevent name spaces/AAAAsUhqjkg/spaceEvents/MTcx
 ### Display information about all chat events in a chat space
 ```
 gam <UserTypeEntity> show chatevents <ChatSpace>
-        [filter <String>]
+        filter <String>
         [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
@@ -477,7 +477,7 @@ By default, Gam displays the information as an indented list of keys and values.
 
 ```
 gam <UserTypeEntity> print chatevents [todrive <ToDriveAttribute>*] <ChatSpace>
-        [filter <String>]
+        filter <String>
         [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
@@ -489,29 +489,29 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
 
-Use `filter <String>` to filter messages by `createTime` and `thread.name`.
+Use `filter <String>` to filter events by when they occurred and by the type of event.
 
-To filter events by the date they happened, specifyTime the start and endTimeTime with a timestamp in RFC-3339 format and double quotation marks.
+To filter events by the date they happened, specify the start_time and end_time with a timestamp in RFC-3339 format and double quotation marks.
 
-You must specify at least one event type (eventType) using the has : operator. To filter by multiple event types, use the OR operator.
+You must specify at least one event type (event_types) using the has : operator. To filter by multiple event types, use the OR operator.
 For a list of supported event types, see: https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.spaceEvents#SpaceEvent.FIELDS.event_type
 
 For example, the following queries are valid on Linux/MacOS:
 ```
-filter 'startTime="2024-03-15T11:30:00-04:00" AND event_types:"google.workspace.chat.message.v1.created"'
-filter 'startTime="2024-03-15T11:30:00+00:00" AND endTime="2024-03-3100:00:00+00:00"event_types:"google.workspace.chat.message.v1.created"'
+filter 'start_time="2024-03-15T11:30:00-04:00" AND event_types:"google.workspace.chat.message.v1.created"'
+filter 'start_time="2024-03-15T11:30:00+00:00" AND end_time="2024-03-3100:00:00+00:00"event_types:"google.workspace.chat.message.v1.created"'
 ```
 
 For example, the following queries are valid on Windows Command Prompt:
 ```
-filter "startTime=\"2024-03-15T11:30:00-04:00\" AND event_types:\"google.workspace.chat.message.v1.created\""
-filter "startTime=\"2024-03-15T11:30:00+00:00\" AND endTime=\"2024-03-3100:00:00+00:00\" AND event_types:\"google.workspace.chat.message.v1.created\""
+filter "start_time=\"2024-03-15T11:30:00-04:00\" AND event_types:\"google.workspace.chat.message.v1.created\""
+filter "start_time=\"2024-03-15T11:30:00+00:00\" AND end_time=\"2024-03-3100:00:00+00:00\" AND event_types:\"google.workspace.chat.message.v1.created\""
 ```
 
 For example, the following queries are valid on Windows PowerShell:
 ```
-filter 'startTime=\"2024-03-15T11:30:00-04:00\" AND event_types:\"google.workspace.chat.message.v1.created\"'
-filter 'startTime=\"2024-03-15T11:30:00+00:00\" AND endTime=\"2024-03-3100:00:00+00:00\" AND event_types:\"google.workspace.chat.message.v1.created\"'
+filter 'start_time=\"2024-03-15T11:30:00-04:00\" AND event_types:\"google.workspace.chat.message.v1.created\"'
+filter 'start_time=\"2024-03-15T11:30:00+00:00\" AND end_time=\"2024-03-3100:00:00+00:00\" AND event_types:\"google.workspace.chat.message.v1.created\"'
 ```
 
 ## Bulk Operations
