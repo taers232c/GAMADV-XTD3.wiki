@@ -254,7 +254,7 @@ This is a simple signature template file, SimpleSig.html.
 ```
 <div dir="ltr">--<div>Name: {FirstName} {LastName}<div>Phone: {Phone}</div><div>Email: {Email}</div></div><div><br></div><div>Company Name</div><div>Company Address</div><div><br></div></div>
 ```
-This is a sample Uers.csv file.
+This is a sample Users.csv file.
 ```
 email,first,last,phone
 bsmith@domain.com,Bob,Smith,510-555-1212 x 123
