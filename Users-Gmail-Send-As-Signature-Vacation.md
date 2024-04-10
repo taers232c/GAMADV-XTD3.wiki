@@ -252,7 +252,7 @@ You can standardize user signatures by creating a signature template and a CSV f
 
 You can create a signature template by defining the signature in the Gmail Settings GUI of a test user.
 You must use the default signature `My signature`.
-Use text like `{FirstName}` and {Email}` in the locations where the actual values will go.
+Use text like `{FirstName}` and `{Email}` in the locations where the actual values will go.
 
 Once you're created the template signature, do the following:
 ```
