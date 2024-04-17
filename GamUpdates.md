@@ -17,7 +17,7 @@ events based on the domains of the attendees.
 ```
 matchfield attendeesonlydomainlist <DomainNameList>
 ```
-This returns true if all attendee's email address are in a domain in `<DomainNameList>`;
+This returns true if all attendee's email addresses are in a domain in `<DomainNameList>`;
 for example this lets you look for events with attendees only in your internal domains.
 
 ### 6.72.12
