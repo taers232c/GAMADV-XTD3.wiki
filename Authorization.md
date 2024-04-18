@@ -227,7 +227,6 @@ perform these steps and then retry the create project command.
 * In the upper left click the three lines to the left of Google Cloud and select IAM & Admin
 * Under IAM & Admin select IAM
 * Click the down arrow in the box to the right of Google Cloud
-* Click the three dots at the right and select IAM/Permissions
 * Click the three dots at the right and select Manage Resources
 * Click the three dots and the end of the line for the GAM project just created
 * Click Settings
@@ -242,8 +241,6 @@ perform these steps and then retry the create project command.
 * Select Enforcement/Off
 * Click Done
 * Click Set Policy
-
-Once you have created you project, you can go back and restore the original policy.
 
 ## Authorize GAM to create projects
 If you try to create a project and get an error saying "This app has been blocked on your domain for either being
