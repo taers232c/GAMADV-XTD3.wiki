@@ -242,6 +242,11 @@ perform these steps and then retry the create project command.
 * Click Done
 * Click Set Policy
 
+Do the following to upload the service account key:
+```
+gam update sakey
+```
+
 ## Authorize GAM to create projects
 If you try to create a project and get an error saying "This app has been blocked on your domain for either being
 insecure or non-edutational"; you'll have to mark the GAM Project Creation app as trusted.
