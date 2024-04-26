@@ -245,7 +245,7 @@ perform these steps and then you should be able to authorize and use your projec
 
 Wait a couple of minutes for the policy updates to complete and then do the following to upload the service account key:
 ```
-gam upload sakey
+gam upload sakey [admin <EmailAddress>]
 ```
 
 ## Authorize GAM to create projects
