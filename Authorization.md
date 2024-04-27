@@ -207,7 +207,7 @@ perform these steps and then retry the create project command.
 * Type project creator in the Filter box
 * Click Project Creator
 * Click + Add Another Role
-* Type organization policy administrator
+* Type organization policy administrator in the Filter box
 * Click Orgainzation Policy Administrator
 * Click Save
 
