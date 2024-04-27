@@ -206,6 +206,9 @@ perform these steps and then retry the create project command.
 * Click in the Select a role box
 * Type project creator in the Filter box
 * Click Project Creator
+* Click + Add Another Role
+* Type organization policy administrator
+* Click Orgainzation Policy Administrator
 * Click Save
 
 ## Authorize Service Account Key Uploads
