@@ -12,7 +12,7 @@ See [Downloads](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads) for Win
 
 ### 6.76.05
 
-Added options `removefromoldowner`, `addtonewowner <CalendarAttribute>*` and `nolistmessages`
+Added options `deletefromoldowner`, `addtonewowner <CalendarAttribute>*` and `nolistmessages`
 to `gam <UserTypeEntity> transfer calendars <UserItem>` that allow manipulation of the
 source and target user's calendar lists.
 
