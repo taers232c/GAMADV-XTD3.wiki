@@ -53,7 +53,7 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
   - Start a Command Prompt/PowerShell session and cd to the install directory.
 
 * Winget
-  - `winget install gamadv-xtd3 --location C:\GAMADV-XTD3`
+  - `winget install taers232c.GAMADV-XTD3 --location C:\GAMADV-XTD3`
   - Specify an alternate location if desired
   - Start a Command Prompt/PowerShell session and cd to the install directory.
   
