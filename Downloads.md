@@ -54,7 +54,7 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 * Winget
   - `winget install gamadv-xtd3 --location C:\GAMADV-XTD3`
-  - Specify an alternate location is desired
+  - Specify an alternate location if desired
   
 * Source, all platforms
   - `Source code(zip)`
