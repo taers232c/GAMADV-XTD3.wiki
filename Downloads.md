@@ -45,7 +45,7 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 * Executable Archive, Manual, Windows 64 bit
   - `gamadv-xtd3-6.wx.yz-windows-x86_64.zip`
   - Download the archive, extract the contents into some directory.
-  - Start a terminal session and cd to the install directory.
+  - Start a Command Prompt/PowerShell session and cd to the install directory.
 
 * Executable Installer, Manual, Windows 64 bit
   - `gamadv-xtd3-6.wx.yz-windows-x86_64.msi`
@@ -55,6 +55,7 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 * Winget
   - `winget install gamadv-xtd3 --location C:\GAMADV-XTD3`
   - Specify an alternate location if desired
+  - Start a Command Prompt/PowerShell session and cd to the install directory.
   
 * Source, all platforms
   - `Source code(zip)`
