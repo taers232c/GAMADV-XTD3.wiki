@@ -3,9 +3,9 @@ Use these steps if you have never used any version of GAM in your domain. They w
 and all necessary authentications.
 
 - [Downloads-Installs](Downloads-Installs)
-- [GAM Configuration](gam.cfg)
 - [Linux and MacOS and Google Cloud Shell](#linux-and-mac-os-and-google-cloud-shell)
 - [Windows](#windows)
+- [GAM Configuration](gam.cfg)
 
 ## Linux and MacOS and Google Cloud Shell
 
