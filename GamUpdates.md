@@ -12,7 +12,7 @@ See [Downloads-Installs](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads
 
 ### 6.77.18
 
-Added option `showitemcountonly` to `gam print domainaliasess` that causes GAM to display the
+Added option `showitemcountonly` to `gam print domainaliases` that causes GAM to display the
 number of domain aliasess on stdout; no CSV file is written.
 
 ### 6.77.17
