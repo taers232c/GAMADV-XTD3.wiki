@@ -280,8 +280,8 @@ An organizational unit can be deleted only when it contains no items:
   * Users
 
 This command counts those items and display a CSV file with the item counts.
-If all of the counts are zero, a return code of 0 is returned; if any count
-is greater that 0, a return code of 25 is returned.
+  * All counts are zero - A return code of 0 is returned and the `empty` column is `True`
+  * Some count is greater than 0 - A return code of 25 is returned and the `empty` column is `False`
 ```
 <OrgUnitCheckName> ::=
         browsers|
