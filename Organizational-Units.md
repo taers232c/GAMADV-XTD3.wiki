@@ -279,9 +279,11 @@ An organizational unit can be deleted only when it contains no items:
   * Sub Org Units
   * Users
 
-This command counts those items and display a CSV file with the item counts.
+This command counts those items and displays a CSV file with the item counts.
   * All counts are zero - A return code of 0 is returned and the `empty` column is `True`
   * Some count is greater than 0 - A return code of 25 is returned and the `empty` column is `False`
+
+Only items directly within the OU are counted, items in sub-OUs are not counted.
 ```
 <OrgUnitCheckName> ::=
         browsers|
