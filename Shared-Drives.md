@@ -13,8 +13,8 @@
   - [Change Shared Drive visibility](#change-shared-drive-visibility)
 - [Display Shared Drives](#display-shared-drives)
 - [Display List of Shared Drives in an Organizational Unit](#display-list-of-shared-drives-in-an-organizational-unit)
-- [Display all Shared Drives with a specified organizer](#display-all-shared-drives-with-a-specified-organizer)
-- [Display all Shared Drives without a specified organizer](#display-all-shared-drives-without-a-specified-organizer)
+- [Display all Shared Drives with a specific organizer](#display-all-shared-drives-with-a-specific-organizer)
+- [Display all Shared Drives without a specific organizer](#display-all-shared-drives-without-a-specific-organizer)
 - [Manage Shared Drive access](#manage-shared-drive-access)
 - [Transfer Shared Drive access](#transfer-shared-drive-access)
 - [Display Shared Drive access](#display-shared-drive-access)
@@ -398,14 +398,14 @@ Print information about Shared Drives that have admin@domain.com as a member.
 ```
 gam user admin@domain.com print teamdrives
 ```
-## Display all Shared Drives with a specified organizer
-Substitute actual email address for organizer@domain.com.
+## Display all Shared Drives with a specific organizer
+Substitute actual email address for `organizer@domain.com`.
 ```
 gam config csv_output_header_filter "id,name" print teamdriveacls pm emailaddress organizer@domain.com role organizer em pma process pmselect
 ```
 
-## Display all Shared Drives without a specified organizer
-Substitute actual email address for organizer@domain.com.
+## Display all Shared Drives without a specific organizer
+Substitute actual email address for `organizer@domain.com`.
 ```
 gam config csv_output_header_filter "id,name" print teamdriveacls pm emailaddress organizer@domain.com role organizer em pma skip pmselect
 ```
