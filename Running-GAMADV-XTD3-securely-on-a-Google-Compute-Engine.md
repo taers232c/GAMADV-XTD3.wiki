@@ -16,20 +16,20 @@ GAMADV-XTD3 version 6.50.00 or higher is required.
 1. Create a [GCP project](https://cloud.google.com/resource-manager/docs/creating-managing-projects).
 
 2. Create [a service account](https://cloud.google.com/iam/docs/creating-managing-service-accounts) which will be used by GAMADV-XTD3.
-   * Enter a value in Service account name
-   * Enter text in Service account description
-   * Click Create and Continue
-   * Click Continue under Grant this service account access to project
-   * Click Done under Grant users access to this service account
+   * Enter a value in `Service account name`
+   * Enter text in `Service account description`
+   * Click `Create` and `Continue`
+   * Click `Continue` under `Grant this service account access to project`
+   * Click `Done` under `Grant users access to this service account`
  
 3. Grant the service account rights to generate authentication tokens.
    * Go to [console.cloud.google.com](https://console.cloud.google.com).
-   * Go to `IAM & Admin` > Service accounts
+   * Go to `IAM & Admin` > `Service accounts`
    * Click on the service account you created (not the default service account).
    * Copy the email address of your service account to the clipboard.
-   * Click on the Permissions tab.
+   * Click on the `Permissions` tab.
    * Click `Grant Access`.
-   * In the `New principals text box, paste the service account email you copied.
+   * In the `New principals` text box, paste the service account email you copied.
    * Give your service account the `Service Account Token Creator` and `View Service Accounts` roles.
    * Click `Save`
 
