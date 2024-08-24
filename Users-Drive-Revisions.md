@@ -126,9 +126,17 @@ The `stripcrsfromname` option strips nulls, carriage returns and linefeeds from 
 This option is special purpose and will not generally be used.
 
 ## Display files published to the web
-You can display files published to the web for your domain only.
+You can display files published to the web.
 ```
 # Get the published files
+gam config csv_output_header_filter "Owner,id,revisions.0.published,revisions.0.publishedOutsideDomain" csv_output_row_filter "revisions.0.published:boolean:true" auto_batch_min 1 num_threads 20 redirect csv ./PublishedDocs.csv multiprocess redirect stdout - multiprocess redirect stderr stdout all users print filerevisions my_publishable_items select last 1
+# Get the files name, MIMEtype and path
+gam redirect csv ./PublishedDocsWithName.csv multiprocess redirect stdout - multiprocess redirect stderr stdout csv ./PublishedDocs.csv gam user "~Owner" print filelist select "~id" fields id,name,mimetype fullpath addcsvdata published "~revisions.0.published" addcsvdata publistedOutsideDomain "~revisions.0.publishedOutsideDomain" 
+```
+
+You can display files published to the web for your domain only.
+```
+# Get the internally only published files
 gam config csv_output_header_filter "Owner,id,revisions.0.published,revisions.0.publishedOutsideDomain" csv_output_row_filter "revisions.0.published:boolean:true,revisions.0.publishedOutsideDomain:boolean:false" auto_batch_min 1 num_threads 20 redirect csv ./PublishedDocs.csv multiprocess redirect stdout - multiprocess redirect stderr stdout all users print filerevisions my_publishable_items select last 1
 # Get the files name, MIMEtype and path
 gam redirect csv ./PublishedDocsWithName.csv multiprocess redirect stdout - multiprocess redirect stderr stdout csv ./PublishedDocs.csv gam user "~Owner" print filelist select "~id" fields id,name,mimetype fullpath addcsvdata published "~revisions.0.published" addcsvdata publistedOutsideDomain "~revisions.0.publishedOutsideDomain" 
@@ -136,7 +144,7 @@ gam redirect csv ./PublishedDocsWithName.csv multiprocess redirect stdout - mult
 
 You can display files published to the web outside of your domain.
 ```
-# Get the published files
+# Get the externally published files
 gam config csv_output_header_filter "Owner,id,revisions.0.published,revisions.0.publishedOutsideDomain" csv_output_row_filter "revisions.0.published:boolean:true,revisions.0.publishedOutsideDomain:boolean:true" auto_batch_min 1 num_threads 20 redirect csv ./PublishedDocs.csv multiprocess redirect stdout - multiprocess redirect stderr stdout all users print filerevisions my_publishable_items select last 1
 # Get the files name, MIMEtype and path
 gam redirect csv ./PublishedDocsWithName.csv multiprocess redirect stdout - multiprocess redirect stderr stdout csv ./PublishedDocs.csv gam user "~Owner" print filelist select "~id" fields id,name,mimetype fullpath addcsvdata published "~revisions.0.published" addcsvdata publistedOutsideDomain "~revisions.0.publishedOutsideDomain" 
