@@ -31,7 +31,7 @@
   - [File selection with or without a particular drive label](#file-selection-with-or-without-a-particular-drive-label)
   - [Handle empty file lists](#handle-empty-file-lists)
 - [Display disk usage](#display-disk-usage)
-- [Identify files published to the web](#identify-files-published-to-the-web)
+- [Display files published to the web](#display-files-published-to-the-web)
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/files
@@ -1684,14 +1684,14 @@ user@domain.com,0125LiIe4dqxZUk9PVA,TS Shared Drive 1,False,False,16,6144,7,42,7
 user@domain.com,Trash,Trash,True,True,1,1024,0,1,1024,0,-1,Trash
 ```
 
-## Identify files published to the web
-You can identify file published to the web for your domain only.
+## Display files published to the web
+You can display file published to the web for your domain only.
 ```
 gam config csv_output_row_filter "revisions.0.published:boolean:true,revisions.0.publishedOutsideDomain:boolean:false" redirect csv ./PublishedDocs.csv user user@domain.com print filerevisions my_publishable_items select last 1
 gam config csv_output_row_filter "revisions.0.published:boolean:true,revisions.0.publishedOutsideDomain:boolean:false" auto_batch_min 1 num_threads 20 redirect csv ./PublishedDocs.csv multiprocess redirect stdout - multiprocess redirect stderr stdout all users print filerevisions my_publishable_items select last 1
 ```
 
-You can identify file published to the web outside of your domain.
+You can display file published to the web outside of your domain.
 ```
 gam config csv_output_row_filter "revisions.0.publishedOutsideDomain:boolean:true" redirect csv ./PublishedDocs.csv user user@domain.com print filerevisions my_publishable_items select last 1
 gam config csv_output_row_filter "revisions.0.publishedOutsideDomain:boolean:true" auto_batch_min 1 num_threads 20 redirect csv ./PublishedDocs.csv multiprocess redirect stdout - multiprocess redirect stderr stdout all users print filerevisions my_publishable_items select last 1

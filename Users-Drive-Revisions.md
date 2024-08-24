@@ -5,7 +5,7 @@
 - [Delete file revisions](#delete-file-revisions)
 - [Manage file revisions publishing](#manage-file-revisions-publishing)
 - [Display file revisions](#display-file-revisions)
-- [Identify files published to the web](#identify-files-published-to-the-web)
+- [Display files published to the web](#display-files-published-to-the-web)
 
 ## API documentation
 * https://developers.google.com/drive/api/v3/reference/revisions
@@ -125,14 +125,14 @@ When `oneitemperrow` is specified, each revision is output on a separate row wit
 The `stripcrsfromname` option strips nulls, carriage returns and linefeeds from drive file names.
 This option is special purpose and will not generally be used.
 
-## Identify files published to the web
-You can identify file published to the web for your domain only.
+## Display files published to the web
+You can display file published to the web for your domain only.
 ```
 gam config csv_output_row_filter "revisions.0.published:boolean:true,revisions.0.publishedOutsideDomain:boolean:false" redirect csv ./PublishedDocs.csv user user@domain.com print filerevisions my_publishable_items select last 1
 gam config csv_output_row_filter "revisions.0.published:boolean:true,revisions.0.publishedOutsideDomain:boolean:false" auto_batch_min 1 num_threads 20 redirect csv ./PublishedDocs.csv multiprocess redirect stdout - multiprocess redirect stderr stdout all users print filerevisions my_publishable_items select last 1
 ```
 
-You can identify file published to the web outside of your domain.
+You can display file published to the web outside of your domain.
 ```
 gam config csv_output_row_filter "revisions.0.publishedOutsideDomain:boolean:true" redirect csv ./PublishedDocs.csv user user@domain.com print filerevisions my_publishable_items select last 1
 gam config csv_output_row_filter "revisions.0.publishedOutsideDomain:boolean:true" auto_batch_min 1 num_threads 20 redirect csv ./PublishedDocs.csv multiprocess redirect stdout - multiprocess redirect stderr stdout all users print filerevisions my_publishable_items select last 1

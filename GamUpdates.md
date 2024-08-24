@@ -17,6 +17,7 @@ Added `my_publishable_items` to `<DriveFileQueryShortcut>` that can be used in
 published to the web: documents, forms, presentations(slides), spreadsheets. With row filtering,
 this allows identification of files that have been published outside your domain.
 ```
+gam config csv_output_row_filter "revisions.0.publishedOutsideDomain:boolean:true" redirect csv ./PublishedDocs.csv user user@domain.com print filerevisions my_publishable_items select last 1
 gam config csv_output_row_filter "revisions.0.publishedOutsideDomain:boolean:true" auto_batch_min 1 num_threads 20 redirect csv ./PublishedDocs.csv multiprocess redirect stdout - multiprocess redirect stderr stdout all users print filerevisions my_publishable_items select last 1
 ```
 
