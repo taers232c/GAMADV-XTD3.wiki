@@ -1685,6 +1685,8 @@ user@domain.com,Trash,Trash,True,True,1,1024,0,1,1024,0,-1,Trash
 ```
 
 ## Display files published to the web
+Ths requires version 6.80.13 or later.
+
 You can display files published to the web.
 ```
 # Get the published files
@@ -1693,7 +1695,7 @@ gam config csv_output_header_filter "Owner,id,revisions.0.published,revisions.0.
 gam redirect csv ./PublishedDocsWithName.csv multiprocess redirect stdout - multiprocess redirect stderr stdout csv ./PublishedDocs.csv gam user "~Owner" print filelist select "~id" fields id,name,mimetype fullpath addcsvdata published "~revisions.0.published" addcsvdata publishedOutsideDomain "~revisions.0.publishedOutsideDomain" 
 ```
 
-You can display files published to the web for your domain only.
+You can display files published to the web internally for your domain only.
 ```
 # Get the internally only published files
 gam config csv_output_header_filter "Owner,id,revisions.0.published,revisions.0.publishedOutsideDomain" csv_output_row_filter "revisions.0.published:boolean:true,revisions.0.publishedOutsideDomain:boolean:false" auto_batch_min 1 num_threads 20 redirect csv ./PublishedDocs.csv multiprocess redirect stdout - multiprocess redirect stderr stdout all users print filerevisions my_publishable_items select last 1
@@ -1701,7 +1703,7 @@ gam config csv_output_header_filter "Owner,id,revisions.0.published,revisions.0.
 gam redirect csv ./PublishedDocsWithName.csv multiprocess redirect stdout - multiprocess redirect stderr stdout csv ./PublishedDocs.csv gam user "~Owner" print filelist select "~id" fields id,name,mimetype fullpath addcsvdata published "~revisions.0.published" addcsvdata publishedOutsideDomain "~revisions.0.publishedOutsideDomain" 
 ```
 
-You can display files published to the web outside of your domain.
+You can display files published to the web externally outside of your domain.
 ```
 # Get the externally published files
 gam config csv_output_header_filter "Owner,id,revisions.0.published,revisions.0.publishedOutsideDomain" csv_output_row_filter "revisions.0.published:boolean:true,revisions.0.publishedOutsideDomain:boolean:true" auto_batch_min 1 num_threads 20 redirect csv ./PublishedDocs.csv multiprocess redirect stdout - multiprocess redirect stderr stdout all users print filerevisions my_publishable_items select last 1
