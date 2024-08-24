@@ -17,7 +17,7 @@ Added `my_publishable_items` to `<DriveFileQueryShortcut>` that can be used in
 published to the web: documents, forms, presentations(slides), spreadsheets. With row filtering,
 this allows identification of files that have been published outside your domain.
 
-# See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Drive-Files-Display#display-files-published-to-the-web
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Users-Drive-Files-Display#display-files-published-to-the-web
 
 ### 6.80.12
 
