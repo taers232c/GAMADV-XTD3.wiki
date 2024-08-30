@@ -397,8 +397,8 @@ gam user admin@domain.com print teamdrives
 ## Display all Shared Drives with no organizers
 ```
 gam print teamdrives query "organizerCount = 0"
-gam user admin@domain.com print teamdrives adminaccess teamdriveadminquery "organizerCount = 0"
 ```
+
 ## Display all Shared Drives with a specific organizer
 Substitute actual email address for `organizer@domain.com`.
 ```
