@@ -12,14 +12,14 @@ See [Downloads-Installs](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads
 
 ### 6.80.21
 
-Updated `gam <UserTypeEntity> archive messages` to handle the followong error:
+Updated `gam <UserTypeEntity> archive messages` to handle the following error:
 ```
 googleapiclient.errors.MediaUploadSizeError: Media larger than: 26214400
 ```
 
 ### 6.80.20
 
-Updated `gam report usage user` and `gam report users`  to handle the followong error:
+Updated `gam report usage user` and `gam report users`  to handle the following error:
 ```
 ERROR: 503: serviceNotAvailable - The service is currently unavailable.
 ```
