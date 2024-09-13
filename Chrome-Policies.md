@@ -357,13 +357,13 @@ gam config csv_input_row_filter "direct:boolean:true" csv ChromePolicies.csv quo
 ```
 
 ## Copy simple policies in one Group to another Group
-Display all policies
+Display all policies, update all
 ```
 gam redirect csv ChromePolicies.csv print chromepolicies group group1@domain.com
 gam csv ChromePolicies.csv gam update chromepolicy "~name" "~fields.0.name" "~fields.0.value" "~fields.1.name" "~fields.1.value" group group2@domain.com
 ```
 ## Copy simple and complex policies in one Group to another Group
-Display all policies
+Display all policies, update all
 ```
 gam redirect csv ChromePolicies.csv print chromepolicies group group1@domain.com formatjson quotechar "'"
 gam csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" group group2@domain.com
