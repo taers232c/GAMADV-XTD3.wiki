@@ -363,7 +363,7 @@ Display direct policies, update all
 ```
 gam redirect csv ChromePolicies.csv print chromepolicies ou "/Path/To/OU1" show direct formatjson quotechar "'"
 ```
-# Make a batch file (SetPolicies.bat) with a line for each target OU
+Make a batch file (SetPolicies.bat) with a line for each target OU
 gam csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" ou "/Path/To/OU2"
 gam csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" ou "/Path/To/OU3"
 ...
@@ -390,7 +390,7 @@ Display all policies, update all
 ```
 gam redirect csv ChromePolicies.csv print chromepolicies group group1@domain.com formatjson quotechar "'"
 ```
-# Make a batch file (SetPolicies.bat) with a line for each target group
+Make a batch file (SetPolicies.bat) with a line for each target group
 ```
 gam csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" group group2@domain.com
 gam csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" group group3@domain.com
