@@ -369,7 +369,7 @@ gam csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~
 gam csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" ou "/Path/To/OU3"
 ...
 ```
-# Execute batch
+Execute batch
 gam redirect stdout ./SetPolicies.log multiprocess redirect stderr stdout tbatch SetPolicies.bat
 ```
 
@@ -397,7 +397,7 @@ gam csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~
 gam csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" group group3@domain.com
 ...
 ```
-# Execute batch
+Execute batch
 gam redirect stdout ./SetPolicies.log multiprocess redirect stderr stdout tbatch SetPolicies.bat
 ```
 
