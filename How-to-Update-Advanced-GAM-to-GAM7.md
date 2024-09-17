@@ -29,7 +29,7 @@ In these examples, the user home folder is shown as /Users/admin; adjust accordi
 specific situation; e.g., /home/administrator.
 
 ### Update gam  alias
-You should set an alias to point to /Users/admin/bin/gam7/gam so you can operate from the /Users/admin/GAMWork directory.
+You should set an alias to point to /Users/admin/bin/gam/gam so you can operate from the /Users/admin/GAMWork directory.
 Aliases aren't available in scripts, so you may want to set a symlink instead, see below.
 
 Change the following line:
@@ -38,7 +38,7 @@ alias gam="/Users/admin/bin/gamadv-xtd3/gam"
 ```
 to
 ```
-alias gam="/Users/admin/bin/gam7/gam"
+alias gam="/Users/admin/bin/gam/gam"
 ```
 in one of these files based on your shell:
 ```
@@ -57,7 +57,7 @@ source <Filename>
 ### Set a symlink if desired
 Set a symlink in `/usr/local/bin` (or some other location on $PATH) to point to GAM. 
 ```
-ln -s "/Users/admin/bin/gam7/gam" /usr/local/bin/gam
+ln -s "/Users/admin/bin/gam/gam" /usr/local/bin/gam
 ```
 
 ### Test
