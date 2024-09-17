@@ -25,9 +25,6 @@ You can download and install the current GAM7 release from the [GitHub Releases]
   - Update to latest version, do not create project or authorizations, specify a path
     - `bash <(curl -s -S -L https://git.io/gam-install) -l -d <Path>`
 
-In these examples, your Google Super admin is shown as admin@domain.com; replace with the
-actual email adddress.
-
 In these examples, the user home folder is shown as /Users/admin; adjust according to your
 specific situation; e.g., /home/administrator.
 
