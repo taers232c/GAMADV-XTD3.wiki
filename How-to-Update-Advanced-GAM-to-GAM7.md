@@ -38,7 +38,7 @@ alias gam="/Users/admin/bin/gamadv-xtd3/gam"
 ```
 to
 ```
-alias gam="/Users/admin/bin/gam/gam"
+alias gam="/Users/admin/bin/gam7/gam"
 ```
 in one of these files based on your shell:
 ```
@@ -57,7 +57,7 @@ source <Filename>
 ### Set a symlink if desired
 Set a symlink in `/usr/local/bin` (or some other location on $PATH) to point to GAM. 
 ```
-ln -s "/Users/admin/bin/gam/gam" /usr/local/bin/gam
+ln -s "/Users/admin/bin/gam7/gam" /usr/local/bin/gam
 ```
 
 ### Test
