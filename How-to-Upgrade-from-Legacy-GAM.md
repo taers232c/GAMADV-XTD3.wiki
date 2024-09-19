@@ -1,4 +1,4 @@
-# Installation - Upgrading from Standard GAM
+# Installation - Upgrading from Legacy GAM
 Use these steps if you have used any version of GAM in your domain. They will update your GAM project
 and all necessary authentications.
 
@@ -82,13 +82,13 @@ to one of these files based on your shell:
 ~/.profile
 ```
 
-If you already have an alias for standard GAM but are no longer going to run it, delete these lines:
+If you already have an alias for legacy GAM but are no longer going to run it, delete these lines:
 ```
 function gam() { "/Users/admin/bin/gam/gam" "$@" ; }"
 alias gam="/Users/admin/bin/gam/gam"
 ```
 
-If you already have an alias for standard GAM and want to run it and GAMADV-XTD3, give your old alias a different name:
+If you already have an alias for legacy GAM and want to run it and GAMADV-XTD3, give your old alias a different name:
 ```
 function gamstd() { "/Users/admin/bin/gam/gam" "$@" ; }"
 alias gamstd="/Users/admin/bin/gam/gam"
@@ -623,7 +623,7 @@ Click Advanced system settings
 Click Environment Variables...
 Click Path under System variables
 Click Edit...
-If you have an existing entry referencing standard GAM:
+If you have an existing entry referencing legacy GAM:
   Click that entry
   Click Delete
 If C:\GAMADV-XTD3 is already on the Path, skip the next three steps
