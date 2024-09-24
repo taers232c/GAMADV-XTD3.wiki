@@ -174,7 +174,7 @@ Google requires that you have a Chat Bot configured in order to use the Chat API
 | Keyword | Description | Allowed |
 |---------|-------------|---------|
 | manageapps | Manage apps | members-immutable |
-| managemembersandgroups | managers/members |
+| managemembersandgroups | Manage members and groups | managers/members |
 | managewebhooks | Manage web hooks | managers/members |
 | modifyspacedetails | Modify space details | managers/members |
 | postmessages | Post messages | members-immutable |
