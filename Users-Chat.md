@@ -3,6 +3,7 @@
 - [Introduction](#introduction)
 - [Set up a Chat Bot](#set-up-a-chat-bot)
 - [Definitions](#definitions)
+- [Chat Space Permissions](#chat-space-permissions]
 - [Manage Chat Spaces](#manage-chat-spaces)
 - [Display Chat Spaces](#display-chat-spaces)
 - [Manage Chat Members](#manage-chat-members)
@@ -155,6 +156,31 @@ Google requires that you have a Chat Bot configured in order to use the Chat API
 <ChatMessageFieldNameList> ::= "<ChatMessageFieldName>(,<ChatMessageFieldName>)*"
 
 ```
+
+## Chat Space Permissions
+### Announcement
+| Keyword | Description | Allowed |
+|---------|-------------|---------|
+| manageapps | Manage apps | managers-immutable |
+| managemembersandgroups | Manage members and groups | managers/members |
+| managewebhooks | Manage web hooks | managers-immutable |
+| modifyspacedetails | Modify space details | managers/members |
+| postmessages | Post messages | managers-immutable |
+| replymessages | Reply messages | members/managers |
+| togglehistory | Turn history on and off | managers/members |
+| useatmentionall | Use @all | managers-immutable |
+
+### Collaboration
+| Keyword | Description | Allowed |
+|---------|-------------|---------|
+| manageapps | Manage apps | members-immutable |
+| managemembersandgroups | managers/members |
+| managewebhooks | Manage web hooks | managers/members |
+| modifyspacedetails | Modify space details | managers/members |
+| postmessages | Post messages | members-immutable |
+| replymessages | Reply messages | members-immutable |
+| togglehistory | Turn history on and off | managers/members |
+| useatmentionall | Use @all | managers/members |
 
 ## Manage Chat Spaces
 ### Create a chat space
