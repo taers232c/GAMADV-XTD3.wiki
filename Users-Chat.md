@@ -159,28 +159,28 @@ Google requires that you have a Chat Bot configured in order to use the Chat API
 
 ## Chat Space Permissions
 ### Announcement
-| Keyword | Description | Allowed |
-|---------|-------------|---------|
-| manageapps | Manage apps | managers-immutable |
-| managemembersandgroups | Manage members and groups | managers/members |
-| managewebhooks | Manage web hooks | managers-immutable |
-| modifyspacedetails | Modify space details | managers/members |
-| postmessages | Post messages | managers-immutable |
-| replymessages | Reply messages | members/managers |
-| togglehistory | Turn history on and off | managers/members |
-| useatmentionall | Use @all | managers-immutable |
+| Keyword | Description | Allowed | Default |
+|---------|-------------|---------|---------|
+| manageapps | Manage apps | managers-immutable | managers |
+| managemembersandgroups | Manage members and groups | managers/members | managers |
+| managewebhooks | Manage web hooks | managers-immutable | managers |
+| modifyspacedetails | Modify space details | managers/members | managers |
+| postmessages | Post messages | managers-immutable | managers |
+| replymessages | Reply messages | members/managers | members |
+| togglehistory | Turn history on and off | managers/members | managers |
+| useatmentionall | Use @all | managers-immutable | managers |
 
 ### Collaboration
-| Keyword | Description | Allowed |
-|---------|-------------|---------|
-| manageapps | Manage apps | members-immutable |
-| managemembersandgroups | Manage members and groups | managers/members |
-| managewebhooks | Manage web hooks | managers/members |
-| modifyspacedetails | Modify space details | managers/members |
-| postmessages | Post messages | members-immutable |
-| replymessages | Reply messages | members-immutable |
-| togglehistory | Turn history on and off | managers/members |
-| useatmentionall | Use @all | managers/members |
+| Keyword | Description | Allowed | Default |
+|---------|-------------|---------|---------|
+| manageapps | Manage apps | members-immutable | members |
+| managemembersandgroups | Manage members and groups | managers/members | members |
+| managewebhooks | Manage web hooks | managers/members | members |
+| modifyspacedetails | Modify space details | managers/members | members |
+| postmessages | Post messages | members-immutable | members |
+| replymessages | Reply messages | members-immutable | members |
+| togglehistory | Turn history on and off | managers/members | members |
+| useatmentionall | Use @all | managers/members | members |
 
 ## Manage Chat Spaces
 ### Create a chat space
