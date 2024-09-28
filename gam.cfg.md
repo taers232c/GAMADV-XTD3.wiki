@@ -65,7 +65,7 @@ api_calls_tries_limit
         Limit the number of tries for Google API calls that return an error
         that indicates a retry should be performed
         Default: 10
-        Range: 3-10
+        Range: 3-30
 auto_batch_min
         Automatically generate gam batch command if number of users
         specified in gam users xxx command exceeds this number
