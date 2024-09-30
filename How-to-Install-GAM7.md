@@ -1,4 +1,4 @@
-# Installing GAMADV-XTD3
+# Installing GAM7
 Use these steps if you have never used any version of GAM in your domain. They will create your GAM project
 and all necessary authentications.
 
@@ -15,8 +15,8 @@ actual email adddress.
 In these examples, the user home folder is shown as /Users/admin; adjust according to your
 specific situation; e.g., /home/administrator.
 
-This example assumes that GAMADV-XTD3 has been installed in /Users/admin/bin/gamadv-xtd3.
-If you've installed GAMADV-XTD3 in another directory, substitute that value in the directions.
+This example assumes that GAM7 has been installed in /Users/admin/bin/gam7.
+If you've installed GAM7 in another directory, substitute that value in the directions.
 
 ### Set a configuration directory
 
@@ -56,7 +56,7 @@ ls -l $GAMCFGDIR
 
 You should establish a GAM working directory; you will store your GAM related
 data in this folder and execute GAM commands from this folder. You should not use
-/Users/admin/bin/gamadv-xtd3 or /Users/admin/GAMConfig for this purpose.
+/Users/admin/bin/gam7 or /Users/admin/GAMConfig for this purpose.
 This example assumes that the GAM working directory will be /Users/admin/GAMWork; If you've chosen
 another directory, substitute that value in the directions.
 
@@ -66,12 +66,12 @@ mkdir -p /Users/admin/GAMWork
 ```
 
 ### Set an alias
-You should set an alias to point to /Users/admin/bin/gamadv-xtd3/gam so you can operate from the /Users/admin/GAMWork directory.
+You should set an alias to point to /Users/admin/bin/gam7/gam so you can operate from the /Users/admin/GAMWork directory.
 Aliases aren't available in scripts, so you may want to set a symlink instead, see below.
 
 Add the following line:
 ```
-alias gam="/Users/admin/bin/gamadv-xtd3/gam"
+alias gam="/Users/admin/bin/gam7/gam"
 ```
 to one of these files based on your shell:
 ```
@@ -90,10 +90,10 @@ source <Filename>
 ### Set a symlink
 Set a symlink in `/usr/local/bin` (or some other location on $PATH) to point to GAM. 
 ```
-ln -s "/Users/admin/bin/gamadv-xtd3/gam" /usr/local/bin/gam
+ln -s "/Users/admin/bin/gam7/gam" /usr/local/bin/gam
 ```
 
-### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
+### Initialize GAM7; this should be the first GAM7 command executed.
 ```
 admin@server:/Users/admin$ gam config drive_dir /Users/admin/GAMWork verify
 Created: /Users/admin/GAMConfig
@@ -255,7 +255,7 @@ That's it! Your GAM Project is created and ready to use.
 
 admin@server:/Users/admin$ 
 ```
-### Enable GAMADV-XTD3 client access
+### Enable GAM7 client access
 
 You select a list of scopes, GAM uses a browser to get final authorization from Google for these scopes and
 writes the credentials into the file oauth2.txt.
@@ -347,7 +347,7 @@ admin@server:/Users/admin$
 
 If clicking on the link in the instructions does not work (i.e. you get a 404 or 400 error message, instead of something about 'unable to connect') the URL in the link is too long. Most likely, you have selected all scopes. Try again with fewer scopes until it works. (there is no harm in repeatedly trying)
 
-### Enable GAMADV-XTD3 service account access.
+### Enable GAM7 service account access.
 ```
 admin@server:/Users/admin$ gam user admin@domain.com check serviceaccount
 $ gam user admin@domain.com check serviceaccount
@@ -409,7 +409,7 @@ admin@server:/Users/admin$
 The link shown in the error message should take you directly to the authorization screen.
 If not, make sure that you are logged in as a domain admin, then re-enter the link.
 
-### Verify GAMADV-XTD3 service account access.
+### Verify GAM7 service account access.
 
 Wait a moment and then perform the following command; it it still fails, wait a bit longer, it can sometimes take serveral minutes
 for the authorization to complete.
@@ -492,8 +492,8 @@ admin@server:/Users/admin$
 In these examples, your Google Super admin is shown as admin@domain.com; replace with the
 actual email adddress.
 
-This example assumes that GAMADV-XTD3 has been installed in C:\GAMADV-XTD3; if you've installed
-GAMADV-XTD3 in another directory, substitute that value in the directions.
+This example assumes that GAM7 has been installed in C:\GAM7; if you've installed
+GAM7 in another directory, substitute that value in the directions.
 
 These steps assume Command Prompt, adjust if you're using PowerShell.
 
@@ -509,13 +509,13 @@ substitute that value in the directions.
 
 You should extablish a GAM working directory; you will store your GAM related
 data in this folder and execute GAM commands from this folder. You should not use
-C:\GAMADV-XTD3 or C:\GAMConfig for this purpose.
+C:\GAM7 or C:\GAMConfig for this purpose.
 This example assumes that the GAM working directory will be C:\GAMWork; If you've chosen
 another directory, substitute that value in the directions.
 * Make the C:\GAMWork directory before proceeding.
 
 ### Set system path and GAM configuration directory
-You should set the system path to point to C:\GAMADV-XTD3 so you can operate from the C:\GAMWork directory.
+You should set the system path to point to C:\GAM7 so you can operate from the C:\GAMWork directory.
 ```
 Start Control Panel
 Click System
@@ -523,9 +523,9 @@ Click Advanced system settings
 Click Environment Variables...
 Click Path under System variables
 Click Edit...
-If C:\GAMADV-XTD3 is already on the Path, skip the next three steps
+If C:\GAM7 is already on the Path, skip the next three steps
   Click New
-  Enter C:\GAMADV-XTD3
+  Enter C:\GAM7
   Click OK
 Click New
 Set Variable name: GAMCFGDIR
@@ -538,7 +538,7 @@ Exit Control Panel
 
 At this point, you should restart Command Prompt so that it has the updated path and environment variables.
 
-### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
+### Initialize GAM7; this should be the first GAM7 command executed.
 ```
 C:\>gam config drive_dir C:\GAMWork verify
 Created: C:\GAMConfig
@@ -709,7 +709,7 @@ That's it! Your GAM Project is created and ready to use.
 
 C:\>
 ```
-### Enable GAMADV-XTD3 client access
+### Enable GAM7 client access
 
 You select a list of scopes, GAM uses a browser to get final authorization from Google for these scopes and
 writes the credentials into the file oauth2.txt.
@@ -798,7 +798,7 @@ Client OAuth2 File: C:\GAMConfig\oauth2.txt, Created
 
 C:\>
 ```
-### Enable GAMADV-XTD3 service account access.
+### Enable GAM7 service account access.
 ```
 C:\>gam user admin@domain.com check serviceaccount
 System time status
@@ -859,7 +859,7 @@ C:\>
 The link shown in the error message should take you directly to the authorization screen.
 If not, make sure that you are logged in as a domain admin, then re-enter the link.
 
-### Verify GAMADV-XTD3 service account access.
+### Verify GAM7 service account access.
 
 Wait a moment and then perform the following command; it it still fails, wait a bit longer, it can sometimes take serveral minutes
 for the authorization to complete.

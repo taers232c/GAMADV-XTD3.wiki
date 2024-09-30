@@ -1,6 +1,5 @@
-# Installing GAMADV-XTD3
-Use these steps if you have never used any version of GAM in your domain. They will create your GAM project
-and all necessary authentications.
+# Updating GAM7
+Use these steps to update your version of GAM7.
 
 - [Downloads-Installs](Downloads-Installs)
 - [Linux and MacOS and Google Cloud Shell](#linux-and-mac-os-and-google-cloud-shell)
@@ -9,259 +8,96 @@ and all necessary authentications.
 
 ## Linux and MacOS and Google Cloud Shell
 
+### Download the latest version
+
+This example assumes that GAM7 has been installed in /Users/admin/bin/gam7.
+If you've installed GAM7 in another directory, substitute that value in the directions when downloading.
+
+See: [Downloads-Installs](Downloads-Installs)
+
 In these examples, your Google Super admin is shown as admin@domain.com; replace with the
 actual email adddress.
 
 In these examples, the user home folder is shown as /Users/admin; adjust according to your
 specific situation; e.g., /home/administrator.
 
-This example assumes that GAMADV-XTD3 has been installed in /Users/admin/bin/gamadv-xtd3.
-If you've installed GAMADV-XTD3 in another directory, substitute that value in the directions.
+### Update your project with local browser to include the additional APIs that GAM7 uses.
+This step may be omitted if you are updating from a recent version.
+```
+admin@server:/Users/admin/bin/gam7 gam update project
 
-### Set a configuration directory
-
-The default GAM configuration directory is /Users/admin/.gam; for more flexibility you
-probably want to select a non-hidden location. This example assumes that the GAM
-configuration directory will be /Users/admin/GAMConfig; If you've chosen another directory,
-substitute that value in the directions.
-
-Make the directory:
-```
-mkdir -p /Users/admin/GAMConfig
-```
-
-Add the following line:
-```
-export GAMCFGDIR="/Users/admin/GAMConfig"
-```
-to one of these files based on your shell:
-```
-~/.bash_profile
-~/.bashrc
-~/.zshrc
-~/.profile
-```
-
-Issue the following command replacing `<Filename>` with the name of the file you edited:
-```
-source <Filename>
-```
-
-You need to make sure the GAM configuration directory actually exists. Test that like this:
-```
-ls -l $GAMCFGDIR
-```
-
-### Set a working directory
-
-You should establish a GAM working directory; you will store your GAM related
-data in this folder and execute GAM commands from this folder. You should not use
-/Users/admin/bin/gamadv-xtd3 or /Users/admin/GAMConfig for this purpose.
-This example assumes that the GAM working directory will be /Users/admin/GAMWork; If you've chosen
-another directory, substitute that value in the directions.
-
-Make the directory:
-```
-mkdir -p /Users/admin/GAMWork
-```
-
-### Set an alias
-You should set an alias to point to /Users/admin/bin/gamadv-xtd3/gam so you can operate from the /Users/admin/GAMWork directory.
-Aliases aren't available in scripts, so you may want to set a symlink instead, see below.
-
-Add the following line:
-```
-alias gam="/Users/admin/bin/gamadv-xtd3/gam"
-```
-to one of these files based on your shell:
-```
-~/.bash_aliases
-~/.bash_profile
-~/.bashrc
-~/.zshrc
-~/.profile
-```
-
-Issue the following command replacing `<Filename>` with the name of the file you edited:
-```
-source <Filename>
-```
-
-### Set a symlink
-Set a symlink in `/usr/local/bin` (or some other location on $PATH) to point to GAM. 
-```
-ln -s "/Users/admin/bin/gamadv-xtd3/gam" /usr/local/bin/gam
-```
-
-### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
-```
-admin@server:/Users/admin$ gam config drive_dir /Users/admin/GAMWork verify
-Created: /Users/admin/GAMConfig
-Created: /Users/admin/GAMConfig/gamcache
-Config File: /Users/admin/GAMConfig/gam.cfg, Initialized
-Section: DEFAULT
-  ...
-  cache_dir = /Users/admin/GAMConfig/gamcache
-  ...
-  config_dir = /Users/admin/GAMConfig
-  ...
-  drive_dir = /Users/admin/GAMWork
-  ...
-
-admin@server:/Users/admin$
-```
-### Verify initialization, this was a successful installation.
-```
-admin@server:/Users/admin$ ls -l $GAMCFGDIR
-total 48
--rw-r-----+ 1 admin  staff  1069 Mar  3 09:23 gam.cfg
-drwxr-x---+ 2 admin  staff    68 Mar  3 09:23 gamcache
--rw-rw-rw-+ 1 admin  staff     0 Mar  3 09:23 oauth2.txt.lock
-admin@server:/Users/admin$ 
-```
-### Create your project with local browser
-```
-admin@server:/Users/admin$ gam create project
-WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Item: client_secrets_json, Value: /Users/admin/GAMConfig/client_secrets.json, Not Found
-WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Item: oauth2service_json, Value: /Users/admin/GAMConfig/oauth2service.json, Not Found
-
-Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) admin@domain.com
+Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s): gam-project-abc-123-xyz? admin@domain.com
 
 Your browser has been opened to visit:
 
-    https://accounts.google.com/o/oauth2/v2/auth?client_id=CLI...response_type=code
+    https://accounts.google.com/o/oauth2/v2/auth?redirect_uri=http%3A%2F%2Flocalhost%3A8080%2F&response_type=code&client_id=...
 
 If your browser is on a different machine then press CTRL+C,
 set no_browser = true in gam.cfg and re-run this command.
 
 Authentication successful.
-Creating project "GAM Project"...
-Checking project status...
-Project: gam-project-abc-def-ghi, Enable 23 APIs
-  API: admin.googleapis.com, Enabled (1/23)
-  API: alertcenter.googleapis.com, Enabled (2/23)
-  API: appsactivity.googleapis.com, Enabled (3/23)
-  API: audit.googleapis.com, Enabled (4/23)
-  API: calendar-json.googleapis.com, Enabled (5/23)
-  API: chat.googleapis.com, Enabled (6/23)
-  API: classroom.googleapis.com, Enabled (7/23)
-  API: contacts.googleapis.com, Enabled (8/23)
-  API: drive.googleapis.com, Enabled (9/23)
-  API: driveactivity.googleapis.com, Enabled (10/23)
-  API: gmail.googleapis.com, Enabled (11/23)
-  API: groupsmigration.googleapis.com, Enabled (12/23)
-  API: groupssettings.googleapis.com, Enabled (13/23)
-  API: iam.googleapis.com, Enabled (14/23)
-  API: iap.googleapis.com, Enabled (15/23)
-  API: licensing.googleapis.com, Enabled (16/23)
-  API: people.googleapis.com, Enabled (17/23)
-  API: pubsub.googleapis.com, Enabled (18/23)
-  API: reseller.googleapis.com, Enabled (19/23)
-  API: sheets.googleapis.com, Enabled (20/23)
-  API: siteverification.googleapis.com, Enabled (21/23)
-  API: storage-api.googleapis.com, Enabled (22/23)
-  API: vault.googleapis.com, Enabled (23/23)
-Setting GAM project consent screen...
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Enabled
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Generating new private key
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Extracting public certificate
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Done generating private key and public certificate
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Service Account Key: SVCACCTKEY, Uploaded
-Service Account OAuth2 File: /Users/admin/GAMConfig/oauth2service.json, Service Account Key: SVCACCTKEY, Updated
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Has rights to rotate own private key
-Please go to:
+API: admin.googleapis.com, already enabled...
+API: appsactivity.googleapis.com, already enabled...
+API: calendar-json.googleapis.com, already enabled...
+API: classroom.googleapis.com, already enabled...
+API: contacts.googleapis.com, already enabled...
+API: drive.googleapis.com, already enabled...
+API: gmail.googleapis.com, already enabled...
+API: groupssettings.googleapis.com, already enabled...
+API: licensing.googleapis.com, already enabled...
+API: plus.googleapis.com, already enabled...
+API: reseller.googleapis.com, already enabled...
+API: siteverification.googleapis.com, already enabled...
+API: vault.googleapis.com, already enabled...
+Enable 3 APIs
+  API: audit.googleapis.com, Enabled (1/3)
+  API: groupsmigration.googleapis.com, Enabled (2/3)
+  API: sheets.googleapis.com, Enabled (3/3)
 
-https://console.cloud.google.com/apis/credentials/oauthclient?project=gam-project-abc-def-ghi
-
-1. Choose "Desktop App" or "Other" for "Application type".
-2. Enter "GAM" or another desired value for "Name".
-3. Click the blue "Create" button.
-4. Copy your "client ID" value that shows on the next page.
-
-Enter your Client ID: CLIENTID
-
-5. Go back to your browser and copy your "client secret" value.
-Enter your Client Secret: CLIENTSECRET
-6. Go back to your browser and click OK to close the "OAuth client" popup if it's still open.
-That's it! Your GAM Project is created and ready to use.
-
-admin@server:/Users/admin$ 
+admin@server:/Users/admin/bin/gam7
 ```
-### Create your project without local browser (Google Cloud Shell for instance)
+### Update your project without local browser (Google Cloud Shell for instance) to include the additional APIs that GAM7 uses
+This step may be omitted if you are updating from a recent version.
 ```
-admin@server:/Users/admin$ gam config no_browser true save
-admin@server:/Users/admin$ gam create project
-WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Item: client_secrets_json, Value: /Users/admin/GAMConfig/client_secrets.json, Not Found
-WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Item: oauth2service_json, Value: /Users/admin/GAMConfig/oauth2service.json, Not Found
+admin@server:/Users/admin/bin/gam7 gam config no_browser true save
+admin@server:/Users/admin/bin/gam7 gam update project
 
-Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) admin@domain.com
+Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s): gam-project-abc-123-xyz? admin@domain.com
 
 Go to the following link in a browser on other computer:
 
-    https://accounts.google.com/o/oauth2/v2/auth?re... m&prompt=consent
+    https://accounts.google.com/o/oauth2/v2/auth?redirect_uri=http%3A%2F%2Flocalhost%3A8080%2F&response_type=code&client_id=...
 
 Enter verification code: abc...xyz
 
 Authentication successful.
-Creating project "GAM Project"...
-Checking project status...
-Project: gam-project-abc-def-ghi, Enable 23 APIs
-  API: admin.googleapis.com, Enabled (1/23)
-  API: alertcenter.googleapis.com, Enabled (2/23)
-  API: appsactivity.googleapis.com, Enabled (3/23)
-  API: audit.googleapis.com, Enabled (4/23)
-  API: calendar-json.googleapis.com, Enabled (5/23)
-  API: chat.googleapis.com, Enabled (6/23)
-  API: classroom.googleapis.com, Enabled (7/23)
-  API: contacts.googleapis.com, Enabled (8/23)
-  API: drive.googleapis.com, Enabled (9/23)
-  API: driveactivity.googleapis.com, Enabled (10/23)
-  API: gmail.googleapis.com, Enabled (11/23)
-  API: groupsmigration.googleapis.com, Enabled (12/23)
-  API: groupssettings.googleapis.com, Enabled (13/23)
-  API: iam.googleapis.com, Enabled (14/23)
-  API: iap.googleapis.com, Enabled (15/23)
-  API: licensing.googleapis.com, Enabled (16/23)
-  API: people.googleapis.com, Enabled (17/23)
-  API: pubsub.googleapis.com, Enabled (18/23)
-  API: reseller.googleapis.com, Enabled (19/23)
-  API: sheets.googleapis.com, Enabled (20/23)
-  API: siteverification.googleapis.com, Enabled (21/23)
-  API: storage-api.googleapis.com, Enabled (22/23)
-  API: vault.googleapis.com, Enabled (23/23)
-Setting GAM project consent screen...
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Enabled
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Generating new private key
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Extracting public certificate
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Done generating private key and public certificate
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Service Account Key: SVCACCTKEY, Uploaded
-Service Account OAuth2 File: /Users/admin/GAMConfig/oauth2service.json, Service Account Key: SVCACCTKEY, Updated
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Has rights to rotate own private key
-Please go to:
+API: admin.googleapis.com, already enabled...
+API: appsactivity.googleapis.com, already enabled...
+API: calendar-json.googleapis.com, already enabled...
+API: classroom.googleapis.com, already enabled...
+API: contacts.googleapis.com, already enabled...
+API: drive.googleapis.com, already enabled...
+API: gmail.googleapis.com, already enabled...
+API: groupssettings.googleapis.com, already enabled...
+API: licensing.googleapis.com, already enabled...
+API: plus.googleapis.com, already enabled...
+API: reseller.googleapis.com, already enabled...
+API: siteverification.googleapis.com, already enabled...
+API: vault.googleapis.com, already enabled...
+Enable 3 APIs
+  API: audit.googleapis.com, Enabled (1/3)
+  API: groupsmigration.googleapis.com, Enabled (2/3)
+  API: sheets.googleapis.com, Enabled (3/3)
 
-https://console.cloud.google.com/apis/credentials/oauthclient?project=gam-project-abc-def-ghi
-
-1. Choose "Desktop App" or "Other" for "Application type".
-2. Enter "GAM" or another desired value for "Name".
-3. Click the blue "Create" button.
-4. Copy your "client ID" value that shows on the next page.
-
-Enter your Client ID: CLIENTID
-
-5. Go back to your browser and copy your "client secret" value.
-Enter your Client Secret: CLIENTSECRET
-6. Go back to your browser and click OK to close the "OAuth client" popup if it's still open.
-That's it! Your GAM Project is created and ready to use.
-
-admin@server:/Users/admin$ 
+admin@server:/Users/admin/bin/ga7
 ```
-### Enable GAMADV-XTD3 client access
+### Update GAM7 client access
 
-You select a list of scopes, GAM uses a browser to get final authorization from Google for these scopes and
+You select a list of scopes, GAM7 uses a browser to get final authorization from Google for these scopes and
 writes the credentials into the file oauth2.txt.
 
 ```
-admin@server:/Users/admin$ gam oauth create
+admin@server:/Users/admin/bin/gam7 ./gam oauth create
 
 [*]  0)  Calendar API (supports readonly)
 [*]  1)  Chrome Browser Cloud Management API (supports readonly)
@@ -342,14 +178,11 @@ Enter verification code or paste "Unable to connect" URL from other computer (on
 The authentication flow has completed.
 Client OAuth2 File: /Users/admin/GAMConfig/oauth2.txt, Created
 
-admin@server:/Users/admin$ 
+admin@server:/Users/admin/bin/gam7 
 ```
-
-If clicking on the link in the instructions does not work (i.e. you get a 404 or 400 error message, instead of something about 'unable to connect') the URL in the link is too long. Most likely, you have selected all scopes. Try again with fewer scopes until it works. (there is no harm in repeatedly trying)
-
-### Enable GAMADV-XTD3 service account access.
+### Update GAM7 service account access.
 ```
-admin@server:/Users/admin$ gam user admin@domain.com check serviceaccount
+admin@server:/Users/admin/bin/gam7 ./gam user admin@domain.com check serviceaccount
 $ gam user admin@domain.com check serviceaccount
 System time status
   Your system time differs from www.googleapis.com by less than 1 second    PASS
@@ -395,7 +228,7 @@ Domain-wide Delegation authentication:, User: admin@domain.com, Scopes: 34
 Some scopes FAILED!
 To authorize them, please go to:
 
-    https://admin.google.com/ac/owl/domainwidedelegation?clientScopeToAdd=https://mail.go...huser=admin@domain.com
+    https://admin.google.com/ac/owl/domainwidedelegation?clientScopeToAdd=https://mail.google.com/,https://sites.google.com/feeds,https://www.googleapis.com/auth/apps.alerts,https://www.googleapis.com/auth/calendar,https://www.googleapis.com/auth/classroom.announcements,https://www.googleapis.com/auth/classroom.coursework.students,https://www.googleapis.com/auth/classroom.courseworkmaterials,https://www.googleapis.com/auth/classroom.profile.emails,https://www.googleapis.com/auth/classroom.rosters,https://www.googleapis.com/auth/classroom.topics,https://www.googleapis.com/auth/cloud-identity,https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/contacts,https://www.googleapis.com/auth/contacts.other.readonly,https://www.googleapis.com/auth/datastudio,https://www.googleapis.com/auth/directory.readonly,https://www.googleapis.com/auth/documents,https://www.googleapis.com/auth/drive,https://www.googleapis.com/auth/drive.activity,https://www.googleapis.com/auth/gmail.modify,https://www.googleapis.com/auth/gmail.settings.basic,https://www.googleapis.com/auth/gmail.settings.sharing,https://www.googleapis.com/auth/keep,https://www.googleapis.com/auth/spreadsheets,https://www.googleapis.com/auth/tasks,https://www.googleapis.com/auth/userinfo.profile,https://www.googleapis.com/auth/userinfo.email&clientIdToAdd=SVCACCTID&overwriteClientId=true&dn=domain.com&authuser=admin@domain.com
 
 You will be directed to the Google Workspace admin console Security/API Controls/Domain-wide Delegation page
 The "Add a new Client ID" box will open
@@ -404,17 +237,17 @@ Click AUTHORIZE
 When the box closes you're done
 After authorizing it may take some time for this test to pass so wait a few moments and then try this command again.
 
-admin@server:/Users/admin$
+admin@server:/Users/admin/bin/gam7
 ```
 The link shown in the error message should take you directly to the authorization screen.
 If not, make sure that you are logged in as a domain admin, then re-enter the link.
 
-### Verify GAMADV-XTD3 service account access.
+### Verify GAM7 service account access.
 
 Wait a moment and then perform the following command; it it still fails, wait a bit longer, it can sometimes take serveral minutes
 for the authorization to complete.
 ```
-admin@server:/Users/admin$ gam user admin@domain.com check serviceaccount
+admin@server:/Users/admin/bin/gam7 ./gam user admin@domain.com check serviceaccount
 System time status:
   Your system time differs from www.googleapis.com by less than 1 second    PASS
 Service Account Private Key Authentication:
@@ -458,197 +291,65 @@ All scopes PASSED!
 
 Service Account Client name: SVCACCTID is fully authorized.
 
-admin@server:/Users/admin$ 
-```
-### Update gam.cfg with some basic values
-* `customer_id` - Having this data keeps Gam from having to make extra API calls
-* `domain` - This allows you to omit the domain portion of email addresses
-* `timezone local` - Gam will convert all UTC times to your local timezone
-```
-admin@server:/Users/admin$ gam info domain
-Customer ID: C01234567
-Primary Domain: domain.com
-Customer Creation Time: 2007-06-06T15:47:55.444Z
-Primary Domain Verified: True
-Default Language: en
-...
-
-admin@server:/Users/admin$ gam config customer_id C01234567 domain domain.com timezone local save verify
-Config File: /Users/admin/GAMConfig/gam.cfg, Saved
-Section: DEFAULT
-  ...
-  customer_id = C01234567
-  ...
-  domain = domain.com
-  ...
-  timezone = local
-  ...
-
-admin@server:/Users/admin$
+admin@server:/Users/admin/bin/gam7 
 ```
 
 ## Windows
 
+### Download the latest version
+
+This example assumes that GAM7 has been installed in C:\GAM7.
+If you've installed GAM7 in another directory, substitute that value in the directions when downloading.
+
+See: [Downloads-Installs](Downloads-Installs)
+
 In these examples, your Google Super admin is shown as admin@domain.com; replace with the
 actual email adddress.
 
-This example assumes that GAMADV-XTD3 has been installed in C:\GAMADV-XTD3; if you've installed
-GAMADV-XTD3 in another directory, substitute that value in the directions.
+This example assumes that GAM7 has been installed in C:\GAM7; if you've installed
+GAM7 in another directory, substitute that value in the directions.
 
 These steps assume Command Prompt, adjust if you're using PowerShell.
 
-### Set a configuration directory
-
-The default GAM configuration directory is C:\Users\<UserName>\.gam; for more flexibility you
-probably want to select a non user-specific location. This example assumes that the GAM
-configuration directory will be C:\GAMConfig; If you've chosen another directory,
-substitute that value in the directions.
-* Make the C:\GAMConfig directory before proceeding.
-
-### Set a working directory
-
-You should extablish a GAM working directory; you will store your GAM related
-data in this folder and execute GAM commands from this folder. You should not use
-C:\GAMADV-XTD3 or C:\GAMConfig for this purpose.
-This example assumes that the GAM working directory will be C:\GAMWork; If you've chosen
-another directory, substitute that value in the directions.
-* Make the C:\GAMWork directory before proceeding.
-
-### Set system path and GAM configuration directory
-You should set the system path to point to C:\GAMADV-XTD3 so you can operate from the C:\GAMWork directory.
+### Update your project with local browser to include the additional APIs that GAM7 uses.
+This step may be omitted if you are updating from a recent version.
 ```
-Start Control Panel
-Click System
-Click Advanced system settings
-Click Environment Variables...
-Click Path under System variables
-Click Edit...
-If C:\GAMADV-XTD3 is already on the Path, skip the next three steps
-  Click New
-  Enter C:\GAMADV-XTD3
-  Click OK
-Click New
-Set Variable name: GAMCFGDIR
-Set Variable value: C:\GAMConfig
-Click OK
-Click OK
-Click OK
-Exit Control Panel
-```
+C:\GAM7>gam update project
 
-At this point, you should restart Command Prompt so that it has the updated path and environment variables.
-
-### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
-```
-C:\>gam config drive_dir C:\GAMWork verify
-Created: C:\GAMConfig
-Created: C:\GAMConfig\gamcache
-Config File: C:\GAMConfig\gam.cfg, Initialized
-Section: DEFAULT
-  ...
-  cache_dir = C:\GAMConfig\gamcache
-  ...
-  config_dir = C:\GAMConfig
-  ...
-  drive_dir = C:\GAMWork
-  ...
-
-C:\>
-```
-### Verify initialization, this was a successful installation.
-```
-C:\>dir %GAMCFGDIR%
- Volume in drive C has no label.
- Volume Serial Number is 663F-DA8B
-
- Directory of C:\GAMConfig
-
-03/03/2017  10:16 AM    <DIR>          .
-03/03/2017  10:16 AM    <DIR>          ..
-03/03/2017  10:15 AM             1,125 gam.cfg
-03/03/2017  10:15 AM    <DIR>          gamcache
-03/03/2017  10:15 AM                 0 oauth2.txt.lock
-               2 File(s)         15,769 bytes
-               3 Dir(s)  110,532,562,944 bytes free
-C:\>
-```
-
-### Create your project with local browser
-```
-C:\>gam create project
-WARNING: Config File: C:\GAMConfig\gam.cfg, Item: client_secrets_json, Value: C:\GAMConfig\client_secrets.json, Not Found
-WARNING: Config File: C:\GAMConfig\gam.cfg, Item: oauth2service_json, Value: C:\GAMConfig\oauth2service.json, Not Found
-
-Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) admin@domain.com
+Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) gam-project-abc-123-xyz? admin@domain.com
 
 Your browser has been opened to visit:
 
-    https://accounts.google.com/o/oaut...pe=code
-
-If your browser is on a different machine then press CTRL+C,
-set no_browser = true in gam.cfg and re-run this command.
+    https://accounts.google.com/o/oauth2/v2/auth?redirect_uri=http%3A%2F%2Flocalhost%3A8080%2F&response_type=code&client_id=...
 
 Authentication successful.
-Creating project "GAM Project"...
-Checking project status...
-Project: gam-project-abc-def-ghi, Enable 23 APIs
-  API: admin.googleapis.com, Enabled (1/23)
-  API: alertcenter.googleapis.com, Enabled (2/23)
-  API: appsactivity.googleapis.com, Enabled (3/23)
-  API: audit.googleapis.com, Enabled (4/23)
-  API: calendar-json.googleapis.com, Enabled (5/23)
-  API: chat.googleapis.com, Enabled (6/23)
-  API: classroom.googleapis.com, Enabled (7/23)
-  API: contacts.googleapis.com, Enabled (8/23)
-  API: drive.googleapis.com, Enabled (9/23)
-  API: driveactivity.googleapis.com, Enabled (10/23)
-  API: gmail.googleapis.com, Enabled (11/23)
-  API: groupsmigration.googleapis.com, Enabled (12/23)
-  API: groupssettings.googleapis.com, Enabled (13/23)
-  API: iam.googleapis.com, Enabled (14/23)
-  API: iap.googleapis.com, Enabled (15/23)
-  API: licensing.googleapis.com, Enabled (16/23)
-  API: people.googleapis.com, Enabled (17/23)
-  API: pubsub.googleapis.com, Enabled (18/23)
-  API: reseller.googleapis.com, Enabled (19/23)
-  API: sheets.googleapis.com, Enabled (20/23)
-  API: siteverification.googleapis.com, Enabled (21/23)
-  API: storage-api.googleapis.com, Enabled (22/23)
-  API: vault.googleapis.com, Enabled (23/23)
-Setting GAM project consent screen...
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Enabled
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Generating new private key
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Extracting public certificate
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Done generating private key and public certificate
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Service Account Key: SVCACCTKEY, Uploaded
-Service Account OAuth2 File: C:\GAMConfig\oauth2service.json, Service Account Key: SVCACCTKEY, Updated
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Has rights to rotate own private key
-Please go to:
+API: admin.googleapis.com, already enabled...
+API: appsactivity.googleapis.com, already enabled...
+API: calendar-json.googleapis.com, already enabled...
+API: classroom.googleapis.com, already enabled...
+API: contacts.googleapis.com, already enabled...
+API: drive.googleapis.com, already enabled...
+API: gmail.googleapis.com, already enabled...
+API: groupssettings.googleapis.com, already enabled...
+API: licensing.googleapis.com, already enabled...
+API: plus.googleapis.com, already enabled...
+API: reseller.googleapis.com, already enabled...
+API: siteverification.googleapis.com, already enabled...
+API: vault.googleapis.com, already enabled...
+Enable 3 APIs
+  API: audit.googleapis.com, Enabled (1/3)
+  API: groupsmigration.googleapis.com, Enabled (2/3)
+  API: sheets.googleapis.com, Enabled (3/3)
 
-https://console.cloud.google.com/apis/credentials/oauthclient?project=gam-project-abc-def-ghi
-
-1. Choose "Desktop App" or "Other" for "Application type".
-2. Enter "GAM" or another desired value for "Name".
-3. Click the blue "Create" button.
-4. Copy your "client ID" value that shows on the next page.
-
-Enter your Client ID: CLIENTID
-
-5. Go back to your browser and copy your "client secret" value.
-Enter your Client Secret: CLIENTSECRET
-6. Go back to your browser and click OK to close the "OAuth client" popup if it's still open.
-That's it! Your GAM Project is created and ready to use.
-
-C:\>
+C:\GAM7>
 ```
-### Create your project without local browser (headless server for instance)
+### Update your project without local browser (headless server for instance) to include the additional APIs that GAM7 uses
+This step may be omitted if you are updating from a recent version.
 ```
-C:\>gam config no_browser true save
-C:\>gam create project
-WARNING: Config File: C:\GAMConfig\gam.cfg, Item: client_secrets_json, Value: C:\GAMConfig\client_secrets.json, Not Found
-WARNING: Config File: C:\GAMConfig\gam.cfg, Item: oauth2service_json, Value: C:\GAMConfig\oauth2service.json, Not Found
+C:\GAM7>gam config no_browser true save
+C:\GAM7>gam update project
 
-Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) admin@domain.com
+Enter your Google Workspace admin or GCP project manager email address authorized to manage project(s) gam-project-abc-123-xyz? admin@domain.com
 
 Go to the following link in a browser on other computer:
 
@@ -657,65 +358,33 @@ Go to the following link in a browser on other computer:
 Enter verification code: abc...xyz
 
 Authentication successful.
-Creating project "GAM Project"...
-Checking project status...
-Project: gam-project-abc-def-ghi, Enable 23 APIs
-  API: admin.googleapis.com, Enabled (1/23)
-  API: alertcenter.googleapis.com, Enabled (2/23)
-  API: appsactivity.googleapis.com, Enabled (3/23)
-  API: audit.googleapis.com, Enabled (4/23)
-  API: calendar-json.googleapis.com, Enabled (5/23)
-  API: chat.googleapis.com, Enabled (6/23)
-  API: classroom.googleapis.com, Enabled (7/23)
-  API: contacts.googleapis.com, Enabled (8/23)
-  API: drive.googleapis.com, Enabled (9/23)
-  API: driveactivity.googleapis.com, Enabled (10/23)
-  API: gmail.googleapis.com, Enabled (11/23)
-  API: groupsmigration.googleapis.com, Enabled (12/23)
-  API: groupssettings.googleapis.com, Enabled (13/23)
-  API: iam.googleapis.com, Enabled (14/23)
-  API: iap.googleapis.com, Enabled (15/23)
-  API: licensing.googleapis.com, Enabled (16/23)
-  API: people.googleapis.com, Enabled (17/23)
-  API: pubsub.googleapis.com, Enabled (18/23)
-  API: reseller.googleapis.com, Enabled (19/23)
-  API: sheets.googleapis.com, Enabled (20/23)
-  API: siteverification.googleapis.com, Enabled (21/23)
-  API: storage-api.googleapis.com, Enabled (22/23)
-  API: vault.googleapis.com, Enabled (23/23)
-Setting GAM project consent screen...
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Enabled
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Generating new private key
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Extracting public certificate
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Done generating private key and public certificate
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Service Account Key: SVCACCTKEY, Uploaded
-Service Account OAuth2 File: C:\GAMConfig\oauth2service.json, Service Account Key: SVCACCTKEY, Updated
-Project: gam-project-abc-def-ghi, Service Account: gam-project-abc-def-ghi@gam-project-abc-def-ghi.iam.gserviceaccount.com, Has rights to rotate own private key
-Please go to:
+API: admin.googleapis.com, already enabled...
+API: appsactivity.googleapis.com, already enabled...
+API: calendar-json.googleapis.com, already enabled...
+API: classroom.googleapis.com, already enabled...
+API: contacts.googleapis.com, already enabled...
+API: drive.googleapis.com, already enabled...
+API: gmail.googleapis.com, already enabled...
+API: groupssettings.googleapis.com, already enabled...
+API: licensing.googleapis.com, already enabled...
+API: plus.googleapis.com, already enabled...
+API: reseller.googleapis.com, already enabled...
+API: siteverification.googleapis.com, already enabled...
+API: vault.googleapis.com, already enabled...
+Enable 3 APIs
+  API: audit.googleapis.com, Enabled (1/3)
+  API: groupsmigration.googleapis.com, Enabled (2/3)
+  API: sheets.googleapis.com, Enabled (3/3)
 
-https://console.cloud.google.com/apis/credentials/oauthclient?project=gam-project-abc-def-ghi
-
-1. Choose "Desktop App" or "Other" for "Application type".
-2. Enter "GAM" or another desired value for "Name".
-3. Click the blue "Create" button.
-4. Copy your "client ID" value that shows on the next page.
-
-Enter your Client ID: CLIENTID
-
-5. Go back to your browser and copy your "client secret" value.
-Enter your Client Secret: CLIENTSECRET
-6. Go back to your browser and click OK to close the "OAuth client" popup if it's still open.
-That's it! Your GAM Project is created and ready to use.
-
-C:\>
+C:\GAM7>
 ```
-### Enable GAMADV-XTD3 client access
+### Update GAM7 client access
 
 You select a list of scopes, GAM uses a browser to get final authorization from Google for these scopes and
 writes the credentials into the file oauth2.txt.
 
 ```
-C:\>gam oauth create
+C:\GAM7>gam oauth create
 
 [*]  0)  Calendar API (supports readonly)
 [*]  1)  Chrome Browser Cloud Management API (supports readonly)
@@ -796,11 +465,11 @@ Enter verification code or paste "Unable to connect" URL from other computer (on
 The authentication flow has completed.
 Client OAuth2 File: C:\GAMConfig\oauth2.txt, Created
 
-C:\>
+C:\GAM7>
 ```
-### Enable GAMADV-XTD3 service account access.
+### Update GAM7 service account access.
 ```
-C:\>gam user admin@domain.com check serviceaccount
+C:\GAM7>gam user admin@domain.com check serviceaccount
 System time status
   Your system time differs from www.googleapis.com by less than 1 second    PASS
 Service Account Private Key Authentication
@@ -845,7 +514,7 @@ Domain-wide Delegation authentication:, User: admin@domain.com, Scopes: 34
 Some scopes FAILED!
 To authorize them, please go to:
 
-    https://admin.google.com/ac/owl/domainwide...thuser=admin@domain.com
+    https://admin.google.com/ac/owl/domainwidedelegation?clientScopeToAdd=https://mail.google.com/,https://sites.google.com/feeds,https://www.googleapis.com/auth/apps.alerts,https://www.googleapis.com/auth/calendar,https://www.googleapis.com/auth/classroom.announcements,https://www.googleapis.com/auth/classroom.coursework.students,https://www.googleapis.com/auth/classroom.courseworkmaterials,https://www.googleapis.com/auth/classroom.profile.emails,https://www.googleapis.com/auth/classroom.rosters,https://www.googleapis.com/auth/classroom.topics,https://www.googleapis.com/auth/cloud-identity,https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/contacts,https://www.googleapis.com/auth/contacts.other.readonly,https://www.googleapis.com/auth/datastudio,https://www.googleapis.com/auth/directory.readonly,https://www.googleapis.com/auth/documents,https://www.googleapis.com/auth/drive,https://www.googleapis.com/auth/drive.activity,https://www.googleapis.com/auth/gmail.modify,https://www.googleapis.com/auth/gmail.settings.basic,https://www.googleapis.com/auth/gmail.settings.sharing,https://www.googleapis.com/auth/keep,https://www.googleapis.com/auth/spreadsheets,https://www.googleapis.com/auth/tasks,https://www.googleapis.com/auth/userinfo.profile,https://www.googleapis.com/auth/userinfo.email&clientIdToAdd=SVCACCTID&overwriteClientId=true&dn=domain.com&authuser=admin@domain.com
 
 You will be directed to the Google Workspace admin console Security/API Controls/Domain-wide Delegation page
 The "Add a new Client ID" box will open
@@ -854,17 +523,17 @@ Click AUTHORIZE
 When the box closes you're done
 After authorizing it may take some time for this test to pass so wait a few moments and then try this command again.
 
-C:\>
+C:\GAM7>
 ```
 The link shown in the error message should take you directly to the authorization screen.
 If not, make sure that you are logged in as a domain admin, then re-enter the link.
 
-### Verify GAMADV-XTD3 service account access.
+### Verify GAM7 service account access.
 
 Wait a moment and then perform the following command; it it still fails, wait a bit longer, it can sometimes take serveral minutes
 for the authorization to complete.
 ```
-C:\>gam user admin@domain.com check serviceaccount
+C:\GAM7>gam user admin@domain.com check serviceaccount
 System time status:
   Your system time differs from www.googleapis.com by less than 1 second    PASS
 Service Account Private Key Authentication:
@@ -908,31 +577,5 @@ All scopes PASSED!
 
 Service Account Client name: SVCACCTID is fully authorized.
 
-C:\>
-```
-### Update gam.cfg with some basic values
-* `customer_id` - Having this data keeps Gam from having to make extra API calls
-* `domain` - This allows you to omit the domain portion of email addresses
-* `timezone local` - Gam will convert all UTC times to your local timezone
-```
-C:\>gam info domain
-Customer ID: C01234567
-Primary Domain: domain.com
-Customer Creation Time: 2007-06-06T15:47:55.444Z
-Primary Domain Verified: True
-Default Language: en
-...
-
-C:\>gam config customer_id C01234567 domain domain.com timezone local save verify
-Config File: C:\GAMConfig\gam.cfg, Saved
-Section: DEFAULT
-  ...
-  customer_id = C01234567
-  ...
-  domain = domain.com
-  ...
-  timezone = local
-  ...
-
-C:\>
+C:\GAM7>
 ```

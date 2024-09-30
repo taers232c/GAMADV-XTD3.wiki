@@ -1,4 +1,4 @@
-# Uninstalling GAMADV-XTD3
+# Uninstalling GAM7
 
 - [Get Project Info](#get-project-info)
 - [Remove Client API access](#remove-client-api-access)
@@ -38,13 +38,13 @@ In the box that pops up, put the `project_id` value in ther `Project ID*` field 
 In these examples, the user home folder is shown as /Users/admin; adjust according to your
 specific situation; e.g., /home/administrator.
 
-This example assumes that GAMADV-XTD3 has been installed in /Users/admin/bin/gamadv-xtd3.
-If you've installed GAMADV-XTD3 in another directory, substitute that value in the directions.
+This example assumes that GAM7 has been installed in /Users/admin/bin/gam7.
+If you've installed GAM7 in another directory, substitute that value in the directions.
 
 ### Delete executable directory
 
 ```
-rm -fr /Users/admin/bin/gamadv-xtd3
+rm -fr /Users/admin/bin/gam7
 ```
 
 ### Delete configuration directory
@@ -69,7 +69,7 @@ rm -fr /Users/admin/GAMConfig
 
 Remove the following line:
 ```
-alias gam="/Users/admin/bin/gamadv-xtd3/gam"
+alias gam="/Users/admin/bin/gam7/gam"
 export GAMCFGDIR="/Users/admin/GAMConfig"
 ```
 from these files based on your shell:
@@ -82,12 +82,12 @@ from these files based on your shell:
 
 ## Windows
 
-This example assumes that GAMADV-XTD3 has been installed in C:\GAMADV-XTD3; if you've installed
-GAMADV-XTD3 in another directory, substitute that value in the directions.
+This example assumes that GAM7 has been installed in C:\GAM7; if you've installed
+GAM7 in another directory, substitute that value in the directions.
 
 ### Delete executable directory
 
-In File Explorer, delete the `C:\GAMADV-XTD3` folder.
+In File Explorer, delete the `C:\GAM7` folder.
 
 ### Delete configuration directory
 
@@ -113,8 +113,8 @@ Click Advanced system settings
 Click Environment Variables...
 Click Path under System variables
 Click Edit...
-If C:\GAMADV-XTD3 is not on the Path, click Cancel and skip the next three steps
-  Click C:\GAMADV-XTD3
+If C:\GAM7 is not on the Path, click Cancel and skip the next three steps
+  Click C:\GAM7
   Click Delete
   Click OK
 If GAMCFGDIR is not in System variables, skip the next two steps

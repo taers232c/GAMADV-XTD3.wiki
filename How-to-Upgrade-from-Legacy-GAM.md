@@ -15,8 +15,8 @@ actual email adddress.
 In these examples, the user home folder is shown as /Users/admin; adjust according to your
 specific situation; e.g., /home/administrator.
 
-This example assumes that GAMADV-XTD3 has been installed in /Users/admin/bin/gamadv-xtd3.
-If you've installed GAMADV-XTD3 in another directory, substitute that value in the directions.
+This example assumes that GAM7 has been installed in /Users/admin/bin/gam7.
+If you've installed GAM7 in another directory, substitute that value in the directions.
 
 ### Set a configuration directory
 
@@ -56,7 +56,7 @@ ls -l $GAMCFGDIR
 
 You should establish a GAM working directory; you will store your GAM related
 data in this folder and execute GAM commands from this folder. You should not use
-/Users/admin/bin/gamadv-xtd3 or /Users/admin/GAMConfig for this purpose.
+/Users/admin/bin/gam7 or /Users/admin/GAMConfig for this purpose.
 This example assumes that the GAM working directory will be /Users/admin/GAMWork; If you've chosen
 another directory, substitute that value in the directions.
 
@@ -66,12 +66,12 @@ mkdir -p /Users/admin/GAMWork
 ```
 
 ### Set an alias
-You should set an alias to point to /Users/admin/bin/gamadv-xtd3/gam so you can operate from the /Users/admin/GAMWork directory.
+You should set an alias to point to /Users/admin/bin/gam7/gam so you can operate from the /Users/admin/GAMWork directory.
 Aliases aren't available in scripts, so you may want to set a symlink instead, see below.
 
 Add the following line:
 ```
-alias gam="/Users/admin/bin/gamadv-xtd3/gam"
+alias gam="/Users/admin/bin/gam7/gam"
 ```
 to one of these files based on your shell:
 ```
@@ -88,7 +88,7 @@ function gam() { "/Users/admin/bin/gam/gam" "$@" ; }"
 alias gam="/Users/admin/bin/gam/gam"
 ```
 
-If you already have an alias for legacy GAM and want to run it and GAMADV-XTD3, give your old alias a different name:
+If you already have an alias for legacy GAM and want to run it and GAM7, give your old alias a different name:
 ```
 function gamstd() { "/Users/admin/bin/gam/gam" "$@" ; }"
 alias gamstd="/Users/admin/bin/gam/gam"
@@ -102,7 +102,7 @@ source <Filename>
 ### Set a symlink
 Set a symlink in `/usr/local/bin` (or some other location on $PATH) to point to GAM. 
 ```
-ln -s "/Users/admin/bin/gamadv-xtd3/gam" /usr/local/bin/gam
+ln -s "/Users/admin/bin/gam7/gam" /usr/local/bin/gam
 ```
 
 Set environment variable OLDGAMPATH to point to the existing Gam directory; /Users/admin/bin/gam will be used in this example.
@@ -117,7 +117,7 @@ admin@server:/Users/admin$ ls -l $OLDGAMPATH/*.json
 -rw-r-----@ 1 admin  staff  2377 Feb 26 10:39 /Users/admin/bin/gam/oauth2service.json
 admin@server:/Users/admin$ 
 ```
-### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
+### Initialize GAM7; this should be the first GAM7 command executed.
 ```
 admin@server:/Users/admin$ gam config drive_dir /Users/admin/GAMWork verify
 Created: /Users/admin/GAMConfig
@@ -172,7 +172,7 @@ drwxr-x---+ 2 admin  staff    68 Mar  3 09:23 gamcache
 -rw-rw-rw-+ 1 admin  staff     0 Mar  3 09:23 oauth2.txt.lock
 -rw-r-----+ 1 admin  staff  2377 Mar  3 09:23 oauth2service.json
 ```
-### Update your project with local browser to include the additional APIs that GAMADV-XTD3 uses.
+### Update your project with local browser to include the additional APIs that GAM7 uses.
 ```
 admin@server:/Users/admin$ gam update project
 
@@ -206,7 +206,7 @@ Enable 3 APIs
 
 admin@server:/Users/admin$
 ```
-### Update your project without local browser (Google Cloud Shell for instance) to include the additional APIs that GAMADV-XTD3 uses
+### Update your project without local browser (Google Cloud Shell for instance) to include the additional APIs that GAM7 uses
 ```
 admin@server:/Users/admin$ gam config no_browser true save
 admin@server:/Users/admin$ gam update project
@@ -240,7 +240,7 @@ Enable 3 APIs
 
 admin@server:/Users/admin$
 ```
-### Enable GAMADV-XTD3 client access
+### Enable GAM7 client access
 
 Create oauth2.txt; it must be deleted and recreated because it is in a different format than in basic Gam.
 
@@ -251,11 +251,11 @@ writes the credentials into the file oauth2.txt.
 admin@server:/Users/admin$ rm -f /Users/admin/GAMConfig/oauth2.txt
 admin@server:/Users/admin$ gam version
 WARNING: Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: /Users/admin/GAMConfig/oauth2.txt, Not Found
-GAMADV-XTD3 7.00.09 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAM7 7.00.09 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.12.6 64-bit final
 MacOS Sonoma 14.5 x86_64
-Path: /Users/admin/bin/gamadv-xtd3
+Path: /Users/admin/bin/gam7
 Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, customer_id: my_customer, domain: domain.com
 
 admin@server:/Users/admin$ gam oauth create
@@ -341,7 +341,7 @@ Client OAuth2 File: /Users/admin/GAMConfig/oauth2.txt, Created
 
 admin@server:/Users/admin$
 ```
-### Enable GAMADV-XTD3 service account access.
+### Enable GAM7 service account access.
 ```
 admin@server:/Users/admin$ gam user admin@domain.com check serviceaccount
 $ gam user admin@domain.com check serviceaccount
@@ -403,7 +403,7 @@ admin@server:/Users/admin$
 The link shown in the error message should take you directly to the authorization screen.
 If not, make sure that you are logged in as a domain admin, then re-enter the link.
 
-### Verify GAMADV-XTD3 service account access.
+### Verify GAM7 service account access.
 
 Wait a moment and then perform the following command; it it still fails, wait a bit longer, it can sometimes take serveral minutes
 for the authorization to complete.
@@ -592,8 +592,8 @@ admin@server:/Users/admin$
 In these examples, your Google Super admin is shown as admin@domain.com; replace with the
 actual email adddress.
 
-This example assumes that GAMADV-XTD3 has been installed in C:\GAMADV-XTD3; if you've installed
-GAMADV-XTD3 in another directory, substitute that value in the directions.
+This example assumes that GAM7 has been installed in C:\GAM7; if you've installed
+GAM7 in another directory, substitute that value in the directions.
 
 These steps assume Command Prompt, adjust if you're using PowerShell.
 
@@ -609,13 +609,13 @@ substitute that value in the directions.
 
 You should extablish a GAM working directory; you will store your GAM related
 data in this folder and execute GAM commands from this folder. You should not use
-C:\GAMADV-XTD3 or C:\GAMConfig for this purpose.
+C:\GAM7 or C:\GAMConfig for this purpose.
 This example assumes that the GAM working directory will be C:\GAMWork; If you've chosen
 another directory, substitute that value in the directions.
 * Make the C:\GAMWork directory before proceeding.
 
 ### Set system path and GAM configuration directory
-You should set the system path to point to C:\GAMADV-XTD3 so you can operate from the C:\GAMWork directory.
+You should set the system path to point to C:\GAM7 so you can operate from the C:\GAMWork directory.
 ```
 Start Control Panel
 Click System
@@ -626,9 +626,9 @@ Click Edit...
 If you have an existing entry referencing legacy GAM:
   Click that entry
   Click Delete
-If C:\GAMADV-XTD3 is already on the Path, skip the next three steps
+If C:\GAM7 is already on the Path, skip the next three steps
   Click New
-  Enter C:\GAMADV-XTD3
+  Enter C:\GAM7
   Click OK
 Click New
 Set Variable name: GAMCFGDIR
@@ -661,7 +661,7 @@ C:\>dir %OLDGAMPATH%\*.json
                4 File(s)         16,511 bytes
                0 Dir(s)  434,214,162,432 bytes free
 ```
-### Initialize GAMADV-XTD3; this should be the first GAMADV-XTD3 command executed.
+### Initialize GAM7; this should be the first GAM7 command executed.
 ```
 C:\>gam config drive_dir C:\GAMWork verify
 Created: C:\GAMConfig
@@ -848,7 +848,7 @@ C:\>dir %GAMCFGDIR%
                5 File(s)          4,065 bytes
                3 Dir(s)  110,532,538,368 bytes free
 ```
-### Update your project with local browser to include the additional APIs that GAMADV-XTD3 uses.
+### Update your project with local browser to include the additional APIs that GAM7 uses.
 ```
 C:\>gam update project
 
@@ -879,7 +879,7 @@ Enable 3 APIs
 
 C:\>
 ```
-### Update your project without local browser (headless server for instance) to include the additional APIs that GAMADV-XTD3 uses
+### Update your project without local browser (headless server for instance) to include the additional APIs that GAM7 uses
 ```
 C:\>gam config no_browser true save
 C:\>gam update project
@@ -913,7 +913,7 @@ Enable 3 APIs
 
 C:\>
 ```
-### Enable GAMADV-XTD3 client access
+### Enable GAM7 client access
 
 Create oauth2.txt; it must be deleted and recreated because it is in a different format than in basic Gam.
 
@@ -923,11 +923,11 @@ writes the credentials into the file oauth2.txt.
 C:\>del C:\GAMConfig\oauth2.txt
 C:\>gam version
 WARNING: Config File: C:\GAMConfig\gam.cfg, Section: DEFAULT, Item: oauth2_txt, Value: C:\GAMConfig\oauth2.txt, Not Found
-GAMADV-XTD3 7.00.09 - https://github.com/taers232c/GAMADV-XTD3 - pythonsource
+GAM7 7.00.09 - https://github.com/taers232c/GAM7 - pythonsource
 Ross Scroggs <ross.scroggs@gmail.com>
 Python 3.12.6 64-bit final
 Windows-10-10.0.17134 AMD64
-Path: C:\GAMADV-XTD3
+Path: C:\GAM7
 Config File: C:\GAMConfig\gam.cfg, Section: DEFAULT, customer_id: my_customer, domain: domain.com
 
 C:\>gam oauth create
@@ -1014,7 +1014,7 @@ Client OAuth2 File: C:\GAMConfig\oauth2.txt, Created
 C:\>
 ```
 
-### Enable GAMADV-XTD3 service account access.
+### Enable GAM7 service account access.
 ```
 C:\>gam user admin@domain.com check serviceaccount
 System time status
@@ -1075,7 +1075,7 @@ C:\>
 The link shown in the error message should take you directly to the authorization screen.
 If not, make sure that you are logged in as a domain admin, then re-enter the link.
 
-### Verify GAMADV-XTD3 service account access.
+### Verify GAM7 service account access.
 
 Wait a moment and then perform the following command; it it still fails, wait a bit longer, it can sometimes take serveral minutes
 for the authorization to complete.
