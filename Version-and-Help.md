@@ -3,11 +3,11 @@
 Print the current version of Gam with details
 ```
 gam version
-GAM 7.00.12 - https://github.com/GAM-team/GAM - pyinstaller
+GAM 7.00.13 - https://github.com/GAM-team/GAM - pyinstaller
 GAM Team <google-apps-manager@googlegroups.com>
 Python 3.12.7 64-bit final
 MacOS Sonoma 14.5 x86_64
-Path: /Users/Admin/bin/gamadv-xtd3
+Path: /Users/Admin/bin/gam7
 Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, customer_id: my_customer, domain: domain.com
 Time: 2023-06-02T21:10:00-07:00
 ```
@@ -15,11 +15,11 @@ Time: 2023-06-02T21:10:00-07:00
 Print the current version of Gam with details and time offset information
 ```
 gam version timeoffset
-GAM 7.00.12 - https://github.com/GAM-team/GAM - pyinstaller
+GAM 7.00.13 - https://github.com/GAM-team/GAM - pyinstaller
 GAM Team <google-apps-manager@googlegroups.com>
 Python 3.12.7 64-bit final
 MacOS Sonoma 14.5 x86_64
-Path: /Users/Admin/bin/gamadv-xtd3
+Path: /Users/Admin/bin/gam7
 Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, customer_id: my_customer, domain: domain.com
 Your system time differs from www.googleapis.com by less than 1 second
 ```
@@ -27,11 +27,11 @@ Your system time differs from www.googleapis.com by less than 1 second
 Print the current version of Gam with extended details and SSL information
 ```
 gam version extended
-GAM 7.00.12 - https://github.com/GAM-team/GAM - pyinstaller
+GAM 7.00.13 - https://github.com/GAM-team/GAM - pyinstaller
 GAM Team <google-apps-manager@googlegroups.com>
 Python 3.12.7 64-bit final
 MacOS Sonoma 14.5 x86_64
-Path: /Users/Admin/bin/gamadv-xtd3
+Path: /Users/Admin/bin/gam7
 Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, customer_id: my_customer, domain: domain.com
 Time: 2023-06-02T21:10:00-07:00
 Your system time differs from admin.googleapis.com by less than 1 second
@@ -54,17 +54,17 @@ Print the current and latest versions of Gam and:
 * set the return code to 1 if the current version is not the latest
 ```
 gam version checkrc
-GAM 5.35.08 - https://github.com/taers232c/GAMADV-XTD3
+GAM 5.35.08 - https://github.com/taers232cGAM7
 GAM Team <google-apps-manager@googlegroups.com>
 Python 3.8.1 64-bit final
 google-api-python-client 2.77.0
 httplib2 0.16.0
 oauth2client 4.1.3
 MacOS High Sierra 10.13.6 x86_64
-Path: /Users/Admin/bin/gamadv-xtd3
+Path: /Users/Admin/bin/gam7
 Version Check:
   Current: 5.35.08
-   Latest: 7.00.12
+   Latest: 7.00.13
 echo $?
 1
 ```
@@ -72,7 +72,7 @@ echo $?
 Print the current version number without details
 ```
 gam version simple
-7.00.12
+7.00.13
 ```
 In Linux/MacOS you can do:
 ```
@@ -82,11 +82,11 @@ echo $VER
 Print the current version of Gam and address of this Wiki
 ```
 gam help
-GAM 7.00.12 - https://github.com/taers232c/GAMADV-XTD3
+GAM 7.00.13 - https://github.com/GAM-team/GAM
 GAM Team <google-apps-manager@googlegroups.com>
 Python 3.12.7 64-bit final
 MacOS Sonoma 14.5 x86_64
-Path: /Users/Admin/bin/gamadv-xtd3
+Path: /Users/Admin/bin/gam7
 Config File: /Users/admin/GAMConfig/gam.cfg, Section: DEFAULT, customer_id: my_customer, domain: domain.com
 Time: 2023-06-02T21:10:00-07:00
 Help: Syntax in file /Users/Admin/bin/gamadv-xtd3/GamCommands.txt
