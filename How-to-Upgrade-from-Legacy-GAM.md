@@ -242,7 +242,7 @@ admin@server:/Users/admin$
 ```
 ### Enable GAM7 client access
 
-Create oauth2.txt; it must be deleted and recreated because it is in a different format than in basic Gam.
+Create oauth2.txt; it must be deleted and recreated because it is in a different format than in Legacy GAM.
 
 You select a list of scopes, GAM uses a browser to get final authorization from Google for these scopes and
 writes the credentials into the file oauth2.txt.
@@ -915,7 +915,7 @@ C:\>
 ```
 ### Enable GAM7 client access
 
-Create oauth2.txt; it must be deleted and recreated because it is in a different format than in basic Gam.
+Create oauth2.txt; it must be deleted and recreated because it is in a different format than in Legacy GAM.
 
 You select a list of scopes, GAM uses a browser to get final authorization from Google for these scopes and
 writes the credentials into the file oauth2.txt.
