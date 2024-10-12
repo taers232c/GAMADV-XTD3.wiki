@@ -179,13 +179,12 @@ gam update caalevel CORP_COUNTRIES basic condition regions US,CA,UK endcondition
 ```
 
 ## Update Access Levels with JSON
-Updates existing access levels via their JSON data.
-Create CSV file of CAA levels.
+Update existing CAA levels via their JSON data; create a CSV file of CAA levels.
 ```
 gam redirect csv ./CAAlevels.csv print caalevels formatjson quotechar "'"
 ```
 Edit the JSON column for the desired CAA level(s) in CAAlevels.csv.
-Update the desired CAA level by selecting the row by it's title; repeat for each title to update
+Update the desired CAA level by selecting the row by it's title; repeat for each title to update.
 ```
 gam config csv_input_row_filter "title:text='Example Title'" csv CAAlevels.csv quotechar "'" gam update caalevel "~name" json "~JSON"
 ```
