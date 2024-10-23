@@ -17,7 +17,7 @@ gam oauth create
 ```
 
 ## Policies
-
+These are the supported policies GAM can show today.
 ```
 user_takeout_status (is takeout enabled for service)
   blogger
@@ -303,13 +303,9 @@ workspace_marketplace.apps_allowlist
 gam show policies (query <String>) [nowarnings]
         [formatjson]
 ```
-If `resellerId <ResellerID>` is omitted, the `reseller_id` value from `gam.cfg` is used.
-
-Cloud Channel API documentation for `filter <String>`:
-* https://cloud.google.com/channel/docs/concepts/google-cloud/filter-customers
-
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
+
 ```
 gam print policies [todrive <ToDriveAttribute>*]
         (query <String>) [nowarnings]
