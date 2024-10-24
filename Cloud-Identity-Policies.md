@@ -1,6 +1,7 @@
 # Cloud Identity Policies
 - [API documentation](#api-documentation)
 - [Notes](#notes)
+- [Definitions](#definitions)
 - [Policies](#policies)
 - [Display Cloud Identity Policies](#display-cloud-identity-policies)
 
@@ -14,6 +15,11 @@ To use these commands you must update your client access authentication.
 gam oauth create
 ...
 [*] 19)  Cloud Identity - Policy
+```
+
+## Definitions
+```
+<CIPolicyName> ::= policies/<String>
 ```
 
 ## Policies
@@ -300,20 +306,25 @@ workspace_marketplace.apps_allowlist
 ```
 ## Display Cloud Identity Policies
 ```
-gam show policies (filter <String>) [nowarnings]
+gam show policies
+        [(filter <String>)|(name <CIPolicyName>)] [nowarnings]
         [formatjson]
 ```
-For `filter <String>`, see https://github.com/taers232c/GAMADV-XTD3/wiki/Cloud-Identity-Policies
+By default, all policies are displayed.
+* `filter <String>` - Display filtered policies, See https://github.com/taers232c/GAMADV-XTD3/wiki/Cloud-Identity-Policies
+* `name <CIPolicyName>` - Display a specfic policy
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 
 ```
 gam print policies [todrive <ToDriveAttribute>*]
-        (filter <String>) [nowarnings]
+        [(filter <String>)|(name <CIPolicyName>)] [nowarnings]
         [formatjson [quotechar <Character>]]
 ```
-For `filter <String>`, see https://github.com/taers232c/GAMADV-XTD3/wiki/Cloud-Identity-Policies
+By default, all policies are displayed:
+* `filter <String>` - Display filtered policies, See https://github.com/taers232c/GAMADV-XTD3/wiki/Cloud-Identity-Policies
+* `name <CIPolicyName>` - Display a specfic policy
 
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
