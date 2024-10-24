@@ -303,6 +303,8 @@ workspace_marketplace.apps_allowlist
 gam show policies (filter <String>) [nowarnings]
         [formatjson]
 ```
+For `filter <String>`, see https://github.com/taers232c/GAMADV-XTD3/wiki/Cloud-Identity-Policies
+
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
 
@@ -311,6 +313,8 @@ gam print policies [todrive <ToDriveAttribute>*]
         (filter <String>) [nowarnings]
         [formatjson [quotechar <Character>]]
 ```
+For `filter <String>`, see https://github.com/taers232c/GAMADV-XTD3/wiki/Cloud-Identity-Policies
+
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
 * `formatjson` - Display the fields in JSON format.
 
