@@ -6,7 +6,7 @@
 
 ## API documentation
 * https://cloud.google.com/identity/docs/concepts/overview-policies
-* https://cloud.google.com/identity/docs/reference/rest/v1beta1/policies
+* https://cloud.google.com/identity/docs/reference/rest/v1beta1/policies/list
 
 ## Notes
 To use these commands you must update your client access authentication.
@@ -300,7 +300,7 @@ workspace_marketplace.apps_allowlist
 ```
 ## Display Cloud Identity Policies
 ```
-gam show policies (query <String>) [nowarnings]
+gam show policies (filter <String>) [nowarnings]
         [formatjson]
 ```
 By default, Gam displays the information as an indented list of keys and values.
@@ -308,7 +308,7 @@ By default, Gam displays the information as an indented list of keys and values.
 
 ```
 gam print policies [todrive <ToDriveAttribute>*]
-        (query <String>) [nowarnings]
+        (filter <String>) [nowarnings]
         [formatjson [quotechar <Character>]]
 ```
 By default, Gam displays the information as columns of fields; the following option causes the output to be in JSON format,
