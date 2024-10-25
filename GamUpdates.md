@@ -14,7 +14,7 @@ See [Downloads-Installs-GAM7](https://github.com/taers232c/GAMADV-XTD3/wiki/Down
 
 Added command to display selected Cloud Identity policies.
 ```
-gam info policies <CIPolicyEntity>
+gam info policies <CIPolicyNameEntity>
         [nowarnings]
         [formatjson]
 ```
