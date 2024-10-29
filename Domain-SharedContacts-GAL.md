@@ -311,5 +311,5 @@ As of mid-October 2024, Google deprecated the API that retrieved the Global Addr
 These commands are a work-around.
 ```
 gam config csv_output_row_filter "includeInGlobalAddressList:boolean:true" redirect csv ./UserGAL.csv print users fields name,gal
-gam config csv_output_row_filter "includeInGlobalAddressList:boolean:true" redirect csv ./GroupGAL.csv print groups fields name,gal
+gam config csv_output_row_filter "includeInGlobalAddressList:boolean:true" batch_size 25 redirect csv ./GroupGAL.csv print groups fields name,gal
 ```
