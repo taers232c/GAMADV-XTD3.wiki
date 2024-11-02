@@ -1,4 +1,4 @@
-# Users - Classificatioh Labels
+# Users - Classification Labels
 - [API documentation](#api-documentation)
 - [Query documentation](Users-Drive-Query)
 - [Notes](#notes)
