@@ -4,10 +4,10 @@
 - [Notes](#notes)
 - [Definitions](#definitions)
 - [Introduction](#introduction)
-- [Display Classification Labels](#display-drive-labels)
-- [Process File Classification Labels](#process-file-drive-labels)
-- [Manage Classification Label Permissions](#manage-drive-label-permissions)
-- [Display Classification Label Permissions](#display-drive-label-permissions)
+- [Display Classification Labels](#display-classification-labels)
+- [Process File Classification Labels](#process-file-classification-labels)
+- [Manage Classification Label Permissions](#manage-classification-label-permissions)
+- [Display Classification Label Permissions](#display-classification-label-permissions)
 
 ## API documentation
 * https://support.google.com/a/answer/9292382
