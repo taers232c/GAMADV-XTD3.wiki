@@ -37,7 +37,7 @@ G Suite Business
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)
 * [`<UserTypeEntity>`](Collections-of-Users)
-* [`<ClassificationLabelNameEntity>`, `<ClassificationLabelPermissionNameEntity'](Collections-of-Items)
+* [`<ClassificationLabelNameEntity>`, `<ClassificationLabelPermissionNameEntity`](Collections-of-Items)
 * [`<UserTypeEntity>`](Collections-of-Items)
 
 ```
