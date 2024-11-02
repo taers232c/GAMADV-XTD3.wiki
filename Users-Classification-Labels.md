@@ -5,9 +5,9 @@
 - [Definitions](#definitions)
 - [Introduction](#introduction)
 - [Display Classification Labels](#display-classification-labels)
-- [Process File Classification Labels](#process-file-classification-labels)
 - [Manage Classification Label Permissions](#manage-classification-label-permissions)
 - [Display Classification Label Permissions](#display-classification-label-permissions)
+- [Process Drive File Classification Labels](#process-drive-file-classification-labels)
 
 ## API documentation
 * https://support.google.com/a/answer/9292382
@@ -158,21 +158,6 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
 
-## Process File Classification Labels
-`<ClassificationLabelID>`, `<ClassificationLabelFieldID>` and `<ClassificationLabelSelectionID>` values are obtained from the commands above.
-```
-gam <UserTypeEntity> process filedrivelabels <DriveFileEntity>
-        (addlabel <ClassificationLabelIDList>)*
-        (deletelabel <ClassificationLabelIDList>)*
-        (addlabelfield <ClassificationLabelID> <ClassificationLabelFieldID>
-            (text <String>)|selection <ClassificationLabelSelectionIDList>)|
-            (integer <Number>)|(date <Date>)|(user <EmailAddressList>))*
-        (deletelabelfield <ClassificationLabelID> <ClassificationLabelFieldID>)*
-        [nodetails]
-```
-
-By default, details of the process labels are displayed, use `nodetails` to suppress this display.
-
 ## Manage Classification Label Permissions
 Create a permission for a Classification Label by specifying the label name and the principal.
 ```
@@ -221,3 +206,17 @@ When using the `formatjson` option, double quotes are used extensively in the da
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
 
+## Process Drive File Classification Labels
+`<ClassificationLabelID>`, `<ClassificationLabelFieldID>` and `<ClassificationLabelSelectionID>` values are obtained from the commands above.
+```
+gam <UserTypeEntity> process filedrivelabels <DriveFileEntity>
+        (addlabel <ClassificationLabelIDList>)*
+        (deletelabel <ClassificationLabelIDList>)*
+        (addlabelfield <ClassificationLabelID> <ClassificationLabelFieldID>
+            (text <String>)|selection <ClassificationLabelSelectionIDList>)|
+            (integer <Number>)|(date <Date>)|(user <EmailAddressList>))*
+        (deletelabelfield <ClassificationLabelID> <ClassificationLabelFieldID>)*
+        [nodetails]
+```
+
+By default, details of the process labels are displayed, use `nodetails` to suppress this display.
