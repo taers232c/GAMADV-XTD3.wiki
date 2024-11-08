@@ -6,8 +6,8 @@
 - [Display calendar UI settings](#display-calendar-ui-settings)
 - [Manage calendars](#manage-calendars)
   - [Create and remove calendars](#create-and-remove-calendars)
-  - [Display calendar settings](#display-calendar-settings)
   - [Modify calendar settings](#modify-calendar-settings)
+  - [Display calendar settings](#display-calendar-settings)
 - [Manage calendar lists](#manage-calendar-lists)
 - [Display specific calendars from list](#display-specific-calendars-from-list)
 - [Display calendar lists](#display-calendar-lists)
@@ -198,6 +198,11 @@ gam <UserTypeEntity> create calendar <CalendarSettings>
 gam <UserTypeEntity> remove calendars <UserCalendarEntity>
 ```
 
+### Modify calendar settings
+```
+gam <UserTypeEntity> modify calendars <UserCalendarEntity> <CalendarSettings>
+```
+
 ### Display calendar settings
 ```
 gam calendar <CalendarEntity> show settings
@@ -216,11 +221,6 @@ the quote character itself, the column delimiter (comma by default) and new-line
 When using the `formatjson` option, double quotes are used extensively in the data resulting in hard to read/process output.
 The `quotechar <Character>` option allows you to choose an alternate quote character, single quote for instance, that makes for readable/processable output.
 `quotechar` defaults to `gam.cfg/csv_output_quote_char`. When uploading CSV files to Google, double quote `"` should be used.
-
-### Modify calendar settings
-```
-gam <UserTypeEntity> modify calendars <UserCalendarEntity> <CalendarSettings>
-```
 
 ## Manage calendar lists
 These commands manage a user's list of calendars.
