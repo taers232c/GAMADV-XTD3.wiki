@@ -1,6 +1,7 @@
 # Cloud Identity Policies
 - [API documentation](#api-documentation)
 - [Notes](#notes)
+- [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Definitions](#definitions)
 - [Policies](#policies)
 - [Display Cloud Identity Policies](#display-cloud-identity-policies)
@@ -337,10 +338,13 @@ Display all or filtered policies.
 ```
 gam show policies
         [filter <String>] [nowarnings] [noappnames]
+        [group <RegularExpression>] [ou|org|orgunit <RegularExpression>]
         [formatjson]
 ```
 By default, all policies are displayed.
 * `filter <String>` - Display filtered policies, See https://cloud.google.com/identity/docs/reference/rest/v1beta1/policies/list
+* `group <RegularExpression>` - Only display policies whose group email address matches the `<RegularExpression>`
+* `ou|org|orgunit <RegularExpression> - Only display policies whose OU path matches the `<RegularExpression>`
 
 By default, policy warnings are displayed, use the 'nowarnings` option to suppress their display.
 
@@ -353,10 +357,13 @@ By default, Gam displays the information as an indented list of keys and values.
 ```
 gam print policies [todrive <ToDriveAttribute>*]
         [filter <String>] [nowarnings] [noappnames]
+        [group <RegularExpression>] [ou|org|orgunit <RegularExpression>]
         [formatjson [quotechar <Character>]]
 ```
 By default, all policies are displayed:
 * `filter <String>` - Display filtered policies, See https://cloud.google.com/identity/docs/reference/rest/v1beta1/policies/list
+* `group <RegularExpression>` - Only display policies whose group email address matches the `<RegularExpression>`
+* `ou|org|orgunit <RegularExpression> - Only display policies whose OU path matches the `<RegularExpression>`
 
 By default, policy warnings are displayed, use the 'nowarnings` option to suppress their display.
 
@@ -376,4 +383,14 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 Print all service status policies.
 ```
 gam redirect csv ./ServiceStatusPolicies.csv print policies filter "setting.type.matches('.*service_status')"
+```
+
+Print all polices that apply directly to the OU "/Staff".
+```
+gam redirect csv ./StaffPolicies.csv print policies ou "^/Staff$"
+```
+
+Print all polices that apply to the OU "/Staff" and its sub-OUs.
+```
+gam redirect csv ./StaffPolicies.csv print policies ou "^/Staff"
 ```
