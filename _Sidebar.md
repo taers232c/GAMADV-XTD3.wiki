@@ -3,9 +3,9 @@ Update History
 
 Installation
 * [How to Install GAM7](How-to-Install-GAM7)
-* [How to Update Advanced GAM to GAM7](How-to-Update-Advanced-GAM-to-GAM7)
+* [How to Uograde GAMADV-XTD3 to GAM7](How-to-Upgrade-GAMADV-XTD3-to-GAM7)
+* [How to Upgrade Legacy GAM to GAM7](How-to-Upgrade-Legacy-GAM-to-GAM7)
 * [How to Update GAM7](How-to-Update-GAM7)
-* [How to Upgrade from Legacy GAM](How-to-Upgrade-from-Legacy-GAM)
 * [Install GAM as Python Library](Install-GAM-as-Python-Library)
 * [GAM7 on Chrome OS Devices](GAM7-on-Chrome-OS-Devices)
 * [GAM7 on Android Devices](GAM7-on-Android-Devices)
