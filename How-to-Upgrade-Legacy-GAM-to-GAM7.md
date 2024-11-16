@@ -1,4 +1,4 @@
-# Installation - Upgrading from Legacy GAM
+# Installation - Upgrade Legacy GAM to GAM7
 Use these steps if you have used any version of GAM in your domain. They will update your GAM project
 and all necessary authentications.
 
