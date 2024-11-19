@@ -12,6 +12,8 @@ See [Downloads-Installs-GAM7](https://github.com/taers232c/GAMADV-XTD3/wiki/Down
 
 ### 7.00.39
 
+Due to build site changes, GAM will no longer run on MacOS 12 Monterey.
+
 Minor code fixes.
 
 ### 7.00.38
