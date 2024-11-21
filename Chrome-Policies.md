@@ -339,23 +339,23 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 Display direct policies, update all
 ```
 gam redirect csv ./ChromePolicies.csv print chromepolicies ou "/Path/To/OU1" show direct
-gam csv ChromePolicies.csv gam update chromepolicy "~name" "~fields.0.name" "~fields.0.value" "~fields.1.name" "~fields.1.value" ou "/Path/To/OU2"
+gam config num_threads 1 csv ChromePolicies.csv gam update chromepolicy "~name" "~fields.0.name" "~fields.0.value" "~fields.1.name" "~fields.1.value" ou "/Path/To/OU2"
 ```
 Display all policies, select direct on update
 ```
 gam redirect csv ./ChromePolicies.csv print chromepolicies ou "/Path/To/OU1"
-gam config csv_input_row_filter "direct:boolean:true" csv ChromePolicies.csv gam update chromepolicy "~name" "~fields.0.name" "~fields.0.value" "~fields.1.name" "~fields.1.value" ou "/Path/To/OU2"
+gam config num_threads 1 csv_input_row_filter "direct:boolean:true" csv ChromePolicies.csv gam update chromepolicy "~name" "~fields.0.name" "~fields.0.value" "~fields.1.name" "~fields.1.value" ou "/Path/To/OU2"
 ```
 ## Copy simple and complex policies set directly in one OU to another OU
 Display direct policies, update all
 ```
 gam redirect csv ./ChromePolicies.csv print chromepolicies ou "/Path/To/OU1" show direct formatjson quotechar "'"
-gam csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" ou "/Path/To/OU2"
+gam config num_threads 1 csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" ou "/Path/To/OU2"
 ```
 Display all policies, select direct on update
 ```
 gam redirect csv ./ChromePolicies.csv print chromepolicies ou "/Path/To/OU1" formatjson quotechar "'"
-gam config csv_input_row_filter "direct:boolean:true" csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" ou "/Path/To/OU2"
+gam config num_threads 1 csv_input_row_filter "direct:boolean:true" csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" ou "/Path/To/OU2"
 ```
 
 ## Copy simple and complex policies set directly in one OU to multiple other OUs
@@ -365,8 +365,8 @@ gam redirect csv ./ChromePolicies.csv print chromepolicies ou "/Path/To/OU1" sho
 ```
 Make a batch file (SetPolicies.bat) with a line for each target OU
 ```
-gam csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" ou "/Path/To/OU2"
-gam csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" ou "/Path/To/OU3"
+gam config num_threads 1 csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" ou "/Path/To/OU2"
+gam config num_threads 1 csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" ou "/Path/To/OU3"
 ...
 ```
 Execute batch
@@ -378,13 +378,13 @@ gam redirect stdout ./SetPolicies.log multiprocess redirect stderr stdout tbatch
 Display all policies, update all
 ```
 gam redirect csv ./ChromePolicies.csv print chromepolicies group group1@domain.com
-gam csv ChromePolicies.csv gam update chromepolicy "~name" "~fields.0.name" "~fields.0.value" "~fields.1.name" "~fields.1.value" group group2@domain.com
+gam config num_threads 1 csv ChromePolicies.csv gam update chromepolicy "~name" "~fields.0.name" "~fields.0.value" "~fields.1.name" "~fields.1.value" group group2@domain.com
 ```
 ## Copy simple and complex policies in one Group to another Group
 Display all policies, update all
 ```
 gam redirect csv ./ChromePolicies.csv print chromepolicies group group1@domain.com formatjson quotechar "'"
-gam csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" group group2@domain.com
+gam config num_threads 1 csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" group group2@domain.com
 ```
 
 ## Copy simple and complex policies in one Group to multiple other Groups
@@ -394,8 +394,8 @@ gam redirect csv ./ChromePolicies.csv print chromepolicies group group1@domain.c
 ```
 Make a batch file (SetPolicies.bat) with a line for each target group
 ```
-gam csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" group group2@domain.com
-gam csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" group group3@domain.com
+gam config num_threads 1 csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" group group2@domain.com
+gam config num_threads 1 csv ChromePolicies.csv quotechar "'" gam update chromepolicy "~name" json "~JSON" group group3@domain.com
 ...
 ```
 Execute batch
