@@ -72,6 +72,7 @@ Client Access
 * [Chrome Installed Apps](Chrome-Installed-Apps)
 * [Chrome Policies](Chrome-Policies)
 * [Chrome Printers](Chrome-Printers)
+* [Chrome Profile Management](Chrome-Profile-Management)
 * [Chrome Version Counts](Chrome-Version-Counts)
 * [Chrome Version History](Chrome-Version-History)
 * [ChromeOS Devices](ChromeOS-Devices)
