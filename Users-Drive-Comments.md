@@ -58,9 +58,11 @@
 gam <UserTypeEntity> show filecomments <DriveFileEntity>
         [showdeleted] [start <Date>|<Time>]
         [fields <CommentsFieldNameList>] [showphotolinks]
-	[countsonly]
+	[countsonly|positivecountsonly]
         [formatjson]
 ```
+Use `my_commentable_items` for `<DriveFileEntity>` to query only for files that can have comments.
+
 By default, all non-deleted comments for a file are displayed; use these options to modify that behavior.
 * `showdeleted` - Display deleted comments
 * `start <Date>|<Time>` - Display comments modified on or after `<Date>|<Time>`
@@ -69,6 +71,7 @@ By default, all comment and reply fields except author photolinks are displayed;
 * `fields <CommentsFieldNameList>` - Select fields to display
 * `showphotolinks` - Display author photolinks
 * `countsonly` - Display just the number of comments and replies; no fields
+* `positivecountsonly` - Display just the number of comments and replies only for files that have comments; no fields
 
 By default, Gam displays the information as an indented list of keys and values.
 * `formatjson` - Display the fields in JSON format.
@@ -77,11 +80,13 @@ By default, Gam displays the information as an indented list of keys and values.
 Each comment/reply pair is output on a separate CSV file row.
 ```
 gam <UserTypeEntity> print filecomments <DriveFileEntity> [todrive <ToDriveAttribute>*]
-        [showdeleted] [start <Date>|<Time>] [countsonly]
+        [showdeleted] [start <Date>|<Time>] [countsonly|positivecountsonly]
         [fields <CommentsFieldNameList>] [showphotolinks]
         (addcsvdata <FieldName> <String>)*
         [formatjson [quotechar <Character>]]
 ```
+Use `my_commentable_items` for `<DriveFileEntity>` to query only for files that can have comments.
+
 By default, all non-deleted comments for a file are displayed; use these options to modify that behavior.
 Files with no comments will not be displayed.
 * `showdeleted` - Display deleted comments
@@ -91,6 +96,7 @@ By default, all comment and reply fields except author photolinks are displayed;
 * `fields <CommentsFieldNameList>` - Select fields to display
 * `showphotolinks` - Display author photolinks
 * `countsonly` - Display just the number of comments and replies; no fields. Files with no comments will display zero counts.
+* `positivecountsonly` - Display just the number of comments and replies only for files that have comments; no fields
 
 Add additional columns of data from the command line to the output:
 * `addcsvdata <FieldName> <String>`
