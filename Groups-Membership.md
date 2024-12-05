@@ -656,8 +656,13 @@ By default, all members, managers and owners in the group are displayed; these o
 * `managers` - Display managers
 * `owners` - Display owners
 
-By default, all types of members (customer, group, user) in the group are displayed; when `recursive` is specified,
-the default is to only display type customer and user members. This option modifies those behaviors:
+By default, all types of members (customer, group, user) in the group are displayed; this option modifies that behavior:
+* `types <GroupMemberTypeList>` - Display specified types
+
+By default, members that are groups are displayed as a single entry of type GROUP; this option recursively expands group members to display their user members.
+* `recursive` - Recursively expand group members
+
+When `recursive` is specified, the default is to only display type user members; this option modifies those behaviors:
 * `types <GroupMemberTypeList>` - Display specified types
 
 By default, when displaying members from a group, all members, whether suspended/archived or not, are included.
@@ -706,11 +711,6 @@ By default, when `membernames` is specified, GAM displays `Unknown` for members 
 Use `unknownname <String>` to specify an alternative value.
 
 By default, the group email address is always shown, you can suppress it with the `nogroupemail` option.
-
-By default, members that are groups are displayed as a single entry of type GROUP; this option recursively expands group members to display their user members.
-* `recursive` - Recursively expand group members
-
-The `recursive` option does not expand members of type CUSTOMER.
 
 The `recursive` option adds two columns, level and subgroup, to the output:
 * `level` - At what level of the expansion does the user appear; level 0 is the top level
