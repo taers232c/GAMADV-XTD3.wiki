@@ -27,7 +27,7 @@ substitute that value in the directions.
 
 Make the directory:
 ```
-mkdir -p /Users/admin/GAMConfig
+admin@server:/Users/admin$ mkdir -p /Users/admin/GAMConfig
 ```
 
 Add the following line:
@@ -44,12 +44,12 @@ to one of these files based on your shell:
 
 Issue the following command replacing `<Filename>` with the name of the file you edited:
 ```
-source <Filename>
+admin@server:/Users/admin$ source <Filename>
 ```
 
 You need to make sure the GAM configuration directory actually exists. Test that like this:
 ```
-ls -l $GAMCFGDIR
+admin@server:/Users/admin$ ls -l $GAMCFGDIR
 ```
 
 ### Set a working directory
@@ -62,7 +62,7 @@ another directory, substitute that value in the directions.
 
 Make the directory:
 ```
-mkdir -p /Users/admin/GAMWork
+admin@server:/Users/admin$ mkdir -p /Users/admin/GAMWork
 ```
 
 ### Set an alias
@@ -96,13 +96,13 @@ alias gamstd="/Users/admin/bin/gam/gam"
 
 Issue the following command replacing `<Filename>` with the name of the file you edited:
 ```
-source <Filename>
+admin@server:/Users/admin$ source <Filename>
 ```
 
 ### Set a symlink
 Set a symlink in `/usr/local/bin` (or some other location on $PATH) to point to GAM. 
 ```
-ln -s "/Users/admin/bin/gam7/gam" /usr/local/bin/gam
+admin@server:/Users/admin$ ln -s "/Users/admin/bin/gam7/gam" /usr/local/bin/gam
 ```
 
 Set environment variable OLDGAMPATH to point to the existing Gam directory; /Users/admin/bin/gam will be used in this example.
@@ -469,7 +469,7 @@ Wait a moment and then perform the following command; it it still fails, wait a 
 for the authorization to complete.
 ```
 admin@server:/Users/admin$ gam user admin@domain.com check serviceaccount
-gam user admin@domain.com check serviceaccount 
+
 System time status
   Your system time differs from admin.googleapis.com by less than 1 second  PASS
 Service Account Private Key Authentication
