@@ -24,6 +24,7 @@
 * https://developers.google.com/admin-sdk/groups-settings/v1/reference/groups
 * https://cloud.google.com/identity/docs/groups
 * https://cloud.google.com/identity/docs/reference/rest/v1/groups
+* https://support.google.com/a/answer/10427204
 
 ## Name guidelines
 * https://support.google.com/a/answer/9193374

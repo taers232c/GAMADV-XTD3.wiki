@@ -17,6 +17,7 @@
 * https://cloud.google.com/identity/docs/groups
 * https://cloud.google.com/identity/docs/reference/rest/v1/groups
 * https://support.google.com/a/answer/11192679
+* https://support.google.com/a/answer/10427204
 
 ## Query documentation
 * https://cloud.google.com/identity/docs/reference/rest/v1/groups#dynamicgroupquery
