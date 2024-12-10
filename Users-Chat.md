@@ -665,9 +665,11 @@ The `quotechar <Character>` option allows you to choose an alternate quote chara
 
 ### Delete a user from their `space` and `groupchat` spaces
 There is no way to delete a user from a directmessage space.
+
+Replace user@domain.com and admin@domain.com with actual values.
 ```
 gam redirect csv ./UserChatSpaces.csv user user@domain.com print chatspaces types space,groupchat
-gam redirect stdout ./DeleteUserChatMemberships.txt multiprocess redirect stderr stdout csv ./UserChatSpaces.csv gam user "~User" delete chatmember "~name" user "~User"
+gam redirect stdout ./DeleteUserChatMemberships.txt multiprocess redirect stderr stdout csv ./UserChatSpaces.csv gam user admin@domain.com delete chatmember asadmin "~name" user "~User"
 ```
 
 ## Manage Chat Messages
