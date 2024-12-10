@@ -1136,9 +1136,9 @@ e.g., `GAMCFGSECTION=foo`.
 
 Now, create their project and authorization; all files will be written to their sub-directory.
 ```
-gam create groject
+gam create project
 gam oauth create
-gam user user@domain.com check serviceaccount
+gam user user@domain.com update serviceaccount
 ```
 
 The values, `customer_id` and `domain` for example, in the `[DEFAULT]` section will be shared by all users.

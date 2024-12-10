@@ -17,7 +17,6 @@
 - [Update a user](#update-a-user)
   - [Special case processing for update user](#special-case-processing-for-update-user)
   - [User attribute `replace <Tag> <UserReplacement>` processing](Tag-Replace)
-  - [Update a user's name](#update-a-users-name)
   - [Update a user's password](#update-a-users-password)
   - [Update a user's primary email address](#update-a-users-primary-email-address)
   - [Update a user's attributes with JSON data](#update-a-users-attributes-with-json-data)
@@ -743,9 +742,6 @@ If you don't want to force a password change of the existing users but do want n
 ```
 gam csv Users.csv gam update user "~email" firstname "~firstname" lastname "~lastname" notfoundpassword "~password" ou "~ou" createifnotfound notify "~altemail" setchangepasswordoncreate true
 ```
-
-## Update a user's name
-When updating a user's name, always update both the `firstname/givenname` and the `lastname/familyname` fields. If you only update one of the fields, the other will be cleared.
 
 ## Update a user's password
 When updating a user's password, you can send a message with the new password to an email address; this might be the user's secondary email address.
