@@ -28,7 +28,7 @@
 ```
 ## Aliases
 
-It is an error to use a user'a alias as a delegate; if you try, an error will be generated.
+It is an error to use a user's alias as a delegate; if you try, an error will be generated.
 The `convertalias` option causes GAM to make an extra API call per user in `<UserEntity>`
 to convert aliases to primary email addresses. If you know that all of the email addresses
 in `<UserEntity>` are primary, you can omit `convertalias` and avoid the extra API calls.
