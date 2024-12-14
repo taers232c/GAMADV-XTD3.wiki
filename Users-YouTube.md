@@ -125,10 +125,6 @@ By default, Gam displays the YouTube channels as an indented list of keys and va
 
 ```
 gam <UserTypeEntity> print youtubechannels [todrive <ToDriveAttribute>*]
-        (mine|
-         (ids|channels <YouTubeChannelIDList>)|
-         (forusername <String>)|
-         (managedbyme <String>))
         [languagecode <BCP47LanguageCode>]
         [allfields|(fields <YouTubeChannelFieldNameList>)]
         [formatjson [quotechar <Character>]]
