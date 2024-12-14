@@ -433,11 +433,6 @@ testgroup@domain.com,9,7,0,5,2,2,0,2,0
 gam print cigroups query "'cloudidentity.googleapis.com/groups.dynamic' in labels"
 ```
 
-### Display lockec groups
-```
-gam print cigroups query "'cloudidentity.googleapis.com/groups.locked' in labels"
-```
-
 ### Display security groups
 ```
 gam print cigroups query "'cloudidentity.googleapis.com/groups.security' in labels"
