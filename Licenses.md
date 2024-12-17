@@ -264,13 +264,27 @@ that shows the actions performed when adding the licenses.
 
 ## Update licenses
 ```
-gam <UserTypeEntity> update license <SKUID> [product|productid <ProductID>] [from] <SKUID>
-        [preview] [actioncsv]
+gam <UserTypeEntity> update license <NewSKUID> [product|productid <ProductID>] [from] <OldSKUID>
+        [preview|archive] [actioncsv]
 ```
-If `preview` is specified, the changes will be previewed but not executed.
+If `preview` is specified, the license update will be previewed but not executed.
 
 If `actioncsv` is specified, a CSV file with columns `user,productId,oldskuId,skuId,action,message` is generated
 that shows the actions performed when updating the licenses.
+
+If `archive` is specified, GAM archives `<UserTypeEntity>` after updating their license to `<NewSKUID>`.
+This will be used when you want to archive a user with a non-archivable license.
+The `<NewSKUID>` license is assigned to the user and it then converts to the equivalent Archived User license when the user is archived.
+
+`<NewSKUID>` must be one of the following SKUs:
+```
+Google-Apps-Unlimited - G Suite Business
+1010020020 - Google Workspace Enterprise Plus
+1010020025 - Google Workspace Business Plus
+1010020026 - Google Workspace Enterprise Standard
+1010020027 - Google Workspace Business Starter
+1010020028 - Google Workspace Business Standard
+```
 
 ## Delete licenses
 ```
