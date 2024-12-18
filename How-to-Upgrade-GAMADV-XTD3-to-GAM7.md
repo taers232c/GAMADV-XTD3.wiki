@@ -17,11 +17,6 @@ no other changes should be required.
 This example assumes that GAMADV-XTD3 was installed in /Users/admin/bin/gamadv-xtd3.
 If GAMADV-XTD3 was installed in another directory, substitute that value in the directions.
 
-Rename install directory.
-```
-mv /Users/admin/bin/gamadv-xtd3 /Users/admin/bin/gam7
-```
-
 See: [Downloads-Installs-GAM7](Downloads-Installs-GAM7)
 
 You can download and install the current GAM7 release from the [GitHub Releases](https://github.com/GAM-team/GAM/releases/latest) page. Choose one of the following:
@@ -36,7 +31,7 @@ You can download and install the current GAM7 release from the [GitHub Releases]
 In these examples, the user home folder is shown as /Users/admin; adjust according to your
 specific situation; e.g., /home/administrator.
 
-### Update gam  alias
+### Update gam alias
 You should set an alias to point to /Users/admin/bin/gam/gam so you can operate from the /Users/admin/GAMWork directory.
 Aliases aren't available in scripts, so you may want to set a symlink instead, see below.
 
@@ -71,7 +66,53 @@ ln -s "/Users/admin/bin/gam7/gam" /usr/local/bin/gam
 ### Test
 ```
 gam version
+gam info domain
 ```
+
+### Update scripts
+If you have shell scripts that reference gam like this:
+```
+gam='/Users/admin/bin/gamadv-xtd3/gam'
+```
+you should update them:
+```
+gam='/Users/admin/bin/gam7/gam'
+```
+If you have so many scripts that this is not feasible, you can do:
+```
+cd /Users/admin/bin/gamadv-xtd3
+mv gam gamxtd3
+ln -s /Users/admin/bin/gam7/gam gam
+```
+
+### Delete GAMADV-XTD3 install directory
+Once you are satisfied that GAM7 is operating correctly, you can delete the GAMADV-XTD3 install directory.
+Verify that there are no files in /Users/admin/bin/gamadv-xtd3 other than these:
+```
+GamCommands.txt
+GamUpdate.txt
+LICENSE
+cacerts.pem
+gam
+license.rtf
+```
+If there are, move them to some other directory.
+If you did not set a symbolic link in the step above, you can delete the install directory.
+```
+rm -fr /Users/admin/bin/gamadv-xtd3
+```
+If you did set a symbolic link in the step above, delete these files but not the directory;
+all that should remain is the symbolic link.
+```
+cd /Users/admin/bin/gamadv-xtd3
+rm GamCommands.txt
+rm GamUpdate.txt
+rm LICENSE
+rm cacerts.pem
+rm gamxtd3
+rm license.rtf
+```
+
 
 ## Windows
 
@@ -81,11 +122,6 @@ This example assumes that GAMADV-XTD3 was installed in C:\GAMADV-XTD3.
 If GAMADV-XTD3 was installed in another directory, substitute that value in the directions.
 
 These steps assume Command Prompt, adjust if you're using PowerShell.
-
-Rename install directory.
-```
-ren C:\GAMADV-STD3 C:\GAM7
-```
 
 See: [Downloads-Installs-GAM7](Downloads-Installs-GAM7)
 
@@ -125,4 +161,19 @@ At this point, you should restart Command Prompt so that it has the updated path
 ### Test
 ```
 gam version
+gam info domain
+```
+
+### Delete GAMADV-XTD3 install folder
+Once you are satisfied that GAM7 is operating correctly, you can delete the GAMADV-XTD3 install folder.
+Verify that there are no files in C:\GAMADV-XTD3 other than these:
+```
+cacerts.pem
+gam.exe
+GamCommands.txt
+gam-setup.bat
+GamUpdate.txt
+LICENSE
+```
+If there are, move them to some other folder and then delete C:\GAMADV-XTD3.
 ```
