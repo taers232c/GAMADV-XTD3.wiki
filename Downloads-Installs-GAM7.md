@@ -18,24 +18,29 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 * Executable Archive, Manual, Linux/Google Cloud Shell
   - `gam-7.wx.yz-linux-x86_64-glibc2.35.tar.xz`
-  - `gam-7.wx.yz-linux-x86_64-glibc2.31.tar.xz`
+  - `gam-7.wx.yz-linux-x86_64-glibc2.39.tar.xz`
   - `gam-7.wx.yz-linux-x86_64-legacy.tar.xz`
   - Download the archive, extract the contents into some directory.
   - Start a terminal session.
 
 * Executable Archive, Manual, Raspberry Pi/ChromeOS ARM devices
-  - `gam-7.wx.yz-linux-aarch-glibc2.31.tar.xz`
-  - `gam-7.wx.yz-linux-aarch-legacy.tar.xz`
+  - `gam-7.wx.yz-linux-aarch64-glibc2.35.tar.xz`
+  - `gam-7.wx.yz-linux-aarch64-legacy.tar.xz`
   - Download the archive, extract the contents into some directory.
   - Start a terminal session.
 
-* Executable Archive, Manual, Mac OS versions Big Sur, Monterey, Ventura - M1/M2
-  - `gam-7.wx.yz-macos-aarch.tar.xz`
+* Executable Archive, Manual, Mac OS versions Sonoma - M1/M2
+  - `gam-7.wx.yz-macos14.7-aarch64.tar.xz`
   - Download the archive, extract the contents into some directory.
   - Start a terminal session.
 
-* Executable Archive, Manual, Mac OS, versions Big Sur, Monterey, Ventura - Intel
-  - `gam-7.wx.yz-macos-x86_64.tar.xz`
+* Executable Archive, Manual, Mac OS versions Sequoia - M1/M2/M3
+  - `gam-7.wx.yz-macos15.2-aarch64.tar.xz`
+  - Download the archive, extract the contents into some directory.
+  - Start a terminal session.
+
+* Executable Archive, Manual, Mac OS, versions Ventura, Sonoma, Sequoia - Intel
+  - `gam-7.wx.yz-macos13.7-x86_64.tar.xz`
   - Download the archive, extract the contents into some directory.
   - Start a terminal session.
 
