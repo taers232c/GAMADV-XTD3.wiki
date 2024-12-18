@@ -29,12 +29,12 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
   - Download the archive, extract the contents into some directory.
   - Start a terminal session.
 
-* Executable Archive, Manual, Mac OS versions Sonoma - M1/M2
+* Executable Archive, Manual, Mac OS versions Sonoma, Sequoia - M1/M2
   - `gam-7.wx.yz-macos14.7-aarch64.tar.xz`
   - Download the archive, extract the contents into some directory.
   - Start a terminal session.
 
-* Executable Archive, Manual, Mac OS versions Sequoia - M1/M2/M3
+* Executable Archive, Manual, Mac OS versions Sequoia - M3
   - `gam-7.wx.yz-macos15.2-aarch64.tar.xz`
   - Download the archive, extract the contents into some directory.
   - Start a terminal session.
