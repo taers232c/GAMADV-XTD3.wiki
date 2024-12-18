@@ -4,6 +4,14 @@
 - [Linux and MacOS and Google Cloud Shell](#linux-and-mac-os-and-google-cloud-shell)
 - [Windows](#windows)
 
+* GAM7 uses the same code base as GAMADV-XTD3
+* It is packaged differently which makes it start much faster on MacOS
+* It is signed on MacOS and Windows
+* It uses the same gam.cfg
+
+The steps below simply rename the executable folder/directory and install the latest GAM7 version;
+no other changes should be required.
+
 ## Linux and MacOS and Google Cloud Shell
 
 This example assumes that GAMADV-XTD3 was installed in /Users/admin/bin/gamadv-xtd3.
