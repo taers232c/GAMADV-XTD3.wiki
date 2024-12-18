@@ -94,7 +94,7 @@ Based on your domain policies, you may have to mark GAM as a trusted app. These 
 * Access the admin console and go to Security -> Access and data control -> API controls
 * Check Trust internal, domain-owned apps
 * Click **Manage third-party app access**
-* Click Add app and select **OAuth App Name Or Client ID**
+* Click Configure new app and select **OAuth App Name Or Client ID**
 * Paste client_id value from client_secrets.json
 * Click Search
 * Click Select at right end of line referencing GAM
