@@ -32,7 +32,7 @@ In these examples, the user home folder is shown as /Users/admin; adjust accordi
 specific situation; e.g., /home/administrator.
 
 ### Update gam alias
-You should set an alias to point to /Users/admin/bin/gam/gam so you can operate from the /Users/admin/GAMWork directory.
+You should set an alias to point to /Users/admin/bin/gam7/gam so you can operate from the /Users/admin/GAMWork directory.
 Aliases aren't available in scripts, so you may want to set a symlink instead, see below.
 
 Change the following line:
