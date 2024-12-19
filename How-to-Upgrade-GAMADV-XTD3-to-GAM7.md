@@ -8,6 +8,7 @@
 * It is packaged differently which makes it start much faster on MacOS
 * It is signed on MacOS and Windows
 * It uses the same gam.cfg
+* It uses your existing project
 
 The steps below simply rename the executable folder/directory and install the latest GAM7 version;
 no other changes should be required.
