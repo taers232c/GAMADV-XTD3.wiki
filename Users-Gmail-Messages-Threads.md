@@ -365,6 +365,23 @@ gam <UserTypeEntity> archive messages <GroupItem>
 
 Messages are archived to the group specified by `<GroupItem>`.
 
+### Archive  a specific set of messages
+* `ids <MessageIDEntity>` - A list of message ids
+
+### Archive a selected set of messages
+* `((query <QueryGmail> [querytime<String> <Date>]*) (matchlabel <LabelName>) [or|and])+` - Criteria to select messages
+* `max_to_archive` - Limit the number of messages that will be archived; use a value of 0 for no limit
+* `doit` - No messages are archived unless you specify `doit`. By not specifying `doit`, you can preview the messages selected to verify that the results match your expectations.
+
+When `matchlabel <LabelName>` is specified, the following characters are replaced with a `-` in the generated query.
+```
+ &()"|{}/
+```
+
+By default, Gam fetches all matching messages from Google and then processes only `max_to_archive` of them.
+To speed up fetching, specify `quick` and only `max_to_archive` of the matching messages will be fetched.
+You must still specify `doit` to perform the operation.
+
 By default, the command results are displayed as indented keys and values. Use the `csv` option
 to display the command results in CSV form.
 ```
@@ -484,7 +501,8 @@ When `matchlabel <LabelName>` is specified, the following characters are replace
 ```
 
 By default, Gam fetches all matching messages from Google and then processes only `max_to_process` of them.
-To speed up fetching, specify `quick` and only `max_to_process` of the matching messages will be fetched. You must still specify `doit` to perform the operation.
+To speed up fetching, specify `quick` and only `max_to_process` of the matching messages will be fetched.
+You must still specify `doit` to perform the operation.
 
 ## Delete messages by Message-Id
 Sometimes multiple users in your domain receive an inappropriate message that you'd like to delete.
