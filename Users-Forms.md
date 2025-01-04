@@ -46,10 +46,14 @@ gam user user@domain.com update serviceaccount
 ## Create a Form
 ```
 gam <UserTypeEntity> create form
-        title <String> [description <String>] [isquiz [Boolean>]
+        title <String> [description <String>] [isquiz [Boolean>]] [<JSONData>]
         [drivefilename <DriveFileName>] [<DriveFileParentAttribute>]
         [(csv [todrive <ToDriveAttribute>*]) | returnidonly]
 ```
+
+`<JSONData>` is a list of form update requests.
+
+* See: https://developers.google.com/forms/api/reference/rest/v1/forms/batchUpdate
 
 If `drivefilename <DriveFileName>` is not specified, the file will be named `<String>` from `title`.
 
@@ -72,8 +76,12 @@ Select forms with `<DriveFileEntity>`:
 * `my_forms` - Update all forms owned by the user
 ```
 gam <UserTypeEntity> update form <DriveFileEntity>
-        [title <String>] [description <String>] [isquiz [Boolean>]
+        [title <String>] [description <String>] [isquiz [Boolean>]] [<JSONData>]
 ```
+
+`<JSONData>` is a list of form update requests.
+
+* See: https://developers.google.com/forms/api/reference/rest/v1/forms/batchUpdate
 
 ## Display Forms
 Select forms with `<DriveFileEntity>`:
