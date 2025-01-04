@@ -62,7 +62,7 @@
 
 <UserCalendarAddEntity> ::=
         <EmailAddress>|
-        <UniqueUD>|
+        <UniqueID>|
         (courses <CourseIDList>)|
         ((courses_with_teacher <UserItem>)|my_courses_as_teacher
           [coursestates <CourseStateList>])|
