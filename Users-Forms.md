@@ -91,7 +91,7 @@ This example illustrates the use of JSN data to create and update forms
 concerning student classtoom attendance.
 The form has two items: Absences and Notes.
 In `Absences`, the teacher can check `All present.` or check individual student absences.
-In `Notes', explanatory notes can be entered.
+In `Notes`, explanatory notes can be entered.
 
 ### Create
 This is the form create request JSON.
@@ -156,13 +156,12 @@ This is the output
 $ more UpdateForms.csv 
 User,formId,name,title,responderUri
 attendance@domain.com,1xWfG_7sDCgrWDd-oqDCGE328-CozoAmqYMtP3WY2liw,MathClassAttendance,Math Class Attendance,https://docs.google.com/forms/d/e/1FAIpQLScYqOI2A4TBFVC4YwSxES6-lOD3O_jrN4vhkX09wXkNk0Z66w/viewform
-Ross@Karen-Ross-iMac2:~$ 
 ```
 
 ### Update
 This is the form update request JSON; the data is similar to the form create JSON.
 The `deleteItem` request is deleted, `createItem` is replaced with `updateItem`, the `updateMask`
-key and value are added to each update item.
+key and value are added to each update item. You would typically add, delete or update the `Student Name` values.
 ```
 {
   "requests": [
@@ -202,6 +201,7 @@ Each row specifies:
 * `User` - The form owner
 * `name` - The form file name
 * `title` and `description` - The form title and description
+* `update` - Can be used to update selected rows
 * `JSON` - The compressed JSON requests
 ```
 User,formId,name,title,update,JSON
@@ -216,7 +216,7 @@ $ gam redirect stdout ./UpdateForms.txt multiprocess redirect stderr stdout csv 
 2025-01-05T10:07:03.110-08:00,0/1,Processing complete
 ```
 
-Update selected forms; put an `x` in the update column of the rows to be updated.
+Update selected forms; put an `x` in the `update` column of the rows to be updated.
 ```
 $ gam config csv_inout_row_filter "update:text=x' redirect stdout ./UpdateForms.txt multiprocess redirect stderr stdout csv UpdateForms.csv quotechar "'" gam user "~User" update form "~formId" json "~JSON"
 2025-01-05T10:07:00.037-08:00,0/1,Using 1 process...
