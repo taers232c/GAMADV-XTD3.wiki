@@ -1,8 +1,10 @@
 # Users - Forms
 - [API documentation](#api-documentation)
 - [Notes](#notes)
+- [Definitions](#definitions)
 - [Create a Form](#create-a-form)
 - [Update a Form](#update-a-form)
+- [Extended Example][#extended-example)
 - [Display Forms](#display-forms)
 - [Display Form Responses](#display-form-responses)
 - [Combine Form Information](#combine-form-information)
@@ -83,6 +85,151 @@ gam <UserTypeEntity> update form <DriveFileEntity>
 
 * See: https://developers.google.com/forms/api/reference/rest/v1/forms/batchUpdate
 
+## Extended Example
+
+This example illustrates the use of JSN data to create and update forms
+concerning student classtoom attendance.
+The form has two items: Absences and Notes.
+In `Absences`, the teacher can check `All present.` or check individual student absences.
+In `Notes', explanatory notes can be entered.
+
+### Create
+This is the form create request JSON.
+
+The `deleteItem` request deletes the default item on a newly created form.
+```
+{
+  "requests": [
+      {"deleteItem": {"location": {"index": 0}}},
+      {"createItem": {
+          "item": {
+              "title": "Absences?",
+              "description": "To report attendance adjustments for late arrivals, please email attendance@domain.com.",
+              "questionItem": {
+                  "question": {
+                      "choiceQuestion": {
+                          "type": "CHECKBOX","options": [
+                              {"value": "All present."},
+                              {"value": "Student Name1"},
+                              {"value": "Student Name2"},
+                              {"value": "Student Name3"},
+                              {"value": "Student Name4"}
+                          ]
+                      },
+                      "required": true}
+              }
+          },
+          "location": {"index": 0}
+      }},
+      {"createItem": {
+          "item": {
+              "title": "Notes?",
+              "questionItem": {"question": {"textQuestion": {"paragraph": true}}}},
+          "location": {"index": 1}
+      }}
+  ]
+}
+```
+
+This is the create CSV file with the compressed form creation request JSON.
+Each row specifies:
+* `User` - The form owner
+* `name` - The form file name
+* `title` and `description` - The form title and description
+* `JSON` - The compressed JSON requests
+
+```
+User,name,title,description,JSON
+attendance@domain.com,MathClassAttendance,Math Class Attendance,Daily Attendance Report,'{"requests": [{"deleteItem": {"location": {"index": 0}}}, {"createItem": {"item": {"title": "Absent?", "description": "To report attendance adjustments for late arrivals, please email attendance@domain.com.", "questionItem": {"question": {"choiceQuestion": {"type": "CHECKBOX","options": [{"value": "All present."}, {"value": "Student Name1"}, {"value": "Student Name2"}, {"value": "Student Name3"}, {"value": "Student Name4"}]}, "required": true}}}, "location": {"index": 0}}}, {"createItem": {"item": {"title": "Notes?", "questionItem": {"question": {"textQuestion": {"paragraph": true}}}}, "location": {"index": 1}}}]}'
+```
+
+Build the forms; this example builds the forms in the `User's` root folder, adjust as required.
+```
+$ gam redirect csv ./UpdateForms.csv multiprocess redirect stdout ./CreateForms.txt multiprocess redirect stderr stdout csv CreateForms.csv quotechar "'"  gam user "~User" create form drivefilename "~name" parentid root title "~title" description "~description" json "~JSON" csv
+2025-01-05T09:36:18.723-08:00,0/1,Using 1 process...
+2025-01-05T09:36:18.724-08:00,0,Processing item 1/1
+2025-01-05T09:36:23.818-08:00,0/1,Processing complete
+```
+
+This is the output 
+```
+$ more UpdateForms.csv 
+User,formId,name,title,responderUri
+attendance@domain.com,1xWfG_7sDCgrWDd-oqDCGE328-CozoAmqYMtP3WY2liw,MathClassAttendance,Math Class Attendance,https://docs.google.com/forms/d/e/1FAIpQLScYqOI2A4TBFVC4YwSxES6-lOD3O_jrN4vhkX09wXkNk0Z66w/viewform
+Ross@Karen-Ross-iMac2:~$ 
+```
+
+### Update
+This is the form update request JSON; the data is similar to the form create JSON.
+The `deleteItem` request is deleted, `createItem` is replaced with `updateItem`, the `updateMask`
+key and value are added to each update item.
+```
+{
+  "requests": [
+      {"updateItem": {
+	  "item": {
+              "title": "Absent?",
+              "description": "To report attendance adjustments for late arrivals, please email attendance@domain.com.",
+              "questionItem": {
+		  "question": {
+		      "choiceQuestion": {
+			  "type": "CHECKBOX","options": [
+			      {"value": "All present."},
+			      {"value": "Student Name1"},
+			      {"value": "Student Name2"},
+			      {"value": "Student Name3"},
+			      {"value": "Student Name4"},
+			      {"value": "Student Name5"}
+			  ]
+		      },
+		      "required": true}
+	      }
+	  },
+          "location": {"index": 0},
+          "updateMask": "title,description,questionItem"}},
+      {"updateItem": {
+	  "item": {
+              "title": "Notes?",
+              "questionItem": {"question": {"textQuestion": {"paragraph": true}}}},
+          "location": {"index": 1},
+          "updateMask": "title,questionItem"}}
+  ]
+}
+```
+
+This is the update CSV file with the compressed form update request JSON.
+Each row specifies:
+* `User` - The form owner
+* `name` - The form file name
+* `title` and `description` - The form title and description
+* `JSON` - The compressed JSON requests
+```
+User,formId,name,title,update,JSON
+attendance@domain.com,1xWfG_7sDCgrWDd-oqDCGE328-CozoAmqYMtP3WY2liw,MathClassAttendance,Math Class Attendance,,'{"requests": [{"updateItem": {"item": {"title": "Absent?", "description": "To report attendance adjustments for late arrivals, please email attendance@domain.com.", "questionItem": {"question": {"choiceQuestion": {"type": "CHECKBOX","options": [{"value": "All present."}, {"value": "Student Name1"}, {"value": "Student Name2"}, {"value": "Student Name3"}, {"value": "Student Name4"}, {"value": "Student Name5"}]}, "required": true}}}, "location": {"index": 0}, "updateMask": "title,description,questionItem"}}, {"updateItem": {"item": {"title": "Notes?", "questionItem": {"question": {"textQuestion": {"paragraph": true}}}}, "location": {"index": 1}, "updateMask": "title,questionItem"}}]} '
+```
+
+Update all of the forms.
+```
+$ gam redirect stdout ./UpdateForms.txt multiprocess redirect stderr stdout csv UpdateForms.csv quotechar "'" gam user "~User" update form "~formId" json "~JSON"
+2025-01-05T10:07:00.037-08:00,0/1,Using 1 process...
+2025-01-05T10:07:00.037-08:00,0,Processing item 1/1
+2025-01-05T10:07:03.110-08:00,0/1,Processing complete
+```
+
+Update selected forms; put an `x` in the update column of the rows to be updated.
+```
+$ gam config csv_inout_row_filter "update:text=x' redirect stdout ./UpdateForms.txt multiprocess redirect stderr stdout csv UpdateForms.csv quotechar "'" gam user "~User" update form "~formId" json "~JSON"
+2025-01-05T10:07:00.037-08:00,0/1,Using 1 process...
+2025-01-05T10:07:00.037-08:00,0,Processing item 1/1
+2025-01-05T10:07:03.110-08:00,0/1,Processing complete
+```
+
+This is the output.
+```
+$ more UpdateForms.txt 
+User: attendance@domain.com, Update 1 Form
+  User: attendance@domain.com, Form: 1xWfG_7sDCgrWDd-oqDCGE328-CozoAmqYMtP3WY2liw, Updated
+```
 ## Display Forms
 Select forms with `<DriveFileEntity>`:
 * `<DriveFileID>` - Display responses for a specific form
