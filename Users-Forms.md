@@ -4,7 +4,7 @@
 - [Definitions](#definitions)
 - [Create a Form](#create-a-form)
 - [Update a Form](#update-a-form)
-- [Extended Example][#extended-example)
+- [Extended Example](#extended-example)
 - [Display Forms](#display-forms)
 - [Display Form Responses](#display-form-responses)
 - [Combine Form Information](#combine-form-information)
