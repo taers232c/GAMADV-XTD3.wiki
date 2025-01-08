@@ -240,7 +240,10 @@ gam update chromepolicy chrome.users.ManagedBookmarksSetting  json file bookmark
 ```
 
 ## Delete Chrome policy
-You can delete a policy for all devices/users within an OU, users with a group  or for a specific printer or application within an OU.
+You can delete a policy for all devices/users within an OU, users with a group or for a specific printer or application within an OU.
+
+For policies within an OU, you can only delete direct policies where the same policy exists in the parent OU;
+the direct policy in the sub OU is replaced with the inherited policy from the parent OU.
 ```
 gam delete chromepolicy
         (<SchemaName> [<JSONData>])+

@@ -138,12 +138,17 @@ Each row specifies:
 * `title` and `description` - The form title and description
 * `JSON` - The compressed JSON requests
 
+If you are using a local CSV file, surround the JSON data with single quotes `'`;
+do not use the quotes if you are using a Google Sheet.
 ```
 User,name,title,description,JSON
 attendance@domain.com,MathClassAttendance,Math Class Attendance,Daily Attendance Report,'{"requests": [{"deleteItem": {"location": {"index": 0}}}, {"createItem": {"item": {"title": "Absent?", "description": "To report attendance adjustments for late arrivals, please email attendance@domain.com.", "questionItem": {"question": {"choiceQuestion": {"type": "CHECKBOX","options": [{"value": "All present."}, {"value": "Student Name1"}, {"value": "Student Name2"}, {"value": "Student Name3"}, {"value": "Student Name4"}]}, "required": true}}}, "location": {"index": 0}}}, {"createItem": {"item": {"title": "Notes?", "questionItem": {"question": {"textQuestion": {"paragraph": true}}}}, "location": {"index": 1}}}]}'
 ```
 
 Build the forms; this example builds the forms in the `User's` root folder, adjust as required.
+
+If you are using a local CSV file, use the `quotechar "'"` option;
+do not use the option if you are using a Google Sheet.
 ```
 $ gam redirect csv ./UpdateForms.csv multiprocess redirect stdout ./CreateForms.txt multiprocess redirect stderr stdout csv CreateForms.csv quotechar "'"  gam user "~User" create form drivefilename "~name" parentid root title "~title" description "~description" json "~JSON" csv
 2025-01-05T09:36:18.723-08:00,0/1,Using 1 process...
@@ -203,12 +208,18 @@ Each row specifies:
 * `title` and `description` - The form title and description
 * `update` - Can be used to update selected rows
 * `JSON` - The compressed JSON requests
+
+If you are using a local CSV file, surround the JSON data with single quotes `'`;
+do not use the quotes if you are using a Google Sheet.
 ```
 User,formId,name,title,update,JSON
 attendance@domain.com,1xWfG_7sDCgrWDd-oqDCGE328-CozoAmqYMtP3WY2liw,MathClassAttendance,Math Class Attendance,,'{"requests": [{"updateItem": {"item": {"title": "Absent?", "description": "To report attendance adjustments for late arrivals, please email attendance@domain.com.", "questionItem": {"question": {"choiceQuestion": {"type": "CHECKBOX","options": [{"value": "All present."}, {"value": "Student Name1"}, {"value": "Student Name2"}, {"value": "Student Name3"}, {"value": "Student Name4"}, {"value": "Student Name5"}]}, "required": true}}}, "location": {"index": 0}, "updateMask": "title,description,questionItem"}}, {"updateItem": {"item": {"title": "Notes?", "questionItem": {"question": {"textQuestion": {"paragraph": true}}}}, "location": {"index": 1}, "updateMask": "title,questionItem"}}]} '
 ```
 
 Update all of the forms.
+
+If you are using a local CSV file, use the `quotechar "'"` option;
+do not use the option if you are using a Google Sheet.
 ```
 $ gam redirect stdout ./UpdateForms.txt multiprocess redirect stderr stdout csv UpdateForms.csv quotechar "'" gam user "~User" update form "~formId" json "~JSON"
 2025-01-05T10:07:00.037-08:00,0/1,Using 1 process...
