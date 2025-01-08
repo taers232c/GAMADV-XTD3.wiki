@@ -18,6 +18,7 @@ Configuration
 * [Authorization](Authorization)
 * [GAM Configuration](gam.cfg)
   * [Multiple Customers and Domains](https://github.com/taers232c/GAMADV-XTD3/wiki/gam.cfg#multiple-customers-and-domains)
+  * [Multiple Users-Projects on One Computer](https://github.com/taers232c/GAMADV-XTD3/wiki/gam.cfg#multiple-users-projects-on-one-computer)
 * [Running GAM7 securely on a Google Compute Engine](Running-GAM7-securely-on-a-Google-Compute-Engine)
 * [Using GAM7 with a delegated admin service account](Using-GAM7-with-a-delegated-admin-service-account)
 * [Using GAM7 with a YubiKey](Using-GAM7-with-a-YubiKey)
