@@ -16,39 +16,39 @@ By default, a folder, `gamadv-xtd3`, is created in the default or specified path
 Add the `-s` option to the end of the above commands to suppress creating the `gamadv-xtd3` folder; the files are downloaded directly into the default or specified path.
 
 * Executable Archive, Manual, Linux/Google Cloud Shell
-  - `gamadv-xtd3-6.wx.yz-linux-x86_64-glibc2.35.tar.xz`
-  - `gamadv-xtd3-6.wx.yz-linux-x86_64-glibc2.31.tar.xz`
-  - `gamadv-xtd3-6.wx.yz-linux-x86_64-glibc2.27.tar.xz`
-  - `gamadv-xtd3-6.wx.yz-linux-x86_64-glibc2.23.tar.xz`
-  - `gamadv-xtd3-6.wx.yz-linux-x86_64-glibc2.19.tar.xz`
-  - `gamadv-xtd3-6.wx.yz-linux-x86_64-legacy.tar.xz`
+  - `gamadv-xtd3-7.wx.yz-linux-x86_64-glibc2.35.tar.xz`
+  - `gamadv-xtd3-7.wx.yz-linux-x86_64-glibc2.31.tar.xz`
+  - `gamadv-xtd3-7.wx.yz-linux-x86_64-glibc2.27.tar.xz`
+  - `gamadv-xtd3-7.wx.yz-linux-x86_64-glibc2.23.tar.xz`
+  - `gamadv-xtd3-7.wx.yz-linux-x86_64-glibc2.19.tar.xz`
+  - `gamadv-xtd3-7.wx.yz-linux-x86_64-legacy.tar.xz`
   - Download the archive, extract the contents into some directory.
   - Start a terminal session.
 
 * Executable Archive, Manual, Raspberry Pi/ChromeOS ARM devices
-  - `gamadv-xtd3-6.wx.yz-linux-arm64-glibc2.31.tar.xz`
-  - `gamadv-xtd3-6.wx.yz-linux-arm64-glibc2.27.tar.xz`
-  - `gamadv-xtd3-6.wx.yz-linux-arm64-glibc2.23.tar.xz`
+  - `gamadv-xtd3-7.wx.yz-linux-arm64-glibc2.31.tar.xz`
+  - `gamadv-xtd3-7.wx.yz-linux-arm64-glibc2.27.tar.xz`
+  - `gamadv-xtd3-7.wx.yz-linux-arm64-glibc2.23.tar.xz`
   - Download the archive, extract the contents into some directory.
   - Start a terminal session.
 
-* Executable Archive, Manual, Mac OS versions Big Sur, Monterey, Ventura - M1/M2
-  - `gamadv-xtd3-6.wx.yz-macos-arm64.tar.xz`
+* Executable Archive, Manual, Mac OS versions Ventura, Sonoma, Sequoia - M1/M2/M3
+  - `gamadv-xtd3-7.wx.yz-macos-arm64.tar.xz`
   - Download the archive, extract the contents into some directory.
   - Start a terminal session.
 
-* Executable Archive, Manual, Mac OS, versions Big Sur, Monterey, Ventura - Intel
-  - `gamadv-xtd3-6.wx.yz-macos-x86_64.tar.xz`
+* Executable Archive, Manual, Mac OS, versions Ventura, Sonoma, Sequoia - Intel
+  - `gamadv-xtd3-7.wx.yz-macos-x86_64.tar.xz`
   - Download the archive, extract the contents into some directory.
   - Start a terminal session.
 
 * Executable Archive, Manual, Windows 64 bit
-  - `gamadv-xtd3-6.wx.yz-windows-x86_64.zip`
+  - `gamadv-xtd3-7.wx.yz-windows-x86_64.zip`
   - Download the archive, extract the contents into some directory.
   - Start a Command Prompt/PowerShell session.
 
 * Executable Installer, Manual, Windows 64 bit
-  - `gamadv-xtd3-6.wx.yz-windows-x86_64.msi`
+  - `gamadv-xtd3-7.wx.yz-windows-x86_64.msi`
   - Download the installer and run it.
   - Start a Command Prompt/PowerShell session.
 
