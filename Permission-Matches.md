@@ -171,3 +171,8 @@ Display all permissions shared with domain.com either directly or via a user or 
 ```
 pm domain domain.com em pm emailaddress ".*@domain.com" em
 ```
+
+Display target audience permissions.
+```
+pm type domain domain ".+.audience.googledomains.com" em
+```
