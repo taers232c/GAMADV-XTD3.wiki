@@ -240,6 +240,7 @@ The entries appear in the order presented on the GUI Group settings page.
 | Enable shared labels for this group | Not available |
 | Who can see group | whoCanDiscoverGroup |
 | Who can join group | whoCanJoin |
+| Not available | whoCanLeaveGrpip |
 | Allow external members | allowExternalMembers |
 | Who can view conversations | whoCanViewGroup |
 | Who can post | whoCanPostMessage |
