@@ -144,7 +144,7 @@ By default, Gam displays the new key pair as an indented list of keys and values
 * `formatjson` - Display the fields in JSON format.
 * `returnidonly` - Display just the new `<KeyPairID>`.
 
-If 'addidentity` or `addidentity true` is specified, a client-side encryption identity is created with the new key pair.
+If `addidentity` or `addidentity true` is specified, a client-side encryption identity is created with the new key pair.
 If `kpemail <EmailAddress>` is not specified, the user's primary email address is used for the identity.
 
 By default, Gam displays the identity as an indented list of keys and values; the following option causes the output to be in JSON format:
