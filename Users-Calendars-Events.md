@@ -612,7 +612,7 @@ gam <UserTypeEntity> delete events <UserCalendarEntity> [doit] [<EventNotificati
 ```
 No events are deleted unless you specify the `doit` option; omit `doit` to verify that you properly selected the events to delete.
 
-# Delete alls event resources
+# Delete all event resources
 Use option `clearresources` to clear all resources from a user's future calendar events.
 ```
 gam user user@domain.com update events primary matchfield attendeespattern @resource.calendar.google.com after now clearresources
