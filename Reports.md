@@ -72,7 +72,7 @@ gam report <ActivityApplicationName> [todrive <ToDriveAttributes>*]
         [event|events <EventNameList>] [ip <String>]
         [groupidfilter <String>]
         [maxactivities <Number>] [maxevents <Number>] [maxresults <Number>]
-        [countsonly [summary] [eventrowfilter]]
+        [countsonly [bydate|summary] [eventrowfilter]]
         (addcsvdata <FieldName> <String>)* [shownoactivities]
 ```
 Select the application with `<ActivityApplicationName>`.
@@ -134,9 +134,10 @@ Display a row with a key value of `NoActivities` when there are no activities to
 * `shownoactivities`
 
 By default, individual event details are displayed, these options modify what's displayed.
-* `countsonly` - Limit the display to the number of occurences of each event for each user
-* `countsonly summary` - Limit the display to the number of occurences of each event summarized across all users
-* `countsonly [summary] eventrowfilter` - Apply `config csv_output_row_filter` to the event details rather than the event counts
+* `countsonly` - Display a row per user across all dates with all event counts on one row
+* `countsonly bydate` - Display a row per user per date for all dates with any events with all events counts on the row
+* `countsonly summary` - Display a row per event with counts for each event summarized across users and dates
+* `countsonly [bydate|summary] eventrowfilter` - Apply `config csv_output_row_filter` to the event details rather than the event counts
 
 ### Example
 You're interested in files with extension `xyz` created yesterday.
