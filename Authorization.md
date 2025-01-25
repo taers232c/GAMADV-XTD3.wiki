@@ -93,7 +93,7 @@ If you run a Google Workspace Education SKU, verify that the super admin you'll 
 
 Based on your domain policies, you may have to mark GAM as a trusted app. These steps are performed after a project is created.
 * Access the admin console and go to Security -> Access and data control -> API controls
-* Click **Manage third-party app access**
+* Click Manage third-party app access
 * Click Configure new app
 * Paste client_id value from client_secrets.json in Search for app
 * Click Search
