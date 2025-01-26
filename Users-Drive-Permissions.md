@@ -108,6 +108,7 @@ specify `basicpermissions` and additional permission fields, e.g., `permissions.
         viewer|reader
 <DriveFileACLRoleList> ::= "<DriveFileACLRole>(,<DriveFileACLRole>)*"
 <DriveFileACLType> ::= anyone|domain|group|user
+<DriveFileACLTypeList> ::= "<DriveFileACLType>(,<DriveFileACLType>)*"
 <DriveFilePermission> ::=
         anyone|anyonewithlink|
         user:<EmailAddress>|group:<EmailAddress>|

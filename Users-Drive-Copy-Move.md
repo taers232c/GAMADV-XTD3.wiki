@@ -30,6 +30,16 @@
 <UniqueID> ::= id:<String>
 <UserItem> ::= <EmailAddress>|<UniqueID>|<String>
 
+<DriveFileACLRole> ::=
+        manager|organizer|owner|
+        contentmanager|fileorganizer|
+        contributor|writer|editor|
+        commenter|
+        viewer|reader
+<DriveFileACLRoleList> ::= "<DriveFileACLRole>(,<DriveFileACLRole>)*"
+<DriveFileACLType> ::= anyone|domain|group|user
+<DriveFileACLTypeList> ::= "<DriveFileACLType>(,<DriveFileACLType>)*"
+
 <DriveFileParentAttribute> ::=
         (parentid <DriveFolderID>)|
         (parentname <DriveFolderName>)|
@@ -89,6 +99,8 @@ gam <UserTypeEntity> copy drivefile <DriveFileEntity>
         [copysubfolderpermissions [<Boolean>]]
         [copysubfolderinheritedpermissions [<Boolean>]]
         [copysubfoldernoninheritedpermissions never|always|syncallfolders|syncupdatedfolders]
+        [copypermissionroles <DriveFileACLRoleList>]
+        [copypermissiontypes <DriveFileACLTypeList>]
         [copysheetprotectedranges [<Boolean>]]
         [copysheetprotectedrangesinheritedpermissions [<Boolean>]]
         [copysheetprotectedrangesnoninheritedpermissions [<Boolean>]]
@@ -240,7 +252,7 @@ on a Shared Drive.
 When a folder is copied, its permissions are not copied; these options control copying permissions for folders. For options
 of the form `option [<Boolean>]`; if `<Boolean>` is omitted, `true` is assumed.
 
-When copied, a target folder inherits the permissions of its parent folder; these options control whether/how GAM copies the existing source folder permissions;
+When copied, a target folder inherits the permissions of its parent folder; these options control whether/how GAM copies the existing source folder permissions.
 The default values of options introduced in version 6.14.00 are set to match the behavior of earlier versions.
 
 When `mergewithparent` is `true`:
@@ -282,6 +294,13 @@ When `syncallfolders` or `syncupdatedfolders` is specified:
 * A permission on the source folder has been removed since the last copy; it will be removed from the target folder.
 * A permission role on the source folder has been changed since the last copy; it will be updated on the target folder.
 * A permission expiration time on the source folder has been added/changed/removed since the last copy; it will be added/changed/removed on the target folder.
+
+### General
+By default, permissions of all roles are copied from the source to the destination where appropriate. Use `copypermissionroles <DriveFileACLRoleList>`
+to specify a specific set permission roles to copy.
+
+By default, permissions of all types are copied from the source to the destination where appropriate. Use `copypermissiontypes <DriveFileACLTypeList>`
+to specify a specific set permission types to copy.
 
 When `excludepermissionsfromdomains <DomainNameList>` is specified, any ACL that references a domain in `<DomainNameList>` will not be copied.
 
