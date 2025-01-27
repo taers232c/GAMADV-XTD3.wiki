@@ -14,6 +14,7 @@
 - [Display Shared Drives](#display-shared-drives)
 - [Display List of Shared Drives in an Organizational Unit other than /](#display-list-of-shared-drives-in-an-organizational-unit-other-than-)
 - [Display List of Shared Drives in an Organizational Unit](#display-list-of-shared-drives-in-an-organizational-unit)
+- [Display all Shared Drives with no members](#display-all-shared-drives-with-no-members)
 - [Display all Shared Drives with no organizers](#display-all-shared-drives-with-no-organizers)
 - [Display all Shared Drives with a specific organizer](#display-all-shared-drives-with-a-specific-organizer)
 - [Display all Shared Drives without a specific organizer](#display-all-shared-drives-without-a-specific-organizer)
@@ -395,6 +396,12 @@ Print information about Shared Drives that have admin@domain.com as a member.
 ```
 gam user admin@domain.com print teamdrives
 ```
+
+## Display all Shared Drives with no members
+```
+gam print teamdrives query "memberCount = 0"
+```
+
 ## Display all Shared Drives with no organizers
 ```
 gam print teamdrives query "organizerCount = 0"
