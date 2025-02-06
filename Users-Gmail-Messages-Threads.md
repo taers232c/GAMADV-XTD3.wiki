@@ -640,7 +640,7 @@ By default, message attachment information is not displayed.
 * `attachmentnamepattern <RegularExpression>` - Limit the attachments shown to those whose names match `<RegularExpression>`
 
 ## Show only options
-These options are valid with `show'.
+These options are valid with `show`.
 
 By default, message attachment information is not displayed.
 * `showattachments` - Display message attachment content for MIME type text/plain, display filename, MIME type and size for other MIME types
@@ -648,7 +648,7 @@ By default, message attachment information is not displayed.
 * `attachmentnamepattern <RegularExpression>` - Limit the attachments shown to those whose names match `<RegularExpression>`
 
 ## Download attachments
-These options are valid with `show'.
+These options are valid with `show`.
 
 By default, message attachments are not downloaded.
 * `saveattachments` - Download message attachments
@@ -666,7 +666,7 @@ By default, when downloading attachments, an existing local file will not be ove
 * `overwrite false` - Do not overwite an existing file; add a numeric prefix and create a new file
 
 ## Upload attachments
-These options are valid with `show'.
+These options are valid with `show`.
 
 By default, message attachments are not uploaded to Google Drive.
 * `uploadattachments` - Upload message attachments
