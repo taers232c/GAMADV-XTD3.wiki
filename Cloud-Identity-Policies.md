@@ -344,9 +344,9 @@ gam show policies
 By default, all policies are displayed.
 * `filter <String>` - Display filtered policies, See https://cloud.google.com/identity/docs/reference/rest/v1beta1/policies/list
 * `group <RegularExpression>` - Only display policies whose group email address matches the `<RegularExpression>`
-* `ou|org|orgunit <RegularExpression> - Only display policies whose OU path matches the `<RegularExpression>`
+* `ou|org|orgunit <RegularExpression>` - Only display policies whose OU path matches the `<RegularExpression>`
 
-By default, policy warnings are displayed, use the 'nowarnings` option to suppress their display.
+By default, policy warnings are displayed, use the `nowarnings` option to suppress their display.
 
 By default,  additional API calls are made for `settings/workspace_marketplace.apps_allowlist`
 to get the application name for the application ID. Use option `noappnames` to suppress these calls.
@@ -363,9 +363,9 @@ gam print policies [todrive <ToDriveAttribute>*]
 By default, all policies are displayed:
 * `filter <String>` - Display filtered policies, See https://cloud.google.com/identity/docs/reference/rest/v1beta1/policies/list
 * `group <RegularExpression>` - Only display policies whose group email address matches the `<RegularExpression>`
-* `ou|org|orgunit <RegularExpression> - Only display policies whose OU path matches the `<RegularExpression>`
+* `ou|org|orgunit <RegularExpression>` - Only display policies whose OU path matches the `<RegularExpression>`
 
-By default, policy warnings are displayed, use the 'nowarnings` option to suppress their display.
+By default, policy warnings are displayed, use the `nowarnings` option to suppress their display.
 
 By default,  additional API calls are made for `settings/workspace_marketplace.apps_allowlist`
 to get the application name for the application ID. Use option `noappnames` to suppress these calls.

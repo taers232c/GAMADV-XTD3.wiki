@@ -612,7 +612,7 @@ The `dateheaderconverttimezone [<Boolean>]>` option converts `<SMTPDateHeader>` 
 * `headers all` - Display all SMTP headers
 * `headers <SMTPHeaderList>` - Display only the SMTP headers listed
 * `showbody` - Display the message body
-* `showhtml` - When used in conjunction with `showbody', display the message body if it is of type `text/html`
+* `showhtml` - When used in conjunction with `showbody`, display the message body if it is of type `text/html`
 * `showdate` - Display the message `internalDate`
 * `showlabels` - Display the message labels and count
   * `useronly` - Do not display system labels
