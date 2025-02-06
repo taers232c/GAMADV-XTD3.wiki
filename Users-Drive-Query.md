@@ -36,14 +36,14 @@ All non-alphanumeric characters in the file name are replaced by a space, and a 
 All matches are case-insensitive.
 
 There is a match when abc and def and ghi all have a prefix/full match of some token in the file name.
-* Linux/MacOS/Windows Command Prompt/Windows Power Shell - query "name contains 'abc def ghi'"
+* Linux/MacOS/Windows Command Prompt/Windows Power Shell - ```query "name contains 'abc def ghi'"```
 
 There is a match when abc and def and ghi all have a full match of some token in the file text.
-* Linux/MacOS/Windows Command Prompt/Windows Power Shell - query "fullText contains 'abc def ghi'"
+* Linux/MacOS/Windows Command Prompt/Windows Power Shell - ```query "fullText contains 'abc def ghi'"```
 
 There is a match when "abc def ghi" has a full match with a contiguous series of tokens in the file text.
-* Linux/MacOS/Windows Command Prompt - query "fullText contains '\"abc def ghi\"'"
-* Windows Power Shell - query 'fullText contains ''\"abc def ghi\"'''
+* Linux/MacOS/Windows Command Prompt - ```query "fullText contains '\"abc def ghi\"'"```
+* Windows Power Shell - ```query \'fullText contains ''\"abc def ghi\"'''```
 
 ***
 Here are details on how to search for public file properties.
