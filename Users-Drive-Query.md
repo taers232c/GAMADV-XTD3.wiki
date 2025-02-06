@@ -43,7 +43,7 @@ There is a match when abc and def and ghi all have a full match of some token in
 
 There is a match when "abc def ghi" has a full match with a contiguous series of tokens in the file text.
 * Linux/MacOS/Windows Command Prompt - ```query "fullText contains '\"abc def ghi\"'"```
-* Windows Power Shell - ```query \'fullText contains ''\"abc def ghi\"'''```
+* Windows Power Shell - ```query 'fullText contains ''\"abc def ghi\"'''```
 
 ***
 Here are details on how to search for public file properties.
