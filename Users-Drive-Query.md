@@ -34,20 +34,16 @@ Here are some details that aren't clear from the explanation above.
 
 All non-alphanumeric characters in the file name are replaced by a space, and a list of text tokens is produced.
 All matches are case-insensitive.
-On the command line, use \" to embed a " within the ''.
-
-query "name contains 'abc def ghi'"
-query "name contains '\"abc def ghi\"'"
 
 There is a match when abc and def and ghi all have a prefix/full match of some token in the file name.
+* Linux/MacOS/Windows Command Prompt/Windows Power Shell - query "name contains 'abc def ghi'"
 
-query "fullText contains 'abc def ghi'"
+There is a match when abc and def and ghi all have a full match of some token in the file text.
+* Linux/MacOS/Windows Command Prompt/Windows Power Shell - query "fullText contains 'abc def ghi'"
 
-There is a match when abc and def and ghi all have a full match of some token in the file name.
-
-query "fullText contains '\"abc def ghi\"'"
-
-There is a match when "abc def ghi" has a full match with a contiguous series of tokens in the file name.
+There is a match when "abc def ghi" has a full match with a contiguous series of tokens in the file text.
+* Linux/MacOS/Windows Command Prompt - query "fullText contains '\"abc def ghi\"'"
+* Windows Power Shell - query 'fullText contains ''\"abc def ghi\"'''
 
 ***
 Here are details on how to search for public file properties.
