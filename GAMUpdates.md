@@ -10,6 +10,15 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads-Installs-GAM7](https://github.com/taers232c/GAMADV-XTD3/wiki/Downloads-Installs) for Windows or other options, including manual installation
 
+### 7.03.06
+
+Added option `rawfields <BrowserFieldNameList>` to `gam info|print|show browsers` that allows
+specification of complex field lists with selected subfields.
+
+### 7.03.05
+
+Only used in GAM Team version
+
 ### 7.03.04
 
 Added option `security` to `gam create cigroup` that allows creation of a security group
