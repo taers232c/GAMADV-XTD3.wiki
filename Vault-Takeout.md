@@ -209,7 +209,7 @@ gam print vaultcounts [todrive <ToDriveAttributes>*]
 ## Create Vault Exports
 Create a Google Vault export request.
 ```
-gam create vaultexport|export matter <MatterItem> [name <String>] corpus calendar|drive|mail|groups|hangouts_chat|voice
+gam create vaultexport|export matter <MatterItem> [name <String>] corpus calendar|drive|gemini|groups|hangouts_chat|mail|voice
         (accounts <EmailAddressEntity>) | (orgunit|org|ou <OrgUnitPath>) | everyone
         (shareddrives|teamdrives <SharedDriveIDList>) | (rooms <RoomList>) | (sitesurl <URLList>)
         [scope all_data|held_data|unprocessed_data]
@@ -217,10 +217,12 @@ gam create vaultexport|export matter <MatterItem> [name <String>] corpus calenda
         [locationquery <StringList>] [peoplequery <StringList>] [minuswords <StringList>]
         [responsestatuses <AttendeeStatus>(,<AttendeeStatus>)*] [calendarversiondate <Date>|<Time>]
         [includeshareddrives <Boolean>] [driveversiondate <Date>|<Time>] [includeaccessinfo <Boolean>]
+        [driveclientsideencryption any|encrypted|unencrypted]
         [includerooms <Boolean>]
-        [excludedrafts <Boolean>] [format mbox|pst]
+        [excludedrafts <Boolean>] [mailclientsideencryption any|encrypted|unencrypted]
         [showconfidentialmodecontent <Boolean>] [usenewexport <Boolean>] [exportlinkeddrivefiles <Boolean>]
         [covereddata calllogs|textmessages|voicemails]
+        [format ics|mbox|pst|xml]
         [region any|europe|us] [showdetails|returnidonly]
 ```
 <MatterItem> specifies the matter name or ID the export should be associated with.
@@ -232,8 +234,9 @@ Specify the name of the export:
 Specify the corpus of data, this option is required:
 * `calendar`
 * `drive`
-* `mail`
+* `gemini`
 * `groups`
+* `mail`
 * `hangouts_chat`
 * `voice`
 
@@ -284,6 +287,9 @@ For `corpus drive`, you can specify advanced search options:
 * `driveversiondate <Date>|<Time>` - Search the versions of the Drive file as of the reference date. These timestamps are in GMT and rounded down to the given date.
 * `includeshareddrives False` - Do not include Shared Drives in the search, this is the default.
 * `includeshareddrives True` - Include Shared Drives in the search.
+* `driveclientsideencryption any` - Include both client-side encrypted and unencrypted content in search, this is the default.
+* `driveclientsideencryption encrypted` - Include client-side encrypted content only in search.
+* `driveclientsideencryption unencrypted` - Include client-side unencrypted content only in search.
 
 For `corpus drive`, you can specify whether to include access information for users with [indirect access](https://support.google.com/vault/answer/6099459#metadata) to the files:
 * `includeaccessinfo False` - Do not include access information for users with indirect access, this is the default
@@ -293,9 +299,12 @@ For `corpus hangouts_chat` you can specify advanced search options:
 * `includerooms False` - Do not include rooms, this is the default
 * `includerooms True` - Include rooms
 
-For `corpus mail`, you can specify whether to exclude draft messages:
+For `corpus mail`, you can specify advanced search options:
 * `excludedrafts False` - Do not exclude drafts, this is the default
 * `excludedrafts True` - Exclude drafts
+* `mailclientsideencryption any` - Include both client-side encrypted and unencrypted content in search, this is the default.
+* `mailclientsideencryption encrypted` - Include client-side encrypted content only in search.
+* `mailclientsideencryption unencrypted` - Include client-side unencrypted content only in search.
 
 For `corpus mail`, you can specify whether to export confidential mode content:
 * `showconfidentialmodecontent false` - Do not export confidential mode content
@@ -311,7 +320,15 @@ For `corpus mail`, you can specify whether to enable exporting linked Drive file
 
 See: https://support.google.com/vault/answer/4388708#new_gmail_export&zippy=%2Cfebruary-new-gmail-export-system-available
 
-For `corpus mail`, `corpus groups`, `corpus hangouts_chat`and `corpus voice`, you can specify the format of the exported data:
+For `corpus calendar`, you can specify the format of the exported data:
+* `format ics - Export in ICS format, this is the default
+* `format pst` - Export in PST format
+
+For `corpus drive`, you can not specify the format of the exported data,
+
+For `corpus gemini`, `format xml` is the only format of the exported data,
+
+For `corpus groups`, `corpus hangouts_chat`, `corpus mail` and `corpus voice`, you can specify the format of the exported data:
 * `format mbox` - Export in MBOX format, this is the default
 * `format pst` - Export in PST format
 
