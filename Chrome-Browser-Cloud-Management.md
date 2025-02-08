@@ -4,7 +4,7 @@
   - [API documentation](#api-documentation)
   - [Query documentation](#query-documentation)
   - [Definitions](#definitions)
-  - [Raw Fields[(#raw-fields)]
+  - [Raw Fields](#raw-fields)]
   - [Manage Chrome browsers](#manage-chrome-browsers)
     - [Update Chrome browsers](#update-chrome-browsers)
       - [Example: Add a new note to existing notes](#example-add-a-new-note-to-existing-notes)
