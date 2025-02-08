@@ -15,6 +15,8 @@ See [Downloads-Installs-GAM7](https://github.com/taers232c/GAMADV-XTD3/wiki/Down
 Added option `rawfields <BrowserFieldNameList>` to `gam info|print|show browsers` that allows
 specification of complex field lists with selected subfields.
 
+* See: https://github.com/taers232c/GAMADV-XTD3/wiki/Chrome-Browser-Cloud-Management#raw-fields
+
 ### 7.03.05
 
 Only used in GAM Team version
