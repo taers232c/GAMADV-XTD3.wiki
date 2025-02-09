@@ -16,7 +16,7 @@
 To use these commands you must add the 'Looker Studio API' to your project and update your service account authorization.
 ```
 gam update project
-gam user user@domain.com check serviceaccount
+gam user user@domain.com update serviceaccount
 ...
 [*] 35)  Looker Studio API (supports readonly)
 ```
