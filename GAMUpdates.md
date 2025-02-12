@@ -14,7 +14,7 @@ See [Downloads-Installs-GAM7](https://github.com/taers232c/GAMADV-XTD3/wiki/Down
 
 Added option `maxmessagesperthread <Number>` to `gam <UserTypeEntity> print|show threads`
 that limits the number of messages displayed per thread. The default is 0, there is no limit.
-For example, this can be used if you anly want to see the first message of each thread.
+For example, this can be used if you only want to see the first message of each thread.
 ```
 gam user user@domain.com print|show threads maxmessagesperthread 1
 ```

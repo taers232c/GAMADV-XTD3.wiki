@@ -567,7 +567,7 @@ By default, Gam displays all messages.
 
 By default, all messages in a thread are displayed with `print|show threads`.
 Use `maxmessagesperthread <Number>` to limit the number of messages displayed for a thread.
-For example, this can be used if you anly want to see the first message of each thread.
+For example, this can be used if you only want to see the first message of each thread.
 ```
 gam user user@domain.com print|show threads maxmessagesperthread 1
 ```
