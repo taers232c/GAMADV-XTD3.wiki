@@ -545,6 +545,7 @@ gam <UserTypeEntity> show messages|threads
         [countsonly|positivecountsonly] [useronly]
         [headers all|<SMTPHeaderList>] [dateheaderformat iso|rfc2822|<String>] [dateheaderconverttimezone [<Boolean>]]
         [showlabels] [delimiter <Character>] [showbody] [showhtml] [showdate] [showsize] [showsnippet]
+        [maxmessagesperthread <Number>]
         [showattachments [attachmentnamepattern <RegularExpression>] [noshowtextplain]]
         [saveattachments [attachmentnamepattern <RegularExpression>]]
             [targetfolder <FilePath>] [overwrite [<Boolean>]]
@@ -555,6 +556,7 @@ gam <UserTypeEntity> print messages|threads [todrive <ToDriveAttribute>*]
         [countsonly|positivecountsonly] [useronly]
         [headers all|<SMTPHeaderList>] [dateheaderformat iso|rfc2822|<String>] [dateheaderconverttimezone [<Boolean>]]
         [showlabels] [delimiter <Character>] [showbody] [showhtml] [showdate] [showsize] [showsnippet]
+        [maxmessagesperthread <Number>]
         [showattachments [attachmentnamepattern <RegularExpression>]]
         [convertcrnl]
 ```
@@ -562,6 +564,9 @@ gam <UserTypeEntity> print messages|threads [todrive <ToDriveAttribute>*]
 By default, Gam displays all messages.
 * `max_to_xxx` - Limit the number of messages that will be displayed
 * `includespamtrash` - Include messages in the Spam and Trash folders
+
+By default, all messages in a thread are displayed with `print|show threads`.
+Use `maxmessagesperthread <Number>` to limit the number of messages displayed for a thread.
 
 ## Display a specific set of messages
 * `ids <MessageIDEntity>` - A list of message ids
