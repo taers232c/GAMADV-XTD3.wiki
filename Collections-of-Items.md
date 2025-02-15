@@ -243,7 +243,7 @@ Data fields identified in a `csvkmd` argument.
         ownedby_others |
         root | mydrive |
         rootwithorphans|mydrivewithorphans |
-        sharedwithme_all |
+        sharedwithme |
         sharedwithme_mydrive |
         sharedwithme_notmydrive
 <DriveFileEntity> ::=
