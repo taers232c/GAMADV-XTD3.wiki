@@ -361,6 +361,18 @@ member_max_results
         how many should be retrieved in each API call
         Default: 200
         Range: 1 - 200
+member_max_results_ci_basic
+        When retrieving lists of Cloud Identity Group members from API
+        with the minimal option,
+        how many should be retrieved in each API call
+        Default: 1000
+        Range: 1 - 1000
+member_max_results_ci_full
+        When retrieving lists of Cloud Identity Group members from API
+        with either the basic or full options,
+	how many should be retrieved in each API call
+        Default: 500
+        Range: 1 - 500
 message_batch_size
         When deleting or modifying Gmail messages,
         how many should be processed in each batch
