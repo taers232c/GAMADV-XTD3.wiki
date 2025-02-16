@@ -1,5 +1,10 @@
 See [Upgrade GAMADV-XTD3 to GAM7](https://github.com/taers232c/GAMADV-XTD3/wiki/How-to-Upgrade-GAMADV-XTD3-to-GAM7)
 
+### 7.04.04
+
+Updated `gam print group-members|cigroup-members` to include the `email` column
+when `fields <MembersFieldNameList>` did not include `email`.
+
 ### 7.04.03
 
 Added option `minimal|basic|full` to `gam print cigroup-members`:
