@@ -14,13 +14,13 @@ See [Downloads-Installs-GAM7](https://github.com/taers232c/GAMADV-XTD3/wiki/Down
 
 Added option `minimal|basic|full` to `gam print cigroup-members`:
 * `minimal` - Fields displayed: group, id, role, email
-* `basic` - Fields displayed: group, type, id, role, email
-* `full` - Fields displayed: group, type, id, role, email, createTime, updateTime; this is the default
+* `basic` - Fields displayed: group, type, id, role, email, expireTime
+* `full` - Fields displayed: group, type, id, role, email, createTime, updateTime, expireTime; this is the default
 
 Added option `minimal|basic|full` to `gam show cigroup-members`:
 * `minimal` - Fields displayed: role, email
-* `basic` - Fields displayed: type, role, email
-* `full` - Fields displayed: type, role, email, createTime, updateTime; this is the default
+* `basic` - Fields displayed: type, role, email, expireTime
+* `full` - Fields displayed: type, role, email, createTime, updateTime, expireTime; this is the default
 
 Upgraded `gam print cigroup-members ... recursive` to display sub-group email addresses rather than IDs.
 

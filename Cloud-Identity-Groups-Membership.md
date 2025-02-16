@@ -398,8 +398,8 @@ these options specify which fields to display:
 
 You can control the fields displayed:
 * `minimal` - Fields displayed: group, id, role, email
-* `basic` - Fields displayed: group, type, id, role, email
-* `full` - Fields displayed: group, type, id, role, email, createTime, updateTime; this is the default
+* `basic` - Fields displayed: group, type, id, role, email, expireTime
+* `full` - Fields displayed: group, type, id, role, email, createTime, updateTime, expireTime; this is the default
 
 By default, the group email address is always shown, you can suppress it with the `nogroupemail` option.
 
@@ -480,8 +480,8 @@ The `includederivedmembership` option makes less API calls but doesn't show hier
 
 You can control the fields displayed:
 * `minimal` - Fields displayed: role, email
-* `basic` - Fields displayed: type, role, email
-* `full` - Fields displayed: type, role, email, createTime, updateTime; this is the default
+* `basic` - Fields displayed: type, role, email, expireTime
+* `full` - Fields displayed: type, role, email, createTime, updateTime, expireTime; this is the default
 
 ### Display group structure
 To see a group's structure of nested groups use the `type group` option.
@@ -496,5 +496,5 @@ Group: testgroup5@domain.com
 ```
 To show the structure of all groups you can do the following; it will be time consuming for a large number of groups.
 ```
-gam redirect stdout ./groups.txt show group-members types group
+gam redirect stdout ./groups.txt show cigroup-members types group
 ```
