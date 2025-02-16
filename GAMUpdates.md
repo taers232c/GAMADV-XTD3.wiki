@@ -22,6 +22,8 @@ Added option `minimal|basic|full` to `gam show cigroup-members`:
 * `basic` - Fields displayed: type, role, email
 * `full` - Fields displayed: type, role, email, createTime, updateTime; this is the default
 
+Upgraded `gam print cigroup-members ... recursive` to display sub-group email addresses rather than IDs.
+
 ### 7.04.02
 
 Improved output formatting for the following commands:
