@@ -39,7 +39,16 @@ gam user user@domain.com update serviceaccount
 <MeetSpaceName> ::= spaces/<String> | <String>
 <MeetSpaceOptions> ::=
         accesstype open|trusted|restricted |
-        entrypointaccess all|creatorapponly
+        entrypointaccess all|creatorapponly |
+        moderation <Boolean> |
+        chatrestriction hostsonly|norestriction |
+        reactionrestriction hostsonly|norestriction |
+        presentrestriction hostsonly|norestriction |
+        defaultjoinasviewer <Boolean> |
+        firstjoiner hostsonly|anyone |
+        recording <Boolean> |
+        transcription <Boolean> |
+        smartnotes <Boolean>
 ```
 
 ## Manage Meet Spaces
