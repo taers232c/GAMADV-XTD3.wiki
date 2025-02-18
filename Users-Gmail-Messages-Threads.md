@@ -45,6 +45,25 @@ Block emails between specific user groups
 ## Query documentation
 * https://support.google.com/mail/answer/7190
 
+The document above shows the following  queries in the left column;
+they don't work, use the query in the right column
+
+| Fails | Works |
+|-------|-------|
+| has:yellow-star | l:^ss_sy |
+| has:blue-star | l:^ss_sb |
+| has:red-star | l:^ss_sr |
+| has:orange-star | l:^ss_so |
+| has:green-star | l:^ss_sg |
+| has:purple-star | l:^ss_sp |
+| has:red-bang | l:^ss_cr |
+| has:yellow-bang | l:^ss_cy |
+| has:blue-info | l:^ss_cb |
+| has:orange-guillemet | l:^ss_co |
+| has:green-check | l:^ss_cg |
+| has:purple-question | l:^ss_cp |
+
+
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)
 * [Command data from Google Docs/Sheets/Storage](Command-Data-From-Google-Docs-Sheets-Storage)
