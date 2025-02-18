@@ -46,7 +46,7 @@ Block emails between specific user groups
 * https://support.google.com/mail/answer/7190
 
 The document above shows the following  queries in the left column;
-they don't work, use the query in the right column
+they don't work, use the query in the right column.
 
 | Fails | Works |
 |-------|-------|
