@@ -63,6 +63,8 @@ they don't work, use the query in the right column.
 | has:green-check | l:^ss_cg |
 | has:purple-question | l:^ss_cp |
 
+This table and other suggestions came from:
+See: https://www.planetahuevo.es/uso-de-gmail-avanzado-saca-partido-a-tu-gmail/
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)
