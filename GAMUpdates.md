@@ -10,13 +10,23 @@ Note that the rollout may take 15 days.
 Added option `inheritedpermissionsdisabled [<Boolean>]` to `<DriveFileAttribute>`; this
 attribute can be set on folders.
 
-Added option `enforceexpansiveaccess [<Boolean>]` to all commands that delete or update
-drive file ACLs/permissions.
-
 Added `inheritedpermissionsdisabled` to `<DriveFieldName>`.
 
 Added `capabilities.candisableinheritedpermissions` and `capabilities.canenableinheritedpermissions`
 to `<DriveCapabilitiesSubfieldName>`.
+
+Added option `enforceexpansiveaccess [<Boolean>]` to all commands that delete or update
+drive file ACLs/permissions.
+```
+gam <UserTypeEntity> delete permissions
+gam <UserTypeEntity> delete drivefileacl
+gam <UserTypeEntity> update drivefileacl
+gam <UserTypeEntity> copy drivefile
+gam <UserTypeEntity> move drivefile
+gam <UserTypeEntity> transfer ownership
+gam <UserTypeEntity> claim ownership
+gam <UserTypeEntity> transfer drive
+```
 
 ### 7.04.05
 
@@ -32,7 +42,6 @@ the following options are added to `<MeetSpaceOptions>` used in `gam <UserTypeEn
         reactionrestriction hostsonly|norestriction |
         presentrestriction hostsonly|norestriction |
         defaultjoinasviewer <Boolean> |
-        firstjoiner hostsonly|anyone |
         recording <Boolean> |
         transcription <Boolean> |
         smartnotes <Boolean>
