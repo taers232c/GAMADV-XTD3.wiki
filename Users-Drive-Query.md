@@ -3,13 +3,13 @@
 - [Query documentation](#query-documentation)
 
 ## API documentation
-* https://developers.google.com/drive/v3/reference/files
+* [Google Drive API](https://developers.google.com/drive/api/v3/reference)
 
 ## Query documentation
-* https://developers.google.com/drive/api/v3/search-files
-* https://developers.google.com/drive/api/v3/ref-search-terms
-* https://developers.google.com/drive/labels/guides/search-label
-* https://developers.google.com/drive/activity/v2/reference/rest/v2/activity/query
+* [Search Files](https://developers.google.com/drive/api/v3/search-files)
+* [Search Terms](https://developers.google.com/drive/api/v3/ref-search-terms)
+* [Search Labels](https://developers.google.com/drive/labels/guides/search-label)
+* [Activity Query](https://developers.google.com/drive/activity/v2/reference/rest/v2/activity/query)
 
 From the dcoumentation above:
 ***

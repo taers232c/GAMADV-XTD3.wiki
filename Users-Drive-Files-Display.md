@@ -34,8 +34,8 @@
 - [Display files published to the web](#display-files-published-to-the-web)
 
 ## API documentation
-* https://developers.google.com/drive/api/v3/reference/files
-* https://support.google.com/a/answer/6105699
+* [Google Drive API](https://developers.google.com/drive/api/v3/reference)
+* [Third-party Apps](https://support.google.com/a/answer/6105699)
 
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)
