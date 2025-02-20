@@ -23,14 +23,14 @@
 - [Upload changes to Google Documents](#upload-changes-to-google-documents)
 
 ## API documentation
-* https://developers.google.com/drive/api/v3/reference/files
-* https://developers.google.com/drive/api/v3/ref-single-parent
-* https://developers.google.com/drive/api/v3/shared-drives-diffs
-* https://developers.google.com/drive/api/v3/shortcuts
-* https://support.google.com/a/answer/6105699
-* https://support.google.com/a/answer/7374057
-* https://support.google.com/a/users/answer/7338880
-* https://developers.google.com/docs/api/reference/rest
+* [Google Drive API](https://developers.google.com/drive/api/v3/reference)
+* [Shortcuts](https://developers.google.com/drive/api/guides/shortcuts)
+* [My Drive Shared Drive API differences](https://developers.google.com/drive/api/v3/shared-drives-diffs)
+* [Third-parth Apps](https://support.google.com/a/answer/6105699)
+* [Move content to Shared Drives](https://support.google.com/a/answer/7374057)
+* [Shared Drive Limits](https://support.google.com/a/users/answer/7338880)
+* [Google Docs API](https://developers.google.com/docs/api/reference/rest)
+* [Limited Access](https://workspaceupdates.googleblog.com/2025/02/updating-access-experience-in-google-drive.html)
 
 ## Folders with Limited Access Beta
 
