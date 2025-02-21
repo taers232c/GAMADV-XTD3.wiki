@@ -1,6 +1,5 @@
 # Groups
 - [API documentation](#api-documentation)
-- [Name guidelines](#name-guidelines)
 - [Query documentation](#query-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Cloud Identity Groups](#cloud-identity-groups)
@@ -20,18 +19,16 @@
 - [Display group counts](#display-group-counts)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/directory/reference/rest/v1/groups
-* https://developers.google.com/admin-sdk/groups-settings/v1/reference/groups
-* https://cloud.google.com/identity/docs/groups
-* https://cloud.google.com/identity/docs/reference/rest/v1/groups
-* https://support.google.com/a/answer/10427204
-
-## Name guidelines
-* https://support.google.com/a/answer/9193374
+* [API Overview](https://support.google.com/a/answer/10427204)
+* [Directory API - Groups](https://developers.google.com/admin-sdk/directory/reference/rest/v1/groups)
+* [Group Settings API](https://developers.google.com/admin-sdk/groups-settings/v1/reference/groups)
+* [Cloud Identity Groups Overview](https://cloud.google.com/identity/docs/groups)
+* [Cloud Identity API - Groups]https://cloud.google.com/identity/docs/reference/rest/v1/groups
+* [Name guidelines](https://support.google.com/a/answer/9193374)
 
 ## Query documentation
-* https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
-* https://cloud.google.com/identity/docs/reference/rest/v1/groups#dynamicgroupquery
+* [Search Groups](https://developers.google.com/admin-sdk/directory/v1/guides/search-groups)
+* [Dynamic Group Query](https://cloud.google.com/identity/docs/reference/rest/v1/groups#dynamicgroupquery)
 
 ## Cloud Identity Groups
 * https://gsuiteupdates.googleblog.com/2020/08/new-api-cloud-identity-groups-google.html
