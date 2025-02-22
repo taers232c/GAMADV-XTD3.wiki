@@ -7,13 +7,13 @@
 - [Display contact delegates](#display-contact-delegates)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/contact-delegation/reference/rest/v1/admin.contacts.v1.users.delegates
+* [Contact Delegation API](https://developers.google.com/admin-sdk/contact-delegation/reference/rest/v1/admin.contacts.v1.users.delegates)
 
 ## Notes
 Contact delegation must be enabled, see the following:
 
-* https://support.google.com/contacts/answer/2590392
-* https://support.google.com/a/answer/60218?sjid=15009482130973386336-NA
+* [Contact Delegation Notes](https://support.google.com/contacts/answer/2590392)
+* [Directory Sharing Notes](https://support.google.com/a/answer/60218?sjid=15009482130973386336-NA)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)

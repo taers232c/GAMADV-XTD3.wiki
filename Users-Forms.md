@@ -10,7 +10,7 @@
 - [Combine Form Information](#combine-form-information)
 
 ## API documentation
-* https://developers.google.com/forms/api/reference/rest
+* [Forms API](https://developers.google.com/forms/api/reference/rest)
 
 ## Notes
 To use these commands you must add the 'Forms API' to your project and update your service account authorization.

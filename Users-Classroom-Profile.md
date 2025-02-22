@@ -4,7 +4,7 @@
 - [Display Classroom profile](#display-classroom-profile)
 
 ## API documentation
-* https://developers.google.com/classroom/reference/rest/v1/userProfiles/get
+* [Classroom API - User Profiles](ttps://developers.google.com/classroom/reference/rest/v1/userProfiles/get)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)
