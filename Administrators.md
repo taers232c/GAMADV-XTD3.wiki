@@ -1,5 +1,4 @@
 # Administrators
-- [Administrator roles documentation](#administrator-roles-documentation)
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
 - [Display administrative privileges](#display-administrative-privileges)
@@ -10,13 +9,12 @@
 - [Display administrators](#display-administrators)
 - [Copy roles from one administrator to another](#copy-roles-from-one-administrator-to-another)
 
-## Administrator roles documentation
-* https://support.google.com/a/answer/33325?ref_topic=4514341
 
 ## API documentation
-* https://developers.google.com/admin-sdk/directory/reference/rest/v1/privileges
-* https://developers.google.com/admin-sdk/directory/reference/rest/v1/roles
-* https://developers.google.com/admin-sdk/directory/reference/rest/v1/roleAssignments
+* [About Administrator roles](https://support.google.com/a/answer/33325?ref_topic=4514341)
+* [Directory API - Privileges](https://developers.google.com/admin-sdk/directory/reference/rest/v1/privileges)
+* [Directory API - Roles](https://developers.google.com/admin-sdk/directory/reference/rest/v1/roles)
+* [Directory API - Role SAssignments](https://developers.google.com/admin-sdk/directory/reference/rest/v1/roleAssignments)
 
 ## Definitions
 ```
