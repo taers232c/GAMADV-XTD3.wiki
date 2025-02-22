@@ -13,7 +13,8 @@
 - [Display calendar lists](#display-calendar-lists)
 
 ## API documentation
-* https://developers.google.com/google-apps/calendar/v3/reference/calendars
+* [Calendar API - Calendars](https://developers.google.com/google-apps/calendar/v3/reference/calendars)
+* [Calendar API - Calendar Lists](https://developers.google.com/google-apps/calendar/v3/reference/calendarList)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)

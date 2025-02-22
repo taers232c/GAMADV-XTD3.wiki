@@ -24,10 +24,9 @@
   - [Working location events](#working-location-events)
 
 ## API documentation
-* https://developers.google.com/calendar/v3/reference/events
-* https://developers.google.com/calendar/v3/reference/events/import
-* https://developers.google.com/calendar/api/guides/working-hours-and-location
-* https://developers.google.com/calendar/api/guides/event-types#birthday
+* [Calendar API - Events](https://developers.google.com/calendar/v3/reference/events)
+* [Focus Time/Out of Office/Working Location Events](https://developers.google.com/calendar/api/guides/working-hours-and-location)
+* [Birthday Events](https://developers.google.com/calendar/api/guides/event-types#birthday)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)
