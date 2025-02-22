@@ -11,10 +11,10 @@
 - [Bulk verify eligibility for invitation](#bulk-verify-eligibility-for-invitation)
 
 ## API documentation
-* https://support.google.com/a/answer/6178640
-* https://support.google.com/a/answer/11112794
-* https://cloud.google.com/identity/docs/how-to/manage-user-invitations
-* https://cloud.google.com/identity/docs/reference/rest/v1beta1/customers.userinvitations
+* [Cloud Identity API - User Invitations](https://cloud.google.com/identity/docs/reference/rest/v1beta1/customers.userinvitations)
+* [Migrate Unmanaged Users](https://support.google.com/a/answer/6178640)
+* [Find Unmanaged Users](https://support.google.com/a/answer/11112794)
+* [Manage User Invitations](https://cloud.google.com/identity/docs/how-to/manage-user-invitations)
 
 ## Notes
 Unmanaged accounts occur when a user registers for a personal Google account using an email address that matches your domain.

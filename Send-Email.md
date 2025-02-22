@@ -22,8 +22,8 @@ a message from a user's alternate sendas address.
 Added the option `mailbox <EmailAddress>` to `gam sendemail` to allow specifying the sender email address used in the Gmail API as different from `from <EmailAddress>`. 
 
 ## API documentation
-* https://developers.google.com/gmail/api/v1/reference/users/messages
-* https://support.google.com/a/answer/176600?hl=en
+* [Gmail API - Messages](https://developers.google.com/gmail/api/v1/reference/users/messages)
+* [Send Email from Printer/Scanner](https://support.google.com/a/answer/176600)
 
 ## Definitions
 * [Command data from Google Docs/Sheets/Storage](Command-Data-From-Google-Docs-Sheets-Storage)

@@ -23,14 +23,15 @@
 - [Commands not applicable to Shared Drives](#commands-not-applicable-to-shared-drives)
 
 ## API documentation
-* [Drive API - Files](https://developers.google.com/drive/v3/reference/files)
+* [Drive API - Drives](https://developers.google.com/drive/api/reference/rest/v3/drives)
+* [Drive API - Files](https://developers.google.com/drive/api/reference/rest/v3/files)
 * [Manage Shared Drives]https://developers.google.com/drive/v3/web/manage-teamdrives#managing_team_drives_for_domain_administrators
 * [Move content to Shared Drives](https://support.google.com/a/answer/7374057)
 * [Shared Drive Limits](https://support.google.com/a/users/answer/7338880)
 * [Shared Drives in Org Units](https://support.google.com/a/answer/7337635)
 
 ## Query documentation
-* [Shared Drives Search](https://developers.google.com/drive/api/v3/search-shareddrives)
+* [Shared Drives Search](https://developers.google.com/drive/api/guides/search-shareddrives)
 
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)

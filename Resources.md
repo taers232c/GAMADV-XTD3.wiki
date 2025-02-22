@@ -14,12 +14,12 @@
 - [Display resource calendar ACLs](#display-resource-calendar-acls)
 
 ## API documentation
-* https://support.google.com/a/answer/1033925
-* https://support.google.com/a/answer/7540850
-* https://developers.google.com/admin-sdk/directory/reference/rest/v1/resources.calendars
-* https://developers.google.com/admin-sdk/directory/reference/rest/v1/resources.buildings
-* https://developers.google.com/admin-sdk/directory/reference/rest/v1/resources.features
-* https://developers.google.com/my-business/reference/rest/v4/PostalAddress
+* [Use Calendar Resources](https://support.google.com/a/answer/7540850)
+* [Create Buildings, Features, Calendar Resources]( https://support.google.com/a/answer/1033925)
+* [Directory API - Buildings](https://developers.google.com/admin-sdk/directory/reference/rest/v1/resources.buildings)
+* [Directory API - Features](https://developers.google.com/admin-sdk/directory/reference/rest/v1/resources.features)
+* [Directory API - Calendar Resources](https://developers.google.com/admin-sdk/directory/reference/rest/v1/resources.calendars)
+* [Postal Addresses](https://developers.google.com/my-business/reference/rest/v4/PostalAddress)
 
 As resource calendar ids can contain spaces, some care must be used when entering `<ResourceID>` and `<ResourceEntity>`.
 Suppose you have an resource calendar `Foo Bar`. To get information about it you enter the command: `gam info resource "Foo Bar"`

@@ -27,10 +27,10 @@
   - [Download a Takeout Bucket](#download-a-takeout-bucket)
 
 ## API documentation
-* https://developers.google.com/vault/reference/rest/
-* https://developers.google.com/vault/reference/rest/v1/matters.holds#CorpusQuery
-* https://support.google.com/vault/answer/6099459#metadata
-* https://support.google.com/vault/answer/4388708#new_gmail_export&zippy=%2Cfebruary-new-gmail-export-system-available
+* [Vault API](https://developers.google.com/vault/reference/rest)
+* [Vault API - Holds CorpusQuery](https://developers.google.com/vault/reference/rest/v1/matters.holds#CorpusQuery)
+* [Vault API - Drive Export Access](https://support.google.com/vault/answer/6099459#metadata)
+* [Vault API - Gmail Export Format](https://support.google.com/vault/answer/4388708#new_gmail_export&zippy=%2Cfebruary-new-gmail-export-system-available)
 
 ## Query documentation
 * https://support.google.com/vault/answer/2474474

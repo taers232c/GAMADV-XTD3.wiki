@@ -9,8 +9,8 @@
 - [Display Resold Subscriptions](#display-resold-subscriptions)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/reseller/v1/reference/customers
-* https://developers.google.com/admin-sdk/reseller/v1/reference/subscriptions
+* [Reseller API - Customers](https://developers.google.com/admin-sdk/reseller/v1/reference/customers)
+* [Reseller API - Subscriptions](https://developers.google.com/admin-sdk/reseller/v1/reference/subscriptions)
 
 ## Notes
 
