@@ -10,7 +10,7 @@
 - [Display Looker Studio permissions](#display-looker-studio-permissions)
 
 ## API documentation
-* https://developers.google.com/looker-studio/integrate/api/reference
+* [Looker Studio API](https://developers.google.com/looker-studio/integrate/api/reference)
 
 ## Notes
 To use these commands you must add the 'Looker Studio API' to your project and update your service account authorization.

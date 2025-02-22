@@ -1,4 +1,4 @@
-# Users - Keep
+o# Users - Keep - Notes
 - [API documentation](#api-documentation)
 - [Notes](#notes)
 - [Definitions](#definitions)
@@ -12,7 +12,7 @@
 - [Examples](#examples)
 
 ## API documentation
-* https://developers.google.com/keep/api/reference/rest
+* [Keep API](https://developers.google.com/keep/api/reference/rest)
 
 ## Notes
 To use these commands you must add the 'Keep API' to your project and update your service account authorization.

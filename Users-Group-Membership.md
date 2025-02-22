@@ -19,8 +19,9 @@
   - [Display group addresses in CSV format](#display-group-addresses-in-csv-format)
   - [Display groups and their parents](#display-groups-and-their-parents)
 - [Add a target user to the same groups as a source user](#add-a-target-user-to-the-same-groups-as-a-source-user)
+
 ## API documentation
-* https://developers.google.com/admin-sdk/directory/v1/reference/members
+* [Admin SDK API - Members](https://developers.google.com/admin-sdk/directory/v1/reference/members)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)
