@@ -56,9 +56,9 @@ Google requires that you have a Chat Bot configured in order to use the Chat API
 * [Chat API - Members](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.members/list)
 * [Chat API - Messages](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages/list)
 * [Chat API - Events](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.spaceEvents/list)
-* [Apps in Google Chat]https://support.google.com/chat/answer/7655820)
-* [Manage Spaces in Admin Console]https://support.google.com/a/answer/13369245)
-* [Predefined permission settings]https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces#Space.FIELDS.predefined_permission_settings)
+* [Apps in Google Chat](https://support.google.com/chat/answer/7655820)
+* [Manage Spaces in Admin Console](https://support.google.com/a/answer/13369245)
+* [Predefined permission settings](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces#Space.FIELDS.predefined_permission_settings)
 
 ## Query documentation
 * [Search Spaces](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces/search)
