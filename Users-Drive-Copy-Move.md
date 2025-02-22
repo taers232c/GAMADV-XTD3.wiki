@@ -14,9 +14,9 @@
   - [Move content of a Shared Drive to another Shared Drive](#move-content-of-a-shared-drive-to-another-shared-drive)
 
 ## API documentation
-* https://developers.google.com/drive/api/v3/reference/files
-* https://support.google.com/a/answer/7374057
-* https://support.google.com/a/users/answer/7338880
+* [Drive API - Files](https://developers.google.com/drive/api/v3/reference/files)
+* [Move content to Shared Drives](https://support.google.com/a/answer/7374057)
+* [Shared Drive Limits](https://support.google.com/a/users/answer/7338880)
 
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)

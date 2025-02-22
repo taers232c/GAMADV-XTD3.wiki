@@ -11,9 +11,8 @@
 - [Map All ACLs from an old domain to a new domain](#map-all-acls-from-an-old-domain-to-a-new-domain)
 
 ## API documentation
-* https://developers.google.com/drive/api/v3/reference/permissions
-* https://developers.google.com/drive/api/v3/ref-single-parent
-* https://support.google.com/a/users/answer/13005112#set-expiration-date
+* [Drive API - Permissions](https://developers.google.com/drive/api/v3/reference/permissions)
+* [Shortcuts](https://developers.google.com/drive/api/guides/shortcuts)
 
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)

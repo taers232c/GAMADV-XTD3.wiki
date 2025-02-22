@@ -6,7 +6,7 @@
 - [Claim ownership of files that other users own](#claim-ownership-of-files-that-other-users-own)
 
 ## API documentation
-* https://developers.google.com/drive/api/v3/reference/files
+* [Drive API - Files](https://developers.google.com/drive/api/v3/reference/files)
 
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)

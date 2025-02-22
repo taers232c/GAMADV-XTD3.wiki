@@ -6,9 +6,9 @@
 - [GAM Data Transfers](#gam-data-transfers)
 
 ## API documentation
-* https://developers.google.com/drive/api/v3/reference/files
-* https://developers.google.com/drive/api/v3/ref-single-parent
-* https://support.google.com/a/answer/1247799
+* [Drive API - Files])https://developers.google.com/drive/api/v3/reference/files)
+* [Shortcuts](https://developers.google.com/drive/api/guides/shortcuts)
+* [Prepare account for transfer](https://support.google.com/a/answer/1247799)
 
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)

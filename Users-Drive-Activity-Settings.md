@@ -6,9 +6,8 @@
 - [Display drive settings](#display-drive-settings)
 
 ## API documentation
-* https://developers.google.com/drive/api/v3/reference/files
-* https://developers.google.com/drive/activity/v2/migrating
-* https://developers.google.com/drive/activity/v2/reference/rest
+* [Drive API - Files](https://developers.google.com/drive/api/v3/reference/files)
+* [Drive Activity API](https://developers.google.com/drive/activity/v2/reference/rest)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)
@@ -66,11 +65,8 @@
 ```
 
 ## Display drive activity
-Google has introduced Drive Activity API v2; it adds time and action filtering and has reorganized the format of the data.
-Drive Activity API v1 has been deprecated.
-* https://developers.google.com/drive/activity/v2/migrating
 ```
-gam <UserTypeEntity> print driveactivity [v2] [todrive <ToDriveAttributes>*]
+gam <UserTypeEntity> print driveactivity [todrive <ToDriveAttributes>*]
         [(fileid <DriveFileID>)|(folderid <DriveFolderID>)|
          (drivefilename <DriveFileName>)|(drivefoldername <DriveFolderName>)|
          (query <QueryDriveFile>)]
@@ -81,7 +77,6 @@ gam <UserTypeEntity> print driveactivity [v2] [todrive <ToDriveAttributes>*]
         [idmapfile <FileName>|(gsheet <UserGoogleSheet>) [charset <String>] [columndelimiter <Character>] [noescapechar <Boolean>]  [quotechar <Character>]]
         [stripcrsfromname] [formatjson [quotechar <Character>]]
 ```
-By default, Drive Activity API v2 is used; the `v2` option is ignored.
 
 By default, drive activity for all files in the top level of My Drive will be displayed.
 * `fileid <DriveFileID>` - Display drive activity for file `<DriveFileID>`
@@ -111,8 +106,6 @@ gam config auto_batch_min 1 redirect csv DriveSettings.csv multiprocess all user
 ```
 Then, use the `idmapfile DriveSettings.csv` option to have Gam generate a `user.emailAddress` column. The columns `email' and `permissionId`
 must be present in the file.
-
-In the v2 API, the style of response does not change based on the consolidation strategy, as the returned DriveActivity always contains the full set of actors, targets, and actions.
 
 By default, Gam calls the API with a consolidation strategy of `none`; use these options to alter that behavior
 * `consolidationstrategy legacy` - The individual activities are consolidated using the legacy strategy

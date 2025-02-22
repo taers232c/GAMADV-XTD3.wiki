@@ -7,7 +7,7 @@
 - [Display file revisions](#display-file-revisions)
 
 ## API documentation
-* https://developers.google.com/drive/api/v3/reference/revisions
+* [Drive API - Revisions](https://developers.google.com/drive/api/v3/reference/revisions)
 
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)

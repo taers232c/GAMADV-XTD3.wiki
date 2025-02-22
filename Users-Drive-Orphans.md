@@ -4,7 +4,7 @@
 - [Collect orphaned files](#collect-orphaned-files)
 
 ## API documentation
-* https://developers.google.com/drive/v3/reference/files
+* [Drive API - Files](https://developers.google.com/drive/v3/reference/files)
 
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)

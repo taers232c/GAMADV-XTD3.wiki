@@ -9,8 +9,8 @@
 - [Delete stale shortcuts](#delete-stale-shortcuts)
 
 ## API documentation
-* https://developers.google.com/drive/api/v3/reference/files
-* https://developers.google.com/drive/api/v3/shortcuts
+* [Drive API - Files](https://developers.google.com/drive/api/v3/reference/files)
+* [Shortcuts](https://developers.google.com/drive/api/v3/shortcuts)
 
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)

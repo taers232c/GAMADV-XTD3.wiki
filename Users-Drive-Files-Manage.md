@@ -22,7 +22,7 @@
 - [Upload changes to Google Documents](#upload-changes-to-google-documents)
 
 ## API documentation
-* [Google Drive API](https://developers.google.com/drive/api/v3/reference)
+* [Drive API](https://developers.google.com/drive/api/v3/reference)
 * [Shortcuts](https://developers.google.com/drive/api/guides/shortcuts)
 * [Third-party Apps](https://support.google.com/a/answer/6105699)
 * [Move content to Shared Drives](https://support.google.com/a/answer/7374057)

@@ -14,22 +14,22 @@
 - [Repair an uneditable sheet within a spreadsheet](#repair-an-uneditable-sheet-within-a-spreadsheet)
 
 ## API documentation
-* https://developers.google.com/sheets/api/reference/rest/
-* https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets/create
-* https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets/batchUpdate
-* https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets.values#ValueRange
-* https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets.values/append
-* https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets.values/append#InsertDataOption
-* https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets.values/batchUpdate
-* https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets.values/batchClear
-* https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets.values/batchGet
-* https://developers.google.com/sheets/api/reference/rest/v4/Dimension
-* https://developers.google.com/sheets/api/reference/rest/v4/ValueRenderOption
-* https://developers.google.com/sheets/api/reference/rest/v4/DateTimeRenderOption
+* [Sheets API](https://developers.google.com/sheets/api/reference/rest)
+* [Sheets API - Create](https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets/create)
+* [Sheets API - Batch Update](https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets/batchUpdate)
+* [Sheets API - Values](https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets.values#ValueRange)
+* [Sheets API - Values Append](https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets.values/append)
+* [Sheets API - Insert Data](https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets.values/append#InsertDataOption)
+* [Sheets API - Values Batch Update](https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets.values/batchUpdate)
+* [Sheets API - Values Batch Clear](https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets.values/batchClear)
+* [Sheets API - Values Batch Get](https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets.values/batchGet)
+* [Sheets API - Dimension](https://developers.google.com/sheets/api/reference/rest/v4/Dimension)
+* [Sheets API - Value Render](https://developers.google.com/sheets/api/reference/rest/v4/ValueRenderOption)
+* [Sheets API - DateTime Render](https://developers.google.com/sheets/api/reference/rest/v4/DateTimeRenderOption)
 
 ## Query documentation
-* https://developers.google.com/drive/api/v3/search-files
-* https://developers.google.com/drive/api/v3/ref-search-terms
+* [Search Files](https://developers.google.com/drive/api/v3/search-files)
+* [Search Terms](https://developers.google.com/drive/api/v3/ref-search-terms)
 
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)

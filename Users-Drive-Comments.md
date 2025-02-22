@@ -5,7 +5,7 @@
 - [Display file comments](#display-file-comments)
 
 ## API documentation
-* https://developers.google.com/drive/api/v3/reference/comments
+* [Drive API - Comments](https://developers.google.com/drive/api/v3/reference/comments)
 
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)
