@@ -1,22 +1,13 @@
 # Users - Classification Labels
+- [Notes](#notes)
 - [API documentation](#api-documentation)
 - [Query documentation](Users-Drive-Query)
-- [Notes](#notes)
 - [Definitions](#definitions)
-- [Introduction](#introduction)
+- [Admin Access](#admin-access)
 - [Display Classification Labels](#display-classification-labels)
 - [Manage Classification Label Permissions](#manage-classification-label-permissions)
 - [Display Classification Label Permissions](#display-classification-label-permissions)
 - [Process Drive File Classification Labels](#process-drive-file-classification-labels)
-
-## API documentation
-* https://support.google.com/a/answer/9292382
-* https://developers.google.com/drive/labels/guides/overview
-* https://developers.google.com/drive/labels/guides/authorize
-* https://developers.google.com/drive/labels/reference/rest/v2/labels
-* https://developers.google.com/drive/labels/reference/rest/v2/labels.permissions
-* https://developers.google.com/drive/api/guides/about-labels
-* https://developers.google.com/drive/api/v3/reference/files
 
 ## Notes
 To use these commands you must add the 'Drive Labels API' to your project and update your service account authorization.
@@ -33,6 +24,14 @@ Education Standard and Education Plus
 Essentials, Enterprise Essentials, and Enterprise Essentials Plus
 G Suite Business
 ```
+
+## API documentation
+* [Classification labels admin](https://support.google.com/a/answer/9292382)
+* [Labels Overview](https://developers.google.com/drive/api/guides/about-labels)
+* [Drive Labels API - Overview](https://developers.google.com/drive/labels/guides/overview)
+* [Drive Labels API - Labels](https://developers.google.com/drive/labels/reference/rest/v2/labels)
+* [Drive Labels API - Permissions](https://developers.google.com/drive/labels/reference/rest/v2/labels.permissions)
+* [Drive API - Files](https://developers.google.com/drive/api/v3/reference/files)
 
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)
@@ -98,7 +97,7 @@ G Suite Business
         zh-tw  # Chinese Taiwan
 ```
 
-## Introduction
+## Admin Access
 A domain administrator with the Drive and Docs administrator privilege can search for Shared Drives or update permissions for Shared Drives
 owned by their organization, regardless of the admin's membership in any given Shared Drive.
 
