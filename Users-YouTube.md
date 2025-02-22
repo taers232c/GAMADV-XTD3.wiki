@@ -6,7 +6,7 @@
 - [Display Owned YouTube Channels](#display-owned-youtube-channels)
 
 ## API documentation
-* https://developers.google.com/youtube/v3/docs/channels/list
+* [YouTube Data API - Channels List](https://developers.google.com/youtube/v3/docs/channels/list)
 
 ## Notes
 To use these commands you must add the 'YouTube API' to your project and update your service account authorization.

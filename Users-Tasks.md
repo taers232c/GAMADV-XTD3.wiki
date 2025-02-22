@@ -15,7 +15,7 @@
 - [Display Task Lists](#display-task-lists)
 
 ## API documentation
-* https://developers.google.com/tasks/reference/rest
+* [Tasks API](https://developers.google.com/tasks/reference/rest)
 
 ## Notes
 To use these commands you must add the 'Tasks API' to your project and update your service account authorization.

@@ -51,8 +51,8 @@ gam user user@domain.com update serviceaccount
 ```
 
 ## API documentation
-* https://developers.google.com/people/api/rest
-* https://developers.google.com/people/contacts-api-migration
+* [People API](https://developers.google.com/people/api/rest)
+* [Contacts Migration](https://developers.google.com/people/contacts-api-migration)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)
