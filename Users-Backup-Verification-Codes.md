@@ -5,7 +5,7 @@
 - [Display backup verification codes](#display-backup-verification-codes)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/directory/reference/rest/v1/verificationCodes
+* [Admin SDK API - Verification Codes](https://developers.google.com/admin-sdk/directory/reference/rest/v1/verificationCodes)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)

@@ -10,7 +10,7 @@
 - [Examples](#examples)
 
 ## API documentation
-* https://developers.google.com/analytics/devguides/config/admin/v1/rest
+* [Analytics Admin API](https://developers.google.com/analytics/devguides/config/admin/v1/rest)
 
 ## Notes
 To use these commands you must add 'Analytics API' and 'Analytics Admin API' to your project and update your service account authorization.

@@ -1,3 +1,4 @@
+
 # Users - Signout and Turn off 2-Step Verification
 - [API documentation](#api-documentation)
 - [Definitions](#definitions)
@@ -5,8 +6,8 @@
 - [Turn off 2-Step Verification](#turn-off-2-step-verification)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/directory/reference/rest/v1/users/signOut
-* https://developers.google.com/admin-sdk/directory/reference/rest/v1/twoStepVerification/turnOff
+* [Admin SDK API - Signout](https://developers.google.com/admin-sdk/directory/reference/rest/v1/users/signOut)
+* [Admin SDK API - Turn off 2SV](https://developers.google.com/admin-sdk/directory/reference/rest/v1/twoStepVerification/turnOff)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)
