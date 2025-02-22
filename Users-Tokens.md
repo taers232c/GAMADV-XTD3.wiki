@@ -7,7 +7,7 @@
 - [Display aggregated user's tokens](#display-aggregated-users-tokens)
 
 ## API documentation
-* [Admin SDK API - Tokens](https://developers.google.com/admin-sdk/directory/reference/rest/v1/tokens)
+* [Directory API - Tokens](https://developers.google.com/admin-sdk/directory/reference/rest/v1/tokens)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)

@@ -10,7 +10,7 @@
 - [Download a user's profile photo](Users-Profile-Photo)
 
 ## API documentation
-* [Admin SDK API](https://developers.google.com/admin-sdk/directory/reference/rest/v1/users.photos)
+* [Directory API - Users Photos](https://developers.google.com/admin-sdk/directory/reference/rest/v1/users.photos)
 
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)

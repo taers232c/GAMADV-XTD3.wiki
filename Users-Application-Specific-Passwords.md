@@ -5,7 +5,7 @@
 - [Display application specific passwords](#display-application-specific-passwords)
 
 ## API documentation
-* [Admin SDK API - ASPs](https://developers.google.com/admin-sdk/directory/reference/rest/v1/asps)
+* [Directory API - ASPs](https://developers.google.com/admin-sdk/directory/reference/rest/v1/asps)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)
