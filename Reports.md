@@ -64,7 +64,7 @@ config csv_output_row_filter "'\"accounts:used_quota_in_mb\":count>15000'"
         useraccounts|
         vault
 
-gam report <ActivityApplicationName> [todrive <ToDriveAttributes>*]
+gam report <ActivityApplicationName> [todrive <ToDriveAttribute>*]
         [(user all|<UserItem>)|(orgunit|org|ou <OrgUnitPath> [showorgunit])|(select <UserTypeEntity>)]
         [([start <Time>] [end <Time>])|(range <Time> <Time>)|
          yesterday|today|thismonth|(previousmonths <Integer>)]
@@ -242,6 +242,7 @@ Customer reports are generally available up to two days before the current date.
         app_maker|
         apps_scripts|
         calendar|
+        chat|
         classroom|
         cros|
         device_management|
@@ -253,7 +254,7 @@ Customer reports are generally available up to two days before the current date.
         sites
 <CustomerServiceNameList> ::= "<CustomerServiceName>(,<CustomerServiceName>)*"
 
-gam report customers|customer|domain [todrive <ToDriveAttributes>*]
+gam report customers|customer|domain [todrive <ToDriveAttribute>*]
         [(date <Date>)|(range <Date> <Date>)|
          yesterday|today|thismonth|(previousmonths <Integer>)]
         [(nodatechange | limitdatechanges <Integer>) | (fulldatarequired all|<CustomerServiceNameList>)]
@@ -348,6 +349,7 @@ User reports are generally available up to four days before the current date.
 ```
 <UserServiceName> ::=
         accounts|
+        chat|
         classroom|
         docs|
         drive|
@@ -355,7 +357,7 @@ User reports are generally available up to four days before the current date.
         gplus
 <UserServiceNameList> ::= "<UserServiceName>(,<UserServiceName>)*"
 
-gam report users|user [todrive <ToDriveAttributes>*]
+gam report users|user [todrive <ToDriveAttribute>*]
         [(user all|<UserItem>)|(orgunit|org|ou <OrgUnitPath> [showorgunit])|(select <UserTypeEntity>)]
         [allverifyuser <UserItem>]
         [(date <Date>)|(range <Date> <Date>)|
