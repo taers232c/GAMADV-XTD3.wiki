@@ -12,7 +12,7 @@
 
 ## API documentation
 * [CSE Identities](https://developers.google.com/gmail/api/reference/rest/v1/users.settings.cse.identities)
-* [CSE KeyPairs])https://developers.google.com/gmail/api/reference/rest/v1/users.settings.cse.keypairs)
+* [CSE KeyPairs](https://developers.google.com/gmail/api/reference/rest/v1/users.settings.cse.keypairs)
 
 ## Notes
 

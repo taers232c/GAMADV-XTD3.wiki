@@ -13,7 +13,7 @@
 
 ## API documentation
 * [Gmail API - SendAs/Signature](https://developers.google.com/gmail/api/reference/rest/v1/users.settings.sendAs)
-* [Gmail APi - Vacation](https://developers.google.com/gmail/api/v1/reference/users/settings)
+* [Gmail API - Vacation](https://developers.google.com/gmail/api/v1/reference/users.settings/updateVacation)
 * [Treat as an Alias](https://support.google.com/a/answer/1710338)
 
 ## Definitions

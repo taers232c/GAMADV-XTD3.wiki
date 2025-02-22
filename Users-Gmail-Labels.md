@@ -10,7 +10,7 @@
 - [Display labels](#display-labels)
 
 ## API documentation
-* [Gmail API - Labels[(https://developers.google.com/gmail/api/v1/reference/users.labels)
+* [Gmail API - Labels](https://developers.google.com/gmail/api/v1/reference/users.labels)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)
