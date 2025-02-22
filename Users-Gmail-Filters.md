@@ -8,7 +8,7 @@
 - [Examples](#examples)
 
 ## API documentation
-* https://developers.google.com/gmail/api/v1/reference/users/settings/filters
+* [Gmail API - Filters](https://developers.google.com/gmail/api/v1/reference/users.settings.filters)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)

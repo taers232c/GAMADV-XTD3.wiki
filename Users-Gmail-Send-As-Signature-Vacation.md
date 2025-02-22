@@ -12,9 +12,9 @@
 - [Standardize user signatures](#standardize-user-signatures)
 
 ## API documentation
-* https://developers.google.com/gmail/api/reference/rest/v1/users.settings.sendAs
-* https://developers.google.com/gmail/api/v1/reference/users/settings
-* https://support.google.com/a/answer/1710338
+* [Gmail API - SendAs/Signature](https://developers.google.com/gmail/api/reference/rest/v1/users.settings.sendAs)
+* [Gmail APi - Vacation](https://developers.google.com/gmail/api/v1/reference/users/settings)
+* [Treat as an Alias](https://support.google.com/a/answer/1710338)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)

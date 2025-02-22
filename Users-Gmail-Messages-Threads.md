@@ -28,22 +28,19 @@
 - [User attribute `replace <Tag> <UserReplacement>` processing](Tag-Replace)
 
 ## Notes
-Restrict email messages to authorized addresses or domains only
-* https://support.google.com/a/answer/2640542
-
-Block emails between specific user groups
-* https://support.google.com/a/answer/9175444
+[Restrict email messages to authorized addresses or domains only](https://support.google.com/a/answer/2640542)
+[Block emails between specific user groups](https://support.google.com/a/answer/9175444)
 
 ## API documentation
-* https://developers.google.com/gmail/api/v1/reference/users/messages
-* https://developers.google.com/gmail/api/v1/reference/users/threads
-* https://developers.google.com/gmail/api/v1/reference/users/drafts/create
-* https://developers.google.com/gmail/api/v1/reference/users/messages/import
-* https://developers.google.com/gmail/api/v1/reference/users/messages/insert
-* https://developers.google.com/admin-sdk/groups-migration/v1/reference/archive/insert
+* [Gmail API - Messages](https://developers.google.com/gmail/api/v1/reference/users.messages)
+* [Gmail API - Threads](https://developers.google.com/gmail/api/v1/reference/users.threads)
+* [Gmail API - Drafts](https://developers.google.com/gmail/api/v1/reference/users.drafts)
+* [Gmail API - Import](https://developers.google.com/gmail/api/v1/reference/users.messages/import)
+* [Gmail API - Insert](https://developers.google.com/gmail/api/v1/reference/users.messages/insert)
+* [Groups Migration API - Archive](https://developers.google.com/admin-sdk/groups-migration/v1/reference/archive/insert)
 
 ## Query documentation
-* https://support.google.com/mail/answer/7190
+* [Search Messages](https://support.google.com/mail/answer/7190)
 
 The document above shows the following  queries in the left column;
 they don't work, use the query in the right column.

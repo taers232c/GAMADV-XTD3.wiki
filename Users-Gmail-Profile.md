@@ -4,7 +4,7 @@
 - [Display Gmail profile](#display-gmail-profile)
 
 ## API documentation
-* https://developers.google.com/gmail/api/v1/reference/users/getProfile
+* [Gmail API - Profile](https://developers.google.com/gmail/api/v1/reference/users/getProfile)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)

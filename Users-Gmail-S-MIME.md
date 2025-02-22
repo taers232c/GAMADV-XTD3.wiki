@@ -7,7 +7,7 @@
 - [Display Gmail S/MIME configurations](#display-gmail-smime-configurations)
 
 ## API documentation
-* https://developers.google.com/gmail/api/v1/reference/users/settings/sendAs/smimeInfo
+* [Gmail API - S-MIME](https://developers.google.com/gmail/api/v1/reference/users.settings.sendAs.smimeInfo)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)

@@ -11,8 +11,8 @@
 - [Display Gmail CSE Key Pairs](#display-gmail-cse-key-pairs)
 
 ## API documentation
-* https://developers.google.com/gmail/api/reference/rest/v1/users.settings.cse.identities
-* https://developers.google.com/gmail/api/reference/rest/v1/users.settings.cse.keypairs
+* [CSE Identities](https://developers.google.com/gmail/api/reference/rest/v1/users.settings.cse.identities)
+* [CSE KeyPairs])https://developers.google.com/gmail/api/reference/rest/v1/users.settings.cse.keypairs)
 
 ## Notes
 

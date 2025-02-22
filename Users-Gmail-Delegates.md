@@ -9,9 +9,9 @@
 - [Delete all delegates for a user](#delete-all-delegates-for-a-user)
 
 ## API documentation
-* https://developers.google.com/gmail/api/v1/reference/users/settings/delegates
-* https://support.google.com/a/answer/7223765
-* https://support.google.com/a/answer/11946994
+* [Gmail API - Delegates](https://developers.google.com/gmail/api/v1/reference/users.settings.delegates)
+* [Delegation Notes](https://support.google.com/a/answer/7223765)
+* [Delegation Notes](https://support.google.com/a/answer/11946994)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)

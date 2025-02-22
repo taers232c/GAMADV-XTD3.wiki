@@ -9,8 +9,8 @@
 - [Examples](#examples)
 
 ## API documentation
-* https://developers.google.com/gmail/api/v1/reference/users/settings/forwardingAddresses
-* https://developers.google.com/gmail/api/v1/reference/users/settings
+* [Gmail API - Forwarding Addresses](https://developers.google.com/gmail/api/v1/reference/users.settings.forwardingAddresses)
+* [Gmail API - Forwarding](https://developers.google.com/gmail/api/v1/reference/users.settings/updateAutoForwarding)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)

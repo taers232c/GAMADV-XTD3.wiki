@@ -9,7 +9,7 @@
 - [Display Language](#display-language)
 
 ## API Documentation
-* https://developers.google.com/gmail/api/v1/reference/users/settings
+* [Gmail API - IMAP/POP/Language](https://developers.google.com/gmail/api/v1/reference/users/settings)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)
