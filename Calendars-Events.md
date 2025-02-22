@@ -28,7 +28,7 @@ In general, you should use the following commands to manage user's calendars eve
 Client access works when accessing Resource calendars.
 
 ## API documentation:
-* https://developers.google.com/calendar/v3/reference/events
+* [Calendar API - Events](https://developers.google.com/calendar/v3/reference/events)
 * https://developers.google.com/calendar/v3/reference/events/import
 
 ## Definitions

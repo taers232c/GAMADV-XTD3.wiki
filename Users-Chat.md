@@ -1,7 +1,8 @@
 # Users - Chat
-- [API documentation](#api-documentation)
 - [Introduction](#introduction)
 - [Set up a Chat Bot](#set-up-a-chat-bot)
+- [API documentation](#api-documentation)
+- [Query Documentation](#query-documentation)
 - [Definitions](#definitions)
 - [Chat Space Permissions](#chat-space-permissions)
 - [Manage Chat Spaces](#manage-chat-spaces)
@@ -12,17 +13,6 @@
 - [Display Chat Messages](#display-chat-messages)
 - [Display Chat Events](#display-chat-events)
 - [Bulk Operations](#bulk-operations)
-
-## API documentation
-* https://developers.google.com/workspace/chat/overview
-* https://developers.google.com/workspace/chat/api/reference/rest
-* https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.members/list
-* https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages/list
-* https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.spaceEvents/list
-* https://support.google.com/chat/answer/7655820
-* https://support.google.com/a/answer/13369245
-* https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces/search
-* https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces#Space.FIELDS.predefined_permission_settings
 
 ## Introduction
 These features were added in version 6.60.00.
@@ -59,6 +49,19 @@ Google requires that you have a Chat Bot configured in order to use the Chat API
 * In Connection settings, choose "Cloud Pub/Sub" and enter "no-topic" for the topic name. GAM doesn't yet listen to pub/sub so this option is not used.
 * In Visibility, uncheck "Make this Chat app available to specific people and groups in Domain Workspace".
 * Click Save.
+
+## API documentation
+* [Overview](https://developers.google.com/workspace/chat/overview)
+* [Chat API](https://developers.google.com/workspace/chat/api/reference/rest)
+* [Chat API - Members](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.members/list)
+* [Chat API - Messages](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages/list)
+* [Chat API - Events](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.spaceEvents/list)
+* [Apps in Google Chat]https://support.google.com/chat/answer/7655820)
+* [Manage Spaces in Admin Console]https://support.google.com/a/answer/13369245)
+* [Predefined permission settings]https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces#Space.FIELDS.predefined_permission_settings)
+
+## Query documentation
+* [Search Spaces](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces/search)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)
