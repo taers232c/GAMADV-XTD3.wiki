@@ -28,8 +28,8 @@
 - [User attribute `replace <Tag> <UserReplacement>` processing](Tag-Replace)
 
 ## Notes
-[Restrict email messages to authorized addresses or domains only](https://support.google.com/a/answer/2640542)
-[Block emails between specific user groups](https://support.google.com/a/answer/9175444)
+* [Restrict email messages to authorized addresses or domains only](https://support.google.com/a/answer/2640542)
+* [Block emails between specific user groups](https://support.google.com/a/answer/9175444)
 
 ## API documentation
 * [Gmail API - Messages](https://developers.google.com/gmail/api/v1/reference/users.messages)
