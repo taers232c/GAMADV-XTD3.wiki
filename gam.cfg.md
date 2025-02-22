@@ -356,6 +356,9 @@ license_skus
         A comma separated list of license SKUs; when getting licenses, only these SKUs will be processed.
         Each item in the list can be a <SKUID> which will be validated or <ProductID>/<SKUID> which will not
         Default: Blank
+meet_v2_beta
+        Enable/disable use of Meet API v2 beta for additional Chat Space parameters.
+        Default: False
 member_max_results
         When retrieving lists of Google Group members from API,
         how many should be retrieved in each API call
