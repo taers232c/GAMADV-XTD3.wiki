@@ -31,7 +31,7 @@
 ## API documentation
 * [Drive API - Drives](https://developers.google.com/drive/api/reference/rest/v3/drives)
 * [Drive API - Files](https://developers.google.com/drive/api/reference/rest/v3/files)
-* [Manage Shared Drives]https://developers.google.com/drive/v3/web/manage-teamdrives#managing_team_drives_for_domain_administrators
+* [Manage Shared Drives](https://developers.google.com/drive/v3/web/manage-teamdrives#managing_team_drives_for_domain_administrators)
 * [Move content to Shared Drives](https://support.google.com/a/answer/7374057)
 * [Shared Drive Limits](https://support.google.com/a/users/answer/7338880)
 * [Shared Drives in Org Units](https://support.google.com/a/answer/7337635)
