@@ -34,7 +34,7 @@
 - [Display files published to the web](#display-files-published-to-the-web)
 
 ## API documentation
-* [Drive API](https - Files://developers.google.com/drive/api/v3/reference/files)
+* [Drive API - Files](https://developers.google.com/drive/api/v3/reference/files)
 * [Third-party Apps](https://support.google.com/a/answer/6105699)
 
 ## Definitions
