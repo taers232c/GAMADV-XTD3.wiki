@@ -11,7 +11,7 @@
 - [Display domain aliases count](#display-domain-aliases-count)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/directory/reference/rest/v1/domains
+* [Directory API - Domains](https://developers.google.com/admin-sdk/directory/reference/rest/v1/domains)
 
 ## Definitions
 ```

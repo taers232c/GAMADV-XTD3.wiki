@@ -7,8 +7,8 @@
 - [Display site verification information](#display-site-verification-information)
 
 ## API documentation
-* https://developers.google.com/site-verification/v1/getting_started
-* https://developers.google.com/site-verification/v1/
+* [Getting Sarted](https://developers.google.com/site-verification/v1/getting_started)
+* [Site Verification API](https://developers.google.com/site-verification/v1)
 
 ## Definitions
 ```

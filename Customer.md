@@ -6,7 +6,7 @@
 - [Display instance](#display-instance)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/directory/reference/rest/v1/customers
+* [Directory API - Customers](https://developers.google.com/admin-sdk/directory/reference/rest/v1/customers)
 
 ## Definitions
 ```

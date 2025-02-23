@@ -7,7 +7,7 @@
 - [Display Email Audit Monitors](#display-email-audit-monitors)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/email-audit
+* [Email Audit API](https://developers.google.com/admin-sdk/email-audit)
 
 ## Notes
 To use these features you must add the `Email Audit API` to your project and authorize the appropriate scopes:

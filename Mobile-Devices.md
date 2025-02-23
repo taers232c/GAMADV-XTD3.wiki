@@ -12,7 +12,7 @@
 
 ## Query documentation
 * [Filters](https://support.google.com/a/answer/7549103)
-* [Mobile Device Search Fields](https://developers.google.com/admin-sdk/directory/v1/search-operators)
+* [Device Search Fields](https://developers.google.com/admin-sdk/directory/v1/search-operators)
 
 ## Definitions
 ```

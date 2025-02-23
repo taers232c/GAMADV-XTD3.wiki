@@ -5,7 +5,7 @@
 - [Display File Ownership for Old files](#display-file-ownership-for-old-files)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/reports/v1/reference/activities
+* [Reports API - Activities](https://developers.google.com/admin-sdk/reports/reference/rest/v1/activities)
 
 ## Definitions
 ```

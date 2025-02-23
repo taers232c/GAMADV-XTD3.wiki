@@ -2,10 +2,6 @@
 - [API documentation](#api-documentation)
 - [Query documentation](#query-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
-- [Cloud Identity Groups](#cloud-identity-groups)
-- [Security Groups](#security-groups)
-- [Transition to new Group Settings](#transition-to-new-Group-settings)
-- [Collaborative Inbox](#collaborative-inbox)
 - [Definitions](#definitions)
 - [GUI API Group settings mapping](#gui-api-group-settings-mapping)
 - [GUI API Group access type settings mapping](#gui-api-group-access-type-settings-mapping)
@@ -20,28 +16,18 @@
 
 ## API documentation
 * [API Overview](https://support.google.com/a/answer/10427204)
+* [Collaborative Inbox](https://support.google.com/a/answer/167430)
 * [Directory API - Groups](https://developers.google.com/admin-sdk/directory/reference/rest/v1/groups)
 * [Group Settings API](https://developers.google.com/admin-sdk/groups-settings/v1/reference/groups)
 * [Cloud Identity Groups Overview](https://cloud.google.com/identity/docs/groups)
-* [Cloud Identity API - Groups]https://cloud.google.com/identity/docs/reference/rest/v1/groups
+* [Cloud Identity Groups API - Groups](https://cloud.google.com/identity/docs/reference/rest/v1/groups)
+* [Cloud Identity Groups](https://gsuiteupdates.googleblog.com/2020/08/new-api-cloud-identity-groups-google.html)
+* [Security Groups](https://gsuiteupdates.googleblog.com/2020/09/security-groups-beta.html)
 * [Name guidelines](https://support.google.com/a/answer/9193374)
 
 ## Query documentation
 * [Directory API - Search Groups](https://developers.google.com/admin-sdk/directory/v1/guides/search-groups)
 * [Cloud Identity API - Search Dynamic Groups](https://cloud.google.com/identity/docs/reference/rest/v1/groups#dynamicgroupquery)
-
-## Cloud Identity Groups
-* https://gsuiteupdates.googleblog.com/2020/08/new-api-cloud-identity-groups-google.html
-
-## Security Groups
-* https://gsuiteupdates.googleblog.com/2020/09/security-groups-beta.html
-
-## Transition to new Group Settings
-* https://support.google.com/a/answer/9191148
-* https://drive.google.com/file/d/1-ux3z6-hcjsPbhAj_EIwS7cd_emkE-NC/view
-
-## Collaborative Inbox
-* https://support.google.com/a/answer/167430
 
 ## Definitions
 See [Collections of Items](Collections-of-Items)
