@@ -14,7 +14,7 @@
 ## API documentation
 * [Reports API - Activities](https://developers.google.com/admin-sdk/reports/v1/reference/activities)
 * [Reports API - Customer Usage](https://developers.google.com/admin-sdk/reports/v1/reference/customerUsageReports)
-* [Reports AOI - User Usage](https://developers.google.com/admin-sdk/reports/v1/reference/userUsageReport)
+* [Reports API - User Usage](https://developers.google.com/admin-sdk/reports/v1/reference/userUsageReport)
 
 ## Definitions
 ```
