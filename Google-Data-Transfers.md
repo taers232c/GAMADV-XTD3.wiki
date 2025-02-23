@@ -6,9 +6,8 @@
 - [Display transfers](#display-transfers)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/data-transfer/v1/reference/transfers
-* https://support.google.com/a/answer/1247799
-    * Explains how background drive transfers work, including orphaned files, trashed file behaviour (not transfered), etc.
+* [Data Transfer API](https://developers.google.com/admin-sdk/data-transfer/reference/rest/v1/transfers)
+* [Prepare account for transfer](https://support.google.com/a/answer/1247799)
 
 ## Definitions
 ```
