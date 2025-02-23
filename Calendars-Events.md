@@ -29,7 +29,7 @@ Client access works when accessing Resource calendars.
 
 ## API documentation:
 * [Calendar API - Events](https://developers.google.com/calendar/v3/reference/events)
-* https://developers.google.com/calendar/v3/reference/events/import
+* [Calendar API - Import Events](https://developers.google.com/calendar/v3/reference/events/import)
 
 ## Definitions
 ```
