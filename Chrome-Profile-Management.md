@@ -20,9 +20,8 @@ You must enable managed profile reporting, see: https://support.google.com/chrom
 Follow instructions at: Turn on managed profile reporting
 
 ## API documentation
-
-* https://developers.google.com/chrome/management/reference/rest/v1/customers.profiles
-* https://support.google.com/chrome/a/answer/9301421
+* [Chrome Management API - Profiles](https://developers.google.com/chrome/management/reference/rest/v1/customers.profiles)
+* [Turn on Chrome Browser and Profile Reporting](https://support.google.com/chrome/a/answer/9301421)
 
 ## Definitions
 ```

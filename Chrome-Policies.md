@@ -1,32 +1,29 @@
 # Chrome Policies
-
-- [Chrome Policies](#chrome-policies)
-  - [Chrome Version History](Chrome-Version-History)
-  - [API documentation](#api-documentation)
-  - [Notes](#notes)
-  - [Definitions](#definitions)
-  - [Display a specific Chrome policy schema](#display-a-specific-chrome-policy-schema)
-  - [Display all or filtered Chrome policy schemas](#display-all-or-filtered-chrome-policy-schemas)
-  - [Display Chrome policy schemas in same format as Legacy GAM](#display-chrome-policy-schemas-in-same-format-as-legacy-gam)
-  - [Create a Chrome policy image](#create-a-chrome-policy-image)
-  - [Update Chrome policy](#update-chrome-policy)
-  - [Delete Chrome policy](#delete-chrome-policy)
-  - [Display Chrome policies](#display-chrome-policies)
-  - [Copy simple policies set directly in one OU to another OU](#copy-simple-policies-set-directly-in-one-ou-to-another-ou)
-  - [Copy simple and complex policies set directly in one OU to another OU](#copy-simple-and-complex-policies-set-directly-in-one-ou-to-another-ou)
-  - [Copy simple and complex policies set directly in one OU to multiple other OUs](#copy-simple-and-complex-policies-set-directly-in-one-ou-to-multiple-other-ous)
-  - [Copy simple policies in one Group to another Group](#copy-simple-policies-in-one-group-to-another-group)
-  - [Copy simple and complex policies in one Group to another Group](#copy-simple-and-complex-policies-in-one-group-to-another-group)
-  - [Copy simple and complex policies in one Group to multiple other Groups](#copy-simple-and-complex-policies-in-one-group-to-multiple-other-groups)
-  - [Create Chrome network](#create-chrome-network)
-  - [Delete Chrome network](#delete-chrome-network)
-  - [Chrome Policy Schema Table](#chrome-policy-schema-table)
+- [Chrome Version History](Chrome-Version-History)
+- [API documentation](#api-documentation)
+- [Notes](#notes)
+- [Definitions](#definitions)
+- [Display a specific Chrome policy schema](#display-a-specific-chrome-policy-schema)
+- [Display all or filtered Chrome policy schemas](#display-all-or-filtered-chrome-policy-schemas)
+- [Display Chrome policy schemas in same format as Legacy GAM](#display-chrome-policy-schemas-in-same-format-as-legacy-gam)
+- [Create a Chrome policy image](#create-a-chrome-policy-image)
+- [Update Chrome policy](#update-chrome-policy)
+- [Delete Chrome policy](#delete-chrome-policy)
+- [Display Chrome policies](#display-chrome-policies)
+- [Copy simple policies set directly in one OU to another OU](#copy-simple-policies-set-directly-in-one-ou-to-another-ou)
+- [Copy simple and complex policies set directly in one OU to another OU](#copy-simple-and-complex-policies-set-directly-in-one-ou-to-another-ou)
+- [Copy simple and complex policies set directly in one OU to multiple other OUs](#copy-simple-and-complex-policies-set-directly-in-one-ou-to-multiple-other-ous)
+- [Copy simple policies in one Group to another Group](#copy-simple-policies-in-one-group-to-another-group)
+- [Copy simple and complex policies in one Group to another Group](#copy-simple-and-complex-policies-in-one-group-to-another-group)
+- [Copy simple and complex policies in one Group to multiple other Groups](#copy-simple-and-complex-policies-in-one-group-to-multiple-other-groups)
+- [Create Chrome network](#create-chrome-network)
+- [Delete Chrome network](#delete-chrome-network)
+- [Chrome Policy Schema Table](#chrome-policy-schema-table)
 
 ## API documentation
-
-* https://developers.google.com/chrome/policy/guides/policy-api
-* https://developers.google.com/chrome/policy/guides/policy-schemas
-* https://support.google.com/chrome/a/answer/2657289
+* [Chrome Policy API - Overview](https://developers.google.com/chrome/policy/guides/policy-api)
+* [Chrome Policy API - Schemas](https://developers.google.com/chrome/policy/guides/policy-schemas)
+* [Set Chrome Policies for Users or Browsers](https://support.google.com/chrome/a/answer/2657289)
 
 ## Notes
 To use these features you must add the `Chrome Policy API` to your project and authorize
