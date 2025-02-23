@@ -10,16 +10,16 @@
 - [Display Meet Transcripts](#display-meet-transcripts)
 
 ## API documentation
-* https://developers.google.com/meet/api/reference/rest/v2
-* https://developers.google.com/meet/api/reference/rest/v2/spaces
-* https://developers.google.com/meet/api/reference/rest/v2/conferenceRecords
-* https://developers.google.com/meet/api/reference/rest/v2/conferenceRecords.participants
-* https://developers.google.com/meet/api/reference/rest/v2/conferenceRecords.recordings
-* https://developers.google.com/meet/api/reference/rest/v2/conferenceRecords.transcripts
+* [Meet API](https://developers.google.com/meet/api/reference/rest/v2)
+* [Meet API - Spaces](https://developers.google.com/meet/api/reference/rest/v2/spaces)
+* [Meet API - Conference Records](https://developers.google.com/meet/api/reference/rest/v2/conferenceRecords)
+* [Meet API - Conference Record Participants](](https://developers.google.com/meet/api/reference/rest/v2/conferenceRecords.participants)
+* [Meet API - Conference Record Recordings](https://developers.google.com/meet/api/reference/rest/v2/conferenceRecords.recordings)
+* [Meet API - Conference Record Transcripts](https://developers.google.com/meet/api/reference/rest/v2/conferenceRecords.transcripts)
 
 ## Query documentation
-* https://developers.google.com/meet/api/reference/rest/v2/conferenceRecords/list
-* https://developers.google.com/meet/api/reference/rest/v2/conferenceRecords.participants/list
+* [Search Conference Records](https://developers.google.com/meet/api/reference/rest/v2/conferenceRecords/list)
+* [Search Conference Participants](https://developers.google.com/meet/api/reference/rest/v2/conferenceRecords.participants/list)
 
 ## Introduction
 These features were added in version 6.81.00.
