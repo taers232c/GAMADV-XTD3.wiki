@@ -6,7 +6,7 @@
 - [GAM Data Transfers](#gam-data-transfers)
 
 ## API documentation
-* [Drive API - Files])https://developers.google.com/drive/api/v3/reference/files)
+* [Drive API - Files](https://developers.google.com/drive/api/v3/reference/files)
 * [Shortcuts](https://developers.google.com/drive/api/guides/shortcuts)
 * [Prepare account for transfer](https://support.google.com/a/answer/1247799)
 
