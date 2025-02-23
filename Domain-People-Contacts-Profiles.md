@@ -10,8 +10,8 @@
 * [Contacts API Migration](https://developers.google.com/people/contacts-api-migration)
 * [People API Migration](https://developers.google.com/people)
 * [People API](https://developers.google.com/people/api/rest)
-* [People API - List Directory People])https://developers.google.com/people/api/rest/v1/people/listDirectoryPeople)
-* [People API - Search Directory People](https://developers.google.com/people/api/rest/v1/people/searchDirectoryPeople
+* [People API - List Directory People](https://developers.google.com/people/api/rest/v1/people/listDirectoryPeople)
+* [People API - Search Directory People](https://developers.google.com/people/api/rest/v1/people/searchDirectoryPeople)
 
 ## Notes
 To use these features you must add the `People API` to your project and authorize the appropriate scopes:
