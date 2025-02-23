@@ -17,11 +17,11 @@
 - [Display group membership in hierarchical format](#display-group-membership-in-hierarchical-format)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/directory/v1/reference/members
+* [Directory API - Members](https://developers.google.com/admin-sdk/directory/reference/rest/v1/members
 
 ## Query documentation
-* https://developers.google.com/admin-sdk/directory/v1/guides/search-groups
-* https://cloud.google.com/identity/docs/reference/rest/v1/groups#dynamicgroupquery
+* [Directory API - Search Groups](https://developers.google.com/admin-sdk/directory/v1/guides/search-groups)
+* [Cloud Identity API - Search Dynamic Groups](https://cloud.google.com/identity/docs/reference/rest/v1/groups#dynamicgroupquery)
 
 ## Definitions
 See [Collections of Items](Collections-of-Items)

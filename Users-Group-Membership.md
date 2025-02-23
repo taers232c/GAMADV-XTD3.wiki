@@ -21,7 +21,7 @@
 - [Add a target user to the same groups as a source user](#add-a-target-user-to-the-same-groups-as-a-source-user)
 
 ## API documentation
-* [Directory API - Members](https://developers.google.com/admin-sdk/directory/v1/reference/members)
+* [Directory API - Members](https://developers.google.com/admin-sdk/directory/reference/rest/v1/members)
 
 ## Definitions
 * [`<UserTypeEntity>`](Collections-of-Users)

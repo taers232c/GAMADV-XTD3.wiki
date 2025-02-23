@@ -27,8 +27,8 @@
 * [Name guidelines](https://support.google.com/a/answer/9193374)
 
 ## Query documentation
-* [Search Groups](https://developers.google.com/admin-sdk/directory/v1/guides/search-groups)
-* [Dynamic Group Query](https://cloud.google.com/identity/docs/reference/rest/v1/groups#dynamicgroupquery)
+* [Directory API - Search Groups](https://developers.google.com/admin-sdk/directory/v1/guides/search-groups)
+* [Cloud Identity API - Search Dynamic Groups](https://cloud.google.com/identity/docs/reference/rest/v1/groups#dynamicgroupquery)
 
 ## Cloud Identity Groups
 * https://gsuiteupdates.googleblog.com/2020/08/new-api-cloud-identity-groups-google.html

@@ -11,10 +11,10 @@
 - [Synchronize licenses](#synchronize-licenses)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/licensing/v1/reference/licenseAssignments
+* [License Manager API](https://developers.google.com/admin-sdk/licensing/rest/v1/licenseAssignments)
 
 ## License Products and SKUs
-* https://developers.google.com/admin-sdk/licensing/v1/how-tos/products
+* [Product and SKU IDs](https://developers.google.com/admin-sdk/licensing/v1/how-tos/products)
 
 | Product Name | Product ID |
 |--------------|------------|

@@ -13,9 +13,9 @@
 * https://admin.google.com/ac/security/sso
 
 ## API documentation
-* https://cloud.google.com/identity/docs/reference/rest/v1beta1/inboundSamlSsoProfiles
-* https://cloud.google.com/identity/docs/reference/rest/v1beta1/inboundSamlSsoProfiles.idpCredentials
-* https://cloud.google.com/identity/docs/reference/rest/v1beta1/inboundSsoAssignments
+* [Cloud Identity API - Inbound SAML SSO Profiles](https://cloud.google.com/identity/docs/reference/rest/v1beta1/inboundSamlSsoProfiles)
+* [Cloud Identity API - Inbound SAML SSO Profiles idp Credentials](https://cloud.google.com/identity/docs/reference/rest/v1beta1/inboundSamlSsoProfiles.idpCredentials)
+* [Cloud Identity API - Inbound SSO Assignments](https://cloud.google.com/identity/docs/reference/rest/v1beta1/inboundSsoAssignments)
 
 ## Definitions
 ```
