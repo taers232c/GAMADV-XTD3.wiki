@@ -13,7 +13,7 @@
 * [Meet API](https://developers.google.com/meet/api/reference/rest/v2)
 * [Meet API - Spaces](https://developers.google.com/meet/api/reference/rest/v2/spaces)
 * [Meet API - Conference Records](https://developers.google.com/meet/api/reference/rest/v2/conferenceRecords)
-* [Meet API - Conference Record Participants](](https://developers.google.com/meet/api/reference/rest/v2/conferenceRecords.participants)
+* [Meet API - Conference Record Participants](https://developers.google.com/meet/api/reference/rest/v2/conferenceRecords.participants)
 * [Meet API - Conference Record Recordings](https://developers.google.com/meet/api/reference/rest/v2/conferenceRecords.recordings)
 * [Meet API - Conference Record Transcripts](https://developers.google.com/meet/api/reference/rest/v2/conferenceRecords.transcripts)
 
