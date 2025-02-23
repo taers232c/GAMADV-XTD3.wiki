@@ -17,7 +17,7 @@
 - [Display group membership in hierarchical format](#display-group-membership-in-hierarchical-format)
 
 ## API documentation
-* [Directory API - Members](https://developers.google.com/admin-sdk/directory/reference/rest/v1/members
+* [Directory API - Members](https://developers.google.com/admin-sdk/directory/reference/rest/v1/members)
 
 ## Query documentation
 * [Directory API - Search Groups](https://developers.google.com/admin-sdk/directory/v1/guides/search-groups)
