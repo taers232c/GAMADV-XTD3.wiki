@@ -1,5 +1,9 @@
 See [Upgrade GAMADV-XTD3 to GAM7](https://github.com/taers232c/GAMADV-XTD3/wiki/How-to-Upgrade-GAMADV-XTD3-to-GAM7)
 
+### 7.05.03
+
+Fixed bug in `gam all users print users issuspended false allfields` that caused a trap.
+
 ### 7.05.02
 
 Chat usage reports are now available. Added `chat` to `<CustomerServiceName>` and `<UserServiceName>`
