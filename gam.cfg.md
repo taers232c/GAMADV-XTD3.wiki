@@ -619,7 +619,7 @@ use_chat_admin_access
         When True, GAM uses admin access for Chat API calls that support admin access;
         other calls will use user access.
         Default: False
-use_classroom_owner_access
+use_course_owner_access
         How is classroom member information obtained and how are classroom members deleted.
         Client access does not provide complete information about non-domain students/teachers.
         When False, GAM uses client access to get classroom member information and to delete members
