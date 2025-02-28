@@ -1,5 +1,12 @@
 See [Upgrade GAMADV-XTD3 to GAM7](https://github.com/taers232c/GAMADV-XTD3/wiki/How-to-Upgrade-GAMADV-XTD3-to-GAM7)
 
+### 7.05.05
+
+Added options `password prompt` and `password uniqueprompt` to `gam create user <EmailAddress>`
+and `gam update users <UserTypeEntity>` that prompt you to enter a password from stdin.
+
+See[User Passwords](https://github.com/taers232c/GAMADV-XTD3/wiki/Users#passwords)
+
 ### 7.05.04
 
 Updated `gam calendars <CalendarEntity> update events` and `gam <UserTypeEntity> update events`

@@ -1108,7 +1108,6 @@ See [Select files for Display file counts, list, tree](#select-files-for-display
 Select a subset of files by pre-defined queries.
 
 These options define a complete query, eliminating the initial "`me` in owners".
-The `<DriveFileEntityShortcut>` option was added in version 5.04.00.
 ```
 <DriveFileNameEntity> ::=
         (anyname <DriveFileName>) | (anyname:<DriveFileName>) |

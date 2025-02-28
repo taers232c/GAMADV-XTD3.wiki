@@ -241,7 +241,10 @@ You can remove all instances of a `<UserMultiAttribute>` with `<UserClearAttribu
                                             (file|htmlfile <FileName> [charset <Charset>])|
                                             (gdoc|ghtml <UserGoogleDoc>)))|
         (org|ou|orgunitpath <OrgUnitPath>|<OrgUnitID>)
-        (password (random [<Integer>])|(uniquerandom [<Integer>])|blocklogin|<Password>)|
+        (password (random [<Integer>])|(uniquerandom [<Integer>])|
+                  blocklogin|
+                  prompt|uniqueprompt|
+                  <Password>)|
         (recoveryemail <EmailAddress>)|
         (recoveryphone <string>)|
         (suspend|suspended <Boolean>)|
@@ -368,7 +371,10 @@ To set a user's password, you specify a `<Password>` string and a hash method th
   * `<Integer>` must be between 8 and 100
   * Do not specify a hash method, the string will be hashed with Crypt before being passed to Google
 * `password blocklogin` - A 4096 character string comprised of random Unicode characters; it's purpose is to create a password that blocks logins
-* `password <Password>` - A string of characters; if no hash method is specified, `<Password>` is assumed to be plain text and is hashed with Crypt before being passed to Google
+* `password prompt|uniqueprompt` - You will be prompted to enter a `<Password>`
+* `password <Password>` - A string of characters
+* Hash method
+  * Not specified - `<Password>` is assumed to be plain text and is hashed with Crypt before being passed to Google
   * `base64-md5` - `<Password>` is a string hashed with MD5 and Base64 encoded
   * `base64-sha1` - `<Password>` is a string hashed with SHA1 and Base64 encoded
   * `crypt` - `<Password>` is a string hashed with Crypt
@@ -523,7 +529,7 @@ gam create user <EmailAddress> [ignorenullpassword] <UserAttribute>*
             [replyto <EmailAaddress>]
             [<NotifyMessageContent>]
             (replace <Tag> <UserReplacement>)*]
-        [lograndompassword <FileName>]
+        [logpassword <FileName>]
         [addnumericsuffixonduplicate <Number>]
 ```
 When `verifynotinvitable` is specified, GAM verifies that the email address being created is not that of an unmanaged account;
@@ -542,16 +548,16 @@ The user aliases in `alias|aliases <EmailAddressList>` will be created.
 The user will be assigned the license specified by `license <SKUID> [product|productid <ProductID>]`.
 * See: [Licenses](Licenses)
 
-In version 6.11.03 and later, you can specify preferred languages that will be reflected
-in the user's profile. In `language <LanguageList>`, append a `+` to `<Language>` to indicate
+You can specify preferred languages that will be reflected in the user's profile.
+In `language <LanguageList>`, append a `+` to `<Language>` to indicate
 that is it `preferred` and a `-` to set `non_preferred`. No suffix indiates that there is no preference.
 A `<Language>` in `<LanguageList>` that is not a `<LanguageCode>` is a custom language and can not have
 a preference suffix. In the user's profile, only `preferred` languages are displayed.
 
 When creating a user, you can send a message with the account details to an email address; this might be the user's secondary email address.
 
-If you create a user with `random password`, the `lograndompassword <FileName>` option causes GAM
-to append the user email address and random password to `<FileName>`. If `<FileName>` is `-`, the data is written to stdout.
+The `logpassword <FileName>` option causes GAM to append each user email address and password to `<FileName>`.
+If `<FileName>` is `-`, the data is written to stdout.
 
 Option `ignorenullpassword` causes GAM to ignore options like `password ""` or `password "~password"` where the
 CSV entry `password` is null; it must appear in the command before any null passwords.
@@ -645,7 +651,7 @@ gam update user <UserItem> [ignorenullpassword] <UserAttribute>*
             (replace <Tag> <UserReplacement>)*]
         [notifyonupdate [<Boolean>]] [setchangepasswordoncreate [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
-        [lograndompassword <FileName>]
+        [logpassword <FileName>]
 gam update users <UserTypeEntity> [ignorenullpassword] <UserAttribute>*
         [verifynotinvitable|alwaysevict] [noactionifalias]
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
@@ -666,7 +672,7 @@ gam update users <UserTypeEntity> [ignorenullpassword] <UserAttribute>*
             (replace <Tag> <UserReplacement>)*]
         [notifyonupdate [<Boolean>]] [setchangepasswordoncreate [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
-        [lograndompassword <FileName>]
+        [logpassword <FileName>]
 gam <UserTypeEntity> update users [ignorenullpassword] <UserAttribute>*
         [verifynotinvitable|alwaysevict] [noactionifalias]
         [updateprimaryemail <RegularExpression> <EmailReplacement>]
@@ -687,7 +693,7 @@ gam <UserTypeEntity> update users [ignorenullpassword] <UserAttribute>*
             (replace <Tag> <UserReplacement>)*]
         [notifyonupdate [<Boolean>]] [setchangepasswordoncreate [<Boolean>]]
         (replace <Tag> <UserReplacement>)*
-        [lograndompassword <FileName>]
+        [logpassword <FileName>]
 ```
 
 When `verifynotinvitable` is specified, GAM verifies that the email address being updated is not that of an unmanaged account;
@@ -709,8 +715,8 @@ The `groups [<GroupRole>] [[delivery] <DeliverySetting>] <GroupEntity>` option o
 
 The  `alias|aliases <EmailAddressList>` only applies if `createifnotfound` is specified and the user has to be created; see below.
 
-In version 6.11.03 and later, you can specify preferred languages that will be reflected
-in the user's profile. In `languages <LanguageList>`, append a `+` to `<Language>` to indicate
+You can specify preferred languages that will be reflected in the user's profile.
+In `languages <LanguageList>`, append a `+` to `<Language>` to indicate
 that is it `preferred` and a `-` to set `non_preferred`. No suffix indiates that there is no preference.
 A `<Language>` in `<LanguageList>` that is not a `<LanguageCode>` is a custom language and can not have
 a preference suffix. In the user's profile, only `preferred` languages are displayed.
@@ -743,13 +749,21 @@ gam csv Users.csv gam update user "~email" firstname "~firstname" lastname "~las
 ## Update a user's password
 When updating a user's password, you can send a message with the new password to an email address; this might be the user's secondary email address.
 
-In versions of GAM7 prior to 5.07.00, if you do `gam update users <UserTypeEntity>` or `gam <UserTypeEntity> update users` and
-specify `password random`, all of the users in `<UserTypeEntity>` are assigned the same random password;
-this is the same behavior as in Legacy GAM. If you would like each of the users in `<UserTypeEntity>` to be
-assigned a unique random password, specify `password uniquerandom`.
+If you do `gam update users <UserTypeEntity>` or `gam <UserTypeEntity> update users` and
+specify `password random`, all of the users in `<UserTypeEntity>` are assigned the same random password.
 
-If you update a user with `password random|uniquerandom`, the `lograndompassword <FileName>` option causes GAM
-to append the user email address and random password to `<FileName>`. If `<FileName` is `-`, the data is written to stdout.
+If you would like each of the users in `<UserTypeEntity>` to be assigned a unique random password,
+specify `password uniquerandom`.
+
+If you do `gam update users <UserTypeEntity>` or `gam <UserTypeEntity> update users` and
+specify `password unique`, you are prompted to enter a password and all of the users in `<UserTypeEntity>`
+are assigned the same input password.
+
+If you would like each of the users in `<UserTypeEntity>` to be assigned a unique input password,
+specify `password uniqueprompt` and you will be prompted to input a password for each user in `<UserTypeEntity>`.
+
+The `logpassword <FileName>` option causes GAM to append each user email address and password to `<FileName>`.
+If `<FileName>` is `-`, the data is written to stdout.
 
 Option `ignorenullpassword` causes GAM to ignore options like `password ""` or `password "~password"` or `notfoundpassword "~password"` where the
 CSV entry `password` is null; it must appear in the command before any null passwords.
@@ -1324,4 +1338,3 @@ testuser1@domain.com,118080758787650801331,True,Test User 1
 testuserxxx@domain.com,,False,Test User XXX
 testuser2@domain.com,107344800159717682514,True,Test User 2
 ```
-
