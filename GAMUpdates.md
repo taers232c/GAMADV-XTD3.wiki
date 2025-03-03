@@ -1,5 +1,10 @@
 See [Upgrade GAMADV-XTD3 to GAM7](https://github.com/taers232c/GAMADV-XTD3/wiki/How-to-Upgrade-GAMADV-XTD3-to-GAM7)
 
+### 7.05.06
+
+Improve message displayed when a command is issued that requires Google Chat Bot setup;
+display a link to the Wiki `Set up a Chat Bot` instructions.
+
 ### 7.05.05
 
 Added options `password prompt` and `password uniqueprompt` to `gam create user <EmailAddress>`
