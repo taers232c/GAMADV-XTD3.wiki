@@ -357,11 +357,9 @@ location type desk area desk buildingid Building-ID floorname "Floor name" floor
 organization customtype "" description "Type of employee" costcenter "Cost center" department "Department" title "Job Title" primary
 relation manager manageremail@domain.com
 externalid organization "Employee ID"
-
 ```
-`<UserMultiAttribute>.location.buildingid <String>` allows non-validated building IDs
-by specifying `nv:` at the beginning of `<String>`; e.g., `nv:Building X' sets the building ID to `Building X`.
-
+When setting `location buildingid <String>` Google expects a validated building ID, you can use a non-validated
+building ID by specifying `nv:` at the beginning of `<String>`; e.g., `nv:Building X' sets the building ID to `Building X`.
 
 ## Passwords
 To set a user's password, you specify a `<Password>` string and a hash method that specifies how to interpret the string
