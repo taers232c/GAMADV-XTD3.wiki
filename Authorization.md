@@ -214,8 +214,8 @@ perform these steps and then you should be able to authorize and use your projec
 * Click Organization Policies in the left column
 * Now you should be at "Policies for Gam Project"
 * Click in the Filter box
-* Enter iam.disableServiceAccountKeyUpload
-* Click the three dots at the end of the Disable Service Account Key Upload
+* Enter iam.managed.disableServiceAccountKeyUpload
+* Click the three dots at the end of the Disable service account key upload
 * Choose Edit policy
 * Click Override parent's policy
 * Click Add A Rule
