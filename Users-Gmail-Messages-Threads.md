@@ -624,7 +624,7 @@ The Gmail API supports querying the `From` header, but not the `Sender` header;
 thus, you must use `sendermatchpattern <RegularExpression>` to query this header.
 
 ## Choose information to display
-By default, the Message ID and these SMTP headers are displayed: `Date, Subject, From, Reply-To, To, Delivered-To, Content-Type, Message-ID`.
+By default, the fields `User, threadId, id` and these SMTP headers are displayed: `Date, Subject, From, Reply-To, To, Delivered-To, Content-Type, Message-ID`.
 Use these options to customize the display.
 
 By default, the `<SMTPDateHeader>` values are displayed in RFC2822 format; the `dateheaderformat iso|rfc2822|<String>` option allows reformatting it:
