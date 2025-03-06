@@ -15,3 +15,8 @@ gam [<UserTypeEntity>] show siteacls
 gam [<UserTypeEntity>] print siteacls
 gam [<UserTypeEntity>] print siteactivity
 ```
+
+You can list new sites for all users with the following command:
+```
+gam config auto_batch_min 1 num_threads 10 redirect csv ./NewSites.csv multiprocess redirect stderr - multiprocess all users print filelist fields id,name,mimetype filepath showmimetype gsite
+```
