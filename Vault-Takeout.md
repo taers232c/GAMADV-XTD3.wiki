@@ -127,8 +127,6 @@ Specify the name of the matter:
 * `name <String>` - The matter will be named `<String>`
 * `default` - The matter will be named `GAM Matter - <Time>`
 
-The Vault API will give an error if you try to create a new matter with the same name as an existing matter. It will, however, let you update a matter and give it a new name that matches the name of an existing matter. Subsequent GAM commands that reference that matter name will give an error indicating that you'll have to reference the matters by ID.
-
 Use the `showdetails` option to have the full details of the matter displayed.
 
 Use the `returnidonly` option to have only the matter ID displayed.
