@@ -222,6 +222,13 @@ perform these steps and then you should be able to authorize and use your projec
 * Select Enforcement/Off
 * Click Done
 * Click Set Policy
+* Click the three dots at the end of the Disable Service Account Key Upload/iam.disableServiceAccountKeyUpload line
+* Choose Edit policy
+* Click Override parent's policy
+* Click Add A Rule
+* Select Enforcement/Off
+* Click Done
+* Click Set Policy
 
 Wait a couple of minutes for the policy updates to complete and then do the following to upload the service account key:
 ```
