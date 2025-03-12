@@ -141,12 +141,12 @@
 * `<OrgUnitItem>` should be enclosed in `"` if it contains a space, comma or single quote.
 * `<OrgUnitList>` may require special quoting based on whether the OUs contain spaces, commas or single quotes.
 
-For quoting rules, see: [Command Line Parsing](Command-Line-Parsing)
+For quoting rules, see: [List Quoting Rules](Command-Line-Parsing)
 
 ## Query Quoting
 `<QueryCrOSList>` may require special quoting based on whether the queries contain spaces, commas or single quotes.
 
-For quoting rules, see: [Command Line Parsing](Command-Line-Parsing)
+For quoting rules, see: [List Quoting Rules](Command-Line-Parsing)
 
 ## Query Notes
 

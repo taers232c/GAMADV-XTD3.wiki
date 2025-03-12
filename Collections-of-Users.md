@@ -278,7 +278,7 @@ Use these options to select users for GAM commands.
 
 `<OrgUnitList>` may require special quoting based on whether the OUs contain spaces, commas or single quotes.
 
-For quoting rules, see: [Command Line Parsing](Command-Line-Parsing)
+For quoting rules, see: [List Quoting Rules](Command-Line-Parsing)
 
 ## Users in the Organization Units `<OrgUnitList>` and all of their sub Organization Units
 * `ous_and_children|ous_and_children_ns|ous_and_children_susp <OrgUnitList>` - Users in the Organization Units `<OrgUnitList>` and all of their sub Organization Units
@@ -288,7 +288,7 @@ For quoting rules, see: [Command Line Parsing](Command-Line-Parsing)
 
 `<OrgUnitList>` may require special quoting based on whether the OUs contain spaces, commas or single quotes.
 
-For quoting rules, see: [Command Line Parsing](Command-Line-Parsing)
+For quoting rules, see: [List Quoting Rules](Command-Line-Parsing)
 
 ## All of the students and teachers in the courses specified in `<CourseIDList>`
 * `courseparticipants <CourseIDList>`
@@ -314,7 +314,7 @@ See https://developers.google.com/admin-sdk/directory/v1/guides/search-users
 
 `<QueryUserList>` may require special quoting based on whether the queries contain spaces, commas or single quotes.
 
-For quoting rules, see: [Command Line Parsing](Command-Line-Parsing)
+For quoting rules, see: [List Quoting Rules](Command-Line-Parsing)
 
 Note that the results are all users who match one or more of the queries. In other words this is "OR" logic, and you get the union of all matching results.
 
