@@ -336,7 +336,7 @@ queries "\"orgUnitPath='/Path/To/OU 1' isSuspended=False\",\"orgUnitPath='/Path/
 ```
 Note that the results are all users who match one or more of the queries. In other words this is "OR" logic, and you get the union of all matching results.
 
-For quoting rules, see: [Command Line Parsing](List-quoting-rules)
+For quoting rules, see: [Command Line Parsing](Command Line Parsing)
 
 ## Users in a flat file/Google Doc/Google Cloud Storage Object
 ```
