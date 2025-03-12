@@ -1,6 +1,6 @@
 # List Items
 - [Lists of basic items](#lists-of-basic-items)
-- [List quoting rules](#list-quoting-rules)
+- [List quoting rules](Command-Line-Parsing)
 - [Basic Items](Basic-Items)
 
 ## Lists of basic items
@@ -105,17 +105,4 @@
 <UserList> ::= "<UserItem>(,<UserItem>)*"
 <YouTubeChannelIDList> ::= "<YouTubeChannelID>(,<YouTubeChannelID>)*"
 ```
-## List quoting rules
-Items in a list can be separated by commas or spaces; if an item itself contains a comma, a space or a single quote, special quoting must be used.
-Typically, you will enclose the entire list in double quotes and quote each item in the list as detailed below.
 
-- Items, separated by commas, without spaces, commas or single quotes in the items themselves
-   * ```"item,item,item"```
-- Items, separated by spaces, without spaces, commas or single quotes in the items themselves
-   * ```"item item item"```
-- Items, separated by commas, with spaces, commas or single quotes in the items themselves
-   * ```"'it em','it,em',\"it'em\""```
-- Items, separated by spaces, with spaces, commas or single quotes in the items themselves
-   * ```"'it em' 'it,em' \"it'em\""```
-
-Typical places where these rules apply are lists of OUs and Contact Groups.
