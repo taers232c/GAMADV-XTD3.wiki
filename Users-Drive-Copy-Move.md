@@ -312,8 +312,8 @@ to reference the second `<DomainName>` when copied; the original ACL is not modi
 When copying an ACL that references a non Google account, an error is generated unless an email is sent to the account;
 by default, no email notifications are sent. The `sendemailifrequired` options instructs GAM to send an email notification in this case.
 
-In versions before 6.03.17, when attempting to copy ACLs, GAM would report any errors; some errors were generated when an attempt
-was made to inappropriately copy an ACL. Now, GAM will not attempt to copy ACLs unless they are appropriate.
+GAM will not attempt to copy ACLs unless they are appropriate.
+
 When `showpermissionmessages` is specified GAM will display messages about ACLs not copied, ACLs that were copied
 and any remaining copy errors.
 
@@ -609,8 +609,8 @@ to reference the second `<DomainName>` when copied; the original ACL is not modi
 When copying an ACL that references a non Google account, an error is generated unless an email is sent to the account;
 by default, no email notifications are sent. The `sendemailifrequired` options instructs GAM to send an email notification in this case.
 
-In versions before 6.03.17, when attempting to copy ACLs, GAM would report any errors; some errors were generated when an attempt
-was made to inappropriately copy an ACL. Now, GAM will not attempt to copy ACLs unless they are appropriate.
+GAM will not attempt to copy ACLs unless they are appropriate.
+
 When `showpermissionmessages` is specified GAM will display messages about ACLs not copied, ACLs that were copied
 and any remaining copy errors.
 
