@@ -718,27 +718,7 @@ This will disable all non-domain users access to the Shared Drive.
 gam redirect stdout ./DeleteExternalACLs.txt multiprocess redirect stderr stdout csv ./SharedDriveACLsAllExternalOIPR.csv gam delete drivefileacl teamdriveid "~id" "id:~~permission.id~~"
 ```
 
-### Get all top-level files and folders from the Shared Drives; GAM versions before 6.21.00
-Sustitute an appropriate value for `admin@domain.com`.
-```
-gam redirect csv ./TopLevelFilesFolders.csv multiprocess csv ./SharedDriveACLsAllExternal.csv gam user admin@domain.com print filelist select teamdriveid "~id" depth 0 fields id,name,driveid
-```
-
-### Purge all top-level files and folders from the Shared Drives; GAM versions before 6.21.00
-This is not reversible, proceed with caution.
-
-Sustitute an appropriate value for `admin@domain.com`.
-```
-gam redirect stdout ./DeleteTopLevelFilesFolders.txt multiprocess redirect stderr stdout csv ./TopLevelFilesFolders.csv gam user admin@domain.com purge drivefile "~id"
-```
-
-### Delete the Shared Drives; GAM versions before 6.21.00
-This is not reversible, proceed with caution.
-```
-gam redirect stdout ./DeleteSharedDrives.txt multiprocess redirect stderr stdout csv ./SharedDriveACLsAllExternal.csv gam delete teamdrive "~id"
-```
-
-### Delete the Shared Drives; GAM versions 6.21.00 and later
+### Delete the Shared Drives
 The `allowitemdeletion` option allows deletion of non-empty Shared Drives. This option requires a Super Admin user.
 
 This is not reversible, proceed with caution.
