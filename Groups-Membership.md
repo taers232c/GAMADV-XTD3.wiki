@@ -136,14 +136,6 @@ users in a particular archived state. This option can be used with the following
         (query <QueryUser>)|
         (queries <QueryUserList>)
 ```
-Prior to version `6.20.05`, the `notarchived|archived` option could only be used with the following `<UserTypeEntity>`:
-```
-        (group|group_ns|group_susp <GroupItem>)|
-        (groups|groups_ns|groups_susp <GroupList>)|
-        (group_users|group_users_ns|group_users_susp <GroupList>
-                [members] [managers] [owners]
-                [primarydomain] [domains <DomainNameList>] [recursive|includederivedmembership] end)
-```
 
 ## Add members to a group
 ```
@@ -637,8 +629,8 @@ By default, the group membership of all groups in the account are displayed, the
 When using `query <QueryGroup>` with the `name:{PREFIX}*` query, `PREFIX` must contain at least three characters.
 
 You can identify groups with the `All users in the organization` member with:
-* `query "memberKey=<CustomerID>"` - All versions
-* `member id:<CustomerID>` - Version 6.10.06 or later
+* `query "memberKey=<CustomerID>"`
+* `member id:<CustomerID>`
 
 These options further limit the list of groups selected above:
 * `emailmatchpattern <RegularExpression>` - Limit display to groups whose email address matches `<RegularExpression>`
@@ -767,8 +759,8 @@ By default, the group membership of all groups in the account are displayed, the
 When using `query <QueryGroup>` with the `name:{PREFIX}*` query, `PREFIX` must contain at least three characters.
 
 You can identify groups with the `All users in the organization` member with:
-* `query "memberKey=<CustomerID>"` - All versions
-* `member id:<CustomerID>` - Version 6.10.06 or later
+* `query "memberKey=<CustomerID>"`
+* `member id:<CustomerID>`
 
 These options further limit the list of groups selected above:
 * `emailmatchpattern <RegularExpression>` - Limit display to groups whose email address matches `<RegularExpression>`

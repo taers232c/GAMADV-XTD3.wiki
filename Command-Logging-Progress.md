@@ -1,13 +1,7 @@
 # Command Logging and Progress
-- [Introduction](#introduction)
 - [GAM Configuration](gam.cfg)
 - [Command Logging](#command-logging)
 - [Command Progress](#command-progress)
-
-## Introduction
-Starting with version 6.07.00, GAM can log its commands to a file.
-
-Display of `gam batch|tbatch|csv|loop` progress messages has been improved.
 
 ## Command Logging
 The following keywords in `gam.cfg` control logging of GAM commands.
