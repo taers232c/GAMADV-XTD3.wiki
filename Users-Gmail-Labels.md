@@ -63,7 +63,7 @@ You must enter: `gam user user@domain.com delete labellist "'Foo Bar'"`
 
 The shell strips the `"` leaving a single argument `'Foo Bar'`; gam splits the argument on space while honoring the `'` leaving one item `Foo Bar` and correctly processes the item.
 
-See: [List Items](List-Items)
+For quoting rules, see: [List Quoting Rules](Command-Line-Parsing)
 
 ## Add a label
 ```
