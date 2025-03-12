@@ -576,6 +576,9 @@ chrome.devices.DeviceAllowEnterpriseRemoteAccessConnections: Enterprise remote a
     true: Enable remote access connections from enterprise admins.
     false: Prevent remote access connections from enterprise admins.
 
+chrome.devices.DeviceAuthenticationFlowAutoReloadInterval: Automatic online sign-in / lock screen refresh.
+  duration: TYPE_INT64
+
 chrome.devices.DeviceAuthenticationUrlAllowlist: Blocked URL exceptions on the sign-in / lock screens.
   deviceAuthenticationUrlAllowlist: TYPE_LIST
     Blocked URL exceptions. Any URL that matches an entry in this exception list will be allowed, even if it matches a line in the blocked URLs. Wildcards ("*") are allowed when appended to a URL, but cannot be entered alone. Maximum of 1000 URLs.
@@ -705,6 +708,11 @@ chrome.devices.DeviceLowBatterySoundEnabled: Low Battery Sound.
     FALSE: Disable low battery sound.
     TRUE: Enable low battery sound.
 
+chrome.devices.DeviceNativeClientForceAllowed: Native Client (NaCl).
+  deviceNativeClientForceAllowed: TYPE_BOOL
+    true: Allow Native Client to run even if it is disabled by default.
+    false: Use default behavior.
+
 chrome.devices.DevicePciPeripheralDataAccessEnabled: Data access protection for peripherals.
   devicePciPeripheralDataAccessEnabled: TYPE_ENUM
     UNSET: Allow the user to decide.
@@ -742,6 +750,18 @@ chrome.devices.DeviceRestrictedManagedGuestSessionEnabled: Shared kiosk mode.
   deviceRestrictedManagedGuestSessionEnabled: TYPE_BOOL
     true: Enable shared kiosk mode.
     false: Disable shared kiosk mode.
+
+chrome.devices.DeviceRestrictionSchedule: Device restriction schedule.
+  dayOfWeek: TYPE_ENUM
+    MONDAY:
+    TUESDAY:
+    WEDNESDAY:
+    THURSDAY:
+    FRIDAY:
+    SATURDAY:
+    SUNDAY:
+  hours: TYPE_INT32
+  minutes: TYPE_INT32
 
 chrome.devices.DeviceScheduledReboot: Scheduled reboot.
   deviceScheduledRebootEnabled: TYPE_BOOL
@@ -949,7 +969,7 @@ chrome.devices.ForcedReenrollment: Forced re-enrollment.
   reenrollmentMode: TYPE_ENUM
     AUTO_REENROLLMENT: Force device to automatically re-enroll after wiping.
     MANUAL_REENROLLMENT: Force device to re-enroll with user credentials after wiping.
-    NO_REENROLLMENT: Device is not forced to re-enroll after wiping.
+    NO_REENROLLMENT: Do not force device to re-enroll after wiping.
 
 chrome.devices.GuestMode: Guest mode.
   guestModeEnabled: TYPE_BOOL
@@ -966,6 +986,7 @@ chrome.devices.Imprivata: Imprivata login screen integration.
     false: Do not use the Imprivata extension on the login screen.
   ackNoticeForImprivataIntegrationEnabledSetToTrue: TYPE_BOOL
   imprivataVersion: TYPE_ENUM
+    IMPRIVATA_EXTENSION_VERSION_STABLE_OS: Bundled with ChromeOS (recommended).
     IMPRIVATA_EXTENSION_VERSION_M81: Pinned to v1 (Compatible with Chrome 81+).
     IMPRIVATA_EXTENSION_VERSION_M86: Pinned to v2 (Compatible with Chrome 86+).
     IMPRIVATA_EXTENSION_VERSION_3: Pinned to v3 (Compatible with Chrome 97+).
@@ -1015,6 +1036,12 @@ chrome.devices.kiosk.AlertingContactInfo: Kiosk device status alerting contact i
   alertingMobilePhone: TYPE_LIST
     Alerting mobile phones. Phone numbers (e.g. +1XXXYYYZZZZ, +1AAABBBCCCC).
 
+chrome.devices.kiosk.apps.ChromeExtensionsForWebApps: Allows setting of chrome extensions for web apps.
+  appId: TYPE_STRING
+  configJson: TYPE_STRING
+  url: TYPE_STRING
+  allowedEnterpriseChallenge: TYPE_BOOL
+
 chrome.devices.kiosk.apps.ForceInstall: Force installs the app. Note: It's required in order to add an App or Extension to the set of managed apps & extensions of an Organizational Unit.
   forceInstall: TYPE_BOOL
     true: Force install the app.
@@ -1026,6 +1053,13 @@ chrome.devices.kiosk.apps.FunctionKeys: Allows setting Function Keys.
 chrome.devices.kiosk.apps.InstallationUrlV2: Specifies the url from which to install a self hosted Chrome Extension.
   installationUrl: TYPE_STRING
     The url from which to install a self hosted Chrome Extension.
+
+chrome.devices.kiosk.apps.KioskBrowserPermissionsAllowedForOrigins: Allows setting of additional origins to access browser permissions and device attributes API (if enabled) for web app.
+  kioskBrowserPermissionsAllowedOrigins: TYPE_LIST
+    The list of additional origins to access browser permissions and device attributes API (if enabled) for web app.
+
+chrome.devices.kiosk.apps.KioskWebAppOfflineEnabled: Allow setting whether the web app can run offline.
+  kioskWebAppOfflineEnabled: TYPE_BOOL
 
 chrome.devices.kiosk.apps.ManagedConfiguration: Allows setting of the managed configuration.
   managedConfiguration: TYPE_STRING
@@ -1148,26 +1182,6 @@ chrome.devices.kiosk.LidCloseAction: Action on lid close.
     SHUTDOWN: Shutdown.
     DO_NOTHING: Do nothing.
 
-chrome.devices.kiosk.ManagedGuestSession: Managed guest session.
-  managedGuestSessionAvailability: TYPE_ENUM
-    NOT_ALLOWED: Do not allow managed guest sessions.
-    ALLOWED: Allow managed guest sessions.
-    AUTO_LAUNCH: Auto-launch managed guest session.
-  autoLaunchDelaySeconds: TYPE_INT64
-    Auto-launch delay. Number of seconds to delay before launching the managed guest session. During this time the sign-in screen will be visible.
-  deviceHealthMonitoring: TYPE_BOOL
-    true: Enable device health monitoring.
-    false: Disable device health monitoring.
-  systemLogUploadEnabled: TYPE_BOOL
-    true: Enable device system log upload.
-    false: Disable device system log upload.
-  displayRotation: TYPE_ENUM
-    UNSET: No policy set (allow the device to keep its current display rotation).
-    ROTATE_0: 0 degrees.
-    ROTATE_90: 90 degrees.
-    ROTATE_180: 180 degrees.
-    ROTATE_270: 270 degrees.
-
 chrome.devices.kiosk.MonoAudioEnabled: Kiosk mono audio.
   monoAudioEnabled: TYPE_ENUM
     DEFAULT_USER_CHOICE: Allow the user to decide.
@@ -1221,7 +1235,7 @@ chrome.devices.kiosk.StickyKeysEnabled: Kiosk sticky keys.
 
 chrome.devices.kiosk.UrlBlocking: URL blocking.
   urlBlocklist: TYPE_LIST
-    Blocked URLs. Any URL in the URL blocklist will be blocked, unless it also appears in the URL blocklist exception list.
+    Blocked URLs. Any URL in the URL blocklist will be blocked, unless it also appears in the URL blocklist exception list.Maximum of 1000 URLs. .
   urlAllowlist: TYPE_LIST
     Blocked URLs exceptions. Any URL that matches an entry in the blocklist exception list will be allowed, even if it matches an entry in the URL blocklist. Wildcards ("*") are allowed when appended to a URL, but cannot be entered alone.
 
@@ -1392,10 +1406,18 @@ chrome.devices.managedguest.AllowDinosaurEasterEgg: Dinosaur game.
 chrome.devices.managedguest.AllowedInputMethods: Allowed input methods.
   allowedInputMethods: TYPE_LIST
     {'value': 'xkb:jp::jpn', 'description': 'Alphanumeric with Japanese keyboard.'}
+  allowedInputMethodsForceEnabled: TYPE_BOOL
+    true: Automatically install selected keyboard languages.
+    false: Do not automatically install any keyboard languages.
 
 chrome.devices.managedguest.AllowedLanguages: Allowed ChromeOS languages.
   allowedLanguages: TYPE_LIST
     {'value': 'ar', 'description': 'Arabic - \u202bالعربية\u202c.'}
+
+chrome.devices.managedguest.AllowExcludeDisplayInMirrorMode: Exclude display in mirror mode.
+  allowExcludeDisplayInMirrorMode: TYPE_BOOL
+    true: Allow users to exclude displays from mirror mode.
+    false: Do not allow users to exclude displays from mirror mode.
 
 chrome.devices.managedguest.AllowPrinting: Printing.
   printingEnabled: TYPE_BOOL
@@ -1524,12 +1546,12 @@ chrome.devices.managedguest.AutoclickEnabled: Auto-click enabled.
     FALSE: Disable auto-click.
     TRUE: Enable auto-click.
 
-chrome.devices.managedguest.AutofillAddressEnabled: Address form Autofill.
+chrome.devices.managedguest.AutofillAddressEnabled: Address form autofill.
   autofillAddressEnabled: TYPE_BOOL
     true: Allow user to configure.
     false: Never Autofill address forms.
 
-chrome.devices.managedguest.AutofillCreditCardEnabled: Credit card form Autofill.
+chrome.devices.managedguest.AutofillCreditCardEnabled: Credit card form autofill.
   autofillCreditCardEnabled: TYPE_BOOL
     true: Allow user to configure.
     false: Never Autofill credit card forms.
@@ -1564,6 +1586,9 @@ chrome.devices.managedguest.BookmarkBarEnabled: Bookmark bar.
     UNSET: Allow the user to decide.
     FALSE: Disable bookmark bar.
     TRUE: Enable bookmark bar.
+  bookmarkBarPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.devices.managedguest.BrowserHistory: Browser history.
   savingBrowserHistoryDisabled: TYPE_BOOL
@@ -1598,6 +1623,11 @@ chrome.devices.managedguest.Cecpq2Enabled: CECPQ2 post-quantum key-agreement for
     true: Enable default CECPQ2 rollout process.
     false: Disable CECPQ2.
 
+chrome.devices.managedguest.CertificateSynchronization: Certificate synchronization.
+  arcCertificatesSyncMode: TYPE_ENUM
+    SYNC_DISABLED: Disable usage of ChromeOS CA Certificates in Android apps.
+    COPY_CA_CERTS: Enable usage of ChromeOS CA Certificates in Android apps.
+
 chrome.devices.managedguest.ChromeAppsWebViewPermissiveBehaviorAllowed: Restore permissive Chrome Apps behavior.
   chromeAppsWebViewPermissiveBehaviorAllowed: TYPE_BOOL
     true: Allow permissive behavior.
@@ -1622,6 +1652,9 @@ chrome.devices.managedguest.ColorCorrectionEnabled: Color Correction.
     UNSET: Allow the user to decide.
     FALSE: Disable color correction accessibility.
     TRUE: Enable color correction accessibility.
+  colorCorrectionEnabledSettingGroupPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.devices.managedguest.CompressionDictionaryTransportEnabled: Compression dictionary transport support.
   compressionDictionaryTransportEnabled: TYPE_BOOL
@@ -1633,6 +1666,9 @@ chrome.devices.managedguest.CpuTaskScheduler: CPU task scheduler.
     USER_CHOICE: Allow the user to decide.
     CONSERVATIVE: Optimize for stability.
     PERFORMANCE: Optimize for performance.
+  cpuTaskSchedulerPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.devices.managedguest.CssCustomStateDeprecatedSyntaxEnabled: CSS custom state deprecated syntax.
   cssCustomStateDeprecatedSyntaxEnabled: TYPE_BOOL
@@ -1703,6 +1739,9 @@ chrome.devices.managedguest.DeleteKeyModifier: Control the shortcut used to trig
     NONE: Setting a shortcut for the "Delete" action is disabled.
     ALT: Delete shortcut setting uses the shortcut that contains the alt modifier.
     SEARCH: Delete shortcut setting uses the shortcut that contains the search modifier.
+  deleteKeyModifierSettingGroupPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.devices.managedguest.DeletePrintJobHistoryAllowed: Print job history deletion.
   deletePrintJobHistoryAllowed: TYPE_BOOL
@@ -1754,6 +1793,12 @@ chrome.devices.managedguest.DnsOverHttps: DNS over HTTPS.
   dnsOverHttpsTemplates: TYPE_LIST
     DNS over HTTPS templates. URI templates of desired DNS over HTTPS resolvers. If the URI template contains a '{?dns}' variable, requests to the resolver will use GET; otherwise requests will use POST.
 
+chrome.devices.managedguest.DnsOverHttpsDomainConfig: DNS over HTTPS included and excluded domains.
+  dnsOverHttpsExcludedDomains: TYPE_LIST
+    DNS over HTTPS excluded domains. List of fully qualified domain names (FQDN) or domain suffixes noted using a special wildcard prefix '*' to be resolved without using DNS over HTTPS.
+  dnsOverHttpsIncludedDomains: TYPE_LIST
+    DNS over HTTPS included domains. List of fully qualified domain names (FQDN) or domain suffixes noted using a special wildcard prefix '*' to be resolved using DNS over HTTPS.
+
 chrome.devices.managedguest.DnsOverHttpsTemplatesWithIdentifiers: DNS-over-HTTPS with identifiers.
   dnsOverHttpsSalt: TYPE_STRING
     Salt for hashing identifiers in the URI templates. Salt used for hashing user and device identifiers in the template URIs. Optional starting Chrome version 114.
@@ -1772,6 +1817,9 @@ chrome.devices.managedguest.DownloadRestrictions: Download restrictions.
     BLOCK_DANGEROUS_DOWNLOAD: Block malicious downloads and dangerous file types.
     BLOCK_POTENTIALLY_DANGEROUS_DOWNLOAD: Block malicious downloads, uncommon or unwanted downloads and dangerous file types.
     BLOCK_ALL_DOWNLOAD: Block all downloads.
+  downloadRestrictionsPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.devices.managedguest.EmojiPickerGifSupportEnabled: GIF Support in Emoji Picker.
   emojiPickerGifSupportEnabled: TYPE_ENUM
@@ -1837,9 +1885,9 @@ chrome.devices.managedguest.ExtensionManifestVTwoAvailability: Manifest V2 exten
 
 chrome.devices.managedguest.ExternalStorage: External storage devices.
   externalStorageDevices: TYPE_ENUM
-    READ_WRITE: Allow external storage devices.
-    READ_ONLY: Allow external storage devices (read only).
-    DISALLOW: Disallow external storage devices.
+    READ_WRITE: Allow read and write access to all external storage devices.
+    READ_ONLY: Allow read only access to all external storage devices.
+    DISALLOW: Do not allow read and write access to external storage devices.
 
 chrome.devices.managedguest.FastPairEnabled: Fast Pair (fast Bluetooth pairing).
   fastPairEnabled: TYPE_ENUM
@@ -1858,6 +1906,9 @@ chrome.devices.managedguest.FElevenKeyModifier: Control the shortcut used to tri
     ALT: F11 settings use the shortcut that contains the alt modifier.
     SHIFT: F11 settings use the shortcut that contains the shift modifier.
     CTRL_SHIFT: F11 settings use the shortcut that contains the modifiers ctrl and shift.
+  fElevenKeyModifierSettingGroupPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.devices.managedguest.FileOrDirectoryPickerWithoutGestureAllowedForOrigins: File/directory picker without user gesture.
   fileOrDirectoryPickerWithoutGestureAllowedForOrigins: TYPE_LIST
@@ -1888,6 +1939,12 @@ chrome.devices.managedguest.FileSystemWrite: File system write access.
   fileSystemWriteBlockedForUrls: TYPE_LIST
     Block write access to files and directories on these sites. For detailed information on valid url patterns, please see URL patterns at https://cloud.google.com/docs/chrome-enterprise/policies/url-patterns. Note: using only the "*" wildcard is not valid.
 
+chrome.devices.managedguest.FocusModeSoundsEnabled: Sounds in Focus Mode.
+  focusModeSoundsEnabled: TYPE_ENUM
+    ENABLED: All sounds play in Focus Mode.
+    FOCUS_SOUNDS: Only Focus Sounds play in Focus Mode.
+    DISABLED: Disable all sounds in Focus Mode.
+
 chrome.devices.managedguest.ForceEnablePepperVideoDecoderDevApi: PPB_VideoDecoder(Dev) API support.
   forceEnablePepperVideoDecoderDevApi: TYPE_BOOL
     true: Enable PPB_VideoDecoder(Dev) API.
@@ -1916,11 +1973,36 @@ chrome.devices.managedguest.FTwelveKeyModifier: Control the shortcut used to tri
     SHIFT: F12 settings use the shortcut that contains the shift modifier.
     CTRL_SHIFT: F12 settings use the shortcut that contains the modifiers ctrl and shift.
     UNSET: Allow the user to decide.
+  fTwelveKeyModifierSettingGroupPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.devices.managedguest.FullscreenAllowed: Fullscreen mode.
   fullscreenAllowed: TYPE_BOOL
     true: Allow fullscreen mode.
     false: Do not allow fullscreen mode.
+
+chrome.devices.managedguest.GenAiDefaultSettings: Generative AI policy defaults.
+  genAiDefaultSettings: TYPE_ENUM
+    ALLOWED: Allow GenAI features and improve AI models.
+    ALLOWED_WITHOUT_LOGGING: Allow GenAI features without improving AI models.
+    DISABLED: Do not allow GenAI features.
+    UNSET_DEFAULTS: Unset GenAI default policy values.
+    UNSET: Use the default Chrome behavior.
+
+chrome.devices.managedguest.GenAiVcBackgroundSettings: Video conference background settings.
+  genAiVcBackgroundSettings: TYPE_ENUM
+    ALLOWED: Allow Generative AI VC background and improve AI models.
+    ALLOWED_WITHOUT_LOGGING: Allow Generative AI VC background without improving AI models.
+    DISABLED: Do not allow Generative AI VC background.
+    UNSET: Use the default Chrome behavior.
+
+chrome.devices.managedguest.GenAiWallpaperSettings: Wallpaper settings.
+  genAiWallpaperSettings: TYPE_ENUM
+    ALLOWED: Allow Generative AI wallpaper and improve AI models.
+    ALLOWED_WITHOUT_LOGGING: Allow Generative AI wallpaper without improving AI models.
+    DISABLED: Do not allow Generative AI wallpaper.
+    UNSET: Use the default Chrome behavior.
 
 chrome.devices.managedguest.GloballyScopeHttpAuthCacheEnabled: Globally scoped HTTP authentication cache.
   globallyScopeHttpAuthCacheEnabled: TYPE_BOOL
@@ -1938,6 +2020,11 @@ chrome.devices.managedguest.GoogleCast: Cast.
     UNSET: Enable restrictions, unless the CastAllowAllIPs feature is turned on.
     FALSE: Enable restrictions.
     TRUE: Disable restrictions (allow all IP addresses).
+
+chrome.devices.managedguest.GoogleDriveSyncing: Google Drive syncing.
+  driveDisabledBool: TYPE_BOOL
+    true: Disable Google Drive syncing.
+    false: Enable Google Drive syncing.
 
 chrome.devices.managedguest.GoogleSearchSidePanelEnabled: Side Panel search.
   googleSearchSidePanelEnabled: TYPE_BOOL
@@ -1961,12 +2048,18 @@ chrome.devices.managedguest.HomeAndEndKeysModifier: Control the shortcut used to
     NONE: Home/End settings are disabled.
     ALT: Home/End settings use the shortcut that contains the alt modifier.
     SEARCH: Home/End settings use the shortcut that contains the search modifier.
+  homeAndEndKeysModifierSettingGroupPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.devices.managedguest.HomeButton: Home button.
   showHomeButton: TYPE_ENUM
     UNSET: Allow the user to decide.
     FALSE: Never show "Home" button.
     TRUE: Always show "Home" button.
+  homeButtonPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.devices.managedguest.Homepage: Homepage.
   homepageIsNewTabPage: TYPE_ENUM
@@ -1975,6 +2068,9 @@ chrome.devices.managedguest.Homepage: Homepage.
     TRUE: Homepage is always the new tab page.
   homepageLocation: TYPE_STRING
     Homepage URL. Specifies the URL that should be used as the home page in managed Chrome.
+  homepagePolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.devices.managedguest.HstsPolicyBypassList: HSTS policy bypass list.
   hstsPolicyBypassList: TYPE_LIST
@@ -2038,6 +2134,9 @@ chrome.devices.managedguest.InsertKeyModifier: Control the shortcut used to trig
   insertKeyModifier: TYPE_ENUM
     NONE: Setting a shortcut for the "Insert" action is disabled.
     SEARCH: Insert shortcut setting uses the shortcut that contains the search modifier.
+  insertKeyModifierSettingGroupPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.devices.managedguest.IntensiveWakeUpThrottlingEnabled: Javascript IntensiveWakeUpThrottling.
   intensiveWakeUpThrottlingEnabled: TYPE_ENUM
@@ -2116,6 +2215,11 @@ chrome.devices.managedguest.LensOnGalleryEnabled: Lens Gallery App integration.
     MANDATORY: Do not allow users to override.
     RECOMMENDED: Allow users to override.
 
+chrome.devices.managedguest.LensOverlaySettings: Google Lens Overlay.
+  lensOverlaySettings: TYPE_ENUM
+    ENABLED: Enable Google Lens overlay.
+    DISABLED: Disable Google Lens overlay.
+
 chrome.devices.managedguest.LensRegionSearchEnabled: Google Lens region search.
   lensRegionSearchEnabled: TYPE_BOOL
     true: Enable Google Lens region search.
@@ -2186,6 +2290,13 @@ chrome.devices.managedguest.MaxInvalidationFetchDelay: Policy fetch delay.
 
 chrome.devices.managedguest.MaxInvalidationFetchDelayV2: Policy fetch delay.
   duration: TYPE_INT64
+
+chrome.devices.managedguest.MemorySaverModeSavings: Memory saver.
+  memorySaverModeSavings: TYPE_ENUM
+    MODERATE: Apply moderate memory savings.
+    BALANCED: Apply balanced memory savings.
+    MAXIMUM: Apply maximum memory savings.
+    UNSET: Allow the user to decide.
 
 chrome.devices.managedguest.MonoAudioEnabled: Mono audio.
   monoAudioEnabled: TYPE_ENUM
@@ -2263,6 +2374,9 @@ chrome.devices.managedguest.PageUpAndPageDownKeysModifier: Control the shortcut 
     NONE: PageUp/PageDown settings are disabled.
     ALT: PageUp/PageDown settings use the shortcut that contains the alt modifier.
     SEARCH: PageUp/PageDown settings use the shortcut that contains the search modifier.
+  pageUpAndPageDownKeysModifierSettingGroupPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.devices.managedguest.PaymentMethodQueryEnabled: Payment methods.
   paymentMethodQueryEnabled: TYPE_BOOL
@@ -2305,6 +2419,16 @@ chrome.devices.managedguest.PostQuantumKeyAgreementEnabled: Post-quantum TLS.
     FALSE: Do not allow post-quantum key agreement in TLS connections.
     TRUE: Allow post-quantum key agreement in TLS connections.
 
+chrome.devices.managedguest.PowerManagementUsesAudioActivity: Power management uses audio activity.
+  powerManagementUsesAudioActivity: TYPE_BOOL
+    true: Disallow idle action when audio is playing.
+    false: Allow idle action when audio is playing.
+
+chrome.devices.managedguest.PowerManagementUsesVideoActivity: Power management uses video activity.
+  powerManagementUsesVideoActivity: TYPE_BOOL
+    true: Disallow idle action when video is playing.
+    false: Allow idle action when video is playing.
+
 chrome.devices.managedguest.PpapiSharedImagesForVideoDecoderAllowed: Allow Pepper to use shared images for video decoding.
   ppapiSharedImagesForVideoDecoderAllowed: TYPE_BOOL
     true: Allow new implementation.
@@ -2341,6 +2465,9 @@ chrome.devices.managedguest.PrintHeaderFooter: Print headers and footers.
     UNSET: Allow the user to decide.
     FALSE: Never print headers and footers.
     TRUE: Always print headers and footers.
+  printHeaderFooterCategoryItemPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.devices.managedguest.PrintingAllowedBackgroundGraphicsModes: Background graphics printing restriction.
   printingAllowedBackgroundGraphicsModes: TYPE_ENUM
@@ -2503,8 +2630,11 @@ chrome.devices.managedguest.SafeBrowsingProtectionLevel: Safe Browsing protectio
     STANDARD_PROTECTION: Safe Browsing is active in the standard mode.
     ENHANCED_PROTECTION: Safe Browsing is active in the enhanced mode. This mode provides better security, but requires sharing more browsing information with Google.
   safeBrowsingProxiedRealTimeChecksAllowed: TYPE_BOOL
-    true: Allow higher-protection proxied lookups.
-    false: Don't allow higher-protection proxied lookups.
+    true: Allow real time proxied checks.
+    false: Don't allow real time proxied checks.
+  safeBrowsingProtectionLevelCategoryItemPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.devices.managedguest.SafeBrowsingSurveysEnabled: Safe Browsing Surveys.
   safeBrowsingSurveysEnabled: TYPE_BOOL
@@ -2523,7 +2653,7 @@ chrome.devices.managedguest.SafeSearchRestrictedMode: SafeSearch and Restricted 
 chrome.devices.managedguest.SafeSitesFilterBehavior: SafeSites URL filter.
   safeSitesFilterBehavior: TYPE_ENUM
     SAFE_SITES_FILTER_DISABLED: Do not filter sites for adult content.
-    SAFE_SITES_FILTER_ENABLED: Filter top level sites (but not embedded iframes) for adult content.
+    SAFE_SITES_FILTER_ENABLED: Filter sites for adult content.
 
 chrome.devices.managedguest.SandboxExternalProtocolBlocked: iframe navigation.
   sandboxExternalProtocolBlocked: TYPE_BOOL
@@ -2608,6 +2738,11 @@ chrome.devices.managedguest.SerialAllowUsbDevicesForUrls: Web Serial API allowed
   url: TYPE_STRING
   device: TYPE_LIST
 
+chrome.devices.managedguest.ServiceWorkerToControlSrcdocIframeEnabled: Service worker control of srcdoc iframes.
+  serviceWorkerToControlSrcdocIframeEnabled: TYPE_BOOL
+    true: Allow service workers to control srcdoc iframes.
+    false: Block service workers from controlling srcdoc iframes.
+
 chrome.devices.managedguest.SessionLength: Maximum user session length.
   duration: TYPE_STRING
 
@@ -2662,6 +2797,9 @@ chrome.devices.managedguest.ShowFullUrlsInAddressBar: URLs in the address bar.
     UNSET: Allow the user to decide.
     FALSE: Display the default URL.
     TRUE: Display the full URL.
+  showFullUrlsInAddressBarCategoryItemPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.devices.managedguest.ShowLogoutButton: Show logout button in tray.
   showLogoutButtonInTray: TYPE_BOOL
@@ -2688,6 +2826,15 @@ chrome.devices.managedguest.SimpleProxySettings: Proxy mode.
   proxyBypassList: TYPE_LIST
     URLs which bypass the proxy. Specifies a list of URLs that will not user the configured proxy server.
 
+chrome.devices.managedguest.SmartScreenDimDelay: Delay screen dim on user activity.
+  userActivityScreenDimDelayScale: TYPE_INT64
+    Scale percent for screen dim delay on user activity. Controls the percent that the screen dim delay scales when there's user activity while the screen dims or soon after the screen turns off.
+  presentationScreenDimDelayScale: TYPE_INT64
+    Scale percent for screen dim delay when presenting. Controls the percent that the screen dim delay scales when the device is presenting.
+  powerSmartDimEnabled: TYPE_BOOL
+    true: Enable smart dim model.
+    false: Disable smart dim model.
+
 chrome.devices.managedguest.SpellcheckEnabled: Spell check.
   spellcheckEnabled: TYPE_ENUM
     UNSET: Allow the user to decide.
@@ -2703,6 +2850,9 @@ chrome.devices.managedguest.SpellCheckService: Spell check service.
     UNSET: Allow the user to decide.
     FALSE: Disable the spell checking web service.
     TRUE: Enable the spell checking web service.
+  spellCheckServicePolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.devices.managedguest.SpokenFeedbackEnabled: Spoken feedback.
   spokenFeedbackEnabled: TYPE_ENUM
@@ -2829,6 +2979,9 @@ chrome.devices.managedguest.Translate: Google Translate.
     UNSET: Allow the user to decide.
     FALSE: Never offer translation.
     TRUE: Always offer translation.
+  translatePolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.devices.managedguest.TrashEnabled: Trashed files.
   trashEnabled: TYPE_BOOL
@@ -2851,6 +3004,9 @@ chrome.devices.managedguest.UrlBlocking: URL blocking.
     Blocked URLs. Any URL in this list will be blocked, unless it also appears in the list of exceptions specified in 'urlAllowlist'. Maximum of 1000 URLs. Note: to block OS and browser settings set the 'chrome.users.SystemFeaturesDisableList' policy instead of blocking 'chrome://' URLs.
   urlAllowlist: TYPE_LIST
     Blocked URL exceptions. Any URL that matches an entry in this exception list will be allowed, even if it matches an entry in the blocked URLs. Wildcards ("*") are allowed when appended to a URL, but cannot be entered alone. Maximum of 1000 URLs. .
+  chromeInternalUrlsBlocked: TYPE_BOOL
+    true: Block sensitive internal Chrome URLs.
+    false: Do not block sensitive internal Chrome URLs.
 
 chrome.devices.managedguest.UrlKeyedAnonymizedDataCollectionEnabled: Enable URL-keyed anonymized data collection.
   urlKeyedAnonymizedDataCollectionEnabled: TYPE_BOOL
@@ -2913,8 +3069,19 @@ chrome.devices.managedguest.VirtualKeyboardEnabled: Accessibility on-screen keyb
     FALSE: Don't enable accessibility on-screen keyboard.
     TRUE: Enable accessibility on-screen keyboard.
 
+chrome.devices.managedguest.WaitForInitialUserActivity: Wait for initial user activity.
+  waitForInitialUserActivity: TYPE_BOOL
+    true: Start power management delays and session length limits after initial user activity.
+    false: Start power management delays and session length limits at session start.
+
 chrome.devices.managedguest.Wallpaper: Custom wallpaper.
   downloadUri: TYPE_STRING
+
+chrome.devices.managedguest.WebBluetoothAccess: Web Bluetooth API.
+  defaultWebBluetoothGuardSetting: TYPE_ENUM
+    UNSET: Allow the user to decide.
+    BLOCK_WEB_BLUETOOTH: Do not allow sites to request access to Bluetooth devices via the Web Bluetooth API.
+    ASK_WEB_BLUETOOTH: Allow sites to request access to Bluetooth devices via the Web Bluetooth API.
 
 chrome.devices.managedguest.WebHidAllowDevicesForUrls: WebHID API allowed devices.
   url: TYPE_STRING
@@ -2924,6 +3091,11 @@ chrome.devices.managedguest.WebRtcAllowLegacyTlsProtocols: Legacy TLS/DTLS downg
   webRtcAllowLegacyTlsProtocols: TYPE_BOOL
     true: Enable WebRTC peer connections downgrading to obsolete versions of the TLS/DTLS (DTLS 1.0, TLS 1.0 and TLS 1.1) protocols.
     false: Disable WebRTC peer connections downgrading to obsolete versions of the TLS/DTLS (DTLS 1.0, TLS 1.0 and TLS 1.1) protocols.
+
+chrome.devices.managedguest.WebrtcEventLogCollectionAllowed: WebRTC event log collection.
+  webRtcEventLogCollectionAllowed: TYPE_BOOL
+    true: Allow WebRTC event log collection.
+    false: Do not allow WebRTC event log collection.
 
 chrome.devices.managedguest.WebRtcIpHandling: WebRTC IP handling.
   webRtcIpHandling: TYPE_ENUM
@@ -3114,6 +3286,14 @@ chrome.devices.TpmFirmwareUpdate: TPM firmware update.
   tpmFirmwareUpdateEnabled: TYPE_BOOL
     true: Allow users to perform TPM firmware update.
     false: Block users from performing TPM firmware update.
+  allowUserInitiatedPreserveDeviceState: TYPE_BOOL
+    true: Allow users to perform TPM firmware update that preserves device-wide state.
+    false: Block users from performing TPM firmware update that preserves device-wide state.
+  autoUpdateMode: TYPE_ENUM
+    NEVER: Never.
+    USER_ACKNOWLEDGMENT: User acknowledgment.
+    WITHOUT_ACKNOWLEDGMENT: Without user acknowledgment.
+    ENROLLMENT: Enrollment.
 
 chrome.devices.UnaffiliatedArcAllowed: Android apps for unaffiliated users.
   unaffiliatedArcAllowed: TYPE_BOOL
@@ -3180,6 +3360,12 @@ chrome.networks.cellular.AllowForChromeDevices: Allow chrome devices to use this
 chrome.networks.cellular.Details: Cellular network configuration details.
   name: TYPE_STRING
   smdpAddress: TYPE_STRING
+  smdsAddress: TYPE_STRING
+
+chrome.networks.cellular.DetailsV2: Cellular network configuration details.
+  name: TYPE_STRING
+  smdpAddress: TYPE_STRING
+  smdsAddress: TYPE_STRING
 
 chrome.networks.certificates.AllowForChromeDevices: Allow chrome users to use this certificate.
   allowForChromeDevices: TYPE_BOOL
@@ -3449,10 +3635,18 @@ chrome.users.AllowDinosaurEasterEgg: Dinosaur game.
 chrome.users.AllowedInputMethods: Allowed input methods.
   allowedInputMethods: TYPE_LIST
     {'value': 'xkb:jp::jpn', 'description': 'Alphanumeric with Japanese keyboard.'}
+  allowedInputMethodsForceEnabled: TYPE_BOOL
+    true: Automatically install selected keyboard languages.
+    false: Do not automatically install any keyboard languages.
 
 chrome.users.AllowedLanguages: Allowed ChromeOS languages.
   allowedLanguages: TYPE_LIST
     {'value': 'ar', 'description': 'Arabic - \u202bالعربية\u202c.'}
+
+chrome.users.AllowExcludeDisplayInMirrorMode: Exclude display in mirror mode.
+  allowExcludeDisplayInMirrorMode: TYPE_BOOL
+    true: Allow users to exclude displays from mirror mode.
+    false: Do not allow users to exclude displays from mirror mode.
 
 chrome.users.AllowFileSelectionDialogs: File selection dialogs.
   allowFileSelectionDialogs: TYPE_BOOL
@@ -3516,6 +3710,9 @@ chrome.users.AlwaysOpenPdfExternally: PDF files.
   alwaysOpenPdfExternally: TYPE_BOOL
     true: Open PDF files with the system default app.
     false: Open PDF files in Chrome.
+  alwaysOpenPdfExternallyCategoryItemPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.AmbientAuthenticationInPrivateModesEnabled: Ambient authentication.
   ambientAuthenticationInPrivateModesEnabled: TYPE_ENUM
@@ -3548,6 +3745,9 @@ chrome.users.ApplicationBoundEncryptionEnabled: Application bound encryption.
 chrome.users.ApplicationLocaleValue: Browser locale.
   applicationLocaleValue: TYPE_STRING
     {'value': '', 'description': 'Use the language specified by user or system.'}
+  applicationLocaleValueSettingGroupPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.AppRecommendationZeroStateEnabled: Previously installed app recommendations.
   appRecommendationZeroStateEnabled: TYPE_BOOL
@@ -3618,6 +3818,12 @@ chrome.users.apps.SkipDocumentScanConfirmation: Allows the app to skip the confi
 chrome.users.apps.SkipPrintConfirmation: Allows the app to skip the confirmation dialog when sending print jobs via the Chrome Printing API.
   skipPrintConfirmation: TYPE_BOOL
 
+chrome.users.appsconfig.AdHocCodeSigningForPwasEnabled: Ad hoc code signing for PWA shims.
+  adHocCodeSigningForPwasEnabled: TYPE_ENUM
+    UNSET: Use the Chrome default setting.
+    FALSE: Do not use ad hoc code signatures for Progressive Web App shims.
+    TRUE: Use ad hoc code signatures for Progressive Web App shims.
+
 chrome.users.appsconfig.AllowedAppTypes: Allowed types of apps and extensions.
   extensionAllowedTypes: TYPE_LIST
     {'value': 'extension', 'description': 'Extension.'}
@@ -3645,7 +3851,7 @@ chrome.users.appsconfig.AppExtensionInstallSources: App and extension install so
 
 chrome.users.appsconfig.BlockExtensionsByPermission: Permissions and URLs.
   extensionBlockedPermissions: TYPE_LIST
-    {'value': 'activeTab', 'description': 'Active tab.'}
+    {'value': 'accessibilityPrivate', 'description': 'Accessibility private.'}
   runtimeBlockedHosts: TYPE_LIST
     Runtime blocked hosts. This is a list of patterns for matching against hostnames. URLs that match one of these patterns cannot be modified by apps and extensions. This includes injecting Javascript, altering and viewing webRequests / webNavigation, viewing and altering cookies, exceptions to the same-origin policy, etc. The format is similar to full URL patterns except no paths may be defined. e.g. "*://*.example.com". Maximum of 100 URLs.
   runtimeAllowedHosts: TYPE_LIST
@@ -3661,6 +3867,25 @@ chrome.users.appsconfig.ChromeAppsEnabled: Extend support for Chrome Apps.
     true: Chrome Apps will be allowed to run on Windows, Mac, and Linux.
     false: Chrome Apps may not be allowed to run, depending on the status of the deprecation rollout.
 
+chrome.users.appsconfig.ChromeWebStoreAnnouncement: Announcement.
+  cwsHomepageAnnouncementEnabled: TYPE_BOOL
+    true: Add announcement on Web Store.
+    false: No announcement on Web Store.
+  cwsHomepageAnnouncementText: TYPE_STRING
+    Announcement text. The announcement text to display on the Chrome Web Store.
+  cwsHomepageAnnouncementButtonText: TYPE_STRING
+    Announcement button text. The announcement button text to display on the Chrome Web Store.
+  cwsHomepageAnnouncementButtonLink: TYPE_STRING
+    Announcement button link. The announcement button link to use on the Chrome Web Store.
+
+chrome.users.appsconfig.ChromeWebStoreBranding: Org name & logo.
+  cwsBrandingEnabled: TYPE_BOOL
+    true: Customize org name and logo.
+    false: Don't customize org name and logo.
+  cwsBrandingOrgName: TYPE_STRING
+    Organization name displayed. Name to be displayed on your users' custom Web Store.
+  downloadUri: TYPE_STRING
+
 chrome.users.appsconfig.ChromeWebStoreHomepage: Chrome Web Store homepage.
   cwsHomePage: TYPE_ENUM
     DEFAULT: Use the default homepage.
@@ -3673,6 +3898,33 @@ chrome.users.appsconfig.ChromeWebStoreHomepage: Chrome Web Store homepage.
   cwsHomePageCollectionIncludePrivateApps: TYPE_BOOL
     true: Include all private apps from this domain.
     false: Choose which apps are included in this collection.
+
+chrome.users.appsconfig.ChromeWebStoreHomepageBanner: Homepage banner.
+  cwsExtensionHomepageBannerSetting: TYPE_ENUM
+    USE_DEFAULT: Use the default homepage banner.
+    USE_CUSTOM: Customize homepage banner.
+    USE_NONE: Show no banner on the Web Store.
+  cwsExtensionHomepageBannerBackgroundColor: TYPE_STRING
+    Banner background color. Enter a valid hex color, for instance #FFFFFF.
+  cwsExtensionHomepageBannerTextColor: TYPE_STRING
+    Banner text color. Enter a valid hex color, for instance #FFFFFF.
+  cwsExtensionHomepageBannerHeadlineText: TYPE_STRING
+    Headline text. The headline text to display on the banner.
+  cwsExtensionHomepageBannerDescriptionText: TYPE_STRING
+    Description text. The description text to display on the banner.
+  downloadUri: TYPE_STRING
+
+chrome.users.appsconfig.ChromeWebStorePagesAndContent: Pages & content.
+  cwsPagesContentCustomizationEnabled: TYPE_BOOL
+    true: Customize Web Store pages and content.
+    false: Use default Web Store pages and content.
+  cwsPagesContentDiscoverPageEnabled: TYPE_BOOL
+    true: Show Discover page.
+    false: Hide Discover page (recommended).
+  cwsPagesContentEnabledPreviews: TYPE_LIST
+    {'value': 'recommended', 'description': 'Show the recommended extensions preview.'}
+  cwsPagesContentCategories: TYPE_LIST
+    {'value': 'COMMUNICATION', 'description': 'Communication.'}
 
 chrome.users.appsconfig.ChromeWebStorePermissions: Chrome Web Store permissions.
   allowWebstorePublish: TYPE_BOOL
@@ -3734,6 +3986,11 @@ chrome.users.ArcAppToWebAppSharingEnabled: Sharing from Android apps to Web apps
     true: Enable Android to Web Apps sharing.
     false: Disable Android to Web Apps sharing.
 
+chrome.users.ArcOpenLinksInBrowserByDefault: Open links in Chrome browser by default.
+  arcOpenLinksInBrowserByDefault: TYPE_BOOL
+    true: Open links in Chrome browser by default.
+    false: Open links in Android apps by default.
+
 chrome.users.ArcVmDataMigrationStrategy: Android VM Update.
   arcVmDataMigrationStrategy: TYPE_ENUM
     DO_NOT_PROMPT: Do not allow users to manually update Android apps.
@@ -3793,12 +4050,12 @@ chrome.users.AutoclickEnabled: Auto-click enabled.
     FALSE: Disable auto-click.
     TRUE: Enable auto-click.
 
-chrome.users.AutofillAddressEnabled: Address form Autofill.
+chrome.users.AutofillAddressEnabled: Address form autofill.
   autofillAddressEnabled: TYPE_BOOL
     true: Allow user to configure.
     false: Never Autofill address forms.
 
-chrome.users.AutofillCreditCardEnabled: Credit card form Autofill.
+chrome.users.AutofillCreditCardEnabled: Credit card form autofill.
   autofillCreditCardEnabled: TYPE_BOOL
     true: Allow user to configure.
     false: Never Autofill credit card forms.
@@ -3838,6 +4095,9 @@ chrome.users.BackgroundModeEnabled: Background mode.
     UNSET: Allow the user to decide.
     FALSE: Disable background mode.
     TRUE: Enable background mode.
+  backgroundModeEnabledCategoryItemPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.BasicAuthOverHttpEnabled: Allow Basic authentication for HTTP.
   basicAuthOverHttpEnabled: TYPE_BOOL
@@ -3850,6 +4110,9 @@ chrome.users.BatterySaverModeAvailability: Battery Saver Mode.
     ENABLED_BELOW_THRESHOLD: Enable when the device is on battery power and battery level is low.
     ENABLED_ON_BATTERY: (deprecated) Enable when the device is on battery power.
     UNSET: End user can control this setting.
+  batterySaverModeAvailabilitySettingGroupPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.BeforeunloadEventCancelByPreventDefaultEnabled: Behavior of event.preventDefault() for beforeunload event.
   beforeunloadEventCancelByPreventDefaultEnabled: TYPE_ENUM
@@ -3867,6 +4130,9 @@ chrome.users.BookmarkBarEnabled: Bookmark bar.
     UNSET: Allow the user to decide.
     FALSE: Disable bookmark bar.
     TRUE: Enable bookmark bar.
+  bookmarkBarPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.BookmarkEditing: Bookmark editing.
   editBookmarksEnabled: TYPE_BOOL
@@ -4000,6 +4266,11 @@ chrome.users.CalendarIntegrationEnabled: Google Calendar Integration.
     true: Enable Google Calendar Integration.
     false: Disable Google Calendar Integration.
 
+chrome.users.CaPlatformIntegrationEnabled: Use user-added TLS certificates from platform trust stores for server authentication.
+  caPlatformIntegrationEnabled: TYPE_BOOL
+    true: Include user-added TLS server certificates.
+    false: Do not include user-added TLS server certificates.
+
 chrome.users.CaptivePortalAuthenticationIgnoresProxy: Ignore proxy on captive portals.
   captivePortalAuthenticationIgnoresProxy: TYPE_BOOL
     true: Ignore policies for captive portal pages.
@@ -4121,6 +4392,11 @@ chrome.users.CloudApAuthEnabled: Azure Cloud Authentication.
     DISABLED: Disable Azure cloud authentication.
     ENABLED: Enable Azure cloud authentication.
 
+chrome.users.CloudProfileReportingEnabled: Managed profile reporting.
+  cloudProfileReportingEnabled: TYPE_BOOL
+    true: Enable managed profile reporting for managed users.
+    false: Disable managed profile reporting for managed users.
+
 chrome.users.CloudReportingUploadFrequency: Managed browser reporting upload frequency.
   duration: TYPE_STRING
 
@@ -4137,6 +4413,9 @@ chrome.users.ColorCorrectionEnabled: Color Correction.
     UNSET: Allow the user to decide.
     FALSE: Disable color correction accessibility.
     TRUE: Enable color correction accessibility.
+  colorCorrectionEnabledSettingGroupPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.CommandLineFlagSecurityWarningsEnabled: Command-line flags.
   commandLineFlagSecurityWarningsEnabled: TYPE_BOOL
@@ -4198,6 +4477,9 @@ chrome.users.CpuTaskScheduler: CPU task scheduler.
     USER_CHOICE: Allow the user to decide.
     CONSERVATIVE: Optimize for stability.
     PERFORMANCE: Optimize for performance.
+  cpuTaskSchedulerPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.CreatePasskeysInICloudKeychain: iCloud Keychain.
   createPasskeysInICloudKeychain: TYPE_ENUM
@@ -4207,9 +4489,10 @@ chrome.users.CreatePasskeysInICloudKeychain: iCloud Keychain.
 
 chrome.users.CreateThemesSettings: Create themes with AI.
   createThemesSettings: TYPE_ENUM
-    ALLOWED: Allow using create themes with AI.
-    ALLOWED_WITHOUT_LOGGING: Allow using create themes with AI without data collection.
-    DISABLED: Fully disable create themes with AI.
+    ALLOWED: Allow create themes and improve AI models.
+    ALLOWED_WITHOUT_LOGGING: Allow create themes without improving AI models.
+    DISABLED: Do not allow create themes.
+    UNSET: Use the default Chrome behavior.
 
 chrome.users.CredentialProviderPromoEnabled: Credential provider extension promo.
   credentialProviderPromoEnabled: TYPE_BOOL
@@ -4304,6 +4587,9 @@ chrome.users.DeleteKeyModifier: Control the shortcut used to trigger the Delete 
     NONE: Setting a shortcut for the "Delete" action is disabled.
     ALT: Delete shortcut setting uses the shortcut that contains the alt modifier.
     SEARCH: Delete shortcut setting uses the shortcut that contains the search modifier.
+  deleteKeyModifierSettingGroupPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.DeletePrintJobHistoryAllowed: Print job history deletion.
   deletePrintJobHistoryAllowed: TYPE_BOOL
@@ -4349,9 +4635,10 @@ chrome.users.DevicePowerAdaptiveChargingEnabled: Adaptive charging model.
 
 chrome.users.DevToolsGenAiSettings: DevTools AI features.
   devToolsGenAiSettings: TYPE_ENUM
-    ALLOWED: Allow using DevTools AI features.
-    ALLOWED_WITHOUT_LOGGING: Allow using DevTools AI features without data collection.
-    DISABLED: Fully disable DevTools AI features.
+    ALLOWED: Allow DevTools Generative AI features and improve AI models.
+    ALLOWED_WITHOUT_LOGGING: Allow DevTools Generative AI features without improving AI models.
+    DISABLED: Do not allow DevTools Generative AI features.
+    UNSET: Use the default Chrome behavior.
 
 chrome.users.DictationEnabled: Dictation.
   dictationEnabled: TYPE_ENUM
@@ -4391,6 +4678,12 @@ chrome.users.DnsOverHttps: DNS over HTTPS.
   dnsOverHttpsTemplates: TYPE_LIST
     DNS over HTTPS templates. URI templates of desired DNS over HTTPS resolvers. If the URI template contains a '{?dns}' variable, requests to the resolver will use GET; otherwise requests will use POST.
 
+chrome.users.DnsOverHttpsDomainConfig: DNS over HTTPS included and excluded domains.
+  dnsOverHttpsExcludedDomains: TYPE_LIST
+    DNS over HTTPS excluded domains. List of fully qualified domain names (FQDN) or domain suffixes noted using a special wildcard prefix '*' to be resolved without using DNS over HTTPS.
+  dnsOverHttpsIncludedDomains: TYPE_LIST
+    DNS over HTTPS included domains. List of fully qualified domain names (FQDN) or domain suffixes noted using a special wildcard prefix '*' to be resolved using DNS over HTTPS.
+
 chrome.users.DnsOverHttpsTemplatesWithIdentifiers: DNS-over-HTTPS with identifiers.
   dnsOverHttpsSalt: TYPE_STRING
     Salt for hashing identifiers in the URI templates. Salt used for hashing user and device identifiers in the template URIs. Optional starting Chrome version 114.
@@ -4427,6 +4720,9 @@ chrome.users.DownloadRestrictions: Download restrictions.
     BLOCK_DANGEROUS_DOWNLOAD: Block malicious downloads and dangerous file types.
     BLOCK_POTENTIALLY_DANGEROUS_DOWNLOAD: Block malicious downloads, uncommon or unwanted downloads and dangerous file types.
     BLOCK_ALL_DOWNLOAD: Block all downloads.
+  downloadRestrictionsPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.DriveFileSyncAvailable: ChromeOS file sync.
   driveFileSyncAvailable: TYPE_ENUM
@@ -4479,16 +4775,34 @@ chrome.users.EnforceLocalAnchorConstraintsEnabled: Enforce local anchor constrai
     true: Enforce constraints in locally added trust anchors.
     false: Do not enforce constraints in locally added trust anchors.
 
+chrome.users.EnhancedNetworkVoicesInSelectToSpeakAllowed: Select-to-speak.
+  enhancedNetworkVoicesInSelectToSpeakAllowed: TYPE_BOOL
+    true: Allow sending text to Google servers for enhanced Select-to-speak.
+    false: Do not allow sending text to Google servers for enhanced Select-to-speak.
+
 chrome.users.EnrollPermission: Enrollment permissions.
   deviceEnrollPermission: TYPE_ENUM
     ALLOW_ENROLL_RE_ENROLL: Allow users in this organization to enroll new or re-enroll existing devices.
     ALLOW_RE_ENROLL: Only allow users in this organization to re-enroll existing devices (cannot enroll new or deprovisioned devices).
     DISALLOW_ENROLL_RE_ENROLL: Do not allow users in this organization to enroll new or re-enroll existing devices.
 
+chrome.users.EnterpriseCustomLabel: Organization name.
+  enterpriseCustomLabel: TYPE_STRING
+    Organization name shown in the toolbar chip. A label used to brand your managed browsers. It will be shown in the toolbar and in the management menu. This label is not localized and will be truncated with an ellipsis after 16 characters.
+
 chrome.users.EnterpriseHardwarePlatformApiEnabled: Enterprise Hardware Platform API.
   enterpriseHardwarePlatformApiEnabled: TYPE_BOOL
     true: Allow managed extensions to use the Enterprise Hardware Platform API.
     false: Do not allow managed extensions to use the Enterprise Hardware Platform API.
+
+chrome.users.EnterpriseLogoUrl: Organization Icon URL.
+  enterpriseLogoUrl: TYPE_STRING
+    A URL to an icon used to brand your managed browsers and profiles. A URL to an image that will be used to brand your managed profiles and browsers. This icon will be used in various places in the browser to customize it for your organization. A 48x48 icon with a transparent background is recommended. Accepted formats include png, jpg, ico. Please test Chrome UI before deploying.
+
+chrome.users.EnterpriseProfileBadgeToolbarSettings: Enterprise profile badge toolbar settings.
+  enterpriseProfileBadgeToolbarSettings: TYPE_ENUM
+    SHOW_ENTERPRISE_TOOLBAR_BADGE: Show expanded enterprise toolbar badge.
+    HIDE_ENTERPRISE_TOOLBAR_BADGE: Hide expanded enterprise toolbar badge.
 
 chrome.users.EventPathEnabled: Re-enable the Event.path API until Chrome 115.
   eventPathEnabled: TYPE_ENUM
@@ -4518,9 +4832,9 @@ chrome.users.ExternalProtocolDialogShowAlwaysOpenCheckbox: Show "Always open" ch
 
 chrome.users.ExternalStorage: External storage devices.
   externalStorageDevices: TYPE_ENUM
-    READ_WRITE: Allow external storage devices.
-    READ_ONLY: Allow external storage devices (read only).
-    DISALLOW: Disallow external storage devices.
+    READ_WRITE: Allow read and write access to all external storage devices.
+    READ_ONLY: Allow read only access to all external storage devices.
+    DISALLOW: Do not allow read and write access to external storage devices.
 
 chrome.users.FastPairEnabled: Fast Pair (fast Bluetooth pairing).
   fastPairEnabled: TYPE_ENUM
@@ -4539,6 +4853,9 @@ chrome.users.FElevenKeyModifier: Control the shortcut used to trigger F11.
     ALT: F11 settings use the shortcut that contains the alt modifier.
     SHIFT: F11 settings use the shortcut that contains the shift modifier.
     CTRL_SHIFT: F11 settings use the shortcut that contains the modifiers ctrl and shift.
+  fElevenKeyModifierSettingGroupPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.FetchKeepaliveDurationSecondsOnShutdown: Keepalive duration.
   duration: TYPE_STRING
@@ -4549,6 +4866,11 @@ chrome.users.FetchKeepaliveDurationSecondsOnShutdownV2: Keepalive duration.
 chrome.users.FileOrDirectoryPickerWithoutGestureAllowedForOrigins: File/directory picker without user gesture.
   fileOrDirectoryPickerWithoutGestureAllowedForOrigins: TYPE_LIST
     Allow file or directory picker APIs to be called without prior user gesture. Urls to allow file or directory pickers without user gesture.
+
+chrome.users.FilePickerChooseFromDriveSettings: Google Drive in file selection menu.
+  filePickerChooseFromDriveSettings: TYPE_ENUM
+    ENABLED: Show Google Drive option.
+    DISABLED: Hide Google Drive option.
 
 chrome.users.FileSystemRead: File system read access.
   defaultFileSystemReadGuardSetting: TYPE_ENUM
@@ -4579,6 +4901,12 @@ chrome.users.FirstPartySetsEnabled: First-Party Sets.
   firstPartySetsEnabled: TYPE_BOOL
     true: Enable First-Party Sets for all affected users.
     false: Disable First-Party Sets for all affected users.
+
+chrome.users.FocusModeSoundsEnabled: Sounds in Focus Mode.
+  focusModeSoundsEnabled: TYPE_ENUM
+    ENABLED: All sounds play in Focus Mode.
+    FOCUS_SOUNDS: Only Focus Sounds play in Focus Mode.
+    DISABLED: Disable all sounds in Focus Mode.
 
 chrome.users.ForcedLanguages: Preferred languages.
   forcedLanguages: TYPE_LIST
@@ -4617,6 +4945,9 @@ chrome.users.FTwelveKeyModifier: Control the shortcut used to trigger F12.
     SHIFT: F12 settings use the shortcut that contains the shift modifier.
     CTRL_SHIFT: F12 settings use the shortcut that contains the modifiers ctrl and shift.
     UNSET: Allow the user to decide.
+  fTwelveKeyModifierSettingGroupPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.FullscreenAlertEnabled: Fullscreen alert.
   fullscreenAlertEnabled: TYPE_BOOL
@@ -4634,10 +4965,30 @@ chrome.users.GaiaLockScreenOfflineSigninTimeLimitDays: Google online unlock freq
 chrome.users.GaiaOfflineSigninTimeLimitDays: Google online login frequency.
   value: TYPE_INT64
 
+chrome.users.GenAiDefaultSettings: Generative AI policy defaults.
+  genAiDefaultSettings: TYPE_ENUM
+    ALLOWED: Allow GenAI features and improve AI models.
+    ALLOWED_WITHOUT_LOGGING: Allow GenAI features without improving AI models.
+    DISABLED: Do not allow GenAI features.
+
 chrome.users.GenAiLocalFoundationalModelSettings: Local foundational model settings.
   genAiLocalFoundationalModelSettings: TYPE_ENUM
     ALLOWED: Download model automatically.
     DISABLED: Do not download model.
+
+chrome.users.GenAiVcBackgroundSettings: Video conference background settings.
+  genAiVcBackgroundSettings: TYPE_ENUM
+    ALLOWED: Allow Generative AI VC background and improve AI models.
+    ALLOWED_WITHOUT_LOGGING: Allow Generative AI VC background without improving AI models.
+    DISABLED: Do not allow Generative AI VC background.
+    UNSET: Use the default Chrome behavior.
+
+chrome.users.GenAiWallpaperSettings: Wallpaper settings.
+  genAiWallpaperSettings: TYPE_ENUM
+    ALLOWED: Allow Generative AI wallpaper and improve AI models.
+    ALLOWED_WITHOUT_LOGGING: Allow Generative AI wallpaper without improving AI models.
+    DISABLED: Do not allow Generative AI wallpaper.
+    UNSET: Use the default Chrome behavior.
 
 chrome.users.Geolocation: Geolocation.
   defaultGeolocationSetting: TYPE_ENUM
@@ -4687,11 +5038,19 @@ chrome.users.HardwareAccelerationModeEnabled: GPU.
     true: Enable graphics acceleration.
     false: Disable graphics acceleration.
 
+chrome.users.HelpMeReadSettings: Help me read.
+  helpMeReadSettings: TYPE_ENUM
+    ALLOWED: Allow help me read and improve AI models.
+    ALLOWED_WITHOUT_LOGGING: Allow help me read without improving AI models.
+    DISABLED: Do not allow help me read.
+    UNSET: Use the default Chrome behavior.
+
 chrome.users.HelpMeWriteSettings: Help me write.
   helpMeWriteSettings: TYPE_ENUM
-    ALLOWED: Allow using "Help me write".
-    ALLOWED_WITHOUT_LOGGING: Allow using "Help me write" without data collection.
-    DISABLED: Fully disable "Help me write".
+    ALLOWED: Allow help me write and improve AI models.
+    ALLOWED_WITHOUT_LOGGING: Allow help me write without improving AI models.
+    DISABLED: Do not allow help me write.
+    UNSET: Use the default Chrome behavior.
 
 chrome.users.HighContrastEnabled: High contrast.
   highContrastEnabled: TYPE_ENUM
@@ -4707,21 +5066,28 @@ chrome.users.HighEfficiencyModeEnabled: High efficiency mode.
 
 chrome.users.HistorySearchSettings: History search settings.
   historySearchSettings: TYPE_ENUM
-    ALLOWED: Allow using AI-powered history search.
-    ALLOWED_WITHOUT_LOGGING: Allow using AI-powered history search without data collection.
-    DISABLED: Fully disable AI-powered history search.
+    ALLOWED: Allow AI history search and improve AI models.
+    ALLOWED_WITHOUT_LOGGING: Allow AI history search without improving AI models.
+    DISABLED: Do not allow AI history search.
+    UNSET: Use the default Chrome behavior.
 
 chrome.users.HomeAndEndKeysModifier: Control the shortcut used to trigger the Home/End "six pack" keys.
   homeAndEndKeysModifier: TYPE_ENUM
     NONE: Home/End settings are disabled.
     ALT: Home/End settings use the shortcut that contains the alt modifier.
     SEARCH: Home/End settings use the shortcut that contains the search modifier.
+  homeAndEndKeysModifierSettingGroupPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.HomeButton: Home button.
   showHomeButton: TYPE_ENUM
     UNSET: Allow the user to decide.
     FALSE: Never show "Home" button.
     TRUE: Always show "Home" button.
+  homeButtonPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.Homepage: Homepage.
   homepageIsNewTabPage: TYPE_ENUM
@@ -4730,6 +5096,9 @@ chrome.users.Homepage: Homepage.
     TRUE: Homepage is always the new tab page.
   homepageLocation: TYPE_STRING
     Homepage URL. Specifies the URL that should be used as the home page in managed Chrome.
+  homepagePolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.HstsPolicyBypassList: HSTS policy bypass list.
   hstsPolicyBypassList: TYPE_LIST
@@ -4787,18 +5156,27 @@ chrome.users.ImportAutofillFormData: Import autofill data.
     UNSET: Allow the user to decide.
     FALSE: Disable imports of autofill data.
     TRUE: Enable imports of autofill data.
+  importAutofillFormDataCategoryItemPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.ImportBookmarks: Import bookmarks.
   importBookmarks: TYPE_ENUM
     UNSET: Allow the user to decide.
     FALSE: Disable imports of bookmarks.
     TRUE: Enable imports of bookmarks.
+  importBookmarksCategoryItemPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.ImportHistory: Import browsing history.
   importHistory: TYPE_ENUM
     UNSET: Allow the user to decide.
     FALSE: Disable imports of browsing history.
     TRUE: Enable imports of browsing history.
+  importHistoryCategoryItemPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.ImportHomepage: Import homepage.
   importHomepage: TYPE_ENUM
@@ -4811,12 +5189,18 @@ chrome.users.ImportSavedPasswords: Import saved passwords.
     UNSET: Allow the user to decide.
     FALSE: Disable imports of saved passwords.
     TRUE: Enable imports of saved passwords.
+  importSavedPasswordsCategoryItemPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.ImportSearchEngine: Import search engines.
   importSearchEngine: TYPE_ENUM
     UNSET: Allow the user to decide.
     FALSE: Disable imports of search engines.
     TRUE: Enable imports of search engines.
+  importSearchEngineCategoryItemPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.InactiveBrowserDeletion: Inactive period for browser deletion.
   inactiveBrowserTtlDays: TYPE_INT64
@@ -4858,6 +5242,9 @@ chrome.users.InsertKeyModifier: Control the shortcut used to trigger the Insert 
   insertKeyModifier: TYPE_ENUM
     NONE: Setting a shortcut for the "Insert" action is disabled.
     SEARCH: Insert shortcut setting uses the shortcut that contains the search modifier.
+  insertKeyModifierSettingGroupPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.IntegratedWebAuthenticationAllowed: Login credentials for network authentication.
   integratedWebAuthenticationAllowed: TYPE_BOOL
@@ -4988,6 +5375,10 @@ chrome.users.LegacySameSiteCookieBehaviorEnabledForDomainList: Per-site legacy S
   legacySameSiteCookieBehaviorEnabledForDomainList: TYPE_LIST
     Revert to legacy SameSite cookie behavior on these sites. Prefix domain with [*.] to include all subdomains.
 
+chrome.users.LegacyTechReportAllowlist: Legacy technology reporting.
+  legacyTechReportAllowlist: TYPE_LIST
+    Add URLs for insights . Controls if a page that use legacy technologies will be reported based on its URL. When policy is set, the URLs whose prefix match an allowlist entry will be used to generated report and uploaded. Unmatched URLs will be ignored. When policy is not set or set to an empty list, no report will be generated. The matching patterns use a similar format to those for the 'URLBlocklist' policy, which are documented at https://support.google.com/chrome/a?p=url_blocklist_filter_format. With a few exceptions below: * No wildcard '*' support. * Schema, port and query are ignored. * subdomain must always be specified to be matched. * At most 100 URLs can be added into the allowlist.
+
 chrome.users.LensCameraAssistedSearchEnabled: Google Lens camera assisted search.
   lensCameraAssistedSearchEnabled: TYPE_BOOL
     true: Allow enterprise user to use Google Lens camera assisted search.
@@ -5006,6 +5397,11 @@ chrome.users.LensOnGalleryEnabled: Lens Gallery App integration.
     MANDATORY: Do not allow users to override.
     RECOMMENDED: Allow users to override.
 
+chrome.users.LensOverlaySettings: Google Lens Overlay.
+  lensOverlaySettings: TYPE_ENUM
+    ENABLED: Enable Google Lens overlay.
+    DISABLED: Disable Google Lens overlay.
+
 chrome.users.LensRegionSearchEnabled: Google Lens region search.
   lensRegionSearchEnabled: TYPE_BOOL
     true: Enable Google Lens region search.
@@ -5016,10 +5412,28 @@ chrome.users.ListenToThisPageEnabled: Read aloud for web pages.
     true: Allow read aloud.
     false: Block read aloud.
 
+chrome.users.LiveTranslateEnabled: Live translate.
+  liveTranslateEnabled: TYPE_ENUM
+    UNSET: Allow the user to decide.
+    FALSE: Disable Live Translate.
+    TRUE: Enable Live Translate.
+  liveTranslateEnabledSettingGroupPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
+
 chrome.users.LoadCryptoTokenExtension: Re-enable CryptoToken component extension until Chrome 107.
   loadCryptoTokenExtension: TYPE_BOOL
     true: Enable the CryptoToken component extension until Chrome 107.
     false: Enable the CryptoToken component extension until Chrome 105.
+
+chrome.users.LocalUserFilesAllowed: Local storage configuration.
+  localUserFilesAllowed: TYPE_BOOL
+    true: Allow users to store and read local data.
+    false: Do not allow users to store and read local data.
+  localUserFilesMigrationDestination: TYPE_ENUM
+    GOOGLE_DRIVE: Migrate existing local files to Google Drive.
+    MICROSOFT_ONEDRIVE: Migrate existing local files to OneDrive.
+    READ_ONLY: Keep existing local files in read-only mode.
 
 chrome.users.LockIconInAddressBarEnabled: Lock icon in the omnibox for secure connections.
   lockIconInAddressBarEnabled: TYPE_BOOL
@@ -5078,11 +5492,42 @@ chrome.users.MediaRecommendationsEnabled: Media Recommendations.
     true: Show personalized media recommendations.
     false: Do not show personalized media recommendations.
 
+chrome.users.MemorySaverModeSavings: Memory saver.
+  memorySaverModeSavings: TYPE_ENUM
+    MODERATE: Apply moderate memory savings.
+    BALANCED: Apply balanced memory savings.
+    MAXIMUM: Apply maximum memory savings.
+    UNSET: Allow the user to decide.
+
 chrome.users.MetricsReportingEnabled: Metrics reporting.
   metricsReportingEnabled: TYPE_ENUM
     UNSET: Allow the user to decide.
     FALSE: Do not send anonymous reports of usage and crash-related data to Google.
     TRUE: Send anonymous reports of usage and crash-related data to Google.
+  metricsReportingEnabledCategoryItemPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
+
+chrome.users.MicrosoftOfficeDocuments: Microsoft Office documents.
+  microsoftOfficeCloudUpload: TYPE_ENUM
+    AUTOMATED: Enable automatic upload and file handling.
+    ALLOWED: Allow users to enable automatic upload and file handling.
+    DISALLOWED: Disable automatic upload and file handling.
+  googleWorkspaceCloudUpload: TYPE_ENUM
+    AUTOMATED: Enable automatic upload and file handling.
+    ALLOWED: Allow users to enable automatic upload and file handling.
+    DISALLOWED: Disable automatic upload and file handling.
+  quickOfficeForceFileDownloadEnabled: TYPE_BOOL
+    true: Disable preview and download directly (recommended).
+    false: Preview in basic editor in the browser.
+
+chrome.users.MicrosoftOneDrive: Microsoft OneDrive integration.
+  microsoftOneDriveMount: TYPE_ENUM
+    AUTOMATED: Automatically integrate Microsoft OneDrive into Files app.
+    ALLOWED: Allow users to set up Microsoft OneDrive integration.
+    DISALLOWED: Disable Microsoft OneDrive Files app integration.
+  microsoftOneDriveAccountRestrictions: TYPE_LIST
+    Specify the Microsoft domain within which OneDrive will be used. Restrict which accounts can be used with the Microsoft OneDrive integration.
 
 chrome.users.MixedContentAutoupgradeEnabled: Mixed content autoupgrading.
   mixedContentAutoupgradeEnabled: TYPE_BOOL
@@ -5155,6 +5600,12 @@ chrome.users.NetworkFileShares: Network file shares.
     PRE_MOUNT:
   shareUrl: TYPE_STRING
 
+chrome.users.NetworkPrediction: Network prediction.
+  networkPredictionOptions: TYPE_ENUM
+    NETWORK_PREDICTION_ALLOW_USER: Allow the user to decide.
+    PREDICT_NETWORK_ACTIONS: Predict network actions.
+    DO_NOT_PREDICT_NETWORK_ACTIONS: Do not predict network actions.
+
 chrome.users.NetworkServiceSandboxEnabled: Network service sandbox.
   networkServiceSandboxEnabled: TYPE_ENUM
     UNSET: Use the default Chrome setting.
@@ -5212,12 +5663,6 @@ chrome.users.OffsetParentNewSpecBehaviorEnabled: Enable legacy HTMLElement offse
     true: Use new offset behavior.
     false: Use legacy offset behavior.
 
-chrome.users.OmahaCloudPolicyOverridesPlatformPolicy: Google Updater policy precedence.
-  omahaCloudPolicyOverridesPlatformPolicy: TYPE_ENUM
-    UNSET: Use the default Google Updater policy precedence.
-    FALSE: Platform Google Updater policy overrides cloud policy.
-    TRUE: Cloud Google Updater policy overrides platform policy.
-
 chrome.users.OnlineRevocationChecks: Online revocation checks.
   enableOnlineRevocationChecks: TYPE_BOOL
     true: Perform online OCSP/CRL checks.
@@ -5259,6 +5704,9 @@ chrome.users.PageUpAndPageDownKeysModifier: Control the shortcut used to trigger
     NONE: PageUp/PageDown settings are disabled.
     ALT: PageUp/PageDown settings use the shortcut that contains the alt modifier.
     SEARCH: PageUp/PageDown settings use the shortcut that contains the search modifier.
+  pageUpAndPageDownKeysModifierSettingGroupPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.ParcelTrackingEnabled: Parcel tracking.
   parcelTrackingEnabled: TYPE_BOOL
@@ -5291,6 +5739,14 @@ chrome.users.PasswordManager: Password manager.
     UNSET: Allow the user to decide.
     FALSE: Never allow use of password manager.
     TRUE: Always allow use of password manager.
+  passwordManagerPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
+
+chrome.users.PasswordManagerPasskeysEnabled: Passkeys.
+  passwordManagerPasskeysEnabled: TYPE_BOOL
+    true: Allow the user to save passkeys using the password manager.
+    false: Do not allow the user to save passkeys using the password manager.
 
 chrome.users.PaymentMethodQueryEnabled: Payment methods.
   paymentMethodQueryEnabled: TYPE_BOOL
@@ -5343,10 +5799,23 @@ chrome.users.PhysicalKeyboardPredictiveWriting: Physical keyboard predictive wri
     true: Enable physical keyboard predictive writing.
     false: Disable physical keyboard predictive writing.
 
+chrome.users.PinSettings: Lock screen PIN.
+  pinUnlockMinimumLength: TYPE_INT64
+    Minimum PIN length. Sets the minimum length of the lock screen PIN.
+  pinUnlockMaximumLength: TYPE_INT64
+    Maximum PIN length. If unset or set to zero, the PIN length is unlimited.
+  pinUnlockWeakPinsAllowed: TYPE_ENUM
+    UNSET: Allow users to set a weak PIN, but show a warning.
+    FALSE: Do not allow users to set a weak PIN.
+    TRUE: Allow users to set a weak PIN.
+
 chrome.users.PinUnlockAutosubmitEnabled: PIN auto-submit.
   pinUnlockAutosubmitEnabled: TYPE_BOOL
     true: Enable PIN auto-submit on the lock and login screen.
     false: Disable PIN auto-submit on the lock and login screen.
+  pinUnlockAutosubmitEnabledCategoryItemPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.PluginVmAllowed: Parallels Desktop.
   pluginVmAllowed: TYPE_BOOL
@@ -5396,6 +5865,16 @@ chrome.users.PostQuantumKeyAgreementEnabled: Post-quantum TLS.
     FALSE: Do not allow post-quantum key agreement in TLS connections.
     TRUE: Allow post-quantum key agreement in TLS connections.
 
+chrome.users.PowerManagementUsesAudioActivity: Power management uses audio activity.
+  powerManagementUsesAudioActivity: TYPE_BOOL
+    true: Disallow idle action when audio is playing.
+    false: Allow idle action when audio is playing.
+
+chrome.users.PowerManagementUsesVideoActivity: Power management uses video activity.
+  powerManagementUsesVideoActivity: TYPE_BOOL
+    true: Disallow idle action when video is playing.
+    false: Allow idle action when video is playing.
+
 chrome.users.PpapiSharedImagesForVideoDecoderAllowed: Allow Pepper to use shared images for video decoding.
   ppapiSharedImagesForVideoDecoderAllowed: TYPE_BOOL
     true: Allow new implementation.
@@ -5432,6 +5911,9 @@ chrome.users.PrintHeaderFooter: Print headers and footers.
     UNSET: Allow the user to decide.
     FALSE: Never print headers and footers.
     TRUE: Always print headers and footers.
+  printHeaderFooterCategoryItemPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.PrintingAllowedBackgroundGraphicsModes: Background graphics printing restriction.
   printingAllowedBackgroundGraphicsModes: TYPE_ENUM
@@ -5511,6 +5993,9 @@ chrome.users.PrintPreviewUseSystemDefaultPrinter: System Default Printer.
   printPreviewUseSystemDefaultPrinter: TYPE_BOOL
     true: Use the system default printer as the default choice in Print Preview.
     false: Use the most recently used printer as the default choice in Print Preview.
+  printPreviewUseSystemDefaultPrinterCategoryItemPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.PrintRasterizationMode: Print rasterization mode.
   printRasterizationMode: TYPE_ENUM
@@ -5547,6 +6032,22 @@ chrome.users.ProfilePickerOnStartupAvailability: Profile picker availability on 
     ENABLED: Allow the user to decide.
     DISABLED: Do not show profile picker at browser startup.
     FORCED: Always show profile picker at browser startup.
+
+chrome.users.ProfileSeparationDataMigrationSettings: Profile separation data migration.
+  profileSeparationDataMigrationSettings: TYPE_ENUM
+    USER_OPT_IN_DATA: Let users decide to bring existing browsing data into their managed profile.
+    USER_OPT_OUT_DATA: Suggest to users to bring their existing data in the managed profile and give them a choice not to.
+    ALWAYS_SEPARATE_DATA: Users cannot bring existing browsing data in their managed profile.
+
+chrome.users.ProfileSeparationDomainExceptionList: Profile separation exemptions.
+  profileSeparationDomainExceptionList: TYPE_LIST
+    List of domains exempted from profile separation. List of domains exempted from profile separation. Sign in from a domain not listed will require the creation of a separate profile. If empty, no signin will require a separate profile.
+
+chrome.users.ProfileSeparationSettings: Enterprise profile separation.
+  profileSeparationSettings: TYPE_ENUM
+    SUGGESTED: Suggest profile separation.
+    ENFORCED: Enforce profile separation.
+    DISABLED: Disable profile separation.
 
 chrome.users.ProjectorEnabled: Screencast.
   projectorEnabled: TYPE_BOOL
@@ -5738,8 +6239,11 @@ chrome.users.SafeBrowsingProtectionLevel: Safe Browsing protection.
     STANDARD_PROTECTION: Safe Browsing is active in the standard mode.
     ENHANCED_PROTECTION: Safe Browsing is active in the enhanced mode. This mode provides better security, but requires sharing more browsing information with Google.
   safeBrowsingProxiedRealTimeChecksAllowed: TYPE_BOOL
-    true: Allow higher-protection proxied lookups.
-    false: Don't allow higher-protection proxied lookups.
+    true: Allow real time proxied checks.
+    false: Don't allow real time proxied checks.
+  safeBrowsingProtectionLevelCategoryItemPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.SafeBrowsingSurveysEnabled: Safe Browsing Surveys.
   safeBrowsingSurveysEnabled: TYPE_BOOL
@@ -5758,7 +6262,7 @@ chrome.users.SafeSearchRestrictedMode: SafeSearch and Restricted Mode.
 chrome.users.SafeSitesFilterBehavior: SafeSites URL filter.
   safeSitesFilterBehavior: TYPE_ENUM
     SAFE_SITES_FILTER_DISABLED: Do not filter sites for adult content.
-    SAFE_SITES_FILTER_ENABLED: Filter top level sites (but not embedded iframes) for adult content.
+    SAFE_SITES_FILTER_ENABLED: Filter sites for adult content.
 
 chrome.users.SamlLockScreenOfflineSigninTimeLimitDays: SAML single sign-on unlock frequency.
   value: TYPE_INT64
@@ -5786,6 +6290,14 @@ chrome.users.ScreenCaptureAllowed: Screen video capture.
   screenCaptureAllowed: TYPE_BOOL
     true: Allow sites to prompt the user to share a video stream of their screen.
     false: Do not allow sites to prompt the user to share a video stream of their screen.
+
+chrome.users.ScreenCaptureLocation: Screenshot location.
+  screenCaptureLocation: TYPE_ENUM
+    LOCAL_FOLDER_DEFAULT: Set local Downloads folder as default, but allow user to change.
+    GOOGLE_DRIVE_DEFAULT: Set Google Drive as default, but allow user to change.
+    GOOGLE_DRIVE_FORCED: Force Google Drive.
+    ONEDRIVE_DEFAULT: Set OneDrive as default, but allow user to change.
+    ONEDRIVE_FORCED: Force OneDrive.
 
 chrome.users.ScreenCaptureWithoutGestureAllowedForOrigins: Media picker without user gesture.
   screenCaptureWithoutGestureAllowedForOrigins: TYPE_LIST
@@ -5855,6 +6367,11 @@ chrome.users.SerialAllowUsbDevicesForUrls: Web Serial API allowed devices.
   url: TYPE_STRING
   device: TYPE_LIST
 
+chrome.users.ServiceWorkerToControlSrcdocIframeEnabled: Service worker control of srcdoc iframes.
+  serviceWorkerToControlSrcdocIframeEnabled: TYPE_BOOL
+    true: Allow service workers to control srcdoc iframes.
+    false: Block service workers from controlling srcdoc iframes.
+
 chrome.users.SessionLength: Maximum user session length.
   duration: TYPE_STRING
 
@@ -5876,6 +6393,11 @@ chrome.users.SharedClipboardEnabled: Shared clipboard.
   sharedClipboardEnabled: TYPE_BOOL
     true: Enable the shared clipboard feature.
     false: Disable the shared clipboard feature.
+
+chrome.users.SharedWorkerBlobUrlFixEnabled: SharedWorker.
+  sharedWorkerBlobUrlFixEnabled: TYPE_BOOL
+    true: SharedWorker blob URL inherits controller.
+    false: SharedWorker blob URL does not inherit controller.
 
 chrome.users.ShelfAlign: Shelf position.
   shelfAlignment: TYPE_ENUM
@@ -5906,6 +6428,12 @@ chrome.users.ShowAccessibilityOptionsInSystemTrayMenu: Accessibility options in 
     FALSE: Hide accessibility options in the system tray menu.
     TRUE: Show accessibility options in the system tray menu.
 
+chrome.users.ShowAiIntroScreenEnabled: AI feature introduction during sign-in.
+  showAiIntroScreenEnabled: TYPE_ENUM
+    UNSET: Use the default Chrome behavior.
+    FALSE: Do not display the AI introduction screen during sign-in.
+    TRUE: Display the AI introduction screen during sign-in.
+
 chrome.users.ShowAppsShortcutInBookmarkBar: Apps shortcut in the bookmark bar.
   showAppsShortcutInBookmarkBar: TYPE_ENUM
     UNSET: Allow the user to decide.
@@ -5929,6 +6457,15 @@ chrome.users.ShowFullUrlsInAddressBar: URLs in the address bar.
     UNSET: Allow the user to decide.
     FALSE: Display the default URL.
     TRUE: Display the full URL.
+  showFullUrlsInAddressBarCategoryItemPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
+
+chrome.users.ShowGeminiIntroScreenEnabled: Gemini introduction during sign-in.
+  showGeminiIntroScreenEnabled: TYPE_ENUM
+    UNSET: Use the default Chrome behavior.
+    FALSE: Do not display the Gemini introduction screen during sign-in.
+    TRUE: Display the Gemini introduction screen during sign-in.
 
 chrome.users.ShowLogoutButton: Show sign-out button in tray.
   showLogoutButtonInTray: TYPE_BOOL
@@ -6008,10 +6545,25 @@ chrome.users.SiteIsolationBrowser: Site isolation.
     true: Require site isolation for all websites, as well as any origins specified in 'isolateOrigins'.
     false: Turn off site isolation for all websites, except those set in 'isolateOrigins'.
 
+chrome.users.SiteSearchSettings: Site search.
+  featured: TYPE_BOOL
+  name: TYPE_STRING
+  shortcut: TYPE_STRING
+  url: TYPE_STRING
+
 chrome.users.SmartLockAllowed: Smart Lock.
   smartLockAllowed: TYPE_BOOL
     true: Allow Smart Lock.
     false: Do not allow Smart Lock.
+
+chrome.users.SmartScreenDimDelay: Delay screen dim on user activity.
+  userActivityScreenDimDelayScale: TYPE_INT64
+    Scale percent for screen dim delay on user activity. Controls the percent that the screen dim delay scales when there's user activity while the screen dims or soon after the screen turns off.
+  presentationScreenDimDelayScale: TYPE_INT64
+    Scale percent for screen dim delay when presenting. Controls the percent that the screen dim delay scales when the device is presenting.
+  powerSmartDimEnabled: TYPE_BOOL
+    true: Enable smart dim model.
+    false: Disable smart dim model.
 
 chrome.users.SpellcheckEnabled: Spell check.
   spellcheckEnabled: TYPE_ENUM
@@ -6028,6 +6580,9 @@ chrome.users.SpellCheckService: Spell check service.
     UNSET: Allow the user to decide.
     FALSE: Disable the spell checking web service.
     TRUE: Enable the spell checking web service.
+  spellCheckServicePolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.SpokenFeedbackEnabled: Spoken feedback.
   spokenFeedbackEnabled: TYPE_ENUM
@@ -6115,6 +6670,9 @@ chrome.users.SyncSettingsCros: Chrome Sync (ChromeOS).
     {'value': 'apps', 'description': 'Apps.'}
   clearBrowsingDataOnExitListCros: TYPE_LIST
     {'value': 'browsing_history', 'description': 'Browsing history.'}
+  passwordSharingEnabled: TYPE_BOOL
+    true: Allow sharing user credentials with family members.
+    false: Do not allow sharing user credentials with family members.
 
 chrome.users.SystemFeaturesDisableList: Disabled system features.
   systemFeaturesDisableList: TYPE_LIST
@@ -6132,15 +6690,23 @@ chrome.users.SystemTerminalSshAllowed: SSH in terminal system app.
     FALSE: Disable SSH in Terminal System App.
     TRUE: Enable SSH in Terminal System App.
 
+chrome.users.TabCompareSettings: Tab compare.
+  tabCompareSettings: TYPE_ENUM
+    ALLOWED: Allow tab compare and improve AI models.
+    ALLOWED_WITHOUT_LOGGING: Allow tab compare without improving AI models.
+    DISABLED: Do not allow tab compare.
+    UNSET: Use the default Chrome behavior.
+
 chrome.users.TabDiscardingExceptions: Exceptions to tab discarding.
   tabDiscardingExceptions: TYPE_LIST
     URL pattern exceptions to tab discarding. Specifies URL patterns where any URL matching one or more of these patterns will never be discarded by the browser.
 
 chrome.users.TabOrganizerSettings: Tab organizer.
   tabOrganizerSettings: TYPE_ENUM
-    ALLOWED: Allow using tab organizer.
-    ALLOWED_WITHOUT_LOGGING: Allow using tab organizer without data collection.
-    DISABLED: Fully disable tab organizer.
+    ALLOWED: Allow tab organizer and improve AI models.
+    ALLOWED_WITHOUT_LOGGING: Allow tab organizer without improving AI models.
+    DISABLED: Do not allow tab organizer.
+    UNSET: Use the default Chrome behavior.
 
 chrome.users.TargetBlankImpliesNoOpener: Pop-up interactions.
   targetBlankImpliesNoOpener: TYPE_BOOL
@@ -6195,6 +6761,14 @@ chrome.users.Translate: Google Translate.
     UNSET: Allow the user to decide.
     FALSE: Never offer translation.
     TRUE: Always offer translation.
+  translatePolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
+
+chrome.users.TranslatorApiAllowed: Translator API.
+  translatorApiAllowed: TYPE_BOOL
+    true: Allow the use of Translator API in Google Chrome.
+    false: Disallow the use of Translator API in Google Chrome.
 
 chrome.users.TrashEnabled: Trashed files.
   trashEnabled: TYPE_BOOL
@@ -6242,6 +6816,9 @@ chrome.users.UrlBlocking: URL blocking.
     Blocked URLs. Any URL in this list will be blocked, unless it also appears in the list of exceptions specified in 'urlAllowlist'. Maximum of 1000 URLs. Note: to block OS and browser settings set the 'chrome.users.SystemFeaturesDisableList' policy instead of blocking 'chrome://' URLs.
   urlAllowlist: TYPE_LIST
     Blocked URL exceptions. Any URL that matches an entry in this exception list will be allowed, even if it matches an entry in the blocked URLs. Wildcards ("*") are allowed when appended to a URL, but cannot be entered alone. Maximum of 1000 URLs. .
+  chromeInternalUrlsBlocked: TYPE_BOOL
+    true: Block sensitive internal Chrome URLs.
+    false: Do not block sensitive internal Chrome URLs.
 
 chrome.users.UrlKeyedAnonymizedDataCollectionEnabled: Enable URL-keyed anonymized data collection.
   urlKeyedAnonymizedDataCollectionEnabled: TYPE_ENUM
@@ -6299,6 +6876,8 @@ chrome.users.UserDownloadDirectory: Download location.
     LOCAL_FOLDER_DEFAULT: Set local Downloads folder as default, but allow user to change.
     GOOGLE_DRIVE_DEFAULT: Set Google Drive as default, but allow user to change.
     GOOGLE_DRIVE_FORCED: Force Google Drive.
+    ONEDRIVE_DEFAULT: Set OneDrive as default, but allow user to change.
+    ONEDRIVE_FORCED: Force OneDrive.
 
 chrome.users.UserEnrollmentNudging: Initial sign-in.
   userEnrollmentNudging: TYPE_ENUM
@@ -6380,6 +6959,11 @@ chrome.users.VirtualMachinesPortForwardingAllowed: Port forwarding.
     true: Allow users to enable and configure port forwarding into the VM container.
     false: Do not allow users to enable and configure port forwarding into the VM container.
 
+chrome.users.WaitForInitialUserActivity: Wait for initial user activity.
+  waitForInitialUserActivity: TYPE_BOOL
+    true: Start power management delays and session length limits after initial user activity.
+    false: Start power management delays and session length limits at session start.
+
 chrome.users.Wallpaper: Custom wallpaper.
   downloadUri: TYPE_STRING
 
@@ -6392,6 +6976,9 @@ chrome.users.WarnBeforeQuittingEnabled: Warn before quitting.
   warnBeforeQuittingEnabled: TYPE_BOOL
     true: Show a warning dialog when the user is attempting to quit.
     false: Do not show a warning dialog when the user is attempting to quit.
+  warnBeforeQuittingEnabledCategoryItemPolicyMode: TYPE_ENUM
+    MANDATORY: Do not allow users to override.
+    RECOMMENDED: Allow users to override.
 
 chrome.users.WebAuthnFactors: WebAuthn.
   webAuthnFactors: TYPE_LIST
