@@ -328,15 +328,9 @@ See https://developers.google.com/admin-sdk/directory/v1/guides/search-users
 
 `<QueryUserList>` may require special quoting based on whether the queries contain spaces, commas or single quotes.
 
-* Surround `<QueryCrOSList>` with `" "`
-* Surround each query with `\" \"`, separate the queries with commas.
-
-```
-queries "\"orgUnitPath='/Path/To/OU 1' isSuspended=False\",\"orgUnitPath='/Path/To/OU 2' isSuspended=False\",\"orgUnitPath='/Path/To/OU 3' isSuspended=False\""
-```
-Note that the results are all users who match one or more of the queries. In other words this is "OR" logic, and you get the union of all matching results.
-
 For quoting rules, see: [Command Line Parsing](Command-Line-Parsing)
+
+Note that the results are all users who match one or more of the queries. In other words this is "OR" logic, and you get the union of all matching results.
 
 ## Users in a flat file/Google Doc/Google Cloud Storage Object
 ```
