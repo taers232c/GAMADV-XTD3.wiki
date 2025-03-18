@@ -34,6 +34,7 @@
 | Google Voice | 101033 |
 | Google Workspace Additional Storage | 101043 |
 | Google Workspace Archived User | 101034 |
+| Google Workspace for Education | 101007 |
 | Google Workspace for Education | 101031 |
 | Google Workspace for Education | 101037 |
 | Google Workspace | Google-Apps |
@@ -86,6 +87,7 @@
 | Google Workspace Business Standard - Archived User | 1010340006 | wsbizstanarchived |
 | Google Workspace Business Starter | 1010020027 | wsbizstarter |
 | Google Workspace Business Starter - Archived User | 1010340005 | wsbizstarterarchived |
+| Google Workspace Education | Google-Apps-For-Education | gsuiteedu |
 | Google Workspace Enterprise Essentials | 1010060003 | wsentess |
 | Google Workspace Enterprise Plus | 1010020020 | wsentplus |
 | Google Workspace Enterprise Plus - Archived User | 1010340001 | gsuiteenterprisearchived |
@@ -94,7 +96,9 @@
 | Google Workspace Enterprise Starter | 1010020029 | wsentstarter |
 | Google Workspace Essentials | 1010060001 | wsess |
 | Google Workspace Essentials Plus | 1010060005 | wsessplus |
-| Google Workspace Government | Google-Apps-For-Government | gsuitegov |
+| Google Workspace for Education Fundamentals | 1010070001 | gwef |
+| Google Workspace for Education Fundamentals - Archived User | 1010340007 | gwefau |
+| Google Workspace for Education Gmail Only | 1010070004 | gwegmo |
 | Google Workspace for Education Plus (Extra Student) | 1010310010 | gwepstudent |
 | Google Workspace for Education Plus (Staff) | 1010310009 | gwepstaff |
 | Google Workspace for Education Plus - Legacy (Student) | 1010310003 | gsuiteenterpriseeducationstudent |
@@ -106,6 +110,7 @@
 | Google Workspace for Education: Teaching and Learning Upgrade | 1010370001 | gwetlu |
 | Google Workspace Frontline Starter | 1010020030 | wsflw |
 | Google Workspace Frontline Standard | 1010020031 | wsflwstan |
+| Google Workspace Government | Google-Apps-For-Government | gsuitegov |
 | Google Workspace Labs | 1010470002 | gwlabs | workspacelabs |
 
 ## Definitions
@@ -114,6 +119,7 @@
         nv:<String> |
         101001 |
         101005 |
+        101007 |
         101031 |
         101033 |
         101034 |
@@ -165,11 +171,15 @@
         gsuitebasic | gafb | gafw | basic | Google-Apps-For-Business |
         gsuitebusiness | gau | gsb | unlimited | Google-Apps-Unlimited |
         gsuitebusinessarchived | gsbau | businessarchived | 1010340002 | Google Workspace Business - Archived User |
+        gsuiteedu | gafe | gsuiteeducation | Google-Apps-For-Education |
         gsuiteenterprisearchived | gseau | enterprisearchived | 1010340001 | Google Workspace Enterprise Plus - Archived User |
         gsuiteenterpriseeducation | gsefe | e4e | 1010310002 | Google Workspace for Education Plus - Legacy |
         gsuiteenterpriseeducationstudent | gsefes | e4es | 1010310003 | Google Workspace for Education Plus - Legacy (Student) |
         gsuitegov | gafg | gsuitegovernment | Google-Apps-For-Government |
         gsuitelite | gal | gsl | lite | Google-Apps-Lite |
+        gwef | workspaceeducationfundamentals | 1010070001 | Google Workspace for Education Fundamentals |
+        gwefau | gwefarchived | workspaceeducationfundamentalsarchived | 1010340007 | Google Workspace for Education Fundamentals - Archived User |
+        gwegmo | workspaceeducationgmailonly | 1010070004 | Google Workspace for Education Gmail Only |
         gwep | workspaceeducationplus | 1010310008 | Google Workspace for Education Plus |
         gwepstaff | workspaceeducationplusstaff | 1010310009 | Google Workspace for Education Plus (Staff) |
         gwepstudent | workspaceeducationplusstudent | 1010310010 | Google Workspace for Education Plus (Extra Student)|
