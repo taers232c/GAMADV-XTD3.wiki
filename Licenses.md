@@ -34,7 +34,6 @@
 | Google Voice | 101033 |
 | Google Workspace Additional Storage | 101043 |
 | Google Workspace Archived User | 101034 |
-| Google Workspace for Education | 101007 |
 | Google Workspace for Education | 101031 |
 | Google Workspace for Education | 101037 |
 | Google Workspace | Google-Apps |
@@ -119,7 +118,6 @@
         nv:<String> |
         101001 |
         101005 |
-        101007 |
         101031 |
         101033 |
         101034 |
