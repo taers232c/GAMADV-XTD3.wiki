@@ -1,5 +1,13 @@
 See [Upgrade GAMADV-XTD3 to GAM7](https://github.com/taers232c/GAMADV-XTD3/wiki/How-to-Upgrade-GAMADV-XTD3-to-GAM7)
 
+### 7.05.12
+
+Fixed bug in `gam update chromepolicy` where `appid` was misinterpreted for `chrome.devices.kiosk` policies
+and an error was generated.
+```
+ERROR: Chrome Policy Schema: customers/C123abc456/policySchemas/<Field>, Does not exist
+```
+
 ### 7.05.11
 
 Added the following License SKUs:
