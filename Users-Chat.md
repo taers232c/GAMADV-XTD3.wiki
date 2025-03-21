@@ -702,7 +702,7 @@ Use `replyoption` to specify what happens if the specified thread does not exist
 The first time you reply to a thread you must use `thread <ChatThread>`; if you also specify `threadkey <String>`
 then you can use just `threadkey <String>` in subsequent replies.
 
-If you specify `thread` or `threadkey` but not `replyoption`, the default is `fail'.
+If you specify `thread` or `threadkey` but not `replyoption`, the default is `fail`.
 
 By default, details about the chatmessage are displayed.
 * `returnidonly` - Display the chatmessage name only
