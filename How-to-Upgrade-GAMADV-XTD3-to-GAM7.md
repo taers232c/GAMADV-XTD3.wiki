@@ -15,9 +15,9 @@ no other changes should be required.
 
 ## Linux and MacOS and Google Cloud Shell
 
-This example assumes that GAMADV-XTD3 was installed in /Users/admin/bin/gamadv-xtd3.
+This example assumes that GAMADV-XTD3 was installed in `/Users/admin/bin/gamadv-xtd3`.
 If GAMADV-XTD3 was installed in another directory, substitute that value in the directions,
-e.g., /home/administrator/bin/gamadv-xtd3.
+e.g., `/home/administrator/bin/gamadv-xtd3`.
 
 See: [Downloads-Installs-GAM7](Downloads-Installs-GAM7)
 
@@ -35,7 +35,7 @@ Start a terminal session and execute the following command:
 * `bash <(curl -s -S -L https://git.io/gam-install) -l`
 
 ### Update gam alias
-You should set an alias to point to /Users/admin/bin/gam7/gam so you can operate from the /Users/admin/GAMWork directory.
+You should set an alias to point to `/Users/admin/bin/gam7/gam` so you can operate from the `/Users/admin/GAMWork directory`.
 Aliases aren't available in scripts, so you may want to set a symlink instead, see below.
 
 Change the following line:
