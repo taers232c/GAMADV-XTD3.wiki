@@ -16,21 +16,23 @@ no other changes should be required.
 ## Linux and MacOS and Google Cloud Shell
 
 This example assumes that GAMADV-XTD3 was installed in /Users/admin/bin/gamadv-xtd3.
-If GAMADV-XTD3 was installed in another directory, substitute that value in the directions.
+If GAMADV-XTD3 was installed in another directory, substitute that value in the directions,
+e.g., /home/administrator/bin/gamadv-xtd3.
 
 See: [Downloads-Installs-GAM7](Downloads-Installs-GAM7)
 
-You can download and install the current GAM7 release from the [GitHub Releases](https://github.com/GAM-team/GAM/releases/latest) page. Choose one of the following:
+### Update to latest version, use current path `~/bin/gamadv-xtd3`.
+You don't have to update any aliases or scripts.
 
-* Executable Archive, Automatic, Linux/Mac OS/Google Cloud Shell/Raspberry Pi/ChromeOS
-  - Start a terminal session and execute one of the following commands:
-  - Update to latest version, do not create project or authorizations, default path `$HOME/bin`
-    - `bash <(curl -s -S -L https://git.io/gam-install) -l`
-  - Update to latest version, do not create project or authorizations, specify a path
-    - `bash <(curl -s -S -L https://git.io/gam-install) -l -d <Path>`
+Start a terminal session and execute the following command:
+*  `bash <(curl -s -S -L https://git.io/gam-install) -l -d ~/bin/gamadv-xtd3 -s -p false`
 
-In these examples, the user home folder is shown as /Users/admin; adjust according to your
-specific situation; e.g., /home/administrator.
+Your update is complete.
+
+### Update to latest version, use new path `~/bin/gam7`.
+
+Start a terminal session and execute the following command:
+*- `bash <(curl -s -S -L https://git.io/gam-install) -l`
 
 ### Update gam alias
 You should set an alias to point to /Users/admin/bin/gam7/gam so you can operate from the /Users/admin/GAMWork directory.
@@ -120,20 +122,32 @@ rm license.rtf
 You can download and install the current GAM7 release from the [GitHub Releases](https://github.com/GAM-team/GAM/releases/latest) page.
 
 This example assumes that GAMADV-XTD3 was installed in C:\GAMADV-XTD3.
-If GAMADV-XTD3 was installed in another directory, substitute that value in the directions.
+If GAMADV-XTD3 was installed in another directory, substitute that value in the directions,
+e.g., D:\GAMADV-XTD3.
 
 These steps assume Command Prompt, adjust if you're using PowerShell.
 
 See: [Downloads-Installs-GAM7](Downloads-Installs-GAM7)
 
+### Update to latest version, use current path `C:\GAMADV-XTD3`.
+You don't have to update path or scripts.
+* Executable Installer, Manual, Windows 64 bit
+  - `gam-7.wx.yz-windows-x86_64.msi`
+  - Download the installer and run it. When prompted for the Destination Foler, enter `C:\GAMADV-XTD3`.
 * Executable Archive, Manual, Windows 64 bit
   - `gam-7.wx.yz-windows-x86_64.zip`
-  - Download the archive, extract the contents into C:\GAM7.
-  - Start a Command Prompt/PowerShell session.
+  - Download the archive, extract the contents into `C:\GAMADV-XTD3`.
 
+Your update is complete.
+
+### Update to latest version, use new path `~/bin/gam7`.
 * Executable Installer, Manual, Windows 64 bit
   - `gam-7.wx.yz-windows-x86_64.msi`
   - Download the installer and run it.
+  - Start a Command Prompt/PowerShell session.
+* Executable Archive, Manual, Windows 64 bit
+  - `gam-7.wx.yz-windows-x86_64.zip`
+  - Download the archive, extract the contents into C:\GAM7.
   - Start a Command Prompt/PowerShell session.
 
 ### Update system path
