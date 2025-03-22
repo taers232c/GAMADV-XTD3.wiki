@@ -1,6 +1,6 @@
 # Installation - Upgrade GAMADV-XTD3 to GAM7
 
-- [Downloads-Installs-GAM7](Downloads-Installs-GAM7)
+- [Downloads-Installs](Downloads-Installs-GAM7)
 - [Linux and MacOS and Google Cloud Shell](#linux-and-mac-os-and-google-cloud-shell)
 - [Windows](#windows)
 
