@@ -32,7 +32,7 @@ Your update is complete.
 ### Update to latest version, use new path `~/bin/gam7`.
 
 Start a terminal session and execute the following command:
-*- `bash <(curl -s -S -L https://git.io/gam-install) -l`
+* `bash <(curl -s -S -L https://git.io/gam-install) -l`
 
 ### Update gam alias
 You should set an alias to point to /Users/admin/bin/gam7/gam so you can operate from the /Users/admin/GAMWork directory.
