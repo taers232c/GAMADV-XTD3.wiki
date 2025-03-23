@@ -2,7 +2,7 @@
 Use these steps if you have never used any version of GAM in your domain. They will create your GAM project
 and all necessary authentications.
 
-- [Downloads-Installs](Downloads-Installs)
+- [Downloads-Installs](https://github.com/GAM-team/GAM/wiki/Downloads-Installs)
 - [Linux and MacOS and Google Cloud Shell](#linux-and-mac-os-and-google-cloud-shell)
 - [Windows](#windows)
 - [GAM Configuration](gam.cfg)

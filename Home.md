@@ -15,8 +15,7 @@ GAM7 is a rewrite/extension of Jay Lee's [Legacy GAM], without his efforts, this
 GAM7 is backwards compatible with [Legacy GAM], meaning that if your command works with Legacy GAM, it will also work with GAM7. There may be differences in output, but the syntax is compatible.
 
 # Documentation
-Documentation for GAM7 is hosted in the [GitHub GAM7 Wiki] and in Gam*.txt files.
-Legacy GAM documentation is hosted in the [GitHub Legacy Wiki].
+Documentation for GAM7 is hosted in the [GitHub Wiki] and in Gam*.txt files.
 
 # Mailing List / Discussion group
 The GAM mailing list / discussion group is hosted on [Google Groups].  You can join the list and interact via email, or just post from the web itself.
@@ -37,7 +36,7 @@ To run all commands properly, GAM7 requires three things:
 Use these steps if you have never used any version of GAM in your domain. They will create a GAM project
 and all necessary authentications.
 
-* Download: [Downloads-Installs](Downloads-Installs)
+* Download: [Downloads-Installs](https://github.com/GAM-team/GAM/wiki/Downloads-Installs)
 * Configuration: [GAM7 Configuration](gam.cfg)
 * Install: [How to Install Advanced GAM](How-to-Install-Advanced-GAM)
 
@@ -45,7 +44,7 @@ and all necessary authentications.
 Use these steps if you have used any version of Legacy GAM in your domain. They will update your GAM project
 and all necessary authentications.
 
-* Download: [Downloads-Installs](Downloads-Installs)
+* Download: [Downloads-Installs](https://github.com/GAM-team/GAM/wiki/Downloads-Installs)
 * Configuration: [GAM7 Configuration](gam.cfg)
 * Upgrade: [How to Upgrade from Legacy GAM](How-to-Upgrade-from-Legacy-GAM)
 
@@ -55,7 +54,6 @@ You can install multiple versions of GAM and GAM7 in different parallel director
 [GAM7]: https://github.com/GAM-team/GAM
 [GitHub Releases]: https://github.com/GAM-team/GAM/releases
 [GitHub]: https://github.com/GAM-team/GAM/tree/master
-[GitHub Legacy Wiki]: https://github.com/GAM-team/GAM/wiki/
-[GitHub GAM7 Wiki]: https://github.com/taers232c/GAMADV-XTD3/wiki/
+[GitHub Wiki]: https://github.com/GAM-team/GAM/wiki/
 [Google Groups]: https://groups.google.com/group/google-apps-manager
-[GAM Updates]: https://github.com/taers232c/GAMADV-XTD3/wiki/GamUpdates
+[GAM Updates]: https://github.com/GAM-team/GAM/wiki/GamUpdates

@@ -1,7 +1,7 @@
 # Updating GAM7
 Use these steps to update your version of GAM7.
 
-- [Downloads-Installs](Downloads-Installs)
+- [Downloads-Installs](https://github.com/GAM-team/GAM/wiki/Downloads-Installs)
 - [Linux and MacOS and Google Cloud Shell](#linux-and-mac-os-and-google-cloud-shell)
 - [Windows](#windows)
 - [GAM Configuration](gam.cfg)
