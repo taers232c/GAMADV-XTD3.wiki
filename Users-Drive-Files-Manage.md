@@ -20,6 +20,7 @@
 - [Classification Labels](Users-Classification-Labels)
 - [Download Google Documents as JSON](#download-google-documents-as-json)
 - [Upload changes to Google Documents](#upload-changes-to-google-documents)
+- [Download and Upload Google Apps Scripts](#download-and-upload-google-apps-scripts)
 
 ## API documentation
 * [Drive API - Files](https://developers.google.com/drive/api/v3/reference/files)
@@ -84,7 +85,7 @@
         now|today
 
 <FileFormat> ::=
-        csv|doc|dot|docx|dotx|epub|html|jpeg|jpg|mht|odp|ods|odt|
+        csv|doc|dot|docx|dotx|epub|html|jpeg|jpg|json|mht|odp|ods|odt|
         pdf|png|ppt|pot|potx|pptx|rtf|svg|tsv|txt|xls|xlt|xlsx|xltx|zip|
         ms|microsoft|openoffice|
 <FileFormatList> ::= "<FileFormat>(,<FileFormat)*"
@@ -725,4 +726,12 @@ File Update.json contains:
 
 
 gam user testuser@domain.com update document <DriveFileItem> json file Update.json
+```
+## Download and Upload Google Apps Scripts
+```
+$ gam user user1@domain.com get drivefile 1ZY-YkS3E0OKipALra_XzfIh9cvxoILSbb8TRdHBFCpyB_mXI_J8FmjHv format json
+User: user1@domain.com, Download 1 Drive File
+  User: user1@domain.com, Drive File: Test Project, Downloaded to: /Users/gamteam/GamWork/Test Project.json, Type: Google Doc
+$ gam user user2@domain.com create drivefile localfile "Test Project.json" mimetype application/vnd.google-apps.script+json drivefilename "Test Project"
+User: user2@domain.com, Drive File: Test Project(1Ok_svw55VTreZ5CzcViJDLfEzVRi-Un8D9eG6I5pIeVyRl2YsmNiy3C_), Created with content from: Test Project.json
 ```
