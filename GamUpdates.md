@@ -1,5 +1,11 @@
 See [Upgrade GAMADV-XTD3 to GAM7](https://github.com/taers232c/GAMADV-XTD3/wiki/How-to-Upgrade-GAMADV-XTD3-to-GAM7)
 
+### 7.05.16
+
+Added option `transpose [<Boolean>]` to `redirect csv` that causes
+GAM to transpose CSV output rows and columns. This will most useful
+when a `countsonly` option is used in a `print` or `report` command.
+
 ### 7.05.15
 
 Updated `gam <UserTypeEntity> get drivefile` and `gam <UserTypeEntity> create drivefile`

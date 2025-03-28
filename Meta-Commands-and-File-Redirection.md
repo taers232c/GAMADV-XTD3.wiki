@@ -114,8 +114,8 @@ You can redirect stdout and stderr to null and stderr can be redirected to stdou
 ```
 <Redirect> ::=
         redirect csv <FileName> [multiprocess] [append] [noheader] [charset <Charset>]
-                     [columndelimiter <Character>] [noescapechar <Boolean>] [quotechar <Character>]
-                     [sortheaders <StringList>] [timestampcolumn <String>]
+                     [columndelimiter <Character>] [noescapechar [<Boolean>]] [quotechar <Character>]
+                     [sortheaders <StringList>] [timestampcolumn <String>] [transpose [<Boolean>]]
                      [todrive <ToDriveAttribute>*] |
         redirect stdout <FileName> [multiprocess] [append] |
         redirect stdout null [multiprocess] |
@@ -158,6 +158,9 @@ The column headers are case insensitive and if column header does not appear in 
 
 The `timestampcolumn <String>` adds a column named `<String>` to the CSV file; the value is the
 timestamp of when the GAM command started.
+
+The `transpose <Boolean>` subargument controls whether GAM transposes CSV output rows and columns. This will most useful
+when a `countsonly` option is used in a `print` or `report` command. When not specified, the value is False, there is no transposition.
 
 If you are doing `redirect csv <FileName> multiprocess`, it is more efficient to specify `todrive <ToDriveAttribute>*` as part of
 the redirect as verification of the `todrive` settings, which can involve several API calls, is done once rather than in each of the subprocesses.
