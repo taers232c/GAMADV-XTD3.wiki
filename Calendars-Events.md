@@ -608,7 +608,7 @@ use these options at the beginning of the command:
 ```config csv_output_convert_cr_nl false csv_output_no_escape_char true```
 
 On the subsequent command to add the events, use this option at the beginning of the command:
-```config csv_output_no_escape_char true```
+```config csv_input_no_escape_char true```
 
 These options ensure that newline `\n`, double quote `"`, single quote `'` and backslash `\` are
 properly processed.
