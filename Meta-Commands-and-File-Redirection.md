@@ -146,12 +146,12 @@ in `gam.cfg` which defaults to UTF-8.
 The `columndelimiter <Character>` subargument sets the intercolumn delimiter of the CSV file; the default value
 is the value of `csv_output_column_delimiter` in `gam.cfg` which defaults to comma.
 
-The `noescapechar <Boolean>` subargument controls whether `\` is used as an escape character when writing the CSV file; the default value
-is the value of `csv_output_no_escape_char` in `gam.cfg` which defaults to False.
-
 The `quotechar <Character>` subargument sets the character used to quote fields in the CSV file
 that contaim special charactere; the default value is the value of `csv_output_quote_char` in `gam.cfg`
 which defaults to double quote.
+
+The `noescapechar <Boolean>` subargument controls whether `\` is used as an escape character when writing the CSV file; the default value
+is the value of `csv_output_no_escape_char` in `gam.cfg` which defaults to False.
 
 The `sortheaders <StringList>` argument causes GAM to sort CSV output rows by the column headers specified in `<StringList>`.
 The column headers are case insensitive and if column header does not appear in the CSV output, it is ignored.
