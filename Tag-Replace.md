@@ -2,7 +2,7 @@
 - [Python Regular Expressions](Python-Regular-Expressions) Sub function, Match function
 - [Definitions](#definitions)
 - [Introduction](#introduction)
-- [Simple `replace <Tag> <String>` processing](#simple-replace-tag-string-processing)
+- [Simple `replace <Tag> <ReplacementString>` processing](#simple-replace-tag-replacementstring-processing)
 - [User attribute `replace <Tag> <UserReplacement>` processing](#user-attribute-replace-tag-userreplacement-processing)
 - [Example](#example)
 
