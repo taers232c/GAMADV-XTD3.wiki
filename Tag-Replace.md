@@ -252,3 +252,12 @@ gam <UserTypeEntity> signature file SigTemplate.txt html
         replace building field:location.buildingname replace floor field:location.floorname
         replace section field:location.floorsection replace desk field:location.deskcode
 ```
+
+When adding a phone number to a signature, an unformatted number can be formatted:
+```
+replaceregex "(\d{3})(\d{3})(\d{4})" "(\1) \2-\3" Phone "9876543210"
+replaces 9876543210 with (987) 654-3210
+
+replaceregex "(\+\d{2})(\d{3})(\d{3})(\d{3})" "\1 \2 \3 \4" Phone "+61987654321"
+replaces +61421221506 with +61 987 654 321
+```
