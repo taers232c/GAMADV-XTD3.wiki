@@ -122,6 +122,12 @@ queries "`"orgUnitPath=\'/Students/Lower\ School/2027\'`",`"orgUnitPath=\'/Stude
 <QueryUser> ::= <String>
         See: https://developers.google.com/admin-sdk/directory/v1/guides/search-users
 
+<RegularExpression> ::= <String>
+        See: https://docs.python.org/3/library/re.html
+<REMatchPattern> ::= <RegularExpression>
+<RESearchPattern> ::= <RegularExpression>
+<RESubstitution> ::= <String>>
+
 <FieldName> ::= <String>
 <SchemaName> ::= <String>
 <SchemaNameField> ::= <SchemaName>.<FieldName>
@@ -402,7 +408,7 @@ When creating a user or updating a user's password, you can send a message with 
     [replyto <EmailAddress>]
     [<NotifyMessageContent>]
     (replace <Tag> <UserReplacement>)*
-    (replaceregex <RegularExpression> <String> <Tag> <UserReplacement>)*
+    (replaceregex <REMatchPattern> <RESubstitution> <Tag> <UserReplacement>)*
 ]
 [notifyonupdate [<Boolean>]]
 ```
@@ -529,7 +535,7 @@ gam create user <EmailAddress> [ignorenullpassword] <UserAttribute>*
             [replyto <EmailAaddress>]
             [<NotifyMessageContent>]
             (replace <Tag> <UserReplacement>)*
-            (replaceregex <RegularExpression> <String> <Tag> <UserReplacement>)*
+            (replaceregex <REMatchPattern> <RESubstitution> <Tag> <UserReplacement>)*
          ]
         [logpassword <FileName>]
         [addnumericsuffixonduplicate <Number>]
@@ -635,7 +641,7 @@ If the mailbox is setup, a zero return code is returned; if the retries are exha
 ```
 gam update user <UserItem> [ignorenullpassword] <UserAttribute>*
         [verifynotinvitable|alwaysevict] [noactionifalias]
-        [updateprimaryemail <RegularExpression> <EmailReplacement>]
+        [updateprimaryemail <RESEarchPatternPattern> <RESubstitution>]
         [updateoufromgroup <FileName> [charset <Charset>]
             [columndelimiter <Character>] [noescapechar <Boolean>] [quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
@@ -652,13 +658,13 @@ gam update user <UserItem> [ignorenullpassword] <UserAttribute>*
             [replyto <EmailAddress>]
             [<NotifyMessageContent>]
             (replace <Tag> <UserReplacement>)*
-            (replaceregex <RegularExpression> <String> <Tag> <UserReplacement>)*
+            (replaceregex <REMatchPattern> <RESubstitution> <Tag> <UserReplacement>)*
          ]
         [notifyonupdate [<Boolean>]] [setchangepasswordoncreate [<Boolean>]]
         [logpassword <FileName>]
 gam update users <UserTypeEntity> [ignorenullpassword] <UserAttribute>*
         [verifynotinvitable|alwaysevict] [noactionifalias]
-        [updateprimaryemail <RegularExpression> <EmailReplacement>]
+        [updateprimaryemail <RESearchPattern> <RESubstitution>]
         [updateoufromgroup <FileName> [charset <Charset>]
             [columndelimiter <Character>] [noescapechar <Boolean>] [quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
@@ -674,13 +680,13 @@ gam update users <UserTypeEntity> [ignorenullpassword] <UserAttribute>*
             [replyto <EmailAaddress>]
             [<NotifyMessageContent>]
             (replace <Tag> <UserReplacement>)*
-            (replaceregex <RegularExpression> <String> <Tag> <UserReplacement>)*
+            (replaceregex <REMatchPattern> <RESubstitution> <Tag> <UserReplacement>)*
         ]
         [notifyonupdate [<Boolean>]] [setchangepasswordoncreate [<Boolean>]]
         [logpassword <FileName>]
 gam <UserTypeEntity> update users [ignorenullpassword] <UserAttribute>*
         [verifynotinvitable|alwaysevict] [noactionifalias]
-        [updateprimaryemail <RegularExpression> <EmailReplacement>]
+        [updateprimaryemail <RESEarchPattern> <RESubstitution>]
         [updateoufromgroup <FileName> [charset <Charset>]
             [columndelimiter <Character>] [noescapechar <Boolean>] [quotechar <Character>]
             [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
@@ -696,7 +702,7 @@ gam <UserTypeEntity> update users [ignorenullpassword] <UserAttribute>*
             [replyto <EmailAddress>]
             [<NotifyMessageContent>]
             (replace <Tag> <UserReplacement>)*
-            (replaceregex <RegularExpression> <String> <Tag> <UserReplacement>)*
+            (replaceregex <REMatchPattern> <RESubstitution> <Tag> <UserReplacement>)*
         ]
         [notifyonupdate [<Boolean>]] [setchangepasswordoncreate [<Boolean>]]
         [logpassword <FileName>]
@@ -784,7 +790,7 @@ You can simply update a user's primary email address with the `primaryemail` opt
 ```
 gam update user userold@domain.com primaryemail usernew@domain.com
 ```
-The `updateprimaryemail <RegularExpression> <EmailReplacement>` option allows modification of the user's current primary email address.
+The `updateprimaryemail <RESearchPattern> <RESubstitution>` option allows modification of the user's current primary email address.
 
 For example, to change the domain of a set of users from the current domain to newdomain.com:
 ```
@@ -794,7 +800,7 @@ To change graduating students email addresses from flastname@domain.com to flast
 ```
 gam ou /Path/To/Ou update user updateprimaryemail "^(.+)@(.+)$" "\1_grad@\2"
 ```
-If the user's current primary email address does not match the <RegularExpression> then no modification is made.
+If the user's current primary email address does not match the <REMatchPattern> then no modification is made.
 
 ## Update a user's attributes with JSON data
 Users's have attributes that can take multiple values: `<UserMultiAttribute>`. Any time one of these attributes is updated,
@@ -1029,7 +1035,7 @@ gam print users [todrive <ToDriveAttribute>*]
         [userview] [allfields|basic|full|(<UserFieldName>*|fields <UserFieldNameList>)]
         [delimiter <Character>] [sortheaders [<Boolean>]] [scalarsfirst [<Boolean>]]
         [formatjson [quotechar <Character>]] [quoteplusphonenumbers]
-        [issuspended <Boolean>] [aliasmatchpattern <RegularExpression>]
+        [issuspended <Boolean>] [aliasmatchpattern <REMatchPattern>]
         [showvalidcolumn] (addcsvdata <FieldName> <String>)*
 ```
 
@@ -1054,7 +1060,7 @@ gam print users [todrive <ToDriveAttribute>*] select <UserTypeEntity>
         [userview] [basic|full|allfields|(<UserFieldName>*|fields <UserFieldNameList>)]
         [delimiter <Character>] [sortheaders [<Boolean>]] [scalarsfirst [<Boolean>]]
         [formatjson [quotechar <Character>]] [quoteplusphonenumbers]
-        [issuspended <Boolean>] [aliasmatchpattern <RegularExpression>]
+        [issuspended <Boolean>] [aliasmatchpattern <REMatchPattern>]
         [showvalidcolumn] (addcsvdata <FieldName> <String>)*
 
 gam <UserTypeEntity> print users [todrive <ToDriveAttribute>*]
@@ -1068,7 +1074,7 @@ gam <UserTypeEntity> print users [todrive <ToDriveAttribute>*]
         [userview] [basic|full|allfields|(<UserFieldName>*|fields <UserFieldNameList>)]
         [delimiter <Character>] [sortheaders [<Boolean>]] [scalarsfirst [<Boolean>]]
         [formatjson [quotechar <Character>]] [quoteplusphonenumbers]
-        [issuspended <Boolean>] [aliasmatchpattern <RegularExpression>]
+        [issuspended <Boolean>] [aliasmatchpattern <REMatchPattern>]
         [showvalidcolumn] (addcsvdata <FieldName> <String>)*
 ```
 
@@ -1101,8 +1107,8 @@ By default, Gam displays only the primary email address for each user.
 * `schemas|custom all` - Display custom schema information for all schemas.
 * `schemas|custom <SchemaNameList>` - Display all fields or selected fields of the specified custom schemas
 
-By default, when aliases are displayed, all aliases are displayed. Use `aliasmatchpattern <RegularExpression>`
-to limit the display of aliases to those that match `<RegularExpression>`.
+By default, when aliases are displayed, all aliases are displayed. Use `aliasmatchpattern <REMatchPattern>`
+to limit the display of aliases to those that match `<REMatchPattern>`.
 
 By default, the entries in lists of groups and licenses are separated by the `csv_output_field_delimiter` from `gam.cfg`.
 * `delimiter <Character>` - Separate list items with `<Character>`

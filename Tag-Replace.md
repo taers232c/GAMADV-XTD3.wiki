@@ -139,6 +139,12 @@
         (field:<UserReplacementFieldSubfieldMatchSubfield>)|
         (schema:<SchemaName>.<FieldName>)|
         <String>
+
+<RegularExpression> ::= <String>
+        See: https://docs.python.org/3/library/re.html
+<REMatchPattern> ::= <RegularExpression>
+<RESearchPattern> ::= <RegularExpression>
+<RESubstitution> ::= <String>>
 ```
 ## Introduction
 Several commands use template files for messages and signatures; Gam has the ability to replace tags in the template with data from the command line or from user attributes.
@@ -148,10 +154,10 @@ replace <Tag> <ReplacementString>
 Instances of `{Tag}` will be replaced by `<ReplacementString>`.
 ```
 
-replaceregex <RegularExpression> <ReplacementString> <Tag> <String>
+replaceregex <REMatchPattern> <RESubstitution> <Tag> <String>
 ```
-The `<RegularExpression>` is used as a match pattern against `<String>` to produce `<ReplacementString>`.
-Instances of `{Tag}` will be replaced by `<ReplacementString>`.
+The `<REMatchMattern>` is used as a match pattern against `<String>` to produce `<RESubstitution>`.
+Instances of `{Tag}` will be replaced by `<RESubstitution>`.
 
 ## Simple `replace <Tag> <ReplacementString>` processing
 This command allows simple text replacement in the message.
@@ -160,7 +166,7 @@ gam sendemail
         [subject <String>]
         [<MessageContent>]
         (replace <Tag> <ReplacementString>)*
-        (replaceregex <RegularExpression> <ReplacementString> <Tag> <String>)*
+        (replaceregex <REMatchPattern> <RESubstitution> <Tag> <String>)*
 ```
 * Every instance of `{Tag}` in the subject and message will be replaced by `<ReplacementString>`.
 * Instances of the form `{RT}...{Tag1}...{Tag2}...{/RT}` will be eliminated if there are no `<ReplacementString>` values for all `TagN` or if the `<ReplacementString>` values are all empty strings.
@@ -183,27 +189,27 @@ gam create|update user <EmailAddress> <UserAttribute>*
             [replyto <EmailAaddress>]
             [<NotifyMessageContent>]
             (replace <Tag> <UserReplacement>)*
-            (replaceregex <RegularExpression> <ReplacementString> <Tag> <UserReplacement>)*
+            (replaceregex <REMatchPattern> <RESubstitution> <Tag> <UserReplacement>)*
 
 gam <UserTypeEntity> draft|import|insert message
         <MessageContent>
         (replace <Tag> <UserReplacement>)*
-        (replaceregex <RegularExpression> <ReplacementString> <Tag> <UserReplacement>)*
+        (replaceregex <REMatchPattern> <RESubstitution> <Tag> <UserReplacement>)*
 
 gam <UserTypeEntity> create|update sendas
         [<SendAsContent>
             (replace <Tag> <UserReplacement>)*
-            (replaceregex <RegularExpression> <ReplacementString> <Tag> <UserReplacement>)*]
+            (replaceregex <REMatchPattern> <RESubstitution> <Tag> <UserReplacement>)*]
 
 gam <UserTypeEntity> signature
         <SignatureContent>
         (replace <Tag> <UserReplacement>)*
-        (replaceregex <RegularExpression> <ReplacementString> <Tag> <UserReplacement>)*
+        (replaceregex <REMatchPattern> <RESubstitution> <Tag> <UserReplacement>)*
 
 gam <UserTypeEntity> vacation <TrueValues
         [<VacationMessageContent>
             (replace <Tag> <UserReplacement>)*
-            (replaceregex <RegularExpression> <ReplacementString> <Tag> <UserReplacement>)*]
+            (replaceregex <REMatchPattern> <RESubstitution> <Tag> <UserReplacement>)*]
 ```
 * Every instance of `{Tag}` in the subject/message/signature will be replaced by `<UserReplacement>` or `<ReplacementString>`.
 * Instances of the form `{RT}...{Tag1}...{Tag2}...{/RT}` will be eliminated if there are no `<UserReplacement>` values for all `TagN` or if the `<UserReplacement>` values are all empty strings.

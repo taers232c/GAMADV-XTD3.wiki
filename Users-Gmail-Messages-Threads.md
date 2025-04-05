@@ -80,6 +80,12 @@ This table and other suggestions came from:
         never|
         now|today
 
+<RegularExpression> ::= <String>
+        See: https://docs.python.org/3/library/re.html
+<REMatchPattern> ::= <RegularExpression>
+<RESearchPattern> ::= <RegularExpression>
+<RESubstitution> ::= <String>>
+
 <SMTPDateHeader> ::=
         date|
         delivery-date|
@@ -254,7 +260,7 @@ Add a draft message to a user's mailbox.
 gam <UserTypeEntity> draft message
         <MessageContent>
         (replace <Tag> <UserReplacement>)*
-        (replaceregex <RegularExpression> <String> <Tag> <UserReplacement>)*
+        (replaceregex <RESearchPattern> <RESubstitution> <Tag> <UserReplacement>)*
         (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
         (attach <FileName> [charset <Charset>])*
         (embedimage <FileName> <String>)*
@@ -289,7 +295,7 @@ Import a message into a user's mailbox, with standard email delivery scanning an
 gam <UserTypeEntity> import message
         <MessageContent>
         (replace <Tag> <UserReplacement>)*
-        (replaceregex <RegularExpression> <String> <Tag> <UserReplacement>)*
+        (replaceregex <RESearchPattern> <RESubstitution> <Tag> <UserReplacement>)*
         (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
         (addlabel <LabelName>)* [labels <LabelNameList>]
         (attach <FileName> [charset <Charset>])*
@@ -339,7 +345,7 @@ Insert a message into a user's mailbox similar to IMAP APPEND, bypassing most sc
 gam <UserTypeEntity> insert message
         <MessageContent>
         (replace <Tag> <UserReplacement>)*
-        (replaceregex <RegularExpression> <String> <Tag> <UserReplacement>)*
+        (replaceregex <RESearchPattern> <RESubstitution> <Tag> <UserReplacement>)*
         (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
         (addlabel <LabelName>)* [labels <LabelNameList>]
         (attach <FileName> [charset <Charset>])*
@@ -565,23 +571,23 @@ gam config auto_batch_min 1 groups_inde EastOffice delete message query "rfc822m
 gam <UserTypeEntity> show messages|threads
         (((query <QueryGmail> [querytime<String> <Date>]*) (matchlabel <LabelName>) [or|and])*
          [quick|notquick] [max_to_show <Number>] [includespamtrash])|(ids <MessageIDEntity>)
-        [labelmatchpattern <RegularExpression>] [sendermatchpattern <RegularExpression>]
+        [labelmatchpattern <REMatchPattern>] [sendermatchpattern <REMatchPattern>]
         [countsonly|positivecountsonly] [useronly]
         [headers all|<SMTPHeaderList>] [dateheaderformat iso|rfc2822|<String>] [dateheaderconverttimezone [<Boolean>]]
         [showlabels] [delimiter <Character>] [showbody] [showhtml] [showdate] [showsize] [showsnippet]
         [maxmessagesperthread <Number>]
-        [showattachments [attachmentnamepattern <RegularExpression>] [noshowtextplain]]
-        [saveattachments [attachmentnamepattern <RegularExpression>]]
+        [showattachments [attachmentnamepattern <REMatchPattern>>] [noshowtextplain]]
+        [saveattachments [attachmentnamepattern <REMatchPattern>>]]
             [targetfolder <FilePath>] [overwrite [<Boolean>]]
 gam <UserTypeEntity> print messages|threads [todrive <ToDriveAttribute>*]
         (((query <QueryGmail> [querytime<String> <Date>]*) (matchlabel <LabelName>) [or|and])*
          [quick|notquick] [max_to_print <Number>] [includespamtrash])|(ids <MessageIDEntity>)
-        [labelmatchpattern <RegularExpression>] [sendermatchpattern <RegularExpression>]
+        [labelmatchpattern <REMatchPattern>] [sendermatchpattern <REMatchPattern>]
         [countsonly|positivecountsonly] [useronly]
         [headers all|<SMTPHeaderList>] [dateheaderformat iso|rfc2822|<String>] [dateheaderconverttimezone [<Boolean>]]
         [showlabels] [delimiter <Character>] [showbody] [showhtml] [showdate] [showsize] [showsnippet]
         [maxmessagesperthread <Number>]
-        [showattachments [attachmentnamepattern <RegularExpression>]]
+        [showattachments [attachmentnamepattern <REMatchPattern>>]]
         [convertcrnl]
 ```
 ## Display all messages
@@ -603,12 +609,12 @@ gam user user@domain.com print|show threads maxmessagesperthread 1
 * `((query <QueryGmail> [querytime<String> <Date>]*) (matchlabel <LabelName>) [or|and])+` - Criteria to select messages
 * `max_to_xxx` - Limit the number of messages that will be displayed
 * `includespamtrash` - Include messages in the Spam and Trash folders
-* `labelmatchpattern <RegularExpression>` - Only display messages with some label that matches `<RegularExpression>`
+* `labelmatchpattern <REMatchPattern>` - Only display messages with some label that matches `<REMatchPattern>`
   * `labelmatchpattern xyz` - Label must start with xyz
   * `labelmatchpattern .*xyz.*` - Label must contain xyz
   * `labelmatchpattern .*xyz` - Label must end with xyz
   * `labelmatchpattern ^xyz$` - Label must extctly match xyz
-* `sendermatchpattern <RegularExpression>` - Only display messages if the sender matches the `<RegularExpression>`
+* `sendermatchpattern <REMatchPattern>` - Only display messages if the sender matches the `<REMatchPattern>`
 
 When `matchlabel <LabelName>` is specified, the following characters are replaced with a `-` in the generated query.
 ```
@@ -627,7 +633,7 @@ a message for another person, the mailbox of the secretary would appear in the
 `Sender` header and the mailbox of the actual author would appear in the `From` header.
 
 The Gmail API supports querying the `From` header, but not the `Sender` header;
-thus, you must use `sendermatchpattern <RegularExpression>` to query this header.
+thus, you must use `sendermatchpattern <REMatchPattern>` to query this header.
 
 ## Choose information to display
 By default, the fields `User, threadId, id` and these SMTP headers are displayed: `Date, Subject, From, Reply-To, To, Delivered-To, Content-Type, Message-ID`.
@@ -670,7 +676,7 @@ These options are valid with `print`.
 
 By default, message attachment information is not displayed.
 * `showattachments` - Display attachment filename, MIME type and size
-* `attachmentnamepattern <RegularExpression>` - Limit the attachments shown to those whose names match `<RegularExpression>`
+* `attachmentnamepattern <REMatchPattern>>` - Limit the attachments shown to those whose names match `<REMatchPattern>`
 
 ## Show only options
 These options are valid with `show`.
@@ -678,14 +684,14 @@ These options are valid with `show`.
 By default, message attachment information is not displayed.
 * `showattachments` - Display message attachment content for MIME type text/plain, display filename, MIME type and size for other MIME types
   * `noshowtextplain` - Do not display message attachment content for MIME type text/plain, just display its filename, MIME type and size
-* `attachmentnamepattern <RegularExpression>` - Limit the attachments shown to those whose names match `<RegularExpression>`
+* `attachmentnamepattern <REMatchPattern>>` - Limit the attachments shown to those whose names match `<REMatchPattern>`
 
 ## Download attachments
 These options are valid with `show`.
 
 By default, message attachments are not downloaded.
 * `saveattachments` - Download message attachments
-* `attachmentnamepattern <RegularExpression>` - Limit the attachments downloaded to those whose names match `<RegularExpression>`
+* `attachmentnamepattern <REMatchPattern>>` - Limit the attachments downloaded to those whose names match `<REMatchPattern>`
 
 By default, message attachments are downloaded to the directory specified in `gam.cfg/drive_dir`.
 * `targetfolder <FilePath>` - Specify an alternate location for the downloaded attachments
@@ -703,7 +709,7 @@ These options are valid with `show`.
 
 By default, message attachments are not uploaded to Google Drive.
 * `uploadattachments` - Upload message attachments
-* `attachmentnamepattern <RegularExpression>` - Limit the attachments uploaded to those whose names match `<RegularExpression>`
+* `attachmentnamepattern <REMatchPattern>>` - Limit the attachments uploaded to those whose names match `<REMatchPattern>`
 
 By default, message attachments are uploaded to the root of the user's My Drive.
 * `<DriveFileParentAttributeh>` - Specify an alternate location for the uploaded attachments

@@ -21,6 +21,12 @@
 
 ## Definitions
 ```
+<RegularExpression> ::= <String>
+        See: https://docs.python.org/3/library/re.html
+<REMatchPattern> ::= <RegularExpression>
+<RESearchPattern> ::= <RegularExpression>
+<RESubstitution> ::= <String>>
+
 <DriveFileID> ::= <String>
         https://drive.google.com/open?id=<DriveFileID>
         https://drive.google.com/drive/files/<DriveFileID>
@@ -294,9 +300,9 @@ Limit the display to files with binary content of size greater than or equal to 
 minimumfilesize <Integer>`
 ```
 ## Select based on file name
-The Google Drive API has limited name matching in the query; Limit the display to files whose name matches `<RegularExpression>`.
+The Google Drive API has limited name matching in the query; Limit the display to files whose name matches `<REMatchPattern>`.
 ```
-filenamematchpattern <RegularExpression>`
+filenamematchpattern <REMatchPattern>`
 ```
 ## Select based on permission matching
 Use [Permission matches](#permission-matches) to limit the display to files with matching permissions.

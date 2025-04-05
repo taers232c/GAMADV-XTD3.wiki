@@ -23,6 +23,12 @@
 * [`<UserTypeEntity>`](Collections-of-Users)
 
 ```
+<RegularExpression> ::= <String>
+        See: https://docs.python.org/3/library/re.html
+<REMatchPattern> ::= <RegularExpression>
+<RESearchPattern> ::= <RegularExpression>
+<RESubstitution> ::= <String>>
+
 <CorporaAttribute> ::= allteamdrives|domain|onlyteamdrives|user
 <DomainName> ::= <String>(.<String>)+
 <DomainNameList> ::= "<DomainName>(,<DomainName>)*"
@@ -69,7 +75,7 @@
 ## Copy files and folders
 ```
 gam <UserTypeEntity> copy drivefile <DriveFileEntity>
-        [newfilename <DriveFileName>] (replacefilename <RegularExpression> <String>)*
+        [newfilename <DriveFileName>] (replacefilename <REMatchPattern> <RESubstitution>)*
         [newfilename <DriveFileName>] [stripnameprefix <String>]
         [excludetrashed]
         [(csv [todrive <ToDriveAttribute>*] (addcsvdata <FieldName> <String>)*) |
@@ -79,11 +85,11 @@ gam <UserTypeEntity> copy drivefile <DriveFileEntity>
         [mergewithparent [<Boolean>]] [recursive [depth <Number>]]
         <DriveFileCopyAttribute>*
         [skipids <DriveFileEntity>]
-        [copysubfiles [<Boolean>]] [filenamematchpattern <RegularExpression>]
+        [copysubfiles [<Boolean>]] [filenamematchpattern <REMatchPattern>]
              [filemimetype [not] <MimeTypeList>]
         [copysubfilesownedby any|me|others]
-        [copysubfolders [<Boolean>]] [foldernamematchpattern <RegularExpression>]
-        [copysubshortcuts [<Boolean>]] [shortcutnamematchpattern <RegularExpression>]
+        [copysubfolders [<Boolean>]] [foldernamematchpattern <REMatchPattern>]
+        [copysubshortcuts [<Boolean>]] [shortcutnamematchpattern <REMatchPattern>]
         [duplicatefiles overwriteolder|overwriteall|duplicatename|uniquename|skip]
         [duplicatefolders merge|duplicatename|uniquename|skip]
         [copiedshortcutspointtocopiedfiles [<Boolean>]]
@@ -161,10 +167,10 @@ You can specify restrictions on the MIME types to be copied.
 * `filemimetypes not <MimeTypeList>` - Copy sub files with MIME types other than those specified 
 
 ### By default, when copying sub files, folders and shortcuts, all are copied.
-You can specify `<RegularExpression>` patterns that limit the items copied based on their name.
-* `filenamematchpattern <RegularExpression>` - Only files whose name matches `<RegularExpression>` are copied
-* `foldernamematchpattern <RegularExpression>` - Only folders whose name matches `<RegularExpression>` are copied
-* `shortcutnamematchpattern <RegularExpression>` - Only shortcuts whose name matches `<RegularExpression>` are copied
+You can specify `<REMatchPattern>` patterns that limit the items copied based on their name.
+* `filenamematchpattern <REMatchPattern>` - Only files whose name matches `<REMatchPattern>` are copied
+* `foldernamematchpattern <REMatchPattern>` - Only folders whose name matches `<REMatchPattern>` are copied
+* `shortcutnamematchpattern <REMatchPattern>` - Only shortcuts whose name matches `<REMatchPattern>` are copied
 
 ### By default, when copying sub files, all files, regardless of ownership, are copied.
 * `copysubfilesownedby any` - All files, regardless of ownership, are copied.
@@ -177,9 +183,9 @@ You can specify `<RegularExpression>` patterns that limit the items copied based
 * If you don't specify a new name, the copy will be named "Copy of `<ExistingName>`" if you're copying the file/folder into the source folder, otherwise the file/folder will retain its current name.
 
 ### Update file/folder names when copying a folder structure
-Wnen copying a folder structure, use `replacefilename <RegularExpression> <String>` to update file/folder names within the structure; this might
+Wnen copying a folder structure, use `replacefilename <REMatchPattern> <RESubstitution>` to update file/folder names within the structure; this might
 be used when copying a template folder structure and the file/folder names are updated to reflect some characteristic of the target.
-You can use multiple `replacefilename <RegularExpression> <String>` options for complex name mapping.
+You can use multiple `replacefilename <REMatchPattern> <RESubstitution>` options for complex name mapping.
 * `copy drivefile name "Top Folder" parentid root recursive newfilename "NewCustomer Folder" replacefilename Template NewCustomer` - "Top Folder" is copied as "NewCustomer Folder"
 and "Template" is replaced by "NewCustomer" in all copied sub files and folders
 * `copy drivefile name "Template Folder" parentid root recursive replacefilename Template NewCustomer` - "Template" is replaced by "NewCustomer" in the copied top folder and in all copied sub files and folders

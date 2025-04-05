@@ -16,6 +16,12 @@
 * [`<UserTypeEntity>`](Collections-of-Users)
 
 ```
+<RegularExpression> ::= <String>
+        See: https://docs.python.org/3/library/re.html
+<REMatchPattern> ::= <RegularExpression>
+<RESearchPattern> ::= <RegularExpression>
+<RESubstitution> ::= <String>>
+
 <ColorHex> ::= "#<Hex><Hex><Hex><Hex><Hex><Hex>"
 <LabelColorHex> ::=
         #000000|#076239|#0b804b|#149e60|#16a766|#1a764d|#1c4587|#285bac|
@@ -105,9 +111,9 @@ gam <UserTypeEntity> update labelid <LabelID> [name <String>]
 ## Change label names
 ```
 gam <UserTypeEntity> update label|labels
-        [search <RegularExpression>] [replace <LabelReplacement>] [merge [keepoldlabel]]
+        [search <REMatchPattern>] [replace <RESubstitution>] [merge [keepoldlabel]]
 ```
-At it's simplest, `<RegularExpression>` is the old label name, and `<LabelReplacement>` is the new label name.
+At it's simplest, `<REMatchPattern>` is the old label name, and `<RESubstitution>` is the new label name.
 To change the label "Foo" to a new label "Bar" (the label "Bar" must not already exist):
 ```
 gam user user@domain.com update label search "Foo" replace "Bar"
@@ -123,14 +129,14 @@ use the `keepoldlabel` option; otherwise, it will be deleted which may not be de
 gam user user@domain.com update label search "^Foo$" replace "Bar" merge keepoldlabel
 ```
 If you want to use part of an old label name in the new label name, you isolate the portion of the old label name you want to keep
-and indicate in the new label name where the isolated portion goes. In `search <RegularExpression>` there should be at least one instance of a
-parenthesized expression, e.g., `(.*)`. In `replace <LabelReplacement>`, `\1`, `\2`, ... indicate where the isolated portions go.
+and indicate in the new label name where the isolated portion goes. In `search <REMatchPattern>` there should be at least one instance of a
+parenthesized expression, e.g., `(.*)`. In `replace <RESubstitution>`, `\1`, `\2`, ... indicate where the isolated portions go.
 ```
 gam user user@domain.com update label search "^INBOX/(.*)$" replace "O365/\1"
 ```
 ## Delete labels
 ```
-gam <UserTypeEntity> delete|del label|labels <LabelName>|regex:<RegularExpression>|--ALL_LABELS--
+gam <UserTypeEntity> delete|del label|labels <LabelName>|regex:<REMatchPattern>|--ALL_LABELS--
 gam <UserTypeEntity> delete labelid <LabelID>
 gam <UserTypeEntity> delete labellist <LabelNameEntity>
 gam <UserTypeEntity> delete labelidlist <LabelIDEntity>

@@ -30,6 +30,11 @@
         See: https://github.com/taers232c/GAMADV-XTD3/wiki/Collections-of-Users
 <Charset> ::= ascii|mbcs|utf-8|utf-8-sig|utf-16|<String>
 <Password> ::= <String>
+<RegularExpression> ::= <String>
+        See: https://docs.python.org/3/library/re.html
+<REMatchPattern> ::= <RegularExpression>
+<RESearchPattern> ::= <RegularExpression>
+<RESubstitution> ::= <String>>
 <SMTPHostName> ::= <String>
 <Tag> ::= <String>
 <UserName> ::= <String>
@@ -70,7 +75,7 @@
 gam <UserTypeEntity> [create|add] sendas <EmailAddress> [name] <String>
         [<SendAsContent>
             (replace <Tag> <UserReplacement>)*
-            (replaceregex <RegularExpression> <String> <Tag> <UserReplacement>)*]
+            (replaceregex <REMatchPattern> <RESubstitution> <Tag> <UserReplacement>)*]
         [html [<Boolean>]] [replyto <EmailAddress>] [default] [treatasalias <Boolean>]
         [smtpmsa.host <SMTPHostName> smtpmsa.port 25|465|587
          smtpmsa.username <UserName> smtpmsa.password <Password>
@@ -78,7 +83,7 @@ gam <UserTypeEntity> [create|add] sendas <EmailAddress> [name] <String>
 gam <UserTypeEntity> update sendas <EmailAddress> [name <String>]
         [<SendAsContent>
             (replace <Tag> <UserReplacement>)*
-            (replaceregex <RegularExpression> <String> <Tag> <UserReplacement>)*]
+            (replaceregex <REMatchPattern> <RESubstitution> <Tag> <UserReplacement>)*]
         [html [<Boolean>]] [replyto <EmailAddress>] [default] [treatasalias <Boolean>]
 gam <UserTypeEntity> delete sendas <EmailAddressEntity>
 ```
@@ -142,7 +147,7 @@ Use the `verifyonly` option to display `True` or `False` in the signature field 
 gam <UserTypeEntity> signature|sig
         <SignatureContent>
         (replace <Tag> <UserReplacement>)*
-        (replaceregex <RegularExpression> <String> <Tag> <UserReplacement>)*
+        (replaceregex <REMatchPattern> <RESubstitution> <Tag> <UserReplacement>)*
         [html [<Boolean>]] [replyto <EmailAddress>] [default] [treatasalias <Boolean>]
         [name <String>]
         [primary]
@@ -219,7 +224,7 @@ gam config csv_output_row_filter "signature:boolean:false"
 gam <UserTypeEntity> vacation [<Boolean>] [subject <String>]
         [<VacationMessageContent>
             (replace <Tag> <UserReplacement>)*
-            (replaceregex <RegularExpression> <String> <Tag> <UserReplacement>)*]
+            (replaceregex <REMatchPattern> <RESubstitution> <Tag> <UserReplacement>)*]
         [html [<Boolean>]] [contactsonly [<Boolean>]] [domainonly [<Boolean>]]
         [start|startdate <Date>|Started] [end|enddate <Date>|NotSpecified]
 ```

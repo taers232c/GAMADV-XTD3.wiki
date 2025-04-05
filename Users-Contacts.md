@@ -42,6 +42,12 @@ As of version `6.14.04`, There is now support for managing "Other Contacts".
 * [`<UserTypeEntity>`](Collections-of-Users)
 * [Command data from Google Docs/Sheets/Storage](Command-Data-From-Google-Docs-Sheets-Storage)
 ```
+<RegularExpression> ::= <String>
+        See: https://docs.python.org/3/library/re.html
+<REMatchPattern> ::= <RegularExpression>
+<RESearchPattern> ::= <RegularExpression>
+<RESubstitution> ::= <String>>
+
 <StorageBucketName> ::= <String>
 <StorageObjectName> ::= <String>
 <StorageBucketObjectName> ::=
@@ -85,7 +91,7 @@ As of version `6.14.04`, There is now support for managing "Other Contacts".
 <UserContactSelection> ::=
         [query <QueryContact>]
         [(selectcontactgroup <ContactGroupItem>)|selectothercontacts]
-        [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
+        [emailmatchpattern <REMatchPattern> [emailmatchtype work|home|other|<String>]]
         [updated_min <Date>]
 ```
 ```
@@ -252,15 +258,15 @@ You specify contacts by ID or by selection qualifiers.
 <UserContactSelection> ::=
         [query <QueryContact>]
         [(selectcontactgroup <ContactGroupItem>)|selectothercontacts]
-        [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
+        [emailmatchpattern <REMatchPattern> [emailmatchtype work|home|other|<String>]]
         [updated_min <Date>]
 ```
 Selection qualifiers may be combined.
 * `query <QueryContact>` - Fulltext query on contacts data fields. See: https://developers.google.com/contacts/v3/reference#contacts-query-parameters-reference
 * `selectcontactgroup <ContactGroupItem>` - Specify a specific contact group
 * `selectothercontacts` - Specify the "Other Contacts" group
-* `emailmatchpattern <RegularExpression>` - Select contacts that have an email address matching `<RegularExpression>`
-* `emailmatchpattern <RegularExpression> emailmatchtype work|home|other|<String>` - Select contacts that have an email address matching `<RegularExpression>` and a specific type
+* `emailmatchpattern <REMatchPattern>` - Select contacts that have an email address matching `<REMatchPattern>`
+* `emailmatchpattern <REMatchPattern> emailmatchtype work|home|other|<String>` - Select contacts that have an email address matching `<REMatchPattern>` and a specific type
 * `emailmatchpattern ".*" emailmatchtype work|home|other|<String>` - Select contacts that have any email address with a specific type
 * `updated_min <Date>` - Swelewct contacts updated since `<Date>`
 
@@ -297,15 +303,15 @@ does not allow selection of contacts from the Other Contacts section. If you spe
 ## Clear old email addresses from contacts
 ```
 gam <UserTypeEntity> clear contacts <ContactEntity>|<UserContactSelection>
-        [emailclearpattern <RegularExpression> [emailcleartype work|home|other|<String>]]
+        [emailclearpattern <REMatchPattern> [emailcleartype work|home|other|<String>]]
         [delete_cleared_contacts_with_no_emails]
 ```
-Typically, you would select contacts by `emailmatchpattern <RegularExpression>` (and optionally `emailmatchtype work|home|other|<String>`),
+Typically, you would select contacts by `emailmatchpattern <REMatchPattern>` (and optionally `emailmatchtype work|home|other|<String>`),
 then the matching email addresses will be cleared from the user's contact's email list. The contact itself is updated, not deleted.
 Email addresses that don't match will be unaffected. If you want to clear all email addresses of a particular type,
 use `emailmatchpattern ".*" emailmatchtype work|home|other|<String>`.
 
-You can specify `emailclearpattern <RegularExpression>` (and optionally `emailcleartype work|home|other|<String>`) if you want to
+You can specify `emailclearpattern <REMatchPattern>` (and optionally `emailcleartype work|home|other|<String>`) if you want to
 clear email addresses other than the ones used to match the contacts or if you specify `<ContactEntity>`.
 
 A contact may contain no email addresses after matching email addresses are cleared. If you do not want to keep contacts with no
@@ -314,8 +320,8 @@ Contacts with no email addresses before clearing will not be affected.
 
 ### Example
 For example, you want to eliminate any contact email addresses that use your company's old domain name.
-First, do `show contacts emailmatchpattern "<RegularExpression>"` to verify that you're getting the right contacts.
-Then do `clear contacts emailmatchpattern "<RegularExpression>"` to clear the email addresses.
+First, do `show contacts emailmatchpattern "<REMatchPattern>"` to verify that you're getting the right contacts.
+Then do `clear contacts emailmatchpattern "<REMatchPattern>"` to clear the email addresses.
 ```
 gam user user@domain.com show contacts emailmatchpattern ".*@olddomain.com" fields email
 gam user user@domain.com clear contacts emailmatchpattern ".*@olddomain.com"

@@ -28,6 +28,12 @@ Added the option `mailbox <EmailAddress>` to `gam sendemail` to allow specifying
 ## Definitions
 * [Command data from Google Docs/Sheets/Storage](Command-Data-From-Google-Docs-Sheets-Storage)
 ```
+<RegularExpression> ::= <String>
+        See: https://docs.python.org/3/library/re.html
+<REMatchPattern> ::= <RegularExpression>
+<RESearchPattern> ::= <RegularExpression>
+<RESubstitution> ::= <String>>
+
 <DomainName> ::= <String>(.<String>)+
 <EmailAddress> ::=
         <String>@<DomainName> |
@@ -211,7 +217,7 @@ gam sendemail [recipient|to] <RecipientEntity>
         [subject <String>]
         [<MessageContent>]
         (replace <Tag> <String>)*
-        (replaceregex <RegularExpression> <ReplacementString> <Tag> <String>)*
+        (replaceregex <REMatchPattern> <RESubstitution> <Tag> <String>)*
         [html [<Boolean>]] (attach <FileName> [charset <Charset>])*
         (embedimage <FileName> <String>)*
         [newuser <EmailAddress> firstname|givenname <String> lastname|familyname <string> password <Password>]
@@ -269,7 +275,7 @@ gam sendemail [recipient|to] <RecipientEntity> [from <EmailAddress>]
         [subject <String>]
         [<MessageContent>]
         (replace <Tag> <String>)*
-        (replaceregex <RegularExpression> <ReplacementString> <Tag> <String>)*
+        (replaceregex <REMatchPattern> <RESubstitution> <Tag> <String>)*
         [html [<Boolean>]] (attach <FileName> [charset <Charset>])*
         (embedimage <FileName> <String>)*
         [newuser <EmailAddress> firstname|givenname <String> lastname|familyname <string> password <Password>]
@@ -350,7 +356,7 @@ gam <UserTypeEntity> sendemail recipient|to <RecipientEntity>
         [subject <String>]
         [<MessageContent>]
         (replace <Tag> <String>)*
-        (replaceregex <RegularExpression> <ReplacementString> <Tag> <String>)*
+        (replaceregex <REMatchPattern> <RESubstitution> <Tag> <String>)*
         [html [<Boolean>]] (attach <FileName> [charset <Charset>])*
         (embedimage <FileName> <String>)*
         [newuser <EmailAddress> firstname|givenname <String> lastname|familyname <string> password <Password>]
@@ -392,7 +398,7 @@ gam <UserTypeEntity> sendemail [from <EmailAddress>]
         [subject <String>]
         [<MessageContent>]
         (replace <Tag> <String>)*
-        (replaceregex <RegularExpression> <ReplacementString> <Tag> <String>)*
+        (replaceregex <REMatchPattern> <RESubstitution> <Tag> <String>)*
         [html [<Boolean>]] (attach <FileName> [charset <Charset>])*
         (embedimage <FileName> <String>)*
         [newuser <EmailAddress> firstname|givenname <String> lastname|familyname <string> password <Password>]

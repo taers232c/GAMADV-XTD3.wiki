@@ -32,15 +32,21 @@
         never|
         now|today
 
+<RegularExpression> ::= <String>
+        See: https://docs.python.org/3/library/re.html
+<REMatchPattern> ::= <RegularExpression>
+<RESearchPattern> ::= <RegularExpression>
+<RESubstitution> ::= <String>>
+
 <PermissionMatch> ::=
         pm|permissionmatch [not]
             [type|nottype <DriveFileACLType>] [role|notrole <DriveFileACLRole>]
             [typelist|nottypelist <DriveFileACLTypeList>] [rolelist|notrolelist <DriveFileACLRoleList>]
             [allowfilediscovery|withlink <Boolean>]
-            [emailaddress <RegularExpression>] [emailaddressList <EmailAddressList>]
+            [emailaddress <REMatchPattern>] [emailaddressList <EmailAddressList>]
             [permissionidlist <PermissionIDList>
             [name|displayname <String>]
-            [domain|notdomain <RegularExpression>] [domainlist|notdomainlist <DomainNameList>]
+            [domain|notdomain <REMatchPattern>] [domainlist|notdomainlist <DomainNameList>]
             [expirationstart <Time>] [expirationend <Time>]
             [deleted <Boolean>] [inherited <Boolean>] [permtype member|file]
         em|endmatch
@@ -85,12 +91,12 @@ In the `print/show drivefileacls` and `create/delete permissions` commands you c
 * `rolelist <DriveFileACLRoleList>` - The role granted by this permission must match any value in the list..
 * `notrolelist <DriveFileACLRoleList>` - The role granted by this permission must not match any value in the list..
 * `allowfilediscovery|withlink <Boolean>` - Whether a link is required or whether the file can be discovered through search.
-* `emailaddress <RegularExpression>` - For types user and group, the required email address.
+* `emailaddress <REMatchPattern>` - For types user and group, the required email address.
 * `emailaddresslist <EmailAddressList>` - For types user and group, a list of required email addresses; any one of which must match.
 * `permissionidlist <PermissionIDListList>` - A list of required permission IDs; any one of which must match.
-* `name|displayname <RegularExpression>` - For types domain, user and group, the displayable name.
-* `domain <RegularExpression>` - For type domain, the required domain name. For types user and group, the required domain name in the email address.
-* `notdomain <RegularExpression>` - For type domain, any domain name that doesn't match. For types user and group, any domain name that doesn't match in the email address.
+* `name|displayname <REMatchPattern>` - For types domain, user and group, the displayable name.
+* `domain <REMatchPattern>` - For type domain, the required domain name. For types user and group, the required domain name in the email address.
+* `notdomain <REMatchPattern>` - For type domain, any domain name that doesn't match. For types user and group, any domain name that doesn't match in the email address.
 * `domainlist <DomainNameList>` - For type domain, the required domain name. For types user and group, the required domain name in the email address.
 * `notdomainlist <DomainNameList>` - For type domain, any domain name that doesn't match. For types user and group, any domain name that doesn't match in the email address.
 * `expirationstart <Time>` - For types user and group, will the permission expire on or after <Time>.

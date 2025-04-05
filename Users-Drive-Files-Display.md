@@ -42,6 +42,12 @@
 * [`<UserTypeEntity>`](Collections-of-Users)
 
 ```
+<RegularExpression> ::= <String>
+        See: https://docs.python.org/3/library/re.html
+<REMatchPattern> ::= <RegularExpression>
+<RESearchPattern> ::= <RegularExpression>
+<RESubstitution> ::= <String>>
+
 <CorporaAttribute> ::=
         alldrives |
         domain |
@@ -666,12 +672,12 @@ selection is performed by GAM, not the API.
 * `maximumfilesize <Integer>` - Limit the selection to files with content of size <= `<Integer>`
 
 ## File selection by file name pattern matching
-This option allows you to limit the display to files whose name matches `<RegularExpression>`.
+This option allows you to limit the display to files whose name matches `<REMatchPattern>`.
 The Drive API supports basic file name selection via query; this selection by pattern matching
 is performed by GAM. You could use a query to do broad file name matching and then fine tune it with
 `filenamematchpattern`.
 ```
-filenamematchpattern <RegularExpression>
+filenamematchpattern <REMatchPattern>
 ```
 
 ## File selection by permission matching
@@ -695,7 +701,7 @@ gam <UserTypeEntity> print filecounts [todrive <ToDriveAttribute>*]
         [anyowner|(showownedby any|me|others)]
         [showmimetype [not] <MimeTypeList>] [showmimetype category <MimeTypeNameList>]
         [sizefield quotabytesused|size] [minimumfilesize <Integer>] [maximumfilesize <Integer>]
-        [filenamematchpattern <RegularExpression>]
+        [filenamematchpattern <REMatchPattern>]
         <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
         [excludetrashed]
         [showsize] [showmimetypesize] [showlastmodification]
@@ -710,7 +716,7 @@ gam <UserTypeEntity> show filecounts
         [anyowner|(showownedby any|me|others)]
         [showmimetype [not] <MimeTypeList>] [showmimetype category <MimeTypeNameList>]
         [sizefield quotabytesused|size] [minimumfilesize <Integer>] [maximumfilesize <Integer>]
-        [filenamematchpattern <RegularExpression>]
+        [filenamematchpattern <REMatchPattern>]
         <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
         [excludetrashed]
         [showsize] [showmimetypesize] [showlastmodification]
@@ -963,7 +969,7 @@ gam <UserTypeEntity> print filetree [todrive <ToDriveAttribute>*]
         [anyowner|(showownedby any|me|others)]
         [showmimetype [not] <MimeTypeList>] [showmimetype category <MimeTypeNameList>]
         [sizefield quotabytesused|size] [minimumfilesize <Integer>] [maximumfilesize <Integer>]
-        [filenamematchpattern <RegularExpression>]
+        [filenamematchpattern <REMatchPattern>]
         <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
         [excludetrashed]
         [fields <FileTreeFieldNameList>]
@@ -975,7 +981,7 @@ gam <UserTypeEntity> show filetree
         [anyowner|(showownedby any|me|others)]
         [showmimetype [not] <MimeTypeList>] [showmimetype category <MimeTypeNameList>]
         [sizefield quotabytesused|size] [minimumfilesize <Integer>] [maximumfilesize <Integer>]
-        [filenamematchpattern <RegularExpression>]
+        [filenamematchpattern <REMatchPattern>]
         <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>]
         [excludetrashed]
         [fields <FileTreeFieldNameList>]
@@ -1069,7 +1075,7 @@ gam <UserTypeEntity> print|show filelist [todrive <ToDriveAttribute>*]
         [anyowner|(showownedby any|me|others)]
         [showmimetype [not] <MimeTypeList>] [showmimetype category <MimeTypeNameList>] [mimetypeinquery [<Boolean>]]
         [sizefield quotabytesused|size] [minimumfilesize <Integer>] [maximumfilesize <Integer>]
-        [filenamematchpattern <RegularExpression>]
+        [filenamematchpattern <REMatchPattern>]
         <PermissionMatch>* [<PermissionMatchMode>] [<PermissionMatchAction>] [pmfilter] [oneitemperrow]
         [excludetrashed]
         [maxfiles <Integer>] [nodataheaders <String>]

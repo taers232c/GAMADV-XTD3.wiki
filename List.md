@@ -10,7 +10,7 @@ gam <CrOSTypeEntity>|<UserTypeEntity> list [todrive <ToDriveAttribute>*] [data <
 
 Allow mapping of keyfield value in csvkmd selectors.
     <CSVkmdSelector> ::= csvkmd <FileName> [charset <Charset>]
-        keyfield <FieldName> [keypattern <RegularExpression>] [keyvalue <String>] [delimiter <String>]
+        keyfield <FieldName> [keypattern <REMatchPattern>] [keyvalue <String>] [delimiter <String>]
         (matchfield <FieldName> <RegularExpression>)*
         [datafield <FieldName>(:<FieldName)* [delimiter <String>]]
 

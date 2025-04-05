@@ -203,11 +203,11 @@ csv_output_field_delimiter
         delimiter <String> argument that can override this value.
         Default: ' '
 csv_output_header_drop_filter
-        A list of <RegularExpressions> used to select specific column headers
+        A list of <REMatchPatterns> used to select specific column headers
         for exclusion from the CSV file written by a gam print command
         Default: ''
 csv_output_header_filter
-        A list of <RegularExpressions> used to select specific column headers
+        A list of <REMatchPatterns> used to select specific column headers
         for inclusion in the CSV file written by a gam print command
         Default: ''
 csv_output_header_force
@@ -1098,7 +1098,7 @@ $gam csv NewGooUsers.csv gam select goo create user "~Email" firstname "~FirstNa
 ```
 The gam loop command and the select and redirect arguments can be combined to perform powerful operations in a single command line.
 ```
-gam loop (-|<FileName>) [charset <Charset>] (matchfield|skipfield <FieldName> <RegularExpression>)* gam <GAM argument list>
+gam loop (-|<FileName>) [charset <Charset>] (matchfield|skipfield <FieldName> <REMatchPattern>)* gam <GAM argument list>
 ```
 Suppose you have the following CSV file, InfoDomains.csv:
 ```

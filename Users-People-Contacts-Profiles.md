@@ -59,6 +59,12 @@ gam user user@domain.com update serviceaccount
 * [`<UserTypeEntity>`](Collections-of-Users)
 
 ```
+<RegularExpression> ::= <String>
+        See: https://docs.python.org/3/library/re.html
+<REMatchPattern> ::= <RegularExpression>
+<RESearchPattern> ::= <RegularExpression>
+<RESubstitution> ::= <String>>
+
 <JSONData> ::= (json [charset <Charset>] <String>) | (json file <FileName> [charset <Charset>]) |
 <QueryContact> ::= <String>
 
@@ -78,11 +84,11 @@ gam user user@domain.com update serviceaccount
 <PeopleUserContactSelection> ::=
         [(selectcontactgroup <PeopleContactGroupItem>)|
             [query <QueryContact>]]
-        [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
+        [emailmatchpattern <REMatchPattern> [emailmatchtype work|home|other|<String>]]
 <PeoplePrintShowUserContactSelection> ::=
         [(selectcontactgroup <PeopleContactGroupItem>)|(filtercontactgroup <PeopleContactGroupItem>)|
             ([query <QueryContact>] [selectmaincontacts|selectothercontacts])]
-        [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
+        [emailmatchpattern <REMatchPattern> [emailmatchtype work|home|other|<String>]]
 
 <PeopleContactAttribute> ::=
         (additionalname|middlename <String>)|
@@ -191,7 +197,7 @@ url "" "https://www.domain.com" primary
 
 <OtherContactsSelection> ::=
         [query <QueryContact>]
-        [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
+        [emailmatchpattern <REMatchPattern> [emailmatchtype work|home|other|<String>]]
 
 <OtherContactsFieldName> ::=
         emailaddresses|
@@ -222,15 +228,15 @@ You specify contacts by ID or by selection qualifiers.
 <PeopleUserContactSelection> ::=
         [(selectcontactgroup <PeopleContactGroupItem>)|
             (query <QueryContact>)]
-        [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
+        [emailmatchpattern <REMatchPattern> [emailmatchtype work|home|other|<String>]]
 ```
 Selections processed by People API
 * `selectcontactgroup <PeopleContactGroupItem>` - Specify a specific contact group
 * `query <QueryContact>` - Fulltext query on contacts data fields. See: https://developers.google.com/contacts/v3/reference#contacts-query-parameters-reference
 
 Selections processed by GAM 
-* `emailmatchpattern <RegularExpression>` - Select contacts that have an email address matching `<RegularExpression>`
-* `emailmatchpattern <RegularExpression> emailmatchtype work|home|other|<String>` - Select contacts that have an email address matching `<RegularExpression>` and a specific type
+* `emailmatchpattern <REMatchPattern>` - Select contacts that have an email address matching `<REMatchPattern>`
+* `emailmatchpattern <REMatchPattern> emailmatchtype work|home|other|<String>` - Select contacts that have an email address matching `<REMatchPattern>` and a specific type
 * `emailmatchpattern ".*" emailmatchtype work|home|other|<String>` - Select contacts that have any email address with a specific type
 
 ### For `print|show` commands
@@ -238,7 +244,7 @@ Selections processed by GAM
 <PeoplePrintShowUserContactSelection> ::=
         [(selectcontactgroup <PeopleContactGroupItem>)|(filtercontactgroup <PeopleContactGroupItem>)|
             ([query <QueryContact>] [selectmaincontacts|selectothercontacts])]
-        [emailmatchpattern <RegularExpression> [emailmatchtype work|home|other|<String>]]
+        [emailmatchpattern <REMatchPattern> [emailmatchtype work|home|other|<String>]]
 ```
 Selections processed by People API
 * `selectcontactgroup <PeopleContactGroupItem>` - Specify a specific contact group; individual contacts downloaded
@@ -248,8 +254,8 @@ Selections processed by People API
 
 Selections processed by GAM 
 * `filtercontactgroup <PeopleContactGroupItem>` - Specify a specific contact group; all contacts downloaded, then filtered
-* `emailmatchpattern <RegularExpression>` - Select contacts that have an email address matching `<RegularExpression>`
-* `emailmatchpattern <RegularExpression> emailmatchtype work|home|other|<String>` - Select contacts that have an email address matching `<RegularExpression>` and a specific type
+* `emailmatchpattern <REMatchPattern>` - Select contacts that have an email address matching `<REMatchPattern>`
+* `emailmatchpattern <REMatchPattern> emailmatchtype work|home|other|<String>` - Select contacts that have an email address matching `<REMatchPattern>` and a specific type
 * `emailmatchpattern ".*" emailmatchtype work|home|other|<String>` - Select contacts that have any email address with a specific type
 
 When `selectcontactgroup <PeopleContactGroupItem>` is used in these commands, GAM makes an API call
@@ -319,15 +325,15 @@ does not allow selection of contacts from the Other Contacts section.
 ```
 gam <UserTypeEntity> clear contacts
         <PeopleResourceNameEntity>|<PeopleUserContactSelection>
-        [emailclearpattern <RegularExpression>] [emailcleartype work|home|other|<String>]
+        [emailclearpattern <REMatchPattern>] [emailcleartype work|home|other|<String>]
         [delete_cleared_contacts_with_no_emails]
 ```
-Typically, you would select contacts by `emailmatchpattern <RegularExpression>` (and optionally `emailmatchtype work|home|other|<String>`),
+Typically, you would select contacts by `emailmatchpattern <REMatchPattern>` (and optionally `emailmatchtype work|home|other|<String>`),
 then the matching email addresses will be cleared from the user's contact's email list. The contact itself is updated, not deleted.
 Email addresses that don't match will be unaffected. If you want to clear all email addresses of a particular type,
 use `emailmatchpattern ".*" emailmatchtype work|home|other|<String>`.
 
-You can specify `emailclearpattern <RegularExpression>` (and optionally `emailcleartype work|home|other|<String>`) if you want to
+You can specify `emailclearpattern <REMatchPattern>` (and optionally `emailcleartype work|home|other|<String>`) if you want to
 clear email addresses other than the ones used to match the contacts or if you specify `<PeopleResourceNameEntity>`.
 
 A contact may contain no email addresses after matching email addresses are cleared. If you do not want to keep contacts with no
@@ -336,8 +342,8 @@ Contacts with no email addresses before clearing will not be affected.
 
 ### Example
 For example, you want to eliminate any contact email addresses that use your company's old domain name.
-First, do `show contacts emailmatchpattern "<RegularExpression>"` to verify that you're getting the right contacts.
-Then do `clear contacts emailmatchpattern "<RegularExpression>"` to clear the email addresses.
+First, do `show contacts emailmatchpattern "<REMatchPattern>"` to verify that you're getting the right contacts.
+Then do `clear contacts emailmatchpattern "<REMatchPattern>"` to clear the email addresses.
 ```
 gam user user@domain.com show contacts emailmatchpattern ".*@olddomain.com" fields email
 gam user user@domain.com clear contacts emailmatchpattern ".*@olddomain.com"
@@ -367,7 +373,7 @@ gam <UserTypeEntity> replacedomain contacts
 If neither `<PeopleResourceNameEntity>` or `<PeopleUserContactSelection>` is specified, all contact email addresses are updated
 as applicable.
 
-If `<PeopleUserContactSelection>` specifies `emailmatchpattern <RegularExpression>`, only email addresses within the contact that match `<RegularExpression>`
+If `<PeopleUserContactSelection>` specifies `emailmatchpattern <REMatchPattern>`, only email addresses within the contact that match `<REMatchPattern>`
 are updated.
 
 ## Display User Contacts
