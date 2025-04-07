@@ -137,7 +137,7 @@ You don't have to update path or scripts.
 
 Your update is complete.
 
-### Update to latest version, use new path `~/bin/gam7`.
+### Update to latest version, use new path `C:\GAM7`.
 * Executable Installer, Manual, Windows 64 bit
   - `gam-7.wx.yz-windows-x86_64.msi`
   - Download the installer and run it.
