@@ -1,5 +1,14 @@
 See [Upgrade GAMADV-XTD3 to GAM7](https://github.com/taers232c/GAMADV-XTD3/wiki/How-to-Upgrade-GAMADV-XTD3-to-GAM7)
 
+### 7.05.22
+
+Updated progress messages for  `gam <UserTypeEntity> print filelist|filecounts|filesharecounts|filetree select shareddriveid <SharedDriveID>`
+to display the ID of the SharedDrive that is being accessed.
+```
+Getting all Drive Files/Folders for user@domain.com on Shared Drive ID: <SharedDriveID
+Got 33 Drive Files/Folders for user@domain.com on Shared Drive ID: <SharedDriveID>...
+```
+
 ### 7.05.21
 
 Fixed bug in `gam update chromepolicy` that generated an error like the following
@@ -164,7 +173,7 @@ display a link to the Wiki `Set up a Chat Bot` instructions.
 Added options `password prompt` and `password uniqueprompt` to `gam create user <EmailAddress>`
 and `gam update users <UserTypeEntity>` that prompt you to enter a password from stdin.
 
-See[User Passwords](https://github.com/taers232c/GAMADV-XTD3/wiki/Users#passwords)
+See [User Passwords](https://github.com/taers232c/GAMADV-XTD3/wiki/Users#passwords)
 
 ### 7.05.04
 
@@ -314,7 +323,7 @@ were displayed.
 Fixed bug in `gam <UserTypeEntity> print filelist countsonly showsize` where sizes were
 all shown as 0 unless`sizefield size` was specified.
 
-7.03.08
+### 7.03.08
 
 Only used in GAM Team version
 
