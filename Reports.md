@@ -274,9 +274,9 @@ Option `convertmbtogb` causes GAM to convert parameters expressed in megabytes
 (name ends with _in_mb) to gigabytes (name converted to _in_gb) with two decimal places.
 
 If no report is available for the specified date, can an earlier date be used?
-* `limitdatechanges -1' - Back up to earlier dates to find report data; this is the default.
-* `limitdatechanges 0 | nodatechange' - Do not report on an earlier date if no report data is available for the specified date.
-* `limitdatechanges N' - Back up to earlier dates to find report data; do not back up more than N times.
+* `limitdatechanges -1` - Back up to earlier dates to find report data; this is the default.
+* `limitdatechanges 0 | nodatechange` - Do not report on an earlier date if no report data is available for the specified date.
+* `limitdatechanges N` - Back up to earlier dates to find report data; do not back up more than N times.
 
 If only partial report data is available for the specified date and applications, can an earlier date be used?
 * `fulldatarequired all` - Back up to an earlier date to get complete data until all applications have full report data
@@ -391,9 +391,9 @@ Option `convertmbtogb` causes GAM to convert parameters expressed in megabytes
 (name ends with _in_mb) to gigabytes (name converted to _in_gb) with two decimal places.
 
 If no report is available for the specified date, can an earlier date be used?
-* `limitdatechanges -1' - Back up to earlier dates to find report data; this is the default.
-* `limitdatechanges 0 | nodatechange' - Do not report on an earlier date if no report data is available for the specified date.
-* `limitdatechanges N' - Back up to earlier dates to find report data; do not back up more than N times.
+* `limitdatechanges -1` - Back up to earlier dates to find report data; this is the default.
+* `limitdatechanges 0 | nodatechange` - Do not report on an earlier date if no report data is available for the specified date.
+* `limitdatechanges N` - Back up to earlier dates to find report data; do not back up more than N times.
 
 If only partial report data is available for the specified date and applications, can an earlier date be used?
 * `fulldatarequired all` - Back up to an earlier date to get complete data until all applications have full report data
